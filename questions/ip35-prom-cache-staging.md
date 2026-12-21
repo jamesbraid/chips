@@ -125,7 +125,7 @@ Pass one's own fetches (the routine's 0x...4a28 to 0x...4e7c, and 0x...4f10, 0x.
 every site. Under `lo-hi`: 184 slot refills (0x...4f10), 13 further staged fetches, all equal to flash. Under
 `hi-lo`: 562 cached fetches, 378 differ (all 184 of 0x...4f10 return 0 instead of `jr $10`, all 184 of 0x...4f14 return
 `jr $10` instead of 0, all 10 staged fetches from 0x...4a28 on), 0 miss both caches, and the pair-swapped code takes
-a branch to the routine's return at 0x1fc04e78 (observed for the call at 0x1fc027e8) before pass two, leaving `$31`
+a branch to the routine's return at 0x1fc04e78 (established for the call at 0x1fc027e8) before pass two, leaving `$31`
 unconverted. So under `hi-lo` none of the eight sites reaches a cached caller.
 
 ## Staged range and operand translation

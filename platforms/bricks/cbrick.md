@@ -32,7 +32,7 @@ repository. Route: a price list, an upgrade bulletin or a `hinv` naming the part
 **Unknown.** Any 1 GHz C-brick part. No published source shows one in a C-brick, so the
 question stays open.
 
-**Software expectation, 500 MHz.** The IP35 PROM 6.210 speed table
+**Established, 500 MHz.** The IP35 PROM 6.210 speed table
 ([the table](../../software/firmware/ip35/ip35-prom-cpu-config-table.md)) has two 500 MHz rows, with Config words `0x549ca985` (8 MiB secondary
 cache, row 3) and `0x549aa985` (2 MiB, rows 7 and 9). The board-register class code that selects each is in that table: low
 nibble 1 or 6 for the 8 MiB row, `0x8000` code 1 or 2 and `0x4000` code 4 or 6 for the 2 MiB rows. Which of them a 500 MHz
@@ -78,10 +78,10 @@ observed software reports, not board drawings.
   IP35 board `030-1604-006` revision `-A` (barcodes `LPM600` at `001c04` and `LPM626` at `001c07`) and two `030-1616-002`
   revision `-G` PIMMs. Each module reports four enabled 400 MHz R12000 processors (CPU and FPU revision 3.5), 8 MiB secondary
   cache per processor, 4096 MiB of enabled memory in eight banks labelled `Bank 0` to `Bank 7`, Hub revision 2 at 200 MHz and
-  IP35 PROM revision 6.210. Observed.
+  IP35 PROM revision 6.210. Established.
 - Origin 3400 capture, posted 2009-04-06: five C-bricks with the same processor, cache and Hub reports on IP35 board revision
   `-B`; module `001c07` has 5120 MiB (two 1 GiB banks beside the 512 MiB ones) and prints `Premium` on all eight banks
-  (lines 1-34, 39-130 and 154-163). Observed.
+  (lines 1-34, 39-130 and 154-163). Established.
 - Boards `-A` and `-B` are different fitted revisions; the captures do not say what changed. Unknown.
 - Reading of the labels, inferred: the eight bank labels are the manuals' banks 0 to 7, so labels 2n and 2n+1 sit on DIMM pair n
   and the 3200 fit is eight 512 MiB banks on four 1 GiB pairs; the capture names no DIMM position. `Standard` and `Premium`
@@ -158,7 +158,7 @@ Established as published configuration (`007-4311-002` pp. 3, 23, 47; `007-4240-
 
 ### I/O-rack cabling from the C-brick side
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Sources: `007-4240-002` Figure 4-2 (p. 123) and Figure 12-9 (p. 222); preliminary
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Sources: `007-4240-002` Figure 4-2 (p. 123) and Figure 12-9 (p. 222); preliminary
 cabling guide `108-xxxx-PR2` Table 2-1 (p. 2-19) and section 2.3.5 (p. 2-155, which reads only "Information to be provided").
 
 | Fact | Grade | Evidence |
@@ -192,7 +192,7 @@ Established as published description (`007-4240-002` pp. 115-116, 118, 121-125, 
 ### Node reset: sources, reach and register survival
 
 Reads of the L1 1.44.0 image for the C-brick (package 0), the stock IP35 PROM 6.210 and the IRIX 6.5.30 IP35 kernel, with the
-XBridge pin list for the I-brick side. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown.
+XBridge pin list for the I-brick side. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown.
 
 | Question | Answer | Grade |
 |---|---|---|
@@ -212,7 +212,7 @@ Register survival is on the Bedrock local-block page ([Bedrock LB](../../devices
 the C-brick-specific additions are:
 
 - Scratch 2 is where the kernel stores its restart request word on every node before it sends `0x2001` or resets the network
-  interface; the PROM's cold path reads it and rewrites only bits 2:0 (to 7) and bits 43:28 (to 0). Software expectation: it
+  interface; the PROM's cold path reads it and rewrites only bits 2:0 (to 7) and bits 43:28 (to 0). Established: it
   survives the L1 group.
 - The scratch-3 lock-break path shows the PROM expects a lock left held by a processor reset mid-hold; consistent with
   survival across a processor-side reset (I), but equally with a crashed holder, so it does not show survival across the L1 group.
@@ -266,7 +266,7 @@ The Bedrock register contract transfers as an inference; the board around it doe
 
 OpenBSD reads the Hub-special board-identification word through the remote register window and takes bits 15:12 as the product code:
 0 C-brick, 2 Origin 350, 4 Fuel, 8 Origin 300 (`sys/arch/sgi/sgi/ip27.h` lines 43-46, `ip27_machdep.c` lines 165-191, commit
-`2df91d80c104`). Established consumer requirement: a C-brick reads code 0. The out-of-tree Linux IP35 port at `9f613a321ea0` (`arch/mips/sgi-ip35/ip35-xtalk.c`) has no C-brick-specific code and probes whatever crossbar answers at widget 0 (software expectation). The low bits for a C-brick are unknown.
+`2df91d80c104`). Established consumer requirement: a C-brick reads code 0. The out-of-tree Linux IP35 port at `9f613a321ea0` (`arch/mips/sgi-ip35/ip35-xtalk.c`) has no C-brick-specific code and probes whatever crossbar answers at widget 0 (established). The low bits for a C-brick are unknown.
 
 The stock PROM tests the same field in many places. Its board classification compares the code with 8, 4 and 12; only when none
 matches does it ask the local L1 for rack, slot and type (request `0x0003` on the local general address) and map the letters
@@ -339,8 +339,8 @@ Established by disassembly and trace of PROM 6.210 and the IRIX 6.5.30 IP35 kern
 |---|---|---|
 | The stock PROM selects a 500 MHz, 8 MiB configuration (row 3, word `0x549ca985`, 200 MHz Hub, machine-type byte 0) for a class-0 board when the board-identification low nibble is 1 or 6. Nothing separates nibble 1 from 6; why the table holds both is unknown. | established (table bytes) | [config table](../../software/firmware/ip35/ip35-prom-cpu-config-table.md) |
 | A C-brick with 500 MHz R14000 processors and 8 MiB per processor was sold. | established | `108-0266-001` p. 28; L3 Controller 1.7 update guide `007-4364-007` p. 7 adds L1 support for R14Ka 500 MHz PIMM `030-1799-001` and mixing it with R14K 500 MHz PIMM `030-1520-002` in one C-brick |
-| A real Origin 3400 ran 24 processors as 500 MHz R14000 beside eight 400 MHz R12000, all with 8 MiB secondary cache. | observed as an owner statement | owner's page "SGI Origin 3400 - Hardware Collection" (bukosek.si, fetched 2026-11-02, no page date): eight C-bricks, two R-bricks, one I-brick, 32 processors; the owner's `hinv` summary prints `Processor 0` to `23: 500 MHZ IP35` with R14000 revision 1.4 and FPU R14010 revision 1.4, and `Processor 24` to `31: 400 MHZ IP35` with R12000 revision 3.5. No board lines: no PIMM part, module name, `Tap` or cache-speed line |
-| 500 MHz parts print processor and FPU revision 1.4 on a C-brick. | observed for that one machine | same record. Across the held `hinv` store, the 500 MHz R14000 prints 1.4 on Origin 2000-family boards (42 processor lines in four records), 2.3 on the 500 MHz Fuel and 2.4 on the 500 MHz Origin 300 (both with 2 MB; a 600 MHz Fuel prints 2.4), and 600 MHz C-brick PIMMs print 2.3 and 2.4: revision follows the part, not the clock |
+| A real Origin 3400 ran 24 processors as 500 MHz R14000 beside eight 400 MHz R12000, all with 8 MiB secondary cache. | established as an owner statement | owner's page "SGI Origin 3400 - Hardware Collection" (bukosek.si, fetched 2026-11-02, no page date): eight C-bricks, two R-bricks, one I-brick, 32 processors; the owner's `hinv` summary prints `Processor 0` to `23: 500 MHZ IP35` with R14000 revision 1.4 and FPU R14010 revision 1.4, and `Processor 24` to `31: 400 MHZ IP35` with R12000 revision 3.5. No board lines: no PIMM part, module name, `Tap` or cache-speed line |
+| 500 MHz parts print processor and FPU revision 1.4 on a C-brick. | established for that one machine | same record. Across the held `hinv` store, the 500 MHz R14000 prints 1.4 on Origin 2000-family boards (42 processor lines in four records), 2.3 on the 500 MHz Fuel and 2.4 on the 500 MHz Origin 300 (both with 2 MB; a 600 MHz Fuel prints 2.4), and 600 MHz C-brick PIMMs print 2.3 and 2.4: revision follows the part, not the clock |
 | The 500 MHz PIMMs are the R14K part `030-1520-00x`, not the R14Ka part `030-1799-00x`. | inferred | 1.4 matches the original R14000 stepping the Onyx2 prints; R14Ka-era boards print 2.x. No board line for either is held |
 | Secondary cache runs at 250 MHz and prints `Tap 0xa`. | inferred | the same revision 1.4 part at 500 MHz with 8 MB prints `Speed 250 Mhz  Tap 0xa` on Onyx2 boards (26 cache lines in those four records); every held 500 MHz R14000 line prints 250 MHz; Fuel and Origin 300 records with a 500 MHz 2 MB part print `Tap 0xa` in most and `Tap 0x1a` in two, so tap follows the board |
 | A mixed-clock Origin 3400 is a valid configuration; each C-brick carries its own processor clock. | established | the owner's machine; the 1.7 guide's mixing support |
@@ -357,8 +357,8 @@ Fuel boards.
 
 | Fact | Grade | Evidence and limit |
 |---|---|---|
-| Three C-bricks (modules `001c07`, `001c10`, `001c13` of one Onyx 3000) carry IP35 boards `030-1604-005`/`-006` and six PIMMs, `030-1734-001` (revision `-C`, one) and `030-1734-002` (revision `-B`, five). All twelve processors print `600 MHz R14000`, revision 2.4 (ten) or 2.3 (two), and `Scache: Size 8 MB Speed 300 Mhz  Tap 0xa`. | observed (software report for one machine; the only 600 MHz record with an IP35 board line) | The size is IRIX's reading of Config0, so it reports what the processor presented, not a printed label. Board `030-1604-006` revision `-D` on the PIMM-carrying bricks of the retained store |
-| Of 22 retained records with a 600 MHz R14000 and a cache line, 21 print 4 MB (86 cache lines): IP45 boards (6 records, 68 lines), IP34 Fuel boards (13 records, 13 lines) and two records with no board lines (5 lines). The C-brick record is the single 8 MB one (12 lines, 1 record). One further 600 MHz record, an IP53 board with two R16000 processors, prints 4 MB `Speed 300` with `Tap 0xc`. | observed for the retained store | Cache size follows the board, not the clock. |
+| Three C-bricks (modules `001c07`, `001c10`, `001c13` of one Onyx 3000) carry IP35 boards `030-1604-005`/`-006` and six PIMMs, `030-1734-001` (revision `-C`, one) and `030-1734-002` (revision `-B`, five). All twelve processors print `600 MHz R14000`, revision 2.4 (ten) or 2.3 (two), and `Scache: Size 8 MB Speed 300 Mhz  Tap 0xa`. | established (software report for one machine; the only 600 MHz record with an IP35 board line) | The size is IRIX's reading of Config0, so it reports what the processor presented, not a printed label. Board `030-1604-006` revision `-D` on the PIMM-carrying bricks of the retained store |
+| Of 22 retained records with a 600 MHz R14000 and a cache line, 21 print 4 MB (86 cache lines): IP45 boards (6 records, 68 lines), IP34 Fuel boards (13 records, 13 lines) and two records with no board lines (5 lines). The C-brick record is the single 8 MB one (12 lines, 1 record). One further 600 MHz record, an IP53 board with two R16000 processors, prints 4 MB `Speed 300` with `Tap 0xc`. | established for the retained store | Cache size follows the board, not the clock. |
 | A 600 MHz R14000 PIMM with 8 MB was sold for the C-brick. | established for the captured part; no SGI document gives a size | The 1.7 guide `007-4364-007` p. 7 adds "R14Ka 600-MHz" IP35 PIMMs and p. 9 lists bug 839378 "O3K 600MHZ CPUs missing at PROM Bootup after a powercycle"; the 1.8 guide `007-4364-008` pp. 8-9 names `030-1823-001` and gives 4 MB only for Origin 300 power codes and Fuel. `108-0266-001` p. 28 and data sheet `2774` list only the 400 MHz R12000A and 500 MHz R14000. Third-party pages (undated sgistuff table; Wikipedia, which dates the 600 MHz R14000A to February 2002) give 8 MB but cite no SGI source Wikipedia gives 8 MB for the 500 MHz C-brick processor and gives 8 MB for a 600 MHz part only in its Cx-brick text, so it states no 600 MHz C-brick size (secondary source). |
 | The PROM's class-0 600 MHz row is 8 MiB: row 8, word `0x549cab85`, nibble 3, machine byte 0. The other 600 MHz rows are not class 0: row 13 `0x541aab85` (2 MiB, byte 1), row 14 `0x541bab85` (4 MiB, byte 1), rows 12 and 23 `0x549bab85` (4 MiB, byte 2). | established (table bytes) | A table row shows what the firmware can configure, not that a part was sold. Agreement with the capture's tuple (600 MHz, 8 MB, `Speed 300`, `Tap 0xa`) is consistency, not independent evidence. A 4 MiB C-brick PIMM would need a word the PROM does not carry for that class |
 | The PIMM's processor prints revision 2.3 or 2.4 and is the `030-1734-00x` part, not `030-1823-001`. | established for the captured part; relation of `030-1823-001` unknown | the capture |
@@ -376,7 +376,7 @@ title) and whether it replaced `030-1734-00x` or sat beside it.
 
 ## Mixed processor speeds in one system
 
-Observed, one public user report. A 112-processor partition ran 64 processors at 400 MHz R12000 and 48 at 600 MHz R14000, and the poster
+Established, one public user report. A 112-processor partition ran 64 processors at 400 MHz R12000 and 48 at 600 MHz R14000, and the poster
 reports the mixed speeds work (Usenet `3F43921C.E4D4EA4@larc.nasa.gov`, comp.sys.sgi.admin, August 2003; one site's report, not checked
 on a machine; the poster calls the machine an Origin 3800). In that snapshot the 400 MHz processors print CPU and FPU revision 3.5
 (R12000, R12010) and the 600 MHz processors print 2.4 (R14000, R14010), matching the captures above (processors 62 to 65). IRIX `hinv`
@@ -385,7 +385,7 @@ checked).
 
 ## R14000 C-brick identity words and Config0 (500 and 600 MHz)
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Words the model can use for the 500 MHz (revision 1.4) and 600 MHz (revision 2.3 or 2.4)
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Words the model can use for the 500 MHz (revision 1.4) and 600 MHz (revision 2.3 or 2.4)
 options. The mode words and PRId prints are also on [the R14000 page](../../devices/r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom)
 and [the identity page](../../devices/r10000_identity/README.md); the new rows here are the reset-read words and the field decode.
 

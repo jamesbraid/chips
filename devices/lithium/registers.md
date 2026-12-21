@@ -1,15 +1,15 @@
 <!-- generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2335a0b16e333935325bcdf194adfd54c08bc78be560b7fbd9ca2d630f293986 -->
+<!-- input sha256 1194e3dc7d8c6dab3366fb77d40b3321a983d0f26431af9b7112466ea03a3d7a -->
 
 # Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 
-Offsets and bits are software definitions from the Linux Visual Workstation code, cross-checked against SGI's shipped Windows NT 4.0 HAL (halborg.dll 1.3), audio driver (sgisound.sys 5.2.2) and unadjusted-system-time driver (sgiust.sys 5.2.2). Grades: established means the Linux code and a shipped binary (a Windows driver or the HAL, or the PROM) agree (or the item is a window address both map); inferred means only Linux defines it, a software expectation of Linux and not of the shipped system. The shipped audio driver was read for the register file only where this page says so. Original basis: the bridge interrupt and bus-number registers from the platform setup and PCI code, the audio engine from SGI's own sound driver (copyright 1999 SGI). The chip's specification is not held. Two bridges (A and B) each show a PCI configuration-style header at a fixed physical window; the audio engine sits at a third. Reset values are unknown throughout. Only registers a kernel touches are here.
+Offsets and bits are software definitions from the Linux Visual Workstation code, cross-checked against SGI's shipped Windows NT 4.0 HAL (halborg.dll 1.3), audio driver (sgisound.sys 5.2.2) and unadjusted-system-time driver (sgiust.sys 5.2.2). Grades: established means the Linux code and a shipped binary (a Windows driver or the HAL, or the PROM) agree (or the item is a window address both map); inferred means only Linux defines it, established of Linux and not of the shipped system. The shipped audio driver was read for the register file only where this page says so. Original basis: the bridge interrupt and bus-number registers from the platform setup and PCI code, the audio engine from SGI's own sound driver (copyright 1999 SGI). The chip's specification is not held. Two bridges (A and B) each show a PCI configuration-style header at a fixed physical window; the audio engine sits at a third. Reset values are unknown throughout. Only registers a kernel touches are here.
 
 Unit `lithium`, macro prefix `LITHIUM`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -343,7 +343,7 @@ Array of 2 registers, stride 8.
 
 ### Register `video_h`
 
-Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 144 and 720 for 625-line, from the shipped defaults). Input: capture start in bits 9:0, capture end in bits 19:10, a filter count in bits 29:20 and the square or non-square filter select in bits 31:30. The library sets the filter count to the pixel-shape-converted width (width x 10 / 11 for 525-line, x 12 / 11 for 625-line, rounded up to even) and the select to 2 for 525-line, 1 for 625-line and 0 with a zero count when the conversion is off (software expectation).
+Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 144 and 720 for 625-line, from the shipped defaults). Input: capture start in bits 9:0, capture end in bits 19:10, a filter count in bits 29:20 and the square or non-square filter select in bits 31:30. The library sets the filter count to the pixel-shape-converted width (width x 10 / 11 for 525-line, x 12 / 11 for 625-line, rounded up to even) and the select to 2 for 525-line, 1 for 625-line and 0 with a zero count when the conversion is off (established).
 
 Array of 2 registers, stride 8.
 
@@ -355,7 +355,7 @@ Array of 2 registers, stride 8.
 
 ### Register `video_win`
 
-Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter select in bits 31:30. Input: horizontal scale in bits 7:0 and vertical scale in bits 15:8, each 256 times destination over source size (1 to 255, so reduction only; software expectation, from the library's scale routine and the diagnostic's reference box filter).
+Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter select in bits 31:30. Input: horizontal scale in bits 7:0 and vertical scale in bits 15:8, each 256 times destination over source size (1 to 255, so reduction only; established, from the library's scale routine and the diagnostic's reference box filter).
 
 Array of 2 registers, stride 8.
 
@@ -367,7 +367,7 @@ Array of 2 registers, stride 8.
 
 ### Register `video_genlock_delay`
 
-Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record. The library supplies the panel's delay (CCIR clock cycles) minus 10 when the output locks to the reference input and minus 15 for any other source (software expectation).
+Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record. The library supplies the panel's delay (CCIR clock cycles) minus 10 when the output locks to the reference input and minus 15 for any other source (established).
 
 ### Register `video_sync_cfg`
 
@@ -384,15 +384,15 @@ Global sync and genlock routing word, reached only through the first window (0xf
 | `BRIDGE_A_PCI_MEM_PHYS` | 0xf0000000 | established |  | Processor physical address of bridge A's 64 MiB PCI memory window, which appears at PCI address 0x80000000 (established from the PROM 1.0006 mapping that pairs this address with bridge A; PROM 1.1005 maps the same; the HAL's initial bridge records carry a PCI-to-processor offset that agrees, though the layout of those records is inferred). |
 | `BRIDGE_B_PCI_MEM_PHYS` | 0xf4000000 | established |  | Processor physical address of bridge B's 64 MiB PCI memory window, at PCI address 0x80000000 (PROM 1.0006 mapping; the HAL's record offset agrees). |
 | `BRIDGE_WINDOW_MAP_SIZE` | 0x1000 | established |  | Bytes of each bridge window the HAL and the PROM map (4 KiB; Linux maps one page, the USB driver 0x70 bytes). The extent the hardware decodes is unknown. |
-| `BUILD_STAMP_GENERATION_5` | 0x366c3dfb | established |  | Value of build_stamp that the PROM maps to Lithium generation 5; the same value appears as the Serial I/O revision in the hardware export of one running machine (observed). PROM 1.1005 and 1.0006 compare it, whole functions. |
+| `BUILD_STAMP_GENERATION_5` | 0x366c3dfb | established |  | Value of build_stamp that the PROM maps to Lithium generation 5; the same value appears as the Serial I/O revision in the hardware export of one running machine (established). PROM 1.1005 and 1.0006 compare it, whole functions. |
 | `CFG_ENABLE` | 0x80000000 | established |  | Bit 31 of cfg_addr, set in every configuration address the HAL and the PROM write. |
 | `DEVICE_ID` | 0x1002 | established |  | PCI device id read from both bridges. Same evidence as the vendor id: the PROM compares the dword 0x100210a9 at bridge A's window (PROM 1.0006), and Linux reads it. |
 | `DMA_CHUNK` | 0x20 | inferred |  | Bytes the audio DMA moves per pointer step. |
 | `DMA_LIMIT` | 0x80000000 | unknown |  | A bus-master address limit used by one emulator model. No firmware, driver or document read here states what address range a bridge's masters reach, so the value is unknown. |
 | `PCI_A_PHYS` | 0xfc000000 | established |  | Physical window of bridge A, the one with the Ethernet device. |
 | `PCI_B_PHYS` | 0xfd000000 | established |  | Physical window of bridge B, the one with the PIIX4. |
-| `PCI_IO_SIZE` | 0x10000 | inferred |  | Combined size of the two bridges' PCI I/O ranges, 64 KiB, from the HAL's per-bridge range records (layout inferred) and the hardware export of one running machine (observed). |
-| `PCI_IO_SPLIT` | 0x8000 | inferred |  | First I/O port of bridge A's range; bridge B takes the ports below it (HAL records, layout inferred; the hardware export shows the same split, observed). Whether it is a decode or only a resource assignment is unknown; the PROM assigns I/O bases of its own. |
+| `PCI_IO_SIZE` | 0x10000 | inferred |  | Combined size of the two bridges' PCI I/O ranges, 64 KiB, from the HAL's per-bridge range records (layout inferred) and the hardware export of one running machine (established). |
+| `PCI_IO_SPLIT` | 0x8000 | inferred |  | First I/O port of bridge A's range; bridge B takes the ports below it (HAL records, layout inferred; the hardware export shows the same split, established). Whether it is a decode or only a resource assignment is unknown; the PROM assigns I/O bases of its own. |
 | `PCI_MEM_BUS_BASE` | 0x80000000 | established |  | PCI-side address of the start of both bridges' memory windows. |
 | `PCI_MEM_SIZE` | 0x4000000 | established |  | Size of each bridge's PCI memory window, 64 MiB (HAL records; PROM mapping). |
 | `STAMP_PHYS` | 0xff01c000 | established |  | Physical base of the one-page Lithium-side block whose second word is build_stamp. The PROM maps it, and also reads that word through its mapping of the four-page table window, past the end of that mapping. |

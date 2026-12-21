@@ -43,7 +43,7 @@ Each slot has three interrupt lines and one status pin (GIO spec p. 4-23). The I
 | `EXTIO_S0_RETRACE` | `0x1000` | slot 0 vertical retrace (GIO line 2) |
 | `EXTIO_SG_IRQ_3` / `_2` / `_1` / `RETRACE` | `0x0800`, `0x0400`, `0x0200`, `0x0100` | the same four for the graphics slot |
 | `EXTIO_GIO_33MHZ` | `0x0080` | GIO clock is 33 MHz |
-| `EXTIO_EISA_BUSERR`, `_MC_BUSERR`, `_HPC3_BUSERR` | `0x40`, `0x20`, `0x10` | bus-error status. On Indy the MC bus-error flag is not read from this register: Linux reads the interrupt controller's error status and shifts it left by 4 to reach the same bit (software expectation). See [how shipped drivers use the error registers](../../devices/mc/README.md#how-shipped-drivers-use-the-error-registers). |
+| `EXTIO_EISA_BUSERR`, `_MC_BUSERR`, `_HPC3_BUSERR` | `0x40`, `0x20`, `0x10` | bus-error status. On Indy the MC bus-error flag is not read from this register: Linux reads the interrupt controller's error status and shifts it left by 4 to reach the same bit (established). See [how shipped drivers use the error registers](../../devices/mc/README.md#how-shipped-drivers-use-the-error-registers). |
 | `EXTIO_S0_STAT_1`, `_S0_STAT_0` | `0x08`, `0x04` | slot 0 status pins |
 | `EXTIO_SG_STAT_1`, `_SG_STAT_0` | `0x02`, `0x01` | graphics slot status pins |
 

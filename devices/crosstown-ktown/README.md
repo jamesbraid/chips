@@ -3,8 +3,8 @@
 What these four names are, which is a protocol, which a board, which a cable, how an XIO link
 changes when it leaves the enclosure, which machines and graphics pipes use them, and what shipped
 software can see of them. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**,
-**unknown**; what shipped software does or expects, read from its code or strings, is a **software expectation**, and a
-single forum post is **reported**. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). A published `hinv` capture is established for the machine it came from. Each fact names its source. IRIX binaries are named by release, file and offset.
+**unknown**; what shipped software does or expects, read from its code or strings, is **established**, and a
+single forum post is **reported**. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). A published `hinv` capture is established for the machine it came from. Each fact names its source. IRIX binaries are named by release, file and offset.
 Shipped IRIX headers and scripts are named as provenance only; nothing is copied from them.
 Manuals are cited by SGI document number and printed page. Public forum captures are cited by
 title or URL.
@@ -123,7 +123,7 @@ with the same KTOWN, and GE16-4 with KTOWN2 part 030-1593. So the Ktown generati
 generation, not the pipe generation: an InfiniteReality3 pipe has been seen behind either
 (**established** for those captures; nothing was read for an InfiniteReality4 pipe on the older board).
 `irsaudit` (below) accepts either part for any pipe. The InfinitePerformance V-brick is not a G-brick: 007-4264-002 p8 says the C-brick connects
-to it directly and that an I-brick port can reach a C-brick, G-brick or V-brick. **Software expectation**
+to it directly and that an I-brick port can reach a C-brick, G-brick or V-brick. **Established**
 that no Ktown2 is mentioned for it; **unknown** whether it uses an XC chip (a V-brick `hinv -vm` or L1 capture that lists its interface board settles it).
 The Hardware Quick-reference Booklet (HMQ-380-C, printed p251) lists the first-generation path from the host as the host midplane, the XIO
 board, the Crosstown cable, the Ktown board, a midplane it calls KCAR and the GE14's XG ASIC (established as printed; that KCAR is the
@@ -162,7 +162,7 @@ Crosstown (**inferred**: no manual or capture read ties them to a KTOWN).
 | 030-1593-001 (rev H seen) | `KTOWN2` | G-brick Ktown2 board | established: two captures; the prefix is in `irsaudit` 6.5.30 offset `0x188968`. The 6.5 base `irsaudit` does not carry it |
 | 030-1264-001 (rev C seen) | `XBOX_EXT` | Origin 200 motherboard's Crosstown (extension) board for a GIGAchannel cabinet | established: two captures. A public part list calls it "XBOX extension board, Gigachannel". The prefix is in the IP27 PROM (6.5.30 and 6.5 base) and a shipped header |
 | 030-1252-001 (rev F seen) | `XBOX_DUALXTOWN` | the cabinet's XIO interface board (Bridge, four PCI openings, XIO A and XIO B connectors) | established: captures; part list "XBOX XTALK interface". Meaning of "DUAL": inferred (two Crosstown connectors; the cabinet photographs label XIO A and XIO B) |
-| 030-1250 | not seen | the Origin 200 expansion cabinet's bridge board (030-1251 is its midplane, 030-1252 its Xtown board) | software expectation as a PROM prefix, with the same board type as 030-1252. Role: the shipped IP27 header groups the three as the cabinet's bridge, midplane and Xtown parts; "backplane" in the community part list is not confirmed |
+| 030-1250 | not seen | the Origin 200 expansion cabinet's bridge board (030-1251 is its midplane, 030-1252 its Xtown board) | established as a PROM prefix, with the same board type as 030-1252. Role: the shipped IP27 header groups the three as the cabinet's bridge, midplane and Xtown parts; "backplane" in the community part list is not confirmed |
 | 030-0846-001, 030-1280-001 | not seen | host-side XTOWN: "PCA O2K Crosstown (Xtown) Adapter" (Origin 2000) and "PCA O2K Crosstown B (Xtown) Adapter" (Onyx2) | established: Illustrated Parts Catalog HMM-408-B (December 1999), XIO Options page, printed p35, lists both in its XIO Options table. Neither number appears in any shipped binary or manual read, and no capture shows a host-side XTOWN record |
 | 030-1213-003, 030-1221-003 | not seen | Xtown to VME 9U and Xtown to VME 6U adapters | established: HMM-408-B printed p36 lists "PCA Crosstown to VME I/F VME 9U" as 030-1213-003 and "VME 6U" as 030-1221-003 (Origin 2000); the XIO-to-VME option install guide 108-0177-001 lists the 6U board as 030-1221-xxx and the 9U board as 030-1213-xxx. The IP27 kernel's VME bridge data carries the prefixes `030-1213-` and `030-1221-` next to its "PCI Bridge on XIO-VME board is downrev" message (strings found by byte search; the code that uses them was not read), and the IRIX board name `VME_XTOWN_9U` (below) fits the 9U role |
 | 030-1566-002 | not seen | "X brick, Xtown" | third-party part list only: **unknown**. HMM-408-B is an Origin 2000 and Onyx2 catalogue and does not list it. Settling test: an Origin 3000 parts catalogue or a one-wire capture from an X-brick Xtown board; a byte search of the held PROM images and the IP27 and IP30 kernels finds it nowhere |
@@ -176,7 +176,7 @@ transcription and nothing in it is graded above inferred without a second source
 
 ### Widget identity and where the pipe appears
 
-- **Software expectation.** The graphics pipe, not the converter, is the widget. IRIX registers its pipe
+- **Established.** The graphics pipe, not the converter, is the widget. IRIX registers its pipe
   driver for the Crosstalk widget with part 0xc102 and manufacturer 0x2aa (the XG widget on the
   geometry board; `kona.a` `kona_init`, 6.5.30). OpenBSD's table names the same identity `KONA 0xc102`.
   Neither the Crosstown XTOWN board nor Ktown2 has a widget part of its own in any shipped source or table read.
@@ -193,7 +193,7 @@ transcription and nothing in it is graded above inferred without a second source
 
 ### The one-wire (NIC) identity records
 
-- **Software expectation** (disassembly, 6.5.30 `kona.a` member `kona_edtinit_hip2.o`; the IP35 archive's copy
+- **Established** (disassembly, 6.5.30 `kona.a` member `kona_edtinit_hip2.o`; the IP35 archive's copy
   carries the same string). The pipe's identity text (built by `nic_xg_vertex_info` from the XG
   one-wire port at widget offset `0x9c`) is a run of records with `Name:`, `Part:`, `Serial:`, `Group:`,
   `Revision:`, `Capability:`, `Variety:` and `Laser:` fields. The parser, `kona_extract_nic_info`
@@ -204,8 +204,8 @@ transcription and nothing in it is graded above inferred without a second source
 - **Inferred:** the first argument is the pipe's board state, so the Ktown record is kept next to the geometry-board record.
   Nothing in `kona.a` reads the Ktown slot back by that displacement, other than one save-and-restore around the board-structure ioctl (see the unknowns table).
   `gfxinit` (which `gfxinfo` is a link to, 6.5.30 `usr/gfx`) carries a bare `KT` string at `0x27d18`, in a run of pipe board labels (`RM0`..`RM3`, `TM0`..`TM3`, `BP`, `DG`, `DGOPT`).
-  **Software expectation** that the label exists and that its `kona_info` routine only prints the Ktown record under it (disassembly; see the unknowns table). No code that steers behaviour from the record was found.
-- **Software expectation** (IP35 PROM, [Kona widget discovery](../../software/firmware/ip35/prom-kona-widget-discovery.md)): the PROM reads the pipe's identity text through the widget's one-wire port at `+0x98`, where the kernel uses `+0x9c`. That both offsets reach one chain is **inferred**; a read of both on a real pipe settles it.
+  **Established** that the label exists and that its `kona_info` routine only prints the Ktown record under it (disassembly; see the unknowns table). No code that steers behaviour from the record was found.
+- **Established** (IP35 PROM, [Kona widget discovery](../../software/firmware/ip35/prom-kona-widget-discovery.md)): the PROM reads the pipe's identity text through the widget's one-wire port at `+0x98`, where the kernel uses `+0x9c`. That both offsets reach one chain is **inferred**; a read of both on a real pipe settles it.
 - **Established** (`hinv`, `configmon`, `icrash`, 6.5.30): the `KTOWN` string is in `configmon`
   (`0xa3c80`) and `icrash` (`0x1cf8d8`) and in the `kona` archive (`0x52230`), but not in `hinv`.
   `hinv` holds only the lower-case `xbox_dualxtown` name and a generic board line format (name, barcode,
@@ -215,12 +215,12 @@ transcription and nothing in it is graded above inferred without a second source
   `KTOWN` record per pipe location and prints it among the pipe's boards. It builds the location
   from the same two path shapes the captures show (`/hw/module/N/slot/ioK` on Onyx2; the brick type, `Ibrick`,
   `IXbrick`, `Xbrick` or `Nbrick`, with an `xtalk/<port>` part on Origin 3000). It does not refuse on a missing Ktown.
-- **Software expectation** (`irsaudit`, a shipped InfiniteReality audit program, 6.5 base `0x173da0`-`0x173df0`;
+- **Established** (`irsaudit`, a shipped InfiniteReality audit program, 6.5 base `0x173da0`-`0x173df0`;
   6.5.30 `0x188958`-`0x18a1b8`): it checks the board's one-wire record. The message
   "NIC part number field must be 030-1067-XXX (KTOWN) or 030-1593-XXX (KTOWN2)" lists the two
   acceptable part families; further messages report the record "not programmed correctly" and print
   family, serial, part and name. The 6.5 base program has the name and "not programmed correctly"
-  messages but no part-number check string; the two-family check is in 6.5.30. In 6.5.30 the part check compares the first nine characters of the part against each of the two prefixes, and the record loop in `TEST_nicprobe` compares the first five characters of the name against `KTOWN`, so `KTOWN2` passes both (software expectation, disassembly).
+  messages but no part-number check string; the two-family check is in 6.5.30. In 6.5.30 the part check compares the first nine characters of the part against each of the two prefixes, and the record loop in `TEST_nicprobe` compares the first five characters of the name against `KTOWN`, so `KTOWN2` passes both (established, disassembly).
 - **Inferred:** the Ktown board holds its own one-wire identity memory and shares the pipe's
   one-wire chain with the geometry board. Basis: records appear under the pipe's own `Location`
   line in every capture, and the parser handles both in one pass. **Unknown:** the chain order
@@ -228,29 +228,29 @@ transcription and nothing in it is graded above inferred without a second source
 
 ### PROM classification of the Origin 200 Crosstown board
 
-**Software expectation** (disassembly, IP27 PROM 6.156 from the 6.5.30 media; the same strings are in the 6.5
+**Established** (disassembly, IP27 PROM 6.156 from the 6.5.30 media; the same strings are in the 6.5
 base PROM 6.11). The routine at image address `0x1fc41538` (payload mapped at `0x1fc00000`, after
 the 4 KB container header) parses a board's identity text record by record and compares each record's
 part number against a list of nine-character prefixes. A match sets a board type and a later match overwrites an earlier one:
 
 | Prefix | Board type returned | Meaning | Grade |
 |---|---|---|---|
-| 030-1250-, 030-1252- | `0x26` | PCI expansion cabinet board | software expectation |
-| 030-0734-, 030-1124-, 030-1025-, 030-1244-, 030-1291-, 030-1308-, 030-1389- | `0x21` | base I/O | software expectation |
-| 030-1264- | `0x21` | base I/O | software expectation |
-| 030-0872-, 030-1243-, 030-1281- | `0x22` | SCSI | software expectation |
-| 030-0873- | `0x23` | Ethernet | software expectation |
-| 030-0927- | `0x29` | Fibre Channel | software expectation |
-| 030-1062- | `0x26` | PCI shoebox | software expectation |
-| 030-9999- | `0x2a` | the LINC type (Linux `KLTYPE_LINC`) | software expectation |
-| 030-0956- | `0x27` | Linux `KLTYPE_VME` | software expectation |
-| 030-0880- | no type returned | sets bit 7 of a flag byte through the caller's pointer; the use of the flag was not traced | software expectation |
+| 030-1250-, 030-1252- | `0x26` | PCI expansion cabinet board | established |
+| 030-0734-, 030-1124-, 030-1025-, 030-1244-, 030-1291-, 030-1308-, 030-1389- | `0x21` | base I/O | established |
+| 030-1264- | `0x21` | base I/O | established |
+| 030-0872-, 030-1243-, 030-1281- | `0x22` | SCSI | established |
+| 030-0873- | `0x23` | Ethernet | established |
+| 030-0927- | `0x29` | Fibre Channel | established |
+| 030-1062- | `0x26` | PCI shoebox | established |
+| 030-9999- | `0x2a` | the LINC type (Linux `KLTYPE_LINC`) | established |
+| 030-0956- | `0x27` | Linux `KLTYPE_VME` | established |
+| 030-0880- | no type returned | sets bit 7 of a flag byte through the caller's pointer; the use of the flag was not traced | established |
 
 030-1250 and 030-1252 are two prefixes for one board type: both reach the same assignment (`0x26`), so the PROM does not tell the cabinet's bridge board (030-1250) from its XIO interface board (030-1252); the roles in the part table come from the captures and the shipped header, not from the PROM.
 
 The type values and names are the public Linux board types (`asm/sn/klconfig.h`: `KLTYPE_BASEIO` is
 `0x21`, `KLTYPE_HAROLD` is `0x26`, `KLCLASS_IO` is `0x20`). The 030-1264 row is the Crosstown fact:
-**software expectation** that the PROM folds the Origin 200's Crosstown board into the base I/O board type, not a
+**established** that the PROM folds the Origin 200's Crosstown board into the base I/O board type, not a
 separate one, and that in the captures its record (`XBOX_EXT`) arrives on the same hardware-graph
 vertex as the `IP29` motherboard record (both under `io1/MotherBoard`). **Inferred:** that the
 Crosstown board's identity memory shares the motherboard Bridge's one-wire chain.
@@ -261,7 +261,7 @@ The routine has a compare of its own for 030-1264 that assigns `0x21`, the same 
 - **Established.** `hinv` carries the lower-case hardware-graph name `xbox_dualxtown` (6.5.30
   offset `0xc140`); a capture shows the slot vertex named after the board record lowered
   (`/hw/module/1/slot/io7/xbox_dualxtown`).
-- **Software expectation.** `configmon` (offsets `0x96ab8`, `0x96b58`) and `icrash` (offsets `0x19bd70`,
+- **Established.** `configmon` (offsets `0x96ab8`, `0x96b58`) and `icrash` (offsets `0x19bd70`,
   `0x19be10`) carry a `vme_xtown_9u` / `VME_XTOWN_9U` pair in the same lower/upper-case table as
   `xtalk_pci`, `quad_atm`, `fibre_channel`, `hippi_serial`. The name reads as a 9U VME chassis
   behind an Xtown link. **Inferred**: the meaning. **Unknown:** the board's hardware identity records; the only supporting
@@ -269,7 +269,7 @@ The routine has a compare of its own for 030-1264 that assigns `0x21`, the same 
 
 ### Kernel and PROM have no Crosstown-specific path
 
-**Software expectation** by string search over the whole 6.5.30 media tree (case variants of `xtown`, `crosstown`,
+**Established** by string search over the whole 6.5.30 media tree (case variants of `xtown`, `crosstown`,
 `KTOWN`): in the IP27 and IP35 kernel directories only `kona.a` matches. The two PROMs carry only the
 part-number prefixes above. **Inferred** from that absence: no shipped binary has a Crosstown or Xtown
 state machine, a link-training routine or an XC register name (strings are not the code; the
@@ -280,14 +280,14 @@ kernel's widget probe and the PROM's link bring-up were not traced for this page
 - **Inferred** (from absence): no register of an XC chip, of the XTOWN board, of KTOWN or of Ktown2 is named in a
   manual, header or binary read. Every register that software reaches over the link belongs to the widget
   behind it.
-- **Software expectation, on the far end (not on the conversion board):** the pipe's XG widget holds the link
+- **Established, on the far end (not on the conversion board):** the pipe's XG widget holds the link
   statistics that the InfiniteReality diagnostics read. `irsaudit` (6.5.30 `0x1b50f0`) prints
   "XTalk LLP Statistics" with the operating LLP size ("8-bit" or "16-bit") and the sequence-number and
   check-bit error counts, and its strings show a clear-and-check test of the transmit, receive and
   retry counters. The register offsets (status word at `0x0c`, control word at `0x24`, error log at
   `0xa4`) come from the diagnostic register table transcribed in the graphics RE repository for the pipe;
   they were not re-read here. These report the cable link as the pipe sees it.
-- **Software expectation:** the XTOWN or KTOWN identity memory is the only per-board state read by a driver (the one-wire records above).
+- **Established:** the XTOWN or KTOWN identity memory is the only per-board state read by a driver (the one-wire records above).
 - **Unknown:** whether the XC chip has any software-visible state (a lock status, an error latch, a
   loopback bit). Nothing shipped reads one. The test is below.
 
@@ -301,7 +301,7 @@ kernel's widget probe and the PROM's link bring-up were not traced for this page
 | Does the XC chip have a control or status register? | If yes it is a device with state; if no, the converters are passive. | Compare a Crossbow port and widget register dump of a rack slot holding an XTOWN with the cable attached, against a slot holding an ordinary XIO board; a register that differs is XC state. Without hardware, a PROM or kernel store aimed at an XTOWN slot's address space that no listed widget owns. Not settled: only strings were searched and the kernel's widget probe was not traced. The route is a trace of the IP27 or IP35 kernel's widget probe and the Crossbow port table for a slot that holds an XTOWN. |
 | What the P-brick and X-brick host interface card does to the Xtown2 link, and whether the brick-side converter is an XC chip or the Xbridge itself | Whether a second-generation converter has state of its own. 007-4311-002 names XC chips; 007-4240-002 p248 calls the Xbridge the "crosstown ASIC". | An X-brick or P-brick `hinv -vm` listing with the host interface card shown as a board, or an L1 `version`/`ioport` capture that names it. The IX-brick's Xtown2 ports are on PIC ASICs (007-4377-001 p67), so a converter that is the brick's own port logic is at least possible there. |
 | How the 800 MB/s or 1.2 GB/s speed is selected | Which register or L1 setting changes the Xtown2 rate. | The L1 `ioport <speed>` command (007-4240-002 p248) writes it. Routes tried: the held IP35 PROM image has no string for the setting, and no C-brick or I-brick L1 firmware image is held (the other firmware image held, `mmscfw.bin`, carries no `ioport` text). A trace of an L1 firmware image's handler, or the Xbridge port speed bits after the command, would settle it. |
-| Whether any consumer of the stored Ktown record exists beyond the print path | Whether any program depends on it. | Only the IP27 6.5.30 kernel, `gfxinit` and `gfxinfo` were searched: in the kernel the pipe driver touches the Ktown slot (displacement `0x788`) once, in the ioctl that copies in a replacement board structure of 1912 bytes, which saves the 76-byte Ktown slot and the 76-byte geometry-board slot to the stack first and writes them back afterwards (**software expectation**, disassembly; the purpose is inferred). The one user-level consumer, `gfxinit`'s `kona_info` routine, passes the record (offset `0x6bc` of the user-space board structure, not the kernel displacement) with the label `KT` to `nic_report` under two local conditions that were not decoded; `nic_report` loads the first flag word (bits 0 and 1) and bytes 4 to 11 and prints them (software expectation). No field steers behaviour. What would settle the rest: the IP35 kernel image, which is not held, and the two conditions in `kona_info`. |
+| Whether any consumer of the stored Ktown record exists beyond the print path | Whether any program depends on it. | Only the IP27 6.5.30 kernel, `gfxinit` and `gfxinfo` were searched: in the kernel the pipe driver touches the Ktown slot (displacement `0x788`) once, in the ioctl that copies in a replacement board structure of 1912 bytes, which saves the 76-byte Ktown slot and the 76-byte geometry-board slot to the stack first and writes them back afterwards (**established**, disassembly; the purpose is inferred). The one user-level consumer, `gfxinit`'s `kona_info` routine, passes the record (offset `0x6bc` of the user-space board structure, not the kernel displacement) with the label `KT` to `nic_report` under two local conditions that were not decoded; `nic_report` loads the first flag word (bits 0 and 1) and bytes 4 to 11 and prints them (established). No field steers behaviour. What would settle the rest: the IP35 kernel image, which is not held, and the two conditions in `kona_info`. |
 | Whether `KTOWN` and `KTOWN2` differ in anything the 6.5.30 `irsaudit` program does | Whether a generation check exists. | The record check compares five characters, so both pass (below). The program's board-name classifier does a whole-string compare with `KTOWN` and asserts on any name it does not know, `KTOWN2` included; the one call traced, in the record loop, passes it the literal `KTOWN`, so the record's own name is not tested there. The two other callers were not traced for the name they pass. A trace of those two would settle whether a `KTOWN2` name can reach the classifier. |
 | Whether a direct Origin 200 to pipe link works | Topology of the unsupported Origin 200 graphics build. | A capture of an Origin 200 with a single module and a pipe cabled from the Crosstown board. The only report (one forum post) says the base I/O feed passes through the cabinet's Crossbow, so it does not work. |
 | What the letters K and X stand for | Naming only. | A document that expands them. None read does. |

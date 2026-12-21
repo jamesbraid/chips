@@ -8,7 +8,7 @@ public_from = ["census:", "public Linux SN0 Hub network interface header", "ship
 # layouts here come from the public header's masks and shifts; the offsets the census lacks come
 # from the same header. The header states no access type and no reset value for any register. Where
 # the IRIX register table states them the register is graded established and carries the table's
-# reset (software expectation, not a hardware read); the rest keep an assumed access graded inferred.
+# reset (established, not a hardware read); the rest keep an assumed access graded inferred.
 # The header says every register in it is subject to change until tapeout.
 
 [enums.ni_node_mode]

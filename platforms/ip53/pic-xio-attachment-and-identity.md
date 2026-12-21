@@ -1,6 +1,6 @@
 # How the Origin 350's PIC attaches to the Bedrock and the XIO fabric, and which identities software sees
 
-In an Origin 350 compute module the published block diagram draws one PIC on a 2.4 GB/s link to the Bedrock, two PCI buses of two slots below it, and an Xtown2 channel to the other module's PIC; software sees the PIC as two bridge heads, `0xd102` and `0xd112`, 0x800000 apart in one widget, and the public sources do not say where the crossbar identity `0xd100` sits. Grades follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
+In an Origin 350 compute module the published block diagram draws one PIC on a 2.4 GB/s link to the Bedrock, two PCI buses of two slots below it, and an Xtown2 channel to the other module's PIC; software sees the PIC as two bridge heads, `0xd102` and `0xd112`, 0x800000 apart in one widget, and the public sources do not say where the crossbar identity `0xd100` sits. Grades follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
 
 ## What the product guide draws (established as drawn)
 
@@ -32,7 +32,7 @@ Chip-level pages for the same machines: [PIC](../../devices/pic/README.md), [PXB
 | Crossbar predicate | `IS_PIC_XBOW` tests part `0xd100` and the crossbar manufacturer | Linux `xbow.h` lines 295 to 296 |
 | Status source-ID field, bits 9:6 | marked "Xbridge only" | Linux `xbow.h` line 253 |
 
-The 2009 OpenBSD dmesg of a real Origin 350 (part 5 of the OpenBSD on SGI series) names the widget-zero part "Bedrock" (`0xc110`). That agrees with the Bedrock's own part in IP53 captures (see [the Bedrock network interface page](../../devices/bedrock_ni/README.md)), and conflicts with the PXBOW `0xd100` above and with the set of parts the PROM accepts at widget zero (part 0, `0xd000` and `0xd100`; see [the PIC census page](../../devices/pic/facts-outside-census.md)). Observed for the printed text; which identity widget zero shows on the PIC-side crossbar is unknown, and would be settled by reading widget zero's identity register on a real Origin 350.
+The 2009 OpenBSD dmesg of a real Origin 350 (part 5 of the OpenBSD on SGI series) names the widget-zero part "Bedrock" (`0xc110`). That agrees with the Bedrock's own part in IP53 captures (see [the Bedrock network interface page](../../devices/bedrock_ni/README.md)), and conflicts with the PXBOW `0xd100` above and with the set of parts the PROM accepts at widget zero (part 0, `0xd000` and `0xd100`; see [the PIC census page](../../devices/pic/facts-outside-census.md)). Established for the printed text; which identity widget zero shows on the PIC-side crossbar is unknown, and would be settled by reading widget zero's identity register on a real Origin 350.
 
 Nothing here is a statement about silicon: the headers and tables are driver classifications. The OpenBSD header's
 "two widget headers" is one chip with two register sets, not two independently enumerated XIO widget numbers. The public

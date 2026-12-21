@@ -1,7 +1,7 @@
 """generated from devices/dp83843/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 a6f3d43214672876d57f33793a3a7582aaf024392400b739430b75a18c04c311
+input sha256 2287be8d3503997f839c53e8cd213934c1b3397ec1fcfdc13842f47acda00388
 National DP83843 PHYTER 10/100 Mb/s transceiver, MII registers (Origin 300 IO-8)"""
 
 UNIT = 'dp83843'

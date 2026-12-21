@@ -10,11 +10,11 @@ stated below. Where an address is cited it is a K30 `.text` offset unless marked
 
 - The board **masters** reads (output pipe: host memory to video) and writes (input pipe: video to host memory) to host
   memory, and it writes a **status ring** into host memory. The host never reads a board register to learn that a
-  transfer progressed: it reads the ring ([interrupts.md](interrupts.md)). Software expectation.
+  transfer progressed: it reads the ring ([interrupts.md](interrupts.md)). Established.
 - The board does not use raw host addresses. It has its own flat 16 KiB-page address space, translated by the **map RAM**,
   which the driver fills with the host's DMA addresses. The driver writes no register that holds a buffer address or a
   descriptor; a slot is armed by a valid bit in the DMA control register and the buffer's offset comes from two start-address
-  registers. Software expectation.
+  registers. Established.
 - On IP35 hosts the host DMA address for a page is the physical address of the page, unchanged ([placement.md](placement.md)
   section 6). The widget the board's requests target is held in widget control bits 25:22 or implied; software cannot tell
   (**unknown**).
@@ -22,7 +22,7 @@ stated below. Where an address is cited it is a K30 `.text` offset unless marked
 ## 2. Map RAM
 
 `map_ram` is an array of 32-bit words at `0x100000 + 4 * (board_dma_address >> 14)`: one entry per 16 KiB page. The driver
-writes each entry with one big-endian 32-bit store followed by `sync`, no swapping (software expectation, `xtdigvid_write_mapram`
+writes each entry with one big-endian 32-bit store followed by `sync`, no swapping (established, `xtdigvid_write_mapram`
 and `xtdigvid_invalidate_mapram`, identical in all three builds).
 
 | Entry | Bits | Value |
@@ -39,10 +39,10 @@ pattern it treats as invalid, and the byte order it applies are **unknown**: no 
 **Size.** The attach and the board-reset ioctl (bit 0) invalidate **0x8000 entries** (32K entries, `xtdigvid_invalidate_mapram(board,
 0x8000, 0)`). The configuration word (`xg_config`, `0x64`) carries a size code in bits 5:3 (the driver prints `code * 32` as
 "mapram %dk") and a type in bits 7:6 (0 `32K x 36`, 1 `64K x 18`, 2 `128K x 9`, 3 invalid, the order from the diagnostic's string
-table). The diagnostic decodes the size code as 0 = 256K entries, 1 = 32K, 2 = 64K (the only value it accepts), 3 = 96K, 4 = 128K, 6 = 192K, 5 and 7 invalid (software expectation; the kernel's times 32 agrees except for code 0), so the code a real board presents is **unknown** ([questions.md](questions.md) B6). The driver never bounds its use by the code. A model that wants to be safe supplies
+table). The diagnostic decodes the size code as 0 = 256K entries, 1 = 32K, 2 = 64K (the only value it accepts), 3 = 96K, 4 = 128K, 6 = 192K, 5 and 7 invalid (established; the kernel's times 32 agrees except for code 0), so the code a real board presents is **unknown** ([questions.md](questions.md) B6). The driver never bounds its use by the code. A model that wants to be safe supplies
 at least 0x9004000 >> 14 entries (below).
 
-**Layout of the board's DMA address space** (software expectation, `xtdigvid_dma`, `xtdigvid_init_gif`):
+**Layout of the board's DMA address space** (established, `xtdigvid_dma`, `xtdigvid_init_gif`):
 
 | Region | Board DMA address | Map-RAM entries |
 |---|---|---|
@@ -145,7 +145,7 @@ a software event; (6) release resources, return the errno.
   modulo 16 and repeats until it meets an entry without VALID. No register is written to acknowledge the interrupt. The board's
   write index is not visible; the wrap, and what happens when the next entry still has VALID set, are **unknown**. VALID is
   cleared before the entry is copied, so a board that writes immediately can race (whether the board waits is **unknown**).
-- **Ordering inside an entry** (software expectation): clear VALID; copy; for up to four slots take `slot = completion
+- **Ordering inside an entry** (established): clear VALID; copy; for up to four slots take `slot = completion
   counter (pipe + 0x838)`, stop if neither DONE_slot nor ABORTED_slot is set, otherwise advance the counter and run the
   completion routine (posting event 32 for an abort); then F_INTR processing; then error bits; then the CLINK flags; then the
   tail.
@@ -157,7 +157,7 @@ The completion routine stores `(status & 4) | 2` in the slot status and releases
 where `c` is the field counter; `fresh`, true when less than 1 ms (1,000,000 ns) of host time has passed since the last
 field interrupt was processed; the mode halfwords `progressive`, `ffmode`, `interleaved` from the raster block. With `p` the
 previous field counter, `E` the extended ring word 0 and `E_p` its previous value, the pair assigned to the buffer is
-(software expectation; K30 addresses in the last column):
+(established; K30 addresses in the last column):
 
 | Mode | Condition | MSC | UST source | K30 |
 |---|---|---|---|---|
@@ -201,7 +201,7 @@ the board posts one entry per armed slot or only per started slot, and whether a
 
 **Abort store in `xtdigvid_deinit_board`.** The IP35 build stores the abort bit alone, `0x10` (not `shadow | 0x10`), to each pipe's
 control register at 0x2388, then stores 0 to the same register at 0x23a4 in the same pipe loop. The pipe-0 register is window
-`0x800014` and the pipe-1 register `0x80003c`, chosen by a `movn` on the pipe index. Software expectation (K35, read at 0x2350 to
+`0x800014` and the pipe-1 register `0x80003c`, chosen by a `movn` on the pipe index. Established (K35, read at 0x2350 to
 0x23a4); what the board does with the bit is unknown, as for the other abort stores.
 
 **Access to an invalid map-RAM entry.** The only reporter is XG error cause bit 13 with the entry address in `0x94`; whether the

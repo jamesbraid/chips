@@ -134,7 +134,7 @@ Checked and matching:
 
 Open:
 
-- The BAU descriptor's header is at bytes 0x20 to 0x2f and its payload at 0x30 to 0x3f. This is a software expectation from the driver's struct order ([uv_bau](../../devices/uv_bau/README.md#message-formats)). The driver's comments say the reverse; the hub side is unconfirmed.
+- The BAU descriptor's header is at bytes 0x20 to 0x2f and its payload at 0x30 to 0x3f. This is established from the driver's struct order ([uv_bau](../../devices/uv_bau/README.md#message-formats)). The driver's comments say the reverse; the hub side is unconfirmed.
 - The BAU register file lacks the UV1 header, the payload words and the queue entry. These are fully defined in `uv_bau.h` and could be added.
 - The GRU driver's ia64 branch hard-codes a window base marked as a placeholder; this page does not mention it.
 

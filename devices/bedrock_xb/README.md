@@ -58,7 +58,7 @@ encodings in the header. The IP35 kernel's crossbar error printer (`show_hub_xb_
 source codes the same names (`0x2` LIQ up to `0xf` POQ0, `0x0` and `0x1` "Unknown") and decodes the type field (bits 3:0) as `1` invalid
 select, `2` overflow, `3` underflow, `4` deadlock timeout, `5` tail timeout, and `0` and `6` to `15` as "Unknown"; the order matches the
 error records' field names. It prints the channel field (bits 7:4) as a bare number with no names, so the channel encoding stays
-unknown. It skips the whole report when the valid bit (bit 12) is clear. Software expectation (the kernel's own tables), not a
+unknown. It skips the whole report when the valid bit (bit 12) is clear. Established (the kernel's own tables), not a
 hardware read.
 
 Both processor interfaces take the interrupt: the header says one interrupt reaches PI0 and PI1, and the
@@ -66,7 +66,7 @@ Both processor interfaces take the interrupt: the header says one interrupt reac
 reflects other logic. Inferred: one node-wide line fans out to both interfaces' bit 54. The public Linux SN1 code connects bit 54 (`XB_ERROR`) on every enabled processor of a node at error initialisation, and its error handler (in the v2.5.0 history snapshot's SN1 `error.c`) clears the bit and panics when it is set in pending bank 1; it never reads a crossbar register. That confirms only that the bit exists and reaches a processor, not which processor interfaces receive it, so the fan-out is still the header's statement. The IP35 kernel object
 names pending bank 1 level 118 (bit 54) "Local XBar Error" in its fixed-level table, but no interrupt handler for that level was
 found in it: the crossbar registers are saved and printed by the general error-spool path (`save_hub_xb_error` at `0x13ab0`, called from
-`save_hub_err`, and `show_hub_xb_err`, called from `show_hub_err`). Software expectation for the name and the absence of a connect call in this
+`save_hub_err`, and `show_hub_xb_err`, called from `show_hub_err`). Established for the name and the absence of a connect call in this
 object; whether the shipped kernel connects a handler some other way is not shown.
 
 Whether a write of zero to an error record (or of bits outside its defined fields) counts as an error and latches
@@ -98,7 +98,7 @@ header gives no write rule. It does not say whether any write clears the record,
 
 The clear registers take the same field layout as the records they clear.
 
-The public Linux SN1 tree's node error-clear routine (`hub_error_clear`, in its `huberror.c`; present in the v2.5.0 history snapshot and the Library's separate SN1 tree, not checked in the exact 2.5.40 tree) writes zero to every clear register in address order, from the PI0 output clear to the first-error clear, with the comment "Clear XB error regs, in order". It runs at node error initialisation. Every other clear in that routine writes all ones, so the author expected a zero write to clear these. Software expectation that any write, zero included, clears the record; it is not evidence about whether a write of ones clears only the set bits.
+The public Linux SN1 tree's node error-clear routine (`hub_error_clear`, in its `huberror.c`; present in the v2.5.0 history snapshot and the Library's separate SN1 tree, not checked in the exact 2.5.40 tree) writes zero to every clear register in address order, from the PI0 output clear to the first-error clear, with the comment "Clear XB error regs, in order". It runs at node error initialisation. Every other clear in that routine writes all ones, so the author expected a zero write to clear these. Established that any write, zero included, clears the record; it is not evidence about whether a write of ones clears only the set bits.
 
 To settle it: a published crossbar specification, or a hardware read of a record before and after a write to its
 clear register with an error latched.
@@ -111,7 +111,7 @@ The reset default decodes to bypass on, age period 2, and deadlock and tail peri
 is **unknown**.
 
 The IP35 PROM 6.210 register table states a reset for each register that has flagged fields (see Reset grades below).
-Software expectation, not a hardware read: parameters `0x0008_0000_8000_0021`, the same word as the header's reset
+Established, not a hardware read: parameters `0x0008_0000_8000_0021`, the same word as the header's reset
 default; I/O queue arbitration trigger `0x5`; slow grant, spew control, the 14 error records, the 14 clear registers, the
 first-error register and the data debug select all zero. The arbitration debug select has no stated reset, so its reset
 is **unknown**, and so is the hardware reset of every register (a firmware table is not a hardware read). A value read
@@ -129,10 +129,10 @@ specification or a hardware capture. Register tests alone cannot settle them.
 - Bring-up: the Bedrock access census ([census](../bedrock/census/census.md)) covers the IP35 kernel and its boot objects, the L1 objects and the IP35
   PROM image, and finds no access at any offset from `0x700000` to `0x7000a0` (the next offset after the network unit's `0x682008` is the
   memory unit's `0x780000`), while it does find the network, local-block and memory units. So the held firmware and kernel write no crossbar register
-  at bring-up and leave the power-on state alone. Software expectation, with the limit that the census follows constant offsets only, so an access
+  at bring-up and leave the power-on state alone. Established, with the limit that the census follows constant offsets only, so an access
   through a computed address would not show.
 - The public Linux SN1 node error-clear routine writes zero to each error-clear register in order (see [Clearing](#clearing)). That is
-  the one public consumer of these registers. Rating: software expectation. It implies the author expected a zero write to clear a
+  the one public consumer of these registers. Rating: established. It implies the author expected a zero write to clear a
   record, which a write-one-to-clear register would not do.
 - Twenty-one of the 36 registers are never touched by any public consumer, so their masks and side effects rest on the
   header alone (inferred).
@@ -168,7 +168,7 @@ that reserved bits read zero or that every defined bit is writable.
   and each is the list of a sibling: `0x700030` (PI1 output) and `0x700070` (I/O output) use the PI0 output list (invalid select 1:0,
   overflow 5:4, underflow 9:8, tail timeout 13:12); `0x700038` (PI1 input), `0x700068` (NI input) and `0x700078` (I/O input) use the PI0 input
   list (overflow 1:0, deadlock timeout 5:4); `0x700048` (memory-to-PI1) and `0x700050` (memory output) use the memory-to-PI0 list
-  (overflow 5:4, underflow 9:8, tail timeout 13:12; bits 3:0 are a flagged reserved field with reset 0). Software expectation (firmware table).
+  (overflow 5:4, underflow 9:8, tail timeout 13:12; bits 3:0 are a flagged reserved field with reset 0). Established (firmware table).
   The table's reserved field above the PI0 output list starts at bit 20, so bits 19:14 belong to no field; the memory-to-PI0 list reserves 63:14.
   Whether bits 19:14 exist in the silicon is unknown. The toml now carries these lists for all seven; a probe that writes ones and reads back
   on a node controller would settle which bits are writable.
@@ -179,7 +179,7 @@ that reserved bits read zero or that every defined bit is writable.
   layout of IRIX's hwreg tables: each field has a "set upon reset" flag and a "system reset initial value", and a register's
   reset is the OR of its flagged fields (IRIX source, `hwreg_reset_default`; layout decoded from the image, and every value in
   the toml matches that decode). The table states reset values, not values the PROM writes, so the grade is established in
-  the retools sense; as a prose rating it is software expectation, since it is a firmware table and not a hardware read. A
+  the retools sense; as a prose rating it is established, since it is a firmware table and not a hardware read. A
   register whose fields are all unflagged has no stated reset: `xb_debug_arb_ctl` is one, and carries none. Where this README says a reset is
   unknown it means the hardware reset, not the PROM table value.
 

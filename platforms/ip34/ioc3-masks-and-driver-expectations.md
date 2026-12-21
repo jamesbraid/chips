@@ -43,7 +43,7 @@ IOC3 is on [the chip page](../../devices/ioc3/README.md).
   `0x664`), connects it and records the interrupt's CPU (`0x674` to `0x6a8`). **Inferred:** line argument 2 is the second PCI
   interrupt pin, from the routine name. Which board trace carries it is **unknown** (see below).
 
-## 2. What OpenBSD assumes (software expectation, not a measurement)
+## 2. What OpenBSD assumes (established, not a measurement)
 
 - **Function sets by IP35 subtype** (`ioc.c`, the IP35 case): Origin 300 gets serial A and B, parallel, RTC and Ethernet and no
   keyboard ("Origin 300 onboard IOC3 do not have PS/2 ports", its own comment); the C-brick subtype (its comment: the Origin 3000

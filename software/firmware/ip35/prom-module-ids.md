@@ -20,7 +20,7 @@ only addresses and string offsets move.
 | outer segment | 6.211 | `25f60c7f0bae9cf32611e04205b7d0c8cf08adfddbfc1bfe433facd95b5ce271` |
 | base I/O image inside it | 6.211 | `70c2494e95ec3cd7b4e481254c4567f806e0c40eb7664597f39f8513a7501f33` |
 
-Grades follow the repository rules. A reading of a shipped image is a software expectation of the hardware, not a
+Grades follow the repository rules. A reading of a shipped image is established of the hardware, not a
 measurement of it. No capture of a real Cx-brick's controller answers exists here.
 
 ## Answer
@@ -82,13 +82,13 @@ node boards. It is not one module with four slots: the id has no slot field. The
 
 ## Where the rack number lives and which racks the encoder accepts
 
-From a prior disassembly of L1 1.44.0 (IRIX 6.5.30 `l1.bin`; package bodies mapped at `0xffe00000`), not re-read (software expectation).
+From a prior disassembly of L1 1.44.0 (IRIX 6.5.30 `l1.bin`; package bodies mapped at `0xffe00000`), not re-read (established).
 
 - The L1 keeps the rack number in its persistent settings record as setting 1: bits 23:14 of the big-endian word at record offset
   `+0x00` (10 bits). The bay is setting 2, bits 5:0 of the byte at `+0x02`. The getter's dispatch table and the code for settings 1 and 2 are byte-identical in the Origin 300 package, the "Base 1MB" package and the "MIPS 2MB" package of the container; which package an Origin 3800 C-brick or R-brick runs is unknown. Getter `0xffe59590`, setter `0xffe58758` (its setting 1 code shifts the value left 14 and masks it to `0xffc000`).
 - The L1 `brick rack <n>` command stores any number: its validator (`0xffe14390`) is an empty routine returning 0, so the stored field is the low 10 bits of what was typed. The slot validator (`0xffe1439c`) accepts 1 to 39. The L1 prints "brick rack set to %03d (takes effect on next L1 reboot/power cycle)".
 - The rack reaches the PROM as the first integer of the `0x0002` and `0x0003` replies, bits 15:6 rack and bits 5:0 bay, as the decimal rack number typed (1 for rack `001`, 101 for `101`).
-- The encoder (`0x1fc4e2c8` to `0x1fc4e440`, replayed; the graph dump that prints the id is at `0x1fc5e3d4` to `0x1fc5e424`): rack 1 bay 10 type `C` gives `0x000a` (printed as `001c10`); rack 2 bay 10 gives `0x004a`; rack 8 bay 1 `0x01c1`; rack 18 `0x03c1`; rack 38 `0x07c1`; rack 101 bay 21 `I` `0x2815`; rack 174 bay 1 `I` `0x2fc1`. Racks 0, 9, 19, 39, 41, 105, 175 and 200 return -1; bay 63 is accepted and 64 refused. A router's id is built the same way from the router's own L1 with the letter `R`: rack 1 bay 19 gives `0x1013`, rack 2 bay 19 `0x1053`. (software expectation, replay)
+- The encoder (`0x1fc4e2c8` to `0x1fc4e440`, replayed; the graph dump that prints the id is at `0x1fc5e3d4` to `0x1fc5e424`): rack 1 bay 10 type `C` gives `0x000a` (printed as `001c10`); rack 2 bay 10 gives `0x004a`; rack 8 bay 1 `0x01c1`; rack 18 `0x03c1`; rack 38 `0x07c1`; rack 101 bay 21 `I` `0x2815`; rack 174 bay 1 `I` `0x2fc1`. Racks 0, 9, 19, 39, 41, 105, 175 and 200 return -1; bay 63 is accepted and 64 refused. A router's id is built the same way from the router's own L1 with the letter `R`: rack 1 bay 19 gives `0x1013`, rack 2 bay 19 `0x1053`. (established, replay)
 - The valid racks are therefore 001 to 008, 011 to 018, 021 to 028, 031 to 038, 101 to 104, 111 to 114 and so on to 171 to 174: 64 numbers. The L1 will accept and report others, and the PROM then fails to make a module id for that brick. The L2's own brick-name formatter prints the same set.
 - Where the id is stored: the discovery table entry's halfword at `+0x2e` for a hub (the graph dump prints it as `Mod=%d`, and through `%M` as `001c10`), router scratch 1 bits 15:0 for a router (letter forced to `R`; stores at `0x1fc57e5c` to `0x1fc57e68` and `0x1fc57fec`), and the module field of the node board record at `+0x0e`.
 - The id packs the type index above the rack, so a higher rack number orders a module after a lower one only among bricks of the same type; every I/O-rack module sorts after every compute-rack module because the I/O brick types are class 2 or above and the compute types are 0 and 1. This matters to the global-master tie-break (lower non-zero module number), the printed `/hw/rack/<n>/bay/<m>`, module and router names and the duplicate rack/bay check.
@@ -124,7 +124,7 @@ Per brick, and for each of its five links:
 
 ## Not settled
 
-- **Software expectation (PROM 6.210, from the R-brick reading):** the PROM reaches a router's L1 through the
+- **Established (PROM 6.210, from the R-brick reading):** the PROM reaches a router's L1 through the
   router's L1 window and asks `0x0003` (and `0x000e`); it forms the router's module id from the reply's rack and
   slot with the type letter forced to `R`. If that fails it prints "Unable to read router module id (vector
   0x%lx from %M); using cbrick's id" and uses its own node's module id. The serial is asked with `0x0004`

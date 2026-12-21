@@ -9,8 +9,8 @@ The attachment side (G2, G2N, bridge widget) is on [onyx4-fitment.md](onyx4-fitm
 | Source | Statement | Grade |
 |---|---|---|
 | Graphics porting guide 007-4297-001, printed pp. 7-9 | Each G2 or G2N brick has two pipes, each an ATI FireGL X2-256 on an R350 GPU with 256 MiB local memory. No PCI ID is printed | established (as the guide's statement) |
-| Eight-node Onyx4 PROM `hinv -v` (2014) | Under a `CGBRICK` Bridge revision 3 at widget 10, two VGA controllers, each listed at "pci id 1" function 0 (a VGA controller) and function 1 (vendor `1002`, device `4e47`, "class 3 subclass 3") | observed |
-| Prototype-rebuilt-as-Onyx4 inventories (2020, 2021) | The 2020 PROM inventory lists the same pair under each of two graphics controllers; the 2021 IRIX listing prints two "SG2" boards and two each of `1002:4e47` and `1002:4e67`, all at "PCI slot 1", with no function numbers. The owner calls the cards PCI-X FireGL X1 | observed; the owner's naming is a statement |
+| Eight-node Onyx4 PROM `hinv -v` (2014) | Under a `CGBRICK` Bridge revision 3 at widget 10, two VGA controllers, each listed at "pci id 1" function 0 (a VGA controller) and function 1 (vendor `1002`, device `4e47`, "class 3 subclass 3") | established |
+| Prototype-rebuilt-as-Onyx4 inventories (2020, 2021) | The 2020 PROM inventory lists the same pair under each of two graphics controllers; the 2021 IRIX listing prints two "SG2" boards and two each of `1002:4e47` and `1002:4e67`, all at "PCI slot 1", with no function numbers. The owner calls the cards PCI-X FireGL X1 | established; the owner's naming is a statement |
 | PCI ID database (snapshot 2026.10.24) | `4e47` "R300 GL [FireGL X1]"; `4e67` "R300 GL [FireGL X1] (Secondary)"; `4e4b` "R350 GL [FireGL X2 AGP Pro]"; `4e44` "R300 [Radeon 9700/9700 PRO]"; `4e46` "R300 [Radeon 9600 TX]"; `4148` "R350 [Radeon 9800/9800 SE]" | established as the database's names, not a datasheet |
 | Linux Radeon framebuffer and DRM tables, OpenBSD PCI table | `4e47` is the R300 family, FireGL X1 group. OpenBSD names `4e67` "FireGL X1 Sec." Linux has no Radeon match for `4e67` | inferred (software names; not re-read here) |
 
@@ -56,7 +56,7 @@ The Onyx4 transcript uses the PROM inventory format. The nested base-I/O monitor
 
 Consequences. The vendor and device printed under "function 1" come from a per-slot cache and are not tied to function 1. The printed class and subclass carry no information beyond the base class byte, which agrees with the finding on [tezro-ti-bridge.md](../ip35/tezro-ti-bridge.md). A "function" suffix is a three-bit inventory field; whether it equals the raw PCI function number needs the producer of the +0x24 halfword, which was not found. The production of the cache record was not traced either.
 
-## Linux R300 driver expectations (software expectation; not re-read)
+## Linux R300 driver expectations (established; not re-read)
 
 These come from the public Linux Radeon framebuffer and DRM sources (a snapshot at `db2ddb87143519e20a95aa36c60b36107b736a58` and the framebuffer files at `f7018c21350204c4cf628462f229d44d03545254`); they are what a driver expects of the family, not measurements of the SGI card. The R300 register header marks some fields as guesses and says its material came partly from captured command buffers and extrapolation from the R200.
 

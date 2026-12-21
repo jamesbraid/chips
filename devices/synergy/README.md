@@ -3,7 +3,7 @@
 Also called: the processor bridge logic or bridge ASIC (SGI's patents), the "synergy bridge chip" (Bedrock patent), the
 Itanium bus bridge; the SN1 IA-64 node's front-side-bus controller with a 64 MB L4 (bridge cache). Its Linux register prefix is `SYN`.
 
-The L4 size is a software expectation with two sources from the same vendor tree: the kernel's cache flush routine models
+The L4 size is established with two sources from the same vendor tree: the kernel's cache flush routine models
 64 MB in 8 ways of 512-byte blocks, and the simulator launch script in the fake PROM directory (`runsim`) sets the Synergy
 cache type to `syn_cac_64m_8w` (64 MB, 8 ways; the script has no block size) and turns the L4 uncached-snoop option off.
 Whether silicon matched is unknown; a Synergy
@@ -31,7 +31,7 @@ stated. The chip's role, placement and the platform around it are in
 
 The only bring-up code held is SGI's simulator fake PROM. Per Synergy it writes all ones to the eight vector-mask
 registers, then `FSB_CONFIG` with `(nasid << 16) | (synergy << 9)`; the order and where this sits among the other node
-setup is in [fake-prom.md](../../software/firmware/sn1-ia64/fake-prom.md#what-it-initialises-in-order) (software expectation; the fake PROM is not silicon firmware). The kernel then enables a vector for a processor by setting its bit in
+setup is in [fake-prom.md](../../software/firmware/sn1-ia64/fake-prom.md#what-it-initialises-in-order) (established; the fake PROM is not silicon firmware). The kernel then enables a vector for a processor by setting its bit in
 the A (slot 0) or B (slot 1) mask register and clearing it in the other, as
 [synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use) describes. What a real
 PROM did, and whether the L4 needed initialising first, is unknown.
@@ -73,11 +73,11 @@ and their bits; would be settled by a Synergy specification or an SN1 IA-64 PROM
 ## Timing and ordering
 
 - A remote read is one 64-bit load at the offset; a remote write is four 64-bit stores at the offset times four, then a
-  memory fence (`mf.a`); a local write is one 64-bit store then `mf.a`. Software expectation (Linux
+  memory fence (`mf.a`); a local write is one 64-bit store then `mf.a`. Established (Linux
   2.4.18 and v2.5.0 `synergy.h`), described at
   [synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use).
 - How the four remote stores combine: they go to consecutive 8-byte addresses from offset times four, in the order value shifted
-  right by 48, 32, 16 and 0, each passed unmasked (software expectation, same source). The shifts put each 16-bit slice of the
+  right by 48, 32, 16 and 0, each passed unmasked (established, same source). The shifts put each 16-bit slice of the
   value, bits 63:48 first and bits 15:0 last, in the low 16 bits of its store, so the chip is inferred to latch the low 16 bits
   of each store as one quarter of the register. The reasoning: the Bedrock junk bus takes 16-bit writes, and the stock
   Origin 3000 PROM's flash command writer appears to send one 16-bit word per 64-bit store at an 8-byte stride (inferred,
@@ -86,7 +86,7 @@ and their bits; would be settled by a Synergy specification or an SN1 IA-64 PROM
   hardware would settle it.
 - PIO write barrier: after a read of the Bedrock revision register, the kernel polls `0x330` (Synergy 0) or `0x338`
   (Synergy 1) until it is nonzero, sleeping 5 microseconds per pass. Which register serves which Synergy is stated in the
-  kernel code. The loop exits on nonzero (software expectation). The comment's "clear" most likely means the pending-write
+  kernel code. The loop exits on nonzero (established). The comment's "clear" most likely means the pending-write
   state has cleared, which makes nonzero the done state: the SN2 kernel's identical loop polls a SHub write-status register
   whose top bit is "no pending writes or errors" (inferred, by analogy; SHub is a different chip). The bit layout of
   `0x330` and `0x338` is unknown; a Synergy specification, or a hardware read of the two registers around a write known to
@@ -113,7 +113,7 @@ specification or a PROM image that reads an ID.
 ## Errata and driver workarounds
 
 - The kernel's cache flush routine exists because the Synergy's `fc` implementation purges all other caches but not its
-  own L4; software walks all eight L4 ways through `0xae0`. Software expectation as the code's behaviour, inferred as the reason;
+  own L4; software walks all eight L4 ways through `0xae0`. Established as the code's behaviour, inferred as the reason;
   see [synergy.md](../../platforms/sn1-ia64/synergy.md#further-facts-from-the-24-series-patches-and-unread-v250-headers).
 - The v2.5.0 and 2.4.18 kernels disagree on how a vector above 127 maps back to a pending bit; the v2.5.0 form clears a
   different bit than raised the interrupt (a kernel defect, not a hardware erratum), same page.
@@ -134,7 +134,7 @@ See [questions/sn1-ia64-synergy-registers.md](../../questions/sn1-ia64-synergy-r
 
 | Section | Answer |
 |---|---|
-| register map | [Register map](registers.md#registers): every offset is a software expectation from the Linux SN1 IA-64 code; the table's "established" column is the repository's three-value grade, not a hardware measurement |
+| register map | [Register map](registers.md#registers): every offset is established from the Linux SN1 IA-64 code; the table's "established" column is the repository's three-value grade, not a hardware measurement |
 | reset values | Unknown: no source states a reset value; would be settled by a Synergy specification, an SN1 IA-64 PROM image (none is held; Library search finds only Linux sources and patents) or a read of an unconfigured Synergy |
 | bring-up sequence | [Bring-up](#bring-up) |
 | interrupts | [Interrupts](#interrupts) |

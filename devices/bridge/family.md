@@ -31,7 +31,7 @@ Names, with where each comes from (the naming audit is [interconnect-naming.md](
   its author guessed Xbridge. OpenBSD's `xbowdevs` comment is the better statement: PIC is one chip with two widget
   register sets, and the second set reports `0xd112`.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Every unknown names the test that would settle it.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Every unknown names the test that would settle it.
 
 ## Sources used
 
@@ -100,10 +100,10 @@ and [generated/c/pic.h](../../generated/c/pic.h).
 IRIX serves all three with one set of register accessor routines. A caller passes either a pointer into the 64-bit
 uncached window (the routine reads the identification word and chooses by part and manufacturer) or the driver's
 per-chip record, which holds a chip-type value that separates Bridge, Xbridge, PIC and a fourth part (identification
-`0xe000`/`0xe010`) that is outside this page. software expectation, from the IP27 `unix` and the IP35 PIC attach code, which records the
+`0xe000`/`0xe010`) that is outside this page. established, from the IP27 `unix` and the IP35 PIC attach code, which records the
 PIC type after it accepts `0xd102`/`0xd112`.
 
-What the attach routines record about each chip (software expectation, from the IP27 `unix` and the IP35 PIC attach code):
+What the attach routines record about each chip (established, from the IP27 `unix` and the IP35 PIC attach code):
 
 | | Bridge | Xbridge | PIC |
 |---|---|---|---|
@@ -118,7 +118,7 @@ revision. The Xbridge specification (revision A) describes 512 entries, so wheth
 [translation RAM by revision](#xbridge) for the evidence and the test that would settle it.
 
 IRIX registers its Bridge-family driver for both `0xd002` (manufacturer 36) and `0xc002` (manufacturer 54); the PIC
-driver registers for `0xd102` with manufacturer 36 only (software expectation, driver initialisation in the IP27 and IP35 objects).
+driver registers for `0xd102` with manufacturer 36 only (established, driver initialisation in the IP27 and IP35 objects).
 Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second.
 
 ## Bridge
@@ -193,7 +193,7 @@ Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second
     panics for a Bridge. Interrupt view `0x170` and multiple `0x178` likewise.
   - Translated DMA byte swap is selected by PCI address bit 29 (OpenBSD `XBRIDGE_DMA_TRANSLATED_SWAP
     0x20000000`), not by a per-device bit. The translation entry also has a swap bit 5 (`ATE_BSWAP`, marked XB in
-    OpenBSD). How the two interact on revision 2 silicon is an approximation in the project sheet: unknown; test below.
+    OpenBSD). How the two interact on revision 2 silicon is inferred in the project sheet: unknown; test below.
   - Status register fields move (see table above) and bit 5 is an input pin, not a mode flag; IRIX tests the Bridge
     part only for the GIO check.
   - Control bits 5:4 hold the PCI speed (established for OpenBSD, which reads them only when the chip is an Xbridge or PIC;
@@ -264,7 +264,7 @@ Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second
   for mixed widths and for the device swap bit is unknown. Test: a byte and halfword read and write through an
   ordinary adapter's window and through an IOC4 window on an Origin 350 or Tezro, comparing the bytes that land in
   the device with the XOR rule.
-- **Device-I/O windows (software expectation, inferred).** The public OpenBSD header (`xbridgereg.h` at the
+- **Device-I/O windows (established, inferred).** The public OpenBSD header (`xbridgereg.h` at the
   `references/code/openbsd` pin `7011342f6a72`, lines 200 to 248) describes a programmable window per device register,
   with a base field in bits 11:0 shifted left by 20, a memory-or-I/O select in bit 12 and a programmed-I/O byte swap in bit
   13, matching the Bridge specification's `DEV_IO_MEM` and `DEV_SWAP`. It sizes the windows 2 MiB for devices 0 and 1 and 1 MiB
@@ -297,28 +297,28 @@ All three chips deliver a device interrupt as a posted Crosstalk write to a prog
 
 1. IRIX picks a Hub interrupt-modify target address, writing it to the chip: the target widget goes in the destination
    register (`0x30` bits 19:16 on Bridge/Xbridge; `0x38` bits 51:48 on PIC) and address bits 47:32 / 31:0 below it
-   (software expectation, IRIX interrupt-target setup code). On an IP27 machine the address is the target node (`nasid << 38`) plus
+   (established, IRIX interrupt-target setup code). On an IP27 machine the address is the target node (`nasid << 38`) plus
    the Hub's processor-interface interrupt-modify register at `0x0180_0090`, and the interrupt vector is the bit number
    (inferred: from the IRIX allocation code and the project Bridge datasheet, not re-derived). The widget is the *master Hub* of the Bridge, one fixed
-   Hub per Bridge, chosen at attach (software expectation).
+   Hub per Bridge, chosen at attach (established).
 2. Per pin n (0 to 7): the vector goes in bits 7:0 of `0x130`+8n and, on Bridge/Xbridge, address bits 47:38 in bits
-   17:8 (software expectation; Linux and OpenBSD agree). On PIC the vector is in bits 55:48 and the full address is
-   in the register (software expectation; OpenBSD).
+   17:8 (established; Linux and OpenBSD agree). On PIC the vector is in bits 55:48 and the full address is
+   in the register (established; OpenBSD).
 3. Enable the pin in `0x108` (interrupt enable), set the pin's mode bit in `0x118` (so the chip sends an interrupt
    clear packet when the pin falls, which saves a software clear; Linux and OpenBSD both comment this) and write the
-   device number for the pin into `0x120` in 3-bit fields (software expectation, IRIX interrupt allocation code). Read the target flush register `0x50`
-   to push the posted writes (software expectation).
+   device number for the pin into `0x120` in 3-bit fields (established, IRIX interrupt allocation code). Read the target flush register `0x50`
+   to push the posted writes (established).
 4. When the pin goes active the chip sends a write whose data carries the vector, with a set operation, and on the falling
    edge a clear operation if the mode bit is set. The two-packet set/clear encoding is inferred: the IRIX code programs the
    registers; the packet payload layout is from the Xbridge specification (set packet: bit 8 plus the low eight bits of
    the host-error field for the chip's own errors).
 5. The chip's own errors use the destination registers plus the host-error field at `0x128` (vector in its low byte)
-   instead of a per-pin address (software expectation, IRIX interrupt-target setup code). Error interrupt status is `0x100` bits 31:8 on Bridge and
+   instead of a per-pin address (established, IRIX interrupt-target setup code). Error interrupt status is `0x100` bits 31:8 on Bridge and
    Xbridge, bits 45:8 on PIC; the low eight bits are the pin inputs. Clear: Bridge/Xbridge write `0x7f` groups to `0x110`
-   at attach (software expectation), PIC writes the status it read back (software expectation).
-6. `0x180`+8n (force always) and `0x1c0`+8n (force with pin) force an interrupt from software: Xbridge and PIC only (software expectation);
+   at attach (established), PIC writes the status it read back (established).
+6. `0x180`+8n (force always) and `0x1c0`+8n (force with pin) force an interrupt from software: Xbridge and PIC only (established);
    IRIX uses them for the PIC programmed-I/O flush.
-7. Octane exception (software expectation, OpenBSD): interrupt pin 6 on the Octane Bridge is the power-switch signal and is wired to a HEART
+7. Octane exception (established, OpenBSD): interrupt pin 6 on the Octane Bridge is the power-switch signal and is wired to a HEART
    interrupt register bit; the Bridge does not deliver it as a Crosstalk packet, but its enable bit must stay set.
 
 On Octane the target is HEART (widget 8) rather than a Hub; the register encodings are unchanged (OpenBSD `xbridge.c`
@@ -326,7 +326,7 @@ writes `IP30_HEART_WIDGET << 48` into the destination).
 
 ## DMA windows
 
-All three chips present the same three PCI-visible DMA views (software expectation: Linux `bridge.h` `BRIDGE_DMA_*`, OpenBSD
+All three chips present the same three PCI-visible DMA views (established: Linux `bridge.h` `BRIDGE_DMA_*`, OpenBSD
 `xbridgereg.h`, Linux IP35 `pcibr_provider.h`):
 
 | PCI address | view | how it reaches Crosstalk |
@@ -336,14 +336,14 @@ All three chips present the same three PCI-visible DMA views (software expectati
 | 64-bit PCI address | **64-bit direct** | the address itself carries the target widget (bits 63:60), and attribute bits: prefetch 59, precise 58, virtual channel 57, barrier 56 (`BAR`), swap 55, second virtual channel 54 (Linux IP35 `pcibr_provider.h`; Linux MIPS sets `masterwid << 60 | bit 56`); the low 48 bits are the crosstalk address |
 
 - IRIX sets the direct map to the master Hub's widget and the node of memory it is asked about; add-512-MB is cleared
-  unless the translated address is exactly `0x2000_0000` (software expectation, IRIX direct-map setup code). A PROM variant on the IP27 sets
-  widget from a slot-code table and offset zero (software expectation).
+  unless the translated address is exactly `0x2000_0000` (established, IRIX direct-map setup code). A PROM variant on the IP27 sets
+  widget from a slot-code table and offset zero (established).
 - Page-mapped target widget comes from the entry's bits 11:8; what value IRIX writes there was not read: unknown.
 - Byte swap: Bridge selects swapping per device in the device register (DMA direct and DMA mapped bits), Xbridge and PIC
   encode it in the PCI address (bit 29 for translated; bit 55 for 64-bit) and Xbridge also in the entry. Which DMA
   address bit means swap, and the default state of the swap controls, are unknown for the chip reset state (no shipped code
   reads a reset value).
-- The Bridge Linux driver clears the I/O and memory swap bits in control at probe; IRIX does not touch them (software expectation).
+- The Bridge Linux driver clears the I/O and memory swap bits in control at probe; IRIX does not touch them (established).
   Reset values of those bits are unknown. Settling test: an early-boot read of the Bridge control register before any software write, from a PROM monitor on a halted boot (hardware, not assumed); no held code reads one before writing.
 - DMA reaches memory through Crosstalk without translation by Crossbow (inferred, project xbow datasheet statement; the Hub
   translates widget-relative addresses).
@@ -376,8 +376,7 @@ The PIC `0xb0` row is unknown: the IRIX parity-error accessor reads `0xb0` on a 
 - Widget number: the IRIX kernel reads the base-I/O widget's identity, then its Control register through widget 0's small window.
   It takes bits 3:0 as the crosstalk widget for every later programmed-I/O access to the Bridge and its PCI devices, overriding what
   the configuration graph advertised. Firmware writes the assigned number (8 on the Origin 200), so the reset value `0xf` means
-  "not yet assigned". OpenBSD probes a fixed single-bridge list and mainline Linux passes the widget number as a constant. Software
-  expectation (IRIX kernel; the routine is not named).
+  "not yet assigned". OpenBSD probes a fixed single-bridge list and mainline Linux passes the widget number as a constant. Established (IRIX kernel; the routine is not named).
 - Master Hub for a Bridge: IRIX `xbridge_attach` (`0xc0000000000703ac`) stores the Bridge widget record's master id at record
   `+0x30` from `xwidget_info_masterid_get` (`0xc0000000000706d4`). The id comes from `io_xswitch_widget_init`
   (`0xc000000000024810`), from the node record `+0xc`, which `init_platform_nodepda` (`0xc00000000002656c`) fills once per node via
@@ -398,7 +397,7 @@ The PIC `0xb0` row is unknown: the IRIX parity-error accessor reads `0xb0` on a 
   shares the widget in `0x30` bits 19:16. The direct-map offset is `(nasid << 32) >> 31` of the node IRIX asks `xtalk_dmatrans_addr`
   about (compact node 0 unless a hint names another); add-512 is cleared unless the returned address is `0x2000_0000`, and
   `hub_dmatrans_addr` (`0xc00000000003bc88`) returns the address unchanged. The window thus targets any node's memory through the one
-  master Hub. Software expectation. The widget in the ATE target field (entry bits 11:8) was not read: unknown; would be settled by
+  master Hub. Established. The widget in the ATE target field (entry bits 11:8) was not read: unknown; would be settled by
   reading `pcibr_dmamap_alloc` and the entry-flags helper.
 - IP27 node PROM: the Bridge initialisation routine at `0x1fc4421c` writes the direct map (word at `+0x84`) as
   `(slot_to_widget(Hub slot id) & 0xff) << 20` at `0x1fc442dc` (offset 0, add-512 clear). The helper at `0x1fc450f4` indexes 32-bit
@@ -416,8 +415,7 @@ The PIC `0xb0` row is unknown: the IRIX parity-error accessor reads `0xb0` on a 
 - Link reset, software side: on a GIO Bridge IRIX 6.5.5 and 6.5.7 (byte-identical on the matching file) save the widget control and
   LLP configuration, ask the Crossbow to reset the link, wait 100 microseconds, restore the saved values and reinitialise the rest of
   the Bridge. Software cannot rely on Bridge core programming surviving an inbound link reset; this does not prove the retention
-  state of every register, nor that the four external bus-reset outputs are pulsed or any PCI or GIO device is reset. Software
-  expectation. Revision basis for the rev C inference: the identification register (specification 3.2.1) numbers revisions 1 = A, 2 = B,
+  state of every register, nor that the four external bus-reset outputs are pulsed or any PCI or GIO device is reset. Established. Revision basis for the rev C inference: the identification register (specification 3.2.1) numbers revisions 1 = A, 2 = B,
   3 = C, 4 = D, and the Octane Bridge reads identity `0x3c00206d` (revision 3, part `0xc002`, manufacturer `0x036`; the source of that
   read is not stated, so it is unverified). The rev C anomaly list (12.5) and the revision log record no change to the link-reset path.
   Inferred (unchanged).
@@ -435,22 +433,21 @@ shipped silicon (Fuel chips report revision 2) is not measured.
 - Direct map (`0x80`, Table 52, p. 142): 23:20 target widget, 19:18 reserved, 17 add 512 MB with reset 1, 16:0 offset with reset 0. The
   Bridge's bit 18 (64-bit remote-map select) has no function, and the 32-bit DMA remote-map field is always zero (p. 183). Read-back of
   reserved bits is not specified. OpenBSD, Linux and the MIPS port write widget and offset, which clears bit 17; the SN1 driver sets bit
-  17 only for a DMA base at or above 512 MB (software expectation).
+  17 only for a DMA base at or above 512 MB (established).
 - NIC (`0xb0`): layout unchanged from the Bridge (19:10 pulse, 9:2 offset, bit 1 data-valid reset 0, bit 0 data reset X). In XBridge mode
   the revision A specification makes it inert and puts the pin at widget 0 offset `0x70` (pp. 44 and 143).
 - Interrupt reset (`0x110`): bit 6 clears the error-interrupt view (Bridge: multiple-error); bit 1 clears the page-map fault group (Bridge:
   SSRAM parity and PMU fault); bits 5, 4, 3, 2 and 0 clear the CRP, response-buffer, request-dispatch, LLP and PCI groups. This upgrades the
-  earlier "inferred" for this register to established. Software expectation: OpenBSD and Linux write `0x7f` at start; SN1 writes bit 6 to
+  earlier "inferred" for this register to established. Established: OpenBSD and Linux write `0x7f` at start; SN1 writes bit 6 to
   clear the view (`pcibr.c` lines 1426 to 1433 in the public Linux SN tree; path unverified).
 - Device registers (`0x200 + 8n`): bit 28 error lock (reset 1), 27 page-cross check (1), 26 force parity (0), 25 virtual (0), 24 reserved, 23
   direct write-gather (0), 22 device size (0), 21 real time (0), 20 reserved, 19 direct swap (0), 18 prefetch (0), 17 precise (0), 16
   coherent (0), 15 barrier (0), 14 GBR (0), 13 PIO swap (0), 12 memory-not-I/O (1), 11:0 window base with no reset given. The Bridge's
-  bit 24 (page-mapped write gather) is always off, and its bit 20 (page-mapped swap) moved into the translation entry. Software
-  expectation: OpenBSD clears both write-gather bits and sets bit 20 on every slot except IOC3, IOC4 and RAD1 (`xbridge.c` lines 2460 to
+  bit 24 (page-mapped write gather) is always off, and its bit 20 (page-mapped swap) moved into the translation entry. Established: OpenBSD clears both write-gather bits and sets bit 20 on every slot except IOC3, IOC4 and RAD1 (`xbridge.c` lines 2460 to
   2473); SN1 removes only bit 20 from its conflict mask (`bridge.h` line 1208), sets both swap bits (`pcibr.c` lines 7300 to 7303) and
   reads a stale bit 20 as address bit 29 (lines 5166 to 5168).
 - Interrupt enable (`0x108`): bits 31, 16 and 8 are reserved and read zero (p. 123, pp. 150 to 151), so an all-ones write reads
-  `0x7ffe_feff` where the Bridge reads `0x7fff_ffff`. Software expectation that cuts the other way: the IRIX attach ORs in
+  `0x7ffe_feff` where the Bridge reads `0x7fff_ffff`. Established that cuts the other way: the IRIX attach ORs in
   `0x00003eff7ffffe00` (bit 16 set), and SGI's Origin 300 board diagnostic writes `0x7ffffffd` and expects it back (needs bits 8 and
   16 retained). The evidence is split, not contradictory: specification text for revision A against guest expectation for revision 2.
   Unknown for revision 2; would be settled by a register readback on an Origin 300.
@@ -460,7 +457,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   multi-error bit, and the specification's own reading rule (p. 30) makes the register chapter win.
 - Force registers: the Origin 200 PROM's Bridge byte address `0x19c` is the data half of force-always interrupt 3. Unknown: whether a
   force-always write is delivered while its enable bit is clear; whether enabling an already-asserted pin sends a packet; whether the chip
-  accepts the PROM's byte store. Software expectation, inferred: the Origin 300 board diagnostic enables an asserted, masked pin 1 and
+  accepts the PROM's byte store. Established, inferred: the Origin 300 board diagnostic enables an asserted, masked pin 1 and
   times out unless a packet follows.
 - XBridge reset values, bridge half (the Bridge's own control resets to `0x7f00_33ff`, with the three clock enables and the outstanding limit set): Control `0x0f00_320f` (reset pins 27:24 = `0xf`, credit 3, big-endian 1, widget `0xf`, bits 5:4 from the speed
   pins); request timeout `0xfffff`; LLP config `0x3ff` retries, `0x06` null timeout, `0x010` burst; direct map bit 17 set; arbitration tick 2
@@ -469,7 +466,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   reset (OCR 6266 to 6267). Crossbar half: widget 0 control `0x80`; packet timeout `0xfffff`; interrupt destination upper `0x0008_0000`;
   arbitration reload 2; performance counter select = link 8; NIC data-valid 1; every reset fence all ones; lock 0; link control credit 2. The
   widget-ID field reads `0xf` in both halves at reset and is reassigned later (OCR 6912). The earlier "complete crossbar-half table" in the
-  datasheet was blank in the copy read, so this list is what was legible. Against the Crossbow rev 12 values there is no difference in either respect: the rev 12 interrupt destination upper register also resets to target 8, so the whole register is `0x0008_0000` (spec p. 87, default 0x8 in bits 19:16), and its performance-counter link select is the same three bits at 22:20, defaulting to link 8 (spec pp. 91 and 92; a write changes only bits 22:20). Firmware-sourced, software expectation: the stock IP35 PROM 6.210 `bridge_sanity` on each XBridge head expects
+  datasheet was blank in the copy read, so this list is what was legible. Against the Crossbow rev 12 values there is no difference in either respect: the rev 12 interrupt destination upper register also resets to target 8, so the whole register is `0x0008_0000` (spec p. 87, default 0x8 in bits 19:16), and its performance-counter link select is the same three bits at 22:20, defaulting to link 8 (spec pp. 91 and 92; a write changes only bits 22:20). Firmware-sourced, established: the stock IP35 PROM 6.210 `bridge_sanity` on each XBridge head expects
   Device(n) window bases 0, 2, 4, 5, 6, 7, 8, 9 (`0x1800_1000`, `0x1800_1002` and `0x1800_1004` to `0x1800_1009`); that devices 1 to 7 map to
   those seven values in order is inferred. Unknown: whether the bridge half compares an incoming destination with its widget-ID field (the
   specification gives a widget's own number only as the source ID in packets it originates); would be settled by a PROM trace of writes to
@@ -488,7 +485,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   81 and 82; the change list's port 8 fence row gives every bit access R/W and reset 1, p. 27; the register map lists all nine, p. 28; the
   widget 0 address map marks all nine read/write, p. 59). So an unprogrammed chip forwards warm resets as older Crossbows did. The note
   that "for normal operation a link 8 should always be enabled to accept a warm reset from itself" (p. 81) is advice to software, not a
-  bit the chip holds, and nothing else supports reading it as a forced bit. Software expectation consistent with this: SGI's
+  bit the chip holds, and nothing else supports reading it as a forced bit. Established consistent with this: SGI's
   sMDK register test writes a fence value with the link's own bit clear and expects it back. The dual-host description is per link: its
   example programs link F's fence so that only resets originating at port B reach link F, to stop one host resetting the other (p. 57).
   A link whose fence rejects the source transmits no pattern and its widget is not reset, whatever widget 0's fence says (pp. 81 and 57:
@@ -514,9 +511,8 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   readable at each entry's `+4`, and a lower-word view at `0x1_2000` to `0x1_3fff` with the comment "the xbridge read path for internal ates
   starts at 0x12000. I don't believe we ever try to read the ates." (line numbers from that earlier datasheet, not rechecked). The 2.4 tree's header adds that the RAM is "written as
   doublewords and, due to internal design issues, read back as single words" (`include/asm-ia64/sn/pci/bridge.h` lines 61 to 65 and 497 to
-  521). OpenBSD `xbridgereg.h` line 281 says 1024, while the SN1 driver's own comment says 512 and its code zeroes 1024. Software
-  expectation. SGI's Origin 300 board diagnostic writes 512 entries as doublewords `(~i << 32 | i) & 0x0000ffffffffff1f`, reads upper words at
-  `0x1_0004 + 8i` and lower words at `0x1_2004 + 8i`, and never touches entries 512 to 1023 (software expectation): the `0x1_2000` view exists
+  521). OpenBSD `xbridgereg.h` line 281 says 1024, while the SN1 driver's own comment says 512 and its code zeroes 1024. Established. SGI's Origin 300 board diagnostic writes 512 entries as doublewords `(~i << 32 | i) & 0x0000ffffffffff1f`, reads upper words at
+  `0x1_0004 + 8i` and lower words at `0x1_2004 + 8i`, and never touches entries 512 to 1023 (established): the `0x1_2000` view exists
   on an Origin 300 (revision 2) and nothing is said about table size. Reading taken (inferred): the specification is revision A's design and the
   header describes revision B's larger table; the alternative is that the header describes every XBridge and the specification's figures were
   superseded before revision A shipped. Unknown: whether revision 2's page mapper reaches 1024 entries; would be settled by writing distinct

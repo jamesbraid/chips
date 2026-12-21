@@ -7,7 +7,7 @@ and Onyx2 node board CPU PROM (6.5-base build 6.11 and the 6.5.30 build 6.156).
 Questions answered: which commands the POD monitor offers at its prompt; whether a console-switching command exists and what state each needs; how the prompt
 is built; and how the monitor picks the console it first talks on.
 
-Ratings follow [AGENTS.md](../../../AGENTS.md). **established** means read in the public IRIX 6.5.7 PROM source (own words) and the command list and help
+Labels follow [AGENTS.md](../../../AGENTS.md). **established** means read in the public IRIX 6.5.7 PROM source (own words) and the command list and help
 strings re-read in both shipped images (6.11 and 6.156, loaded at `0xc00000001fc00000`). Nothing was run on hardware. The console choice and the LED values
 while it waits are in [prom-console-selection.md](prom-console-selection.md); the I/O board's own console open is in [prom-console-input.md](prom-console-input.md).
 

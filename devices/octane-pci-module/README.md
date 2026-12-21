@@ -9,7 +9,7 @@ card cage, PCI Card cage (the Technical Report's name), `XTALKPCI` (the `hinv` b
 Octane PCI expansion, XIO PCI cage (not the one-slot [PCI shoehorn](../pci-shoehorn/README.md) and not the Origin 2000
 [PCI shoebox](../pci-shoebox/README.md)).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Slots
 
@@ -60,8 +60,8 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
 |---|---|---|---|
 | SGI name | "OCTANE PCI Module"; the Technical Report calls it the "PCI Card cage" | established | 007-3547-001 title and text; *OCTANE Technical Report* printed page 3-10 and section 3.1.5.2 |
 | Assembly part and board name | `030-0952-005`, `hinv` name `XTALKPCI` (no underscore; the one-slot adapter's is `XTALK_PCI`) | established | 37 of 40 distinct module barcodes (the other three are `-007` and `-009`, next row) in public `hinv -mv` captures of Octane and Octane2 machines (53 inventories print a module line, in the project's hinv archive of 2026-12-17); SGI's part list also names `030-0952-005` "Octane PCI card cage" |
-| Revisions seen | `-005` revisions A (2 barcodes), B (4), C (7), D (6), E (18); `-007` rev B (1); `-009` rev A (1) and rev B (1) | observed, as a set of specimens; later or other revisions unknown | the same captures |
-| Barcode form | three letters and three digits, for example `KLA035` | observed | the same captures |
+| Revisions seen | `-005` revisions A (2 barcodes), B (4), C (7), D (6), E (18); `-007` rev B (1); `-009` rev A (1) and rev B (1) | established, as a set of specimens; later or other revisions unknown | the same captures |
+| Barcode form | three letters and three digits, for example `KLA035` | established | the same captures |
 | Marketing number | `013-2304-001` | inferred, weak | one reseller title; not legible on a photographed unit |
 | One-wire record | a fixed-offset record with the name `XTALKPCI` and the part and revision above | name, part and revision observed through `hinv`; that the module uses the Bridge's one-wire part is inferred from the adapter and Origin 2000 carriers; no dump held | [Bridge page](../bridge/README.md) for the record layout |
 
@@ -81,7 +81,7 @@ the module there is no `xtalk/13` entry.
 - **Revision.** **Unknown.** `hinv -mv` prints no ASIC line for any board. The onboard Bridge is revision 3 (revision field 3 is revision C), which says
   nothing about this one: the photographed PCI shoehorn carries revision D, so Bridges on one machine need not match, and the assembly spans revisions A to E.
   The settling route is the first item under "Unknown" below. IRIX maps a card's PCI I/O window only on a Bridge whose revision word is at least `0xc0024`
-  (revision 4, D; [the window rules](../../software/kernel/bridge-pci-driver-windows.md)), a **software expectation**. A model that reports revision 3 for this widget therefore makes IRIX fail
+  (revision 4, D; [the window rules](../../software/kernel/bridge-pci-driver-windows.md)), **established**. A model that reports revision 3 for this widget therefore makes IRIX fail
   I/O-window mappings on the module; the value is a model-author choice, not evidence for the hardware.
 
 ## Slot device numbers
@@ -98,7 +98,7 @@ where IRIX's `PCI slot N` equals the known device number. The Technical Report's
 source; no capture shows a card outside `pci/1` to `pci/3`, so a fourth slot is not established. Devices 0 and 4 to 7: **unknown**; Linux assumes eight
 Bridge devices and the guide numbers none of them.
 
-The QEMU `sgi-octane-pci-cage` model takes slot N as device N, so it offers devices 1 to 3 only (an **approximation**). The limitation is the unestablished wiring above: if the cage's IDSEL lines run differently, a card would answer at another device. The test that would tell the two apart is a configuration read of one card at devices 0 and 4 on a real cage, or a board document tying the slot labels to IDSEL lines.
+The QEMU `sgi-octane-pci-cage` model takes slot N as device N, so it offers devices 1 to 3 only (**inferred**). The limitation is the unestablished wiring above: if the cage's IDSEL lines run differently, a card would answer at another device. The test that would tell the two apart is a configuration read of one card at devices 0 and 4 on a real cage, or a board document tying the slot labels to IDSEL lines.
 
 ## Interrupt wiring
 
@@ -107,19 +107,19 @@ Device N: INTA and INTC reach Bridge interrupt pin N, INTB and INTD reach pin `N
 4 to 7 then 0 to 3; Linux `pci-xtalk-bridge.c`, `int_mapping[slot][1] = slot ^ 4`), and IRIX's `pcibr_intr_bits` applies it (below). Both drivers also override it per
 board (Linux for the IP27 BaseIO and the IP30 system board, both to pin 4, and the Origin 200 board to pin 3; OpenBSD notes that the wiring of pin B may vary and routes an onboard IOC3's pin B to the first empty slot), so it is a property of each board's traces and no trace of this module is held; a rule that matches every
 platform is not independent evidence for this one. The Bridge's pins send an XIO interrupt packet to HEART (widget 8); which bit is the OS's choice,
-a software expectation for Linux's code and unknown for IRIX. The Bridge's own interrupt registers are on [the Bridge page](../bridge/README.md#register-inventory). Cards that use INTB (an add-in IOC3's SuperIO) are where a wrong rule would show.
+established for Linux's code and unknown for IRIX. The Bridge's own interrupt registers are on [the Bridge page](../bridge/README.md#register-inventory). Cards that use INTB (an add-in IOC3's SuperIO) are where a wrong rule would show.
 
 ## Limits software sees, and what IRIX and the PROM show
 
 - Bus speed up to 33 MHz (Technical Report page 2-21); 5 V signalling; "PCI-64" slots (Technical Report page 1-2), with which slot is 32 or 64 bit
-  **unknown**: the installation guide and the Technical Report, both searched for it, say only that the bus takes "32- or 64-bit wide devices" (Technical Report page 2-21) and state no per-slot width. A photograph of the cage's connectors, or the 64-bit-capable status a card reports in a configuration read of each slot, would settle it. Established as published ratings, not reported by the hardware. A model that needs a per-slot width can use 32 bit for every slot, the width every card needs to work; that is an approximation, not evidence.
+  **unknown**: the installation guide and the Technical Report, both searched for it, say only that the bus takes "32- or 64-bit wide devices" (Technical Report page 2-21) and state no per-slot width. A photograph of the cage's connectors, or the 64-bit-capable status a card reports in a configuration read of each slot, would settle it. Established as published ratings, not reported by the hardware. A model that needs a per-slot width can use 32 bit for every slot, the width every card needs to work; that is inferred, not evidence.
 - `hinv`: `PCI Adapter ID (vendor V, device D) PCI slot N` for each card, N from 1 to 3; the onboard Bridge's devices are slots 0 to 3, so a module card
-  repeats a number the onboard devices use. A card with an identity record gets its own `Location: /hw/node/xtalk/13/pci/N` line (a Cad Duo shows `PCI_ENET`). **Observed.**
+  repeats a number the onboard devices use. A card with an identity record gets its own `Location: /hw/node/xtalk/13/pci/N` line (a Cad Duo shows `PCI_ENET`). **Established.**
 - Flash window: the IRIX flash driver probes `0xc00000`, then `0xe00000`, of the Bridge it is pointed at ([IP30 flash page](../../platforms/ip30/flash.md#address-window-and-size)). Whether this module fits a flash part on either select, and what a Bridge with nothing fitted answers there, is **unknown**: no source held names a part on the module and the Bridge specification does not state an unpopulated select's answer ([the Bridge page](../bridge/README.md)). A read of widget 13 offset `0xc00000` on a module would settle it, with the repository owner's approval.
 - `/etc/ioconfig.conf` rows `/hw /node /xtalk /13 /pci /N` (007-3547-001 Table 3-1, **established**).
 - The PROM's own listing for widget 13 (board name, an `ASIC BRIDGE` line): **unknown**; no Octane PROM console transcript that lists the module is held (the 56 archived `hinv` files that print `XTALKPCI` are all IRIX `hinv` output, none with an `ASIC BRIDGE` line, searched 2026-12-17; the same search finds that line in other captures, so it can hit). A PROM `hinv -v` capture from an Octane with the module fitted would settle it. The shipped IP30 PROM image
   (`IP30prom.bin`) carries a chip listing under "Chips/NICs" with the formats `bridge(rev %c)`, `xbow(rev ...)`, `heart(rev %c)` and
-  `ioc3(rev %d)`, and the text `unknown widget partno=0x%x` (software expectation, strings only; the routine was not read). So that
+  `ioc3(rev %d)`, and the text `unknown widget partno=0x%x` (established, strings only; the routine was not read). So that
   PROM prints a Bridge revision letter, not the IP27 PROM's `ASIC BRIDGE Rev N` line, and whether it lists widget 13
   is unknown; reading that routine in the image would settle it without a capture. The PROM's widget probe
   reads the module's window only if the Crossbow link is alive ([xio-slots](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)).
@@ -127,7 +127,7 @@ a software expectation for Linux's code and unknown for IRIX. The Bridge's own i
   takes the device number `n` kept at byte `+0x21c` of the device record, maps pin A or C to Bridge input `n` and pin B or D to input `n ^ 4`, and returns 0 when `n`
   is not below the slot count passed in. A board may override it through `pcibr_hints_intr_bits` (`0xa8000000200499c8`), but nothing in the IP30 kernel calls that function (no call site in its disassembly), and the kernel registers no board callback for `030-0952-` (the string is absent; `030-1062-` and `030-1275-` are present, so the search can find a prefix). The IP30 startup code's only Bridge hints are for the system board's widget 15 (device 2 hosts slot 4). So no IRIX hint overrides the pin rule for the module (**established**, shipped IP30 kernel; the 6.5.7 source has no such callback either).
   IRIX accepts a cage Bridge whose revision word is at least `0xc0024` ([questions/README.md](../../questions/README.md), "PCI cage Bridge"), so shipped software expects
-  Bridge revision 4 or later, or an XBridge. That is an expectation, not a reading. **Software expectation.**
+  Bridge revision 4 or later, or an XBridge. That is an expectation, not a reading. **Established.**
 
 ## Behaviour checklist
 

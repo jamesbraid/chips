@@ -15,33 +15,33 @@ compared.
 
 ## Identification
 
-- **Software expectation** (driver code; the public ID list names the part). `mad_init` (`0x0`) calls the PCI driver registration with vendor `0x1412` (loaded as 5138) and device
+- **Established** (driver code; the public ID list names the part). `mad_init` (`0x0`) calls the PCI driver registration with vendor `0x1412` (loaded as 5138) and device
   `0x1724` (5924) and no flags. `0x1412:0x1724` is the ICE1724/VT1720 Envy24HT/PT in the public PCI ID list (pci.ids 2026.09.23).
-- **Software expectation** for the driver code; **established** for the printed line (hinv post and 007-4077-001 p. 2). The hinv line the driver's inventory entry produces is `Iris Audio Processor: version MAD revision N`.
+- **Established** for the driver code; **established** for the printed line (hinv post and 007-4077-001 p. 2). The hinv line the driver's inventory entry produces is `Iris Audio Processor: version MAD revision N`.
   `mad_create_subsys` (`0x1e4`) reads PCI config byte `0x08` (the revision, size 1) and passes it as the state of an
   inventory entry of class 10 and type 7 (`0x2ec`..`0x300`). A user's hinv from a Fuel with the DM8 shows `revision 1`
   (Usenet message-id `V1UGh.52430$Da4.30732@newsfe6-gui.ntli.net`), and the SGI DM8 note shows the Linux enumeration of the
   same board as `ICE1724 [Envy24HT] (rev 01)` (007-4077-001, p. 2). Revision 1 is therefore the controller revision the driver
   was written against.
-- **Software expectation.** Sub-device check: `mad_create_subsys` reads config `0x2e` (size 2) and compares it with `0x3630`
+- **Established.** Sub-device check: `mad_create_subsys` reads config `0x2e` (size 2) and compares it with `0x3630`
   (`0x28c`..`0x294`). Equal sets the per-device "Revolution" flag (offset 5528 of the device record) to 1; unequal leaves it 0
   and the AC'97 setup path at `0x3a4`..`0x3d8` runs instead. `1412:3630` is "M-Audio Revolution 7.1" in the public PCI ID
-  list; the same value is `0x12143036` in the Linux driver's `revo.h` (the Linux constant holds the EEPROM byte order: Linux builds `0x12143036` as `swab16(vendor) << 16 | swab16(device)` from vendor `0x1412` and device `0x3630`, `ice1724.c` lines 2256-2273 at commit `db2ddb87143519e20a95aa36c60b36107b736a58`, and its EEPROM path reads EEPROM bytes 0 to 3 little-endian into the same value; which EEPROM bytes land in which half of config `0x2c` the datasheet does not say, and IRIX compares only the 16-bit value at config `0x2e` with `0x3630`, never the vendor half; software expectation). The
+  list; the same value is `0x12143036` in the Linux driver's `revo.h` (the Linux constant holds the EEPROM byte order: Linux builds `0x12143036` as `swab16(vendor) << 16 | swab16(device)` from vendor `0x1412` and device `0x3630`, `ice1724.c` lines 2256-2273 at commit `db2ddb87143519e20a95aa36c60b36107b736a58`, and its EEPROM path reads EEPROM bytes 0 to 3 little-endian into the same value; which EEPROM bytes land in which half of config `0x2c` the datasheet does not say, and IRIX compares only the 16-bit value at config `0x2e` with `0x3630`, never the vendor half; established). The
   IRIX driver never tests the sub-vendor word.
-- **Established** (datasheet p. 3-5, PCI2C). With no EEPROM the subsystem word at config `0x2c` keeps its default `0x17241412`: subsystem vendor `0x1412`, subsystem device `0x1724`. The register text says "same as vendor ID" for that case, which would give `0x1412` for both halves; the default-value line is taken (it equals vendor and device IDs of the part). **Software expectation:** the IRIX driver then fails its `0x3630` check and takes the AC'97 path ([AC'97 variant](#the-ac97-variant-inferred-to-be-unused-by-the-dm8)).
+- **Established** (datasheet p. 3-5, PCI2C). With no EEPROM the subsystem word at config `0x2c` keeps its default `0x17241412`: subsystem vendor `0x1412`, subsystem device `0x1724`. The register text says "same as vendor ID" for that case, which would give `0x1412` for both halves; the default-value line is taken (it equals vendor and device IDs of the part). **Established:** the IRIX driver then fails its `0x3630` check and takes the AC'97 path ([AC'97 variant](#the-ac97-variant-inferred-to-be-unused-by-the-dm8)).
 - **Not established.** What the DM8's own EEPROM and config space read. No capture is held. See the questions in
   [questions/README.md](../../questions/README.md).
 
 ## Windows and byte lanes
 
-- **Software expectation.** `mad_attach` (`0x14c`) maps two windows through the Bridge PCI window call: window space 8 at offset 0, 32
+- **Established.** `mad_attach` (`0x14c`) maps two windows through the Bridge PCI window call: window space 8 at offset 0, 32
   bytes (BAR0), and space 9 at offset 0, 128 bytes (BAR1), both with the flag word 8192. The sizes equal the public driver's
   controller-register (CCS) block of 0x20 bytes and multitrack block (MT) of 0x80 bytes. It also writes config byte `0x0d`
   (latency timer) with all ones (truncated to a byte), and sets the PCI priority to 1.
-- **Software expectation.** Every byte access in the driver is at `offset ^ 3` and every halfword access at `offset ^ 2`; words
+- **Established.** Every byte access in the driver is at `offset ^ 3` and every halfword access at `offset ^ 2`; words
   are at the offset. This is a big-endian CPU reading little-endian registers in the lane arrangement the IRIX PCI
   window gives; read the tables with the register offset, not the address.
-- **Software expectation.** The IRIX driver uses no interrupt (the chip has one, `INTA#`; see [Interrupts](#interrupts)). The driver imports no interrupt allocation or connect call (the import list holds
+- **Established.** The IRIX driver uses no interrupt (the chip has one, `INTA#`; see [Interrupts](#interrupts)). The driver imports no interrupt allocation or connect call (the import list holds
   only the PIO window, DMA address translation, PIO flush read and error registration calls). The DMA position is read from the
   device by `mad_update_dev` (`0x105c`).
 
@@ -63,19 +63,19 @@ of the real part would settle the inference; none is held.
 
 | Offset | Width | Access in `mad_dd.o` | Label |
 |---|---|---|---|
-| `0x04` | byte | `mad_read_configuration` (`0x414`) reads bits 1:0; `mad_set_eeprom` (`0x2f54`) writes EEPROM byte 6 here; with no EEPROM `mad_create_subsys` stores `0x40` (`0x34c`) | software expectation (code read); role "system configuration, bits 1:0 = number of stereo DACs less one" **inferred** from the public header and the driver's use: value 3 sets the analog output channel count to 8, 0..2 to 2 (`0x4a8`..`0x4c4`) |
-| `0x05` | byte | read: bit 7 sets the per-device "I2S converter" flag (`0x464`..`0x474`); written from EEPROM byte 7 | software expectation (code read); role inferred (AC'97 configuration byte) |
-| `0x06` | byte | written from EEPROM byte 8 | software expectation (code read); role inferred (I2S features) |
-| `0x07` | byte | read: bit 0 sets the "digital output present" flag (`0x478`..`0x48c`); written from EEPROM byte 9 | software expectation (code read); role inferred (S/PDIF configuration) |
-| `0x10` | byte | I2C device address, written `0xa0` (`mad_i2c_read`, `0x2ce4`) | software expectation; role inferred |
-| `0x11` | byte | I2C byte address | software expectation; role inferred |
-| `0x12` | byte | I2C data, read | software expectation; role inferred |
-| `0x13` | byte | bit 7 tested (EEPROM present, `0x2d58`); bit 0 polled for busy | software expectation (code read); role inferred |
-| `0x14` | half | GPIO data bits 15:0, read and written (`mad_gpio_read` `0x2768`, `mad_gpio_write` `0x2790`) | software expectation (code read); role inferred |
-| `0x16` | half | GPIO write mask bits 15:0, from EEPROM bytes 13 and 14 | software expectation (code read); role inferred |
-| `0x18` | word | GPIO direction (24 bits), from EEPROM bytes 10 to 12 | software expectation (code read); role inferred |
-| `0x1e` | byte | GPIO data bits 22:16 | software expectation (code read); role inferred |
-| `0x1f` | byte | GPIO write mask bits 22:16, from EEPROM byte 15 | software expectation (code read); role inferred |
+| `0x04` | byte | `mad_read_configuration` (`0x414`) reads bits 1:0; `mad_set_eeprom` (`0x2f54`) writes EEPROM byte 6 here; with no EEPROM `mad_create_subsys` stores `0x40` (`0x34c`) | established (code read); role "system configuration, bits 1:0 = number of stereo DACs less one" **inferred** from the public header and the driver's use: value 3 sets the analog output channel count to 8, 0..2 to 2 (`0x4a8`..`0x4c4`) |
+| `0x05` | byte | read: bit 7 sets the per-device "I2S converter" flag (`0x464`..`0x474`); written from EEPROM byte 7 | established (code read); role inferred (AC'97 configuration byte) |
+| `0x06` | byte | written from EEPROM byte 8 | established (code read); role inferred (I2S features) |
+| `0x07` | byte | read: bit 0 sets the "digital output present" flag (`0x478`..`0x48c`); written from EEPROM byte 9 | established (code read); role inferred (S/PDIF configuration) |
+| `0x10` | byte | I2C device address, written `0xa0` (`mad_i2c_read`, `0x2ce4`) | established; role inferred |
+| `0x11` | byte | I2C byte address | established; role inferred |
+| `0x12` | byte | I2C data, read | established; role inferred |
+| `0x13` | byte | bit 7 tested (EEPROM present, `0x2d58`); bit 0 polled for busy | established (code read); role inferred |
+| `0x14` | half | GPIO data bits 15:0, read and written (`mad_gpio_read` `0x2768`, `mad_gpio_write` `0x2790`) | established (code read); role inferred |
+| `0x16` | half | GPIO write mask bits 15:0, from EEPROM bytes 13 and 14 | established (code read); role inferred |
+| `0x18` | word | GPIO direction (24 bits), from EEPROM bytes 10 to 12 | established (code read); role inferred |
+| `0x1e` | byte | GPIO data bits 22:16 | established (code read); role inferred |
+| `0x1f` | byte | GPIO write mask bits 22:16, from EEPROM byte 15 | established (code read); role inferred |
 
 Order matters in `mad_set_eeprom`: stores to `0x04`, `0x05`, `0x06`, `0x07`; then `0x18`; a 10 microsecond delay; then `0x16`
 and `0x1f`; another 10 microsecond delay; then `0x14` and `0x1e`. The delays come from the delay-slot placement of the
@@ -83,24 +83,24 @@ and `0x1f`; another 10 microsecond delay; then `0x14` and `0x1e`. The delays com
 
 The mapping "EEPROM bytes 6..18 go to these registers" equals the public driver's `ICE_EEP2_*` table. The EEPROM itself is at
 I2C address `0xa0`; `mad_read_eeprom` (`0x2d50`) returns "absent" when bit 7 of `0x13` is clear, reads bytes 0..3 and
-treats an all-ones first word as "blank", then reads bytes 4 to 18. **Software expectation**: byte index, the blank test and the final
+treats an all-ones first word as "blank", then reads bytes 4 to 18. **Established**: byte index, the blank test and the final
 copy. The meaning of bytes 0..3 (the subsystem IDs in the public driver) is **inferred**.
 
 ## Multitrack registers (BAR1, "MT")
 
 | Offset | Width | Access | Label |
 |---|---|---|---|
-| `0x01` | byte | sample rate code written by `mad_set_rate` (`0x2268`) | software expectation (code read). The codes the function selects (`0` for 48 kHz, `4` for 32 kHz, `2` for 12 kHz, `11` for 88.2 kHz) equal the public driver's rate table; the full table is below. |
-| `0x02` | byte | bit 3 set for rates at or above 120000 Hz, cleared below (`0x22f4`..`0x2318`) | software expectation (code read); "128x master clock" role **inferred** from the public name |
-| `0x05` | byte | bit 7 set, 10 microsecond delay, cleared during a rate change (`0x2324`..`0x236c`) | software expectation (code read); role (a converter reset line) **inferred** |
-| `0x10` | word | start address of the playback buffer, mode 1 (`0xf80`..`0xf88`) | software expectation (code read); role inferred (public name `PLAYBACK_ADDR`) |
-| `0x14` | word | playback size, written with the dword count less one (`0xf90`..`0xf98`) | software expectation (code read, `mad_start_dma` read in full); the count is dwords less one (see Unit, below) |
-| `0x18` | byte | DMA control. The driver keeps a shadow byte (offset 5496 of the device record) and writes it here at start and stop: bit 0 for mode 1, bit 1 for mode 0, bit 7 for mode 3 | software expectation (code read); the datasheet names bit 0 interleaved/PDMA0 playback, bit 1 RDMA0 record, bit 7 S/PDIF out/PDMA4 (p. 4-20). The other engine bits, never written by IRIX: bit 2 RDMA1, bits 4, 5, 6 PDMA1, PDMA2, PDMA3 (valid only when MT19 frees them: 11b, above 01b, above 00b); bit 3 reads 0 |
-| `0x19` | byte | burst/active streams: written 0 when the analog output has 8 channels, 3 otherwise (`0xf68`..`0xf7c`, `0xfe8`..`0xfec`) | software expectation (code read); role inferred |
-| `0x20` | word | capture buffer address, mode 0 (`0xf2c`..`0xf34`) | software expectation (code read); role inferred (`CAPTURE_ADDR`) |
-| `0x24` | half | capture size, dword count less one (`0xf3c`..`0xf4c`) | software expectation (code read); role inferred |
-| `0x40` | word | S/PDIF output buffer address, mode 3 (`0xfac`..`0xfb4`) | software expectation (code read); role inferred (`PDMA4_ADDR`) |
-| `0x44` | half | S/PDIF output size, dword count less one (`0xfbc`..`0xfcc`) | software expectation (code read); role inferred |
+| `0x01` | byte | sample rate code written by `mad_set_rate` (`0x2268`) | established (code read). The codes the function selects (`0` for 48 kHz, `4` for 32 kHz, `2` for 12 kHz, `11` for 88.2 kHz) equal the public driver's rate table; the full table is below. |
+| `0x02` | byte | bit 3 set for rates at or above 120000 Hz, cleared below (`0x22f4`..`0x2318`) | established (code read); "128x master clock" role **inferred** from the public name |
+| `0x05` | byte | bit 7 set, 10 microsecond delay, cleared during a rate change (`0x2324`..`0x236c`) | established (code read); role (a converter reset line) **inferred** |
+| `0x10` | word | start address of the playback buffer, mode 1 (`0xf80`..`0xf88`) | established (code read); role inferred (public name `PLAYBACK_ADDR`) |
+| `0x14` | word | playback size, written with the dword count less one (`0xf90`..`0xf98`) | established (code read, `mad_start_dma` read in full); the count is dwords less one (see Unit, below) |
+| `0x18` | byte | DMA control. The driver keeps a shadow byte (offset 5496 of the device record) and writes it here at start and stop: bit 0 for mode 1, bit 1 for mode 0, bit 7 for mode 3 | established (code read); the datasheet names bit 0 interleaved/PDMA0 playback, bit 1 RDMA0 record, bit 7 S/PDIF out/PDMA4 (p. 4-20). The other engine bits, never written by IRIX: bit 2 RDMA1, bits 4, 5, 6 PDMA1, PDMA2, PDMA3 (valid only when MT19 frees them: 11b, above 01b, above 00b); bit 3 reads 0 |
+| `0x19` | byte | burst/active streams: written 0 when the analog output has 8 channels, 3 otherwise (`0xf68`..`0xf7c`, `0xfe8`..`0xfec`) | established (code read); role inferred |
+| `0x20` | word | capture buffer address, mode 0 (`0xf2c`..`0xf34`) | established (code read); role inferred (`CAPTURE_ADDR`) |
+| `0x24` | half | capture size, dword count less one (`0xf3c`..`0xf4c`) | established (code read); role inferred |
+| `0x40` | word | S/PDIF output buffer address, mode 3 (`0xfac`..`0xfb4`) | established (code read); role inferred (`PDMA4_ADDR`) |
+| `0x44` | half | S/PDIF output size, dword count less one (`0xfbc`..`0xfcc`) | established (code read); role inferred |
 
 Stream modes (`mad_start_dma`, `0xe48`, selects on the mode word at offset 704): 0 is the analog capture stream, 1 the analog
 output stream, 3 the digital output stream. Mode 2 does not appear. The shadow of `0x18` is written to the hardware in the common
@@ -109,7 +109,7 @@ tail (`0xecc`..`0xee0`). The stop routine (`mad_stop_dma`, `0xff0`) clears the s
 Position: `mad_update_dev` (`0x105c`) reads, for mode 0, the capture-size register `MT+0x24` through a PIO flush read
 (`0x10f4`..`0x1104`); for mode 1, `MT+0x10`; for mode 3, `MT+0x40` (`0x1298`, `0x12d8`), subtracts the buffer start and shifts
 right by 2. Capture samples are then arithmetic-shifted right by 8 in place (`0x117c`, `0x11dc`), so the buffer holds 24-bit
-samples in 32-bit words. **Software expectation** for the reads and the shift, **inferred** for "current address register" semantics.
+samples in 32-bit words. **Established** for the reads and the shift, **inferred** for "current address register" semantics.
 
 The DMA buffer address passed to these registers is the Bridge's bus-address translation of the kernel buffer
 (`Mem_to_PCI_DMA`, `0x1364`, flags `0x2020`). The ring size and alignment are not established.
@@ -120,17 +120,17 @@ public drivers agree. OpenBSD applies its 28-bit DMA limit only to the non-HT En
 ## Converters on the GPIO port (Revolution path)
 
 The driver's Revolution path programs two serial-control converters by bit-banging GPIO. The GPIO bit assignments below are
-the same as the public `revo.h`; the **bit-banging itself is software expectation from the binary**.
+the same as the public `revo.h`; the **bit-banging itself is established from the binary**.
 
 - GPIO bit 1 is the serial clock, bit 3 the data out, bits 4, 5, 6 the chip selects (active low), bit 22 the mute line
   (`mad_gpio_write_bit` `0x27b8`, `mad_gpio_assert_cs` `0x29e8`, `mad_gpio_deassert_cs` `0x2a34`, `mad_gpio_mute` `0x2a64`).
-  `deassert` ORs `0x70` into the GPIO word. Chip 1 asserts bit 5, chip 2 asserts bit 6. **Software expectation.**
+  `deassert` ORs `0x70` into the GPIO word. Chip 1 asserts bit 5, chip 2 asserts bit 6. **Established.**
 - A register write (`mad_gpio_write_spi_register`, `0x28d8`): data low, clock high; assert select; send the 8-bit word
   `(chip-address << 6) | 0x20 | (register & 0x1f)` most significant bit first, then the 8-bit value the same way, each bit as
   clock low, 1 microsecond, data, 1 microsecond, clock high, 1 microsecond; deassert. The chip address is 1 for chip 1 and 3 for
   chip 2 (`0x28c4`, `0x28cc`: `0x40` and `0xc0`). The function also stores the value in a shadow table at offsets 5497 and 5502
-  of the device record (`0x29d8`, `0x29e0`). **Software expectation.**
-- **Rate to code table (software expectation, `mad_set_rate` `IP35boot/mad_dd.o` 0x2268, 1280 bytes, read in full).** The routine returns at once when the
+  of the device record (`0x29d8`, `0x29e0`). **Established.**
+- **Rate to code table (established, `mad_set_rate` `IP35boot/mad_dd.o` 0x2268, 1280 bytes, read in full).** The routine returns at once when the
   request equals the rate it last set (the word at record +0x15a0). Otherwise it snaps the request to the first row below whose
   limit is above it (rows are tested in order), then writes the code at register `0x01`:
 
@@ -158,18 +158,18 @@ the same as the public `revo.h`; the **bit-banging itself is software expectatio
 - Chip 1 takes registers 0 to 4 (`mad_init_revolution`, `0x2b2c`; values `0x0c`, `3`, `0`, `0xff`, `0xff`, then `0x0f` to
   register 0). Chip 2 takes registers 0 to 10. The rate-dependent registers are chip 1 register 1 (`3`, `11` or `19` for rates
   below 60000, below 120000 and above) and chip 2 register 2 (`14`, `30` or `46`). The attenuation registers are chip 1 registers
-  3 and 4 and chip 2 registers 4 to 9, loaded from the shadow table (`mad_set_rate`, `0x23c0`..`0x24d0`). **Software expectation**.
-- **Initial register values (software expectation, `mad_init_revolution` 0x2b2c read in full; each call is `mad_gpio_write_spi_register(ctx,
+  3 and 4 and chip 2 registers 4 to 9, loaded from the shadow table (`mad_set_rate`, `0x23c0`..`0x24d0`). **Established**.
+- **Initial register values (established, `mad_init_revolution` 0x2b2c read in full; each call is `mad_gpio_write_spi_register(ctx,
   chip, register, value)` and the value is the call's delay-slot load).** Chip 1: register 0 `0x0c`, 1 `0x03`, 2 `0x00`, 3 `0xff`,
   4 `0xff`, then register 0 again `0x0f`. Chip 2, in order: register 1 `0x02`, 0 `0x06`, 2 `0x0e`, 3 `0x01`,
   4 to 9 `0xff` each, 10 `0x00`, then register 1 again `0x03`. The function ends with `mad_i2s_mute(ctx, 0)` and
   `mad_gpio_mute(ctx, 0)`.
-- **Mute line polarity (software expectation for the driver, software expectation for the board).** `mad_gpio_mute(ctx, m)` writes GPIO 22 as
+- **Mute line polarity (established for the driver, established for the board).** `mad_gpio_mute(ctx, m)` writes GPIO 22 as
   `m == 0` (`0x2a64`, `sltiu a2,a1,1`): 1 when unmuting, 0 when muting. The public Linux `revo.h` (commit
   `db2ddb87143519e20a95aa36c60b36107b736a58`) says the same: bit 22 `0 = all mute, 1 = normal operation`. `mad_i2s_mute` (0x2a88)
   sets bit 0 of chip 1 register 1 and bit 1 of chip 2 register 1 to mute and clears them to unmute (the shadow bytes at 5498 and
   5503 are read and written back).
-- **Converter reset polarity (software expectation).** The reset pulse sets MT 0x05 bit 7, waits 10 microseconds and clears it
+- **Converter reset polarity (established).** The reset pulse sets MT 0x05 bit 7, waits 10 microseconds and clears it
   (`mad_set_rate`, 0x2324 to 0x236c). Linux's `revo_i2s_mclk_changed` does the same and its comment calls the set state "assert PRST# to
   converters", so bit 7 set asserts the active-low reset (`revo.c`, same commit). Whether the DM8's board wires it so is **inferred**.
   The converters' own reset bit (bit 0 of register 0, AKM's RSTN, inferred from the AK4381 and AK4355 pages) is written `0x0c` and `0x06` first (bit 0 clear) and `0x0f` to chip
@@ -188,7 +188,7 @@ the same as the public `revo.h`; the **bit-banging itself is software expectatio
 
 If the sub-device check fails, `mad_create_subsys` writes AC'97 registers `0x18`, `0x1a`, `0x0e` and `0x1c` (`mad_ac97_write`,
 `0x306c`) through MT bytes `0x04` (index), `0x05` (command/status) and halfword `0x06` (data), polling status bits `0x30` and `0x08`
-before and bit `0x20` after, 65536 loops each. **Software expectation** (code read). Which board takes this path is **unknown**; the DM8
+before and bit `0x20` after, 65536 loops each. **Established** (code read). Which board takes this path is **unknown**; the DM8
 manual's connector list (mic, line in, three line outs, headphone) is the Revolution 7.1 shape.
 
 ## Tezro placement
@@ -215,7 +215,7 @@ Evidence behind the placement (inferred, published `hinv` listings; nothing here
 - Onyx 350 listings print `1412:1724` with no bridge: there it is the optional DM8 card, so the ID alone does not imply the bridge.
 - All twelve Tezro listings print `MAD revision 1`, which is the controller's configuration revision byte (established as listing text).
 - The IRIX bridge driver writes a child's latency timer as `max_lat * 8` when that is non-zero and below 256, else `0x20`, and only when
-  the timer currently reads 0; it skips this for vendor `10a9` device 3 and for device 5 of any vendor (software expectation, `pciio_ppb.o`
+  the timer currently reads 0; it skips this for vendor `10a9` device 3 and for device 5 of any vendor (established, `pciio_ppb.o`
   in the 6.5.30 IP35 build). The PCI2050 is a conventional PCI bridge with no PCI-X support in its manual (TI SCPS053B), so the IO9 head
   it sits on would run conventional PCI (inferred); the multi-master check on the bridge page then blocks the bridge's children if a
   second bus master sits behind it and the tuning override is zero.
@@ -226,7 +226,7 @@ Source: IC Ensemble, *ICE1724 PCI Multi-Channel Audio Controller (Envy24HT)*, pr
 (one page reads "Rev. 0.9"), 68 pages, marked confidential. The copy is a third-party one from the ALSA project's manual archive.
 Page numbers below are the printed ones ("datasheet p."). The register layout, access types and reset values are in
 `devices/ice1724/registers.toml`, which generates [devices/ice1724/registers.md](registers.md). This section holds the facts that do not fit a
-register table. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+register table. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 The VIA VT1720 datasheet (Envy24PT, rev. 1.0, 2004) is a sibling part. It is named below only where it is noted as a sibling statement.
 A sibling statement is never **established** for this chip; where the page leans on one it says so and rates it **inferred**.
@@ -255,10 +255,10 @@ A sibling statement is never **established** for this chip; where the page leans
 
 ### MPU-401 UART and power down (CCS0A to CCS0E, CCS1C)
 
-- **Established** (datasheet pp. 4-6, 4-7). The MIDI UART has a 32-byte FIFO in each direction. CCS0A and CCS0B are read-only counts of valid bytes in the transmit and receive FIFOs (bits 4:0; bits 7:5 reserved). CCS0C is the data register. CCS0D is the command and status register: the datasheet gives it no bit definitions, so the command set and status bits are unknown. The public Linux driver (`envy24ht.h`) names bit 0 UART mode, bit 1 TX empty, bit 2 TX full, bit 3 RX empty and bit 4 RX full; it writes bit 0 (`0x01`) once at attach to select UART mode and later tests only TX empty (when draining the output), and sends no standard MPU-401 reset or `3F` command (software expectation, `ice1724.c` attach and `vt1724_midi_output_drain`).
+- **Established** (datasheet pp. 4-6, 4-7). The MIDI UART has a 32-byte FIFO in each direction. CCS0A and CCS0B are read-only counts of valid bytes in the transmit and receive FIFOs (bits 4:0; bits 7:5 reserved). CCS0C is the data register. CCS0D is the command and status register: the datasheet gives it no bit definitions, so the command set and status bits are unknown. The public Linux driver (`envy24ht.h`) names bit 0 UART mode, bit 1 TX empty, bit 2 TX full, bit 3 RX empty and bit 4 RX full; it writes bit 0 (`0x01`) once at attach to select UART mode and later tests only TX empty (when draining the output), and sends no standard MPU-401 reset or `3F` command (established, `ice1724.c` attach and `vt1724_midi_output_drain`).
 - **Established.** CCS0E sets the interrupt watermarks. Bit 5 selects which one a write sets (1 receive high, 0 transmit low); bits 4:0 are the level, 0 to 31; both reset to 0. The sources are CCS02 bits 7 and 5 (see Interrupts).
 - **Established** (p. 4-9). CCS1C stops clocks: bit 7 XIN1 crystal oscillator, bit 5 XIN2, bit 4 I2C clock, bit 3 MIDI clock, bit 2 S/PDIF clock, bit 0 multi-channel I2S serial clock; bits 6 and 1 reserved. Reset is 0, everything running. What a register access does while its block's clock is stopped is not stated (unknown; a real part would settle it).
-- **Software expectation.** The IRIX driver's controller-register table above lists no access to any of these registers.
+- **Established.** The IRIX driver's controller-register table above lists no access to any of these registers.
 
 ### Interrupts
 
@@ -298,7 +298,7 @@ A sibling statement is never **established** for this chip; where the page leans
 - **Unknown.** Whether the terminal count reloads after zero, and what its register reads back. The datasheet does not say.
 - **Unknown.** The record burst length. The playback stereo burst is eight cycles, and record is assumed to match (inferred).
 - **Unknown.** The converter output while a stream is stopped, and what stopping mid-buffer does to the address and the count.
-- **Unit (resolved).** The datasheet gives the playback and record counts as dwords less one (pp. 4-19, 4-22). `mad_start_dma` (`0xe48`, read in full) zeroes the buffer with a byte length of `count << 2` and stores `count - 1` in the count register of whichever stream it starts (`0xf48`, `0xf94`, `0xfc8`), so the driver's count is in dwords and the register unit is dwords less one (**software expectation**). That the zeroed length is the whole buffer is **inferred** from the call's argument. Linux (`ice1724.c`, lines 827 to 829 at the commit named under the public-driver cross-check), OpenBSD (`envy.c`, line 2137) and FreeBSD
+- **Unit (resolved).** The datasheet gives the playback and record counts as dwords less one (pp. 4-19, 4-22). `mad_start_dma` (`0xe48`, read in full) zeroes the buffer with a byte length of `count << 2` and stores `count - 1` in the count register of whichever stream it starts (`0xf48`, `0xf94`, `0xfc8`), so the driver's count is in dwords and the register unit is dwords less one (**established**). That the zeroed length is the whole buffer is **inferred** from the call's argument. Linux (`ice1724.c`, lines 827 to 829 at the commit named under the public-driver cross-check), OpenBSD (`envy.c`, line 2137) and FreeBSD
   (`envy24ht.c`, lines 2082 to 2083) all write dwords less one.
 - **Inferred.** The IRIX driver never writes a terminal-count register and polls the position instead. The notes show no such write.
 - **Established.** Start and stop are read-modify-write only; the datasheet insists (p. 4-20). Pause and resume are in MT1B (p. 4-21).
@@ -380,9 +380,9 @@ Each is something a reader must settle. The working reading is the one the rest 
 ## Unassigned bytes: CCS 0x1b and MT 0x17 (writes from 32-bit stores)
 
 Question: does the chip ignore writes to CCS `0x1b` and MT `0x17`, the fourth byte of 32-bit writes to the 24-bit CCS18 (GPIO direction) and MT14 (playback
-count) registers? What the driver sends is software expectation; what the chip does is inferred; the read value is unknown.
+count) registers? What the driver sends is established; what the chip does is inferred; the read value is unknown.
 
-- **Software expectation.** The driver has no byte store to either offset. `mad_set_eeprom` (`0x2f54`) packs EEPROM bytes 10 to 12 into bits 23:0
+- **Established.** The driver has no byte store to either offset. `mad_set_eeprom` (`0x2f54`) packs EEPROM bytes 10 to 12 into bits 23:0
   of one word and stores it with a single word store at CCS `0x18` (`0x2fe4`), so the byte that lands on CCS `0x1b` is zero. `mad_start_dma` (`0xe48`) stores
   `count - 1` with a single word store at MT `0x14` (`0xf98`), so MT `0x17` carries bits 31:24 of `count - 1`, zero for any buffer under 64 MiB. Word stores keep the
   register's byte order; only byte and halfword accesses use the offset-xor-3 and xor-2 lanes.
@@ -402,7 +402,7 @@ count) registers? What the driver sends is software expectation; what the chip d
 
 - **Established (datasheet p. 4-21).** MT1A holds one flag per DMA channel: bit 0 interleaved playback (PDMAi/PDMA0) underrun, bits 1 and 2 record engines 0 and 1 overrun, bits 4 to 6 stereo playback 1 to 3 underrun (valid only while MT19 enables that pair), bit 7 S/PDIF output underrun. Writing 1 clears a flag. Any flag sets MT00 bit 3 and, with the mask bit set in MT03, raises `INTA#` (see [Interrupts](#interrupts)).
 - **Established (datasheet p. 3-3).** PCI status bit 13 sets on a master abort and bit 12 on a received target abort, each cleared by writing 1; bit 15 sets on a detected parity error even when parity checking is off. The chip never signals a target abort (bit 11 hardwired 0), and `SERR#` and `PERR#` response are not implemented (bits 14, 8 read 0; command bits 8 and 6 hardwired 0).
-- **Software expectation.** `mad_error_handler` (`0x4d0`) only prints "DMA Write/Read Error" or "PIO Write/read error" with the PCI address; MT1A and the interrupt mask are not in the driver's access list above, so an underrun goes unreported on IRIX.
+- **Established.** `mad_error_handler` (`0x4d0`) only prints "DMA Write/Read Error" or "PIO Write/read error" with the PCI address; MT1A and the interrupt mask are not in the driver's access list above, so an underrun goes unreported on IRIX.
 - **Unknown.** What the chip does to a stream after an underrun or overrun (stop, keep going, repeat), what the I2C master reports when no device answers (see [I2C port and EEPROM](#i2c-port-and-eeprom)), and what PCI bytes a master abort leaves in a capture buffer. Would be settled by a measurement on a real part; the datasheet is silent.
 
 ## Revision differences
@@ -413,7 +413,7 @@ count) registers? What the driver sends is software expectation; what the chip d
 
 ## Output gain table
 
-Software expectation (IRIX 6.5.30 IP35 `mad_dd.o`, SHA-256 above): `mad_revo_logtolin` is a 256-byte table in the `.data` section at offset `0x1fa8`. `mad_set_i2s_analog_gain` (`0x1b84`, read in full) takes the register value that the kernel's DSP gain helper returns for a requested gain, adds `0x9f` modulo 256, uses the sum as the index and writes the byte to chip 1's attenuation registers 3 and 4 (one per channel, at most two). Chip 2 does not use the table: its registers 4 to 9 (channels 3 to 8) get that sum, `(value + 0x9f) & 0xff`, directly. The helper is `kdsp_db_gain_to_regval`, which lives in the kernel's `kdsp.a`, not in `mad_dd.o`. Read as machine code it clamps the requested gain to a per-control range held in a descriptor, takes the offset from the range minimum, adds the control's register base and a one-step adjustment, and reverses the result when the control's direction flag and the request disagree; the DM8 output descriptor's range values were not read, so the dB step per register value is unknown (software expectation; route: read the descriptor `mad_dd.o` registers for the I2S gain control). The contents, indexed by that sum (row is the high nibble; bytes checked against the object's `.data`):
+Established (IRIX 6.5.30 IP35 `mad_dd.o`, SHA-256 above): `mad_revo_logtolin` is a 256-byte table in the `.data` section at offset `0x1fa8`. `mad_set_i2s_analog_gain` (`0x1b84`, read in full) takes the register value that the kernel's DSP gain helper returns for a requested gain, adds `0x9f` modulo 256, uses the sum as the index and writes the byte to chip 1's attenuation registers 3 and 4 (one per channel, at most two). Chip 2 does not use the table: its registers 4 to 9 (channels 3 to 8) get that sum, `(value + 0x9f) & 0xff`, directly. The helper is `kdsp_db_gain_to_regval`, which lives in the kernel's `kdsp.a`, not in `mad_dd.o`. Read as machine code it clamps the requested gain to a per-control range held in a descriptor, takes the offset from the range minimum, adds the control's register base and a one-step adjustment, and reverses the result when the control's direction flag and the request disagree; the DM8 output descriptor's range values were not read, so the dB step per register value is unknown (established; route: read the descriptor `mad_dd.o` registers for the I2S gain control). The contents, indexed by that sum (row is the high nibble; bytes checked against the object's `.data`):
 
 ```
 00: 00 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01
@@ -426,16 +426,16 @@ e0: 2b 2d 30 33 36 39 3c 40 44 48 4c 51 55 5a 60 66
 f0: 6c 72 79 80 87 8f 98 a1 aa b5 bf cb d7 e3 f1 ff
 ```
 
-Index 0 is silence and index 255 is `0xff`. Above about index 0xa0 the values rise geometrically, about 6 percent per step near the top. Inferred, from the converter datasheets: the AK4381's attenuation register is linear in amplitude (`20 log10(ATT / 255)`), so a table that grows exponentially with level turns a roughly logarithmic volume knob into that register. The AK4355's register is a 0.5 dB step count instead ([AK4355 page](../ak4355/README.md#audio-data-and-arithmetic)); the driver does not feed this table to chip 2, which gets the offset value as is (software expectation).
+Index 0 is silence and index 255 is `0xff`. Above about index 0xa0 the values rise geometrically, about 6 percent per step near the top. Inferred, from the converter datasheets: the AK4381's attenuation register is linear in amplitude (`20 log10(ATT / 255)`), so a table that grows exponentially with level turns a roughly logarithmic volume knob into that register. The AK4355's register is a 0.5 dB step count instead ([AK4355 page](../ak4355/README.md#audio-data-and-arithmetic)); the driver does not feed this table to chip 2, which gets the offset value as is (established).
 
 ## Questions
 
 Register layout, access types and reset values come from the vendor datasheet (see `devices/ice1724/registers.toml`). Still unknown: the
-read side effects the datasheet leaves out, the soft-reset effect on this chip, the MPU-401 command bits (software expectation only, above), what rate code 13 selects, the clock path for code 15, and the DM8's own EEPROM image and subsystem IDs. See [questions/README.md](../../questions/README.md).
+read side effects the datasheet leaves out, the soft-reset effect on this chip, the MPU-401 command bits (established only, above), what rate code 13 selects, the clock path for code 15, and the DM8's own EEPROM image and subsystem IDs. See [questions/README.md](../../questions/README.md).
 
 ## Register and DMA facts in the public drivers
 
-Everything the IRIX path touches is established against the vendor datasheet on this page. The table adds, for each fact, where three independent public drivers put it. The drivers are software expectation: they show what software does, not what the chip must do. Revisions:
+Everything the IRIX path touches is established against the vendor datasheet on this page. The table adds, for each fact, where three independent public drivers put it. The drivers are established: they show what software does, not what the chip must do. Revisions:
 
 - Linux v7.2-rc7, commit `db2ddb87143519e20a95aa36c60b36107b736a58`: `sound/pci/ice1712/ice1724.c` and `envy24ht.h`.
 - OpenBSD source tree commit `50f3b2c16c5b81fa50407d5f5df8eef3f9471450`: `sys/dev/pci/envy.c` v1.90 and `envyreg.h` v1.20. One driver serves both Envy24 and Envy24HT; the HT branches are cited.

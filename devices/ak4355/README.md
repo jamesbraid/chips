@@ -39,7 +39,7 @@ Established (datasheet pp. 18 and 19): PDN low sets 00H = `0x95` (ACKS 1, DIF `0
 
 Established (datasheet pp. 10, 15 and 17): reset by PDN low once at power-up after MCLK, LRCK and BICK are present; the part stays in power-down until MCLK and LRCK arrive; writes are inhibited while PDN is low or MCLK is absent; a change of MCLK ratio or DFS needs a reset by PDN or RSTN.
 
-Software expectation (IRIX 6.5.30 `mad_init_revolution`, [values](../ice1724/README.md#converters-on-the-gpio-port-revolution-path) decoded against the datasheet): register 1 `0x02` (soft-mute, RSTN clear), register 0 `0x06` (manual clock mode, 24-bit I2S, zero detect off), register 2 `0x0e` (three DACs powered, normal speed), register 3 `0x01`, the six attenuators `0xff`, register 0AH `0`, then register 1 `0x03` (RSTN set, still muted); the driver unmutes by clearing SMUTE afterwards. The public Linux table `inits_ak4355` (`sound/i2c/other/ak4xxx-adda.c`, Linux commit `db2ddb871435`) has the same order, with the attenuators muted (`0x00`) and the last register-1 write `0x01` (un-reset and unmute); its comments call registers 0 and 2 "RSTN#=0" and register 1 the un-reset.
+Established (IRIX 6.5.30 `mad_init_revolution`, [values](../ice1724/README.md#converters-on-the-gpio-port-revolution-path) decoded against the datasheet): register 1 `0x02` (soft-mute, RSTN clear), register 0 `0x06` (manual clock mode, 24-bit I2S, zero detect off), register 2 `0x0e` (three DACs powered, normal speed), register 3 `0x01`, the six attenuators `0xff`, register 0AH `0`, then register 1 `0x03` (RSTN set, still muted); the driver unmutes by clearing SMUTE afterwards. The public Linux table `inits_ak4355` (`sound/i2c/other/ak4xxx-adda.c`, Linux commit `db2ddb871435`) has the same order, with the attenuators muted (`0x00`) and the last register-1 write `0x01` (un-reset and unmute); its comments call registers 0 and 2 "RSTN#=0" and register 1 the un-reset.
 
 ## Interrupts
 
@@ -55,7 +55,7 @@ Established (datasheet pp. 11 and 17): audio is MSB first. The control frame is 
 
 ## Error behaviour
 
-Established (datasheet pp. 15 and 17): writes while PDN is low or MCLK is absent are inhibited, and the port has no acknowledgement or read path to say so. Click noise occurs at PDN, RSTN and PW edges. Unknown: what a write to 0BH to 1FH does; the datasheet only says not to write them. The QEMU model logs a guest error and drops such a write (approximation, no hardware basis); a bench write to 0BH to 1FH with a read of the analog outputs and DZF would discriminate. Also unknown: what the part does with a frame of other than 16 clocks, a frame with the read bit clear, or a chip address other than `11`. The datasheet says only that the read command and chip address are not supported (p. 17). The QEMU model refuses and counts all three, which is an approximation; the same bench setup settles them.
+Established (datasheet pp. 15 and 17): writes while PDN is low or MCLK is absent are inhibited, and the port has no acknowledgement or read path to say so. Click noise occurs at PDN, RSTN and PW edges. Unknown: what a write to 0BH to 1FH does; the datasheet only says not to write them. The QEMU model logs a guest error and drops such a write (inferred, no hardware basis); a bench write to 0BH to 1FH with a read of the analog outputs and DZF would discriminate. Also unknown: what the part does with a frame of other than 16 clocks, a frame with the read bit clear, or a chip address other than `11`. The datasheet says only that the read command and chip address are not supported (p. 17). The QEMU model refuses and counts all three, which is inferred; the same bench setup settles them.
 
 ## Timing and ordering
 
@@ -69,7 +69,7 @@ Unknown: whether other revisions of the AK4355 differ; the only datasheet held i
 
 ## Software expectations
 
-IRIX `mad_dd.o` (IP35 build) treats it as write-only serial chip 2: the sequence above, a rate-dependent write to register 2 (`0x0e`, `0x1e`, `0x2e` for normal, double and quad speed, decoded against p. 19) on each rate change, six attenuator writes from the driver's shadow table, and the mute bit through `mad_i2s_mute`. Software expectation only.
+IRIX `mad_dd.o` (IP35 build) treats it as write-only serial chip 2: the sequence above, a rate-dependent write to register 2 (`0x0e`, `0x1e`, `0x2e` for normal, double and quad speed, decoded against p. 19) on each rate change, six attenuator writes from the driver's shadow table, and the mute bit through `mad_i2s_mute`. Established only.
 
 ## Errata and driver workarounds
 
@@ -77,7 +77,7 @@ No erratum is published in the datasheet held. The IRIX driver rewrites the conv
 
 ## Board wiring
 
-Software expectation ([ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus)): serial clock GPIO 1, data GPIO 3, chip select GPIO 6 (active low), mute GPIO 22. The three data pairs are probably on `PSDOUT1` to `PSDOUT3` ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet), inferred). Inferred: the driver does not drive PDN. The Revolution path it reads in full (`mad_init_revolution` and its GPIO helpers) writes only GPIO 1, 3, 4 to 6 and 22, so no listed pin is a power-down line; no other routine's GPIO writes were searched; listing every GPIO write in the driver would settle it. Unknown: the DZF and PDN connections and the output stage; would be settled by a board photograph or schematic.
+Established ([ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus)): serial clock GPIO 1, data GPIO 3, chip select GPIO 6 (active low), mute GPIO 22. The three data pairs are probably on `PSDOUT1` to `PSDOUT3` ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet), inferred). Inferred: the driver does not drive PDN. The Revolution path it reads in full (`mad_init_revolution` and its GPIO helpers) writes only GPIO 1, 3, 4 to 6 and 22, so no listed pin is a power-down line; no other routine's GPIO writes were searched; listing every GPIO write in the driver would settle it. Unknown: the DZF and PDN connections and the output stage; would be settled by a board photograph or schematic.
 
 ## Behaviour checklist
 

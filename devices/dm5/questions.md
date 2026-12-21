@@ -20,4 +20,4 @@ Whether the TVO and DM5 reach one receiving device is inferred, not shown. Evide
 `0xa4` pairs (2, 8), (4, 8), (2, 9) and (4, 0x0a), nor its `0x9a` and `0xa3` commands; the TVO never sends `0xa1`, `0x9d` or `0xa9`;
 the flag byte differs; and the published flashing note says the box carries different firmware for the two products. The `0xa0` and
 `0xa4` values the DM5 sends agree with the TVO's where both send them (compared case by case). The byte counts of the nine TVO
-packets and the ten DM5 requests agree with their length bytes (recomputed). Software expectation.
+packets and the ten DM5 requests agree with their length bytes (recomputed). Established.

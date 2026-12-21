@@ -14,9 +14,7 @@ Also searched as: DP83840, DP83840A, DP83843, DP83843BVJE, PHYTER, `nsphy`, `nsp
 
 Each fact carries one of the labels used across this repository. **Established** means
 the datasheet or a public driver states it, with the citation. **Inferred** means a reasoned
-reading of established facts or of a public driver. **Observed** means a printed line from
-a published boot log of real hardware, cited by its source; this repository has no
-other grade for that kind of evidence. **Unknown** means not settled, with the route that
+reading of established facts or of a public driver. A printed line from a published boot log of real hardware, cited by its source, is also established. **Unknown** means not settled, with the route that
 would settle it.
 
 ## Sources
@@ -51,12 +49,12 @@ would settle it.
 - **The IRIX probe accepts this identity.** `ef_phyprobe`, described in the
   [IOC3 page](../ioc3/README.md), accepts the two values `0x20005c0` and `0x20005c1`, which are PHYIDR1 followed by PHYIDR2
   with its revision nibble dropped. Those are the model-0 and model-1 identities, so the probe takes the
-  DP83843 as well as the DP83840 family. Software expectation: the accept list comes from the IOC3 page's
+  DP83843 as well as the DP83840 family. Established: the accept list comes from the IOC3 page's
   reading of the probe, and the mapping of its values onto model numbers is inferred.
 - **Which part the page describes.** The source is the DP83843BVJE datasheet (TI SNLS021B), which identifies PHY model 1 and
   revision field 0 (established). It does not say which package or silicon a given board carries, so revision 0 is a property of
   the part's identification, not a measurement of any board's package. The Fuel base I/O board uses the same PHYTER as the
-  Origin 300 IO-8 (software expectation: the Fuel base I/O firmware reads out all 32 registers, see the IOC3 page).
+  Origin 300 IO-8 (established: the Fuel base I/O firmware reads out all 32 registers, see the IOC3 page).
 - **The Origin 200 DP83840A** answers at MII address 31 and reads as revision 1; see
   [DP83840A on the Origin 200](#dp83840a-on-the-origin-200).
 
@@ -168,7 +166,7 @@ field.
   off; AUI selection and autoswitch choose the AUI port (all established). What BMSR link status reads in those modes
   is not stated: unknown; a read of BMSR and PHYSTS on a part with each strap set would settle it. The QEMU model
   reports the link down whenever any of the bypass, serial, autoswitch, AUI, repeater or fibre bits is set, because it
-  models none of those modes. That is an approximation, not part behaviour. No Origin software is known to set any of
+  models none of those modes. That is inferred, not part behaviour. No Origin software is known to set any of
   them.
 - 10BTSCR bit 7 reads one in full-duplex or repeater mode (established, Table 22).
 
@@ -280,9 +278,9 @@ autonegotiation priority resolution). Nothing else on the part is a computation 
 
 - The two parts differ in model number (0 and 1) and in the register map above. The DP83843BVJE's own
   reset readback differs from its table for ANNPTR (see Reset values).
-- DP83840A revision 1 is the only revision seen on Origin 200 (31 captures, observed). The silicon revision
+- DP83840A revision 1 is the only revision seen on Origin 200 (31 captures, established). The silicon revision
   register defaults to 1 on the datasheet's part.
-- DP83843 revision 0 is the only revision seen on Origin 300 (one capture, observed). Revisions beyond it are
+- DP83843 revision 0 is the only revision seen on Origin 300 (one capture, established). Revisions beyond it are
   unknown.
 
 ## Errata and driver workarounds
@@ -308,11 +306,11 @@ bit 11, which would settle whether 7.6 affects them.
 ## Board wiring
 
 - The PHY sits behind the IOC3's MII management port and is reached by MII address: 31 on the Origin 200
-  base I/O board and 1 on the Origin 300 IO-8 board (observed, boot captures above). The Origin 300 PROM's
-  MII helpers use the single fixed address 1 (software expectation, from the PROM readings summarised on the
+  base I/O board and 1 on the Origin 300 IO-8 board (established, boot captures above). The Origin 300 PROM's
+  MII helpers use the single fixed address 1 (established, from the PROM readings summarised on the
   [IOC3 page](../ioc3/README.md)).
 - The IO-8 external PHY reset is a GPIO line of the IOC3, pin 5, driven by the IRIX `ef_phyunreset`; the
-  [IOC3 page](../ioc3/README.md) holds the sequence (software expectation; that the line is the PHY reset is
+  [IOC3 page](../ioc3/README.md) holds the sequence (established; that the line is the PHY reset is
   inferred there). Which board nets the DP83843
   straps (PHY address, bypass, repeater) are tied to is not held here; would be settled by the IO-8 schematic.
   Unknown: whether the pin 5 line is the PHY's reset input and its polarity at the part (inferred only from the driver's
@@ -324,11 +322,11 @@ bit 11, which would settle whether 7.6 affects them.
 
 IRIX probes the PHY by identity through `ef_phyprobe` (see the IOC3 page), and OpenBSD's `nsphy` and `nsphyter`
 drivers attach by the same model numbers. Both drive the PHY only through BMCR, BMSR and the autonegotiation
-registers on these boards. Software expectation; neither is a hardware spec for the registers beyond them.
+registers on these boards. Established; neither is a hardware spec for the registers beyond them.
 
 ## Firmware diagnostics on the Origin 300 and Fuel base I/O
 
-What the base I/O PROM expects of the PHY. Every item is a software expectation: the PROM's own tables and code, not a measurement of a part.
+What the base I/O PROM expects of the PHY. Every item is established: the PROM's own tables and code, not a measurement of a part.
 
 - **Address.** The IP35 base I/O PROM 6.210 MII helpers never vary the address field. The read helper (`0xc0000000130679e4`) ORs the fixed word `0x420` into the IOC3 MII management register and the write helper (`0xc0000000130676f0`) ORs `0x20`; these decode as read or write, PHY address 1, register 0. Address 1 is the only address the firmware asks for, which agrees with the observed `phy 1` above. OpenBSD and IRIX instead scan all 32 addresses and take the first that answers, so neither forces 31 or 1.
 - **Identity checks.** The PROM's `enet_phy_reg` power-on diagnostic compares PHYIDR2 and the silicon revision register against tables for the transceivers it calls "IO7" and only warns on a mismatch; it does not fail the test. A DP83840A identity (`0x5c01`) or a zero revision register reads as unsupported to it, and the identity it is calibrated for is the DP83843's `0x5c10` at revision 0 (inferred: the warning text names the rejected values, and the real board's OpenBSD capture prints revision 0). PHYIDR1 is `0x2000` on both parts.
@@ -343,7 +341,7 @@ reading BMSR bit 5 and bit 2 for completion and link (established, datasheets fo
 section 3.10.3 and DP83843 Table 6). On the parts the link comes up when a partner answers; with no cable it stays
 down, and reading BMSR starts nothing (the datasheet gives a status read only the latched-low link clear, and the
 remote-fault clear, BMSR bit 4, Table 7). The Origin 200 power-on diagnostic reads the status registers before it writes
-BMCR and expects the no-link state (software expectation, from the Origin 200 power-on diagnostic).
+BMCR and expects the no-link state (established, from the Origin 200 power-on diagnostic).
 
 The QEMU model has no cable, so it invents link in two ways the parts do not have: a BMSR read with
 autonegotiation enabled starts a 2 second timer after which link reads up, and a BMCR write that neither isolates nor

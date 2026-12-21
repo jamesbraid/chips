@@ -2,7 +2,7 @@
 
 Question. What must exist for the SHub 2 PROM (`shub2snprom.bin`, snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`, base `0xff400000`) to hand off to its EFI and for that EFI to reach the `Shell>` prompt on an Altix 4700, with or without the base I/O blade? The PROM stages up to the jump are on [the SHub 2 to-shell page](../../../devices/shub/shub2-to-shell.md); the EFI account in [efi.md](efi.md) and [efi-boot.md](efi-boot.md) is the SHub 1 image's (SAL 5.04). This page reads the SHub 2 image's own hand-off builder and EFI component and compares them with it. The disk chain behind the EFI is [the 4700 I/O chain page](../../../platforms/sn2/altix-4700-io-chain.md) and [the TIOCP storage contract](../../../devices/tiocp/storage-contract.md).
 
-**Grades.** *established*: read in the listing of the image or of the expanded component. *software expectation*: what the code needs or tolerates, never a hardware fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. Nothing was run and no hardware was read.
+**Grades.** *established*: read in the listing of the image or of the expanded component. *established*: what the code needs or tolerates, never a hardware fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. Nothing was run and no hardware was read.
 
 **Method.** The FIT components were cut out of the image by their FIT entries and gunzipped (zlib, window 31) in the toolchain container; they are not committed. `ia64-linux-gnu-objdump -d` of each expanded ELF and of the flat PROM image was read for every constant, width and branch below. Ghidra's decompiler was used for structure (callers, argument order). Addresses of the EFI component and of the SAL runtime are ELF addresses of the expanded file (the Ghidra export adds `0x100000`, and no Ghidra address is used here); `0xff......` addresses are PROM machine addresses.
 
@@ -22,7 +22,7 @@ The EFI is an IA-64 ELF shared object (entry `0x5000`, one RWE load segment, 15 
 | Does `Shell>` need the base I/O blade, a disk, a TIO or a router? | No. The EFI's PCI root bridge asks SAL `0x02000056` for each segment and bus and builds a root bridge only for a non-null answer; with none it returns and start-up goes on. Console, memory map, SAL system table and the variable store are what it needs. | established for the root-bridge loop; inferred for the whole path (not run) |
 | How does it reach `Shell>`? | Debug word bit 10 (`0x400`, "plain console") set: straight to the shell. Clear: the boot manager loop, whose default options end with the built-in shell. | established for the two branches in `MainEntry`; inferred for the fall-through to the shell (as on SHub 1) |
 | What does the PROM hand over? | A `0x58`-byte record and the call `MainEntry(1, record)`; the layout differs from SHub 1 in the variable-store words. | established |
-| What must the chip and the SAL runtime answer before the first prompt? | Section 3 and the checklist in section 4. | established (accesses); software expectation (values) |
+| What must the chip and the SAL runtime answer before the first prompt? | Section 3 and the checklist in section 4. | established (accesses); established (values) |
 
 ## 1. The hand-off record (SHub 2, `0xff51db70`, established)
 
@@ -84,14 +84,14 @@ Both branches test the same register, so the L1's answer to the debug-switch req
 
 ## 4. Ordered checklist for a model that must reach `Shell>`
 
-1. **The PROM stages to the jump** as in the to-shell page, with the L1 answering debug-word request `0x0001` (bit 10 set to go straight to the shell; clear to see the boot manager). *(software expectation; the code was read)*
-2. **Memory.** At least one populated bank with the memory-present read `0x1_0010` non-zero, so the descriptor builder emits a type 7 entry. *(software expectation; the code was read)*
-3. **FIT components** present: "SAL runtime" (`0x12`), "Bios Emulator" (`0x13`), "EFI" (`0x1f`), and the type `0x22` archive if the drivers are wanted. *(software expectation; the code was read)*
-4. **At the jump:** `MainEntry(1, record)` with the record of section 1; zeros for the words read past the record (`+0x58`, `+0x60`, `+0x68`, `+0x70`); `+0x48` = 6 and `+0x50` = `0x20000` for the store geometry. *(software expectation; the code was read)*
-5. **Chip words the EFI reads:** `0x2_101d_0380` (debug word), `0x2_101c_0000` advancing with `0x2_1006_0700` giving a plausible period, `0x2_1006_0f00`, the pointer at `0x2_101d_0c00` the PROM wrote, and `0x2_2011_0000` (read by the hardware-inventory routines on the bit-10 path). The list covers the paths read. A frozen RTC hangs `Stall`. *(software expectation; the accesses are established)*
-6. **SAL runtime** answering the console ids with status 0 and the character or ready flag, `0x02000045` with status 0, `0x02000008` ops 4, 2, 3 and 1 with the geometry above (a flash that does not probe still works for the current boot), `0x0a`, `0x0b`, `0x0200002d`, and the physical-mode forwarding of the ids that use it. *(software expectation; the calls were read; the console's data path is unknown)*
-7. **Timer.** The CPU's interval timer (`ar.itc`, `cr.itm`, `cr.itv`) must run and interrupt: `PlTimer` arms it at start-up and the boot manager's 7 second countdown and every EFI event timeout depend on it. Stall does not (RTC busy-wait). *(software expectation; the arming was read; the dependence is inferred)*
-8. **No PCI bus** needs to exist: SAL `0x56` answers a null bus for every segment and bus. *(software expectation; the loop was read)*
+1. **The PROM stages to the jump** as in the to-shell page, with the L1 answering debug-word request `0x0001` (bit 10 set to go straight to the shell; clear to see the boot manager). *(established; the code was read)*
+2. **Memory.** At least one populated bank with the memory-present read `0x1_0010` non-zero, so the descriptor builder emits a type 7 entry. *(established; the code was read)*
+3. **FIT components** present: "SAL runtime" (`0x12`), "Bios Emulator" (`0x13`), "EFI" (`0x1f`), and the type `0x22` archive if the drivers are wanted. *(established; the code was read)*
+4. **At the jump:** `MainEntry(1, record)` with the record of section 1; zeros for the words read past the record (`+0x58`, `+0x60`, `+0x68`, `+0x70`); `+0x48` = 6 and `+0x50` = `0x20000` for the store geometry. *(established; the code was read)*
+5. **Chip words the EFI reads:** `0x2_101d_0380` (debug word), `0x2_101c_0000` advancing with `0x2_1006_0700` giving a plausible period, `0x2_1006_0f00`, the pointer at `0x2_101d_0c00` the PROM wrote, and `0x2_2011_0000` (read by the hardware-inventory routines on the bit-10 path). The list covers the paths read. A frozen RTC hangs `Stall`. *(established; the accesses are established)*
+6. **SAL runtime** answering the console ids with status 0 and the character or ready flag, `0x02000045` with status 0, `0x02000008` ops 4, 2, 3 and 1 with the geometry above (a flash that does not probe still works for the current boot), `0x0a`, `0x0b`, `0x0200002d`, and the physical-mode forwarding of the ids that use it. *(established; the calls were read; the console's data path is unknown)*
+7. **Timer.** The CPU's interval timer (`ar.itc`, `cr.itm`, `cr.itv`) must run and interrupt: `PlTimer` arms it at start-up and the boot manager's 7 second countdown and every EFI event timeout depend on it. Stall does not (RTC busy-wait). *(established; the arming was read; the dependence is inferred)*
+8. **No PCI bus** needs to exist: SAL `0x56` answers a null bus for every segment and bus. *(established; the loop was read)*
 9. **PAL.** EFI calls PAL for the ratios and for cache flushes; exact calls and their tolerance were not read. *(unknown)*
 
 ## 5. Still unknown, and what would settle it

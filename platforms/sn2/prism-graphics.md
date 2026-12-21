@@ -5,9 +5,9 @@ already hold, which existing work could stand in for the chip, and the smallest 
 chip-level and driver-level view to the attachment facts already on [the Prism overview](prism.md#graphics-attachment) and
 [graphics attachment](graphics-attachment.md); where those pages already state a fact it is linked, not repeated.
 
-Ratings: **established** (read in full in a document, public source or shipped binary), **software expectation** (what public
+Ratings: **established** (read in full in a document, public source or shipped binary) (what public
 driver or firmware code needs; never a silicon fact), **inferred** (reasoned; the reason is given), **unknown** (the route that
-would settle it is in the last section). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). A third-party report (a commit message or blog post) is inferred at best.
+would settle it is in the last section). **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). A third-party report (a commit message or blog post) is inferred at best.
 
 Sources: the SGI Prism guides cited on the Prism pages (printed page numbers; PDF page equals printed page for 007-4751-001 and
 007-4701-003 p.23 is PDF 45); `007-4751-001` *Obtaining Maximum Performance on Silicon Graphics Prism Visualization Systems*;
@@ -72,11 +72,11 @@ and [Linux register access](../../software/linux/prism-linux-mmio.md); this sect
 | PCI memory windows `0x100000..0x3fffffff`, `0x40000000..0x7fffffff`, `0x80000000..0xbfffffff`, 64 KiB I/O, 1 MiB legacy memory | PROM 5.04 `tioca_bus_fixup` (`10.54@0xffb7d700`); SAL 4.65 maps only the I/O and legacy windows | where the card's BARs and the legacy VGA window land | established |
 | BAR pools: memory `0xc0000` (size `0x40000`), memory `0x100000` (size `0xfff00000`), I/O `0x1000` (size `0xefff`) | PROM `tioca_pci_init`: sizes every BAR and the ROM BAR, places them first-fit, sets command `7` | two 128 MiB BARs land at `0x08000000` and `0x10000000`, matching the 2019 log | established (code); the match is inferred |
 | AGP setup of the card | PROM `tioca_agp_func_init` (`10.54@0xffb7b250`): if the card's AGP status has 3.0 and 8x, write control1 calibration field and AGP command `0x7d006322`; else stay in PCI mode | needs an AGP capability (id 2) on the card | established (code); the card's AGP status is unknown |
-| Aperture `0x80000000..0xffffffff`, GART table (1 MiB at 16 KiB pages), DMA mode choice (64-bit direct, 48-bit direct, GART) | Linux `tioca_gart_init`, `tioca_dma_map`; `sgi-agp` | the card's DMA addresses | software expectation |
+| Aperture `0x80000000..0xffffffff`, GART table (1 MiB at 16 KiB pages), DMA mode choice (64-bit direct, 48-bit direct, GART) | Linux `tioca_gart_init`, `tioca_dma_map`; `sgi-agp` | the card's DMA addresses | established |
 | Legacy VGA I/O ports and `0xa0000` | EFI through SAL `0x02000052` (legacy I/O port access done by the PROM); the memory map has no descriptor for `0xa0000` | the VGA text console | established for the call; inferred for use |
 | VGA choice | EFI `SnSelectVGAConsole` calls SAL `0x0200005d`; variables `NoVGA`, `VGACons`; PCDP/HCDP v3 table written by `PcdpSetup` with entries for PCI class 3 subclass 0 only ([EFI](../../software/firmware/snprom/efi.md)) | selects the console VGA device, publishes it to Linux | established for 5.04; SAL 4.65 has no such call |
 | Option ROM | the PROM carries an x86 BIOS emulator component (FIT type `0x13`, `0x16ab0` bytes) that SAL_B runs on a class `0x030000` device's ROM during I/O set-up unless the POD variable `NoBiosEmu` is set; the TIOCA code sizes and places the ROM BAR; the EFI only copies the ROM into memory and never executes it ([VGA page](../../software/firmware/snprom/efi-vga.md#5-option-rom-and-the-x86-bios-emulator)) | post the card and set text mode | established for the code; whether the Prism boards carry a ROM is unknown |
-| Card BARs (R3xx-class layout) | Linux `radeon`: BAR 0 aperture, an I/O BAR, BAR 2 64 KB register window (`radeon_device_init`: BAR 2 at line 1399, counted from a read at 1330) | MMIO | software expectation; Prism BAR sizes beyond the 2019 log's 128 MB BAR 0 unknown |
+| Card BARs (R3xx-class layout) | Linux `radeon`: BAR 0 aperture, an I/O BAR, BAR 2 64 KB register window (`radeon_device_init`: BAR 2 at line 1399, counted from a read at 1330) | MMIO | established; Prism BAR sizes beyond the 2019 log's 128 MB BAR 0 unknown |
 
 **What the EFI shows.** The EFI is a 1.10 sample-implementation lineage. A string and GUID search of the whole image
 ([the VGA page](../../software/firmware/snprom/efi-vga.md#short-answers)) finds no GOP and no `GraphicsOutput` text (established
@@ -85,7 +85,7 @@ nothing on a PCI device produces it (inferred), so the console on a VGA card is 
 (established). The serial console is always present (SAL `0x21` to `0x2d`) and is the console the T2 image uses
 (`console=ttySG0,38400n8`).
 
-**What Linux needs for a console, in order (software expectation):** (1) a PCDP/HCDP revision 3 table with a primary-console VGA
+**What Linux needs for a console, in order (established):** (1) a PCDP/HCDP revision 3 table with a primary-console VGA
 descriptor, else `sn_setup` prints "Disabling VGA console" ([early boot](../../software/linux/sn2-early-boot.md)); (2) the TIOCA bus record (type 4, revision 2 or
 more, SAL 4.06 or later) and plain-storage TIOCA registers; (3) a BAR assignment the kernel can claim (the 2019 kernels could not
 claim a 128 MB BAR; the Prism ISO kernel uses the ACPI path, DSDT `0x20101`, [Prism Linux](../../software/linux/prism-linux.md));
@@ -93,7 +93,7 @@ claim a 128 MB BAR; the Prism ISO kernel uses the ACPI path, DSDT `0x20101`, [Pr
 (`etc/modprobe.d/radeon-prism.conf` on the ISO, established as text); the ISO's GRUB entry blacklists `radeon` and `amdgpu`; `vgacon` and
 the fbdev core are built in (`modules.builtin`).
 
-**What `radeon` does on an R420 (software expectation, `r420_init`, lines 378 to 469 at `db2ddb871435`).** Resets the GPU, then needs
+**What `radeon` does on an R420 (established, `r420_init`, lines 378 to 469 at `db2ddb871435`).** Resets the GPU, then needs
 the card posted (`radeon_boot_test_post_card`); reads a BIOS (`radeon_get_bios`) and initialises ATOM or COMBIOS tables from it;
 starts AGP (an `radeon_agp_init` failure drops to PCI mode); sets the memory controller (`r300_mc_init`); and calls `r420_startup`. A
 `r420_startup` failure disables acceleration and still returns success, so a display without a working command processor is
@@ -129,15 +129,14 @@ image is not held (unknown).
 - **Chip engine.** No engine for any R3xx or R4xx part exists in our work; the R300 family is a planned per-board reference engine
   whose input is voyager's contract. For the R350 board the voyager contract applies directly: Linux gives R300 and R350 one ASIC
   table and one microcode file, and voyager's delta page finds no public difference a model that does not time the pipe would see
-  beyond a macro-tile threshold (software expectation). The R420 board needs the delta list: `GB_PIPE_SELECT` reporting four pipes,
+  beyond a macro-tile threshold (established). The R420 board needs the delta list: `GB_PIPE_SELECT` reporting four pipes,
   four-way per-pipe state, 66 more shader registers and a bank-selected code space, a second microcode image, a memory-controller
-  index port at `0x1f8`/`0x1fc`, and the CP resync pair at `0x778`/`0x77c` (software expectation, public Linux and Mesa only). The
+  index port at `0x1f8`/`0x1fc`, and the CP resync pair at `0x778`/`0x77c` (established, public Linux and Mesa only). The
   R420 instruction encoding beyond the address extension and the shader arithmetic are unknown.
 - **Evidence that fits.** The command-packet set, ring, indirect buffers, fences, interrupts and scan-out registers are the same
-  under IRIX (established, whole routines read) and Linux (software expectation), so the shared contract is not a Prism guess.
+  under IRIX (established, whole routines read) and Linux (established), so the shared contract is not a Prism guess.
   What differs on Prism is the bus: IRIX parks the AGP aperture and sees only Bridge-family chips, Linux on Prism uses AGP 8x
-  through the TIOCA GART. The chip-side AGP and GART registers (`AGP_BASE`, `MC_AGP_LOCATION`, the `AIC_*` block) are therefore a
-  software expectation from `radeon` only, and are not IRIX-evidenced.
+  through the TIOCA GART. The chip-side AGP and GART registers (`AGP_BASE`, `MC_AGP_LOCATION`, the `AIC_*` block) are therefore established from `radeon` only, and are not IRIX-evidenced.
 - **A stock PC-emulator ATI device** covers only pre-R300 parts (Rage 128 Pro and RV100, 2D) and cannot stand in for either
   Prism board; it would be scaffolding at best and not an evidence-based reference.
 - **Standard VGA.** Legacy VGA text and graphics modes are an industry-standard contract, not an ATI fact, so a standard VGA core is
@@ -168,7 +167,7 @@ image is not held (unknown).
 4. **Linux framebuffer (2D, no acceleration).** `radeon` on R350 or R420 with the ISO kernel's `agpmode=8`: posted card, a BIOS
    (ATOM or COMBIOS) from the ROM, the memory controller (`MC_FB_LOCATION` at MC 0, `AGP_BASE`, `MC_AGP_LOCATION`), CRTC and PLL
    registers, the GART or AGP aperture path through the TIOCA, and the ring/scratch writes `r420_startup` makes. Prerequisites: a
-   Prism ROM image or a defined stand-in for the BIOS tables (an approximation that needs a stated limit and an independent check), voyager's
+   Prism ROM image or a defined stand-in for the BIOS tables (inferred that needs a stated limit and an independent check), voyager's
    display and CP register pages, and for R420 the delta list. Whether `radeon` shows a display with a non-executing CP is read
    only as code (`r420_init` tolerates a failed startup); not tested.
 5. **3D engine.** The R300-family reference engine from voyager's contract, the R350 first (`R300_cp.bin`), then the R420 delta. Prerequisites:

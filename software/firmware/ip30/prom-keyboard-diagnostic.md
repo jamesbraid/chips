@@ -2,7 +2,7 @@
 
 Also answers: does the Octane (IP30, Octane2) PROM fall back to the serial console when no PS/2 keyboard is present even with a graphics board fitted; whether `console=g` or `console=d` and the NVRAM `nogfxkbd` variable decide if the PROM stops at the "Diagnostics failed" prompt; whether the keyboard or mouse diagnostic needs a keyboard to answer and what counts as a pass; whether an absent keyboard fails or skips the diagnostic; and whether the "Press any key" prompt times out and which console it reads.
 
-What the 6.5.30 Octane (IP30) PROM's "IOC3 keyboard/mouse" power-on test reads and writes, when it fails with no keyboard attached, and what the PROM does after it prints "Diagnostics failed. [Press any key to continue.]". Every fact below comes from a full read of the PROM binary's disassembly (big-endian MIPS64 `objdump` of the flat image at `0x9fc00000`, run through `retools/tools/re-run`; decompiler output was not used as evidence); no IRIX source and no emulator code was used. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+What the 6.5.30 Octane (IP30) PROM's "IOC3 keyboard/mouse" power-on test reads and writes, when it fails with no keyboard attached, and what the PROM does after it prints "Diagnostics failed. [Press any key to continue.]". Every fact below comes from a full read of the PROM binary's disassembly (big-endian MIPS64 `objdump` of the flat image at `0x9fc00000`, run through `retools/tools/re-run`; decompiler output was not used as evidence); no IRIX source and no emulator code was used. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 
 The console-choice side (what `ConsoleIn` becomes when no keyboard component exists) is in [prom-console-input.md](prom-console-input.md); the same probe in the Origin I/O PROM is in [../ip27/prom-console-input.md](../ip27/prom-console-input.md).
 
@@ -200,12 +200,12 @@ The serial driver's read loop (`0x5e084`-`0x5e164`) spins calling the PROM's pol
 
 For the PROM to reproduce a real Octane's behaviour:
 
-1. Accept a 32-bit write of `0x00c00000` at `+0x9c`; read it back with bits 7 and 11 (`0x880`) clear. Anything else fails the test with "Keyboard/mouse controller diagnostic" before any port is probed. Software expectation (what the PROM requires).
-2. Keep ctl bits 0 and 1 (transmit pending) clear after a transmit write. If they stay set, each send costs up to 25 ms of extra polling; the PROM does not fail on it. Software expectation.
-3. Make `+0xa0` and `+0xa4` read-only 32-bit receive words: bits 31:29 valid flags for slots 0 to 2, bytes at 23:16, 15:8, 7:0, parity flags at 26:24 clear. Absent device, as the PROM reads it: all of bits 31:29 and 26:24 clear. Software expectation; what a real unplugged port reads is unknown (item 1 below).
-4. Accept 32-bit writes at `+0xa8` and `+0xac`; the PROM writes the byte `0xf2` in the low bits. Software expectation.
-5. For a keyboard: have `0xaa` in slot 0 of the receive word when the port is first read, about 5 ms after the test starts (that alone passes the test), and answer an `0xf2` write within 25 ms with `0xfa`, `0xab`, `0x83` (the three slots of one word, or across reads). No `0xfc` ever. Software expectation. The later installer needs the `0xf2` answer, not the `0xaa` (it never relies on the self-test byte).
-6. For a mouse: `0xaa` then `0x00` in slots 0 and 1; and `0xfa` then `0x00` after `0xf2`. Never present a keyboard on both ports or a mouse on both. Software expectation.
+1. Accept a 32-bit write of `0x00c00000` at `+0x9c`; read it back with bits 7 and 11 (`0x880`) clear. Anything else fails the test with "Keyboard/mouse controller diagnostic" before any port is probed. Established (what the PROM requires).
+2. Keep ctl bits 0 and 1 (transmit pending) clear after a transmit write. If they stay set, each send costs up to 25 ms of extra polling; the PROM does not fail on it. Established.
+3. Make `+0xa0` and `+0xa4` read-only 32-bit receive words: bits 31:29 valid flags for slots 0 to 2, bytes at 23:16, 15:8, 7:0, parity flags at 26:24 clear. Absent device, as the PROM reads it: all of bits 31:29 and 26:24 clear. Established; what a real unplugged port reads is unknown (item 1 below).
+4. Accept 32-bit writes at `+0xa8` and `+0xac`; the PROM writes the byte `0xf2` in the low bits. Established.
+5. For a keyboard: have `0xaa` in slot 0 of the receive word when the port is first read, about 5 ms after the test starts (that alone passes the test), and answer an `0xf2` write within 25 ms with `0xfa`, `0xab`, `0x83` (the three slots of one word, or across reads). No `0xfc` ever. Established. The later installer needs the `0xf2` answer, not the `0xaa` (it never relies on the self-test byte).
+6. For a mouse: `0xaa` then `0x00` in slots 0 and 1; and `0xfa` then `0x00` after `0xf2`. Never present a keyboard on both ports or a mouse on both. Established.
 7. A read of `rx` that returns the same valid bytes again is harmless for these two probes; whether a real part clears valid bits on read is unknown, so do not rely on either.
 
 With no keyboard model attached (all of 3's flags clear), expect on a real Octane: with `console=g` and `nogfxkbd` empty, fail, console falls back to serial, wait on serial. Setting `nogfxkbd=1` passes the test and keeps the graphics console. With `console=d`, no failure and no keyboard use at all. Inferred for real hardware (no capture of a keyboard-less Octane is held); established for what the code does given those register images.

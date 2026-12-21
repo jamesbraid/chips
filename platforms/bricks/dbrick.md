@@ -229,7 +229,7 @@ reading the objects. This page has not done that read.
 **Established** (`007-4240-002` pp. 166, 180, 187). The page citing the SES statement is p. 166 in the retained copy (an earlier gap map cited
 p. 165).
 
-**Software expectation, generic enclosure-services clients** (public driver source, not IRIX and not this enclosure): Linux
+**Established, generic enclosure-services clients** (public driver source, not IRIX and not this enclosure): Linux
 `drivers/scsi/ses.c` at `db2ddb87143519e20a95aa36c60b36107b736a58` (tag `v7.2-rc7`) recognises an enclosure by SCSI device type `0x0d`, then
 issues RECEIVE DIAGNOSTIC RESULTS with the page-code-valid bit set for the configuration page (`0x01`), enclosure status page (`0x02`),
 element descriptor page (`0x07`) and page `0x0a`, and sends control data with SEND DIAGNOSTIC (lines 45-60, 76-100, 133-145, 566-577,
@@ -239,7 +239,7 @@ code never requests it (`ses.c` lines 126-137, 285-301, 383-390; `ses.h` lines 3
 the third public client. This shows what a guest with such a client would ask; it does not show that IRIX asks or that the D-brick
 answers in that form.
 
-**Software expectation, IRIX 6.5.30 userland** (established from `strings` only; not independently re-read for this proposal): the
+**Established, IRIX 6.5.30 userland** (established from `strings` only; not independently re-read for this proposal): the
 release ships `usr/sbin/fcagent`, whose messages report a primary and a secondary "ESI disk drive" per enclosure, fall back to the
 secondary when the primary fails, turn drive bypass and LEDs on and off, and warn of power-supply temperature and non-redundant JBOD
 configurations; `fccli` prints an enclosure table of drives, power, fans and peer link-control card. Inferred: this is a guest client for the

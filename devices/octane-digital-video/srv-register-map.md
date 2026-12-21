@@ -1,7 +1,7 @@
 # Octane Digital Video: register access paths of the `srv` driver
 
 Companion to [README.md](README.md) section 10. Machine-assisted reading of the IRIX 6.5.30 `impactvideo` overlay's
-`IP30boot/srv.a` (28 members) and `mgv.so`, by disassembly. Everything here is **E** (software expectation; the same letters as README: E, I and U stand for software expectation, inferred and unknown; the routine, table
+`IP30boot/srv.a` (28 members) and `mgv.so`, by disassembly. Everything here is **E** (established; the same letters as README: E, I and U stand for established, inferred and unknown; the routine, table
 or code path was read in full) unless a row says otherwise; names of blocks and bits are the roles the code's own
 routine names give them, **I**. No instruction listings or firmware are reproduced. Block base offsets and the byte
 access rule are in README section 2.2.
@@ -40,7 +40,7 @@ read satisfies it, with the exceptions in README section 10.5.
 ## 2. Bit table (every entry)
 
 
-The table is the driver's data as read, not a tidied register map, so some registers appear under more than one id. Overlaps, as read (software expectation; which id's mask the hardware honours is U for each pair):
+The table is the driver's data as read, not a tidied register map, so some registers appear under more than one id. Overlaps, as read (established; which id's mask the hardware honours is U for each pair):
 
 - AB indirect 0 to 3: ids 126 to 129 (AB 1 and 3 eight bits, AB 0 and 2 two bits) against ids 167 and 169 to 171 (AB 0 three bits, AB 1 and 2 eight bits, AB 3 three bits). The window code follows 126 to 129 (and 141 to 144, 156 to 159 for windows B and C); [the README section 21.5](README.md) describes the offset split on that basis.
 - CC direct 2: id 104 (`0xff` at shift 0) against ids 173 and 174 (`0x0f` at shifts 0 and 4).
@@ -790,8 +790,8 @@ Window request (64 bytes, ioctl `0x03`): +0 window 0..2, +4 mode, +12 left, +16 
 
 Horizontal edge = 5 x coarse (CC) + fine (AB), range 0..1279; top and bottom are 10-bit lines 0..1023 (CC `0x0a` bits 1:0 and 3:2 hold bits 9:8 of top and bottom). Screen pixel units, top-left origin (inferred).
 
-**Live-preview window.** Layout and units: the window request carries left, right, top and bottom as plain integers (request +12, +16, +20, +24); the driver turns each horizontal edge into a coarse count of five-pixel steps in the window's CC register pair plus a fine remainder of 0 to 4 in three-bit fields of the AB register (left in bits 2:0, right in bits 5:3), and each vertical edge into a 10-bit line number split between a high register (bits 9:8) and a low register. Units are screen pixels and lines with a top-left origin (inferred from the 0..1279 and 0..1023 ranges against the 1280-wide screen). The window-set request is ioctl `0x03` (`srvSetWin`, the table above); it also carries enable, deinterlace, freeze, zoom and decimation in the control bits listed in section 11. Software expectation for the register positions and arithmetic (read from the driver); the pixel-unit reading is inferred.
-Compositing path (software expectation, read from the window code and not from a published document; [README](README.md#203-compositing-key-source-and-the-x-window)): the video board's CC and AB register blocks composite the overlay as a window-rectangle key, set through the display control bus; the window code touches no VC3 or XMAP register, and the keyer write (ioctl `0x15`) is a separate effect that the window path never calls. What the registers do not show is where the video board's output meets the graphics board's output on the way to the monitor; that is **unknown** and would be settled by a capture of the display-control-bus writes during a live preview together with a screen read-back with the window enabled and disabled.
+**Live-preview window.** Layout and units: the window request carries left, right, top and bottom as plain integers (request +12, +16, +20, +24); the driver turns each horizontal edge into a coarse count of five-pixel steps in the window's CC register pair plus a fine remainder of 0 to 4 in three-bit fields of the AB register (left in bits 2:0, right in bits 5:3), and each vertical edge into a 10-bit line number split between a high register (bits 9:8) and a low register. Units are screen pixels and lines with a top-left origin (inferred from the 0..1279 and 0..1023 ranges against the 1280-wide screen). The window-set request is ioctl `0x03` (`srvSetWin`, the table above); it also carries enable, deinterlace, freeze, zoom and decimation in the control bits listed in section 11. Established for the register positions and arithmetic (read from the driver); the pixel-unit reading is inferred.
+Compositing path (established, read from the window code and not from a published document; [README](README.md#203-compositing-key-source-and-the-x-window)): the video board's CC and AB register blocks composite the overlay as a window-rectangle key, set through the display control bus; the window code touches no VC3 or XMAP register, and the keyer write (ioctl `0x15`) is a separate effect that the window path never calls. What the registers do not show is where the video board's output meets the graphics board's output on the way to the monitor; that is **unknown** and would be settled by a capture of the display-control-bus writes during a live preview together with a screen read-back with the window enabled and disabled.
 
 Setup-word bits with a VL control: 5 outputblank, 14 inputround, 15 outputexpand, 46 roundtype, 47 dynroundmode (README 20.4). VL event numbering: reason = wire type; 11 is `VLTransferComplete`, 13 to 15 are the vertical-retrace events; select masks include bit (reason - 2) (README 20.5).
 

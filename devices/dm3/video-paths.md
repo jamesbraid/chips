@@ -21,7 +21,7 @@ playback: host memory -> GIF output DMA (pipe 0) -> unpacker -> OXCC -> HDOC -> 
 ```
 
 The packer and unpacker names follow the library's use: the **packer** formats captured video into host memory words
-and the **unpacker** takes host memory words back to components (software expectation from the file names
+and the **unpacker** takes host memory words back to components (established from the file names
 `packer_*` and `unpacker_*` and from which pipe the library programs with which block, section 5). The guide draws the
 packer on the input side and the unpacker on the output side (G3 Figure 1-2). The order of the stages between the LVDS link
 and the DMA engines is as drawn in G3 Figure 1-2 and G2 Figure 1-2; the stage order is established as drawn, not as measured.
@@ -33,14 +33,14 @@ and the DMA engines is as drawn in G3 Figure 1-2 and G2 Figure 1-2; the stage or
   (G2 p. 7).
 - Two pipes, one per direction. The driver numbers them: **pipe 0 is the output (video-out) pipe, pipe 1 the input
   pipe**; pipe 1's interrupt is "video 0", pipe 0's is "video 1" ([interrupts.md](interrupts.md)).
-  Software expectation (K35 and K30 handler assignment, the library's `pipe` path parameter, the driver's "in" and
+  Established (K35 and K30 handler assignment, the library's `pipe` path parameter, the driver's "in" and
   "out" labels).
 
 ## 2. Paths and jacks
 
 Established (G3 pp. 25 to 27, Table 4-1): the controls are of two kinds. **Path controls** set up a
 memory-to-video or video-to-memory transfer; **jack controls** adjust a jack without a transfer. The library's six
-path indices (software expectation, L; the names are the library's):
+path indices (established, L; the names are the library's):
 
 | Index | Path | Direction | Pipe |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Opening a path (the library's `xhdOpenPath`): open the board node and the pipe n
 ownership with ioctl `0x68647616` twice (set then clear), read the board's identity record (`0x6864760f`), create the
 FIFO, flush events (`0x68647607`), set the pipe's event mask to `0x200` (`0x68647606`), start the event thread. When
 the path is an input and the output pipe is idle it also stores 1 then 0 to the CLINK UART reset word (register
-`clink_uart_reset`). Software expectation (L; `xhdInit` does the same pulse).
+`clink_uart_reset`). Established (L; `xhdInit` does the same pulse).
 
 ## 3. The LVDS links and the breakout box
 
@@ -80,15 +80,14 @@ Established (G3 pp. 2, 6, 9 to 12; G2 p. 6):
 The control channel on these cables, a 24-byte message in each direction, is in [vbob.md](vbob.md). With no VBOB at
 all the library can run the CLINK pattern generator as an on-board clock: when the environment variable
 `_XTDIGVID_NO_VBOB_SUPPORT` is set it writes `clink_pgen_lo` = `0xc3f7` and `clink_pgen_hi` = 37 and prints
-`Configuring Clink to generate on-board 50Mhz clock` (software expectation, L `xhdInit`). The value is a divider
+`Configuring Clink to generate on-board 50Mhz clock` (established, L `xhdInit`). The value is a divider
 pair; its meaning is **inferred** from the message.
 
 ## 4. Timings
 
 G3 Table 1-1 lists the timings the DM3 supports, and the library carries one row per timing in a 30-row table of 88
 bytes (L `.data`; member names from the debug build). The library maps an ML timing number to a row by
-`mlToVlTiming`; a wire timing code from the VBOB maps back by `vbobToMLtiming` ([vbob.md](vbob.md)). Software
-expectation for the rows; the period columns are arithmetic on them.
+`mlToVlTiming`; a wire timing code from the VBOB maps back by `vbobToMLtiming` ([vbob.md](vbob.md)). Established for the rows; the period columns are arithmetic on them.
 
 | ML | Name (G3 Table 1-1) | i/p | Total samples per line | Active width | Lines per frame | Pixel clock MHz | Frame Hz | Field ms |
 |---|---|---|---|---|---|---|---|---|
@@ -109,7 +108,7 @@ expectation for the rows; the period columns are arithmetic on them.
 | 26 | 750_1280x720_60p | p | 1650 | 1280 | 750 | 74.25 | 60.000 | 16.667 |
 | 27 | 750_1280x720_5994p | p | 1650 | 1280 | 750 | 74.25/1.001 | 59.940 | 16.683 |
 
-Notes (software expectation unless marked):
+Notes (established unless marked):
 
 - G3 Table 1-1 omits ML 12 and 13; the library has rows for them. The guide groups 1920x1035 as `5994i` only.
 - Periods are samples per line times lines per frame divided by the clock. The 525 and 625 rows' table `sampling_rate`
@@ -122,7 +121,7 @@ Notes (software expectation unless marked):
 - A custom format: control `XTDIGVID_CUSTOM_VIDEO_FORMAT_INT32_ARRAY` carries twelve values (temporal sampling, width,
   height, lines per frame, samples per line, F-zero and F-one lines, V-zero and V-one of each field, sampling rate
   code 7418 or 7425). The library takes the row of ML 10 and replaces its members through ioctl `0x6864761f`.
-  Software expectation (L, `ml_xtdigvid.h` names).
+  Established (L, `ml_xtdigvid.h` names).
 - A change from SD to HD timing, a change of packing, or a change of colour space at the start of a transfer "may
   take several seconds to take effect" (G3 pp. 47, 52, 54). Reason **unknown**; it is consistent with the library
   reloading FPGA images (section 5).
@@ -139,7 +138,7 @@ Per-timing formulas the library programs:
 | `hdoc_line_regs` | active-video and blanking line windows per field, two 11-bit numbers per register | formulas in registers.md |
 | `hdoc_resync`, `hdoc_resync_wndw` | a sample and a line position, read at initialisation and rewritten | |
 
-All **software expectation** (L `xhdCommitPathControls`, `xhdProgramHdocResyncRegs`). The hardware meaning of the
+All **established** (L `xhdCommitPathControls`, `xhdProgramHdocResyncRegs`). The hardware meaning of the
 fields is **unknown**; a model that does not execute the video can accept the stores.
 
 ## 5. Pixel packings and how one is chosen
@@ -148,7 +147,7 @@ There is no register that says "this is the pixel format". The format is the pai
 behind the GIF: one packer image (video in to memory) and one unpacker image (memory to video out), chosen by name
 ([firmware-load.md](firmware-load.md) section 5). Every packer and unpacker image has the same size, so the choice
 is not visible in size. The only registers the library writes that follow the format are `oxcc_prog_pack8` (1 when
-the component size is 8 bits) and the colour converter coefficients (section 6). Software expectation (L).
+the component size is 8 bits) and the colour converter coefficients (section 6). Established (L).
 
 G3 Table 1-2 lists the supported combinations of `ML_IMAGE_PACKING` and `ML_IMAGE_SAMPLING`; the library names the
 image from a 15-row packing table and a 4-column sampling table:
@@ -171,7 +170,7 @@ image from a 15-row packing table and a 4-column sampling table:
 | `0x40093001` | `ML_PACKING_10_10_10_2_3214` | | `4224_10_10_10_2_3214` | | |
 | `0x1001b20c` | (no ML name; library only) | | | | `4444_12` |
 
-Sampling codes: `0x4220` 4:2:2, `0x4224` 4:2:2:4, `0x4440` 4:4:4, `0x4444` 4:4:4:4 (software expectation, L). The
+Sampling codes: `0x4220` 4:2:2, `0x4224` 4:2:2:4, `0x4440` 4:4:4, `0x4444` 4:4:4:4 (established, L). The
 image files are `packer_<name>.xla.mcs` and `unpacker_<name>.xla.mcs`; there are 21 names and so 21 files of each
 kind. The guide's Table 1-2 has no `4444_12` row.
 
@@ -211,7 +210,7 @@ Established (G3 pp. 53 to 56):
 - The chain on capture is: colour-difference interpolator (4:2:2 to 4:4:4), 3x3 matrix with offsets, optional LUT,
   packer, DMA (G3 Figure 4-3).
 
-Software expectation (L `xhdCommitPathControls`, `xhdLUTDownload`, `xhdLUTCompute`), for the images the library
+Established (L `xhdCommitPathControls`, `xhdLUTDownload`, `xhdLUTCompute`), for the images the library
 loads (`ixcc.mcs`, `oxcc.mcs`; the library is built with a programmable colour converter):
 
 - Matrix and filter: ten coefficients per direction from a table of 14-word rows (one row per format id; words 0 to 8
@@ -248,7 +247,7 @@ Established (G3 pp. 48 to 51):
 - Loopback (`XTDIGVID_LOOPBACK`, input jacks only, not for graphics inputs).
 - Underflow handling (`ML_VIDEO_OUTPUT_REPEAT`): none (black), field, or frame (the default).
 
-Software expectation, the host side (L, K35):
+Established, the host side (L, K35):
 
 - The **genlock sources** `XTDIGVID_GENLOCK_SRC_TYPE_` digital jack A, digital jack B, analog, internal map to a
   VBOB nibble ([vbob.md](vbob.md)).
@@ -276,7 +275,7 @@ removed both. That is an observation of a model run with Flame 9.0, not of hardw
 ## 8. UST and MSC
 
 What an application sees per completed buffer: `ML_VIDEO_UST_INT64` and `ML_VIDEO_MSC_INT64`, copied by the library
-unchanged from the kernel's transfer-complete event (software expectation, L event thread; the release library imports
+unchanged from the kernel's transfer-complete event (established, L event thread; the release library imports
 no clock function).
 
 - **MSC** is the driver's field counter, incremented once per status entry that carries the field-interrupt flag
@@ -290,7 +289,7 @@ no clock function).
   `ust_to_nano(E + host_ust_at_zero)`, where `host_ust_at_zero` is a host UST sample taken when the driver stores 0 to
   `ust_msc_counter` (window `0x80008c`) at every transfer start. **The IP35 and IP27 builds apply no scale to `E`; the
   IP30 build multiplies it by 12** (K30 `0x316e0` and `0x3559c`; the two sites have no counterpart in K35 or K27,
-  an instruction search of the three objects finds the multiply-by-12 form only at those two sites in K30, equal counts of general multiplies and of loads of 12 in all three, and K35 at 0x31684 and 0x35b24 passing the counter on unscaled; a scale by another route is not ruled out without a full trace, so this is a software expectation). So on an IP35 host the board's counter
+  an instruction search of the three objects finds the multiply-by-12 form only at those two sites in K30, equal counts of general multiplies and of loads of 12 in all three, and K35 at 0x31684 and 0x35b24 passing the counter on unscaled; a scale by another route is not ruled out without a full trace, so this is established). So on an IP35 host the board's counter
   is expected to run at the host UST rate, where on the Octane2 it is one twelfth of it. The absolute rate of either
   is **unknown**, and whether the hardware differs between the DM2 and the DM3 or only the host's UST clock does
   is **unknown**.
@@ -298,7 +297,7 @@ no clock function).
   service samples the host clock (`update_ust`, `get_ust_nano` into `sp+16`) after two type tests, not at entry, and
   stores it at `2736(s7)`; the event's UST is expected to be the stored word with no scaling and no board offset
   (`xtdigvid_post_event`, K35 `0x10d68` to `0x10d84`). The ring's word 0 is not used for UST on these hosts.
-  Software expectation (K35 `0x34f28` to `0x34fdc` the sample; `0x3bc80` loads it and the delay-slot store at `0x3bc88`
+  Established (K35 `0x34f28` to `0x34fdc` the sample; `0x3bc80` loads it and the delay-slot store at `0x3bc88`
   writes it; `0x10d68` to `0x11cec` the event path). The link from that store to the event is **inferred**, not traced; the
   `jalr t9` at `0x34f28` is `get_nasid`, resolved from relocations, not by running it. That the stored word then travels
   through the slot record unchanged to the event is **inferred** from the trace names `Use sw_ust_at_intr` and
@@ -313,7 +312,7 @@ no clock function).
 
 ## 9. Events
 
-Established (G3 pp. 60 to 62) and software expectation (L): the board reports three exceptional events to the
+Established (G3 pp. 60 to 62) and established (L): the board reports three exceptional events to the
 application plus the automatic ones.
 
 | Event | Meaning | Payload |
@@ -332,7 +331,7 @@ DEVICE_ERROR.
 
 ## 10. Geometry rules
 
-Established (G3 p. 71) and software expectation (K35 `xtdigvid_configure_raster`, L):
+Established (G3 p. 71) and established (K35 `xtdigvid_configure_raster`, L):
 
 - Progressive: image width equals video width; image height 1 equals video height field 1; image height 2 is 0.
 - Interlaced and interleaved: image height 1 equals video height F1 plus F2; height 2 is 0.

@@ -177,7 +177,7 @@ Three points here are not:
 - **Inferred** (resolves the per-pipe wording): the addendum's "1024 MB per pipe" is a per-board figure, as the IR3 figures are: the architecture manual
   gives 256 MB on each RM10 board and the addendum calls the same 256 MB "per pipe" (p. 4). A pipe's total texture memory is then the board count
   times 1024 MB, a product no retained source prints. The captures print 1024 MB on every RM11 board.
-- **Observed** (source-page labels of the Onyx 350 captures): the `-v` report is "with 1 x KTOWN2, 1 x GE16-4, 2 x RM11, 1 x DG5-2/TVO"; the one-RM report
+- **Established** (source-page labels of the Onyx 350 captures): the `-v` report is "with 1 x KTOWN2, 1 x GE16-4, 2 x RM11, 1 x DG5-2/TVO"; the one-RM report
   is "other gfxinfo report with the HDGVO port enabled"; the `-vv` report is "full hog 4 x RM11 InfiniteReality4". RM0 and RM1 carry the same serials in
   the `-v` and `-vv` reports (the basis for the repopulation reading). The `brd:`, `ge:`, `rm0:` to `rm3:` and `dg:` lines are the pipe's chip words;
   they come from matching components on another topology (an Onyx 350 behind a Ktown2) and are not an Origin 3000 capture.

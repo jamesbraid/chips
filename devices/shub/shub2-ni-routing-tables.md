@@ -7,7 +7,7 @@ Which routine, which step, which register block, and does the PROM read any of i
 Image: `shub2snprom.bin` (snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`), read in a
 flat `ia64-linux-gnu-objdump -D -b binary -m ia64 --adjust-vma=0xff400000` listing; the PROM's own register-name table was decoded as described in
 [prom-scratch.md](../../software/firmware/snprom/prom-scratch.md). Nothing was run and no hardware was read. **Grades:** *established* is read in the listing or the name table, *inferred* is reasoned,
-*software expectation* is what the PROM requires of a model, *unknown* is not settled.
+*established* includes what the PROM requires of a model, *unknown* is not settled.
 
 ## Short answers
 

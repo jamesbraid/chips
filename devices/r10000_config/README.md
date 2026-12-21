@@ -8,8 +8,8 @@ Also searched as: Config register, CP0 register 16, mode bits, boot mode bits, m
 
 - MIPS, *R10000 Microprocessor User's Manual*, version 2.0, printed pages 160-166 (reset and mode bits), 256 (Config) and 336 (Cold Reset exception). Established for the R10000.
 - NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth edition, U10278EJ4V0UM00, printed pages 180-182 and 230, for the R12000 column. Established for the R12000.
-- IRIX 6.5.7 source: the Config field names and masks, the cache-algorithm values the kernel writes. Software expectation about the hardware.
-- Shipped IP27 PROM 6.156 and IP35 PROM 6.210: what they compare against Config. Software expectation.
+- IRIX 6.5.7 source: the Config field names and masks, the cache-algorithm values the kernel writes. Established about the hardware.
+- Shipped IP27 PROM 6.156 and IP35 PROM 6.210: what they compare against Config. Established.
 
 No R14000 or R16000 manual is held, so each item is inferred for those parts.
 
@@ -59,12 +59,12 @@ Code 0 is reserved in both fields and codes 13 to 15 in EC. Before the mode load
 - **Reset value.** The Cold Reset exception text says Config is initialised with the boot mode bits. DC and IC read the hardwired 011, and the reserved bits read zero. Established (pp. 256 and 336). So the reset value is whatever the board drives: the page cannot give one number, and no board's strap network is documented (see [Board wiring](#where-the-mode-word-comes-from-by-board)).
 - **Soft reset.** The mode bits are not reloaded and Config is kept (CP0 registers are preserved). Established (p. 163). A cold reset is needed to change them.
 - **Initial state of other registers.** After a cold reset every register not in the exception's list is undefined and software must write each general register before reading it (pp. 160 and 336).
-- **Write rule.** The manual names bit 24 (R12000) as read-only and the cache size fields as hardwired. No full write mask for the other fields is given, so which bits software may change after reset is **unknown** for every family member. The manual's Config section (14.14) was re-read for this and gives only the field table with the two hardwired fields and the statement that bits 24:0 come from the mode bits at reset. The only field any shipped or public software is seen to write is K0: the IRIX source, the O2 PROM and Linux all rewrite it, so K0 is writable in practice (software expectation). A mtc0 write test of each field on a part, reading it back after a cold reset, would settle it.
+- **Write rule.** The manual names bit 24 (R12000) as read-only and the cache size fields as hardwired. No full write mask for the other fields is given, so which bits software may change after reset is **unknown** for every family member. The manual's Config section (14.14) was re-read for this and gives only the field table with the two hardwired fields and the statement that bits 24:0 come from the mode bits at reset. The only field any shipped or public software is seen to write is K0: the IRIX source, the O2 PROM and Linux all rewrite it, so K0 is writable in practice (established). A mtc0 write test of each field on a part, reading it back after a cold reset, would settle it.
 
 ## Bring-up
 
-- **PROM sequence.** The IP27 and IP35 PROMs read the flash mode word, write it to Config, read Config back and compare bits 15:0 and then 24:16; any difference stores progress code `0xb4` and tries to disable the processor ([reset mode bits](../../platforms/ip35/reset-mode-bits.md)). Software expectation from the shipped PROM code.
-- **Kernel.** IRIX 6.5.7 names the same fields (IC, DC, SC, SS, BE, SK, SB, EC, PM, PE, CT, DN, K0) and uses K0 values 3 (cacheable noncoherent), 4 (coherent exclusive) and 5 (coherent exclusive on write), with 2 (uncached) substituted when its kernel is built to run uncached and 7 for uncached accelerated. The numbering matches the manual. Software expectation.
+- **PROM sequence.** The IP27 and IP35 PROMs read the flash mode word, write it to Config, read Config back and compare bits 15:0 and then 24:16; any difference stores progress code `0xb4` and tries to disable the processor ([reset mode bits](../../platforms/ip35/reset-mode-bits.md)). Established from the shipped PROM code.
+- **Kernel.** IRIX 6.5.7 names the same fields (IC, DC, SC, SS, BE, SK, SB, EC, PM, PE, CT, DN, K0) and uses K0 values 3 (cacheable noncoherent), 4 (coherent exclusive) and 5 (coherent exclusive on write), with 2 (uncached) substituted when its kernel is built to run uncached and 7 for uncached accelerated. The numbering matches the manual. Established.
 
 ## Cache algorithm values (K0, EntryLo C, xkphys VA[61:59])
 
@@ -87,7 +87,7 @@ MemEnd (bit 15) selects big-endian or little-endian for memory and device byte l
 
 | Board | Where | Rating |
 | --- | --- | --- |
-| Origin 200 and 2000 node (IP27) | the word at offset `0x64` of the node boot flash's configuration block; PROM 6.11 and 6.156 both carry `0x1211a785` (180 MHz processor, 90 MHz Hub, 1 MiB; bits 18:16 are 1) | software expectation for the image contents (shipped firmware); that the hardware replays it onto SysAD is inferred |
+| Origin 200 and 2000 node (IP27) | the word at offset `0x64` of the node boot flash's configuration block; PROM 6.11 and 6.156 both carry `0x1211a785` (180 MHz processor, 90 MHz Hub, 1 MiB; bits 18:16 are 1) | established for the image contents (shipped firmware); that the hardware replays it onto SysAD is inferred |
 | Origin 2000 195 MHz, 4 MiB | `0x1213a785` (bits 18:16 are 3), the encoding from IRIX 6.5.7 configuration data and the SGI service procedure | inferred (decoded from the IRIX data) |
 | Origin 300, Onyx 300, Fuel, Tezro (IP35) | the flash word, and the 500 and 600 MHz rows in [the R14000 page](../r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom) | inferred |
 | O2 | board strap or module word | see the byte-order pages above; the O2 secondary block-size strap is unknown |

@@ -9,7 +9,7 @@ was re-read against the published PDF. The one tie to an SGI board is the Octane
 generated reference is `devices/lh28f800su/registers.md`. The 512 KiB part that O2 boards carry is on the
 [AT29C040A page](../at29c040a/README.md), and the AMD AM29LV800B named in the base board note is in [baseio.md](../baseio/README.md).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Array and blocks (established, pp. 2, 4 to 7)
 
@@ -162,7 +162,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
 ## Bring-up sequence
 
 - There is nothing to program for reads: the part powers up in array mode (p. 4), so the reset vector fetch works as with a ROM.
-- Software expectation (the IP30 kernel driver, the PROM and the user-level update tool): turn on the Bridge's flash write enable,
+- Established (the IP30 kernel driver, the PROM and the user-level update tool): turn on the Bridge's flash write enable,
   write `0x9090` at the flash base and read two halfwords, accept the part only when they are `0x00b0` and `0x66a8`, write `0xffff` to
   return to array mode and turn the write enable off. If the pair is not at the base the driver tries the base plus `0x200000`. The
   platform detail is on [the IP30 flash page](../../platforms/ip30/flash.md).
@@ -171,7 +171,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
 ## Interrupts
 
 - The part has no interrupt pin. Its open-drain `RY/BY` output reports busy and ready (p. 4) and can be OR-tied (p. 6).
-- Software expectation: the driver, the PROM and the update tool poll CSR bit 7 and never wait on an interrupt.
+- Established: the driver, the PROM and the update tool poll CSR bit 7 and never wait on an interrupt.
 - Unknown: whether `RY/BY` is connected to anything on the IP30; would be settled by a board schematic.
 
 ## Byte order
@@ -180,7 +180,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
   own; a byte-wide mode exists (`BYTE` low, `A0` picks the byte, p. 5) that this unit does not model.
 - Commands travel on `DQ0` to `DQ7` (p. 4). IRIX software writes every command with its byte repeated in both halves (`0x9090`, `0xffff`),
   so it uses 16-bit accesses; that the board is wired x16 follows (inferred; no held source states the `BYTE` strap).
-- Halfword accesses (software expectation, PROM 4.17): the PROM accepts the identifier only when the CPU halfword at byte offset 0 is
+- Halfword accesses (established, PROM 4.17): the PROM accepts the identifier only when the CPU halfword at byte offset 0 is
   `0x00b0` and the one at offset 2 is `0x66a8`, the same numbers as the part's `DQ15` to `DQ0` in x16 mode, so a halfword access
   shows no byte swap between the part and the CPU, and byte offset 2 reaches word address 1 (`A1` high). Its status reads at offsets 2 and 4
   reach the block status and global status words. Whether that is wiring or a swap in the Bridge is not stated (inferred). The IP30 Bridge
@@ -193,7 +193,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
 
 - The status fields (CSR bits 3 to 5, GSR bit 5, BSR bits 5 and 2) are above in [Status register](#status-register-csr-p-12) and [Failure cases](#failure-cases-pp-5-9-12-to-14).
   An improper command sequence sets CSR bits 5 and 4 together (p. 12, established). `0x50` clears them.
-- Software expectation: the PROM accepts a finished operation only when the status byte is exactly `0x80`, and otherwise clears the status
+- Established: the PROM accepts a finished operation only when the status byte is exactly `0x80`, and otherwise clears the status
   register and fails the operation. The update tool does the same after its busy wait, which it abandons after 20 seconds, and
   verifies the written image against headers and checksums afterwards. Nothing in the read sources retries a failed operation.
 - With the Bridge write enable off, a write to the flash window is refused by the Bridge and not completed (Bridge specification rev 4.0,
@@ -207,7 +207,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
   480 ns after `RP` rises (p. 28, 5 V +/- 10%). All established.
 - Ordering rules from the datasheet: a program or erase starts on its second cycle, reads follow the current read mode, and a suspend
   stops an erase until the resume (p. 10).
-- Software expectation: each operation is command, data or confirm at the target address, a poll of the status, then `0xffff`. The update
+- Established: each operation is command, data or confirm at the target address, a poll of the status, then `0xffff`. The update
   tool erases the first main-PROM block first so an interrupted update leaves an invalid header, then programs the main PROM from
   high addresses to low so that the header, which is at the start, is written last.
 
@@ -234,13 +234,13 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
   after `0x7070` and a read of the compatible status byte at the block address, it reads byte offset 4 (word 2, the global status register)
   and byte offset 2 (word 1, the block status register), each masked to the low byte. The only caller found, a status wrapper at `0x9fc61834` that the flash-information print routine calls with a block number,
   keeps the three bytes in locals and checks only the routine's own return code, so the extended bytes are fetched and not used (PROM 4.17 main image,
-  status branch at `0x9fc61110`; disassembly read, software expectation).
+  status branch at `0x9fc61110`; disassembly read, established).
 - All of these are software expectations of the 6.5.7 source and the PROM 4.17 image; they do not show what the part does beyond the datasheet.
 
 ## Errata and driver workarounds
 
 - No Sharp errata sheet is held. Unknown: any erratum for the part; would be settled by a Sharp product change notice or errata sheet.
-- Workarounds in software (software expectation): the GIO-mode skip above; the alternate probe base for recovering a damaged flash;
+- Workarounds in software (established): the GIO-mode skip above; the alternate probe base for recovering a damaged flash;
   invalidate-the-header-first update order; the exact-`0x80` acceptance test; refusing power-off during a write.
 - Whether any of these works around a chip fault rather than a board or Bridge issue is not stated (unknown; would be settled by a Sharp errata sheet or the board schematic).
 
@@ -252,7 +252,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
   board strap are on [the IP30 flash page](../../platforms/ip30/flash.md).
 - **Fitted part (inferred).** The PROM and the kernel driver accept only this part's identifier pair, so the fitted chip is taken to be
   this part. No held photograph or schematic shows its marking.
-- **IOC3 pins (software expectation).** The PROM drives two IOC3 general-purpose pins around an erase or program; what they gate is unknown
+- **IOC3 pins (established).** The PROM drives two IOC3 general-purpose pins around an erase or program; what they gate is unknown
   (see the IP30 page).
 - Unknown: the wiring of `VPP`, `WP`, `RP`, `CE0`, `CE1`, `3/5` and `BYTE`; would be settled by an Octane board schematic or a board
   photograph with traces.

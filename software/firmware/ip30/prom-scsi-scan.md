@@ -1,6 +1,6 @@
 # IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic
 
-Every statement comes from disassembly of shipped binaries and is a **software expectation** of that binary, not a measurement of Octane hardware. Addresses are locators; function names are the objects' own symbols or the names in their messages.
+Every statement comes from disassembly of shipped binaries and is **established** of that binary, not a measurement of Octane hardware. Addresses are locators; function names are the objects' own symbols or the names in their messages.
 
 Objects: `IP30prom.bin` from the 6.5.30 media, Rev 4.17 (sha256 `ee4722ca6f9b821ffadf156346c4d69bf5be71fc4b911cee75e36a1f51a49972`, flat at `0x1fc00000`); `IP30prom.bin` from the 6.5-base media, Rev 3.7 (sha256 `73bf108723ea9206300b25cb42c12962a94d50318118967f2556f121d1da5ef5`); the `ql.o` driver from the 6.5.30 and 6.5-base `IP30boot` trees (sha256 `dc71c39349a00ba767fafba951ee5f11919af4057aee9b856236b6f2e1d67414` and `e2ccf0d8b940e4953428b9d57e56ce80541fbb8eaa890d6d1a8b00c5edbccc36`).
 

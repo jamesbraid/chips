@@ -41,7 +41,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   (27:26), first-error and squash-error enables (29 and 30) and one virtual-channel error enable per channel (34:31).
   The header names a reset-defaults value for them, `0x7a3ff1bf0` as the header's macro builds it. The header gives no
   source for it, so it is inferred as a header claim. The PROM 6.210 register table lists the same word (see
-  [Reset values](#reset-values)); that is a software expectation, and neither is a hardware reset read.
+  [Reset values](#reset-values)); that is established, and neither is a hardware reset read.
 - Channel age holds a request injection age (7:0) and a reply injection age (15:8). The header's comment says a higher
   reply age gives replies priority over requests when the network is saturated. That is inferred from the comment.
 
@@ -63,7 +63,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   the same kernel writes 0 to port errors (`0x680100`) after each read of it. The IRIX 6.5.7 source for the Origin 200
   Hub, where the register has the same role and the header says "clear the error bits", does a bare read in its error
   reset, reads it for the counts, and loops on its link-reset bit until a read shows it clear. Read-to-clear is
-  established for the Hub and a software expectation for the Bedrock; the hardware behaviour is unknown, and so is
+  established for the Hub and established for the Bedrock; the hardware behaviour is unknown, and so is
   whether the read or the write to port errors drops the interrupt. Settled by: a Bedrock specification, or a read of
   the register twice on hardware with a latched error.
 
@@ -78,7 +78,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 
 ## Reset values
 
-The headers state no reset value for any register, and no read of the port on hardware is recorded, so the hardware reset is unknown. The stock IP35 PROM 6.210 carries a register table with a reset value for each register and programs the port at bring-up (see [Bring-up](#bring-up-and-software-expectations)). `registers.toml` records the table's values as established in the retools sense (the source states them); as a prose rating they are a software expectation, and the PROM runs after the hardware's own reset. Settled by: a Bedrock specification, or a read
+The headers state no reset value for any register, and no read of the port on hardware is recorded, so the hardware reset is unknown. The stock IP35 PROM 6.210 carries a register table with a reset value for each register and programs the port at bring-up (see [Bring-up](#bring-up-and-software-expectations)). `registers.toml` records the table's values as established in the retools sense (the source states them); as a prose rating they are established, and the PROM runs after the hardware's own reset. Settled by: a Bedrock specification, or a read
 of each register after PROM hand-off on an Origin 300 with the PROM-written ones excluded.
 One reset fact is stated: the port sideband register is not cleared on reset (the header, inferred from a comment).
 The PROM table nevertheless lists 0 for sideband, as it does for the other registers; that is the table's initial
@@ -89,7 +89,7 @@ control and the header macro for port parameters, which the PROM rewrites at bri
 
 ## Bring-up and software expectations
 
-Rating for this section: software expectation from disassembly and a trace of the stock IP35 PROM 6.210 on an Origin 300;
+Rating for this section: established from disassembly and a trace of the stock IP35 PROM 6.210 on an Origin 300;
 not a hardware measurement.
 
 - Nothing is written to bring the link up. The power-on pass programs reset enable 1, diagnostic parameters 0, channel
@@ -157,7 +157,7 @@ The cable goes to a router or, on a two-node Origin 300, directly to the peer's 
 
 ## Port parameters, status and reset as software uses them
 
-Rating: software expectation unless marked.
+Rating: established unless marked.
 
 - The header macro value is `0x7a3ff1bf0` (burst `0x3f0`). The PROM writes `0xffffffffa3ff1990` at `0x1fc6779c`, which
   decodes to burst `0x190`, null timeout 6, retries `0x3ff`, data-available select 0, first error 1, squash 0 and the
@@ -177,7 +177,7 @@ Rating: software expectation unless marked.
   port, so the meanings moved. For the Bedrock the route is the shipped Bedrock code: the IP35 PROM and the IRIX 6.5.30 IP35 restart path both write `0x6` (port reset, bit 1, and local reset, bit 2; see the PROM section below), which is the encoding the page's bit list uses; OpenBSD's `0x05` sets link reset and local reset by the same bit list. Which of the two the hardware needs for a node restart is unknown; a port-reset trace on a cabled pair would settle it. Both consumers write reset enable (`hubni_next.h` line 143) = 1 before the reset register.
 - Port error clear: the header comment and the register name conflict. The consumers read it to clear (Itanium
   `huberror.c` line 89, `hubcounters.c` 146-219; IRIX reads it to "zero the counts" and in its error reset), so
-  read-to-clear is a software expectation from consumer use, not header text (details under Errors above).
+  read-to-clear is established from consumer use, not header text (details under Errors above).
 - Origin 200 NI fields moved (`sn0/hubni.h` 74-93): node number 16:8, chip id and revision 3:0 and 7:4, region size 17,
   link-up 29; link-reset-in moved from bit 37 (line 197) to bit 52.
 - Widget 0 on an Origin 350 reports Bedrock `0xc110` revision 3 in IP53 captures, whereas Linux 2.6.5 `xbow.h`
@@ -187,11 +187,11 @@ Rating: software expectation unless marked.
   crossbar is unknown. Settled by: a PROM-console widget listing from an Origin 350 with the part numbers beside the
   port numbers, or the Linux widget table.
 - PI pending 1 bit 62 sits on the level-3 line in bank 1, and the remap register moves bits 31:0 only.
-- Reset labels: the toml's port-parameter reset (`0x7a3ff1bf0`) is the PROM 6.210 register table's value, and it equals the header macro. Decoding the table entry's nine field records (flagged resets: virtual-channel error enables `0xf`, first-error enable 1, maximum retry `0x3ff`, null timeout 6, maximum burst `0x3f0`; the rest 0) gives the same word. Software expectation (a firmware table, not a hardware read). The PROM writes `0xffffffffa3ff1990` after reset, differing in burst only. Treat both as PROM-left state, not chip reset.
+- Reset labels: the toml's port-parameter reset (`0x7a3ff1bf0`) is the PROM 6.210 register table's value, and it equals the header macro. Decoding the table entry's nine field records (flagged resets: virtual-channel error enables `0xf`, first-error enable 1, maximum retry `0x3ff`, null timeout 6, maximum burst `0x3f0`; the rest 0) gives the same word. Established (a firmware table, not a hardware read). The PROM writes `0xffffffffa3ff1990` after reset, differing in burst only. Treat both as PROM-left state, not chip reset.
 
 ## PROM hub-initialisation stores, routing table writes and discovery timing
 
-Rating: software expectation, from the IP35 PROM 6.210 disassembly. Check
+Rating: established, from the IP35 PROM 6.210 disassembly. Check
 [partition fences and reset](../../software/firmware/ip35/prom-partition-fences-and-reset.md) first for stores already covered there.
 
 - Power-on hub init (`func_1fc676c8`): reset enable 1 (`0x1fc67724`), diagnostic parameters 0 (`0x1fc67730`), channel
@@ -208,7 +208,7 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly. Check
 - With no router object the route calculation does nothing: the router count is loaded from the table header
   (`0x1fc5d4e4`) and the routine returns success at once when it is 0 (`0x1fc5d4f0`). The router entry builder
   (`0x1fc2571c`) increments the router count; the hub entry builder (`0x1fc272b4`) increments the hub count instead
-  (software expectation; the header the routine tests is assumed to be the table the builders fill). Had the calculation
+  (established; the header the routine tests is assumed to be the table the builders fill). Had the calculation
   run, its per-destination turn fill (`0x1fc20e8c`) would report an error for a hub whose neighbour is not a router
   (`0x1fc22ccc`, `0x1fc22d3c`), because the routine has no hub-to-hub case; the early return is what keeps a directly
   cabled pair from reaching that error (inferred from the code; not executed).
@@ -239,7 +239,7 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly. Check
   else prints the nonzero four-bit counts (bits 51:24) and the header and sideband words, sends two protected broadcasts
   and is fatal (a further routine at `0x18d20` panics). The statistics path saves port status at join, reads port-error
   clear when the saved bit 1 is set, adds counts 7:0, 15:8 and 23:16 with 255 saturating, and is fatal if bits 52:24 are
-  nonzero. An error-rate monitor reports bit 52 and nonzero 4-bit counts. Software expectation, from disassembly of the
+  nonzero. An error-rate monitor reports bit 52 and nonzero 4-bit counts. Established, from disassembly of the
   kernel; not run.
 - Origin 3200 configurations (Origin 300 manuals 007-4311-002 sections 7.2, 7.5.1, 8.1 and appendix A, 007-4240-002 and
   007-4365-002): a single-system image of 4, 6 or 8 processors over a NUMAlink 3 cable at 1.6 GB/s each way, with

@@ -1,7 +1,7 @@
 """generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 47874a2231747803c0ae165dec0e02d326504f08db61a51c5d47a087f5a00b1c
+input sha256 977fef3f6c47f74cd0a93397784403833de0312fdb6f569f1e2c885a65fd9c9c
 XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract"""
 
 UNIT = 'xio_fc'

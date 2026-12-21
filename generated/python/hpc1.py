@@ -1,7 +1,7 @@
 """generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 e987c2dea994751e52050236f3fefdf4d5975961577b48edaefcdf4fc810bc34
+input sha256 1beb20faf2a55d5924ca0bb8f3d9870b46463eb4e196b90be2a5ae4bd987ebee
 SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)"""
 
 UNIT = 'hpc1'

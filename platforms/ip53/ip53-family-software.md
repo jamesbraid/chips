@@ -2,7 +2,7 @@
 
 A 38-patch Linux series for the Bedrock machines and SGI's customer-diagnostics manuals say what public software expects of the IP53 family and which products SGI documented for offline diagnostics, but none of it gives a register specification, and a held diagnostics monitor appears to refuse an Origin 350.
 
-Grades follow [AGENTS.md](../../AGENTS.md). Linux patches are public driver code, so their statements are **inferred** (software expectation) unless IRIX evidence confirms them; they were taken from the mail thread and not re-read against a checkout here. The 2015 Linux IP35 tree is covered on [devices/pic](../../devices/pic/README.md) and [devices/ioc4](../../devices/ioc4/README.md); this page takes only what the 2026 series adds.
+Grades follow [AGENTS.md](../../AGENTS.md). Linux patches are public driver code, so their statements are **inferred** (established) unless IRIX evidence confirms them; they were taken from the mail thread and not re-read against a checkout here. The 2015 Linux IP35 tree is covered on [devices/pic](../../devices/pic/README.md) and [devices/ioc4](../../devices/ioc4/README.md); this page takes only what the 2026 series adds.
 
 ## The 2026 Linux series (38 patches, cover dated 2026-10-01, with a maintainer reply on 2026-10-02)
 

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 cf7e5ea835b8e61828bc429fe75da6b0727abc470a22bf2239f922f8dba5d646 */
+/* input sha256 fcbe8331d172f81f8a1e544dd1e2264d1f8d750ce28727ef5865244cc2ab1e66 */
 /* AT&T/Lucent 11C1:5802 two-port OHCI USB host controller (Origin 300 IO-8),
  * the register and identity facts the held sources establish */
 #ifndef LUCENT_OHCI_GEN_H
@@ -14,10 +14,10 @@
 /*
  * Interrupt enable word. The IO-8 board test requires it to read zero after a
  * host-controller reset issued through the command register, and it prints a
- * reset-error message when it does not. That is the test's software
- * expectation, not a value measured on the part. The test's mask table narrows
- * the read-back masks of four fields: the unrecoverable-error enable in this
- * word, the frame interval toggle, the frame remaining word and the top of the
+ * reset-error message when it does not. That is the test's established, not a
+ * value measured on the part. The test's mask table narrows the read-back masks
+ * of four fields: the unrecoverable-error enable in this word, the frame
+ * interval toggle, the frame remaining word and the top of the
  * power-on-to-power-good time. Which bits of those the part keeps is unknown.
  */
 /* hc_interrupt_enable: rw32, reset 0x0 */

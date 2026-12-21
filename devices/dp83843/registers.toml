@@ -138,7 +138,7 @@ width = 16
 reset = "unknown"
 grade = "established"
 from = "DP83843 revision B datasheet, PHY control register, PDF pp. 62-63 (printed pp. 61-62), Table 23; register number from Table 5, PDF p. 46 (printed p. 45)"
-doc = "PHY control. Bits 4:0 latch the PHYAD pins at reset, bit 9 the REPEATER strap and bit 5 the FX_EN strap; the other defined fields reset to zero and bits 15, 14 and 10 are reserved and read as zero. On an Origin 300 IO-8 board the address field reads 1 (observed, from the boot log on the chip page); with the repeater and fibre straps low, as a copper node, the register reads 0x0001 (inferred: those straps are not held)."
+doc = "PHY control. Bits 4:0 latch the PHYAD pins at reset, bit 9 the REPEATER strap and bit 5 the FX_EN strap; the other defined fields reset to zero and bits 15, 14 and 10 are reserved and read as zero. On an Origin 300 IO-8 board the address field reads 1 (established, from the boot log on the chip page); with the repeater and fibre straps low, as a copper node, the register reads 0x0001 (inferred: those straps are not held)."
 
 [registers.phyctrl.fields]
 tw_eqsel = { bits = [13, 12], grade = "established", from = "DP83843 revision B datasheet, PDF p. 62 (printed p. 61), Table 23", doc = "TWISTER equalization select: 3 off, 2 on, 1 adaptive, 0 full adaptive. Reset zero." }

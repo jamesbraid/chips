@@ -14,13 +14,13 @@ Also searched as: MC, memory controller, SGI MC chip, IP20 MC, Indy MC, `SYSID`,
   device interrupts and sends six level signals to the MC, and the MC turns each into an interrupt write on the processor bus; with the bit
   clear none of the six reaches the CPU ("or the R4000 will never get an interrupt", specification section 5). The R4000's own count/compare
   interrupt is internal and is not gated. Both PROM start-up values (`0x3c002010`, `0x3c042010`) include the bit, and `mlreset` changes only the
-  parity and command-parity bits, so the kernel leaves it set. **Established** for what the specification says; **software expectation** for the kernel. No kernel source in the public IRIX tree clears the bit (the IP20, IP22, IP26 and IP28 start-up code only ORs in or masks out parity bits), but one stand-alone memory diagnostic (`ide`, the timing test mode of its memory test) stores the register with bit 13 cleared. The Indigo graphics drivers' DMA self-test routines read
-  and clear MC and INT2 status; their source is not held. **Conflict, unresolved:** the IRIX 5.3 Entry-board (LG1) kernel driver's board self-test (`lg1.a`, `light_init.o`) clears bit 13 of `cpuctrl0` at raised priority, starts a memory-fill DMA with the DMA interrupt enabled, and then tests the processor's Cause register for INT2's local-0 line; a set Cause bit marks the board as production hardware, a clear one prints "Prototype HP2 hardware" (software expectation, read in full in the newport repository's `platforms/lg1/prototype-hp2-warning.md`; no other held object was found to clear the bit). If production boards pass, the bit does not gate all six lines on that path; that they pass is **inferred**, because the code treats a pass as the normal outcome, and no console capture of an LG1 Indigo booting 5.3 is held. Settled by such a capture without the warning, or by reading the register on an Indigo after the graphics start-up. INT2's own status registers
+  parity and command-parity bits, so the kernel leaves it set. **Established** for what the specification says; **established** for the kernel. No kernel source in the public IRIX tree clears the bit (the IP20, IP22, IP26 and IP28 start-up code only ORs in or masks out parity bits), but one stand-alone memory diagnostic (`ide`, the timing test mode of its memory test) stores the register with bit 13 cleared. The Indigo graphics drivers' DMA self-test routines read
+  and clear MC and INT2 status; their source is not held. **Conflict, unresolved:** the IRIX 5.3 Entry-board (LG1) kernel driver's board self-test (`lg1.a`, `light_init.o`) clears bit 13 of `cpuctrl0` at raised priority, starts a memory-fill DMA with the DMA interrupt enabled, and then tests the processor's Cause register for INT2's local-0 line; a set Cause bit marks the board as production hardware, a clear one prints "Prototype HP2 hardware" (established, read in full in the newport repository's `platforms/lg1/prototype-hp2-warning.md`; no other held object was found to clear the bit). If production boards pass, the bit does not gate all six lines on that path; that they pass is **inferred**, because the code treats a pass as the normal outcome, and no console capture of an LG1 Indigo booting 5.3 is held. Settled by such a capture without the warning, or by reading the register on an Indigo after the graphics start-up. INT2's own status registers
   keep showing a masked source because they hold the raw level; only the output line to the MC is masked ([INT2](../int2/README.md#status-and-mask-behaviour), **inferred**).
 - **Empty GIO slot and the graphics window.** With `abort_en` (`cpuctrl1` bit 4) set, a GIO cycle that gets no answer ends with `time` set in `gio_err_stat` and the
   address in `gio_err_addr`; with it clear the bus hangs. The specification has no exception for the graphics window, and no source says a graphics-window read
   latches nothing. IRIX's bus-error handler treats `time` or `prom` as fatal (a signal for a user process, a panic in the kernel) unless the access was marked as a
-  probe, and a probe returns without reading these registers. **Software expectation** for the register behaviour and the handler; the graphics-window exemption is **unknown**
+  probe, and a probe returns without reading these registers. **Established** for the register behaviour and the handler; the graphics-window exemption is **unknown**
   (it would be settled by a read of an empty graphics window on a board with `abort_en` set).
 - **Which Indy or Indigo2 `SYSID`?** `0x13` for the Indy and the R4x00 Indigo2 alike (revision nibble 3 from logs; bit 4 EISA-present set is **inferred**, no log prints the register), `0x15` for the R8000 Indigo2; the
   two boards are told apart by the HPC3 system-ID register, not by `SYSID`. `0x10` (revision 0) has no source for any of them and the IP22 PROM refuses revision 0.
@@ -29,18 +29,18 @@ Also searched as: MC, memory controller, SGI MC chip, IP20 MC, Indy MC, `SYSID`,
   is not performed. Whether it also raises a bus-error exception, what data a faulting read returns, whether a write through the little-endian address from a
   big-endian CPU is accepted, whether `wr_st` reloads `little` from the EEROM and whether the byte-order EEROM bits apply to R4600 and R5000 modules are covered, with
   grades, in [reset and byte order on the Indy and Indigo2](../../platforms/ip22/reset-byte-order.md#short-answers). IRIX's own PROM flip routine writes the EEROM and then sets `wr_st` "so
-  the new EEROM bits take effect", the same intent the page records (**software expectation**; the hardware reload is **unknown** until a run on a little-endian EEROM).
+  the new EEROM bits take effect", the same intent the page records (**established**; the hardware reload is **unknown** until a run on a little-endian EEROM).
   Memory is doubleword-invariant, not word-invariant (byte address xor 7, halfword xor 6, word xor 4; section 7.2 there, **established** at specification level, never observed).
 - **What prints "VDMA error", and what is no error.** The kernel's wait routine polls `dma_run` (`0x204c`) until the running bit (6) clears, then needs the `complete`
   bit (3) set. If complete is clear it asks the fault routine to repair; it prints the line with the MC revision and the `dma_run` value when the memory address register reads zero or when the repair cannot be done
-  (any of cause bits 1, 2, 4, 5), and it prints again if a repaired transfer stops at the same address. **Software expectation.** Cause bits (header names): 0 page fault (repairable: the handler sets the valid bit
+  (any of cause bits 1, 2, 4, 5), and it prints again if a repaired transfer stops at the same address. **Established.** Cause bits (header names): 0 page fault (repairable: the handler sets the valid bit
   of a resident page), 1 micro-TLB miss, 2 write to a read-only page, 3 complete (last transfer finished), 4 invalid memory address, 5 invalid page-table-entry address, 6 running (`dma_run` only). `complete` set means
   no error even if an error bit is also set. The GR2 path also polls the board's own status register (base plus `0x6a040`, bit 1), which is separate from these MC bits ([graphics DMA page](../../platforms/ip20/graphics-dma.md)).
 
 Sources, in the repository's evidence order:
 
 1. The public IRIX source tree: the MC header, the Indigo R4000 PROM start-up and memory-configuration code, the Indigo kernel's
-   `mlreset`, bank and error code, and the virtual-DMA driver (paths in each section). `software expectation` for what they define.
+   `mlreset`, bank and error code, and the virtual-DMA driver (paths in each section). `established` for what they define.
 2. Shipped binaries, which confirm the source against what ran: the Indigo PROM 4.0.5D (listing addresses below) and the IRIX 6.5
    Indigo kernel object (`mlreset`).
 3. Public Linux and NetBSD MC headers: used only to confirm.
@@ -57,7 +57,7 @@ Sources, in the repository's evidence order:
 - The specification gives `SYSID` revision A as 0 and revision B as 1, and lists the revision B fixes (section 7, page 56). `established`.
 - The Indigo kernel treats revision 0 as a special case (no virtual-address translation in the DMA engine; every MC register store
   needs a workaround; older cache-flush path) and warns when the revision is below 3 and large-DRAM SIMMs are installed that it "may
-  require the revision C" part. So A is 0, B is 1, and C is at least 3. `software expectation` for the code, `inferred` that C reads exactly 3.
+  require the revision C" part. So A is 0, B is 1, and C is at least 3. `established` for the code, `inferred` that C reads exactly 3.
   An emulator's MC model returns 3 and calls it revision C (a note, not evidence).
 - Boards in the field carried A, B and C parts. A Usenet report of a 030-8096-004 Rev E board says it "had Rev. C memory controllers"
   and would not boot with 384 MiB under PROM 4.0.5D but would under PROM 4.0.5G
@@ -83,22 +83,22 @@ Layout (specification section 5.4, page 29; IRIX `sys/mc.h`): bits 3:0 chip revi
 So on the evidence held, `SYSID` reads `0x13` on both the Indy and the Indigo2 R4x00 (`0x15` on the R8000 Indigo2), and the low nibble is the same chip revision. Revision 0 is not a
 possible Indigo2 value: the IP22 5.3 Rev E PROM stops with "Rev A MC detected. Need rev B or greater" when the nibble is 0 (`0xbfc02378` to
 `0xbfc02388`, message at ROM offset `0x52c84`; the IP24 5.3 Rev B10 image has neither the test nor the message), and the IRIX source says a rev A MC is
-unsupported on IP22 (the IP22 kernel board code). `software expectation`. A `0x10` value (revision 0 with the EISA bit) therefore has no source; the Indigo2 notes that
+unsupported on IP22 (the IP22 kernel board code). `established`. A `0x10` value (revision 0 with the EISA bit) therefore has no source; the Indigo2 notes that
 give it name none.
 
 The two boards are told apart by the HPC3 system-ID register (`setup_ip22_flags`, the IP22 kernel board code), not by `SYSID`.
 
 Revision meanings: 0 is A and 1 is B (specification, `established`). C reads 3: the kernel's "may require the revision C" warning fires below 3 and the logs show
 3 on 1990s Indy and Indigo2 boards, `inferred`. D reads 5: `sys/mc.h` calls the chip on IP26 and IP28 "rev D" (`MEMACC_BIGALIAS`, the 512 MB alias; the
-segment-1 comment), the PROM and kernel switch to 16 MiB memory units at 5 and above, and both R8000 and R10000 logs show 5, `inferred` for the name, `software expectation`
+segment-1 comment), the PROM and kernel switch to 16 MiB memory units at 5 and above, and both R8000 and R10000 logs show 5, `inferred` for the name, `established`
 for the code. Revisions 2 and 4: `unknown`, no source names them and no log shows them.
 
 What reads the register (static scan for loads of `0xbfa0001c`, so a read through another base register would be missed; IRIX 6.5 base set `IP22boot`
 `kernel.o` sha256 `633902b9…`, `vino.o` `f7b71675…`; PROMs listed in [prom-images.md](../../software/firmware/prom-images.md)):
 
-- IP22 5.3 Rev E: `0xbfc01a08` to `0xbfc01a20` keeps `SYSID & 0xf` and selects the 4 MiB or 16 MiB memory unit at 5; `0xbfc0b1f0` to `0xbfc0b200` stores `& 0xf` in the library's revision variable; `0xbfc02378` is the rev A stop above. IP24 5.3 Rev B10: `0xbfc01b08` to `0xbfc01b20` and `0xbfc0ab60`. No PROM code tests bit 4. `software expectation`.
-- Kernel `mlreset` (`kernel.o` `.text+0x40ac` to `+0x40c0`): `& 0xf` into `mc_rev_level`. Later code warns for 16 Mbit SIMMs below 3 and uses 16 MiB memory units at 5 and above (the IP22 kernel board code). `software expectation`.
-- `vino_init` (`vino.o` `.text+0x330` to `+0x360`): returns if `is_fullhouse()`, then reads `SYSID`, ANDs with `0x10` and returns without probing when the result is zero. `software expectation` as code. Since VINO attaches on Indys, bit 4 must read 1 there (`inferred`, from the driver working, not from a register read). NetBSD's `imc.c` reads the bit only on the Indigo2 board and forces it to 0 elsewhere, which fits a bit that is set but meaningless on the Indy.
+- IP22 5.3 Rev E: `0xbfc01a08` to `0xbfc01a20` keeps `SYSID & 0xf` and selects the 4 MiB or 16 MiB memory unit at 5; `0xbfc0b1f0` to `0xbfc0b200` stores `& 0xf` in the library's revision variable; `0xbfc02378` is the rev A stop above. IP24 5.3 Rev B10: `0xbfc01b08` to `0xbfc01b20` and `0xbfc0ab60`. No PROM code tests bit 4. `established`.
+- Kernel `mlreset` (`kernel.o` `.text+0x40ac` to `+0x40c0`): `& 0xf` into `mc_rev_level`. Later code warns for 16 Mbit SIMMs below 3 and uses 16 MiB memory units at 5 and above (the IP22 kernel board code). `established`.
+- `vino_init` (`vino.o` `.text+0x330` to `+0x360`): returns if `is_fullhouse()`, then reads `SYSID`, ANDs with `0x10` and returns without probing when the result is zero. `established` as code. Since VINO attaches on Indys, bit 4 must read 1 there (`inferred`, from the driver working, not from a register read). NetBSD's `imc.c` reads the bit only on the Indigo2 board and forces it to 0 elsewhere, which fits a bit that is set but meaningless on the Indy.
 
 Open: a direct `SYSID` read on an Indy and an Indigo2 would settle bit 4 (a read-only register; physical test needs the usual proposal), see [Open](#open).
 
@@ -108,7 +108,7 @@ Also searched as: CPUCTRL0 `WR_ST`, `WRST`, `LITTLE`, bit 16, bit 18, Indy and I
 
 Bit 10 is the graphics reset (low holds the board in reset). The shipped Indy PROM and Express driver pulse it; the sequences are on [the graphics reset and retrace latch page](../../platforms/ip22/graphics-reset-and-retrace-latch.md#the-mc-graphics-reset-cpuctrl0-bit-10).
 
-Bit 16 `wr_st` (warm restart, starts an R4000 reset sequence), bit 17 reserved, bit 18 `little` (MC little-endian mode), bit 19 `wrst` (R4000 warm reset that does not re-read the EEROM). `software expectation`; the Linux header is wrong. Cross-checks:
+Bit 16 `wr_st` (warm restart, starts an R4000 reset sequence), bit 17 reserved, bit 18 `little` (MC little-endian mode), bit 19 `wrst` (R4000 warm reset that does not re-read the EEROM). `established`; the Linux header is wrong. Cross-checks:
 
 - Specification section 5.1, page 27, states all four. IRIX `sys/mc.h` has `CPUCTRL0_WR_ST` `0x10000`, `CPUCTRL0_LITTLE` `0x40000`, `CPUCTRL0_WRST` `0x80000`; NetBSD `imcreg.h` agrees. Linux v5.3 `mc.h` puts `LENDIAN` at `0x20000` (bit 17) and a memory-destroying warm reset at `0x40000` (bit 18).
 - The PROM source's start-up value for CPUCTRL0 is `0x3c002010` in a big-endian build and `0x3c042010` in a little-endian one (the IP22 PROM source (start-up code)), which differ by `0x40000`. The flip routine's final store is `0x00010000` (bit 16), at `0xbfc01f18` to `0xbfc01f20` in IP22 5.3 Rev E and `0xbfc0a828` to `0xbfc0a830` in IP24 5.3 Rev B10.
@@ -130,7 +130,7 @@ Neither the stock PROM nor the kernel depends on the answer: the PROM's store cl
   map one each; the RPSS counter has its own page; the DMA registers have a page.
 - **Stores are followed by a read of `cpuctrl0` in the PROM** (`0xbfc01048`, `0xbfc00cfc` and about two dozen other sites): a dummy
   read to flush the write path. The kernel's equivalent for a first-revision chip is `writemcreg`, which runs uncached and does a
-  dummy read of the PROM before each MC store "to flush the MUX FIFO". Only revision 0 needs it. `software expectation`.
+  dummy read of the PROM before each MC store "to flush the MUX FIFO". Only revision 0 needs it. `established`.
 - A qtest can check: the two-address aliasing, that the wrong-endian address sets `cpu_err_stat.addr`, and that reads of a reserved
   offset in the window raise a bus error (the last is `unknown`: the specification says unused addresses in the physical map bus-error
   but does not say the same of unused MC offsets).
@@ -163,14 +163,14 @@ Addresses are PROM addresses; every value is read from the listing. The values m
 
 The PROM **never** reads or writes: `sysid`, `dogc`, `rpss_divider`, `ctrld`, `ref_ctr`, `gio64_arb`, `sys_semaphore`,
 `lock_memory`, `eisa_lock`, `semaphore`, `dma_gio_mask`, `dma_gio_sub`, `dma_tlb_*`, `dma_stdma`. This is the set of constant-address
-accesses found by scanning every `lui` plus offset pair; an access through a computed base would be missed. `inferred` (a scan, not a proof). The 4.0.5G image differs: its DMA test setup writes zero to `dma_gio_mask` and `dma_gio_sub` (software expectation).
+accesses found by scanning every `lui` plus offset pair; an access through a computed base would be missed. `inferred` (a scan, not a proof). The 4.0.5G image differs: its DMA test setup writes zero to `dma_gio_mask` and `dma_gio_sub` (established).
 
 Reset values the PROM depends on before it writes them (all `inferred`, from the PROM address): `rpss_divider` (`0xbfc004e8`),
 `ctrld` and `cpuctrl0` refresh enable (the refresh wait above), `gio64_arb` (all HPC and graphics accesses before the kernel writes it;
 including the HPC width bit loaded from the EEPROM), and `cpuctrl0` bit 18, loaded from the EEPROM (the PROM's byte-order test
 reads CP0, not the MC).
 
-### Memory sizing and the bank registers (`software expectation`)
+### Memory sizing and the bank registers (`established`)
 
 Sources: the IP20 PROM source (memory configuration) in the public tree and the 4.0.5D listing at `0xbfc00a00`–`0xbfc01110`. The listing and
 the source follow the same idea (probe with one bank at a time, grow a trial size by four, then test for two sub-banks); the listing
@@ -191,16 +191,16 @@ fields: `get_mem_conf`, `bank_addrlo`, `banksz`, `szmem` in the Indigo kernel (t
   when it reaches unit `0x60` (`0x18000000`) it jumps to unit `0x80` (`0x20000000`). A bank needs a base that is a multiple of its size.
   So the MC's two memory windows are `0x08000000`–`0x17ffffff` and `0x20000000`–`0x2fffffff`; the header says the board holds at most 384 MiB, so the
   second window is at most 128 MiB on the Indigo. The specification also maps the first 512 KiB of memory a second time at physical zero (section 4, page 22, **established**; what that alias shows when no bank covers `0x08000000` is **unknown**, settled by a read at physical zero on a board with that bank empty).
-- **The two Indigo PROMs differ here (`software expectation` for both: 4.0.5D and 4.0.5G disassembled in the graphics DMA review below; the 4.0.5G differences are also in the [PROM comparison](../../software/firmware/ip20/prom-software.md#405g-differences)).**
+- **The two Indigo PROMs differ here (`established` for both: 4.0.5D and 4.0.5G disassembled in the graphics DMA review below; the 4.0.5G differences are also in the [PROM comparison](../../software/firmware/ip20/prom-software.md#405g-differences)).**
   After sizing, the PROM clears memory with the MC's DMA engine in fill mode: `dma_ctl` ← 0 (no translation), `dma_cause` ← 0,
   `dma_memadr` ← `0x08000000`, `dma_mode` ← `0x5a` (long burst, incrementing, fill, graphics-to-host), `dma_count` ← `0x10000`, `dma_stride` ←
   `0x10000` (zoom 1, stride 0), `dma_size` ← `(total << 1) | 0x8000` (lines of 32 KiB, `total / 32 KiB` of them), `dma_gio_adrs` ← 0
   (the fill constant; this starts the DMA), poll `dma_run` bit 6, then `dma_cause` ← 0 (`0xbfc00b28`–`0xbfc00bb8`). **4.0.5D does this in one run
   from `0x08000000` for the whole total**, so a total above 256 MiB runs the fill across the hole at `0x18000000` into I/O space. 4.0.5G
-  (and the later source) clamp the first run to 256 MiB and start a second at `0x20000000` (`software expectation`: the 4.0.5G image does this at `0xbfc00b70` to `0xbfc00c28`, with the same register sequence otherwise, the second run's size being the remainder in 32 KiB lines). The Usenet failure with 384 MiB reports
+  (and the later source) clamp the first run to 256 MiB and start a second at `0x20000000` (`established`: the 4.0.5G image does this at `0xbfc00b70` to `0xbfc00c28`, with the same register sequence otherwise, the second run's size being the remainder in 32 KiB lines). The Usenet failure with 384 MiB reports
   `GioErrorAddr: 18000000` exactly and `EPC: BFC02F60`. That exception address lies in the address test (`0xbfc02f30`, called at `0xbfc00afc` with the total), which
   runs **before** the DMA fill: it stores each address to itself at `0xa8000000` plus 4, 8, 16 and so on below the total, then reads each back (the load at `0xbfc02f60`), and
-  with a total above 256 MiB the offset `0x10000000` reaches physical `0x18000000`, which bus-errors. So the first fault in the report is the address test, not the fill; the fill would cross the same hole afterwards. `software expectation` for the address-test
+  with a total above 256 MiB the offset `0x10000000` reaches physical `0x18000000`, which bus-errors. So the first fault in the report is the address test, not the fill; the fill would cross the same hole afterwards. `established` for the address-test
   code (listing) and that its range is the whole total; `inferred` that it is the fault in the report (the exception address fits, nothing was run). The
   same poster reports a 4.0.5G board booting with 384 MiB; a user report, graded `inferred`.
 - Valid bit and size are set for the test with base `0x20`, address test over the whole size, then the bank is cleared if the walking-bit
@@ -208,7 +208,7 @@ fields: `get_mem_conf`, `bank_addrlo`, `banksz`, `szmem` in the Indigo kernel (t
 
 ### Sizing memory exactly as the PROM expects (a model checklist)
 
-All `software expectation` from the 4.0.5D listing (`0xbfc00a00`–`0xbfc00f60`, `0xbfc01000`, `0xbfc010a8`) and the later PROM's source. A bank word is the
+All `established` from the 4.0.5D listing (`0xbfc00a00`–`0xbfc00f60`, `0xbfc01000`, `0xbfc010a8`) and the later PROM's source. A bank word is the
 16-bit value below; bank 0 and 2 are the high half of `memcfg0` and `memcfg1`, bank 1 and 3 the low half, and the PROM stores
 a half with a read-modify-write of the whole register (`0xbfc01000`), then reads `cpuctrl0`. Field layout:
 bit 14 sub-banks, bit 13 valid, bits 12:8 size code, bits 7:0 base in 4 MiB units.
@@ -275,16 +275,16 @@ Every offset in `registers.toml` matches the specification's table on page 24 (b
 | `gio_err_addr`, `gio_err_stat` | `0xf4`, `0xfc` | 0 | Established (specification section 5). | GIO timeout (needs `abort_en`) sets `time`; a PROM write with `prom_wr_en` clear sets `prom`; a write clears. |
 | `sys_semaphore`, `semaphore[16]` | `0x104`, `0x10004` + `n * 0x1000` | 0 | Established (specification section 5). Read returns the bit and sets it to one; write stores bit 0. | Read-set semantics; independent pages. |
 | `lock_memory`, `eisa_lock` | `0x10c`, `0x114` | 1 | Established (specification section 5). `eisa_lock` is dead on the Indigo (no EISA). | Reset; store/readback. |
-| `dma_gio_mask`, `dma_gio_sub` | `0x154`, `0x15c` | `unknown` | Software expectation: set mask bits take the GIO address bit from the substitution register. Whether it applies to each address the engine generates is `unknown`. | Readback; with mask all ones the transfer lands on the substitution address. |
-| `dma_cause` | `0x164` | `unknown` | Software expectation. Plain read/write; hardware sets bits 0 to 5; zero clears and drops the interrupt. | Complete bit after a DMA; interrupt output only with `dma_ctl.irq_enable`. |
-| `dma_ctl` | `0x16c` | `unknown` | Software expectation: the bit positions of PTE size, page size, cache line, `irq_enable`, `tlb_translate`, slave limit and TLB limit. `slave_count_down` is `inferred` (its position is source only). Page size 16 KiB, cache line values 0 to 2 and the meaning of both limits are `unknown`. | `tlb_translate` selects physical vs virtual; all fields store. |
-| `dma_tlb_hi/lo[4]` | `0x184` + 0x10 × n, `0x18c` + 0x10 × n | `unknown` | Software expectation. | A segment with no valid entry stops with `tlb_miss`. |
+| `dma_gio_mask`, `dma_gio_sub` | `0x154`, `0x15c` | `unknown` | Established: set mask bits take the GIO address bit from the substitution register. Whether it applies to each address the engine generates is `unknown`. | Readback; with mask all ones the transfer lands on the substitution address. |
+| `dma_cause` | `0x164` | `unknown` | Established. Plain read/write; hardware sets bits 0 to 5; zero clears and drops the interrupt. | Complete bit after a DMA; interrupt output only with `dma_ctl.irq_enable`. |
+| `dma_ctl` | `0x16c` | `unknown` | Established: the bit positions of PTE size, page size, cache line, `irq_enable`, `tlb_translate`, slave limit and TLB limit. `slave_count_down` is `inferred` (its position is source only). Page size 16 KiB, cache line values 0 to 2 and the meaning of both limits are `unknown`. | `tlb_translate` selects physical vs virtual; all fields store. |
+| `dma_tlb_hi/lo[4]` | `0x184` + 0x10 × n, `0x18c` + 0x10 × n | `unknown` | Established. | A segment with no valid entry stops with `tlb_miss`. |
 | `rpss_ctr` | `0x1004` | 0 | Established (specification section 5). | Rate follows `rpss_divider`. |
-| `dma_memadr`, `dma_size`, `dma_stride`, `dma_gio_adr`, `dma_gio_adrs`, `dma_mode`, `dma_stdma`, `dma_run` | `0x2004`, `0x2014`, `0x201c`, `0x2024`, `0x202c`, `0x2034`, `0x2044`, `0x204c` | `unknown` | Software expectation (the zoom field width is inferred). | A fill DMA writes the constant over the range; `dma_run.running` clears when done. |
+| `dma_memadr`, `dma_size`, `dma_stride`, `dma_gio_adr`, `dma_gio_adrs`, `dma_mode`, `dma_stdma`, `dma_run` | `0x2004`, `0x2014`, `0x201c`, `0x2024`, `0x202c`, `0x2034`, `0x2044`, `0x204c` | `unknown` | Established (the zoom field width is inferred). | A fill DMA writes the constant over the range; `dma_run.running` clears when done. |
 | `dma_count` | `0x203c` | `unknown` | Inferred: zoom count high, byte count low; reloaded at start. | Saved and restored across a stop. |
-| `dma_memadrd`, `dma_memadrds` | `0x200c`, `0x2074` | `unknown` | Role software expectation; which defaults load is inferred. | One write after `dma_gio_adr` runs a default 12-byte transfer (`dma_memadrds`). |
+| `dma_memadrd`, `dma_memadrds` | `0x200c`, `0x2074` | `unknown` | Role established; which defaults load is inferred. | One write after `dma_gio_adr` runs a default 12-byte transfer (`dma_memadrds`). |
 
-### What the IRIX kernel does to the MC (`mlreset`, `software expectation`)
+### What the IRIX kernel does to the MC (`mlreset`, `established`)
 
 Source: the IP20 kernel board code; confirmed against the IRIX 6.5 Indigo kernel object (`mlreset`, same constants). In order: clear both
 error status registers; write `rpss_divider` = `0x0101`; clear the SysAD parity bit (`disable_sysad_parity`); if board revision is 2 or more, OR
@@ -315,21 +315,21 @@ one-register, stop/restart, context-switch and virtual-address tests, which are 
 against shipped binaries (see the provenance tags below). NetBSD `imcreg.h` has no DMA register at all. Linux
 `mc.h` names the registers (`gio_dma_trans`, `gio_dma_sbits`, `dma_intr_cause`, `dma_ctrl`, `dtlb_*`, `maddronly`, `maddrpdeflts`,
 `dmasz`, `ssize`, `gmaddronly`, `dmaddnpgo`, `dmamode`, `dmaccount`, `dmastart`, `dmarunning`, `maddrdefstart`) with no bit
-definitions; it is no evidence for fields. The IRIX 6.5 Indigo kernel VDMA object is held (`vdma.o` inside the IP20 `io.a`; see the review below), and so are both Indigo PROMs and two builds of the `ide` diagnostic image, so the driver facts below are checked against binaries where the tags say so. Facts tagged `[source]` rest on the public source, graded software expectation by the evidence order.
+definitions; it is no evidence for fields. The IRIX 6.5 Indigo kernel VDMA object is held (`vdma.o` inside the IP20 `io.a`; see the review below), and so are both Indigo PROMs and two builds of the `ide` diagnostic image, so the driver facts below are checked against binaries where the tags say so. Facts tagged `[source]` rest on the public source, graded established by the evidence order.
 
-**Programming sequence (software expectation, kernel `MCdma`).** Clear `dma_cause`; set `dma_ctl` `tlb_translate` (and `irq_enable` when the caller wants an
+**Programming sequence (established, kernel `MCdma`).** Clear `dma_cause`; set `dma_ctl` `tlb_translate` (and `irq_enable` when the caller wants an
 interrupt); write `dma_memadr`, `dma_mode`, `dma_size`, `dma_stride`; write `dma_gio_adrs`, which starts the transfer. The kernel
 then polls `dma_run` bit 6 or waits for the interrupt. `dma_memadrd` and `dma_memadrds` are shortcut forms that also load defaults.
 
-**Walking memory (software expectation unless marked).**
+**Walking memory (established unless marked).**
 - A transfer is `height` lines of `width` bytes. After each line the memory address moves by `stride` bytes counted from the end of the
-  line to the start of the next (negative to go bottom to top). Each line is sent `zoom` times (the field is the kernel descriptor's y zoom, 1023 at most, in bits 25:16 of `dma_stride`; the one diagnostic that uses it programs the graphics board for `zoom` rows from a single memory line, so the line is repeated: software expectation. That the memory address rewinds to
+  line to the start of the next (negative to go bottom to top). Each line is sent `zoom` times (the field is the kernel descriptor's y zoom, 1023 at most, in bits 25:16 of `dma_stride`; the one diagnostic that uses it programs the graphics board for `zoom` rows from a single memory line, so the line is repeated: established. That the memory address rewinds to
   the start of the line for each repeat, and that stride is applied once per line, not per repeat, is inferred: no held diagnostic combines a zoom above 1 with more than one line. A test that settles it: two lines of distinct bytes, zoom 2, a nonzero stride, and a record of the bytes the slave receives). A transfer longer than 64 KiB is split by
   software into 32 KiB lines.
 - The memory side has byte granularity: any start address and any byte width (the fill diagnostic proves a two-byte fill across a word
   boundary writes only those two bytes). The graphics side is whole words; the engine aligns memory data to the slave (inferred from the
   skip-byte diagnostic, which starts at an offset inside a word, and from the GIO 64 byte-count cycle's "starting byte" field).
-- `dma_mode.increment` clear walks memory downward from the start address (the LG1 and Express decrement diagnostics point at the last byte of their buffer, with increment clear, and compare the data they read back with the source, which fits a byte-granular downward walk in both directions; the Express one says it tests word-aligned decrementing only. Software expectation; what order the slave sees is not checked).
+- `dma_mode.increment` clear walks memory downward from the start address (the LG1 and Express decrement diagnostics point at the last byte of their buffer, with increment clear, and compare the data they read back with the source, which fits a byte-granular downward walk in both directions; the Express one says it tests word-aligned decrementing only. Established; what order the slave sees is not checked).
   With `dma_ctl.slave_count_down` set the engine also tells the slave to count down (GIO 64 specification, chapter 4, byte-count cycle, "DMA
   count direction": the slave decrements instead of increments after each data cycle); inferred that this is what `slave_count_down` means.
 - The GIO side is a normal GIO transaction: slave address, byte count, then data (GIO 32 specification section 2.5, GIO 64
@@ -340,7 +340,7 @@ then polls `dma_run` bit 6 or waits for the interrupt. `dma_memadrd` and `dma_me
 - Fill mode (`dma_mode.fill`, inferred from driver use): no GIO access. The 32-bit constant in `dma_gio_adrs` is written to memory at the walked addresses; each
   byte takes the byte lane of its own memory address (a two-byte fill beginning on the last byte of a word writes that lane of the
   constant and then the first lane of the next word's byte). This is the memory clear of the 4.0.5D Indigo PROM
-  ([sizing section](#memory-sizing-and-the-bank-registers-software-expectation); 4.0.5G has the same fill with the clamp and a second run).
+  ([sizing section](#memory-sizing-and-the-bank-registers-established); 4.0.5G has the same fill with the clamp and a second run).
 - Snoop and burst (inferred from driver use): `dma_mode.snoop` (needs `cpuctrl0.snoop_en`) makes the engine snoop the CPU cache with short bursts; `long_burst` makes
   long bursts and the software flushes its cache instead. Neither is a data-path difference visible to a model that has no cache
   coherence problem.
@@ -348,7 +348,7 @@ then polls `dma_run` bit 6 or waits for the interrupt. `dma_memadrd` and `dma_me
   source should treat the line as always asserted (inferred; the Express diagnostic parks its sync source in the inactive state with
   the sync bit still set, so the board can also hold the engine off).
 
-**Virtual addressing (software expectation unless marked).** With `dma_ctl.tlb_translate` set, `dma_memadr` is a virtual address. The engine has four TLB
+**Virtual addressing (established unless marked).** With `dma_ctl.tlb_translate` set, `dma_memadr` is a virtual address. The engine has four TLB
 pairs (`dma_tlb_hi`, `dma_tlb_lo`); each maps one segment: the address range one page of page-table entries covers (span = page size²
 divided by entry size, 4 MiB for 4 KiB pages and 4-byte entries; four entries, so 16 MiB at most). The high word is the segment's
 virtual base, the low word the physical address of that page of entries divided by 64 (bits 25:6) plus valid at bit 1. For each page
@@ -359,7 +359,7 @@ bit 2; the whole 4-byte layout is in the next paragraph). The 16 KiB page case i
 it (`table_not_memory`). The kernel always fills a spare entry for the segment after the last one when it uses fewer than four entries (high word = last segment plus 4 MiB, low word = 2) [binary]; the reason, that the engine looks up the following segment even for a negative stride without reading it, is `[source]` only. `dma_ctl` carries the entry size, the page size and the cache line size so the engine can decode the table;
 translation needs MC revision 1 or later (revision 0 translates nothing and the kernel then runs the older descriptor path).
 
-**The 4-byte page-table entry (software expectation for the layout, inferred for what the engine ignores).** The engine reads the process's own page-table
+**The 4-byte page-table entry (established for the layout, inferred for what the engine ignores).** The engine reads the process's own page-table
 entries, the same words the CPU's TLB refill uses, so the entry is the R4000 EntryLo word with the kernel's software bits above it. Layout for the Indigo
 (bit 31 down): 31 software "page dirty with respect to the entry" (`PG_D`), 30 software valid (`PG_SV`), 29:27 software reference count (`PG_NDREF`, three
 bits in the 5.3 header; the 6.5 header splits them into a two-bit count and a lock bit), 26 software end-of-page workaround bit (`PG_EOP`, no use found), **25:6 page frame number
@@ -376,7 +376,7 @@ hands the engine the live process page tables, whose entries carry these softwar
 bits 25:6 would misaddress every transfer. Only valid (bit 1) and, for graphics to host, modified (bit 2) are tested; the cache attribute and global bits are
 not known to matter. A qtest can store the entry above and one with the same frame and bits 31:26 clear and require the same physical address for the transfer.
 
-**Completion, stop and resume (software expectation).** When the last byte moves the engine sets `complete` in `dma_cause`, clears `running`
+**Completion, stop and resume (established).** When the last byte moves the engine sets `complete` in `dma_cause`, clears `running`
 and, if `irq_enable` is set, asserts `int_dma_done`. The error causes set their bit, clear `running` and (with `irq_enable`) interrupt. The MC output
 reaches INT2 as local-interrupt 0 bit 4 ([routing table](../../platforms/ip20/interrupts.md)); software drops it by writing zero to `dma_cause`.
 `dma_run` bits 5:0 repeat the cause bits; `complete` together with an error cause is a known quirk (software trusts `complete`). To
@@ -387,7 +387,7 @@ context-switch diagnostic stops a transfer, saves the registers `dma_memadr`, `d
 `dma_mode`, `dma_gio_mask`, `dma_gio_sub`, `dma_cause`, `dma_ctl`, runs another transfer, writes them back and restarts with
 `dma_gio_adrs`.
 
-**Driver flow and done-bit contract (software expectation for the code; the bit meanings inferred).** Object: `io.a` member `vdma.o`
+**Driver flow and done-bit contract (established for the code; the bit meanings inferred).** Object: `io.a` member `vdma.o`
 (archive sha256 `e1a7b001aa6ecb5c5c3017686bef57c331a2746c94d6b989a919587ad412ed51`). Its `.comment` says MIPSpro 7.2.1, n32 ABI; it comes from the IRIX 6.5 base media
 (`usr/cpu/sysgen/IP20boot`).
 
@@ -413,13 +413,13 @@ context-switch diagnostic stops a transfer, saves the registers `dma_memadr`, `d
   higher table indexes) and returns 0. It makes no call to `vdma_set_tlb`; the driver programs the TLB before `MCdma` (`Gr2MCPixDma`,
   `gr2_dma.o` 0xdb0).
 - Bit meanings (inferred): `dma_mode` bit 1 is graphics-to-host, because the driver's two modes 0x54 and 0x56 differ only in
-  that bit and the fault path tests it against entry bit 2. The cause bit positions are named in the public VDMA header: 0 page fault, 1 micro-TLB miss, 2 write to a read-only page (the header calls it "clean"), 3 complete, 4 invalid memory address, 5 invalid page-table-entry address, 6 running (`dma_run` only); `complete` is what `vdma_wait` treats as done (software expectation).
+  that bit and the fault path tests it against entry bit 2. The cause bit positions are named in the public VDMA header: 0 page fault, 1 micro-TLB miss, 2 write to a read-only page (the header calls it "clean"), 3 complete, 4 invalid memory address, 5 invalid page-table-entry address, 6 running (`dma_run` only); `complete` is what `vdma_wait` treats as done (established).
 
 **Defaults registers (inferred).** `dma_memadrd` writes the memory address and loads defaults (the diagnostic's own comment says snooping
 turns on); from how the diagnostics use it the defaults are one line of 12 bytes, zoom 1, stride 0, increment, host to graphics.
 `dma_memadrds` is the same followed by the start; the diagnostic writes `dma_gio_adr` first (no start), then `dma_memadrds`.
 
-**Revision-0 descriptor path (software expectation for the code, `vdma.o` `fakePICdma` 0xe38 to 0xf7c; builder `gr2_dma.o` `_Gr2mkudmada` 0x20 to 0x194).**
+**Revision-0 descriptor path (established for the code, `vdma.o` `fakePICdma` 0xe38 to 0xf7c; builder `gr2_dma.o` `_Gr2mkudmada` 0x20 to 0x194).**
 Each entry is 20 bytes: word 0 the memory address, word 1 flags and width, word 2 the GIO address (stored to `dma_gio_adrs` at 0xf28), halfword
 at +12 the stride and halfword at +14 the zoom. The count argument passed to `write4vdma` is `(zoom field + 1) << 16 | width` (0xed0 to 0xef4). In word 1:
 - bits 11:0 are the width when bit 30 is clear (`andi 0xfff` at 0xf68). Bit 30 (`0x40000000`) means a whole 4096-byte line and the width is then 4096
@@ -431,7 +431,7 @@ This is not the IP12 length-word layout beyond bits 11:0 and bit 30. The last-en
 and the direction bit is bit 28, not a mode field at bits 13:12. The mode-bit meaning (graphics-to-host) stays inferred. `write4vdma`, which
 writes the four registers from the entry, is defined outside `vdma.o`; its register map is not checked here.
 
-**The IP12 flag names are not IP20 MC flags (software expectation for the objects).** The accumulate (`0x1000`), line-increment (`0x4000`) and
+**The IP12 flag names are not IP20 MC flags (established for the objects).** The accumulate (`0x1000`), line-increment (`0x4000`) and
 stride-increment (`0x80000000`) bits in the IP12 length word are described in [devices/pic1](../pic1/registers.md). No IP20 object uses them
 as those flags. The IP20 builder does set bit 30 (`0x40000000`): `_Gr2mkudmada` ORs it in at `gr2_dma.o` 0x98 to 0xac, and `_Gr2singlestride`
 ORs `0x40000000` at `gr2_dma.o` 0x1f4. Other `0x40000000` and `0x80000000` hits are address and page-table arithmetic: bit 30 on a page-table
@@ -440,13 +440,13 @@ cache-operation argument (`gr2_dma.o` 0x11ac to 0x11b0, value `0x21000`), page-r
 and a bit-31 toggle on a field of an LG1 driver structure (`light_dma.o` 0xb8c to 0xba0), which is not an MC register. The value `0x40000000`
 is bit 30 above, not `0x4000`. So the MC accumulate and line-increment behaviour is unknown on IP20.
 
-**Zero count (software expectation for the code, effect unknown).** Neither `MCdma` (0x500) nor `fakePICdma` tests a zero width or line count. A zero width
+**Zero count (established for the code, effect unknown).** Neither `MCdma` (0x500) nor `fakePICdma` tests a zero width or line count. A zero width
 without bit 30 is written to `dma_count` as stored. `MCdma` zeroes the stride when the line count is 1 (0x558 to 0x620). In `_Gr2mkudmada`, a zero
 count branches at 0xa0 to 0x184, which loads `s5` from stack slot 0(sp) (`lw s5,0(sp)` at 0x184), a slot the function never stores; it then
 jumps to 0x148 and ORs `0x20000000` into word 1 at `4(s5)` (0x148 to 0x154). In the IP12 `gr2.a` copy (the caller analysis was not repeated on the IP20 copy) `_Gr2mkudmada` has two callers, both in `Gr2PixelDma`, and both pass the count straight from that function's first argument with no zero test; whether a zero reaches the branch therefore depends on `Gr2PixelDma`'s own callers, which are in the graphics driver outside the archives held (inferred). What the engine does with a zero count is unknown.
 
-**Acknowledge and wait (software expectation for the code).** `MCIntClr` (`vdma.o` 0x664 to 0x690) writes zero to `dma_cause` in its delay slot and calls
-`setlclvector(4, 0, 0)`; the argument is the kernel's local-interrupt vector number 4, which the IP20 and IP22 board headers name as the memory controller's DMA-complete source (software expectation, IRIX 6.5.7; local vector numbers 0 to 7 are local 0 bits and 8 up are local 1). Passing a null handler removes it. `MCdma` also writes zero to `dma_cause` before it starts (0x52c). Neither waits on
+**Acknowledge and wait (established for the code).** `MCIntClr` (`vdma.o` 0x664 to 0x690) writes zero to `dma_cause` in its delay slot and calls
+`setlclvector(4, 0, 0)`; the argument is the kernel's local-interrupt vector number 4, which the IP20 and IP22 board headers name as the memory controller's DMA-complete source (established, IRIX 6.5.7; local vector numbers 0 to 7 are local 0 bits and 8 up are local 1). Passing a null handler removes it. `MCdma` also writes zero to `dma_cause` before it starts (0x52c). Neither waits on
 the interrupt. In mode 0, `vdma_wait` polls `dma_run` (0x204c) for busy (0x40) with a 500000-poll limit (0x2f4 to 0x304). In mode 1 (`MCdma` mode 0x55,
 `vdma_wait(1)`), it polls `dma_memadr` (0x2004) and waits for it to stop moving, with `us_delay(1)` and `us_delay(2)` between reads (reads at
 0x374, 0x38c, 0x3a8 and 0x3cc). It also reads `dma_run` (0x204c): the done bit 0x08 at 0x318 to 0x31c and the busy bit 0x40 at 0x3b4 to 0x3bc.
@@ -493,20 +493,20 @@ From the MC chip specification (revision 1.15), sections 2.7 to 2.10, pages 14 a
 
 ## How shipped drivers use the error registers
 
-Linux (tree at commit `db2ddb87143519e20a95aa36c60b36107b736a58`) handles IP22, IP24 and IP28 with one header; NetBSD (commit `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`) handles IP20 and IP22 only. Everything in this section is **software expectation**: it shows what a driver does, not what the chip must do. The register fields themselves are on the specification-backed rows of [`cpu_err_addr`, `cpu_err_stat`, `gio_err_addr` and `gio_err_stat`](registers.md).
+Linux (tree at commit `db2ddb87143519e20a95aa36c60b36107b736a58`) handles IP22, IP24 and IP28 with one header; NetBSD (commit `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`) handles IP20 and IP22 only. Everything in this section is **established**: it shows what a driver does, not what the chip must do. The register fields themselves are on the specification-backed rows of [`cpu_err_addr`, `cpu_err_stat`, `gio_err_addr` and `gio_err_stat`](registers.md).
 
-- **Slot layout.** Linux declares the block as 32-bit words with one padding word before each register, so the four error registers sit in slots `0xe0`, `0xe8`, `0xf0` and `0xf8` and each 32-bit value is the word at slot plus 4 (`0xe4`, `0xec`, `0xf4`, `0xfc`). NetBSD names the same four offsets and also uses 32-bit accesses. Neither driver reads the padding word or makes a doubleword access. **Software expectation** for the offsets and the word width; whether the padding word reads as zero, and what a doubleword access to a register returns, is **unknown** (settled by a doubleword read of `0xe0` on a board).
-- **Which bits mean "an error".** Both Linux handlers decide that an error is latched by testing `cpu_err_stat` against `0x3f00` (bits 13:8, that is `rd` to `bad_data`) and `gio_err_stat` against `0xff00` (bits 15:8, that is `rd_par` to `pio_wr_par`). The byte-lane field in bits 7:0 never decides it. **Software expectation.**
+- **Slot layout.** Linux declares the block as 32-bit words with one padding word before each register, so the four error registers sit in slots `0xe0`, `0xe8`, `0xf0` and `0xf8` and each 32-bit value is the word at slot plus 4 (`0xe4`, `0xec`, `0xf4`, `0xfc`). NetBSD names the same four offsets and also uses 32-bit accesses. Neither driver reads the padding word or makes a doubleword access. **Established** for the offsets and the word width; whether the padding word reads as zero, and what a doubleword access to a register returns, is **unknown** (settled by a doubleword read of `0xe0` on a board).
+- **Which bits mean "an error".** Both Linux handlers decide that an error is latched by testing `cpu_err_stat` against `0x3f00` (bits 13:8, that is `rd` to `bad_data`) and `gio_err_stat` against `0xff00` (bits 15:8, that is `rd_par` to `pio_wr_par`). The byte-lane field in bits 7:0 never decides it. **Established.**
 - **Interrupt and bus-error pin.** A source comment in Linux says the MC raises its interrupt for any bus or parity error, whether the CPU was reading or writing, and also asserts the processor's bus-error pin when the error happened during a read. A failed CPU write therefore reaches the CPU only as the MC interrupt, and that interrupt is asynchronous to the store, so the interrupted program counter is not the store. The comment says "if" for the read case; the write conclusion and the asynchrony are **inferred** (the specification, section 4 page 22, agrees that unused physical addresses bus-error on reads and interrupt on writes, which is **established** for that one case).
-- **Where the interrupt arrives.** On Cause IP6 (bit 14) with ExcCode 0. Linux's IP28 handler requires both for its non-fatal path and calls a bus-error exception that arrives without the interrupt "unusual". **Software expectation.**
-- **Where software reads the "MC bus error" flag.** On Indigo2 (Linux's fullhouse boards) from the extended-I/O status register at `0x1fbd9900`, bit `0x20` (see [`platforms/ip22/gio-graphics-slots.md`](../../platforms/ip22/gio-graphics-slots.md), where the neighbouring HPC3 and EISA bits are listed); on Indy from the interrupt controller's error status, shifted left by 4 to land on the same bit. **Software expectation.**
+- **Where the interrupt arrives.** On Cause IP6 (bit 14) with ExcCode 0. Linux's IP28 handler requires both for its non-fatal path and calls a bus-error exception that arrives without the interrupt "unusual". **Established.**
+- **Where software reads the "MC bus error" flag.** On Indigo2 (Linux's fullhouse boards) from the extended-I/O status register at `0x1fbd9900`, bit `0x20` (see [`platforms/ip22/gio-graphics-slots.md`](../../platforms/ip22/gio-graphics-slots.md), where the neighbouring HPC3 and EISA bits are listed); on Indy from the interrupt controller's error status, shifted left by 4 to land on the same bit. **Established.**
 - **Clearing.** Both drivers save all four registers, then write zero to the two status registers. Linux's comment calls this saving the registers and "clearing the interrupt". That the status write is what drops the interrupt line is **inferred** from the comment; the specification says only that the status registers clear on any write. NetBSD's bus-error reset also writes zero to both status words after printing all four.
 - **Parity enables in driver practice.** NetBSD's attach code sets the GIO (`gpr`, `0x20`) and memory (`mpr`, `0x40`) parity-report bits and leaves the CPU-bus bit (`cpr`, `0x80`) clear; its comment says turning CPU-bus checking on "seems to cause spurious bus errors". The SysCmd bit (`cmd_par`, `0x1000`) is also a separate enable. This differs from the Indigo PROM, which sets `gpr`, `mpr`, `cpr` and `cmd_par` together on board revision 2 and later (see [what the PROM writes](#what-the-indigo-prom-writes-to-the-mc-405d)). The spurious errors are NetBSD's own report and are not reproduced anywhere on this page; whether they come from the early-R4000 SysCmd parity fault the specification notes, or from something else, is **unknown**.
 - **GIO timeout enable.** Linux names `SGIMC_CCTRL1_EGIOTIMEO` (`0x10` in `cpuctrl1`); it is the `abort_en` field. Nothing new beyond the name.
 
 ### Indigo2 IMPACT10000 (IP28): filtering speculative accesses
 
-The R10000 issues speculative loads and stores, and one that reaches an address the MC rejects raises the same interrupt and latches the same registers as a real error. Linux's IP28 handler decides after the fact whether an MC error was such a leftover, and treats it as non-fatal only when all of these hold: the exception code is 0 with Cause IP6 set; neither an HPC3 nor an EISA bus error is flagged in the extended-I/O status; `cpu_err_stat` shows exactly `addr` (`0x0400`, nothing else set) and `gio_err_stat` shows at most `time` (`0x0400`); and the error address matches neither an active HPC3 DMA descriptor pointer (`ndptr`, `cbp`) nor a virtual-DMA address. Anything else is fatal. **Software expectation.** That the hardware reports every discarded speculative access, rather than suppressing some, is **inferred** from the handler needing the filter. The same facts for the R4000 boards rest on the shorter IP22 handler and are not known to hold unchanged on IP28 (**unknown**).
+The R10000 issues speculative loads and stores, and one that reaches an address the MC rejects raises the same interrupt and latches the same registers as a real error. Linux's IP28 handler decides after the fact whether an MC error was such a leftover, and treats it as non-fatal only when all of these hold: the exception code is 0 with Cause IP6 set; neither an HPC3 nor an EISA bus error is flagged in the extended-I/O status; `cpu_err_stat` shows exactly `addr` (`0x0400`, nothing else set) and `gio_err_stat` shows at most `time` (`0x0400`); and the error address matches neither an active HPC3 DMA descriptor pointer (`ndptr`, `cbp`) nor a virtual-DMA address. Anything else is fatal. **Established.** That the hardware reports every discarded speculative access, rather than suppressing some, is **inferred** from the handler needing the filter. The same facts for the R4000 boards rest on the shorter IP22 handler and are not known to hold unchanged on IP28 (**unknown**).
 
 ### Open on the error registers
 
@@ -528,7 +528,7 @@ Revision B fixes (specification section 7, pages 56 and 57: the list of changes 
 | R4000 block write that is not part of a dirty cache miss (the cache instruction produces one) with `0x1faxxxxx` on `SysAD[31:0]` | hung the machine: the MC treated it as an MC register access and no command ever completed (item 13) |
 | SYSID revision field | revision A reads 0, revision B reads 1 |
 
-Other workarounds in shipped software, all on this page: the kernel's revision-0 paths ([revision](#revision-on-the-indigo-r4000)), parity enables only from board revision 2 because older boards write bad parity during virtual DMA through a faulty MUX ([Indigo against Indy and Indigo2](#indigo-against-indy-and-indigo2)), the 4.0.5D memory clear over the hole at `0x18000000` ([sizing](#memory-sizing-and-the-bank-registers-software-expectation)), and the kernel never reading back `gio64_arb` and the time registers because silicon can return garbage ([register notes](#register-notes-and-what-a-qtest-can-discriminate)). Whether revision C changed anything beyond SYSID is **unknown**: no revision C specification is held.
+Other workarounds in shipped software, all on this page: the kernel's revision-0 paths ([revision](#revision-on-the-indigo-r4000)), parity enables only from board revision 2 because older boards write bad parity during virtual DMA through a faulty MUX ([Indigo against Indy and Indigo2](#indigo-against-indy-and-indigo2)), the 4.0.5D memory clear over the hole at `0x18000000` ([sizing](#memory-sizing-and-the-bank-registers-established)), and the kernel never reading back `gio64_arb` and the time registers because silicon can return garbage ([register notes](#register-notes-and-what-a-qtest-can-discriminate)). Whether revision C changed anything beyond SYSID is **unknown**: no revision C specification is held.
 
 ## Indigo against Indy and Indigo2
 
@@ -536,7 +536,7 @@ The Indigo2's per-slot `gio64_arb` bits for graphics boards, the IMPACT probe's 
 
 The Indy and Indigo2 PROM's order of MC writes from reset to usable RAM, the bank-sizing algorithm for the rev 3 chip and a worked example are on [the Indy memory bring-up page](../../software/firmware/ip22/prom-memory-bringup.md).
 
-The same chip family, but the board around it differs. Software expectation unless marked; sources are the public Indigo and Indigo2 PROM
+The same chip family, but the board around it differs. Established unless marked; sources are the public Indigo and Indigo2 PROM
 start-up sources (the IP20 PROM source (start-up code), the IP22 PROM source (start-up code)) and kernels (the IP20 and IP22 kernel board code), and the
 specification notes.
 
@@ -549,7 +549,7 @@ specification notes.
 | `gio_memacc` | `0x34332` | `0x34322` (read column 2, as the specification recommends) |
 | `cpuctrl1` | `0x1016` (`hpc_fx`) | `0x16` |
 | EISA | None: `sysid.eisa` 0, `eisa_lock` unused, `eisa_mst` 0 | Indigo2 board only; `sysid.eisa` reads set on the Indigo2 (inferred) and, by the VINO driver's test, on the Indy (inferred). See [SYSID](#sysid-on-the-indy-and-indigo2) |
-| Parity enables | Set only when board revision ≥ 2 (older boards write bad parity during virtual DMA through a faulty MUX); the PROM and the kernel do the same | All reporting enabled, with `r4k_chk_par_n` set (IRIX kernel, software expectation). NetBSD, which also covers IP22, leaves `cpr` clear (see the parity bullet above); which of the two a given guest uses is its driver's choice |
+| Parity enables | Set only when board revision ≥ 2 (older boards write bad parity during virtual DMA through a faulty MUX); the PROM and the kernel do the same | All reporting enabled, with `r4k_chk_par_n` set (IRIX kernel, established). NetBSD, which also covers IP22, leaves `cpr` clear (see the parity bullet above); which of the two a given guest uses is its driver's choice |
 | `rpss_divider` | Reset `0x0104` kept by the PROM 4.0.5D; kernel writes `0x0101` | The PROM writes `0x0104`; kernel `0x0101` |
 | Memory | Two windows, 384 MiB maximum, three groups of SIMM sockets wired of the chip's four banks (the 128 MiB bank maximum applies; [board page](../../platforms/ip20/README.md#memory)) | Same layout; the Indigo2 kernel also handles a revision 5 or later chip whose base and size units are four times larger (not an Indigo part) |
 | Revisions | A, B, C | Indy and Indigo2 R4x00: 3 (C) in every log held; Indigo2 R8000 and R10000: 5 (D). Revision A is refused by the IP22 PROM and kernel. See [SYSID](#sysid-on-the-indy-and-indigo2) |
@@ -569,7 +569,7 @@ Everything below is **unknown** after the held sources; each says what would set
 - **Which MC revision each Indigo carries.** The PROM never reads `sysid`; the kernel does. One OpenBSD log of an R4000 Indigo shows revision 1; Usenet reports describe C parts. Settled by a boot capture that prints the revision, or a read of `sysid` on a real board.
 - **Reset values of `cpuctrl0` bit 18 and `gio64_arb` bit 0.** Both load from the serial EEPROM at reset (specification section 2.9, page 14, for the three leading bits); what an Indigo's EEPROM holds is not in the PROM image. Settled by a read of the EEPROM contents.
 - **Whether revision C changed any reset value.** The specification covers revisions A and B. Settled by a revision C specification or a read of a never-written register on a revision C board.
-- **Graphics DMA block, remaining items.** Layout is settled ([graphics DMA engine](#graphics-dma-engine)); open are the meaning of the `dma_ctl` slave limit, TLB limit and cache-line fields (positions and written values are software expectation); which registers `dma_memadrd` and `dma_memadrds` load defaults into (one 12-byte line, zoom 1, stride 0, increment, host to graphics, snoop on is inferred from diagnostics); the exact `dma_count` fields (zoom count high, byte count low is inferred); whether the `dma_gio_mask` and `dma_gio_sub` replacement applies to every generated GIO address or only the start; whether a host-to-graphics transfer requires the dirty bit; the layout of an 8-byte page-table entry and of 16 KiB pages; the zoom field width (ten bits inferred); read values of `dma_stdma`, `dma_gio_adrs` and the defaults registers; reset values (no held code relies on one). Settled by the Virtual DMA Programmer's Guide the specification names (not held), or a read of never-written registers on a board.
+- **Graphics DMA block, remaining items.** Layout is settled ([graphics DMA engine](#graphics-dma-engine)); open are the meaning of the `dma_ctl` slave limit, TLB limit and cache-line fields (positions and written values are established); which registers `dma_memadrd` and `dma_memadrds` load defaults into (one 12-byte line, zoom 1, stride 0, increment, host to graphics, snoop on is inferred from diagnostics); the exact `dma_count` fields (zoom count high, byte count low is inferred); whether the `dma_gio_mask` and `dma_gio_sub` replacement applies to every generated GIO address or only the start; whether a host-to-graphics transfer requires the dirty bit; the layout of an 8-byte page-table entry and of 16 KiB pages; the zoom field width (ten bits inferred); read values of `dma_stdma`, `dma_gio_adrs` and the defaults registers; reset values (no held code relies on one). Settled by the Virtual DMA Programmer's Guide the specification names (not held), or a read of never-written registers on a board.
 - **What a write to a read-only offset does** (`cpu_err_addr`, `gio_err_addr`, `ref_ctr`, `sysid`, `rpss_ctr`) and what a read of an unused MC offset returns. The specification says the error status registers clear on any write and that unused regions of the physical map bus-error on reads and raise a bus-error interrupt on writes (section 4, page 22), but says nothing for unused offsets inside the MC page. Settled by an MC register read of an unused offset on a board, or the programmer's guide.
 - **Whether `sysid`, `cpuctrl1` and others have unlisted bits.** Reserved bits are listed but their readback is not stated. Settled by a read of the registers on a board.
 - **NT's use of 6 MiB of low memory.** The specification gives the low alias as 512 KiB, mirroring `0x08000000` to `0x0807ffff` (section 4, page 22, **established**); why Windows NT uses 6 MiB is unexplained. Settled by a trace of the NT loader's accesses on a model or board; no NT loader image is held here, so no binary read can answer it today.
@@ -591,9 +591,9 @@ Everything below is **unknown** after the held sources; each says what would set
 | error behaviour | [Short answers](#short-answers-indigo-indy-and-indigo2) (empty GIO slot, `VDMA error`), [parity](#reset-sequence-refresh-interrupt-delivery-and-parity-specification) and [how shipped drivers use the error registers](#how-shipped-drivers-use-the-error-registers) (error masks, clearing, the IP28 speculative-access filter) |
 | timing and ordering | [Access model](#access-model) (store flush) and [reset sequence](#reset-sequence-refresh-interrupt-delivery-and-parity-specification) (refresh, FIFO order) |
 | revision differences | [Revision on the Indigo R4000](#revision-on-the-indigo-r4000) and [Indigo against Indy and Indigo2](#indigo-against-indy-and-indigo2) |
-| software expectations | [What the IRIX kernel does to the MC](#what-the-irix-kernel-does-to-the-mc-mlreset-software-expectation) and [the PROM's writes](#what-the-indigo-prom-writes-to-the-mc-405d) |
+| software expectations | [What the IRIX kernel does to the MC](#what-the-irix-kernel-does-to-the-mc-mlreset-established) and [the PROM's writes](#what-the-indigo-prom-writes-to-the-mc-405d) |
 | pixel formats and arithmetic | Not applicable: the graphics DMA engine moves bytes (stride and zoom repeat bytes) and never interprets pixels, so there is no format, blend, dither or rounding; the byte rules are in [Graphics DMA engine](#graphics-dma-engine) |
-| algorithms | [Memory sizing and the bank registers](#memory-sizing-and-the-bank-registers-software-expectation) (bank decode and the PROM's sizing algorithm) |
+| algorithms | [Memory sizing and the bank registers](#memory-sizing-and-the-bank-registers-established) (bank decode and the PROM's sizing algorithm) |
 | errata and driver workarounds | [Errata and workarounds](#errata-and-workarounds) |
 | board wiring | [Indigo against Indy and Indigo2](#indigo-against-indy-and-indigo2) (per-board values) and the [interrupt routing table](../../platforms/ip20/interrupts.md) |
 

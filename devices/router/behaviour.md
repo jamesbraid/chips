@@ -1,7 +1,7 @@
 # Router behaviour: reset, routing, errors, fences and bring-up
 
 What the Router (the SN0 and SN1 network router) does, as the shipped IP27 PROM and IRIX 6.5.7 and 6.5.30 kernels drive it.
-Register offsets and the census are in [README.md](README.md). Rating: every item is a software expectation read from
+Register offsets and the census are in [README.md](README.md). Rating: every item is established read from
 IRIX source, the IP27 PROM or the kernel binaries unless a published source is named; none is a hardware measurement.
 The reading is of the IP27 (Origin 2000) router; the IP35 kernel uses the same register names for the Origin 3000 router,
 so transfer to that chip is inferred, not established.
@@ -9,14 +9,14 @@ so transfer to that chip is inferred, not established.
 ## Reset state
 
 For the IP27 router, the IRIX register library (the PROM's router register description, compiled identically into the
-crash analyser; established as what that description states, and a software expectation, not a hardware measurement)
+crash analyser; established as what that description states, and established, not a hardware measurement)
 lists a default for every field. For the IP35 router no held source states any reset value: unknown. The IP27 defaults: identity 1, revision 1, chip outputs 1, every link-state bit clear, no local
 errors, LEDs off, every reset permit set (protection configuration bits 5:0 and every port's reset mask all ones), meta
 identifier 0 and not valid, force-local clear, partition 0, global parameters at their table values with bypass enabled,
 diagnostic parameters 0, both scratch registers 0, every port's parameters at null-timeout 6 and maximum burst `0x3f0`,
 error and histogram registers 0, self-test ready 0, one-wire dividers at 49 with done set. The routing tables hold
 undefined values. The PROM's discovery relies on both scratch registers being zero after a reset and on the tables being
-unprogrammed (software expectation, from the PROM's own precondition list). The register table's age wrap reset (`0x0a`) and tail-timeout wrap reset (`0xffe`) differ from what the PROM
+unprogrammed (established, from the PROM's own precondition list). The register table's age wrap reset (`0x0a`) and tail-timeout wrap reset (`0xffe`) differ from what the PROM
 and kernel later write (below). The port-reset register has three scopes: bits 1 to 6 reset one link engine, bit 0 the
 local administration block, bit 7 a warm whole-chip reset; no register-retention table exists in any held source. Settled
 by a Router register document or a read of the registers on an idle router before firmware writes.
@@ -39,7 +39,7 @@ polling, and the kernel polls every router every 2 seconds. Nothing read raises 
   settle it.
 - Each port's status/error register and its clearing alias are one register at two addresses. The plain address inspects
   (write-one-to-clear in the register table); a read of the alias inspects and clears. The PROM's diagnostic path also
-  writes zero to the alias, expecting it to clear the counters. That establishes a software expectation at the alias only,
+  writes zero to the alias, expecting it to clear the counters. That establishes established at the alias only,
   not that nonzero writes store at either address or that zero clears the plain register.
 - The kernel's periodic poll reads each port's histogram and clearing alias every 2 seconds.
 

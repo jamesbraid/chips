@@ -86,7 +86,7 @@
 | [dual-processor.md](ip30/dual-processor.md) | IP30 dual-processor Octane: start-up, HEART and module facts | How a two-processor Octane (IP30 with two R10000 or R12000 parts) starts its second processor, what the HEART... |
 | [flash.md](ip30/flash.md) | IP30 boot flash | The IP30 boot PROM sits in flash that the Bridge chip drives. |
 | [reset-byte-order.md](ip30/reset-byte-order.md) | Octane: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R10000, R12000 and R14000 in the Octane (IP30) get their byte order and mode bits at... |
-| [system-board.md](ip30/system-board.md) | Octane (IP30) system board: bus topology, onboard PCI map, interrupt routes, console path and processor address map | Ratings follow AGENTS.md: established, observed, software expectation, inferred, approximation, unknown; "software... |
+| [system-board.md](ip30/system-board.md) | Octane (IP30) system board: bus topology, onboard PCI map, interrupt routes, console path and processor address map | Labels follow AGENTS.md: established, inferred, unknown; "established" marks what a program relies on. |
 | [xio-slots.md](ip30/xio-slots.md) | IP30 and Octane2: XIO slot letters and Crossbow widget numbers | Question answered: on an Octane (IP30) and an Octane2, which Crossbow widget number does each XIO slot (A, B, C, D)... |
 
 ## ip32

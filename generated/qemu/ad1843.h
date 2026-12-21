@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8a01ecb4cfa89ba77c7b1740b0f6a7c802cc477487050ee45cc0bbe70fc36cb6 */
+/* input sha256 cb3ca0708e3e5b8243047cbfe1702470feb5a8f7064e37af1e035ecc85159b50 */
 /* Analog Devices AD1843 stereo codec: the 29 internal registers */
 /* Names are AD1843_*; name source: ours. */
 /* A register-indexed space has _INDEX numbers, not byte offsets. */

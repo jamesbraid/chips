@@ -32,7 +32,7 @@ The bay's controller is reached from the L1 of the brick that runs the power-bay
 L2. The full byte-level account (addresses, handler routines, every record byte) is in the sysco
 repository, `software/firmware/l1/power-bay-link.md`. This section states the facts a model of the bay
 needs. Grades follow the sysco note: **established** means the whole routine or table was read in a
-shipped image, **inferred** means reasoned, **unknown** means not settled. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**.
+shipped image, **inferred** means reasoned, **unknown** means not settled. **Established** are as in [AGENTS.md](../../AGENTS.md), and so is **inferred**.
 
 ### Evidence
 

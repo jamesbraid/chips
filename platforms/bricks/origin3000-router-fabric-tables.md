@@ -53,7 +53,7 @@ Carried from a prior reading of the guide, not re-read for this page. Source `10
 - Odd rows in small tables. Table 2-5 lists a C-brick at unit 4 cabled to one at unit 7 (the Origin 3200 pair, a C-to-C link) and Tables 2-6 and 2-7 list a C-brick at unit 7 cabled to the unit-19 router; these are not the unit-10-to-35 rack pattern and are not read as rack wiring. Table 2-31 has exactly 128 C-brick rows, no duplicates and no strays.
 - No 512-processor drawing with ports is held; the 512-processor figure in `007-4311-002` (printed p. 59) is a legible diagram but no cable detail was taken from it, and the layout figure on printed p. 97 has no unit scale. The two sources were not compared above 256 processors.
 
-## What the PROM's number walk accepts and rejects on the 256-processor wiring (software expectation, replay)
+## What the PROM's number walk accepts and rejects on the 256-processor wiring (established, replay)
 
 Replay of the shipped 256-processor drawing's table (16 rack routers, four unit-38 routers as above, one hub per C-brick on ports 2 to 5 of each rack router, master hub on router 001R19), far-end port byte 1-based. The table is hand built, not PROM discovery output.
 

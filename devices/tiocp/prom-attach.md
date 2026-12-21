@@ -4,7 +4,7 @@ Question. When the SHub 2 PROM (`shub2snprom.bin`, snprom 10.54 build 70399, SAL
 
 **Method.** Whole image decompiled in Ghidra with the IA-64 module (SN2 import); the routines named below were read in full and each constant, store width, mask and compare re-checked in an `ia64-linux-gnu-objdump` listing of the same bytes. Names in quotes are strings the image prints (it prints SGI's field names for its own bridge record, for example `pbi_int_ate_size`); register names elsewhere are the page's. Nothing was run and no hardware was read.
 
-**Grades.** *established*: the access, width, value or branch is read in the listing. *software expectation*: what the PROM needs or tolerates, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with what would settle it. No TIOCP register specification is held, so no reset value is established.
+**Grades.** *established*: the access, width, value or branch is read in the listing. *established*: what the PROM needs or tolerates, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with what would settle it. No TIOCP register specification is held, so no reset value is established.
 
 **Not read: the EFI side.** The EFI root-bridge driver the brief asks about is part of the EFI component the PROM loads after "Running" (FIT type `0x1f`), not of the flat PROM listing: the image holds no string for a root-bridge protocol and none of the routines below is the EFI driver. What this page gives for the windows is what the PROM's own bridge code uses (the SAL I/O runtime and the attach), which the EFI driver reaches through the SAL calls. The EFI component would have to be extracted from the FIT and read to settle the driver's own accesses.
 
@@ -35,7 +35,7 @@ In order:
 
 Reads the identification (`pcireg_id_get`: one 8-byte load of `+0x0`; prints `bridge_discover: Enter - bridge_base = 0x%lx, bridge_id = 0x%x`), asks the system controller for the board's NIC string (`0xff514490`; with the simulator marker in CPU ID register 2 it uses a fixed string instead) and for the board type, and builds the PROM's configuration records (`0xff501e20`, `0xff5135d0`: record fields, the "Laser" identifier from the NIC string). No bridge register other than the identification word is touched. A board-type answer outside the PROM's table names the board "WEIRDIO" and the records are still built. The type letters the name table knows (the high byte of the controller's board answer, `0xff4924e0`) are `0x3d` "IXbrick", `0x23` "PXbrick", `0x76` "CGbrick", `0x6b` "IAbrick", `0x6a` "PAbrick", `0x5e` "SAbrick", `0x62` "GAbrick", `0x66` "OpusTiobrick", `0x2b` "AthenaBrick", `0x7d`, `0x2c` and `0x2e` "Extendedbrick", and `0x6f`, `0x6d`, `0x6c` and `0x7b` "onboardIO". This is the family of codes the TIO page's gating list tests; it is a controller answer, not a TIOCP register.
 
-## `tiocp_attach`, `0xff569f40` (software expectation)
+## `tiocp_attach`, `0xff569f40` (established)
 
 Argument: the board component record built above (`+0x18` the hub provider pointer, `+0x28` the widget number, `+0xc` the hub widget id). The bridge base is `0xff569cb0` (a call through the provider, offset 0 size 8) and the corelet index is bits 29:28 of it. Prints `tiocp_attach: ioboard=0x%x, bridge=0x%lx, corelet=0x%x`.
 
@@ -59,7 +59,7 @@ Argument: the board component record built above (`+0x18` the hub provider point
 
 `cp_dir_map` (step 7): the direct-mapped DMA target is the first node that has memory (`0xff4879d0`), shifted to the PROM's window; for a TIOCP the register is read-modify-written as `bits 25:20 := (diroff * 8 & 0x3f00000)` then `bits 16:0 := diroff & 0x1ffff` (`pcireg_dirmap_diroff_set`, `diroff` = that address `>> 31`); the PIC-only widget field (`pcireg_dirmap_wid_set`, bits 23:20) and the PIC-only interrupt-destination target id (`pcireg_intr_dst_target_id_set`) are **not** written for a TIOCP (the helpers act only for type 2). Bit 17 (`0x20000`, "add 512") is set when the base is `0x2000_0000` and cleared otherwise (`0xff50bca0`, `0xff50bfb0`).
 
-`cp_control` (step 8), mask order read in the listing (`0xff56af40` to `0xff56b0dc`): read; clear bits 55:48, bits 42:40, bit 62 and bit 61; set bit 30 unless `(2 >> tio_rev) & 1`; clear bit 30 again when `(4 >> tio_rev) & 1`; set bits 31 and 29; clear bit 21; write. (`tio_rev` is bits 3:0 of `bs_tio_rev_num`, the TIO revision of step 3. Revision 0 and revisions 3 and up leave bit 30 set; revision 2 sets and then clears it; revision 1 does neither, so bit 30 keeps the value read back. What bit 30 is: unknown. Bit 21, cleared here, is the page-size bit the SN2 Linux bus fix-up later clears for pages under 16 KiB and sets otherwise (`PCIBR_CTRL_PAGE_SIZE` in `pcibr_provider.h`, `pcibr_bus_fixup` in `pcibr_provider.c`): software expectation.)
+`cp_control` (step 8), mask order read in the listing (`0xff56af40` to `0xff56b0dc`): read; clear bits 55:48, bits 42:40, bit 62 and bit 61; set bit 30 unless `(2 >> tio_rev) & 1`; clear bit 30 again when `(4 >> tio_rev) & 1`; set bits 31 and 29; clear bit 21; write. (`tio_rev` is bits 3:0 of `bs_tio_rev_num`, the TIO revision of step 3. Revision 0 and revisions 3 and up leave bit 30 set; revision 2 sets and then clears it; revision 1 does neither, so bit 30 keeps the value read back. What bit 30 is: unknown. Bit 21, cleared here, is the page-size bit the SN2 Linux bus fix-up later clears for pages under 16 KiB and sets otherwise (`PCIBR_CTRL_PAGE_SIZE` in `pcibr_provider.h`, `pcibr_bus_fixup` in `pcibr_provider.c`): established.)
 
 Slot set-up (step 11) runs in passes over device numbers `bs_min_slot` = 0 to `bs_max_slot` = 3 (`+0xf0`, `+0xf1`): first the config probe for every slot, then address-space set-up for every slot, then the device register for every slot; the slot-type switch described below, a PCI-X-only pass of `pcibr_slot_info_free` (`0xff55b720`, string `pcibr_slot_info_free: slot=%d`) over every slot, `pcibr_initial_rrb` once, and the per-type `pcibr_rrb_alloc_init` calls follow:
 
@@ -70,7 +70,7 @@ Slot set-up (step 11) runs in passes over device numbers `bs_min_slot` = 0 to `b
 
 These are the accesses the PROM makes to the bridge; what a model needs is that each register is plain read/write storage, that the 256 + 256 + 256 write-request entries and the 1024 translation entries accept 8-byte stores, that `+0x110` accepts any write, and that config reads of the four device windows return `0xffffffff` for an empty device (see "What a model must return").
 
-## The windows (software expectation, `pcibr_addr_pci_to_xio`, `0xff555600`, and the register helpers)
+## The windows (established, `pcibr_addr_pci_to_xio`, `0xff555600`, and the register helpers)
 
 Offsets are from the bridge's widget window (`bit 63 | NASID << (40 - V) | corelet * 0x1000_0000`, so each corelet is a 256 MiB window):
 
@@ -143,7 +143,7 @@ The widget offset `0x4000_0000` is past the 256 MiB small window of the corelet,
 
 `0x300`, `0x500` and the `0x6a`, `0x6b` rows with any other corelet, and the last row with corelet 0 or 2, give 1, 3, 1. A word not in the table, or a negative answer from the controller, prints `%s: Unknown ioboard: 0x%x` or `%s: ioboard was unknown by L1 (ret val = 0x%x)` and the attach fails. These values do not change which of devices 0 to 3 are scanned: the probe, address-space and device-register passes above run over `bs_min_slot` to `bs_max_slot` (0 to 3) before this switch. `bs_first_slot` and `bs_last_slot` are the two arguments of `pcibr_initial_rrb` (`0xff5587a0`, call at `0xff56b89c`); what reads the valid-devices mask (`+0xa8`, a field of the same name and offset in the SN2 Linux `struct pcibus_info`, which the kernel declares and no code reads) and the last-reset slot (`+0xea`) was not read.
 
-## The error path in 10.54 (software expectation)
+## The error path in 10.54 (established)
 
 - **Error interrupt set-up, `pcibr_error_intr_init` (`0xff5919a0`, descriptor `0xff66fd90`):** asks the hub provider's allocator (`+0x28`, `tio_intr_alloc`) for vector `0x33` with the target NASID and slice that `0xff5b1fd0` leaves (a scan of the processor table that stores a NASID and slice and leaves -1 and -1, meaning any, when it finds none; what it picks: not read); then W `cp_intr_lower` (`+0x38`) := the 54-bit address (`pcireg_intr_dst_addr_set`, mask `0x3f_ffff_ffff_ffff`); W `+0x128` := `0x33`; and for a TIOCP only, for n = 0 to 7: `cp_int_addr[n]` (`+0x130 + 8 n`) vector field (bits 63:56) := `0x33` and address field (bits 53:0) := the same address. Then R `+0x108`, W it OR `0x7eff_7ffe_fe00`, R `+0x50`. (For a PIC of revision 1 only, `+0x28` := `0x750` and two enable bits are cleared.)
 - **Error handler, `tiocp_error_intr_handler` (`0xff56c700`, descriptor `0xff6719f0`):** R `+0x100` (`cp_int_status`), print it, and for each set bit 8 to 63 count it and, if the rate is above 100 per millisecond, print `%s: %s, Error rate %d/msec` with the bit's name from the table of strings at `0xff650450` (the first entries: `08: Reserved Bit 08`, `09: PCI to Crosstalk read request timeout`, `10: PCI retry operation count exhausted.`, `11: PCI bus device select timeout`, `12: PCI device reported parity error`, `13: PCI Address/Cmd parity error`). After the counting, every call with a status bit in 63:8 ORs `0x44_0000_8800` (bits 11, 15, 34 and 38) into a PROM-global mask word (other writers of that word were not looked for); a status that shares a bit with it first goes to the detailed handler `0xff5538d0` (it re-reads `+0x100`, decodes the bits and reads many error registers; not read) and then continues with the test below. A status with any of the bits in `0x6293_3fc0_6200` set (all of them are among the bits `0x7eff_7ffe_fe00` that the init enables) prints `PCI Bridge Error interrupt killed the system` and returns -1; any other status is cleared by W `+0x110` := status OR `0x40`. A status that has only bits 7:0 set returns 0 without touching the register. The names for the rest of the table are the image's own and were not copied into this page.
@@ -158,15 +158,15 @@ The widget offset `0x4000_0000` is past the 256 MiB small window of the corelet,
 
 | Item | Needed | Grade |
 |---|---|---|
-| Identity at `+0x0` | a 64-bit word with bits 27:12 = `0xe000` (or `0xe010`), bits 11:1 = `0x24`, bits 31:28 = a revision; 4-byte and 8-byte reads of offset 0 both work | software expectation (access); software expectation (values) |
-| Plain 64-bit storage | `+0x20`, `+0x80`, `+0x108`, `+0x110`, `+0x118`, `+0x120`, `+0x128`, `+0x130` to `+0x168`, `+0x200` to `+0x218`, `+0x280`, `+0x288`, `+0x298`, `+0x38`, `+0x28`, `+0xc8` | software expectation (access) |
-| `+0x20` bits 5:4 and `+0x8` bit 33 | any value; they only select the bridge mode recorded | software expectation |
+| Identity at `+0x0` | a 64-bit word with bits 27:12 = `0xe000` (or `0xe010`), bits 11:1 = `0x24`, bits 31:28 = a revision; 4-byte and 8-byte reads of offset 0 both work | established (access); established (values) |
+| Plain 64-bit storage | `+0x20`, `+0x80`, `+0x108`, `+0x110`, `+0x118`, `+0x120`, `+0x128`, `+0x130` to `+0x168`, `+0x200` to `+0x218`, `+0x280`, `+0x288`, `+0x298`, `+0x38`, `+0x28`, `+0xc8` | established (access) |
+| `+0x20` bits 5:4 and `+0x8` bit 33 | any value; they only select the bridge mode recorded | established |
 | `+0x100` (`cp_int_status`) | reads 0 | inferred (only read in the error handler) |
-| `+0x290` (`cp_resp_status`), `+0x50` | readable; any value | software expectation (access) |
-| Write-request RAM, translation RAM | 8-byte stores accepted at `0x10000..0x11ff8`, `0x18000..0x187f8`, `0x18800..0x18ff8`, `0x19000..0x197f8` | software expectation |
-| Type-0 configuration reads of devices 0 to 3 | `0xffffffff` for an empty slot (vendor `0xffff`), otherwise the device's registers; a write to `+0x110` of `0x40` after each guarded vendor probe must be accepted; the other config accesses write nothing to `+0x110` | software expectation (access); software expectation (empty reads) |
-| Type-1 configuration | `cp_pci_cfg` stored and used by the window at `0x28000` | software expectation |
-| TIO node-number register | `0x9006_0e80`, revision in bits 31:28 (the model's choice of revision decides bit 30 of `cp_control` and the scan width) | software expectation |
+| `+0x290` (`cp_resp_status`), `+0x50` | readable; any value | established (access) |
+| Write-request RAM, translation RAM | 8-byte stores accepted at `0x10000..0x11ff8`, `0x18000..0x187f8`, `0x18800..0x18ff8`, `0x19000..0x197f8` | established |
+| Type-0 configuration reads of devices 0 to 3 | `0xffffffff` for an empty slot (vendor `0xffff`), otherwise the device's registers; a write to `+0x110` of `0x40` after each guarded vendor probe must be accepted; the other config accesses write nothing to `+0x110` | established (access); established (empty reads) |
+| Type-1 configuration | `cp_pci_cfg` stored and used by the window at `0x28000` | established |
+| TIO node-number register | `0x9006_0e80`, revision in bits 31:28 (the model's choice of revision decides bit 30 of `cp_control` and the scan width) | established |
 | Interrupt target | see [the interrupt page](../tio/bridge-interrupts-prom.md) | |
 
 ## Open

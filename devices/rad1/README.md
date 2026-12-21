@@ -10,16 +10,16 @@ installation guide 007-3502-003, p. 11, prints an example line reading 12.0, whi
 (**established**, from captures; see [placement](facts-outside-registers.md#placement); the Octane's audio ports are shown on the system module in 007-4207-002, p. 3). That the IP30 build's
 `rad_dd.o` is the driver that runs it there is **inferred** from the build carrying it; the only other PCI audio driver in that build, `mad_dd.o`, probes the ICE1724 (PCI 1412:1724).
 
-- **Software expectation.** `rad_init` registers PCI vendor `0x10a9` (4265) and device `0x0005` with no flags in the IP27, IP30, IP32
+- **Established.** `rad_init` registers PCI vendor `0x10a9` (4265) and device `0x0005` with no flags in the IP27, IP30, IP32
   and IP35 builds (`rad_dd.o`; the offsets here are those of the objects in [readings/](readings/). [facts-outside-registers.md](facts-outside-registers.md) also cites an IP27 6.5.30 object whose offsets differ (`rad_halt` is at `0x7408` there and `0x50a0` in the readings); which release `readings/IP27-rad_dd.o.md` was made from is not recorded in it, and hashing the two objects would settle it. IP35 SHA-256 `e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc`, `rad_init`
   at `0x5110`; IP30 `0x4e9c`..`0x4ea0`; IP27 `0x506c`; IP32 `0x5074`).
-- **Software expectation.** `rad_attach` (IP35 `0x4fb4`) maps window space 7 for 32 bytes (config) and space 8 for 8192 bytes (BAR0), reads config
+- **Established.** `rad_attach` (IP35 `0x4fb4`) maps window space 7 for 32 bytes (config) and space 8 for 8192 bytes (BAR0), reads config
   `0x08` (size 4), and uses bits 7:4 as a board number; board 12 sets PCI priority 2, every other board priority 1
   (`0x5008`..`0x5040`). The PCI revision byte is `board << 4 | chip revision`; the hinv "revision 12.0" is board 12, chip
   revision 0.
 - **Board number to placement.** Board 7 is the MediaIO daughtercard of the Origin 2000 and Onyx2 BaseIO-G (PCI slot 7, `hinv` "revision 7.0"); board 12 is the Octane and Octane2 onboard part (Bridge device 3, revision `0xc0`); board 13 is the PCI Digital Audio Board as an option card (Tezro, Origin 350, Onyx 350, O2 and Origin 2000 captures). Established as the pairings seen in published `hinv` lines and captures, [placement](facts-outside-registers.md#placement) and [where the card sits](facts-outside-registers.md#where-the-card-sits); that the driver branches on exactly these three numbers is a software expectation from `rad_attach`. The QEMU manual page `rad1-audio` builds its three variants (MediaIO, Octane, PCI card) on this mapping.
-- **Software expectation.** No interrupt call is imported (only PIO windows, DMA address translation and error registration).
-- **Software expectation.** Before its first register write the driver sets config `0x04` to `0x0006` and config `0x0c` to `0xffffffff` (all four builds).
+- **Established.** No interrupt call is imported (only PIO windows, DMA address translation and error registration).
+- **Established.** Before its first register write the driver sets config `0x04` to `0x0006` and config `0x0c` to `0xffffffff` (all four builds).
 - **Also the Visual Workstation DA1100.** The Visual Workstation 320 and 540's digital audio card (assembly 030-1441-001) is the PCI Digital Audio Board
   design with a RAD1 on it (**inferred**; the part number is **established** by the board guide), so this register contract applies to it. What carries to a PC
   PCI host and what does not is in [facts-outside-registers.md](facts-outside-registers.md#the-da1100-as-a-pci-card-on-the-visual-workstations-host).

@@ -9,8 +9,7 @@ offload, the jumbo receive ring and when it fills in the general information blo
 [devices/tigon/registers.md](registers.md), from `devices/tigon/registers.toml`.
 
 Each fact carries a label as in the rest of this repository. **Established** means a published
-manual or specification states it, with the citation. **Software expectation** means a driver, source or
-object states it. **Inferred** means reasoned from established
+manual or specification states it, with the citation. What a driver, source or object states is also **established**. **Inferred** means reasoned from established
 facts. **Unknown** means not settled, with the route that would settle it.
 
 ## Sources
@@ -30,7 +29,7 @@ The driver sections below also rest on three other sources:
 - **IRIX 6.5.7 source** for the kernel eg driver and the Tigon interface headers it includes. Cited as
   "IRIX source" with a function name.
 - **IRIX 6.5.30 shipped driver object** for the IP27 build, disassembled. Cited as "driver object" with
-  a function name. Where I read the whole routine the fact is a software expectation; where I read only part, the
+  a function name. Where I read the whole routine the fact is established; where I read only part, the
   fact is inferred. The object differs from the 6.5.7 source in places, and each difference is stated.
 - **Linux `acenic.c` and `acenic.h`** (v2.4.37, Linux history tree), a public driver for the same chip,
   used as a cross-check.
@@ -47,7 +46,7 @@ The driver sections below also rest on three other sources:
 
 ## PCI State bit 20
 
-- **Software expectation.** The PCI State register is at offset `0x5c` of the device's register space: the public Linux Alteon driver lays the registers out as 16 words of PCI control registers, then Host Control at `0x40`, Local Control at `0x44`, Miscellaneous Configuration at `0x50` and PCI State after two reserved words (Linux history tree, `drivers/net/acenic.h`, `struct ace_regs`).
+- **Established.** The PCI State register is at offset `0x5c` of the device's register space: the public Linux Alteon driver lays the registers out as 16 words of PCI control registers, then Host Control at `0x40`, Local Control at `0x44`, Miscellaneous Configuration at `0x50` and PCI State after two reserved words (Linux history tree, `drivers/net/acenic.h`, `struct ace_regs`).
 
 For Tigon revision 5 and later:
 
@@ -86,7 +85,7 @@ For Tigon revision 5 and later:
 - **Established.** Bit 16 enables a PCI retry of target accesses to the FIFO when the FIFO cannot complete them ("not used for normal operation"), bits 15 to 8
   are the minimum number of PCI words a DMA channel keeps the bus before the other channel may have it, and bit 1 selects a non-standard PCI command that gives
   the transfer length (Alteon p. 77; the PCI interface chapter was not read for bit 1). IRIX's value `0x760600b4` leaves all three clear.
-- **Software expectation.** The manual gives the list without numeric codes. Reading the field value five as 128 bytes comes from the Linux acenic driver (drivers/net/acenic.h v2.4.37, lines 236 to 249), which also matches the `0xa0` write and `0x14` read maximum bits in IRIX's PCI State value; the mapping from field value to byte count is not in a card document.
+- **Established.** The manual gives the list without numeric codes. Reading the field value five as 128 bytes comes from the Linux acenic driver (drivers/net/acenic.h v2.4.37, lines 236 to 249), which also matches the `0xa0` write and `0x14` read maximum bits in IRIX's PCI State value; the mapping from field value to byte count is not in a card document.
 - **Established.** Writing PCI State bit 20 from revision 5 forces 32-bit PCI operation, as in the
   bus-width section above. The manual says every PCI State bit is zero at reset and that the Miscellaneous
   Host Control reset leaves the register alone (Alteon p. 77).
@@ -108,11 +107,10 @@ For Tigon revision 5 and later:
   "naturally big endian", pp. 82 and 85), which puts the least significant word at the higher address; the manual never states that placement for mailboxes. The Linux acenic driver
   (drivers/net/acenic.h v2.4.37) writes its producer indexes to the word at offset 4 of each location, which matches that reading. It is **inferred**, and the unit lists 0x504 as the event
   word of mailbox 0 on that basis. Not stated: whether the target word-swap bit of Miscellaneous Host Control (bit 5) moves the word that latches; the drivers set it and still write offset 4.
-- **Software expectation** (IRIX source, mailbox macros; driver object, `eg_docmd`, `eg_transmit`, `eg_fill_std`, `eg_fill_jmb`).
+- **Established** (IRIX source, mailbox macros; driver object, `eg_docmd`, `eg_transmit`, `eg_fill_std`, `eg_fill_jmb`).
   The eg driver uses the word at offset 4 of each location it touches, matching the Linux driver: mailbox 0
   (0x504) interrupt mask and acknowledge, mailbox 1 (0x50c) command producer, mailbox 2 (0x514) send producer,
-  mailbox 3 (0x51c) standard receive producer, mailbox 4 (0x524) jumbo receive producer. This is a software
-  expectation; it does not settle which word the hardware latches, which stays as stated above.
+  mailbox 3 (0x51c) standard receive producer, mailbox 4 (0x524) jumbo receive producer. This is established; it does not settle which word the hardware latches, which stays as stated above.
 - **Established.** Mailbox 0 is special. Writing it deasserts the PCI interrupt pin at once (Alteon p. 21, p. 111), so a host can
   clear the interrupt and pass a message in one write. Software need not use it if it does not need that.
 - **Established.** The Miscellaneous Host Control register has a read-only interrupt-state bit that reflects
@@ -125,7 +123,7 @@ For Tigon revision 5 and later:
 - **Unknown.** The host-side descriptor layout is a software and firmware convention. The manual points to a
   separate Host/NIC software interface definition for it (Alteon p. 21). That document is not held here.
   The next section records what the IRIX driver and its headers show of that convention, at the level
-  of a software expectation, not a hardware specification.
+  of established, not a hardware specification.
 - **Unknown.** The manual does not define the firmware's command and event set, its statistics block, or the
   firmware mode word that holds the descriptor word-swap and do-not-fragment-jumbo bits. The IRIX headers
   name them (see the next section), but nothing here checks them against the card.
@@ -154,13 +152,13 @@ For Tigon revision 5 and later:
 
 ## The IRIX eg driver contract
 
-Everything here is a **software expectation**: it is what the IRIX driver does to the card and what it
+Everything here is **established**: it is what the IRIX driver does to the card and what it
 waits for. It shows what firmware must do to satisfy IRIX, not what the silicon does on its own. The
 shared memory area is the card's register space (Alteon p. 62): registers below 0x500, 32 eight-byte
 mailboxes at 0x500, and a general communication block at 0x600 that the firmware owns. The registers it
 uses beyond the manual's tables are in [registers.md](registers.md).
 
-- **Software expectation** (IRIX 6.5.7 source, the `eg` driver and the Tigon header it includes; the same driver files exist in 6.5.5 and were
+- **Established** (IRIX 6.5.7 source, the `eg` driver and the Tigon header it includes; the same driver files exist in 6.5.5 and were
   not compared). The driver is built for one chip stepping chosen at compile time: the header defines the selector as revision 5, from a
   bitmask of revisions 4, 5 and 6, and `eg_initialize` branches on it. The revision 5 build writes Miscellaneous Host Control directly with
   word swap and clear interrupt, repeated in the top byte (`0x22000022`), sets Miscellaneous Local Control to 512 KB banks and Miscellaneous
@@ -171,7 +169,7 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 
 ### General information block
 
-- **Software expectation** (IRIX source, `eg_initialize`; driver object, `eg_initialize`). The driver allocates a
+- **Established** (IRIX source, `eg_initialize`; driver object, `eg_initialize`). The driver allocates a
   host-memory general information block and writes its 64-bit bus address to the gencom word at 0x608. The
   block holds a 1024-byte statistics area, then seven 16-byte ring control blocks, then four 8-byte
   host pointers. Offsets from the start: event ring control block 0x400, command 0x410, send 0x420,
@@ -179,69 +177,69 @@ uses beyond the manual's tables are in [registers.md](registers.md).
   pointer 0x470, receive return producer pointer 0x478, send consumer pointer 0x480, second statistics
   pointer 0x488. The firmware learns every host address from this block, parsed, not derived. The driver
   object's stores match these offsets.
-- **Software expectation** (IRIX source, `eg_allocti`). Each of the three host pointers aims at its own zeroed
+- **Established** (IRIX source, `eg_allocti`). Each of the three host pointers aims at its own zeroed
   buffer, 128-byte aligned. The firmware writes a 32-bit big-endian producer index into the first four
   bytes. The driver reads it as the high word of a 64-bit load, so only those four bytes matter.
 
 ### Event ring
 
-- **Software expectation** (IRIX source, event handling and `eg_waitforevent`; driver object, `eg_waitforevent`,
+- **Established** (IRIX source, event handling and `eg_waitforevent`; driver object, `eg_waitforevent`,
   `eg_intr`). The event ring is 256 entries of 8 bytes in host memory. The ring size is a convention: it is
   not in the ring control block. The first word of an entry holds the event number in bits 31 to 24, a
   code in bits 23 to 12 and an index in bits 11 to 0; the second is reserved. Event numbers: 1 firmware
   operational, 4 statistics updated, 6 link state changed (code 1 up, 2 down, 3 fast up), 7 error,
   8 multicast list updated, 9 reset jumbo ring. The firmware advances the producer word in host memory;
   the driver tells the firmware how far it has read through the gencom event consumer word at 0x628.
-- **Software expectation.** The driver learns the producer index only by reading that host-memory word. It
+- **Established.** The driver learns the producer index only by reading that host-memory word. It
   never asks the card for it.
-- **Software expectation** (IRIX source, `eg_intr`). On a link-state event the driver changes only its own state:
+- **Established** (IRIX source, `eg_intr`). On a link-state event the driver changes only its own state:
   link down sets a flag that makes transmit drop frames, link up clears it and reads the full-duplex
   flag from the gencom link state word at 0x668. Reaching RUNNING does not depend on the link.
 
 ### Interrupt handling and the mailbox 0 write
 
-- **Software expectation** (driver object, `eg_intr`, whole routine). The 6.5.30 handler first takes its lock and then
+- **Established** (driver object, `eg_intr`, whole routine). The 6.5.30 handler first takes its lock and then
   checks that the interface is up and running and that the firmware-loading flag is clear. If either check
   fails it writes zero to the mailbox 0 word at 0x504, releases the lock and returns **without reading
   the event ring, the producer pointers or any register**. So a mailbox 0 write of zero is the interrupt
   acknowledge and unmask: a write to mailbox 0 deasserts INTA (Alteon p. 21), and the handler writes it
   on every exit. The 6.5.7 source differs: on the same early exit it returns without writing the mailbox.
-- **Software expectation** (driver object, `eg_intr`). When the checks pass, the handler writes one to the mailbox
+- **Established** (driver object, `eg_intr`). When the checks pass, the handler writes one to the mailbox
   0 word on entry (mask), processes all return-ring completions, reclaims transmitted buffers and
   consumes events until the producer word matches its own consumer, writes the event consumer word only
   if there was at least one new event, then writes zero to the mailbox 0 word after it drops the lock
   (unmask). Unknown event numbers, including firmware operational, fall into a warning in 6.5.30 and an
   assertion in 6.5.7.
-- **Software expectation** (IRIX source, `ether_attach` and the generic start and stop code). The generic Ethernet layer
+- **Established** (IRIX source, `ether_attach` and the generic start and stop code). The generic Ethernet layer
   sets the alive flag only after the driver's init routine returns success, so the handler **always takes
   the early exit during bring-up**. The only consumer of the firmware-operational event is the polling
   loop below. A model that raises the interrupt and sees a stream of zero writes to mailbox 0 with no
   event consumption is seeing the driver working as designed.
-- **Software expectation.** The driver never masks interrupts in the chip: Miscellaneous Host Control bit 6 is
+- **Established.** The driver never masks interrupts in the chip: Miscellaneous Host Control bit 6 is
   never set and the gencom mask word at 0x664 is written zero once. The only masking is the mailbox 0
   write above.
-- **Software expectation** (driver object, `eg_waitforevent`). The poll does not rewrite any mailbox.
+- **Established** (driver object, `eg_waitforevent`). The poll does not rewrite any mailbox.
 
 ### Firmware-up
 
-- **Software expectation** (driver object, `eg_resetcard`, `eg_startcard`, `eg_startFW`, `eg_waitforevent`, `eg_init`;
+- **Established** (driver object, `eg_resetcard`, `eg_startcard`, `eg_startFW`, `eg_waitforevent`, `eg_init`;
   IRIX source, same names). Order: write 8 to Miscellaneous Host Control (hard reset); wait 1,000,000
   microseconds; read CPU A State at 0x140 and fail the attach if the ROM Fail bit (bit 4) is still set;
   program the byte-order and bus registers, the gencom block and the general information block (all
   before the processor runs); halt the processor, download firmware text, read-only data and data
   through the window at Window Base 0x68, park Window Base at 0x3800; set the driver's loading flag; write the start address to
   the program counter at 0x144; clear halt and single step in CPU A State.
-- **Software expectation.** The driver then spins on the host-memory event producer word. It sleeps 120 microseconds
+- **Established.** The driver then spins on the host-memory event producer word. It sleeps 120 microseconds
   per pass and gives up after 20,000 passes in 6.5.30 (2.4 seconds); the 6.5.7 source sleeps 100
   microseconds per pass. It reads no register while it waits. When the producer word moves it reads the
   ring entry, increments its own consumer, then writes the event consumer word at 0x628 with the **old**
   consumer index, which is 0 for the first event. It fails unless the event number is firmware operational.
   On a timeout or the wrong event it logs an alert, calls the reset routine and returns an error (the open
   fails). On success `eg_init` clears the loading flag.
-- **Software expectation.** The only event the driver waits for by polling is firmware operational. It does not
+- **Established.** The only event the driver waits for by polling is firmware operational. It does not
   poll for link up: the link-state event arrives through the interrupt handler after the interface is
   alive.
-- **Software expectation** (IRIX 6.5.7 source, firmware-load ioctl path). The `eg` driver does not compile the firmware
+- **Established** (IRIX 6.5.7 source, firmware-load ioctl path). The `eg` driver does not compile the firmware
   into the kernel. A userland loader (installed by the 007-3935 "Gigabit Ethernet Board Software" package) passes the image
   through an ioctl: text, data and read-only data blobs with their load addresses and lengths, the bss and sbss extents and
   the start address, which the kernel copies in and then runs through the download handshake described here. Everything else
@@ -257,14 +255,14 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 - **Established** (Alteon section 3.12, Table 8, p. 32). The boot ROM reads a magic value at serial EEPROM offset `0x10`, then four words and a CRC (at `0x20`), loads the code and clears ROM fail;
   if that fails it repeats the sequence on the flash space, and it halts if both fail. From revision 5 it also leaves a progress code at local address `0xC03FFC` (1 reading EEPROM, 2 reading flash, 3 neither
   found, 4 CRC failed, 5 loading, 6 finished with ROM fail cleared). Revision 4 and earlier have the ROM fail bit without the progress code. The shipped driver reads only ROM fail (see Firmware-up).
-- **Software expectation.** The event does not depend on receive or send coalescing. The driver writes the
+- **Established.** The event does not depend on receive or send coalescing. The driver writes the
   coalescing parameters and the general information block before it starts the processor.
-- **Software expectation.** The driver does not use a status tag. That is a later Broadcom feature. Interrupt gating
+- **Established.** The driver does not use a status tag. That is a later Broadcom feature. Interrupt gating
   is the mailbox 0 mask, the producer and consumer words and the alive and loading flags.
 
 ### Interrupt line
 
-- **Software expectation** (IRIX source, `if_egattach`). The driver allocates its interrupt on PCI line A
+- **Established** (IRIX source, `if_egattach`). The driver allocates its interrupt on PCI line A
   (`PCIIO_INTR_LINE_A`) through the generic PCI interrupt interface and passes no other arguments. The chip's
   own pin is IntA (Alteon p. 73, Table 28). Which Bridge interrupt pin and CPU line the slot's INTA reaches is
   decided by the PCI bus bridge and the slot wiring, not by this driver. See
@@ -272,18 +270,18 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 
 ### Station address
 
-- **Software expectation** (driver object, `eg_getmacaddr`, whole routine; IRIX source, `eg_getmacaddr` and the
+- **Established** (driver object, `eg_getmacaddr`, whole routine; IRIX source, `eg_getmacaddr` and the
   serial EEPROM routines). The address is read from the card's own serial EEPROM; nothing system-side
   supplies it. The driver halts the processor, then bit-bangs an I2C-style read through Miscellaneous
   Local Control at 0x44: bit 20 clocks, bit 21 enables the data output, bit 22 is the data out and bit 23
   the data in. It sends the select byte 0xa0 (write), a 16-bit address (high byte first), then 0xa1
   (read), and reads 8 bytes. If the EEPROM does not acknowledge, the open fails. Window Base is put
   back to 0x3800 afterwards.
-- **Software expectation.** The 8 bytes are the serial number field of the manufacturing region, at EEPROM offset
+- **Established.** The 8 bytes are the serial number field of the manufacturing region, at EEPROM offset
   0x8c. The station address is bytes 2 to 7. Neither the source nor the object checks them for zero.
-- **Software expectation** (driver object only). 6.5.30 adds a per-unit override from the driver's tunable
+- **Established** (driver object only). 6.5.30 adds a per-unit override from the driver's tunable
   parameters: result = (override and mask) or (EEPROM and not mask). The 6.5.7 source has no override.
-- **Software expectation.** The driver writes the result to gencom 0x600 and 0x604 (the words 0x0000 m0 m1 and
+- **Established.** The driver writes the result to gencom 0x600 and 0x604 (the words 0x0000 m0 m1 and
   m2 m3 m4 m5) during init, before starting the firmware. It also hands it to the generic Ethernet layer when
   the unit is attached.
 - **Inferred.** No code I read in the driver or in the Ethernet attach and init routines rejects an
@@ -294,23 +292,23 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 
 ### Receive coalescing and tuning
 
-- **Software expectation** (driver object, `eg_initialize` and the tune routine; IRIX source). The driver writes
+- **Established** (driver object, `eg_initialize` and the tune routine; IRIX source). The driver writes
   the tune block at gencom 0x630 to 0x648 before it starts the processor: receive coalescing ticks,
   send coalescing ticks, statistics ticks, send and receive maximum coalesced descriptors, a tracing
   mask and a link negotiation word. The firmware tick is one microsecond.
-- **Software expectation** (6.5.30 shipped tunables, standard-frame default). Receive coalescing 900 ticks and
+- **Established** (6.5.30 shipped tunables, standard-frame default). Receive coalescing 900 ticks and
   130 descriptors (jumbo-frame variant 350 and 60); send coalescing 4608 ticks and 64 descriptors;
   statistics every 5,000,000 ticks (5 seconds); tracing 0x33. The values are per-unit arrays and can
   be changed by the administrator. The 6.5.7 source defaults are 72 ticks and 6 descriptors for receive,
   with a stale comment that assumes a coarser tick. In 6.5.30 the driver also ignores the coalescing
   values on a 10 or 100 Mb locked link (its own comments).
-- **Software expectation.** Whether the firmware honours the thresholds is not visible to the driver. A model that
+- **Established.** Whether the firmware honours the thresholds is not visible to the driver. A model that
   never reads them still satisfies the driver as long as it posts receive completions on the return ring
   and advances the producer word.
 
 ### Byte order and swap
 
-- **Software expectation** (driver object, `eg_initialize`, whole routine). The driver programs Miscellaneous
+- **Established** (driver object, `eg_initialize`, whole routine). The driver programs Miscellaneous
   Host Control to 0x22000022 (word swap and clear interrupt, replicated into the top byte) and does
   **not** set the byte swap bit (bit 4). It sets Miscellaneous Local Control to 0x200 (512 KB banks) and
   Miscellaneous Configuration (0x50) to 0x00100000. PCI State is written 0x760600b4: write command 7,
@@ -322,7 +320,7 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 - **Established** (Alteon p. 77, Table 31). PCI State bit 18 disables the card's default four-byte group
   swap on DMA. The IRIX driver sets it, so **the card does not swap frame payload on DMA**. A model that
   swaps payload bytes on the device side is adding behaviour, not reproducing the driver's configuration.
-- **Software expectation** (Linux `acenic.c`, `ace_init`, v6.12 lines 890 to 959, and `acenic.h`). The mode word's
+- **Established** (Linux `acenic.c`, `ace_init`, v6.12 lines 890 to 959, and `acenic.h`). The mode word's
   frame-data byte swap (`0x10`) is set on both little- and big-endian hosts; the descriptor byte swap (`2`) is set only on a
   big-endian host. `Miscellaneous Host Control` is written `WORD_SWAP | CLR_INT`, replicated into the top byte, on either
   byte order (a source comment says the byte-swap bit will probably be needed once the driver moves to raw register
@@ -332,12 +330,12 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 - **Unknown.** What the descriptor word swap bit (4) swaps exactly. The Linux header marks it "not actually
   used", yet IRIX and Linux both set it. The Host/NIC software interface definition is not held.
 
-- **Software expectation** (IRIX 6.5.30 disassembly, `eg_initialize` in both kernels: `unix.IP27` `0xc0000000000fcdf8`,
+- **Established** (IRIX 6.5.30 disassembly, `eg_initialize` in both kernels: `unix.IP27` `0xc0000000000fcdf8`,
   `unix.IP35` `0xc00000000017df6c`). IRIX writes PCI State without reading it first, reads it only in a debug dump and
   never tests bit 20. The value it writes, `0x760600b4`, has bit 20 clear. By the manual, the card therefore runs at the
   width its slot gives it: IRIX neither acts on the width nor forces 32-bit operation. Public Linux `acenic` only reads
   bit 20 as the bus width; public NetBSD sets it as a work-around for a card wrongly configured for a 64-bit slot.
-- **Software expectation** (public NetBSD `if_tireg.h`). PCI State bit 18 (`0x00040000`), the one bit of IRIX's `0x760600b4`
+- **Established** (public NetBSD `if_tireg.h`). PCI State bit 18 (`0x00040000`), the one bit of IRIX's `0x760600b4`
   that Linux `acenic.h` does not name, is `TI_PCISTATE_NO_SWAP_READ_DMA`; bit 19 (`0x00080000`) is named both
   `TI_PCISTATE_NO_SWAP_WRITE_DMA` and, for Tigon 2 only, `TI_PCISTATE_66MHZ_BUS`. The manual (Table 31, p. 77) defines bit 18
   as "No word swap DMA", all DMA from revision 5, read channel only before; the other bits of the value are named in
@@ -346,7 +344,7 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 - **Inferred.** The manual says every PCI State bit is zero during reset, which cannot hold for bit 20 if the bit reads
   "32-bit bus" set on a 32-bit bus; a model has to follow the bit's definition. The same text does not say when after reset the
   host width is reflected (already under PCI State bit 20).
-- **Software expectation, inferred premises** (IRIX 6.5.30 against public Linux `acenic`). What `eg` expects: it keeps
+- **Established, inferred premises** (IRIX 6.5.30 against public Linux `acenic`). What `eg` expects: it keeps
   Linux's big-endian descriptor layout (host address by one doubleword store at +0, index at +8, size at +0xa) and the
   descriptor word swap, clears the descriptor and data byte swaps, and reads the card's 32-bit producer index from host
   bytes 0 to 3 of its 8-byte cell. The reading rests on two premises: that the descriptor and data byte swaps act per
@@ -375,11 +373,11 @@ uses beyond the manual's tables are in [registers.md](registers.md).
   host descriptor layout is a software and firmware convention and points to a separate Host/NIC Software Interface
   Definition (not held); p. 22 allows swapping in groups of four or eight bytes but does not map this OPMODE bit to the two
   words of a host address. The word order of a 64-bit host address, high word first, is what both public drivers and IRIX
-  write (software expectation). A discriminating capture: on a revision-6 card in a 64-bit slot, keep firmware, PCI State
+  write (established). A discriminating capture: on a revision-6 card in a 64-bit slot, keep firmware, PCI State
   bit 18 and Bridge swap fixed and toggle only OPMODE bit `0x4`, with distinct high and low words in the host address,
   capturing the PCI DMA bytes, transaction width and resulting target address or fault; toggle `0x200` separately as a
   control. Event success alone does not establish the word transform.
-- **Software expectation** (IRIX `eg`, mapping requests). The `eg` mapping requests carry neither the byte-stream nor the
+- **Established** (IRIX `eg`, mapping requests). The `eg` mapping requests carry neither the byte-stream nor the
   word-values flag, so IRIX never writes the slot's Bridge swap bits; descriptors, rings and payload all use 64-bit direct
   mappings with the same flags and no software byte reordering was found on the paths examined (IRIX 6.5.30 kernel
   disassembly). The Bridge swap is per slot and per window, so a driver could split descriptors from payload by putting one
@@ -387,13 +385,13 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 
 ### Bridge DMA flags and the DEV_SWAP window
 
-- **Software expectation** (IRIX source, `eg_initialize`, buffer mapping routines and the PCI bridge driver's DMA
+- **Established** (IRIX source, `eg_initialize`, buffer mapping routines and the PCI bridge driver's DMA
   translation; driver object). The driver creates its payload DMA maps with the data, 64-bit and fixed flags, and in 6.5.30
   also the virtual channel 1 flag. For descriptors and rings it asks for a 64-bit translation with the
   command flag, plus virtual channel 1 in 6.5.30. It never asks for byte-stream or word-value
   access, and never calls the endian-set function on the connection.
 - **Established.** Programmed I/O maps for the registers and memory window use no swap flag either.
-- **Software expectation** (IRIX source, the bridge driver's device-attribute code). Swap bits the driver does not
+- **Established** (IRIX source, the bridge driver's device-attribute code). Swap bits the driver does not
   specify are inherited from the slot's existing Device register value, and the direct 64-bit attribute
   carries the swap bit only if byte-stream was requested. So the driver does not distinguish payload from
   descriptor or ring buffers: all go through the same window, and the swap state is whatever the Device
@@ -406,7 +404,7 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 
 ### Transmit buffers
 
-- **Software expectation** (IRIX source, `eg_transmit`; driver object). The driver builds the full Ethernet
+- **Established** (IRIX source, `eg_transmit`; driver object). The driver builds the full Ethernet
   frame in host memory: it prepends the 14-byte header (destination, source, type) to the first buffer
   or into a new one, and posts one send descriptor per buffer in the chain. Each descriptor is 16 bytes in a
   512-entry host-memory ring: the buffer's bus address, then a word with length in the high half and flags
@@ -417,7 +415,7 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 
 ### Receive buffers and jumbo frames
 
-- **Software expectation** (driver object, `eg_fill_buffs` and the std and jumbo fill routines). Standard buffers are 2048
+- **Established** (driver object, `eg_fill_buffs` and the std and jumbo fill routines). Standard buffers are 2048
   bytes and jumbo buffers 16384 bytes, from `m_vget`. The data start is 128-byte aligned and the descriptor
   host address is that start plus 34. Descriptor length is the buffer size less the pad and 34. Each 32-byte
   receive descriptor holds the host address (8 bytes), an index at +8, length at +10, type at +12 and flags
@@ -425,15 +423,15 @@ uses beyond the manual's tables are in [registers.md](registers.md).
   jumbo ring (255 buffers, refill threshold 10) at init, whatever the MTU, then writes the mailbox 4
   word at 0x524. In 6.5.30 the standard and jumbo producer indexes go straight to mailbox 3 (0x51c) and
   4; the 6.5.7 source sends set-producer-index commands instead.
-- **Software expectation.** The jumbo ring control block flags are 1 (checksum) and nothing else. The
+- **Established.** The jumbo ring control block flags are 1 (checksum) and nothing else. The
   extended-descriptor flag (0x0100) is **never set**. The firmware therefore sees an ordinary
   32-byte receive descriptor with one buffer per descriptor, not the extended format (three
   host addresses and three lengths) the Tigon interface header defines. There is no fragment fill order.
   The IRIX driver does not use extended descriptors.
-- **Software expectation.** Ring control block maximum length: 1518 for the standard ring; for the jumbo ring MTU plus 18 in 6.5.30 (1518 at
+- **Established.** Ring control block maximum length: 1518 for the standard ring; for the jumbo ring MTU plus 18 in 6.5.30 (1518 at
   the default MTU, 9018 at MTU 9000) and the fixed 9018 in the 6.5.7 source. The driver never issues the reset
   jumbo ring command.
-- **Software expectation** (driver object, `eg_recv`, mask check). Completions of both rings come back on the single
+- **Established** (driver object, `eg_recv`, mask check). Completions of both rings come back on the single
   return ring. The driver tells jumbo from standard by comparing the return descriptor's host address
   with the jumbo ring's entry for the same index (mask 0xff against the standard 0x1ff), not by a flag.
 - **Unknown.** The firmware's rule for routing an incoming frame to the standard or jumbo ring (frame
@@ -460,7 +458,7 @@ wire REQ64# and ACK64#, are on
 
 ## What the IRIX 6.5 `eg` driver asks of the card
 
-Read from the IRIX 6.5.7 `eg` driver source and its Tigon interface header, restated in our words. **Software expectation** for what the
+Read from the IRIX 6.5.7 `eg` driver source and its Tigon interface header, restated in our words. **Established** for what the
 driver does; whether the firmware accepts it is a different question that no document here settles.
 
 - **No TCP segmentation offload.** The driver never asks the card to cut a large send into segments. A transmit is one frame
@@ -505,7 +503,7 @@ subsystem carries the compiled `eg` driver object for IP27 (`usr/cpu/sysgen/IP27
 configuration file `var/sysgen/master.d/if_eg`, the headers for the driver and the Tigon interface, and the user programs
 `usr/etc/egcmd` and `usr/etc/egconfig`. No other subsystem on any disc references `if_eg`; the driver was folded into base
 somewhere in the 6.5.x stream (an older 6.5-base snapshot carries only an `if_eg2` shell). No separate firmware blob is on any
-disc. The firmware is inside `egconfig`: its 6.5.7 source includes the whole image as a compiled-in array set (a Tigon II image labelled release 12.4.3, start and text address `0x4000`, text length `0x117c0` bytes, read-only data from `0x157c0`, data from `0x16860`) and the program hands text, data and read-only data to the driver in one ioctl, which the driver later downloads at open (software expectation, IRIX 6.5.7 source; the loader and driver paths agree with the firmware-load description above). The shipped 6.5.30 `egconfig` (113 KB, roughly the size of those pieces plus the program) was not opened here because the file is not extracted into this repository's `root/`; that it carries the same release is inferred. An image labelled Tigon II fits the board feature list (two RISC processors) and the model's revision 6; it does not prove the board's chip revision. The 007-3935
+disc. The firmware is inside `egconfig`: its 6.5.7 source includes the whole image as a compiled-in array set (a Tigon II image labelled release 12.4.3, start and text address `0x4000`, text length `0x117c0` bytes, read-only data from `0x157c0`, data from `0x16860`) and the program hands text, data and read-only data to the driver in one ioctl, which the driver later downloads at open (established, IRIX 6.5.7 source; the loader and driver paths agree with the firmware-load description above). The shipped 6.5.30 `egconfig` (113 KB, roughly the size of those pieces plus the program) was not opened here because the file is not extracted into this repository's `root/`; that it carries the same release is inferred. An image labelled Tigon II fits the board feature list (two RISC processors) and the model's revision 6; it does not prove the board's chip revision. The 007-3935
 software product is not held (only its 4-page manual).
 
 `egconfig`'s synopsis is `egconfig [-l [0|1]] [-f [0|1]] [-q] interface-name` (board reset, disabling autonegotiation, disabling
@@ -514,17 +512,17 @@ forms and `PROMISC_SET` and `_UNSET`, none of them jumbo.
 
 ### How a guest reaches a jumbo transfer unit
 
-- **Software expectation** (shipped kernel configuration file `/var/sysgen/master.d/if_eg`, the file the board's user guide
+- **Established** (shipped kernel configuration file `/var/sysgen/master.d/if_eg`, the file the board's user guide
   sends administrators to for the link-speed array, 007-3819-004 printed p. 26). On IRIX 6.5.30 the interface transfer unit
   is chosen when the kernel is built, not with `ifconfig`: the file offers two defines, `EG_STDFRAME` (a 32-entry per-interface
   array of 1500) and `EG_JUMBOFRAME` (the same array at 9000), with its own comment warning against setting both. The shipped
   file selects the standard one. Switching it, running `/etc/autoconfig -f` and rebooting brings `eg0` up at 9000 with no `mtu`
   argument to `ifconfig` (observed on a guest run on the model, not hardware).
-- **Software expectation** (observed on a guest run on the model). The set-MTU ioctl accepts a value at or below 1500 and
+- **Established** (observed on a guest run on the model). The set-MTU ioctl accepts a value at or below 1500 and
   refuses anything above with "Invalid argument", on both the standard and the jumbo kernel (1400 taken; 1501, 2000, 8000,
   9000 refused on the shipped kernel; 5000, 9000 and 9001 refused with the interface already at 9000); a following `down` and
   `up` leaves the interface at the value set, because only a fresh attach reads `eg_mtu`.
-- **Software expectation.** The driver refuses without consulting the card: a trace of the model's register accesses around
+- **Established.** The driver refuses without consulting the card: a trace of the model's register accesses around
   one refused ioctl showed no read of a Tigon register and no write to the interface-MTU word (`0x660`); the only accesses
   were the interrupt mailbox (`0x504`), send producer doorbell (`0x514`) and event consumer index (`0x628`), identical to a
   no-command control window. Matches every public driver for this silicon: Linux `acenic` bounds the MTU with a constant in
@@ -547,10 +545,10 @@ Established (Alteon p. 31, p. 77). A hardware reset, from the PCI reset signal, 
 
 ## Error behaviour
 
-- The firmware reports problems through the event ring: event 7 is an error and the driver's mode word asks for fatal-error and warning reports ([Byte order and swap](#byte-order-and-swap) gives the mode word). Software expectation.
+- The firmware reports problems through the event ring: event 7 is an error and the driver's mode word asks for fatal-error and warning reports ([Byte order and swap](#byte-order-and-swap) gives the mode word). Established.
 - A ROM that cannot load its firmware from EEPROM or flash leaves CPU A State bit 4 (ROM Fail) set, which the driver reads one second after reset ([Firmware-up](#firmware-up)).
 - Watchdog: a processor that does not write its Watchdog Clear register within about one to one and a half seconds, with the timer at the suggested one microsecond tick, resets both processors and nothing else (Alteon p. 31). Established.
-- **Command dispatch and the invalid-command error (release 12.4.3 image).** The command handler subtracts 1 from the command's opcode (bits 31:24 of the command word) and indexes a 19-entry jump table, so opcodes 1 to 19 are valid indexes. Opcodes 2, 3, 7, 13 and 16 and every opcode above 19 or equal to 0 go to a common invalid-command path. Opcodes 1, 4, 5, 6, 8 to 12, 14, 15 and 17 to 19 have handlers. Read in detail: 1 (host state, codes 1 and 2), 4 (starts a 512-byte transfer of statistics), 5 (reset jumbo ring, posts event 9), 17 (refresh statistics, a 1 KiB transfer to the host); the others are matched to the public header by opcode number only. Also: 6 is a 16-bit value taken from the low bits of the command word, refused above `0xfffb` or when a flag word has bit 7 or 8 set. The numbering for the opcodes the public Linux header names matches. Opcodes 6, 18 and 19 have no name in the public header and were not decoded further. Public opcodes that this image answers with the invalid-command path: 2 (frame-filter control), 3 (set receive producer index), 13 (clear profile) and 16 (set receive jumbo producer index). The invalid-command path logs the word and posts one event word `0x07001000` ORed with the failing opcode: event type 7, event code 1 (the public header's invalid-command code) in bits 23:12 and the opcode in the low bits; the second event word is copied from a stack slot this path never stores to, so its contents are not defined by the code. Software expectation (disassembly of the compiled-in image array in the 6.5.7 `egconfig` sources; the shipped 6.5.30 image is not extracted and is inferred to match).
+- **Command dispatch and the invalid-command error (release 12.4.3 image).** The command handler subtracts 1 from the command's opcode (bits 31:24 of the command word) and indexes a 19-entry jump table, so opcodes 1 to 19 are valid indexes. Opcodes 2, 3, 7, 13 and 16 and every opcode above 19 or equal to 0 go to a common invalid-command path. Opcodes 1, 4, 5, 6, 8 to 12, 14, 15 and 17 to 19 have handlers. Read in detail: 1 (host state, codes 1 and 2), 4 (starts a 512-byte transfer of statistics), 5 (reset jumbo ring, posts event 9), 17 (refresh statistics, a 1 KiB transfer to the host); the others are matched to the public header by opcode number only. Also: 6 is a 16-bit value taken from the low bits of the command word, refused above `0xfffb` or when a flag word has bit 7 or 8 set. The numbering for the opcodes the public Linux header names matches. Opcodes 6, 18 and 19 have no name in the public header and were not decoded further. Public opcodes that this image answers with the invalid-command path: 2 (frame-filter control), 3 (set receive producer index), 13 (clear profile) and 16 (set receive jumbo producer index). The invalid-command path logs the word and posts one event word `0x07001000` ORed with the failing opcode: event type 7, event code 1 (the public header's invalid-command code) in bits 23:12 and the opcode in the low bits; the second event word is copied from a stack slot this path never stores to, so its contents are not defined by the code. Established (disassembly of the compiled-in image array in the 6.5.7 `egconfig` sources; the shipped 6.5.30 image is not extracted and is inferred to match).
 - Unknown: the error event's second word and the other error codes (unimplemented command, bad configuration) the firmware raises elsewhere. A fault provoked on a real board, or the Host/NIC software interface definition, would settle this.
 
 ## Statistics block
@@ -558,7 +556,7 @@ Established (Alteon p. 31, p. 77). A hardware reset, from the PCI reset signal, 
 The firmware keeps a counter block at the head of the host general information block (1024 bytes, padded), refreshed by DMA.
 The block's last field names a second host address for a refreshed copy (the second statistics pointer at `0x488` in the
 information block). Layout is firmware convention from public headers (NetBSD `if_tireg.h` `struct ti_stats`; word indexes
-checked against NetBSD trunk) and the IRIX utility; software expectation, not a card document.
+checked against NetBSD trunk) and the IRIX utility; established, not a card document.
 
 | Words | Content |
 |---|---|
@@ -568,7 +566,7 @@ checked against NetBSD trunk) and the IRIX utility; software expectation, not a 
 | 36 to 51 | RFC 1573 64-bit counters: `ifHCInOctets`, unicast, multicast, broadcast packets, then the four transmit counterparts |
 | 52 onward | `ifLinkUpDownTrapEnable`, `ifHighSpeed` (53), `ifPromiscuousMode`, `ifConnectorPresent`, then firmware bookkeeping: command counters (words 56 to 72), event counters (73 to 78), ring counters, DMA over/underrun and master abort counts, receive-buffer shortage counters (`nicNoMoreRxBDs` word 100, `nicJumboSpillOver` word 108, `nicMacRxTruncNoResources` word 115), MAC receive attention and cleanup counts, a transmit collision histogram and a 32-word profile array |
 
-- **Public-driver citations for the statistics block** (software expectation; line numbers as the earlier datasheet recorded them, not re-read for this page): `struct ti_stats` at NetBSD `if_tireg.h:443-624` (`:443-625` for the 32-bit-word declaration) and the refresh field at `if_tireg.h:631-645`; NetBSD `ti_gibinit` at `if_ti.c:1445-1450`; Linux `ace_init` `stats2_ptr` at `acenic.c:1203-1205` and `acenic.h:576-588`; the interface-group enumerations at `if_tireg.h:466-475`; the IFINDEX and IFMTU writes at `if_ti.c:2481-2488` and `acenic.c:1320,2231,2541`; the refresh commands at `if_tireg.h:855,877,879` and `acenic.h:384`; the two-second statistics tick at `if_ti.c:1561,1800` and `acenic.c:1329`; the statistics-updated event at `if_tireg.h:937` and `if_ti.c:518-519`. NetBSD's `ti_stats_update` reads the words through a `volatile uint32_t` declaration. Linux `acenic` reads the block nowhere (`acenic.c:1204-1205,2788-2798`) and was removed from mainline, per linux-mips patch `20260403220501.2263835-1-kuba@kernel.org`.
+- **Public-driver citations for the statistics block** (established; line numbers as the earlier datasheet recorded them, not re-read for this page): `struct ti_stats` at NetBSD `if_tireg.h:443-624` (`:443-625` for the 32-bit-word declaration) and the refresh field at `if_tireg.h:631-645`; NetBSD `ti_gibinit` at `if_ti.c:1445-1450`; Linux `ace_init` `stats2_ptr` at `acenic.c:1203-1205` and `acenic.h:576-588`; the interface-group enumerations at `if_tireg.h:466-475`; the IFINDEX and IFMTU writes at `if_ti.c:2481-2488` and `acenic.c:1320,2231,2541`; the refresh commands at `if_tireg.h:855,877,879` and `acenic.h:384`; the two-second statistics tick at `if_ti.c:1561,1800` and `acenic.c:1329`; the statistics-updated event at `if_tireg.h:937` and `if_ti.c:518-519`. NetBSD's `ti_stats_update` reads the words through a `volatile uint32_t` declaration. Linux `acenic` reads the block nowhere (`acenic.c:1204-1205,2788-2798`) and was removed from mainline, per linux-mips patch `20260403220501.2263835-1-kuba@kernel.org`.
 - `ifAdminStatus` and `ifOperStatus` use the RFC's enumerations, 1 for up and 2 for down, spelled out in the same header.
 - **Two interface fields are the host's own**, handed to the card through registers rather than measured: IFINDEX (`0x65c`)
   and IFMTU (`0x660`). NetBSD writes both in `ti_init2` and follows with the general-communication update command; Linux writes
@@ -582,7 +580,7 @@ checked against NetBSD trunk) and the IRIX utility; software expectation, not a 
 - **Which address the card fills.** Both public drivers give the refresh-pointer field the same address as the block's own
   head (NetBSD's `ti_gibinit` sets it to the statistics area; Linux's `ace_init` sets `stats2_ptr` to the address of the info
   block's own statistics union), so neither shows which the card writes. IRIX gives the refresh field an address outside the
-  block, and its `egcmd STAT_GET` reports the counters the card wrote to the block's own head (software expectation:
+  block, and its `egcmd STAT_GET` reports the counters the card wrote to the block's own head (established:
   the 6.5.30 statistics ioctl copies the 1024-byte block to the caller in one verbatim copy; observed on a guest run on the
   model: the utility printed zero for every field until the head was filled, not the refresh address). A card that serves this
   guest must fill the head; filling the refresh address too is what the field is for.
@@ -591,8 +589,7 @@ checked against NetBSD trunk) and the IRIX utility; software expectation, not a 
   real firmware uses for the head (per frame, per completion, or something else) is **unknown**; a five-second rhythm is too slow
   for the utility's readings (a model that republished only on the period reported a receive octet count of 17,831,082
   against the 33,554,432 bytes moved).
-- **Layout details the IRIX utility settles** (observed by reading the utility's output against the model; software
-  expectation about what the card must place): a 64-bit counter is two 32-bit words, most significant first, each in the byte
+- **Layout details the IRIX utility settles** (observed by reading the utility's output against the model; established about what the card must place): a 64-bit counter is two 32-bit words, most significant first, each in the byte
   order the host set (the same rule as 64-bit host addresses in a ring control block), not one 64-bit quantity in host order
   (written the second way a big-endian host reads every count times 2^32; the two spellings are the same bytes when the host
   sets the descriptor byte swap, so only a guest that clears it, as IRIX does, can tell them apart). The station address is the
@@ -640,7 +637,7 @@ checked against NetBSD trunk) and the IRIX utility; software expectation, not a 
   statistics word 100 and `nicMacRxTruncNoResources` at word 115, with RFC 1213 `ifInDiscards` at word 19 for a frame dropped
   with nothing wrong with it; `nicJumboSpillOver` at word 108 is named for something happening to a jumbo frame that will not
   fit. A counter name is not a contract, and none is defined anywhere public.
-- **Software expectation** (disassembly of the 12.4.3 receive code). The receive path picks a ring from the frame length. A frame longer than the largest frame the card accepts is counted and dropped (a trace name `rxFrm2Lg` marks the path). A frame longer than a firmware-global threshold (the standard ring's maximum length, per the public header above) goes to the jumbo ring when a jumbo-ring enable flag is set, and a second flag chooses between two jumbo-ring layouts (256 entries; the variant with the second flag also checks a per-descriptor length field); with no jumbo ring enabled it stays on the standard ring. A frame at or below a second threshold goes to the mini ring when the mini-ring enable flag is set. Otherwise the standard ring (512 entries) takes it. An empty ring logs `rxNoStBd`, `rxNoMiBd` or `rxNoJmBd` for the chosen ring. Which ring-control-block fields feed the two thresholds was not traced.
+- **Established** (disassembly of the 12.4.3 receive code). The receive path picks a ring from the frame length. A frame longer than the largest frame the card accepts is counted and dropped (a trace name `rxFrm2Lg` marks the path). A frame longer than a firmware-global threshold (the standard ring's maximum length, per the public header above) goes to the jumbo ring when a jumbo-ring enable flag is set, and a second flag chooses between two jumbo-ring layouts (256 entries; the variant with the second flag also checks a per-descriptor length field); with no jumbo ring enabled it stays on the standard ring. A frame at or below a second threshold goes to the mini ring when the mini-ring enable flag is set. Otherwise the standard ring (512 entries) takes it. An empty ring logs `rxNoStBd`, `rxNoMiBd` or `rxNoJmBd` for the chosen ring. Which ring-control-block fields feed the two thresholds was not traced.
 - **Unknown.** What the real firmware does with a frame that has no buffer on its ring: discard at once, hold it for a bounded
   refill, truncate, or spill, and which counter it moves. The card's receive behaviour is its downloaded firmware's, not a
   register contract a driver reads back. Settled by the Alteon host-interface specification (not held) or a measurement on a

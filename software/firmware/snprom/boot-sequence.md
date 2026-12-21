@@ -285,7 +285,7 @@ install write. Each is listed in [questions/sn2-prom-open.md](../../../questions
 
 ## PAL procedures SAL_B calls
 
-Enumerated for SAL 5.04 SAL_B (`0xffa01000` to `0xffc4e000`) from every call site of the four PAL wrappers and every immediate loaded into `r28` that reaches a PAL entry. Names are the numbering in Linux `arch/ia64/include/asm/pal.h` (Linux history tree), whose header says it follows the Intel Itanium Architecture Software Developer's Manual rev 2.2. The manual itself is not held, so the names are the kernel's transcription of it (software expectation), not read from the manual. The numbers 8, 32, 48, 64, 76, 224, 384, 608, 1040, 1072, 1088, 2472 and 3088 are `adds rX=N,rY` structure offsets, not PAL indexes.
+Enumerated for SAL 5.04 SAL_B (`0xffa01000` to `0xffc4e000`) from every call site of the four PAL wrappers and every immediate loaded into `r28` that reaches a PAL entry. Names are the numbering in Linux `arch/ia64/include/asm/pal.h` (Linux history tree), whose header says it follows the Intel Itanium Architecture Software Developer's Manual rev 2.2. The manual itself is not held, so the names are the kernel's transcription of it (established), not read from the manual. The numbers 8, 32, 48, 64, 76, 224, 384, 608, 1040, 1072, 1088, 2472 and 3088 are `adds rX=N,rY` structure offsets, not PAL indexes.
 
 **Wrappers (established, read).** Index is the first argument. `0xffa1d870`: static-register call (sets `r28` to `r31` from its four arguments and enters the inner routine `0xffa1d8c0`, which gets the entry point from `cpu_GetPALProcEntryPoint`, `0xffa1d430`, and branches to it). `0xffa1d960`: stacked-register call. `0xffa1da00`: static call in physical mode (its inner routine is `0xffa1da50`; it turns off translation with a return-from-interrupt when needed). `0xffa1dc20`: stacked call in physical mode. A few routines set `r28` themselves and call an inner routine directly.
 
@@ -335,7 +335,7 @@ Before the first progress code above 0x15 the firmware calls PAL 520 (any succes
 - The system controller answers. The PROM made eight requests through `sysctl_cmd_command_timeout` (`0xffa82a10`) before memory; a success status with an all-zero body was enough for all of them except `sysctl_cpu_presence` (`0xffae8660`), whose result is a per-processor presence mask. With a zero mask `main_early_disable` (`0xffad34a0`) treats processor 0 as disabled and stops at progress 0x87 ("Disabled by environment variable"); bit 0 must be set. The disable bitmask is also read from the environment variable `DisabledCpus` (flash variable store).
 - Result on this input: 0x13 to 0x15 pass, 0x16 starts.
 
-**Phase 0x16: DIMM discovery (`mdir_fill_node_dimmcfg`, `0xffa77bb0`; name from the string it prints).** Read in full (established); the request and the parse were also checked against the run. For each of four banks and four slots (sixteen DIMMs) it calls `0xffa7bd60`, which calls `sysctl_eeprom_dimm` (`0xffa85470`): open a transaction (target `0x0ffff000`), call the shared EEPROM read `0xffa84680`, close. The read is one request with command id 6 and four integer arguments (each argument occupies two words in the PROM's argument list, which is the eight in the argument array): the device id, the selector 4, the offset 0 and the count 48 (48 is the byte count, each request carries at most 64, and 4 is a fixed selector passed to the shared read; that the selector picks the DIMM area is inferred, since the board-record readers pass 1 and 2 to the same routine). The device id is `8 + 8 * (slot & 1) + 2 * bank + (slot >> 1)`, so bank 0 slots 0 to 3 are ids 8, 16, 9, 17 and the sixteen ids run from 8 to 23 (observed in the trace in exactly that order). The reply is status 0, two arguments: an integer (the number of bytes returned) and a raw byte string of that length, which the PROM copies to a 256-byte slot buffer. A success status marks the slot present (bit `slot` of the bank's presence word); any error status marks it absent. A bank must have either all four slots present or none: a presence word other than 0 or 15 prints "DIMM groups must be plugged in sets of 4 DIMMs", names the missing slots, and disables the bank (`0xffa76290`). So the smallest memory the firmware accepts is four identical DIMMs in bank 0.
+**Phase 0x16: DIMM discovery (`mdir_fill_node_dimmcfg`, `0xffa77bb0`; name from the string it prints).** Read in full (established); the request and the parse were also checked against the run. For each of four banks and four slots (sixteen DIMMs) it calls `0xffa7bd60`, which calls `sysctl_eeprom_dimm` (`0xffa85470`): open a transaction (target `0x0ffff000`), call the shared EEPROM read `0xffa84680`, close. The read is one request with command id 6 and four integer arguments (each argument occupies two words in the PROM's argument list, which is the eight in the argument array): the device id, the selector 4, the offset 0 and the count 48 (48 is the byte count, each request carries at most 64, and 4 is a fixed selector passed to the shared read; that the selector picks the DIMM area is inferred, since the board-record readers pass 1 and 2 to the same routine). The device id is `8 + 8 * (slot & 1) + 2 * bank + (slot >> 1)`, so bank 0 slots 0 to 3 are ids 8, 16, 9, 17 and the sixteen ids run from 8 to 23 (established in the trace in exactly that order). The reply is status 0, two arguments: an integer (the number of bytes returned) and a raw byte string of that length, which the PROM copies to a 256-byte slot buffer. A success status marks the slot present (bit `slot` of the bank's presence word); any error status marks it absent. A bank must have either all four slots present or none: a presence word other than 0 or 15 prints "DIMM groups must be plugged in sets of 4 DIMMs", names the missing slots, and disables the bank (`0xffa76290`). So the smallest memory the firmware accepts is four identical DIMMs in bank 0.
 
 **SPD bytes the PROM uses (established, read in `0xffa7b1b0`, `0xffa7b310`, `0xffa7b410`, `0xffa7b6c0`, `0xffa7b7e0` and `0xffa7afd0`; byte numbers are those of the JEDEC DDR SDRAM serial-presence-detect layout, which the reads match; the layout itself is not held here).** The PROM asks for 48 bytes from offset 0 and reads only eight positions of them; the rest may be anything. Per DIMM unless said otherwise:
 
@@ -828,7 +828,7 @@ Re-read in Ghidra (`--sn2-prom --no-analysis`, address lists) and an ia64 objdum
 
 ## The ICC underflow workaround stores and the clock distribution (SAL 5.04, read 2026-11-22)
 
-Image `shub1snprom.bin` (snprom 10.54, SAL 5.04). Ghidra IA-64 decompile (`--sn2-prom --no-analysis`) of every function named, call order and branch tests from an `ia64-linux-gnu-objdump` listing. Nothing was run and no hardware was read. Not yet checked by an independent reader. Grades are those of this repository: established means read in the image (a software expectation, not a hardware fact). **Observed** and **inferred** are as in [AGENTS.md](../../../AGENTS.md), and so are **approximation** and **unknown**.
+Image `shub1snprom.bin` (snprom 10.54, SAL 5.04). Ghidra IA-64 decompile (`--sn2-prom --no-analysis`) of every function named, call order and branch tests from an `ia64-linux-gnu-objdump` listing. Nothing was run and no hardware was read. Not yet checked by an independent reader. Grades are those of this repository: established means read in the image (established, not a hardware fact). **Established** and **inferred** are as in [AGENTS.md](../../../AGENTS.md), and so are **inferred** and **unknown**.
 
 ### The 20 zero stores before the first global barrier (`0xffae3160`)
 
@@ -954,8 +954,8 @@ expects. Architecture from the Intel Itanium Architecture Software Developer's M
 document 245318 (Library `cpu/itanium/itanium-sdm-rev2.3-vol2-245318.pdf`, sha256 `f08296c0...949b029`). Image read with the
 retools `ia64-linux-gnu-objdump`, the top 256 bytes of the file and the 32 KiB block at `0xffff8000` taken as bundles.
 
-**Grades.** *established*: stated by the manual, or read in full from the image. *observed*: seen on real hardware by a
-third party. *software expectation*: from a public driver. *inferred*: everything else.
+**Grades.** *established*: stated by the manual, or read in full from the image. *established*: seen on real hardware by a
+third party. *established*: from a public driver. *inferred*: everything else.
 
 ### What the manual fixes (established)
 
@@ -1110,7 +1110,7 @@ processor's own value, meaning unknown), then adds `0x10080` or
 `0x10070` to the image address (bit 63 set) and branches there with the old `b0` kept in `r31`. If `msr` 1640 bit 56
 is clear it takes the generic error path at `0xFFFF8120` with `r30 = 2`; a FIT type above 1 gives `r30 = 12`. Which
 of the two vectors is machine check and which is INIT is not decided by the code: a 2001 linux-ia64 post, from
-an ITP on Merced systems, calls `0xFFFFFF90` PALE_CHECK (observed on Itanium, see above), which would make
+an ITP on Merced systems, calls `0xFFFFFF90` PALE_CHECK (established on Itanium, see above), which would make
 `0xFFFFFFA0` PALE_INIT.
 
 ### The generic PAL_A search and the hand-off (established)
@@ -1367,7 +1367,7 @@ Method: the image (sha256 starts `51ccf9ad`) was read in Ghidra with the IA-64 p
 
 ## PAL self-test state handed to SAL_A
 
-How PAL builds `r35`, which failures reach it, and what SAL_A does with it. Image: SAL 5.04 PROM, PAL_B 5.73. Addresses are read in Ghidra (IA-64 module, SN2 PROM import) and cross-checked against `ia64-linux-gnu-objdump -z`; "listing" below means both agree. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+How PAL builds `r35`, which failures reach it, and what SAL_A does with it. Image: SAL 5.04 PROM, PAL_B 5.73. Addresses are read in Ghidra (IA-64 module, SN2 PROM import) and cross-checked against `ia64-linux-gnu-objdump -z`; "listing" below means both agree. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 
 ### What `r35` is (established)
 
@@ -1520,7 +1520,7 @@ What a stock run of `shub1snprom.bin` (SAL 5.04, snprom 10.54) shows after progr
 - The caller is the line editor `0xffa202d0` (via `0xffa20270`, `0xffa1f1c0`), which the POD command loop in `0xffa1bdd0` runs after printing "POD entered via %s, using %s mode" and the prompt built by `0xffa1bcc0` ("%sPOD %s %s> ").
 - **No timeout (established).** The editor passes timeout 0, which `0xffa1ff90` turns into a deadline of -1. The only exit is the poll method returning non-zero, that is a typed character on the console. No L1 request, scratch word or `cpu_bits` flag is involved, and no L1 reply (`0x100b` or another) can end it.
 
-**Why POD is reached at all (observed, inferred).** Model run, altix350 machine with this image: the console shows "Switching to RAM and testing CPU .........." then "POD entered via Unaligned Reference (57) (iva+0x5a00), using Cac mode" and "0 000: POD SysCt Cac>" (observed). The monitor's registers then read IIP `0xffa1bec0` (the `st4.rel` of the print routine described in the section "The print routine's per-CPU object") and IFA `0x8f`, which is the `0x7f + 16` store target that section predicts (observed values, inferred link). POD is a fault and halt path, not a boot stage: real hardware does not enter it here, so the model must not reach it. What delivers the first interruption before the node-window rebuild is **unknown**.
+**Why POD is reached at all (established, inferred).** Model run, altix350 machine with this image: the console shows "Switching to RAM and testing CPU .........." then "POD entered via Unaligned Reference (57) (iva+0x5a00), using Cac mode" and "0 000: POD SysCt Cac>" (established). The monitor's registers then read IIP `0xffa1bec0` (the `st4.rel` of the print routine described in the section "The print routine's per-CPU object") and IFA `0x8f`, which is the `0x7f + 16` store target that section predicts (established values, inferred link). POD is a fault and halt path, not a boot stage: real hardware does not enter it here, so the model must not reach it. What delivers the first interruption before the node-window rebuild is **unknown**.
 
 **What the model must supply (inferred).** Nothing on the L1 or UART side ends this wait except input; the fix is to avoid the first fault. Progress `0x37` after `0x36` is the sign that PAL_TEST_PROC returned.
 

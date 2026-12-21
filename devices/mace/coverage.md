@@ -2,7 +2,7 @@
 
 What the shipped software, the published specification and the public drivers settle about the MACE (the O2's I/O
 ASIC), and what stays open. Register tables and routine readings are on [the chip page](README.md); this
-page grades the coverage questions that were open. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+page grades the coverage questions that were open. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 Sources: IRIX 6.5.30 IP32 `kernel.o` (`read_dallas_nvram`, `write_dallas_nvram`), `mhpckm.o` (`pckm_attach`, the
 `mace_rev` variable), `if_me.o` (already on the chip page); the MACE I/O ASIC specification, chip revision 2.0, 31 May
@@ -55,7 +55,7 @@ Linux never reaches the MACE I2C block. The configuration and reset word is defi
 `pckm_attach` (`mhpckm.o` `0x10`) reads the 64-bit word at `0x1f310000` once, sets the exported variable `mace_rev` to 1
 when bit 4 is set and to 0 otherwise, and nothing else in the IP32 `*.o` objects references the variable (a symbol search
 of every member; only `mhpckm.o` defines it). Inside `mhpckm.o` only `_pckm_pollcmd` reads it (two tests, by relocation), and
-what it changes is the status bit 6 handling described on [the chip page](README.md#other-sequences-software-expectation). The specification (Table 53, p. 123) defines bit 0 as the external reset,
+what it changes is the status bit 6 handling described on [the chip page](README.md#other-sequences-established). The specification (Table 53, p. 123) defines bit 0 as the external reset,
 bits 14:1 as reserved read-as-zero, and bits 31:15 as the ring buffer base. Bit 4 is not described.
 
 Routes tried and what they gave:

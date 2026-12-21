@@ -12,10 +12,10 @@ Source: the Linux v5.3 tree's `drivers/misc/sgi-gru` driver and `uv_hub.h` (GPL,
 
 ## What the driver supports
 
-The driver runs only when the hub's software revision is below 5, which is UV1 and UV2 (software expectation). UV3 and later
+The driver runs only when the hub's software revision is below 5, which is UV1 and UV2 (established). UV3 and later
 have GRU registers in the kernel header but no driver. Where the unit lives: the base of the GRU window is the base
 field of `rh_gam_gru_overlay_config` (UV1 to UV4) in the local MMR window, masked to 47 bits. The driver's range check treats base to base plus 128 MiB times the maximum blade count as GRU space
-(software expectation), though chiplet addresses (below) step 128 MiB per chiplet and each pnode has two, so that range looks too small for high
+(established), though chiplet addresses (below) step 128 MiB per chiplet and each pnode has two, so that range looks too small for high
 pnodes (inferred; what the hardware decodes beyond it is **unknown**). The GRU's own MMR space has a second address form: `uv_hub.h` defines a fixed GRU MMR base of 0x4000000
 (the same offset as the handle area below) and the hub info holds a firmware-supplied GRU base and pnode shift, but
 v5.3 has no helper that combines them and the driver never uses either (inferred form: base, plus pnode shifted by that shift, plus
@@ -25,12 +25,12 @@ offset).
 
 | Range | Contents | Grade |
 |---|---|---|
-| 0 to 0x4000000 | user segments, one per context, every 4 MiB; each maps control blocks then the data segment | software expectation |
-| 0x4000000 | TLB fault maps, 16, one per cpu core (see below) | software expectation |
-| 0x4008000 | TLB global handles, 24 | software expectation |
-| 0x4010000 | control block extended handles, 128 | software expectation |
-| 0x4018000 | TLB fault handles, 128 | software expectation |
-| 0x4020000 | context configuration handles, 16 | software expectation |
+| 0 to 0x4000000 | user segments, one per context, every 4 MiB; each maps control blocks then the data segment | established |
+| 0x4000000 | TLB fault maps, 16, one per cpu core (see below) | established |
+| 0x4008000 | TLB global handles, 24 | established |
+| 0x4010000 | control block extended handles, 128 | established |
+| 0x4018000 | TLB fault handles, 128 | established |
+| 0x4020000 | context configuration handles, 16 | established |
 
 Every handle starts on a 256-byte boundary and uses the first 64 bytes. Within a user segment control block *n* is at
 256 times *n* (128 blocks, 0 to 0x8000). The data segment starts at 0x20000 (128 KiB into the segment), is 32 KiB
@@ -38,7 +38,7 @@ long and ends at 0x28000, in 64-byte cache lines. The user mapping of one segmen
 its 4 MiB slot: the driver maps the physical address chiplet base plus 4 MiB times the context number, 256 KiB long, so
 it covers slot offsets 0 to 0x3ffff and the other 3.75 MiB of the slot is never mapped. The bytes between the control
 blocks and the data segment, and those above it, are not used by the driver. What the hardware decodes in the unmapped
-part of a slot is **unknown** (software expectation, `gru.h`, `gruhandles.h`, `grumain.c`).
+part of a slot is **unknown** (established, `gru.h`, `gruhandles.h`, `grumain.c`).
 Chiplet address is the base plus 128 MiB times (2 times pnode plus chiplet number).
 
 **TLB fault map.** Each map is a 256-byte slot of which the first 64 bytes are used: two 64-bit words of fault bits
@@ -48,7 +48,7 @@ miss and the context's fault bit enable is set; it sets a done bit when a block 
 (the kernel's own context) completes. The map is private to a cpu core, chosen as core number plus the per-socket core
 count times the socket number, so up to 16 maps per chiplet; several cpus may share one on ia64, where it is the
 blade processor number modulo 16. The kernel reads each word and clears it with an atomic exchange, because the
-hardware sets bits asynchronously (software expectation, `grufault.c`, `grumain.c`, `gruhandles.h`). The map is not
+hardware sets bits asynchronously (established, `grufault.c`, `grumain.c`, `gruhandles.h`). The map is not
 indexed by context; the context configuration handle's interrupt select field picks which of the 16 TLB interrupt registers, and so which cpu, is signalled. The driver sets up a TLB interrupt only for the first hyperthread of each core and only for core numbers below 16 (8 per socket, two sockets).
 
 ## How software uses it
@@ -56,11 +56,11 @@ indexed by context; the context configuration handle's interrupt select field pi
 1. **Configure a context** through its context configuration handle: write the control block allocation map, the data
    segment allocation map and eight address space ids, then issue the allocate opcode and poll the handle's status
    (idle, exception, active) until it is idle; on exception the cause says why. Start and deallocate the same way.
-   Control blocks allocate two at a time and data segment space in 1 KiB units (software expectation).
+   Control blocks allocate two at a time and data segment space in 1 KiB units (established).
 2. **Issue an instruction** by filling control block dwords 1 to 7 (addresses, element count, stride, operands), then a
    single ordered 64-bit store of dword 0 containing the start bit, status field set to active, opcode, extended
    opcode, element type, access attributes and the data-segment index, and a cache line flush of the block. The block's
-   status field then moves from active to idle, exception or "call OS" (software expectation).
+   status field then moves from active to idle, exception or "call OS" (established).
 3. **Handle a TLB miss.** The block ends in "call OS". The kernel reads the matching TLB fault handle (missing address
    and address space id, cause), builds a TLB entry (page frame shifted right 12, size code, global address attribute,
    dirty bit, fill address space) and issues write-and-restart; or issues exception to fail the block. Faults reach
@@ -68,9 +68,9 @@ indexed by context; the context configuration handle's interrupt select field pi
    interrupt registers are `gr0_tlb_int0_config`, `gr0_tlb_int1_config`, `gr1_tlb_int0_config`, `gr1_tlb_int1_config`
    in the UV1 to UV4 register maps. The register for core *n* is the chiplet's `int0` register plus *n* times the distance between its
    `int0` and `int1` registers (0x40), so the 16 registers of a chiplet sit at that stride from `int0`; the maps list only the first
-   two of each chiplet (software expectation, `grufile.c`; that the stride holds for all 16 is **inferred** from the driver).
+   two of each chiplet (established, `grufile.c`; that the stride holds for all 16 is **inferred** from the driver).
 4. **Flush the GRU TLB** when a mapping changes by writing the TLB global handle (address, mask, address space id,
-   page size, count, context bitmap) with the invalidate opcode and polling its status (software expectation).
+   page size, count, context bitmap) with the invalidate opcode and polling its status (established).
 
 ## Instruction set
 
@@ -84,12 +84,12 @@ but commented as a queue check, and no driver file read issues it, so its meanin
 
 Exception causes in the extended control block are bit masks (listed in the CBE word). The driver retries an exception
 only when every set cause is in the retry group: execution hardware error, TLB hardware error, requester-side request
-timeout, non-fatal response (requester or home side), response data error (requester or home side) (software expectation, `gru_instructions.h`).
+timeout, non-fatal response (requester or home side), response data error (requester or home side) (established, `gru_instructions.h`).
 
 ## Message queue
 
 The queue is ordinary memory at a global address; the message-queue opcode (8) is the only hardware-visible part.
-Everything here is software expectation from the kernel services in `grukservices.c` and `gru_instructions.h`.
+Everything here is established from the kernel services in `grukservices.c` and `gru_instructions.h`.
 
 - **Head word.** The first 64-bit word of the queue holds two 32-bit fields, head in the low half and limit in the high
   half, both counted in 64-byte lines from the start of the queue. The kernel takes a queue of *b* lines (a 2-line

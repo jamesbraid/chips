@@ -12,7 +12,7 @@ driver or standard source.
 
 No QLogic programming manual for this part is held in this repository, so the register and mailbox
 contract comes from the IRIX `ql` driver sources (the kernel driver and the standalone PROM driver, release
-6.5.7, which drive this part) and the public drivers. A value the IRIX source states is a software expectation. Where
+6.5.7, which drive this part) and the public drivers. A value the IRIX source states is established. Where
 only one public driver names a value, the entry is inferred. What the shipped PROM images do beyond the
 strings and routines already read in [the ISP12160 page](../isp12160/README.md) is read from the source and
 was not traced instruction by instruction. The sources are pinned in
@@ -41,7 +41,7 @@ controller and has no register page of its own; its identity, drivers and what i
   revision byte: reporting PCI revision 2 would present a plain ISP1040 to OpenBSD, which sets the 60 MHz clock from revision 2 up, so
   the misnaming would not fail loudly. IRIX's own table runs one lower than OpenBSD's below revision 4: the driver header gives the
   revision byte 1 the plain ISP1040 (and the ISP1020), 2 the 1040A, 3 the 1040A version 4, 4 the 1040B and 5 the 1040B version 2
-  (software expectation, IRIX 6.5.7 `ql.h`; the inventory code maps those five bytes to five distinct inventory labels). Observed
+  (established, IRIX 6.5.7 `ql.h`; the inventory code maps those five bytes to five distinct inventory labels). Observed
   on the reference Octane2: both integral controllers return `0x01000005` at PCI configuration word `0x08` (class `0x010000`, SCSI
   bus controller, revision byte 5; read-only dump from the PROM Command Monitor after firmware initialisation, 2026-10-27 or 28) and
   `hinv` prints `QL1040B (rev. 2)` for both, so on that machine the printed label belongs to revision byte 5. The same two dumps read
@@ -50,7 +50,7 @@ controller and has no register page of its own; its identity, drivers and what i
   decode disabled; the raw capture is in the durable evidence store (`octane2-reference-reads-20261027`). Other machines' revision
   bytes are unverified: the Origin 2000 PROM's `Rev 5` and an OpenBSD boot of an Origin 200 are carried, not re-read here.
 - The Origin 2000 PROM's `adapter PCI-SCSI Rev N` line prints the PCI revision byte in hex, so `Rev 5` is PCI revision 5, the 1040B version 2 above
-  (software expectation, the PROM's discovery code; see [the Origin 2000 SCSI board page](../mscsi/README.md#controller-labels)). It is neither the
+  (established, the PROM's discovery code; see [the Origin 2000 SCSI board page](../mscsi/README.md#controller-labels)). It is neither the
   hardware revision field nor the `QL1040B (rev. 2)` version name that the OS `hinv` prints.
 - **Two revision fields, one name each.** The *PCI revision ID* is the byte in PCI configuration space that IRIX and OpenBSD read. The
   *hardware revision* is the low four bits of the chip's own bus configuration 0 register (offset `0x04`), which Linux reads. The three
@@ -59,7 +59,7 @@ controller and has no register page of its own; its identity, drivers and what i
   Inferred: no source states the relation, and IRIX's own table uses the PCI revision ID with different part names (`1040BV2` at 5, where
   OpenBSD says 1040C). The model's bus configuration 0 read, PCI revision plus one, is consistent with this.
 
-- Software expectation (IRIX 6.5.30 object and IRIX 6.5.7 source, the driver's init sequence, [completions.md](completions.md#init-sequence)): the IRIX driver sends the set-clock-rate command with 60 for this PCI identification whatever the revision byte is. OpenBSD's `qlw` instead sets 60 MHz only from PCI revision 2 up. The two rules give the same answer on a revision 5 part, so the firmware sees 60 either way on this machine. Inferred: a revision byte below 2 would be the only case where they differ. The IRIX 6.5.7 kernel driver header sets the rate from the device ID alone (60 for the ISP1040 and ISP1240, 100 for the ISP1080 and ISP1280) and the standalone driver uses 60, with no revision test (software expectation, source read for this page).
+- Established (IRIX 6.5.30 object and IRIX 6.5.7 source, the driver's init sequence, [completions.md](completions.md#init-sequence)): the IRIX driver sends the set-clock-rate command with 60 for this PCI identification whatever the revision byte is. OpenBSD's `qlw` instead sets 60 MHz only from PCI revision 2 up. The two rules give the same answer on a revision 5 part, so the firmware sees 60 either way on this machine. Inferred: a revision byte below 2 would be the only case where they differ. The IRIX 6.5.7 kernel driver header sets the rate from the device ID alone (60 for the ISP1040 and ISP1240, 100 for the ISP1080 and ISP1280) and the standalone driver uses 60, with no revision test (established, source read for this page).
 - Linux reads the hardware revision field of configuration register 0 only to decide the FIFO
   threshold for the 1040A. It does not use the field to name the part.
 
@@ -77,14 +77,14 @@ Bus interface control (`0x08`) holds the soft reset bit, which the driver sets a
 clears, the interrupt enable and RISC interrupt enable bits, and the flash BIOS enable and upper bank
 select bits. The flash bits are named by Linux alone.
 
-Bus configuration 1 (`0x06`), as IRIX's driver headers lay it out (software expectation, IRIX 6.5.7): bits 1:0 FIFO control (the
+Bus configuration 1 (`0x06`), as IRIX's driver headers lay it out (established, IRIX 6.5.7): bits 1:0 FIFO control (the
 original ISP1020's burst-size field), bit 2 burst enable, bit 3 select the SXP register bank in the window at `0x80` to `0xbf` on the
 ISP1040 (the kernel header names it for the ISP1040 only; the ISP1240-family parts select banks with bits 9:8), bits 7:4 the extended
 FIFO control. A non-zero extended value of 1, 2, 3 or 4 means a 16, 32, 64 or 128 byte burst threshold, and with it zero the low bits
 give 8, 16, 32 or 64 bytes. The IRIX drivers write `0x44` (128 bytes plus burst enable). Linux names bit 0 for the same
 purpose and never uses it; IRIX and NetBSD both use bit 3, so bit 3 is the one the drivers rely on (the chip's own meaning is inferred).
 
-Other registers the drivers touch (software expectation, IRIX 6.5.7 standalone and kernel headers):
+Other registers the drivers touch (established, IRIX 6.5.7 standalone and kernel headers):
 
 - Host command and control (`0xc0`). A write takes a command from bits 15:12: `1` reset the RISC, `2` pause, `3` release, `5` set
   host interrupt, `7` clear RISC interrupt, `9` write-BIOS enable, `A` SRAM parity enable, `E` force a parity error. A read returns
@@ -97,7 +97,7 @@ Other registers the drivers touch (software expectation, IRIX 6.5.7 standalone a
   a vendor programming manual.
 - After a soft reset, mailboxes 1 to 4 read `0x4953`, `0x5020`, `0x2020` and `0x0001` (ASCII "IS", "P ", two spaces and 1). Linux
   checks all four and aborts the attach on a mismatch, though it accepts `0x0000` as well as `0x5020` in mailbox 2. OpenBSD checks
-  mailboxes 1 to 3 and on a mismatch releases the RISC and carries on. The IRIX drivers do not read them (software expectation,
+  mailboxes 1 to 3 and on a mismatch releases the RISC and carries on. The IRIX drivers do not read them (established,
   public drivers). That the chip really returns these words is inferred from two independent drivers; no source states it.
 
 ## Mailbox commands
@@ -107,7 +107,7 @@ Operands are per opcode. Grades are in the generated page.
 - `0x31` sets the selection timeout. Mailbox 1 carries bus 0's value and mailbox 2 bus 1's. A one-bus
   part needs mailbox 1 only. The value is in milliseconds, 250 by default: IRIX's driver header defines the
   default as "250 ms" and its debug message prints the value with an `mS` unit (IRIX source, `ql_set_defaults`
-  and `ql_init_isp`, software expectation). The PROM driver sends it once per adapter with mailbox 1 only
+  and `ql_init_isp`, established). The PROM driver sends it once per adapter with mailbox 1 only
   (`ql_init_isp`), and its "short selection timeout" hook is a no-op, so it never programs anything else.
 - `0x32` sets the retry count and delay. Mailbox 1 and 2 carry bus 0's pair and mailboxes 6 and 7 bus
   1's. The PROM driver sends a count of zero and a delay of zero (IRIX source, `ql_set_defaults`: no
@@ -116,7 +116,7 @@ Operands are per opcode. Grades are in the generated page.
   unknown.
 - `0x18` resets a bus. Mailbox 1 carries a delay in seconds and, in the kernel driver, mailbox 2 the bus.
   IRIX's header names the value "1 second" for the PROM driver and its kernel tunable `ql_bus_reset_delay`
-  is documented in seconds, default 1 (IRIX source, `qlreset`, `ql_set_bus_reset`; software expectation for what
+  is documented in seconds, default 1 (IRIX source, `qlreset`, `ql_set_bus_reset`; established for what
   the driver asks). The PROM driver loads mailbox 1 only. Linux and OpenBSD sleep for the delay after the
   reset completes. NetBSD raises any delay below two to two. Whether the firmware holds bus activity for
   that time is inferred from the drivers waiting it out before they issue commands. No firmware document
@@ -127,7 +127,7 @@ Operands are per opcode. Grades are in the generated page.
 - `0x38` sets target parameters. `0x3a` sets the reset-delay parameters: mailbox 1 is bus 0's delay and
   mailbox 2 bus 1's, in seconds (IRIX source, `ql_set_reset_delay_parameters`: the per-bus bus-reset delay,
   default 1 from the tunable above; the kernel driver sends it in its common reset path with no test of
-  the part). The PROM driver does not send it. Software expectation for the kernel driver's request; what the
+  the part). The PROM driver does not send it. Established for the kernel driver's request; what the
   firmware does with it is unknown.
 - `0x09` and `0x0a` load and dump RAM with 64-bit DMA addresses. Linux selects them in builds that use
   64-bit DMA addresses. IRIX's header names different 64-bit load and dump opcodes, `0x50` and `0x51`, and
@@ -142,7 +142,7 @@ gives in milliseconds. The drivers use 250 when the NVRAM is not valid.
 ### Bring-up order of the PROM driver
 
 The standalone driver (`ql_init_isp`, then `qlconfigure`) runs this for each adapter, one adapter after
-the other. Software expectation, from the source; the order inside a shipped image is inferred.
+the other. Established, from the source; the order inside a shipped image is inferred.
 
 1. Soft reset through bus interface control, RISC reset, release, BIOS-enable write. Wait for mailbox 0 to
    leave busy (`0x0004`).
@@ -161,7 +161,7 @@ The driver sends no reset-delay command (`0x3a`) and does not read the NVRAM.
 ### Does the PROM wait per controller, and what holds off the bus
 
 The adapters are configured strictly one after the other: each adapter's bring-up, reset and target walk
-finish before the next adapter's start (IRIX source, `qlconfigure`; software expectation). The only wait the driver
+finish before the next adapter's start (IRIX source, `qlconfigure`; established). The only wait the driver
 puts after the bus reset is a 1000-microsecond delay. The one-second figure is a request to the chip, not a delay in the PROM:
 the driver issues INQUIRY commands right away and waits for each to finish, so any hold-off is spent by the
 firmware inside those commands, and the PROM does not start the next adapter's reset until the walk ends.
@@ -172,7 +172,7 @@ PROM's first INQUIRY after the reset."
 
 ## Firmware download, checksum and RAM commands
 
-All from the IRIX standalone driver (`ql_init_isp`, `diag_scsi_dma`, `diag_scsi_mem`), software expectation for the
+All from the IRIX standalone driver (`ql_init_isp`, `diag_scsi_dma`, `diag_scsi_mem`), established for the
 source.
 
 - **Download.** The PROM driver for this part on IP27 loads the image one word at a time with command
@@ -196,15 +196,14 @@ source.
   `0x1000` from a host buffer; `0x03` dumps 64 words from RISC address `0x7f00` into the same buffer; the
   diagnostic compares the dump with the 6-word test pattern. Mailbox layout: 1 RISC address, 2 host
   address bits 31:16, 3 bits 15:0, 4 word count. The diagnostic sets burst size to 128 bytes first, a
-  workaround for a dump-RAM bug in the ISP1040B. Software expectation, from the source (`diag_scsi_dma`).
+  workaround for a dump-RAM bug in the ISP1040B. Established, from the source (`diag_scsi_dma`).
 - **Mailbox register test** (`0x06`). Before any queue is set up, mailboxes behave as plain storage the
   firmware copies back: the diagnostic writes `0x1111`, `0x2222`, `0x3333`, `0x4444`, `0x5555` to mailboxes
   1 to 5 and expects exactly those values back in mailboxes 1 to 5, with `0x4000` in mailbox 0 (`diag_mbox_test`).
   Mailbox 5 (offset `0x7a`) is the response-queue pointer only after a queue exists. The driver's
   interrupt routine reads it as the chip's in-pointer and writes its own out-pointer to the same register
   (`ql_service_interrupt`). So the PROM expects `0x5555` back from mailbox 5 before queue set-up and the
-  producer count afterwards: a model must keep both behaviours on that one register. Software
-  expectation; hardware reset behaviour of the register is unknown.
+  producer count afterwards: a model must keep both behaviours on that one register. Established; hardware reset behaviour of the register is unknown.
 - **Register names for the queue pointers.** This page numbers registers by the chip's own layout: mailbox *n* is at `0x70 + 2n`. The
   Octane PROM's 16-bit accesses reach each register at the offset with bit 1 flipped (see the Octane bullet under bus resets), so the
   same register has two numbers:
@@ -217,11 +216,11 @@ source.
   | mailbox 5 | `0x7a` | `0x78` | response queue in-pointer, read in the interrupt routine; the driver writes its out-pointer back to it |
 
   The Octane paragraph's "request pointer at `0x7a`, response pointer at `0x78`" is therefore mailbox 4 and mailbox 5, as the Linux
-  driver and the IRIX standalone driver use them. Software expectation (IRIX standalone driver, Linux `qla1280.c`).
+  driver and the IRIX standalone driver use them. Established (IRIX standalone driver, Linux `qla1280.c`).
 
 ## DMA addresses and byte order
 
-All from the IRIX standalone driver and the PROM's disk layer, for the IP27 (SN0) build, software expectation
+All from the IRIX standalone driver and the PROM's disk layer, for the IP27 (SN0) build, established
 for the source. The IP30 (Octane) build differs; it is listed at the end.
 
 ### Address width
@@ -292,7 +291,7 @@ compensates for data, not for descriptors, whose structure is declared in the ho
   reversed after the transfer. A label written by the fx utility takes this path if fx writes through the
   standalone disk layer (inferred: fx itself was not read). This holds for the A64 segments the driver uses. So an INQUIRY response in an
   A64 buffer is word-value in memory at DMA time, and the PROM restores byte order itself; disk blocks
-  are word-reversed in memory at DMA time as well. This is the expectation of the source (software expectation
+  are word-reversed in memory at DMA time as well. This is the expectation of the source (established
   for the source and for a shipped image); what a given Bridge swap setting does to the
   data is on [the Bridge page](../bridge/README.md) and the swap-control table in
   [the Bridge PCI driver notes](../../software/kernel/bridge-pci-driver-windows.md).
@@ -308,12 +307,12 @@ compensates for data, not for descriptors, whose structure is declared in the ho
 ### PCI Status expectation and what IRIX 6.5.30 requests for DMA
 
 - **PCI Command/Status.** The single-CPU IRIX miniroot's I/O configuration-space diagnostic reads this register for each PCI device at
-  reset and compares the whole 32 bits with an expected value; for this adapter it expects `0x02000000` (software expectation; the
+  reset and compares the whole 32 bits with an expected value; for this adapter it expects `0x02000000` (established; the
   diagnostic miscompares and the miniroot drops to its monitor if the Status half reads zero). That is what the diagnostic requires, not
   a measured reset word, so the hardware reset word stays unknown. The reference Octane2's two controllers read Status `0x0200` after
-  firmware initialisation (observed, see Identity and revision); Status bits 10:9 are a read-only DEVSEL timing field in the PCI
+  firmware initialisation (established, see Identity and revision); Status bits 10:9 are a read-only DEVSEL timing field in the PCI
   specification, so a reset value of `0x0200` is inferred, and a read before any firmware runs would settle it.
-- **Byte order and addressing the 6.5.30 driver asks for** (software expectation, disassembly of the shipped IRIX 6.5.30 IP27 and IP35
+- **Byte order and addressing the 6.5.30 driver asks for** (established, disassembly of the shipped IRIX 6.5.30 IP27 and IP35
   kernels). Every DMA mapping, namely firmware download, the request and response queues and each data segment, requests byte-stream
   order with 64-bit addressing; on a Bridge that sets the slot's swap bit 19, on an XBridge or PIC it sets 64-bit address bit 55 instead.
   The driver keeps each queue entry as a big-endian host structure and reverses the four bytes of every 32-bit word in software before
@@ -381,7 +380,7 @@ Marks: established means a standard, a vendor document, the IRIX source or publi
 - **Other IRIX and Linux commands.** `0x003A` (set reset-delay parameters) is issued by IRIX during adapter init before its bus scan;
   `0x0028` (get target parameters) by Linux `qla1280` once per enumerated target. The queue-depth value the driver reads is used as a
   command budget: it caps the request queue at 512, sizes the response queue at half of it with a floor of 64, and allows one outstanding
-  command per three request entries (software expectation, Linux `qla1280`). After the reset the driver requires a marker entry at the
+  command per three request entries (established, Linux `qla1280`). After the reset the driver requires a marker entry at the
   head of the request queue before it sends commands.
 - **Bus interface registers `0x10` and `0x12`** are named flash BIOS data and address by Linux and OpenBSD; NetBSD assigns the same
   offsets to request-queue pointers it marks specific to the ISP2300. Two sources for the flash naming on this part and no contradiction,
@@ -389,7 +388,7 @@ Marks: established means a standard, a vendor document, the IRIX source or publi
   at `0x0200` in the bus-interface control word (single source). Host commands mask parity (`0x4`), BIOS-enable (`0x9`), enable parity
   (`0xA`) and report parity error (`0xE`) are named by the sources; no hardware effect beyond acceptance is established.
 - **Linux request format.** Linux selects the 64-bit request path at compile time for every 64-bit kernel, so on a mips64 target every SCSI
-  command after firmware load and ring set-up is a `0x09`/`0x0A` entry pair and never a type 0 entry (software expectation, `qla1280.c`
+  command after firmware load and ring set-up is a `0x09`/`0x0A` entry pair and never a type 0 entry (established, `qla1280.c`
   and kernel DMA Kconfig).
 - **Reset values.** There is no vendor reset-value table for this part (no programming manual is held, only a product brief), and the
   register page lists every reset as unknown. Software depends on the identity words, the self-clearing soft-reset bit and the mailbox
@@ -423,7 +422,7 @@ response before it starts the time-out procedure. The selection abort time is 20
 are recommendations for targets and initiators. The ISP1040's selection timeout and bus-reset delay are
 the driver's requests, and this page does not treat them as measured chip behaviour.
 
-## Which targets IRIX probes on an Octane (software expectation)
+## Which targets IRIX probes on an Octane (established)
 
 The IRIX 6.5.7 QLogic driver, built for IP30, limits the bus scan of the **first** QLogic chip it attaches to four targets (0 to 3),
 and every later chip to sixteen. The driver counts attached chips from zero and uses that counter, not a bus name, to choose the limit, and it
@@ -437,7 +436,7 @@ manual rescan of that controller, which is what an administrator sees.
 ## Which request format Linux uses on IP27, and where the driver sources come from
 
 - Linux/IP27 uses the 64-bit request format (command types `0x09` and `0x0a`) unconditionally, never the type-0 pair
-  (software expectation). `qla1280.c` chooses `qla1280_64bit_start_scsi()` or `qla1280_32bit_start_scsi()` at compile time on
+  (established). `qla1280.c` chooses `qla1280_64bit_start_scsi()` or `qla1280_32bit_start_scsi()` at compile time on
   `QLA_64BIT_PTR`, which follows `CONFIG_ARCH_DMA_ADDR_T_64BIT`; that option is true for every 64-bit kernel (it is
   `def_bool 64BIT || PHYS_ADDR_T_64BIT` in the generic DMA Kconfig), mips64 included, with no runtime fallback. A project
   boot of Linux on the IP27 model saw every command after chip diagnostics, firmware load and ring initialisation arrive as
@@ -449,7 +448,7 @@ manual rescan of that controller, which is what an administrator sees.
 
 ## Interrupts
 
-Software expectation, from Linux `qla1280` (the ISP1040 is device `0x1020` there) and the IRIX `ql` driver's interrupt path; no manual for the part states it.
+Established, from Linux `qla1280` (the ISP1040 is device `0x1020` there) and the IRIX `ql` driver's interrupt path; no manual for the part states it.
 
 - Interface status (`0x0a`) bit 2 is the RISC interrupt (IRIX source) and bit 1 the global interrupt pending (NetBSD names it; Linux calls it the PCI interrupt). A handler reads it first and does nothing when neither is set. Linux reads it twice and debounces it.
 - Semaphore (`0x0c`) bit 0 says the interrupt carries a mailbox result. When set, the handler reads mailboxes 0 to 2 (and 3, 4, 6, 7 unless mailbox 0 is `0x8020`, a command completion), writes 0 to the semaphore to release the mailboxes and writes host command `0x7000` to clear the RISC interrupt. When clear, only the host command `0x7000` is written and the response ring is walked.
@@ -481,9 +480,9 @@ On the Octane and Octane2 BaseIO and the Origin BaseIO-G, two ISP1040 (QL1040B) 
 | error behaviour | [Completions and events](#completions-and-events) and [completions](completions.md#what-the-driver-does-with-each-completion) |
 | timing and ordering | [Timing context](#timing-context) |
 | revision differences | [Identity and revision](#identity-and-revision) |
-| software expectations | [Which targets IRIX probes on an Octane](#which-targets-irix-probes-on-an-octane-software-expectation) and [completions](completions.md) |
+| software expectations | [Which targets IRIX probes on an Octane](#which-targets-irix-probes-on-an-octane-established) and [completions](completions.md) |
 | pixel formats and arithmetic | Not applicable: a SCSI controller moves bytes and carries no pixel data |
-| algorithms | [Firmware download, checksum and RAM commands](#firmware-download-checksum-and-ram-commands): the checksum command returns a plain 16-bit sum of the loaded image and the driver compares it with its own. The chip's RISC computes it; the driver sees only the result (software expectation) |
+| algorithms | [Firmware download, checksum and RAM commands](#firmware-download-checksum-and-ram-commands): the checksum command returns a plain 16-bit sum of the loaded image and the driver compares it with its own. The chip's RISC computes it; the driver sees only the result (established) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
@@ -497,7 +496,7 @@ Checklist: complete
   processor instruction set the repository's tools do not disassemble; it would be settled by decoding that
   image or by a SCSI bus trace of a failed selection with a non-zero count.
 - Whether the firmware holds bus activity, or delays a command issued meanwhile, for the bus-reset delay
-  (the unit, seconds, is what the drivers request, software expectation for IRIX).
+  (the unit, seconds, is what the drivers request, established for IRIX).
 - The chip's selection timeout when it is never programmed.
 - What the firmware does with the reset-delay opcode `0x3a` (the operand layout is from IRIX's kernel
   driver). The same route settles it: decode the downloaded firmware, or trace the bus after a reset with a

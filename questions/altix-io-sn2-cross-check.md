@@ -8,7 +8,7 @@ Each entry: question, routes tried, next route. Route tag in brackets.
 [software now] SGI's PIC header says the chip does not accept a write of only bits 31:0 of a 64-bit register
 (erratum PV854697; software always writes all 64 bits). The IP35 PROM's bridge diagnostic makes 32-bit stores to the low word of PIC registers ([devices/pic/README.md](../devices/pic/README.md)),
 and the Linux flush path stores a 32-bit 1 to a firmware-supplied force address. The PROM's interrupt-clearing routine is settled:
-its 32-bit stores sit on the path for parts other than the PIC, and its PIC path uses 64-bit stores (software expectation).
+its 32-bit stores sit on the path for parts other than the PIC, and its PIC path uses 64-bit stores (established).
 Either the diagnostic and the flush store run only on other bridge chips or at revisions without the erratum, or the erratum is
 narrower than the header says. Next: find which chip type and revision the diagnostic runs on; the erratum text names no revision.
 

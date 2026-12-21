@@ -9,7 +9,7 @@ IP35):
 4. What does the processor-interface region-present register (offset 0x18) do to the decode: fault, route, or nothing? And
    what decode effect does the Hub's memory configuration word have (bank enable, size, interleave)?
 
-Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Companion pages: [reset fetch, ckseg1 and
+Labels follow [AGENTS.md](../AGENTS.md): established, inferred, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Companion pages: [reset fetch, ckseg1 and
 the Bedrock node number](decode-reset-and-kseg1.md), [IP27 PROM node numbering](../software/firmware/ip27/prom-node-numbering.md),
 [IP35 NASID numbering](ip35/nasid-numbering.md), [write timing](../devices/hub/config-write-timing.md),
 [run-time decode changes](../devices/hub/runtime-address-decode-changes.md). Register pages: [Hub](../devices/hub/README.md),
@@ -236,7 +236,7 @@ header's N mode and eight in M mode.
 - **Bank enable.** There is no enable bit: code 0 is "empty". The header marks only codes 0 (empty), 4 (64 MB), 5 (128 MB) and
   7 (512 MB) as valid in this register, and 3 (32 MB) as broken in the first Hub. The IP27 PROM does not refuse 256 MB banks (code 6)
   by board type: it disables one only on a 180 or 195 MHz node, and a held 270 MHz Origin 200 reports 256 MB banks enabled
-  ([Hub memory and directory](../devices/hub_md/README.md#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated)).
+  ([Hub memory and directory](../devices/hub_md/README.md#firmware-evidence-for-the-memory-and-directory-unit-established-unless-stated)).
   The text "256 MB dimm banks not allowed on IP27 node boards" is at 0x1fc5f381, 0x1fc63790 and 0x1fc637f9, and the PROM also carries
   "Disabling memory bank %d in module %d slot %d" (0x1fc5f3e8) and the `DisableMemMask` variable (0x1fc5e5a8). **E** for the
   strings; **I** that disabling writes code 0 and that the clock rule is what the strings guard. The routine that probes
@@ -272,8 +272,7 @@ header's N mode and eight in M mode.
   `cpuprom_map` only when a program maps the PROM space ([run-time decode changes](../devices/hub/runtime-address-decode-changes.md)).
   These change how fast the flash answers, not what answers. **E.**
 - **Reset value.** Not read from hardware. The IRIX register description table gives `0x001e7fbc3fffffff` (all bank codes 7,
-  premium directory and ignore ECC set, flash timings 7 and 15), which the header's `MMC_RESET_DEFAULTS` agrees with; software
-  expectation, graded inferred on [the Hub memory page](../devices/hub_md/README.md#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated).
+  premium directory and ignore ECC set, flash timings 7 and 15), which the header's `MMC_RESET_DEFAULTS` agrees with; established, graded inferred on [the Hub memory page](../devices/hub_md/README.md#firmware-evidence-for-the-memory-and-directory-unit-established-unless-stated).
 
 The Bedrock counterpart (per-bank enables, one size code per bank pair, the same XOR with the select) is in
 [prom-md-config.md](../software/firmware/ip35/prom-md-config.md) and [ip35-prom-memory-bank-config.md](../software/firmware/ip35/ip35-prom-memory-bank-config.md).

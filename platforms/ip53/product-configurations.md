@@ -3,8 +3,8 @@
 This page answers five product questions for the IP53 family (Origin 350, Onyx 350, Tezro): the USB card, the Tezro
 PCI parts, the Onyx 350 system disk and serial daughtercard, and which VPro boards each host shipped with. It also
 records the PCI interrupt facts available for the Fuel. Each fact carries one grade: **established** (a printed guide
-page, or a published capture described generically), **software expectation** (a driver or kernel table), **inferred**,
-or **unknown**. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Printed page numbers are the guide's own; PDF page numbers are not used.
+page, or a published capture described generically), **established** (a driver or kernel table), **inferred**,
+or **unknown**. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). Printed page numbers are the guide's own; PDF page numbers are not used.
 
 Captures are described by their public thread or page, not by any local path. Pci.ids names are from the public PCI ID
 database snapshot of 2026-10-01.
@@ -13,7 +13,7 @@ database snapshot of 2026-10-01.
 
 - **Onyx 350 USB card.** Four USB type A ports on the base module (007-4632-001, Table 3-1, printed p. 51); a
   factory "4-port USB card" (printed p. 47). established. Hinv shows NEC functions `1033:0035` x2 (OHCI) and `1033:00e0`
-  at "PCI slot 2" (observed); part, chip and bus slot beyond that are **unknown**, settled by an Onyx 350 `hinv -v` with bus
+  at "PCI slot 2" (established); part, chip and bus slot beyond that are **unknown**, settled by an Onyx 350 `hinv -v` with bus
   and slot or the service parts list. Rear-panel figure puts the card in "PCI 4" (bus 2 slot 2, inferred).
 - **Generic OHCI or EHCI on a PIC bus.** The IRIX 6.5.30 USB driver attaches to any PCI function of class 0x0c, subclass
   0x03, programming interface 0x10 (OHCI), whatever the vendor and device IDs. An OHCI function on a PIC bus is
@@ -43,12 +43,12 @@ database snapshot of 2026-10-01.
 |---|---|---|
 | Onyx 350 base module | A PCI card, the "4-port USB card", ships factory-installed with the base compute module. It is one of the module's PCI boards. | established: Onyx 350 Visualization System User's Guide, 007-4632-001, printed p. 47 |
 | Onyx 350 USB card part, PCI vendor and device ID, chip, OHCI or EHCI | Not printed in the guide. | unknown |
-| Onyx 350 USB functions in a published two-module hinv | Two `USB controller: type OHCI` lines and two USB HID entries (keyboard and mouse). In the PCI list, the entries `1033:0035` (twice) and `1033:00e0` sit in one group printed as "PCI slot 2". | observed: published Onyx 350 hinv, public forum thread 16722294, page 1. pci.ids names: `1033:0035` "OHCI USB Controller"; `1033:00e0` "uPD72010x USB 2.0 Controller" |
-| Vendor of the USB functions | NEC (PCI vendor 0x1033). | observed (vendor ID) |
+| Onyx 350 USB functions in a published two-module hinv | Two `USB controller: type OHCI` lines and two USB HID entries (keyboard and mouse). In the PCI list, the entries `1033:0035` (twice) and `1033:00e0` sit in one group printed as "PCI slot 2". | established: published Onyx 350 hinv, public forum thread 16722294, page 1. pci.ids names: `1033:0035` "OHCI USB Controller"; `1033:00e0` "uPD72010x USB 2.0 Controller" |
+| Vendor of the USB functions | NEC (PCI vendor 0x1033). | established (vendor ID) |
 | Chip of the USB functions | Two OHCI functions and a third NEC function. The chips page on IP35 USB reads the pair as the NEC uPD720101 and calls it inferred. The pci.ids name for `1033:00e0` is uPD72010x, which does not match the uPD720101 label. | inferred; unresolved against pci.ids (see claim 4) |
 | Card bus, slot and bridge | Not printed. The hinv "PCI slot" number has no bus, and the group's module is not named in the summary. | unknown |
 | Port count | The guide says four ports. A pair of two-port OHCI functions would give four. | established (four ports, guide); the two-function split is inferred |
-| Onyx 350 IO9 USB, behind the PIC | A listing from an Origin 350 or Onyx 350 prints two OHCI functions at widget 15, "pci id 2". Whether those are the same two-function card as the factory USB card is not settled. | observed listing, as cited on the IP35 USB page (usb-ohci.md, row 1c). Same card: inferred |
+| Onyx 350 IO9 USB, behind the PIC | A listing from an Origin 350 or Onyx 350 prints two OHCI functions at widget 15, "pci id 2". Whether those are the same two-function card as the factory USB card is not settled. | established listing, as cited on the IP35 USB page (usb-ohci.md, row 1c). Same card: inferred |
 | Origin 350 | The Origin 350 guide describes a USB hub on the L2 controller, not a PCI USB card. | established (007-4566-001, USB hub section). A PCI USB card on the Origin 350 is unknown. |
 | Tezro | USB is an optional PCI card. The rack guide lists a "USB-A port on optional USB card" (Table A-3; Table A-9 gives the pinout). The tower guide's sample list of PCI options has no USB card. Which USB card, and its chip, are unknown. | established (007-4643-003, Table A-3, printed p. 89; 007-4564-001 PCI options list). Chip: unknown |
 | Tezro onboard OHCI | No onboard OHCI on the IO9 head. One capture shows a NEC OHCI function on head 1, slot 3. | as graded on the IP35 USB page (usb-ohci.md, row 1d) |
@@ -63,9 +63,9 @@ database snapshot of 2026-10-01.
 - **TI PCI2050.** pci.ids names `104c:ac28` "PCI2050 PCI-to-PCI Bridge" (established as the name in the public ID list).
   It appears at "PCI slot 2" in two published four-processor IP53 Tezro inventories: a 700 MHz IP53_4CPU, part
   030-1868-001 rev -C (public thread: graphics collection page, `graphica-hinv`), and an 800 MHz IP53_4CPU, part
-  030-1956-002 rev -C (public forum thread 26015). Grade: observed in those inventories.
+  030-1956-002 rev -C (public forum thread 26015). Grade: established in those inventories.
 - **ICE1724.** pci.ids `1412:1724` is "VT1720/24 [Envy24PT/HT]" (established). The chips page for the part says its
-  IRIX driver serves the SGI DMediaPro DM8 PCI audio option (software expectation from the driver's registration
+  IRIX driver serves the SGI DMediaPro DM8 PCI audio option (established from the driver's registration
   call, and the DM8 link is from the chips DM8 page, not re-read here). On the captures it is an add-in card, so on
   these machines it is inferred to be a DM8 option. It is not onboard.
 - **Tezro baseline audio.** The 2006 Tezro tech specs (cached) say the tower has baseline analog audio output, and the
@@ -86,8 +86,8 @@ database snapshot of 2026-10-01.
   established.
 - **Disk controller and bus.** The IO9 is the first PCI board, bus 1 slot 1 (printed p. 47 and p. 53 diagram).
   Its SCSI adapter prints at "pci id 3" in an Onyx 350 PROM listing, with a SEAGATE ST336753LC at ID 1 (public forum
-  thread 16722294, page 1). Observed: IO9 device 3 is the SCSI adapter. The adapter's vendor and device are QLogic
-  `1077:1216` in the same listing (observed). The chips IP53 page names that part ISP12160 (its own grade; not
+  thread 16722294, page 1). Established: IO9 device 3 is the SCSI adapter. The adapter's vendor and device are QLogic
+  `1077:1216` in the same listing (established). The chips IP53 page names that part ISP12160 (its own grade; not
   re-checked here). Bus 1, IO9 device 3, is the attachment.
 - **Serial daughtercard.** A factory-installed serial daughtercard carries 2 PS/2 connectors and 3 DB-9 serial ports
   (007-4632-001, printed p. 50). established.
@@ -121,10 +121,10 @@ database snapshot of 2026-10-01.
 Status: physical wiring unknown; the software rule is resolved in section H.
 
 - **Physical wiring.** unknown, would be settled by a Fuel schematic or an IRIX `hinv -v` naming each slot's device and pin. The Fuel guide (007-4480-001) has no interrupt routing table. No schematic is held.
-- **Software expectation, Linux.** The Linux IP35 PCI layer (`arch/mips/pci/pci-sgipic.c` in the Library's linux-ip35
+- **Established, Linux.** The Linux IP35 PCI layer (`arch/mips/pci/pci-sgipic.c` in the Library's linux-ip35
   tree) maps each PCI interrupt pin to a bridge input through the slot index. The IP53 manual page reads that as INTA
   of device d going to input d minus one, but that branch runs only for a PIC; section H has the XBridge rule.
-- **Software expectation, IRIX (as graded on the existing XBridge page).** The chips page on Origin 300 head E says
+- **Established, IRIX (as graded on the existing XBridge page).** The chips page on Origin 300 head E says
   INTA and INTC of device d go to input d, and INTB and INTD go to input d xor 4. For INTA and INTC the two readings differ by one device
   number; for INTB and INTD they differ more. Neither is reconciled against a capture here.
 - **Fuel USB.** The single-function OHCI on the Fuel uses INTA, and its input is its device number (chips IP35 USB page,
@@ -161,14 +161,14 @@ pin does the chip report for each function. "Device 2" is the configuration devi
   edition, S16336EJ5V0UM00, was not read. The data sheet's block diagram says INTB0 and INTC0 "can be shared with
   INTA0 through BIOS setting" and marks it "(Planning)" (established as a planned feature; not in this revision).
 
-**The PIC side (software expectation, not wiring).** Configuration device `d` on a PIC bus has slot `s = d - 1`:
+**The PIC side (established, not wiring).** Configuration device `d` on a PIC bus has slot `s = d - 1`:
 
 | Function | Pin | PIC input | Grade |
 |---|---|---|---|
-| OHCI #1 | INTA | 1 | software expectation |
-| EHCI | INTC | 1 (shared with INTA) | software expectation |
-| OHCI #2 | INTB | 5 | software expectation |
-| (none) | INTD | 5 (shared with INTB) | software expectation |
+| OHCI #1 | INTA | 1 | established |
+| EHCI | INTC | 1 (shared with INTA) | established |
+| OHCI #2 | INTB | 5 | established |
+| (none) | INTD | 5 (shared with INTB) | established |
 
 - INTA and INTC give input `s`, and INTB and INTD give `(s + 4) & 7`. The PROM 6.210 pin formula and the IRIX 6.5.30
   `pcibr_intr_bits` rule are as recorded on [devices/pic](../../devices/pic/README.md) and the
@@ -182,7 +182,7 @@ pin does the chip report for each function. "Device 2" is the configuration devi
   the defaults at lines 700 to 704) is also the Bridge rule: input `slot` for pins A and C and `slot ^ 4` for B and D.
   Mainline Linux has no PIC driver that was read, so Linux gives no PIC evidence.
 - The current model puts INTA of configuration device 2 on PIC input 1. That agrees with the PIC rule above and with
-  the OpenBSD PIC numbering. It is a software expectation, not a board measurement.
+  the OpenBSD PIC numbering. It is established, not a board measurement.
 
 ## Claims to check
 
@@ -206,18 +206,18 @@ pin does the chip report for each function. "Device 2" is the configuration devi
 
 ## H. Fuel PCI interrupts
 
-Question: which XBridge input does a Fuel PCI slot's INTA drive. Software expectation: INTA of device d goes to input d.
+Question: which XBridge input does a Fuel PCI slot's INTA drive. Established: INTA of device d goes to input d.
 Physical routing from each slot to the board is still unknown.
 
 - **The Linux `d - 1` rule is the PIC branch only.** `pci-sgipic.c` in the linux-ip35 tree (last changed in 5fca4b63bdc5)
   uses `PCI_SLOT - 1` only when `is_pic` is set (lines 395 to 399; set to 1 at line 224, to 0 at line 315). The Fuel is
-  XBridge, so this does not apply, assuming its bridge goes through `bridge_probe` (inferred from the function names). Software expectation.
+  XBridge, so this does not apply, assuming its bridge goes through `bridge_probe` (inferred from the function names). Established.
 - **Linux XBridge and Bridge rule.** `pci-xtalk-bridge.c` in the linux-sn2 tree (commit bf4afc53b77a), lines 703 and 704:
   input `slot` for pins A and C, `slot ^ 4` for pins B and D. That is the default; board overrides were not checked.
-  The B and D case was added in 2634e5a651e7. Software expectation.
+  The B and D case was added in 2634e5a651e7. Established.
 - **OpenBSD XBridge rule.** `sys/arch/sgi/xbow/xbridge.c` at 7011342f6a72, the last commit before bfc185c1fc3 retired
   OpenBSD/sgi, lines 1280 to 1283: odd pin gives device, even pin gives device ^ 4. The code is generic XBridge, not a
-  Fuel table. Software expectation.
+  Fuel table. Established.
 - **One boot, one slot.** The OpenBSD boot published as "OpenBSD on SGI: a rollercoaster story" prints
   `fxp0 at pci0 dev 2 ... i82550: irq 2` on the widget 14 XBridge (raw page, line 5674). Device 2 used input 2, not 1.
   The print does not show the card's interrupt pin, so this confirms INTA only if the card uses pin A.

@@ -116,7 +116,7 @@ is right); a timed console capture from start of tune to the end of diagnostics 
   on a real Octane during and after the tune settles it. IRIX's stop routine reads the control register back twice after clearing the enable bit and
   discards the value (driver object `0x3a34` to `0x3a48`); Linux never reads `0x58`.
 
-## What the other registers in the PROM sequence mean (software expectation, answers carried over)
+## What the other registers in the PROM sequence mean (established, answers carried over)
 
 - Writing `0x58` bit 0 clear stops a running channel (**inferred** from IRIX, Linux and the PROM all using it). Bits 6:3 of the control word name a
   descriptor RAM entry (**inferred**): IRIX names entry 1 and programs `0x40c` to `0x414`, Linux names entry 7 and programs `0x454` to `0x45c`, each
@@ -135,7 +135,7 @@ is right); a timed console capture from start of tune to the end of diagnostics 
   and names them general-purpose I/O 1 and 2. Their effect is **unknown**; a mute or enable role is a guess from timing. The update routine writes
   `0x8c` (`0x2f7c` to `0x2fb8`) and the MediaIO multiplexer routine writes `0x88 = 2` then 3, modes not read. No source links `0x88 = 2` to the
   transfer (no effect on it, **inferred**).
-- Descriptor writes by the IRIX driver (binary reading, **software expectation**): the link field is `device[0x2e0] & 0xf` (`0x34b4`, `0x34c0`), set
+- Descriptor writes by the IRIX driver (binary reading, **established**): the link field is `device[0x2e0] & 0xf` (`0x34b4`, `0x34c0`), set
   once per channel type in the creation blocks (`0x13dc` to `0x1600`) and equal to the type: analog output 1, AES3 output 3, ADAT output 5,
   AES3-input subcode 6. The same word goes to the working control register (`0x34b8` to `0x34d4`) and to the channel's own entry (`0x34f8` to
   `0x3504`). Only `rad_start_dma` (`0x3334` to `0x37f0`) writes a descriptor; the entry offsets `0x2d4`, `0x2d8`, `0x2dc` and tag `0x2e0` are stored

@@ -1,13 +1,13 @@
 <!-- generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 47874a2231747803c0ae165dec0e02d326504f08db61a51c5d47a087f5a00b1c -->
+<!-- input sha256 977fef3f6c47f74cd0a93397784403833de0312fdb6f569f1e2c885a65fd9c9c -->
 
 # XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract
 
 Unit `xio_fc`, macro prefix `XIO_FC`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Constants
 
@@ -63,14 +63,14 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `PRLI_ACC_TYPE` | 0x4 | inferred |  | byte; 0x08 for the SCSI protocol |
 | `REG_BANK_SELECT` | 0x2c | established |  | byte; register-bank select, not a reset |
 | `REG_CLOCK_STATUS` | 0x63 | established |  | byte, read under bank 4 (CLK_GEN_CTL in the IRIX source): the link-speed routine masks with 0xfc, ORs in 0x02 and requires 0xbe, 0x2e, 0xfe or 0x6e, so the top six bits must be 0xbc, 0x2c, 0xfc or 0x6c and the low two are ignored; otherwise configuration collection fails with error -2 |
-| `REG_DONE_QUEUE_POSITION` | 0x6c | software expectation |  | 16-bit, bank 4: the done-queue position register, stored 0 in the same places as REG_NEW_TCB_CONSUMER |
+| `REG_DONE_QUEUE_POSITION` | 0x6c | established |  | 16-bit, bank 4: the done-queue position register, stored 0 in the same places as REG_NEW_TCB_CONSUMER |
 | `REG_HOST_CONTROL` | 0x22 | established |  | byte; host control |
 | `REG_LINK_CONTROL` | 0xe1 | established |  | byte; written 0x20 then 0x40 under bank 3 by the initialiser, read under bank 2 by the error routine |
-| `REG_NEW_TCB_CONSUMER` | 0x6a | software expectation |  | 16-bit, bank 4: the chip's new-TCB consumer index. The driver only stores 0 here at initialisation and after a LIP; that the chip advances it is inferred. The same offset is the SEEPROM address cell in bank 0 (REG_SEEPROM_ADDR) |
-| `REG_SEEPROM_ADDR` | 0x6a | software expectation |  | byte, bank 0: SEEPROM word address; 0 to 0x3f accepted by the write routines. For a write-enable the driver stores 0xc0 here, for a write-disable 0 |
-| `REG_SEEPROM_CMD` | 0x6b | software expectation |  | byte, bank 0: SEEPROM opcode plus start bit, polled until bit 0x01 clears |
-| `REG_SEEPROM_DATA_HIGH` | 0x69 | software expectation |  | byte, bank 0: SEEPROM data, high byte |
-| `REG_SEEPROM_DATA_LOW` | 0x68 | software expectation |  | byte, bank 0: SEEPROM data, low byte (read data, or write data) |
+| `REG_NEW_TCB_CONSUMER` | 0x6a | established |  | 16-bit, bank 4: the chip's new-TCB consumer index. The driver only stores 0 here at initialisation and after a LIP; that the chip advances it is inferred. The same offset is the SEEPROM address cell in bank 0 (REG_SEEPROM_ADDR) |
+| `REG_SEEPROM_ADDR` | 0x6a | established |  | byte, bank 0: SEEPROM word address; 0 to 0x3f accepted by the write routines. For a write-enable the driver stores 0xc0 here, for a write-disable 0 |
+| `REG_SEEPROM_CMD` | 0x6b | established |  | byte, bank 0: SEEPROM opcode plus start bit, polled until bit 0x01 clears |
+| `REG_SEEPROM_DATA_HIGH` | 0x69 | established |  | byte, bank 0: SEEPROM data, high byte |
+| `REG_SEEPROM_DATA_LOW` | 0x68 | established |  | byte, bank 0: SEEPROM data, low byte (read data, or write data) |
 | `REG_SEQ_CONTROL` | 0x0 | established |  | byte; sequencer control |
 | `REG_SERDES_STATUS` | 0xeb | established |  | byte, read under bank 1 |
 | `RESID_SEGMENT_RESIDUAL` | 0x8 | established |  | 3 bytes, low byte first; the byte count left in the current segment |
@@ -83,14 +83,14 @@ Every item has a grade: established, observed, software expectation, inferred, a
 | `RESP_RESPONSE_LEN` | 0x14 | established |  | 4 bytes big-endian, read as an unaligned word pair |
 | `RESP_SCSI_STATUS` | 0xb | established |  | byte; passed up as the command's SCSI status; 0x28 (queue full) is compared and handled apart |
 | `RESP_SENSE_LEN` | 0x10 | established |  | 4 bytes big-endian, read as an unaligned word pair |
-| `SEEPROM_ADDR_WRITE_ENABLE` | 0xc0 | software expectation |  | stored to REG_SEEPROM_ADDR before SEEPROM_CMD_ENABLE_DISABLE to enable writes |
-| `SEEPROM_CMD_BUSY` | 0x1 | software expectation |  | start bit written with the opcode, and the busy bit polled until clear; busy drops early after a write, so the driver waits a further delay |
-| `SEEPROM_CMD_ENABLE_DISABLE` | 0x41 | software expectation |  | opcode written for write-enable and for write-disable; the choice is carried by the address cell (0xc0 enable, 0 disable) |
-| `SEEPROM_CMD_READ` | 0x61 | software expectation |  | opcode written to REG_SEEPROM_CMD for a word read |
-| `SEEPROM_CMD_WRITE` | 0x51 | software expectation |  | opcode written to REG_SEEPROM_CMD for a word write; that it is the write cycle is inferred from the shape |
+| `SEEPROM_ADDR_WRITE_ENABLE` | 0xc0 | established |  | stored to REG_SEEPROM_ADDR before SEEPROM_CMD_ENABLE_DISABLE to enable writes |
+| `SEEPROM_CMD_BUSY` | 0x1 | established |  | start bit written with the opcode, and the busy bit polled until clear; busy drops early after a write, so the driver waits a further delay |
+| `SEEPROM_CMD_ENABLE_DISABLE` | 0x41 | established |  | opcode written for write-enable and for write-disable; the choice is carried by the address cell (0xc0 enable, 0 disable) |
+| `SEEPROM_CMD_READ` | 0x61 | established |  | opcode written to REG_SEEPROM_CMD for a word read |
+| `SEEPROM_CMD_WRITE` | 0x51 | established |  | opcode written to REG_SEEPROM_CMD for a word write; that it is the write cycle is inferred from the shape |
 | `SEEPROM_WORD2_CURRENT_SENSING` | 0x180 | established |  | word 2 masked with 0x180: media module described, read by current sensing |
 | `SEEPROM_WORD2_VOLTAGE_SENSING` | 0x100 | established |  | word 2 masked with 0x180: media module described, read by voltage sensing; any other masked value prints a warning |
-| `SEEPROM_WORD_MAX` | 0x3f | software expectation |  | highest word number the write routines accept, so the driver treats the part as 64 sixteen-bit words; the real part's size is unknown |
+| `SEEPROM_WORD_MAX` | 0x3f | established |  | highest word number the write routines accept, so the driver treats the part as 64 sixteen-bit words; the real part's size is unknown |
 | `SEQ_CTRL_RAM_LOAD` | 0x1 | established |  | written alone before the microcode image is streamed in |
 | `SEQ_CTRL_RESET_PC` | 0x2 | established |  | SEQRESET in the IRIX source: restart at program address 0; the driver uses it in place of an address-register write exactly when the start address is 0; only seen inside the 0x42 write |
 | `SEQ_CTRL_RUN` | 0x40 | established |  | written after the image is verified, to run the sequencer |

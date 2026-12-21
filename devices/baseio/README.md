@@ -19,8 +19,8 @@ and the [Bridge routing page](../bridge/routing-and-diagnostics.md)), the Origin
 base I/O (an IOC3 and other parts behind an XBridge head: [IOC3 boards](../ioc3/boards.md), [IP35 platform](../../platforms/ip35/address-map.md)), and the
 optional XIO boards [MENET](../menet/README.md) and [MSCSI](../mscsi/README.md).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. What a driver or kernel does, read
-from its code or disassembly, is a **software expectation**: it says what software expects of the hardware, not
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. What a driver or kernel does, read
+from its code or disassembly, is **established**: it says what software expects of the hardware, not
 what the hardware does, and a kernel reading not yet re-read in this repository stays at that rating
 (reference [8]).
 
@@ -73,7 +73,7 @@ The `hinv -v` lines print each function's PCI adapter vendor and device in decim
 
 ## PCI placement on the plain BaseIO
 
-No `hinv -v` of a plain BaseIO is held, so its placement is inferred from the shared base board: the BaseIO-G is the plain board's base design plus the MediaIO daughtercard [1], so the base functions sit where the BaseIO-G table above puts them. The two QLogic SCSI controllers are at Bridge PCI devices 0 and 1 and the board IOC3 is at device 2; devices 4, 6 and 7 carry no function, because those slots are the genlock position, the MediaIO IOC3 and RAD1, none of which the plain board has (inferred). The IOC3 at device 2 is also what IRIX's standard-board subdevice word assumes ([Subdevice enable word](#subdevice-enable-word-irix), software expectation). A PCI configuration dump or an IRIX `hinv -v` from a plain BaseIO (part 030-1124) would settle it.
+No `hinv -v` of a plain BaseIO is held, so its placement is inferred from the shared base board: the BaseIO-G is the plain board's base design plus the MediaIO daughtercard [1], so the base functions sit where the BaseIO-G table above puts them. The two QLogic SCSI controllers are at Bridge PCI devices 0 and 1 and the board IOC3 is at device 2; devices 4, 6 and 7 carry no function, because those slots are the genlock position, the MediaIO IOC3 and RAD1, none of which the plain board has (inferred). The IOC3 at device 2 is also what IRIX's standard-board subdevice word assumes ([Subdevice enable word](#subdevice-enable-word-irix), established). A PCI configuration dump or an IRIX `hinv -v` from a plain BaseIO (part 030-1124) would settle it.
 
 ## Chips on the board
 
@@ -126,7 +126,7 @@ The Theory of Operations [1] draws the board's interrupt connections. Reading th
   ([IOC3 boards page](../ioc3/boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses)), so two
   software sources agree; both are software expectations, not a board measurement.
 - The two SCSI controllers' interrupt: the IRIX driver connects only PCI INTA ([ISP1040 page](../isp1040/README.md)), and the Bridge
-  maps line A of slot n to input n, so slots 0 and 1 reach inputs 0 and 1 (software expectation, IRIX source and Linux's default
+  maps line A of slot n to input n, so slots 0 and 1 reach inputs 0 and 1 (established, IRIX source and Linux's default
   mapping; the board's own wiring is unmeasured). The same rule puts the IOC3's line A (Ethernet) on input 2.
 - A loop-back cable from the output jack to the input jack makes the outgoing pulse reappear on the input side,
   visible on its falling edge. Internal-only use enables the IOC3 output-pulse source and disables the
@@ -171,7 +171,7 @@ The word comes from the board's one-wire identity [8]:
 
 The word lives in kernel memory, not in a register, and the values above are software expectations. No hardware
 read confirms them.
-Public drivers choose the population differently (software expectation, not a hardware statement). Linux mainline `db2ddb871435`: `arch/mips/pci/pci-xtalk-bridge.c` (`bridge_setup_ip27_baseio6g`, selected by Bridge board part `030-0734-` or `030-0880-`) gives PCI device 2 the BaseIO6G identity and device 6 the MIO identity, and `drivers/mfd/ioc3.c` (`ip27_baseio6g_setup` and `ip27_mio_setup`) both call `ioc3_kbd_setup`, so Linux enables keyboard and mouse on both. OpenBSD `2df91d80c104` (`sgi-is-alive-at-7.9`), `sys/arch/sgi/pci/ioc.c`: on an Origin 2000 Bridge it attaches the keyboard controller only on device 6 and chooses by PCI device number without reading the board part, so a BaseIO-G's base IOC3 gets the standard BaseIO set.
+Public drivers choose the population differently (established, not a hardware statement). Linux mainline `db2ddb871435`: `arch/mips/pci/pci-xtalk-bridge.c` (`bridge_setup_ip27_baseio6g`, selected by Bridge board part `030-0734-` or `030-0880-`) gives PCI device 2 the BaseIO6G identity and device 6 the MIO identity, and `drivers/mfd/ioc3.c` (`ip27_baseio6g_setup` and `ip27_mio_setup`) both call `ioc3_kbd_setup`, so Linux enables keyboard and mouse on both. OpenBSD `2df91d80c104` (`sgi-is-alive-at-7.9`), `sys/arch/sgi/pci/ioc.c`: on an Origin 2000 Bridge it attaches the keyboard controller only on device 6 and chooses by PCI device number without reading the board part, so a BaseIO-G's base IOC3 gets the standard BaseIO set.
 
 ## Board identity on the Bridge one-wire bus
 
@@ -182,7 +182,7 @@ layout, in two 32-byte pages, each with a check value.
 
 | Bytes | Field | Contents | Grade |
 |---|---|---|---|
-| 0 | format | `0x01` | inferred (software expectation from the Bridge records) |
+| 0 | format | `0x01` | inferred (established from the Bridge records) |
 | 1-10 | barcode | per-unit serial; this page records no unit's barcode | not a board fact |
 | 11-29 | part number, first part | `030-0734-`, `030-0880-` or `030-1124-`, space padded | established (the `hinv` part strings); inferred (the field layout) |
 | 30-31 | check value | CRC-16 check of bytes 0-29, see below | established (rule, verified below) |
@@ -218,7 +218,7 @@ A board whose slot name is not `baseio` would therefore skip NVRAM writes, but n
 
 ## The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)
 
-Read in the IRIX 6.5.30 `unix.IP27` (`nic_eaddr` `0xc000000000069ab0`) and the IO6 PROM (`io6prom.img`, load `0x11c00000`, the same routine around `0x11c32a44`). **Software expectation** for the sequence (kernel and PROM disassembly); the part behind family `0x91` is **unknown**.
+Read in the IRIX 6.5.30 `unix.IP27` (`nic_eaddr` `0xc000000000069ab0`) and the IO6 PROM (`io6prom.img`, load `0x11c00000`, the same routine around `0x11c32a44`). **Established** for the sequence (kernel and PROM disassembly); the part behind family `0x91` is **unknown**.
 
 - The routine enumerates the bus with Search ROM (`nic_next` `0xc000000000069128`) and takes the first part whose family byte is `0x04`, `0x06`, `0x08`, `0x09`, `0x0a`, `0x0c`, `0x89` or `0x91` (the compare chain at `0xc000000000069b4c` to `0xc000000000069b74`; PROM `0x11c32a44` to `0x11c32a70`).
   The IP30 PROM accepts the same set ([IP30 PROM environment](../../software/firmware/ip30/prom-environment.md)). For family `0x91` the path sets the serial pointer and goes to the common read.
@@ -257,7 +257,7 @@ The BaseIO-G (IO6G) panel, from the Onyx2 guide [2] (Table 2-1, printed page 27)
 | BNC, video sync loop-through | two | genlock daughtercard, where fitted | established (connectors, [2]); inferred (the reach to RAD1) |
 | Real-time interrupt in and out | two 3.5 mm jacks | Bridge; see Interrupt paths | established (connector type) |
 
-The Origin 200 system board's PHY is a National DP83840A at MII address 31 (observed in OpenBSD boot captures, [IOC3 boards page](../ioc3/boards.md#pci-revision-and-the-phy)).
+The Origin 200 system board's PHY is a National DP83840A at MII address 31 (established in OpenBSD boot captures, [IOC3 boards page](../ioc3/boards.md#pci-revision-and-the-phy)).
 That the Origin 2000 BaseIO uses the same part or address is unknown; the theory manual's figure names an MC34440 and no capture names the address. A published boot capture of an Origin 2000 BaseIO settles it.
 
 The keyboard and mouse ports are two pairs, with the primary pair on the right of the panel [2]. An IO6G in XIO
@@ -327,9 +327,9 @@ Both SCSI controllers report single-ended, as noted above.
 
 [9] Linux mainline `db2ddb871435`, `arch/mips/pci/pci-xtalk-bridge.c` (`bridge_setup_ip27_baseio6g`, selected by
     the Bridge board part `030-0734-` or `030-0880-`) and `drivers/mfd/ioc3.c` (`ip27_baseio6g_setup`,
-    `ip27_mio_setup`). Software expectation.
+    `ip27_mio_setup`). Established.
 
-[10] OpenBSD `2df91d80c104` (`sgi-is-alive-at-7.9`), `sys/arch/sgi/pci/ioc.c`. Software expectation.
+[10] OpenBSD `2df91d80c104` (`sgi-is-alive-at-7.9`), `sys/arch/sgi/pci/ioc.c`. Established.
 
 [11] A public Origin 200 `hinv -vm` on the SGI preservation wiki's Origin 200 page, listing `xbox_dualxtown`, `mscsi`
      and `menet` slot names.

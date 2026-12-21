@@ -3,7 +3,7 @@
 How the keyboard and mouse reach the CPU on the R3000 Indigo, and which of the [R4000 Indigo's](../ip20/keyboard-mouse.md) facts carry over. Short answer: the same device,
 at the same addresses, on the same interrupt bit. There is no keyboard controller; both are channels of a Zilog Z85C30 behind the HPC1.
 
-Labels are **established**, **observed**, **software expectation**, **inferred**, **approximation** and **unknown** per [AGENTS.md](../../AGENTS.md). Tags: **[public]** the HP-1 CPU board schematic 032-8044-003 revision C (sheets 17, 21);
+Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tags: **[public]** the HP-1 CPU board schematic 032-8044-003 revision C (sheets 17, 21);
 **[binary]** the IRIX 5.3 R3000-board objects `sduart.a`, `keyboard.a`, `mouse.a` and header `IP12.h` (identified in [ip12-binaries.md](../../references/ip12-binaries.md)) and PROM 4.0.1 Rev C
 (070-8088-xxx, sha256 `00b95651...54c01`, addresses below are its own). Nothing was measured on a board.
 

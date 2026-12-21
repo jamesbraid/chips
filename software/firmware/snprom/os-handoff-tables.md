@@ -4,7 +4,7 @@ What the SAL 5.04 PROM (SHub 1, Altix 350) puts in front of the loader and the k
 
 Image: `shub1snprom.bin` from snprom 10.54 build 70399, SAL 5.04, flat at `0xffa00000`; the EFI component is the gzip ELF of FIT type `0x1f`. Addresses `0xff......` are SAL_B machine addresses; EFI addresses are ELF addresses (the Ghidra export adds `0x100000`).
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. An emulator run shows what the PROM did on the model (its memory, buses and variables), not what hardware does; this page grades such a result *inferred* and says so, and a fact is *established* only where the code path was read in the image. Decompiler output was navigation only. The UEFI/EFI 1.10 and ACPI 2.0 specifications are not held (a search of SGI printed manuals found neither), so structure offsets below are checked against the PROM's own stores and against Linux, not a specification.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. An emulator run shows what the PROM did on the model (its memory, buses and variables), not what hardware does; this page grades such a result *inferred* and says so, and a fact is *established* only where the code path was read in the image. Decompiler output was navigation only. The UEFI/EFI 1.10 and ACPI 2.0 specifications are not held (a search of SGI printed manuals found neither), so structure offsets below are checked against the PROM's own stores and against Linux, not a specification.
 
 ## How the tables are built
 

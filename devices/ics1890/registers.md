@@ -10,7 +10,7 @@ The MII management registers 0 to 31 of the ICS1890 Integrated PHYceiver, the Et
 Unit `ics1890`, macro prefix `ICS1890`.
 Default source: ICS1890 revision G datasheet.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

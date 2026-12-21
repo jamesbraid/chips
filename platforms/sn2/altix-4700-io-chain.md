@@ -11,7 +11,7 @@ components (the runtime is an ELF with exported names, which names the same rout
 firmware interface table and the tar archive. No decompiler was used; every address, constant and width quoted was read in the listing. SAL_B
 addresses are 10.54 unless a build is named. The global pointer of SAL_B in 10.54 is `0xff7b8000` (it makes the `0xff5f1178` strings and the
 tables below land on their `addl` offsets). Nothing was run and no hardware was read. Grades as in [AGENTS.md](../../AGENTS.md);
-"software expectation" is an established firmware fact about what hardware or a controller must do.
+Here "established" is a firmware fact about what hardware or a controller must do.
 
 ## E1. What the IA blade reports to the PROM
 
@@ -121,7 +121,7 @@ timestamps (and with them the tar header checksums: 34 bytes differ in three hea
 component and tar hashes. The type-`0x13` BIOS-emulator component expands identically in both; the SAL runtime and the EFI core differ in size
 (EFI core 2,454,584 bytes in 10.54, 2,458,680 in 10.40), as expected between builds. The 10.54 EFI core still has `PlLoadDrivers`: it filters FIT entries
 on type 34 (`0x22`, at EFI-ELF `0x141250`), inflates, calls `tar_parse` and loads each member with `PlLoadImage`. So the LSI SAS and Broadcom
-NIC drivers are in 10.54 for SHub 2; that the PROM loads them on a 4700 is a software expectation, not a run. The LSI driver is read in [efi-lsisas.md](../../software/firmware/snprom/efi-lsisas.md).
+NIC drivers are in 10.54 for SHub 2; that the PROM loads them on a 4700 is established, not a run. The LSI driver is read in [efi-lsisas.md](../../software/firmware/snprom/efi-lsisas.md).
 
 ## G1. How a TIOCE is found and attached
 
@@ -188,14 +188,14 @@ The routine is `0xff588620` to `0xff58d8b0` (21,136 bytes, a 41-register frame);
 - It fills window sizes in the bus object (stores of `0x1000`, `0xffffff`, `0xc0000`, `0xfffff`, `0x100000` at object offsets 176 to 248: PROM memory, not
   registers), then calls the record constructor for the host bridge and the per-port virtual bridges.
 - Register accesses go through accessor sequences that take a spin lock at object `+288` and reproduce the revision A workaround of the
-  [TIOCE page](../../devices/tioce/README.md#register-access-workaround-software-expectation-provider-revision-a-only), taken only when the word at object `+48` is 1
+  [TIOCE page](../../devices/tioce/README.md#register-access-workaround-established-provider-revision-a-only), taken only when the word at object `+48` is 1
   (`TIOCE_REV_A`; for example `0xff585fc6`, `0xff5868a6`). The PROM's cutoff constant is `0x44fff` with an unsigned compare that skips the workaround above it,
   the same set as the kernel's `< 0x45000`: for an offset up to `0x44fff`,
   a dummy read of `0xc0` (offset `0` or `0x80`), `0x28` (offset `0x148` or `0x200`) or `0x158` (any other) before it, and of `0x38` (after offset `0x100`)
-  and `0xb050` (after any) following it. The PROM therefore expects the same registers to be readable, and the same erratum, as the kernel (software expectation).
+  and `0xb050` (after any) following it. The PROM therefore expects the same registers to be readable, and the same erratum, as the kernel (established).
 - The register-by-register list (which offsets the attach writes, in which order, with which values) was **not** read; that is the open part of this
   question. Route: follow the ops table slots at `0xff585e50`, `0xff5afdc0` to `0xff5b10f0` and the accessors from `0xff589d50`, and compare each store with
-  the kernel's order on the [TIOCE page](../../devices/tioce/README.md#interrupts-software-expectation).
+  the kernel's order on the [TIOCE page](../../devices/tioce/README.md#interrupts-established).
 
 ## Summary of grades
 
@@ -206,7 +206,7 @@ The routine is `0xff588620` to `0xff58d8b0` (21,136 bytes, a 41-register frame);
 | Meaning of each accepted value (Linux and PROM names) | established as names; blade readings inferred |
 | An IA blade reports `0x0300` | inferred |
 | 10.54 and 10.40 carry the same three driver members, differing in timestamps only | established |
-| The 10.54 loader loads the archive's members | software expectation |
+| The 10.54 loader loads the archive's members | established |
 | TIOCE is matched by data (source id 1, part `0xce00`) in a four-entry registry, looked up by a scan of widgets 0 to 3 whose call chain up to the I/O dispatcher cases `0x55` and `0x5b` was read | established |
 | That scan is the deferred hub and bus initialisation the first `0x55` call runs, and so the route by which the kernel sees a TIOCE | inferred (callers read, behaviour not traced) |
 | The TIOCE appears as a host bridge plus virtual bridges (`0x10a9:0x4001`, `0x4002`) | established (constants); inferred (the reading) |

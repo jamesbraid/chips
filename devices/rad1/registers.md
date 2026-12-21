@@ -1,7 +1,7 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0cdfb6291efd774c043ca6c0abe17fda592da8edfd6e5a1aa2c9400760c7fbf7 -->
+<!-- input sha256 cf18c57cea1dd5c9eca7a63bbad0f1bd74c587813465628e81bc5353874b6ba2 -->
 
 # SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 
@@ -9,7 +9,7 @@ Register file of the RAD audio ASIC seen on the Octane base board (PCI revision 
 
 Unit `rad1`, macro prefix `RAD1`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -248,7 +248,7 @@ Analog input channel control. Start value is 0x03000000 on board mode 12 and 0x0
 
 ### Register `adat_out_ctrl`
 
-ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the driver's conditional move leaves the value register as 0x20000000 (loaded just before for 0x58), so 0x20000000 is written there (software expectation, three driver builds agree). The shadow word is written whole; the driver clears the enable at subsystem start.
+ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the driver's conditional move leaves the value register as 0x20000000 (loaded just before for 0x58), so 0x20000000 is written there (established, three driver builds agree). The shadow word is written whole; the driver clears the enable at subsystem start.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

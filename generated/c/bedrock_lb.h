@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2aef922c5d6bd9a52528e14e2c11a748af748de8a4d98751b07e6591665462c9 */
+/* input sha256 e34d38ad9afc0dd03b1d03e7f1ebddf4713ccc592827d913529f7a34044f3eaf */
 /* Bedrock local block (LB) registers: field layouts, reset statements and the
  * vector engine */
 #ifndef BEDROCK_LB_GEN_H

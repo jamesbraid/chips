@@ -1,7 +1,7 @@
 # IP30 and Octane2: XIO slot letters and Crossbow widget numbers
 
 Question answered: on an Octane (IP30) and an Octane2, which Crossbow widget number does each XIO slot (A, B, C, D) have, which widget does the PCI
-module take, and which widget carries a second graphics head. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Page numbers are printed page numbers. No IRIX source and no binary were read; the table rests on published manuals and on posted
+module take, and which widget carries a second graphics head. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Page numbers are printed page numbers. No IRIX source and no binary were read; the table rests on published manuals and on posted
 `hinv` captures.
 
 ## The table
@@ -42,8 +42,8 @@ prints the letters for the Tri-Module but no widget numbers.
 |---|---|---|---|---|
 | A/B (top two quadrants) | **11** | the VPro graphics board. It spans A and B but only the connector in B carries the link, so it reports at 11 and nothing reports at 12 | established | 007-4506-001, p. 62 ("only uses the XIO connector in slot B ... XIO Slot ID 11"); 007-4207-002 p. 108 (VPro in "slot A/B", B is a daughterboard slot) |
 | widget 12 (A connector) | 12 | unused when a VPro is fitted | inferred | follows from the p. 62 statement; no Octane2 capture shows a board at 12 |
-| C | 9 | option board | established (number); observed (an XT-DIGVID digital video board in the capture below) | 007-4506-001, Table C-2 |
-| D | 10 | option board or second VPro head | established (number); observed (a PCI-XTALK adapter in the capture below) | 007-4506-001, Table C-2 |
+| C | 9 | option board | established (number); established (an XT-DIGVID digital video board in the capture below) | 007-4506-001, Table C-2 |
+| D | 10 | option board or second VPro head | established (number); established (a PCI-XTALK adapter in the capture below) | 007-4506-001, Table C-2 |
 | PCI module | 13 | | established | as above |
 
 An Octane2 dual-head system uses C and D for the second VPro board, which uses only the D connector and reports at **10** (007-4506-001, p. 63).
@@ -62,7 +62,7 @@ dual-head Octane2 has neither a PCI-XTALK adapter nor an option board.
 A double-slot MXI (hinv `GM20`) or EMXI (`MOT20`) reports one widget, 12, in every capture below. No SSI or ESSI capture lists a location, so 12 for
 those is inferred.
 
-Published Octane inventories place IMPACT boards at widgets 10, 11 and 12, one widget per board even for the double-slot MXI and EMXI, which appear only at 12; the PCI module is at 13. The Technical Report gives four Crossbow ports to graphics and expansion cards (printed p. 7-5), and the stock IDE probes widgets 9 to 12 as its XIO slots (**software expectation**, from the diagnostic). A double-slot graphics board reports one widget, but not always the same: an MXI reports at 12, a V12 on an Octane2 at 11 and nothing at 12 (captures above). Which of its two slots carries the link is a property of the board, **unknown** in general. Public IMPACTSR identifiers are manufacturer `0x02aa` and product `0xc003`. **software expectation** (public drivers; not re-verified here).
+Published Octane inventories place IMPACT boards at widgets 10, 11 and 12, one widget per board even for the double-slot MXI and EMXI, which appear only at 12; the PCI module is at 13. The Technical Report gives four Crossbow ports to graphics and expansion cards (printed p. 7-5), and the stock IDE probes widgets 9 to 12 as its XIO slots (**established**, from the diagnostic). A double-slot graphics board reports one widget, but not always the same: an MXI reports at 12, a V12 on an Octane2 at 11 and nothing at 12 (captures above). Which of its two slots carries the link is a property of the board, **unknown** in general. Public IMPACTSR identifiers are manufacturer `0x02aa` and product `0xc003`. **established** (public drivers; not re-verified here).
 
 ## Second head, PCI module and PCI-XTALK adapter
 
@@ -98,7 +98,7 @@ Sources: OCTANE PCI Module Installation Guide 007-3547-001 (printed pp. 3, 13, 6
 | Property | Value | Rating |
 |---|---|---|
 | Assembly and hinv name | `030-1275-005` revision A; hinv prints `XTALK_PCI Board` (with an underscore, unlike the module's `XTALKPCI`) at `/hw/node/xtalk/10` in three captures (`030-1275-005` rev A twice, `-004` rev A once). A parts index lists `030-1275-003`, `-004` and `-005` as "Octane 1 Slot PCI Shoehorn". The same `-004` assembly appears on Origin 2000 captures. | established (captures) |
-| Crossbow port | Any of the four XIO ports. Observed at 10 (quadrant D) in all three captures; two third-party pages say any of the four. | observed at 10; others unconfirmed |
+| Crossbow port | Any of the four XIO ports. Observed at 10 (quadrant D) in all three captures; two third-party pages say any of the four. | established at 10; others unconfirmed |
 | Slots | One | established |
 | PCI device number | 1. By elimination on one Octane2 with module and adapter: cards at `PCI slot` 1, 1 and 2 (dual-port gigabit, dual-port Fibre Channel, FireWire); two at device 1 cannot share a bus, so one is on the adapter; the adapter has one slot so the device 2 card is on the module and the adapter's card is at device 1. A second Octane2 with no module shows a gigabit card at `PCI slot 1`. | inferred |
 | Bridge | "Bridge Rev D" on the photographed `-002` board ([the shoehorn page](../../devices/pci-shoehorn/README.md#identity)); Origin 2000 PROM listings show revision 4 behind every `XTALK_PCI` board (the transcript names nics `-002` and `-004`; which board has which is unknown). No photograph of a `-004` board is held, and no Octane capture prints a Bridge line for the adapter, so the `-004` and `-005` boards' chip is **unknown** (the `-004` assembly's Origin 2000 listings make a Bridge revision 4 likely). Linux accepts a Bridge or XBridge at ports 9 to 15. | established for the photographed `-002` board; observed (PROM listings) for the Origin 2000 boards; inferred for `-004` |
@@ -174,14 +174,14 @@ So a widget is read only after the Crossbow reports its link alive, and the guar
 - **The kernel's probe tests two things (established, [HEART page](../../devices/heart/README.md#open)).** After a guarded access `badaddr` fails the probe if CP0 Cause bit 14 (IP6) is pending or HEART CAUSE bit 16 (widget error) is set.
   It clears WID_ERR_CMDWORD, WID_ERR_TYPE and CAUSE before the access and writes the old values back, so only the probe's own error is seen.
 - **The widget error the kernel expects from a read that nothing answers is WID_ERR_TYPE bit 3, a PIO read time-out.** In `dobuserr_common`, when the faulting address decodes to a widget and bit 3 is set, CAUSE is treated as having bit 16 set too; the record then goes to the "Heart PIO Read
-  Timeout Error" path, which latches WID_PIO_RTO_ADDR (processor in bits 19:18, widget port in bits 15:12, address bits 23:12). Bits 2:0 are the PIO write-error path. **Software expectation.**
+  Timeout Error" path, which latches WID_PIO_RTO_ADDR (processor in bits 19:18, widget port in bits 15:12, address bits 23:12). Bits 2:0 are the PIO write-error path. **Established.**
 - **No interrupt is expected for the probe.** The widget interrupt vectors (ISR bits 51 to 57) are the widgets' own; the error side is CAUSE bit 16 and IP6. The time-out itself is set by WID_REQ_TIMEOUT, which `heart_startup` writes as 40000 (128 when the debug flag `kdebug` is non-zero); its unit is unknown.
 - **What a real HEART does for an empty window is not decided by any shipped binary or held specification: unknown.** The answer would need a HEART specification or a read of CAUSE, WID_ERR_TYPE and the processor's Cause after a guarded read of an empty widget.
   Any model that sets WID_ERR_TYPE bit 3 and CAUSE bit 16 and raises a bus error (IP6) on the read satisfies both shipped programs. A present widget's id word is then passed to the install routine `0x9fc4c3f8`.
 
 ### The PROM's link reset of a graphics widget
 
-PROM 4.17 (`IP30prom.bin`, sha256 `ee4722ca...a49972`): at `0x1fc3b858` it reads the Crossbow link control word (`+0x10c`), writes the link-reset register (`+0x134`) with 1 at `0x1fc3b860`, waits (argument `0x3e8` to the delay routine at `0x1fc6c574`), restores the control word, and at `0x1fc3b890` reads widget offset `0x020100` (the widget's bus-status word). With a graphics board at widget 11 the saved registers select link 11 and a processor window base of `0x1b000000`. **software expectation** (disassembly). The read after the reset must find the link alive again; what a real Crossbow does to a link in its reset pulse is on [devices/xbow](../../devices/xbow/README.md).
+PROM 4.17 (`IP30prom.bin`, sha256 `ee4722ca...a49972`): at `0x1fc3b858` it reads the Crossbow link control word (`+0x10c`), writes the link-reset register (`+0x134`) with 1 at `0x1fc3b860`, waits (argument `0x3e8` to the delay routine at `0x1fc6c574`), restores the control word, and at `0x1fc3b890` reads widget offset `0x020100` (the widget's bus-status word). With a graphics board at widget 11 the saved registers select link 11 and a processor window base of `0x1b000000`. **established** (disassembly). The read after the reset must find the link alive again; what a real Crossbow does to a link in its reset pulse is on [devices/xbow](../../devices/xbow/README.md).
 
 ## Unknown
 

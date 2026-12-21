@@ -13,7 +13,7 @@ own tuple and configuration word. No part number prints a combination such as
 700 MHz with a `0xa` tap and 4 MB. IP59 is a separate board family by name,
 L1 tables and power code, with the same PROM socket masks.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Captures are cited by machine,
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Captures are cited by machine,
 command and posting date. Sources: public `hinv` and `l1cmd serial all`
 postings (the 2,734-record archive of machine inventories and crawled forum
 pages), the held IP35 PROM 6.210 payload (configuration table bytes and byte

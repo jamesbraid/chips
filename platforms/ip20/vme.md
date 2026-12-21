@@ -20,7 +20,7 @@ So the rule on an IP20 kernel (5.3 and 6.5 alike) is: **no audio controller in t
 "Iris Audio Processor" line; an audio controller gives no VME line and "Iris Audio Processor: revision N".** The flag's symbol name `is_v50`
 does not say this; what it means in the vendor's design is **unknown**, but the behaviour is read in full above.
 
-## What real boards show (observed)
+## What real boards show (established)
 
 Every published Indigo `hinv` found that lists audio has no VME line: "Iris Audio Processor: revision 10" and no `VME bus`, in Usenet
 `alnr2m$ta$1@netlx020.civ.utwente.nl` (R4000, IRIX 6.2 era), `user-386EA9.23243014062002@news.east.cox.net` and `a6cg92$85b$02$3@news.t-online.com`
@@ -45,7 +45,7 @@ read 1 (or 2 once the volume word is 0) in its low 24 bits and SRAM word 1 must 
 node with `Key` = 10, `get_dsp_hinv_info` stores 10, `readadapters(VME)` returns 0, no `vme_init` inventory entry is added, and `hdsp` adds
 "Iris Audio Processor: revision 10". Grade: the chain is **established** [binary] and the premise that the model's audio probe currently fails
 is **inferred** from the observed `VME bus: adapter 0` line (the model's PROM tree was not dumped). Faking SRAM words without modelling the DSP
-program is an approximation under the project rules: it needs the stated limitation, a discriminating test and independent review before it lands.
+program is inferred under the project rules: it needs the stated limitation, a discriminating test and independent review before it lands.
 
 Qtest discriminator: with HPC1 `+0x1b0` stored as 1 and then as 8, SRAM word 0 (`0x1fbe0000`, big-endian CPU address `0xbfbe0000`) reads `0x00000001` or `0x00000002` and word 1 reads `0x0000000a` (bit 7 clear). Functional discriminator: PROM `hinv` lists audio, and the IRIX `hinv` has no `VME bus` line.
 

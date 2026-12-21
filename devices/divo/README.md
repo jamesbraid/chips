@@ -9,9 +9,8 @@ is held, and nothing here depends on a physical board. Companion pages:
 
 Also known as: DIVO (Digital Video I/O option), DIVO-DVC (the DV/DVCPRO variant) the board's controller is the LINC ASIC. "XTHD" is the media library's prefix for the separate XT-DIGVID (DM2/DM3) HD board, covered in [DM2](../dm2/README.md).
 
-Ratings: **established** (a published document states it), **observed** (seen in a guest disk or run), **software
-expectation** (SE: the shipped binary does exactly this), **inferred**, **approximation** (a stand-in an implementer must
-choose; not a hardware fact) and **unknown**. SE is its own rating and is never promoted to established; it is
+Labels: **established** (a published document states it), **inferred** (a stand-in an implementer must
+choose; not a hardware fact) and **unknown**. **SE** established from a shipped binary: it is never promoted to a published-document reading; it is
 limited here by one caveat: the decompiler output was the working view of the object code and the
 immediates quoted were spot-checked against the disassembly (the PCI ids and their call, the flash identifier, the LINC
 and flash window constants, the mailbox window, the ioctl base), not every instruction by hand. Decompiler output is
@@ -22,7 +21,7 @@ whose text names a `030-1046`, `030-1305` or `030-1387` part, carrying two PCI f
 the unmodified kernel driver attach, create `/hw/.../divo`, add the `INV_VIDEO_DIVO` inventory entry and, after the
 `ioconfig` step, `/hw/video/divo/<n>`. That makes `videod` list `DIVO_<n>` and Inferno find it. What stops a bare PCI model
 is the **board's own MIPS firmware**: `videod` talks to it through a mailbox on the first thing it does, so a model needs a
-firmware stand-in (an approximation), a flash that survives the library's checksum scan, the packet ring and two
+firmware stand-in (inferred), a flash that survives the library's checksum scan, the packet ring and two
 interrupts. The sections give the smallest such set. The guests today have none of this software installed (section 2).
 
 ## Coverage and common questions
@@ -31,7 +30,7 @@ Where each part of the DIVO, DIVO-DVC and XTHD boards is covered:
 
 | Part | State | Page |
 |---|---|---|
-| Identity: PCI ids, part numbers, ID PROM text, XIO widget pairing | read from the driver, software expectation | section 1 and section 5 rows 1 to 3 |
+| Identity: PCI ids, part numbers, ID PROM text, XIO widget pairing | read from the driver, established | section 1 and section 5 rows 1 to 3 |
 | Registers: LINC window, mailbox, packet ring, flash, ioctls | mapped from driver and firmware, many bits unnamed | [linc-register-map.md](linc-register-map.md) |
 | DMA and capture or playout path, completion packets, field count | read from firmware and plug-in | [video-in.md](video-in.md), [capture-data.md](capture-data.md) |
 | Interrupts | one INTA per pipe, status bit 20 write-1-to-clear, bit 21 firmware crash | [linc-register-map.md](linc-register-map.md) section 2 and section 5a below |
@@ -73,9 +72,9 @@ Tools: Ghidra export (decompile navigation) over `divo_*.o` and `DIVO.so`, `objd
 | Bus identity | the driver registers for **PCI vendor `0x10a9` device `0x0002`** (`pciio_driver_register(0x10a9, 2, "divo_", 0)`). One board is **two** such functions (two LINC ASICs, "pipes" 0 and 1) | SE |
 | Widget | the card is Bridge-based: the driver uses `pcibr_hints_dualslot`, `pcibr_hints_fix_rrbs`, `pcibr_alloc_all_rrbs` and `xtalk_piotrans_addr`. The Crosstalk part number of that Bridge is **not read by the driver**; the standard Bridge identification ([bridge](../bridge/README.md)) is what the pcibr layer expects | SE (calls), I (that it is a plain Bridge) |
 | ID PROM text | the driver reads it from the hwgraph label `_nic` on the Bridge vertex (written by the pcibr layer from the board's ID PROM). It looks for `Part:030-1046-`, `Part:030-1305-`, `Part:030-1387-` (and, for the DVC test, `Part:030-1388-`). With `030-1046-`: the digits after the prefix must be 3 or more, or exactly 2 with revision letter `C` to `Z` after `Revision:`; otherwise "board is down rev; not supported". The registered NIC callbacks are `divo_vmc` for the first three prefixes | SE |
-| Parts seen in public `hinv -mv` | DIVO `030-1046-002` (rev F, G, H), `030-1305-001` (rev E), `030-1305-003` (rev A); DIVO-DVC `030-1387-001` (rev A, E) with two `DVCPRO_CODEC` `030-1388-001` (rev A) | observed (M2 example, [dm2](../dm2/README.md) captures) |
+| Parts seen in public `hinv -mv` | DIVO `030-1046-002` (rev F, G, H), `030-1305-001` (rev E), `030-1305-003` (rev A); DIVO-DVC `030-1387-001` (rev A, E) with two `DVCPRO_CODEC` `030-1388-001` (rev A) | established (M2 example, [dm2](../dm2/README.md) captures) |
 | Which part is which family | `030-1046` boards have their second LINC in PCI slot 1; `030-1305` and `030-1387` boards have it in PCI slot 2. The attach routine accepts only that combination; anything else is "NIC inconsistent with board config" | SE |
-| hwgraph | board vertex `/hw/module/<m>/slot/io<k>/divo` (the `hinv -mv` "Location" lines), with sibling vertices `pipe0` and `pipe1`; `divo` is the character device the VL module opens (one opener at a time: a second open gets `EBUSY`); `pipeN` nodes are poll-only | SE; observed (M2 `hinv -mv` lines) |
+| hwgraph | board vertex `/hw/module/<m>/slot/io<k>/divo` (the `hinv -mv` "Location" lines), with sibling vertices `pipe0` and `pipe1`; `divo` is the character device the VL module opens (one opener at a time: a second open gets `EBUSY`); `pipeN` nodes are poll-only | SE; established (M2 `hinv -mv` lines) |
 | `ioconfig` | shipped line `12 10 -1 -1 divo 0 0x6d687767` (class `INV_VIDEO`, type `INV_VIDEO_DIVO`); the `ioconfig` utility sends command `0x6d687767`; the driver then assigns the controller number, adds `/hw/video/divo/<n>` (link to the board), `/hw/video/divo/.<n>debug` and `/hw/video/divo/<n>p0`, `<n>p1` | SE |
 | `hinv` | `DIVO Video: controller <n> unit <n> state 0`, one line per board with no DIVO/DIVO-DVC distinction; unit is 0 until `videod` has run once. `hinv -mv` adds `DIVO Board: barcode ... part 030-... rev ...` and, for DVC, the daughter cards. `divohinv` prints the VL device name | established (M2), SE (inventory call: class 12, type 10, controller -1, unit 0, state 0) |
 | `/dev` name | none under `/dev` is created by the driver; user space opens `/hw/video/divo/<n>` | SE (`DIVO.so` strings) |
@@ -89,7 +88,7 @@ The Discreet ladder's Onyx2 base disk (IRIX 6.5.21f, system disk of the Inferno 
 copy carry `videod` (`/usr/etc/videod`, `chkconfig videod` on), `libvl`, `dms.a`, `kdsp.a` and `mgvstubs.a`. They have
 **no** `divo.a`, `divo_al.o`, `mdivo.o`, `DIVO.so`, `/usr/lib32/dmedia/video` directory, `/usr/dmedia`,
 `/var/sysgen/master.d/divo` or `/var/sysgen/ioconfig/divo`. So there is no `divo` driver, no `/hw/video/divo`, and `videod`
-has nothing to load. Observed (B4). The DIVO base 1.2 and the 2.4 overlay (B1, B2) must be installed with `inst` and the
+has nothing to load. Established (B4). The DIVO base 1.2 and the 2.4 overlay (B1, B2) must be installed with `inst` and the
 kernel autoconfigured before a model can matter. The sample `init.cfg` of Inferno 4.6 on the working disk carries the
 line `Video DIVO, Serial` (active; the Discreet notes' own test runs commented it out).
 
@@ -111,7 +110,7 @@ line `Video DIVO, Serial` (active; the Discreet notes' own test runs commented i
 * The string **"No video list" is not in the 4.6 binary** (nor in its message catalogues). The DIVO message on 4.6 with no
   board is the `vlOpenVideo failed` / node-setup failure family, which the product survives. The reported "No video list"
   therefore belongs to Inferno 5.5 and later (and Flame/Flint 9.x), not to 4.6; the notes record it for 5.5, 6.2.5 and
-  Flame 9.0. Observed (the Discreet notes), SE (absence by string search of the 4.6 ELF).
+  Flame 9.0. Established (the Discreet notes), SE (absence by string search of the 4.6 ELF).
 
 **Inferno 5.5, 6.2.5 (and later `DlVIO` releases).** The video layer is a set of shared libraries
 (`libDlVideo.so`, `libDlVideoVl.so`, `libDlVideoDevice*.so`). Read for 6.2.5 (`DLviodso19`); the 5.5 media was not
@@ -170,7 +169,7 @@ Written so that each row can be tested against an unmodified guest with section 
 | 4 | config dword `0x14` reading the mailbox consumer index (register map section 3) | the first 32 mailbox writes would otherwise fill the ring | SE (use), I (meaning) |
 | 5 | the window of the register map, section 1: plain read/write storage for the LINC control block and the unlisted offsets, with these active rules: VIP word reads `0x000810a9`; `[0x07800000]` bit 6 reads 0; `[0x07800018]` bit 20 write-1-to-clear and the interrupt line; the mailbox ring; the flash | the boot-mode sequence refuses a missing VIP and the reset ioctl retries on bit 6 (a board-side flag, [register map](linc-register-map.md#2-linc-control-status-and-the-interrupt-line)) | SE |
 | 6 | the **flash** (512 KiB, id `0x1fa4`, sector write and erase, register map section 4) | the library reads the flash headers on every start | SE |
-| 7 | the **firmware stand-in** (an approximation): consume mailbox words; for opcodes `0x10`, `0x11` and `0x12` return a reply packet with the value (code 14 for an odd or unaligned address on `0x11`/`0x12`, register map section 3); for `0x20`/`0x23` to `0x28` read the block and send the completion packet; keep the consumer index current; for everything else accept and drop | `videod` blocks in the synchronous read (ioctl `0x6476731f`) at its first register read | SE (the host side), approximation (the stand-in) |
+| 7 | the **firmware stand-in** (inferred): consume mailbox words; for opcodes `0x10`, `0x11` and `0x12` return a reply packet with the value (code 14 for an odd or unaligned address on `0x11`/`0x12`, register map section 3); for `0x20`/`0x23` to `0x28` read the block and send the completion packet; keep the consumer index current; for everything else accept and drop | `videod` blocks in the synchronous read (ioctl `0x6476731f`) at its first register read | SE (the host side), inferred (the stand-in) |
 | 8 | the **packet ring** in host memory (64 entries of 128 bytes, entry valid when its dword at `0x7c` is non-zero) and the INTA line | replies and completions travel as packets | SE |
 | 9 | writes the firmware stand-in must perform on release from reset: none that the host sees; the board needs only to start accepting mailbox words once the reset ioctl has returned | the host's reset path writes nothing it waits on, except bit 6 | I |
 | 10 | LINC status `0x07800018` bit 21 never set | it would take the "firmware crash" path | SE |
@@ -199,7 +198,7 @@ mailbox words (opcodes `0x00`, `0x02`, `0x03`), event mask changes, the pool att
 for frames are in the register map section 6. The capture descriptor, the completion packet's words and the transfer
 sequence are decoded on [the video-in page](video-in.md) (sections 3 and 4); the output side's descriptor is not.
 The two ioctls, read in `divo_ioctl`, `divo_dma` and the `DIVO.so` call sites (6.5.11 IP27 object, 2.4 library): `0x64767325` copies in 144 bytes whose word at offset 16
-is the pipe (0 or 1, else `EINVAL`); its handler `divo_dma` attaches a media-stream FIFO (the 64-bit word at offset 0, zero means tear down), and a pool when the word at offset 12 is non-zero, takes the per-pipe transfer semaphore (priority 286) and, on a failure, posts event `0x200000`; the library's only caller is `divoManageTransfer`. `0x64767326` copies in 32 bytes whose first 64-bit word is the pipe, checks the pipe's block semaphore, takes its block mutex and reads the FIFO's filled-block count (`dms_get_nfilled`); the library's caller is `divoWakeupHandler`. Software expectation for both. The kernel's own reads of the 144-byte structure in `divo_dma` (6.5.11 IP27 object, read in full) are, by byte offset, software expectation: +0 the FIFO handle (zero tears down); +8 a second 64-bit word, nonzero or a board flag (bit 0 of the board word at +84) required to attach, otherwise `EINVAL`; +12 the pool word; +16 the pipe; +20 a 32-bit word passed unchanged as an argument of the firmware mailbox write; +24 a size that must not exceed the pool block size the attach returned, else `ENOMEM`; +28 a size in bytes that must not exceed `0x32a000`, and `(size + 16383) >> 14` is the count of 16 KiB pages it needs; +32 a count whose zero or non-zero state is kept in the transfer record; +40 nonzero sets bit 0 of a board flag word (board offset 608); +48 nonzero sets bit 1 in the mailbox word the call sends to the firmware; +56 to +143 an 88-byte block the kernel copies into the board record at offset 616 and then posts event `0x80000`, without interpreting it. What `+8`, `+20`, `+32` and the 88-byte block mean to the firmware is **unknown**; the stores that build the structure are in `divoManageTransfer` (library addresses up to `0x5ffeb034`, the ioctl call), not read. **Unknown**: whether
+is the pipe (0 or 1, else `EINVAL`); its handler `divo_dma` attaches a media-stream FIFO (the 64-bit word at offset 0, zero means tear down), and a pool when the word at offset 12 is non-zero, takes the per-pipe transfer semaphore (priority 286) and, on a failure, posts event `0x200000`; the library's only caller is `divoManageTransfer`. `0x64767326` copies in 32 bytes whose first 64-bit word is the pipe, checks the pipe's block semaphore, takes its block mutex and reads the FIFO's filled-block count (`dms_get_nfilled`); the library's caller is `divoWakeupHandler`. Established for both. The kernel's own reads of the 144-byte structure in `divo_dma` (6.5.11 IP27 object, read in full) are, by byte offset, established: +0 the FIFO handle (zero tears down); +8 a second 64-bit word, nonzero or a board flag (bit 0 of the board word at +84) required to attach, otherwise `EINVAL`; +12 the pool word; +16 the pipe; +20 a 32-bit word passed unchanged as an argument of the firmware mailbox write; +24 a size that must not exceed the pool block size the attach returned, else `ENOMEM`; +28 a size in bytes that must not exceed `0x32a000`, and `(size + 16383) >> 14` is the count of 16 KiB pages it needs; +32 a count whose zero or non-zero state is kept in the transfer record; +40 nonzero sets bit 0 of a board flag word (board offset 608); +48 nonzero sets bit 1 in the mailbox word the call sends to the firmware; +56 to +143 an 88-byte block the kernel copies into the board record at offset 616 and then posts event `0x80000`, without interpreting it. What `+8`, `+20`, `+32` and the 88-byte block mean to the firmware is **unknown**; the stores that build the structure are in `divoManageTransfer` (library addresses up to `0x5ffeb034`, the ioctl call), not read. **Unknown**: whether
 Inferno 4.6 reaches "Startup complete" with a stand-in that sends no frame packets. The route that settles it is a
 guest run with the stand-in and `par`/event tracing.
 
@@ -225,7 +224,7 @@ magic number ... reflashing"), taking about 45 s (DIVO) to 60 s (DIVO-DVC) per b
 
 ### Memory packings the VL module offers (component depth)
 
-**Software expectation** (B2, `usr/lib32/dmedia/video/DIVO.so` 2.4, the 51-record table `divoMemPackingList` at 0x5fff4af8, 36 bytes a record with the name inline, count in `divoNumMemPackings`; names read from the data section). The VL module can select, by name, memory packings of up to 13 bits a component, which is what bounds the component depth the board path can be asked for:
+**Established** (B2, `usr/lib32/dmedia/video/DIVO.so` 2.4, the 51-record table `divoMemPackingList` at 0x5fff4af8, 36 bytes a record with the name inline, count in `divoNumMemPackings`; names read from the data section). The VL module can select, by name, memory packings of up to 13 bits a component, which is what bounds the component depth the board path can be asked for:
 
 | Bits a component | Names (an `R` prefix is the reversed component order; `L` and `R` suffixes are left or right justified in a 16-bit word) |
 |---|---|
@@ -241,7 +240,7 @@ The list also holds two compressed-video entries, `DV` and `SDTI_DV`, which have
 
 | Aspect | DIVO | DIVO-DVC | Rating |
 |---|---|---|---|
-| NIC parts | `030-1046-002` or `030-1305-00x` | `030-1387-001` plus two `030-1388-001` (`DVCPRO_CODEC`) | observed (M2) |
+| NIC parts | `030-1046-002` or `030-1305-00x` | `030-1387-001` plus two `030-1388-001` (`DVCPRO_CODEC`) | established (M2) |
 | Kernel driver | same `divo`, same PCI ids; the driver only records a DVC flag (`030-1388-` found in the NIC text) in the board record | same | SE |
 | PCI slot pairing | `030-1046`: LINC 1 in slot 1; `030-1305`: slot 2 | `030-1387`: slot 2 | SE |
 | VL name | `DIVO_<n>` | `DIVO_DVC_<n>` | SE |

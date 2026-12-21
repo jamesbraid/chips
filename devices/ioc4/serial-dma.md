@@ -6,8 +6,8 @@ driver's port set-up. This page adds what the public Linux driver and the IOC3
 notes say about the ring engine the two chips share. The field names and masks
 are in `devices/ioc4/registers-extra.toml`.
 
-Grades are software expectation, inferred and unknown. The public driver is SGI's own platform
-code, so a layout it defines is a software expectation (the chip page's Altix section); it is a
+Grades are established, inferred and unknown. The public driver is SGI's own platform
+code, so a layout it defines is established (the chip page's Altix section); it is a
 driver author's naming of the registers, not a measurement, so what the chip does behind a layout is inferred or unknown. The source is the Linux serial driver `drivers/tty/serial/ioc4_serial.c`
 at the `references/code/linux-5.3` pin (`4d856f72c10e`), which holds all the masks
 below (the driver was removed from later Linux trees, so the newest pin has no
@@ -21,7 +21,7 @@ the same pin.
 - A ring entry is 8 bytes: four data bytes and four status bytes. Producer and
   consumer indices step in 8-byte units. (inferred, from the driver's entry layout)
 - The active index bits are 11:3 on a 4 KB ring, mask `0xff8`. The chip page
-  shows the reset path using that mask (software expectation). A 1 KB ring uses bits 9:3,
+  shows the reset path using that mask (established). A 1 KB ring uses bits 9:3,
   mask `0x3f8` (inferred, from the driver's pointer mask).
 
 ## Receive timer
@@ -41,7 +41,7 @@ the same pin.
 ## Port shadow
 
 The shadow register is the port's modem and line status word. The public driver
-gives these fields. The layout is a software expectation; the meaning of each bit on silicon is inferred.
+gives these fields. The layout is established; the meaning of each bit on silicon is inferred.
 
 | Bits | Meaning |
 |---|---|

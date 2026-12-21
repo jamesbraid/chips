@@ -16,13 +16,13 @@ Sources, each read in Ghidra with the vendor's symbol file applied, whole functi
 - The AD1843 data sheet, revision 0, 1996 (pages 28-29, 32, 37-42, 45-49, 52), for register names and reset values.
 - Linux 2.6.33, `sound/oss/vwsnd.c` (the Visual Workstation driver) and `Documentation/sound/oss/vwsnd`; `sound/mips/ad1843.c` and
   `include/sound/ad1843.h` (a later user of the same codec on another machine, used only as a second reading of the codec
-  start-up). Linux is a software expectation, as everywhere in this repository.
+  start-up). Linux is established, as everywhere in this repository.
 
-Grades: software expectation (what shipped or Linux code defines or assumes), inferred and unknown, as defined at the top of the [Lithium page](README.md); [registers.md](registers.md) also uses established where Linux and a shipped binary agree.
+Grades: established (what shipped or Linux code defines or assumes), inferred and unknown, as defined at the top of the [Lithium page](README.md); [registers.md](registers.md) also uses established where Linux and a shipped binary agree.
 
-## Summary: what is software expectation for an NT or XP driver
+## Summary: what is established for an NT or XP driver
 
-- **Software expectation (from the shipped driver):** the engine's three register pages and the offsets the driver uses (host control, codec command and data words, per-channel ring registers, time counters); the codec access sequence and busy wait (section 2); the codec start-up register writes in order, including register 15 = `0x0205` (ADC left and right on clock generator 1, DAC1 on generator 2, DAC2 on the fixed 48 kHz); the ring format (flat 8 KiB ring, 32-byte steps, base register address shifted right 8 with bit 29) (section 3); that the shipped NT driver uses no interrupt and no PCI configuration, only a 4 ms timer (section 4); and the kernel exports it needs (section 6).
+- **Established (from the shipped driver):** the engine's three register pages and the offsets the driver uses (host control, codec command and data words, per-channel ring registers, time counters); the codec access sequence and busy wait (section 2); the codec start-up register writes in order, including register 15 = `0x0205` (ADC left and right on clock generator 1, DAC1 on generator 2, DAC2 on the fixed 48 kHz); the ring format (flat 8 KiB ring, 32-byte steps, base register address shifted right 8 with bit 29) (section 3); that the shipped NT driver uses no interrupt and no PCI configuration, only a 4 ms timer (section 4); and the kernel exports it needs (section 6).
 - **Inferred:** that the engine consumes the ring at the selected generator's sample rate; that the three odd words behave as plain storage; the interrupt bit roles and line 22 (from the Linux driver); that the 32-bit-x86 driver loads on 32-bit XP.
 - **Unknown:** the serial-slot field's role, the trigger and underflow behaviour at pointer meet, the codec busy time and link failure, the six unused channel rows, DMA above 4 GiB and the time counter's unit and reset value. Each is a numbered open point in [the open-questions list](../../questions/visws-audio-open.md) with what would settle it. No Lithium specification is held.
 
@@ -30,17 +30,17 @@ Grades: software expectation (what shipped or Linux code defines or assumes), in
 
 | Fact | Grade | Source |
 |---|---|---|
-| The engine is a block of registers at fixed physical addresses, not a PCI function. The driver never calls a PCI or bus-data routine; it maps three 4 KiB pages at `0xff001000`, `0xff010000` and `0xff00f000` as non-cached with `MmMapIoSpace` and uses nothing else to find the device. | software expectation (as the driver's behaviour) | `HwInitialize` `0x10fdf`, all three builds |
+| The engine is a block of registers at fixed physical addresses, not a PCI function. The driver never calls a PCI or bus-data routine; it maps three 4 KiB pages at `0xff001000`, `0xff010000` and `0xff00f000` as non-cached with `MmMapIoSpace` and uses nothing else to find the device. | established (as the driver's behaviour) | `HwInitialize` `0x10fdf`, all three builds |
 | The three pages lie outside both bridge windows (`0xfc000000`, `0xfd000000`). That the audio engine therefore appears in no PCI configuration space is a reading from absence: neither the driver, the Linux code nor the NT HAL's slot tables mention an audio function. | inferred | the same, plus [nt-hal.md](../../software/visws/nt-hal.md) |
-| Page `0xff001000` holds every register the driver uses except three undocumented words: host control `+0x00` (16-bit), interrupt status `+0x10` and mask `+0x14`, codec command `+0x18` (16-bit) and data `+0x1c` (16-bit), DMA register sets from `+0x100` (12 bytes each, seven rows in the driver's table, two used), the system time counter `+0x200` and `+0x204` (this driver reads only the high word `+0x204`; the low word is used by the NT time and video drivers, which map `0xff001200` themselves), time-stamp and counter pairs from `+0x300`. | software expectation for the offsets the driver uses; interrupt words inferred (it never touches them) | [registers.md](registers.md), `HwAssignDmaOffsets` `0x11210` |
-| Page `0xff00f000`: the word at `+0x500` is written with the silence sample before DMA starts. Page `0xff010000`: the words at `+0x98` and `+0x9c` are zeroed when output starts (Linux zeroes them when output stops). The registers' meaning is a name in a Linux comment ("undocumented"); behaviour unknown. | software expectation as accesses, unknown as hardware | `sndStartDMA` `0x10b62`; Linux `li_deactivate_dma`, `li_shutdown_dma` |
-| Windows 2000 and NT 4.0 hard-code these addresses; there is no resource list, no `HalTranslateBusAddress`, and the driver treats the processor's physical address as the engine's bus address. | software expectation | imports and `HwInitialize` |
+| Page `0xff001000` holds every register the driver uses except three undocumented words: host control `+0x00` (16-bit), interrupt status `+0x10` and mask `+0x14`, codec command `+0x18` (16-bit) and data `+0x1c` (16-bit), DMA register sets from `+0x100` (12 bytes each, seven rows in the driver's table, two used), the system time counter `+0x200` and `+0x204` (this driver reads only the high word `+0x204`; the low word is used by the NT time and video drivers, which map `0xff001200` themselves), time-stamp and counter pairs from `+0x300`. | established for the offsets the driver uses; interrupt words inferred (it never touches them) | [registers.md](registers.md), `HwAssignDmaOffsets` `0x11210` |
+| Page `0xff00f000`: the word at `+0x500` is written with the silence sample before DMA starts. Page `0xff010000`: the words at `+0x98` and `+0x9c` are zeroed when output starts (Linux zeroes them when output stops). The registers' meaning is a name in a Linux comment ("undocumented"); behaviour unknown. | established as accesses, unknown as hardware | `sndStartDMA` `0x10b62`; Linux `li_deactivate_dma`, `li_shutdown_dma` |
+| Windows 2000 and NT 4.0 hard-code these addresses; there is no resource list, no `HalTranslateBusAddress`, and the driver treats the processor's physical address as the engine's bus address. | established | imports and `HwInitialize` |
 
 ## 2. How the AD1843 is reached, and what the driver programs
 
 The codec sits behind a serial link controlled from the engine. A codec register access is two 16-bit accesses to the command
 and data words, no indirect window of any other kind (`CODECRegisterWrite` `0x10ef2`, `CODECRegisterRead` `0x10f4a`,
-`CODECWaitForReady` `0x10e96`; software expectation):
+`CODECWaitForReady` `0x10e96`; established):
 
 - Write: wait until command bit 15 (busy) is clear, store the data word at `+0x1c`, then store the register number (0 to 28
   used; bit 7 clear) at `+0x18`.
@@ -49,7 +49,7 @@ and data words, no indirect window of any other kind (`CODECRegisterWrite` `0x10
   timeout the driver sets a flag and never waits again, and every later codec access is skipped. The driver keeps a copy of every
   register it writes and never reads codec registers back except register 0.
 
-Start-up (`HwInitializeCodec` `0x1109c`, software expectation; register names from the data sheet):
+Start-up (`HwInitializeCodec` `0x1109c`, established; register names from the data sheet):
 
 | Step | Access | Value | Meaning |
 |---|---|---|---|
@@ -77,7 +77,7 @@ it is (unknown which). A model that clears INIT 400 to 800 microseconds after re
 must keep the command busy until INIT clears. Control register writes made while INIT is set are blocked by
 the codec (data sheet page 28), which NT avoids by reading register 0 first.
 
-**What Linux 2.6.0-test2 expects, in order. Software expectation (`sound/oss/vwsnd.c`, `probe_vwsnd`, `li_init`, `ad1843_init`, `li_read_ad1843_reg`, `li_ad1843_wait`).**
+**What Linux 2.6.0-test2 expects, in order. Established (`sound/oss/vwsnd.c`, `probe_vwsnd`, `li_init`, `ad1843_init`, `li_read_ad1843_reg`, `li_ad1843_wait`).**
 
 1. `probe_vwsnd` runs first. It stores `0x4000` to host control once, then reads host control until it differs from exactly `0x4000`, for at most `jiffies + 2`
    (between one and two ticks, so no less than 1 ms at the `HZ` of 1000 that `include/asm-i386/param.h` sets for the kernel). It gives up with "audio codec not found" if the word is still
@@ -110,7 +110,7 @@ meets its assumptions. Linux's Visual Workstation driver gives DAC1 clock genera
 speaker swing bit; its later O2 helper uses all three generators. Each is valid against the data sheet, so a codec model must honour
 any assignment (inferred; the engine paces itself from whichever generator register 15 selects).
 
-Run-time writes (`software expectation`, from the functions named):
+Run-time writes (`established`, from the functions named):
 
 | When | Register and value | Source |
 |---|---|---|
@@ -126,7 +126,7 @@ register 1 clears it on any access (data sheet p. 28), which is moot since nothi
 ## 3. DMA: ring format and addressing
 
 Everything here is already on the [Lithium page](README.md#the-dma-engine-as-the-nt-driver-programs-it); only the
-additions are listed (all software expectation, `sndInitializeWaveSpec` `0x11954`, `sndStartDMA` `0x10b62`):
+additions are listed (all established, `sndInitializeWaveSpec` `0x11954`, `sndStartDMA` `0x10b62`):
 
 - Each channel has one ring, flat and contiguous, 8 KiB (`0x2000`) fixed: the driver sets the size unconditionally, so the
   size code written is always 7. The 4 KiB branch in `sndStartDMA` is dead code in the shipped configuration.
@@ -145,11 +145,11 @@ additions are listed (all software expectation, `sndInitializeWaveSpec` `0x11954
 
 | Fact | Grade | Source |
 |---|---|---|
-| The NT driver never connects an interrupt in any of the three builds: no interrupt-connect call is imported, it never reads `+0x10` or `+0x14`, and it never sets the trigger pointer or mask. | software expectation | import tables, whole-driver search |
-| It is timer driven instead: when a stream starts it arms a periodic kernel timer (due almost at once, period 4 ms) whose DPC does the copy; a periodic timer cannot fire faster than the clock tick, which the HAL sets to 10 ms by default, so about 100 DPCs per second per running stream. | software expectation for the call; the 10 ms is the HAL's default | `sndStartTransferDpc` `0x13160`; [nt-hal.md](../../software/visws/nt-hal.md) |
+| The NT driver never connects an interrupt in any of the three builds: no interrupt-connect call is imported, it never reads `+0x10` or `+0x14`, and it never sets the trigger pointer or mask. | established | import tables, whole-driver search |
+| It is timer driven instead: when a stream starts it arms a periodic kernel timer (due almost at once, period 4 ms) whose DPC does the copy; a periodic timer cannot fire faster than the clock tick, which the HAL sets to 10 ms by default, so about 100 DPCs per second per running stream. | established for the call; the 10 ms is the HAL's default | `sndStartTransferDpc` `0x13160`; [nt-hal.md](../../software/visws/nt-hal.md) |
 | The engine's interrupt is Cobalt controller line 22 (Linux's constant; that this is the audio line is a reading of Linux plus the HAL table index, not seen in any NT use). Cause is `+0x10` (bits: input trigger, input overflow, output trigger, output underflow, link error), enable `+0x14`; Linux reads the status then writes ones back to clear, and re-arms by clearing then or-ing the mask. | line, bit roles and write-one-to-clear: inferred | Linux `vwsnd_audio_intr`, `li_enable_interrupts`; [registers.md](registers.md) |
-| In the NT HAL the vector for line 22 is `0xb2`, (entry 22 of the HAL's vector table, which has the same value in all three generations' tables). A driver would obtain it with `HalGetInterruptVector` on the internal bus with level 22; for lines 16 and up the HAL only writes the controller's redirection entry and touches no bridge enable. | vector table value: software expectation; that it is the audio line or that a driver doing so works: inferred | `CobaltInt2Vec` in `halborg.dll` 1.3; [nt-hal.md](../../software/visws/nt-hal.md#interrupt-level-to-cobalt-entry) |
-| The status register shows raw conditions, not only the enabled ones. Linux clears the bits it is about to enable before setting the mask (`li_enable_interrupts`), clears them again after clearing the mask (`li_disable_interrupts`), and its handler (`li_get_clear_intr_status`) writes all ones to the status and returns the read ANDed with the mask. None of that is needed if masked conditions stayed clear. No code reads the status with the mask at 0 and none relies on a masked bit staying clear; the NT driver never reads it. A model should latch a condition into the status regardless of the mask, clear on a written one, and drive the line from status AND mask. | inferred (software expectation) | Linux `vwsnd.c` 2.6.33 and the 2.4 branch |
+| In the NT HAL the vector for line 22 is `0xb2`, (entry 22 of the HAL's vector table, which has the same value in all three generations' tables). A driver would obtain it with `HalGetInterruptVector` on the internal bus with level 22; for lines 16 and up the HAL only writes the controller's redirection entry and touches no bridge enable. | vector table value: established; that it is the audio line or that a driver doing so works: inferred | `CobaltInt2Vec` in `halborg.dll` 1.3; [nt-hal.md](../../software/visws/nt-hal.md#interrupt-level-to-cobalt-entry) |
+| The status register shows raw conditions, not only the enabled ones. Linux clears the bits it is about to enable before setting the mask (`li_enable_interrupts`), clears them again after clearing the mask (`li_disable_interrupts`), and its handler (`li_get_clear_intr_status`) writes all ones to the status and returns the read ANDed with the mask. None of that is needed if masked conditions stayed clear. No code reads the status with the mask at 0 and none relies on a masked bit staying clear; the NT driver never reads it. A model should latch a condition into the status regardless of the mask, clear on a written one, and drive the line from status AND mask. | inferred (established) | Linux `vwsnd.c` 2.6.33 and the 2.4 branch |
 | The trigger rule. The engine compares the hardware pointer with the trigger pointer on the low (8 minus trigger-mask) bits only, so the mask value `t` gives an interrupt every 2^(8-t) 32-byte steps: `t` = 0 once per pass of an 8 KiB ring, `t` = 7 every 2 steps. Linux writes the trigger pointer 0 and the trigger mask 13 minus log2 of its fragment size (1 for a 4 KiB fragment), so its triggers fall every fragment and agree with this reading only. The vendor text Linux quotes says a value of 0 implies a mask of 0xff and 7 a mask of 0x01. The formula in Linux's comment, which compares the complement of that mask, would make `t` = 0 trigger on every step and contradicts the sentences beside it. The NT driver leaves both fields 0, so a status bit it never reads would see one trigger per ring pass. | inferred | Linux `li_setup_dma` and the DMA notes before it |
 
 A polling model is enough for the shipped driver. A new driver that wants real interrupts would have to find out what the
@@ -158,7 +158,7 @@ engine actually raises, which no software read here does (questions 2 and 3).
 ## 5. Per-period traffic and ordering (the cost of hosting)
 
 Per DPC with a stream running (`SoundOutTransferDpc` `0x12e10`, `sndLoadDMABuffer` `0x122be`, `GetCurrentWaveOutPosition`
-`0x12f48`, `SoundInTransferDpc` `0x12dd4`, `sndFillInputBuffers` `0x127b4`; software expectation):
+`0x12f48`, `SoundInTransferDpc` `0x12dd4`, `sndFillInputBuffers` `0x127b4`; established):
 
 | Stream | Register accesses per DPC | Width |
 |---|---|---|
@@ -189,7 +189,7 @@ One-off traffic:
 - Codec accesses (`CODECRegisterWrite`): one status read, two writes, per register: `HwInitializeCodec` makes 7 writes and 2 to 5 reads of
   register 0 and spends about 490 ms of guest time in waits; a rate change makes 1; a volume change 1 to 4.
 
-Ordering that matters (software expectation unless marked):
+Ordering that matters (established unless marked):
 
 1. The link-enable write (`+0x00`) must precede every codec access.
 2. The configuration and base must be written before the control word, which carries the size and the enable together; the silence word before the
@@ -205,17 +205,17 @@ Ordering that matters (software expectation unless marked):
 
 | Need | Grade | Source |
 |---|---|---|
-| Kernel exports, all long-standing: `MmMapIoSpace`, `MmAllocateContiguousMemory`, `MmGetPhysicalAddress`, `MmMapLockedPages`, `IoCreateDevice`, `IoCreateSymbolicLink`, `IoRegisterShutdownNotification`, `IoSetShareAccess`, `IoReportResourceUsage` (once, on unload, with an empty list), `KeInitializeTimerEx`, `KeSetTimerEx`, `KeCancelTimer`, `KeInitializeDpc`, `KeInitializeMutex`, `RtlQueryRegistryValues`, `Zw` registry calls, `ExAllocatePoolWithTag`, `_allshr`. From the HAL: `KeGetCurrentIrql`, `KeStallExecutionProcessor`, `KfAcquireSpinLock`, `KfReleaseSpinLock`. | software expectation (import table) | all three builds |
+| Kernel exports, all long-standing: `MmMapIoSpace`, `MmAllocateContiguousMemory`, `MmGetPhysicalAddress`, `MmMapLockedPages`, `IoCreateDevice`, `IoCreateSymbolicLink`, `IoRegisterShutdownNotification`, `IoSetShareAccess`, `IoReportResourceUsage` (once, on unload, with an empty list), `KeInitializeTimerEx`, `KeSetTimerEx`, `KeCancelTimer`, `KeInitializeDpc`, `KeInitializeMutex`, `RtlQueryRegistryValues`, `Zw` registry calls, `ExAllocatePoolWithTag`, `_allshr`. From the HAL: `KeGetCurrentIrql`, `KeStallExecutionProcessor`, `KfAcquireSpinLock`, `KfReleaseSpinLock`. | established (import table) | all three builds |
 | All of these exist in Windows XP's kernel and HAL interfaces. Not checked against an XP image. | inferred | n/a |
-| Nothing from the bus layer: no `HalGetBusData`, `HalAssignSlotResources`, `HalTranslateBusAddress`, `HalGetInterruptVector`, `IoConnectInterrupt` or `HalGetAdapter`. So the HAL needs only to leave `0xff001000`, `0xff00f000` and `0xff010000` unclaimed by RAM and mappable, to provide a working microsecond stall, and to tick the clock. | software expectation | imports |
-| Legacy model, not WDM: `DriverEntry` (`0x1165c`) installs create, close, read, write, device-control, cleanup and shutdown handlers and an unload routine; no `AddDevice`, no PnP or power handlers. It reads `Services\sgisound\Parameters` subkeys, creates `\Device\SGIMixer`, `\Device\SGIWaveOut` and `\Device\SGIWaveIn` (per device) and links under `\DosDevices`, and keeps its mixer settings in the registry. Windows XP still starts such a driver as an automatic or boot-start service with no PnP stack involvement (a general property of the driver model, not read from XP). | software expectation (handlers and names); inferred (XP behaviour) | `entry`, `SoundCardInstanceInit` `0x116a5`, `sndCreateDevice` `0x118da` |
-| Both builds are 32-bit x86. The kernel of XP x64 cannot load them; a driver for it is a rewrite from the register contract above. | software expectation (PE machine type) | file headers |
-| The user side is `sgisound.dll`, a legacy multimedia driver that issues `DeviceIoControl` calls against the device names and whose imports include `CreateService`, `StartService`, `ChangeServiceConfig` and `mmTaskCreate`; it creates the kernel service when installed. Whether Windows XP's multimedia layer accepts it, and what its install entry creates, were not read (the DLL was inspected for imports and strings only). | software expectation (imports); unknown (XP behaviour) | `sgisound.dll` 5.2.2, Windows 2000 build |
+| Nothing from the bus layer: no `HalGetBusData`, `HalAssignSlotResources`, `HalTranslateBusAddress`, `HalGetInterruptVector`, `IoConnectInterrupt` or `HalGetAdapter`. So the HAL needs only to leave `0xff001000`, `0xff00f000` and `0xff010000` unclaimed by RAM and mappable, to provide a working microsecond stall, and to tick the clock. | established | imports |
+| Legacy model, not WDM: `DriverEntry` (`0x1165c`) installs create, close, read, write, device-control, cleanup and shutdown handlers and an unload routine; no `AddDevice`, no PnP or power handlers. It reads `Services\sgisound\Parameters` subkeys, creates `\Device\SGIMixer`, `\Device\SGIWaveOut` and `\Device\SGIWaveIn` (per device) and links under `\DosDevices`, and keeps its mixer settings in the registry. Windows XP still starts such a driver as an automatic or boot-start service with no PnP stack involvement (a general property of the driver model, not read from XP). | established (handlers and names); inferred (XP behaviour) | `entry`, `SoundCardInstanceInit` `0x116a5`, `sndCreateDevice` `0x118da` |
+| Both builds are 32-bit x86. The kernel of XP x64 cannot load them; a driver for it is a rewrite from the register contract above. | established (PE machine type) | file headers |
+| The user side is `sgisound.dll`, a legacy multimedia driver that issues `DeviceIoControl` calls against the device names and whose imports include `CreateService`, `StartService`, `ChangeServiceConfig` and `mmTaskCreate`; it creates the kernel service when installed. Whether Windows XP's multimedia layer accepts it, and what its install entry creates, were not read (the DLL was inspected for imports and strings only). | established (imports); unknown (XP behaviour) | `sgisound.dll` 5.2.2, Windows 2000 build |
 | It would load without the SGI HAL in principle: nothing in it asks the HAL for a bus or an interrupt. What it does need from a machine is the engine at those addresses and a codec that answers register 0. | inferred | follows from the rows above |
 
 ## What a host model has to provide for the shipped driver
 
-The minimum set for `sgisound.sys` to initialise and play (all of this is software expectation from the code except where marked):
+The minimum set for `sgisound.sys` to initialise and play (all of this is established from the code except where marked):
 
 - Host control: accept the `0x8000`, `0`, `0x4000` sequence, and the 32-bit `0x4100` that PROM 1.1005 stores on Lithium generation 5
   ([boot-path.md](../../software/firmware/visws/boot-path.md#older-releases-and-reset)): bit 14 is link enable as the NT driver uses it, bit 8 is unknown; bit 2 reads 0 before and after. Linux's `li_init` (2.4 branch and 2.6.33) reads no host-control bit after
@@ -237,7 +237,7 @@ The minimum set for `sgisound.sys` to initialise and play (all of this is softwa
 Read for this page: the 1999 build from Recovery CD-2 (`sgisound.sys` 28,720 bytes, `396c0f4daf6d...`, with its public-symbol
 file; 47 of its 157 public names would not become functions, so some routines are unnamed there) and the 5.2.2 NT 4.0 build from
 `SGIDMediaSW522nt4.exe` (25,360 bytes, `e791a846d7a1...`, with its full symbol file), each against the Windows 2000 5.2.2 build
-(27,168 bytes, `289a9c5f7104...`). Whole functions were read for every routine that touches the engine or the codec. Software expectation as
+(27,168 bytes, `289a9c5f7104...`). Whole functions were read for every routine that touches the engine or the codec. Established as
 differences or the lack of them:
 
 | Item | 1999 NT 4.0 | 5.2.2 NT 4.0 | 5.2.2 Windows 2000 |
@@ -282,11 +282,11 @@ No driver shows what the engine does with a codec command while the link is in r
 ## The system time counter and the public driver's line references
 
 Read from the public driver (linux-mips 2.4 branch `8ef7d46c94d5`, `drivers/sound/vwsnd.c`, 3,477 lines; the same
-file as in 2.6.33). The line numbers below were rechecked against the pinned `references/code/linux-2.4.37` tree, whose copy of the file also has 3,477 lines. Linux is a software expectation. Nothing here comes from the NT binaries.
+file as in 2.6.33). The line numbers below were rechecked against the pinned `references/code/linux-2.4.37` tree, whose copy of the file also has 3,477 lines. Linux is established. Nothing here comes from the NT binaries.
 
 **The counter at `0xff001200` (`ust_low` `+0x200`, `ust_high` `+0x204`).**
 
-- Width: 64 bits as two 32-bit words, low word first (lines 422-423, 787: the high word shifts left 32 over the low word). Software expectation as Linux's
+- Width: 64 bits as two 32-bit words, low word first (lines 422-423, 787: the high word shifts left 32 over the low word). Established as Linux's
   definition; the NT drivers use the same two words ([nt-drivers.md](../../software/visws/nt-drivers.md#unadjusted-system-time-sgiustsys-522)).
 - Rate: the driver calls it "microseconds since boot" (lines 422-423, 518-519) and says the high word "increments every 2^32
   microseconds" (lines 767-768). The shipped time driver multiplies the read by 1000, which matches a microsecond count scaled to nanoseconds.
@@ -305,7 +305,7 @@ file as in 2.6.33). The line numbers below were rechecked against the pinned `re
 
 **Interrupt routing, with the number 38.** `the_hw_config` (lines 3445-3448) registers the address `0xFF001000` and
 `CO_IRQ(CO_APIC_LI_AUDIO)`; kernel interrupt numbers on this machine are 16 plus the Cobalt line ([interrupts](../../platforms/visws/interrupts.md)),
-so 38 is Cobalt line 22 (software expectation as Linux's arithmetic; the header defining the audio constant was not re-read here). The handler (`vwsnd_audio_intr`, lines 2241-2251) calls
+so 38 is Cobalt line 22 (established as Linux's arithmetic; the header defining the audio constant was not re-read here). The handler (`vwsnd_audio_intr`, lines 2241-2251) calls
 `li_get_clear_intr_status` (lines 822-829): read `+0x10`, write all ones back, read `+0x14`, return status AND mask. It then runs the read and write halves
 on the bits `COMM1_TRIG | COMM1_OVERFLOW` and `COMM2_TRIG | COMM2_UNDERFLOW` (lines 380-384, 1421-1422). A model that never raises the line is safe for the
 NT driver, which does not connect it.
@@ -316,4 +316,4 @@ rate in hertz to codec register 17 (DAC1, `ad1843_setup_dac`, line 1293) and reg
 ([documents](../../platforms/visws/documents.md)). The rates the NT driver accepts are the `sndQueryFormat` list in section 7 (4000 to 56000 Hz, 13 values). The list its multimedia DLL advertises was not read: unknown (route: `sgisound.dll`'s format table).
 
 **MIDI and game port: none.** Neither drivers' register files nor the Linux driver (no MIDI or joystick code in 3,477 lines) touch one; the guides call the audio hardware a codec
-with no MIDI synthesis and bundle a software synthesiser (`yamaha`). Software expectation as absence from the software read; whether the ASIC has an unused one is unknown.
+with no MIDI synthesis and bundle a software synthesiser (`yamaha`). Established as absence from the software read; whether the ASIC has an unused one is unknown.

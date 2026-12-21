@@ -1,7 +1,7 @@
 // @generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 00ceb945e3a6cec540172f47ac62a4a4eb7dbe34d33248604732f7c93a5349e9
+// input sha256 54c2ce7bf7c77c3c6d7a3c10c10574afa41d345eba975b0d9c94a25091660681
 // SGI HPC3 Ethernet DMA channels (Indy)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

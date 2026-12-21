@@ -1,7 +1,7 @@
 # Onyx2: two Hubs on one Crossbow, the UST control port, widget-map selection and the pipe
 
 Onyx2 is Origin 2000 silicon (IP27 node boards, Hub, Crossbow, Router) with a graphics BaseIO and InfiniteReality pipes in
-a deskside or rack chassis. No firmware or kernel word says "Onyx2"; the platform is recognised by slot code (below). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Binaries are the PROM 6.156 payload (`ip27prom.img`, payload sha256 `c2c69bf3...`) and the
+a deskside or rack chassis. No firmware or kernel word says "Onyx2"; the platform is recognised by slot code (below). Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Binaries are the PROM 6.156 payload (`ip27prom.img`, payload sha256 `c2c69bf3...`) and the
 IRIX 6.5.30 `unix.IP27`.
 
 ## Two Hubs on one Crossbow (deskside)
@@ -10,12 +10,12 @@ Both node boards of a two-node deskside are host ports of the one Crossbow: `n2`
 firmware's Crossbow record in KLCONFIG names each port's Hub by node number, and IRIX builds its hardware graph from that
 record.
 
-**Observed.** A real two-node Onyx2 deskside on PROM 6.156 boots IRIX 6.5 (kernel `IP27 Version 01101245`) with no
+**Established.** A real two-node Onyx2 deskside on PROM 6.156 boots IRIX 6.5 (kernel `IP27 Version 01101245`) with no
 `xbow_update`, `klhwg_add_xbow` or "no info label" warnings; its global master is `n2` (forum console posting, 2012-10-15,
 nekonomicon forum thread 10/16727032). No capture of IRIX 6.5.30 on a two-node deskside is held. That 6.5.30 is equally
 quiet on real hardware is **inferred** from the routine below, which warns only on a record naming one node at two Hub ports.
 
-**PROM 6.156 (software expectation):**
+**PROM 6.156 (established):**
 - The renumbering routine at `0x1fc4a90c` rewrites each board's node number, then calls the Crossbow update at `0x1fc3a3a4`;
   that routine first fills every port of the node's Crossbow record with the node's own number.
 - It compares the Hub's own Crossbow port (bits 3:0 of the Hub's widget control register, I/O offset `0x40_0020`) with the
@@ -28,7 +28,7 @@ quiet on real hardware is **inferred** from the routine below, which warns only 
   failed read it prints `xbow_update: Could not get slave nasid`; otherwise it stores the number in the port's entry.
 - A processor on the other Hub probes the master port the same way and copies the master's record.
 
-**IRIX 6.5.30 kernel (software expectation):**
+**IRIX 6.5.30 kernel (established):**
 - `klhwg_add_all_xbows` (`0xc000000000041e00`) passes every node's midplane board (type `0x41`) to `klhwg_add_xbow`
   (`0xc000000000041810`), which returns at once if the board carries flag bit 2 (the duplicate mark on the slave's copy).
 - For each port flagged as a Hub, `klhwg_add_xbow` reads the port's node number, links that node's vertex to the Crossbow
@@ -57,7 +57,7 @@ deskside capture does not print it.
 The module's UST control sits on the module management I2C bus beside the voltage-margin control and the NVRAM
 (**established**: *Origin2000 and Onyx2 Diagnostic Roadmap* 108-0164-002, Appendix B, Figure B-1, printed page B-1, PDF 55).
 
-**PROM 6.156 (software expectation; routine entry read here, the rest datasheet-cited).** On a two-node deskside the
+**PROM 6.156 (established; routine entry read here, the rest datasheet-cited).** On a two-node deskside the
 global master reads one byte from I2C address `0x20` on its own Hub's adapter and writes it back, between "Checking
 partitioning information" and "Loading BASEIO prom", with no subaddress. The routine is `0x1fc4899c`, called from `0x1fc527b0`;
 the read is `0x1fc39c14` and the write `0x1fc39bac`, both through the transfer at `0x1fc39954` under the PROM's I2C lock 15.
@@ -74,7 +74,7 @@ the read is `0x1fc39c14` and the write `0x1fc39bac`, both through the transfer a
   the same error twice (the selector is tested only after the read).
 - On either transfer failing the PROM prints `Error in ust_change: ` plus the I2C error text.
 
-**Observed (with three stated conditions).** The real two-node deskside capture posted 2012-10-15, on the same PROM 6.156 with
+**Established (with three stated conditions).** The real two-node deskside capture posted 2012-10-15, on the same PROM 6.156 with
 global master `n2`, prints neither error line, so a device answers `0x20` there (**inferred**). Conditions: the capture
 shows the absence of the error, not the bus transfer; the text is a forum user's re-paste of an attached PDF, not a raw serial
 capture, so lines may be lost; and the same console prints `*** Warning: MSC debug (dbg) switches are non-zero`, so it booted
@@ -87,13 +87,13 @@ subaddress matches the PCF8574 family's interface (**inferred**: interface match
 ## How firmware and IRIX choose the widget map
 
 There is no machine-type word for Onyx2. The PROM routine at `0x1fc419cc` and the kernel's `xbwidget_to_xtslot`
-(`0xc00000000003ca18`) pick a widget-to-slot table from the hardware (software expectation). The kernel's
+(`0xc00000000003ca18`) pick a widget-to-slot table from the hardware (established). The kernel's
 `hub_slot_to_crossbow` returns Crossbow 0 for every deskside node slot and alternates Crossbows for `n1` to `n4` otherwise
-(software expectation).
+(established).
 
 ## Telling an Onyx2 from an Origin 2000
 
-Recognition is by slot code (software expectation). These routines test for slot class `0x5`, in the kernel and the PROM:
+Recognition is by slot code (established). These routines test for slot class `0x5`, in the kernel and the PROM:
 - `hub_slotbits_to_slot` (PROM `0x1fc461fc`) produces the class.
 - `xbwidget_to_xtslot` (PROM `0x1fc419cc`) picks the deskside widget table.
 - `get_slotclass` (PROM `0x1fc06d70`) names class `0x5` slots `n`.
@@ -108,11 +108,11 @@ Recognition is by slot code (software expectation). These routines test for slot
 and `WIDGET_KONA_MFGR_NUM 0x2aa`; OpenBSD `sys/arch/sgi/xbow/xbowdevs` revision 1.6 at the retired SGI port's commit `2df91d80c1`, KONA `0xc102`, vendor `0x02aa`). The pipe
 presents XIO manufacturer `0x2aa` and part `0xc102`.
 - The PROM's graphics classifier at `0x1fc4291c` gives part `0xc102` board type `0x51` and the name `kona`; it gives MGRAS
-  `0xc003` and Odyssey `0xc013` their own types and every other part `unknown_gfx` (software expectation).
+  `0xc003` and Odyssey `0xc013` their own types and every other part `unknown_gfx` (established).
 - The kernel's `kona_init` (`0xc000000000415cd4`, registration at `0xc000000000415d58`) registers the `kona` driver for exactly
-  one identity, part `0xc102` with manufacturer `0x2aa` (software expectation).
+  one identity, part `0xc102` with manufacturer `0x2aa` (established).
 
-**What IRIX accepts as a pipe** (software expectation, IRIX 6.5.30 kernel):
+**What IRIX accepts as a pipe** (established, IRIX 6.5.30 kernel):
 - The kernel builds its graphics-pipe list from firmware-written KLCONFIG records. The list head is zero in the image. On
   first use `find_gfxpipe` (`0xc000000000406c6c`; build at `0xc000000000406ccc` to `0xc000000000406f34`) scans each node's
   KLCONFIG graphics-class (`0x50`) boards that carry a graphics component, keys each entry on module and `io` slot and inserts

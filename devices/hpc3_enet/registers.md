@@ -1,16 +1,16 @@
 <!-- generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 00ceb945e3a6cec540172f47ac62a4a4eb7dbe34d33248604732f7c93a5349e9 -->
+<!-- input sha256 54c2ce7bf7c77c3c6d7a3c10c10574afa41d345eba975b0d9c94a25091660681 -->
 
 # SGI HPC3 Ethernet DMA channels (Indy)
 
-The receive and transmit DMA channels of the HPC3 peripheral controller, which move frames between main memory and the SEEQ Ethernet controller, with the layouts of the descriptor words they read and write. Offsets are from the start of the HPC3 register window; the HPC3 of the Indy sits at physical 1fb80000. Grades say how each item was derived: established means stated by the HPC3 specification (the Source column); an item whose only source is a driver or the shipped IRIX driver is a software expectation and is graded inferred; inferred means a reasoned reading, with the reasoning in devices/hpc3_enet/README.md. Registers the specification does not list are marked as such.
+The receive and transmit DMA channels of the HPC3 peripheral controller, which move frames between main memory and the SEEQ Ethernet controller, with the layouts of the descriptor words they read and write. Offsets are from the start of the HPC3 register window; the HPC3 of the Indy sits at physical 1fb80000. Grades say how each item was derived: established means stated by the HPC3 specification (the Source column); an item whose only source is a driver or the shipped IRIX driver is established and is graded inferred; inferred means a reasoned reading, with the reasoning in devices/hpc3_enet/README.md. Registers the specification does not list are marked as such.
 
 Unit `hpc3_enet`, macro prefix `HPC3_ENET`.
 Default source: HPC3 Chip Specification, revision 1.4, 22 January 1993.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

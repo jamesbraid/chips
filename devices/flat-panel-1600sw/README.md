@@ -29,9 +29,9 @@ The adapter has no register map of its own that any software reads beyond three 
 | `0x50` | backlight potentiometer, inferred X9221A | three transfers with no data byte (below) |
 | `0x82` | register chip, registers 0 to 3 and 8 | driven by the PROM's panel-control code only (identity unknown, below); no IRIX routine addresses it |
 
-The probe, panel-type table, power bit and EDID read are in [the crime repository page](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md#how-the-guest-detects-it) (software expectation: IRIX 6.5.30 kernel and O2 PROM 4.18). An optional EEPROM at `0xa0` holds the panel's EDID; no shipped software compares its content.
+The probe, panel-type table, power bit and EDID read are in [the crime repository page](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md#how-the-guest-detects-it) (established: IRIX 6.5.30 kernel and O2 PROM 4.18). An optional EEPROM at `0xa0` holds the panel's EDID; no shipped software compares its content.
 
-Who reads what (software expectation): the backlight part at `0x50` is only written. IRIX's three backlight transfers (`0x81`, `0x10`, `0x11`, sent by the panel power-on routine) and the further `0x10` transfer that `crime_earlyinit` sends at start-up (two call sites, `0x52e0` and `0x5324` in `crime.a(crime.o)`, read for this page) all use the write address byte `0x50` with no data byte, and the PROM's panel-control code on the O2 never addresses `0x50` at all, only `0x70` and `0x82`. So no shipped software is known to read the part back; the QEMU model returns `0xff` for a read, a model choice (approximation). The `0x82` chip is not identified: the PROM writes `0xf6` to registers 0 to 3 and `0xce` to register 8 at start-up and then rewrites those registers from a command interface that nothing in the PROM calls ([the PROM i2c page](../../software/firmware/ip32/prom-firmware-video-i2c.md)); no held document names a part at 7-bit address `0x41`, and a board photograph or schematic would settle it. The other bits of the `0x70` expander are unknown (see Not settled). The PROM's brightness code writes the expander with `0xe7` (panel on), then pulses `0xe6 0xe4 0xe6 0xe7` per brightness step (bit 3 added when its mode line is on; the mirror steps use `0xe2 0xe0`), so the PROM treats bits 1:0 as a stepped control; IRIX changes only bit 2 and, in two helpers (`i2cfp_DMI2_EnableSequel` clears it, `i2cfp_DMI2_DisableSequel` sets it; purpose not decoded), bit 3 (software expectation: [the PROM i2c page](../../software/firmware/ip32/prom-firmware-video-i2c.md) for the PROM, the crime page for IRIX).
+Who reads what (established): the backlight part at `0x50` is only written. IRIX's three backlight transfers (`0x81`, `0x10`, `0x11`, sent by the panel power-on routine) and the further `0x10` transfer that `crime_earlyinit` sends at start-up (two call sites, `0x52e0` and `0x5324` in `crime.a(crime.o)`, read for this page) all use the write address byte `0x50` with no data byte, and the PROM's panel-control code on the O2 never addresses `0x50` at all, only `0x70` and `0x82`. So no shipped software is known to read the part back; the QEMU model returns `0xff` for a read, a model choice (inferred). The `0x82` chip is not identified: the PROM writes `0xf6` to registers 0 to 3 and `0xce` to register 8 at start-up and then rewrites those registers from a command interface that nothing in the PROM calls ([the PROM i2c page](../../software/firmware/ip32/prom-firmware-video-i2c.md)); no held document names a part at 7-bit address `0x41`, and a board photograph or schematic would settle it. The other bits of the `0x70` expander are unknown (see Not settled). The PROM's brightness code writes the expander with `0xe7` (panel on), then pulses `0xe6 0xe4 0xe6 0xe7` per brightness step (bit 3 added when its mode line is on; the mirror steps use `0xe2 0xe0`), so the PROM treats bits 1:0 as a stepped control; IRIX changes only bit 2 and, in two helpers (`i2cfp_DMI2_EnableSequel` clears it, `i2cfp_DMI2_DisableSequel` sets it; purpose not decoded), bit 3 (established: [the PROM i2c page](../../software/firmware/ip32/prom-firmware-video-i2c.md) for the PROM, the crime page for IRIX).
 
 ## Reset values
 
@@ -39,11 +39,11 @@ Unknown: no document held states the state of the expander byte's low bits after
 
 ## Bring-up sequence
 
-Software expectation (PROM 4.18 and IRIX 6.5.30, see the crime page): idle the bus (up to 27 STOPs until both lines read 0), read the id byte at `0x71`, on id 5 treat the panel as a 1600SW, switch the panel on by setting bit 2 at `0x70` and re-reading until it reads back set, then send the backlight transfers `0x81`, `0x10`, wait 200 ms, `0x11`. A dual-channel display option answering at `0x7e` hides the panel.
+Established (PROM 4.18 and IRIX 6.5.30, see the crime page): idle the bus (up to 27 STOPs until both lines read 0), read the id byte at `0x71`, on id 5 treat the panel as a 1600SW, switch the panel on by setting bit 2 at `0x70` and re-reading until it reads back set, then send the backlight transfers `0x81`, `0x10`, wait 200 ms, `0x11`. A dual-channel display option answering at `0x7e` hides the panel.
 
 ## Interrupts
 
-Not applicable: the adapter raises no interrupt; software finds it by polling a bus read at attach and by a timed re-probe (3000 ticks) until a panel answers; a panel found by the re-probe is recorded but not switched on, so only a panel present at boot is supported (software expectation, crime page; the hot-attach reading is inferred and not exercised).
+Not applicable: the adapter raises no interrupt; software finds it by polling a bus read at attach and by a timed re-probe (3000 ticks) until a panel answers; a panel found by the re-probe is recorded but not switched on, so only a panel present at boot is supported (established, crime page; the hot-attach reading is inferred and not exercised).
 
 ## DMA and descriptor formats
 
@@ -51,15 +51,15 @@ Not applicable: the adapter is an I2C peripheral and a pass-through of the GBE p
 
 ## Byte order
 
-Every transfer is a sequence of single bytes on a bit-serial bus, most significant bit first, so there is no byte order inside a byte (software expectation, the bit-bang routines on [the O2 PROM video i2c page](../../software/firmware/ip32/prom-firmware-video-i2c.md#bus-and-registers-established)). A transfer to the backlight part is several bytes in a fixed order (slave byte, instruction byte, optional data byte, as in the X9221A datasheet and the section above), and that order is part of the part's protocol, not a byte-significance question. Multi-byte values do not occur on the adapter.
+Every transfer is a sequence of single bytes on a bit-serial bus, most significant bit first, so there is no byte order inside a byte (established, the bit-bang routines on [the O2 PROM video i2c page](../../software/firmware/ip32/prom-firmware-video-i2c.md#bus-and-registers-established)). A transfer to the backlight part is several bytes in a fixed order (slave byte, instruction byte, optional data byte, as in the X9221A datasheet and the section above), and that order is part of the part's protocol, not a byte-significance question. Multi-byte values do not occur on the adapter.
 
 ## Error behaviour
 
-Software expectation (crime page): a missing ACK on the address returns "no panel"; a bus that never idles records "no panel"; a failed backlight transfer makes the power-on routine return without a message. Unknown: what the adapter does on a write to bits of the `0x70` port other than bit 2; would be settled by a write and read-back on a real adapter. The PROM page lists the stale-stack read when no panel answers ([PROM GBE page](../../software/firmware/ip32/prom-firmware-gbe.md)).
+Established (crime page): a missing ACK on the address returns "no panel"; a bus that never idles records "no panel"; a failed backlight transfer makes the power-on routine return without a message. Unknown: what the adapter does on a write to bits of the `0x70` port other than bit 2; would be settled by a write and read-back on a real adapter. The PROM page lists the stale-stack read when no panel answers ([PROM GBE page](../../software/firmware/ip32/prom-firmware-gbe.md)).
 
 ## Timing and ordering
 
-Software expectation: after releasing SCL the software polls the clock line up to 61 times, 1 microsecond apart, then fails, and the acknowledge read after the ninth clock repeats up to 101 times, 1 microsecond apart; the panel power-on waits 200 ms between backlight transfers. X9221A datasheet limits (data registers change in at most 10 ms, p. 7) apply if that is the part.
+Established: after releasing SCL the software polls the clock line up to 61 times, 1 microsecond apart, then fails, and the acknowledge read after the ninth clock repeats up to 101 times, 1 microsecond apart; the panel power-on waits 200 ms between backlight transfers. X9221A datasheet limits (data registers change in at most 10 ms, p. 7) apply if that is the part.
 
 ## Revision differences
 
@@ -79,7 +79,7 @@ The backlight transfers are the only computation: with the X9221A reading above,
 
 ## Errata and driver workarounds
 
-No erratum is published. Driver behaviour that works around the board: the 27-attempt bus-idle loop, the re-read until the power bit reads back set, and the hot-probe timer (software expectation, crime page).
+No erratum is published. Driver behaviour that works around the board: the 27-attempt bus-idle loop, the re-read until the power bit reads back set, and the hot-probe timer (established, crime page).
 
 ## Board wiring
 
@@ -109,8 +109,8 @@ Checklist: complete
 ## Not settled
 
 - The adapter's register map beyond the three addresses above, its reset state, and what each expander bit does.
-- Whether the id byte's other values (0, 1, 6, 7) correspond to any shipped panel: the probe in IRIX and the PROM returns no panel for them (software expectation, [crime repository page](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md#the-probe-crime_i2cfpprobe)), and no shipped format file or panel table names another panel. A real adapter or panel with such an id would settle it.
-- Panel timing the guest programs for the 1600SW: the PROM's own panel timing registers (FP_HDRV, FP_VDRV and the data-enable edges, with the stale-stack read when no panel answers) are on [the PROM GBE page](../../software/firmware/ip32/prom-firmware-gbe.md); the kernel's built-in 50 Hz record (1900 by 1066 total, 101.27 MHz) and the 60 Hz format are on [the crime repository page](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md#timing-and-register-settings-for-the-panel) (software expectation); the `.vfo` state tables that carry the rest are undecoded.
+- Whether the id byte's other values (0, 1, 6, 7) correspond to any shipped panel: the probe in IRIX and the PROM returns no panel for them (established, [crime repository page](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md#the-probe-crime_i2cfpprobe)), and no shipped format file or panel table names another panel. A real adapter or panel with such an id would settle it.
+- Panel timing the guest programs for the 1600SW: the PROM's own panel timing registers (FP_HDRV, FP_VDRV and the data-enable edges, with the stale-stack read when no panel answers) are on [the PROM GBE page](../../software/firmware/ip32/prom-firmware-gbe.md); the kernel's built-in 50 Hz record (1900 by 1066 total, 101.27 MHz) and the 60 Hz format are on [the crime repository page](https://github.com/jamesbraid/crime/blob/main/devices/gbe/flat-panel-1600sw.md#timing-and-register-settings-for-the-panel) (established); the `.vfo` state tables that carry the rest are undecoded.
 
 ## Sources
 

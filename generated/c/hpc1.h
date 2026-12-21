@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e987c2dea994751e52050236f3fefdf4d5975961577b48edaefcdf4fc810bc34 */
+/* input sha256 1beb20faf2a55d5924ca0bb8f3d9870b46463eb4e196b90be2a5ae4bd987ebee */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H
@@ -42,8 +42,7 @@
  * posted descriptor here, with bits 31:29 clear, before it starts the channel.
  * NetBSD and the PROM read it back after a stop as the descriptor after the
  * last one sent (the end-of-chain descriptor's next pointer) and restart there;
- * shipped code does not read it. Software expectation; the hardware rule is
- * inferred.
+ * shipped code does not read it. Established; the hardware rule is inferred.
  */
 /* enet_xmit_next_desc: rw32, space hpc1, reset unknown; shipped code; NetBSD
  * register header */
@@ -85,7 +84,7 @@
  * frame being sent. Written with the first posted descriptor at a restart. The
  * shipped code uses it as a reclaim bound while the channel runs; PROM 4.0.5D
  * frees every descriptor before it (and, when idle, the one at it), so it has
- * to advance as each frame starts. Software expectation.
+ * to advance as each frame starts. Established.
  */
 /* enet_xmit_cur_first_desc: rw32, space hpc1, reset unknown; shipped code;
  * NetBSD register header */
@@ -95,7 +94,7 @@
  * Previous first transmit buffer descriptor pointer: the first descriptor of
  * the frame before the one in progress. The shipped code reads it as a second
  * reclaim bound while the channel runs (it never writes it); the PROM does not
- * use it. Software expectation.
+ * use it. Established.
  */
 /* enet_xmit_prev_first_desc: rw32, space hpc1, reset unknown; shipped code;
  * NetBSD register header */
@@ -354,8 +353,8 @@
 /*
  * Named parallel DMA configuration by the NetBSD header. The IRIX stop routine
  * reads this word as the FIFO data word to copy out the last one to three bytes
- * of a port-to-memory transfer (software expectation); what else it holds, and
- * its reset value, are unknown.
+ * of a port-to-memory transfer (established); what else it holds, and its reset
+ * value, are unknown.
  */
 /* par_dmacfg: rw32, space hpc1, reset unknown; NetBSD register header; IRIX
  * parallel-port driver stop routine */

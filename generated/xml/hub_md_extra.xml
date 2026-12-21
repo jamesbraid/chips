@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4b4b507619bdf082045cdc767ef8ff5760e952279f8a5aab7fdc0085d86c637e -->
+<!-- input sha256 838aad01b3c08f7f95a918fb1e51053ba72217ac54911d242085182fdd077149 -->
 <genxml unit="hub_md_extra" prefix="HUB" title="Hub memory and directory register layouts and constants outside the census" from="public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants)">
   <enum name="md_bank_size">
     <value name="size_empty" value="0" grade="established"/>
@@ -130,7 +130,7 @@
     <field name="rq_size" start="0" size="5" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MD_MOQ_SIZE fields (MMS_*)"/>
   </struct>
   <struct name="MD_MLAN_CTL" size="8" grade="established" from="census: 6 sites, 1 routines" register="yes" offset="0x2000a8" access="rw" reset="0x18b100002">
-    <doc>Layout of the one-wire (Microlan) control register. The reset value is the IRIX table's and is software expectation at most: whether the completion bit resets set is unsettled (the public header's reset constant clears it and sets both phase fields to 0x31, with no consumer; the Bridge spec's equivalent bit also points to clear), so the reset is graded inferred.</doc>
+    <doc>Layout of the one-wire (Microlan) control register. The reset value is the IRIX table's and is established at most: whether the completion bit resets set is unsettled (the public header's reset constant clears it and sets both phase fields to 0x31, with no consumer; the Bridge spec's equivalent bit also points to clear), so the reset is graded inferred.</doc>
     <field name="phi1" start="27" size="7" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)"/>
     <field name="phi0" start="20" size="7" type="uint" grade="inferred" from="public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)"/>
     <field name="pulse" start="10" size="10" type="uint" grade="established" from="public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)"/>

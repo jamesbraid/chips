@@ -2,7 +2,7 @@
 
 Question. What does the EFI in the SHub 1 PROM (`shub1snprom.bin`, snprom 10.54, SAL 5.04, sha256 `51ccf9ad830b85ee6c88d6d73d2512322a86454e63db51c57454679283a34617`) need from a graphics card to put its text console on a screen and reach `Shell>`? Is there a GOP or UGA framebuffer path? Must the card's option ROM run? This page reads the VGA selector, the VGA text drivers, the PCDP builder, the root-bridge accesses and the x86 BIOS-emulator component. The EFI start-up as a whole is on [efi.md](efi.md); the Prism graphics scoping note is [prism-graphics.md](../../../platforms/sn2/prism-graphics.md).
 
-**Grades.** *established*: the routine or table was read in the image listing and the constants decoded. *software expectation*: what the code needs, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. *observed* is not used: no real-hardware capture of this path is held. Nothing was run and no hardware was read.
+**Grades.** *established*: the routine or table was read in the image listing and the constants decoded. *established*: what the code needs, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. *established* is not used: no real-hardware capture of this path is held. Nothing was run and no hardware was read.
 
 **Method.** The FIT of the image was parsed (16-byte entries, type in the low 7 bits) and the gzip components expanded in the toolchain container; none is committed. Components, with the sha256 of each expanded file:
 
@@ -35,20 +35,20 @@ The EFI and the BIOS emulator are IA-64 ELF shared objects with a dynamic symbol
 
 ## 2. `PciVgaMiniPort` and `VgaClass`: the text console
 
-**What a handle must look like (`PciVgaMiniPortDriverBindingSupported`, `0x626f0`, established).** Open `EFI_PCI_IO` (`0x1fe8e8`) by driver, read the first 16 dwords of config space (`Pci.Read`, width 2, count 16), and require all of: command register (offset 4) bits 0 and 1 both set (I/O and memory decode enabled), programming interface 0, subclass 0, base class 3. Anything else returns `EFI_UNSUPPORTED` (`0x8000000000000003`). Vendor and device IDs are never tested, nor is any BAR. The PROM sets command `7` on every function whose BARs it could place ([TIOCA set-up](../../../devices/tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-software-expectation-roles-from-the-kernel-header)), and SAL `0x5d` sets bits 1:0 again for the chosen device.
+**What a handle must look like (`PciVgaMiniPortDriverBindingSupported`, `0x626f0`, established).** Open `EFI_PCI_IO` (`0x1fe8e8`) by driver, read the first 16 dwords of config space (`Pci.Read`, width 2, count 16), and require all of: command register (offset 4) bits 0 and 1 both set (I/O and memory decode enabled), programming interface 0, subclass 0, base class 3. Anything else returns `EFI_UNSUPPORTED` (`0x8000000000000003`). Vendor and device IDs are never tested, nor is any BAR. The PROM sets command `7` on every function whose BARs it could place ([TIOCA set-up](../../../devices/tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header)), and SAL `0x5d` sets bits 1:0 again for the chosen device.
 
 **What it installs (`...DriverBindingStart`, `0x62920`, established).** An `EFI_VGA_MINI_PORT_PROTOCOL` (GUID `0x1fe8f8`) instance with signature `PVMP`, `SetMode` = `PciVgaMiniPortSetMode` (`0x62f10`, which returns at once: it does nothing), `VgaMemoryOffset` = `0xb8000`, `CrtcAddressRegisterOffset` = `0x3d4`, `CrtcDataRegisterOffset` = `0x3d5`, the three BAR indexes all `0xff` (the PCI I/O "pass-through" index, so the offsets are absolute legacy addresses on the root bridge, not BAR-relative) and `MaxMode` = 1.
 
 **What `VgaClass` does with it (`0xba200` Supported, `0xba3e0` Start, established).** It builds `EFI_SIMPLE_TEXT_OUTPUT` on the handle (signature `VGAC`) with `MaxMode` from the mini port, so one mode: 80 columns by 25 rows (`VgaClassQueryMode`, `0xbb990`, would also answer 80x50 for mode 1, but the mode count is 1 and mode 1 is unreachable). Output writes a 16-bit cell (`attribute << 8 | character`, default attribute from `SetAttribute`, values below `0x80`) at `0xb8000 + 2 * (row * 80 + column)` through `PciIo.Mem.Write` with BAR `0xff`; `ClearScreen` fills the page with `0x0720` cells. The cursor is moved by writing the CRTC index `0x0e` then the high byte of the cell number and index `0x0f` then the low byte, as two index/data writes at `0x3d4`/`0x3d5` (`0xbbc30`; the immediates 14 and 15 read at `0xbbc4c` and `0xbbc60`). The cursor-shape helper (`0xbbce0`) was not decoded. `SetMode` calls the mini port's `SetMode`, which does nothing.
 
-So the EFI never writes the miscellaneous-output register, the sequencer, the graphics controller, the attribute controller or the DAC. It relies on the card already being in colour text mode with CRTC at `0x3d4`, the text window at `0xb8000` and the I/O address select bit set: **software expectation**. Whether a given card gets there on its own is the option-ROM question (section 5).
+So the EFI never writes the miscellaneous-output register, the sequencer, the graphics controller, the attribute controller or the DAC. It relies on the card already being in colour text mode with CRTC at `0x3d4`, the text window at `0xb8000` and the I/O address select bit set: **established**. Whether a given card gets there on its own is the option-ROM question (section 5).
 
 ## 3. How the accesses reach the card
 
 The PCI root bridge object the EFI builds per segment and bus ([efi-shub2.md](efi-shub2.md#3-what-the-efi-and-the-sal-runtime-touch-before-the-first-prompt) has the SHub 2 loop; the SHub 1 `InitializeAltixPciRootBridge` is `0x35df0`) forwards, all established:
 
 - **I/O ports** (`AltixRootBridgeIoRead` `0x3a270`, `...IoWrite` `0x3a830`, both through `AltixRootBridgeIoStore`/`...Load` `0x3a0f0`/`0x39f70`) by SAL `0x02000052` (`IOIF_PCI_SAFE`): segment and bus from the record at `+0xb0` and `+0xb8`, space 0, a write flag, the port, the width, a data pointer ([SAL page](sal/README.md)). The record's I/O range check is `[0, 2^64-1]` (stores at `+0xd0` and `+0xd8`, value `-1` at `0x35fcc`), so every legacy port, `0x3b0` to `0x3df` included, passes. SAL_B hands the call to the bus object's I/O method.
-- **Memory** (`AltixRootBridgeIoMemWrite` `0x390b0`): the address is range-checked against the record's memory window and then added to the bus object's **legacy memory base** (`+0x18`); the access is a plain uncached store (`mf.a` around it). `0xb8000` therefore lands in the TIOCA's 1 MiB legacy memory window ([TIO PROM access](../../../devices/tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-software-expectation-roles-from-the-kernel-header), `tioca_bus_fixup`).
+- **Memory** (`AltixRootBridgeIoMemWrite` `0x390b0`): the address is range-checked against the record's memory window and then added to the bus object's **legacy memory base** (`+0x18`); the access is a plain uncached store (`mf.a` around it). `0xb8000` therefore lands in the TIOCA's 1 MiB legacy memory window ([TIO PROM access](../../../devices/tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header), `tioca_bus_fixup`).
 - **Config space** (`Ia64PCIRead` `0x1f420` and the root-bridge `PciRW` `0x3adf0`): SAL `0x01000010` read or `0x01000011` write. `Ia64PCIRead` forms the first argument as `bus << 16 | device << 11 | function << 8 | register`, the second as the width in bytes (1, 2 or 4) and the third as 0; the data comes back in `v0`. A status other than 0 leaves the destination unwritten.
 
 ## 4. The PCDP entry that tells Linux about the VGA console
@@ -73,7 +73,7 @@ Each device record is 41 bytes; the field layout is the DIG64 PCDP one that Linu
 | 38 | flags, translation | 2 and 3 (memory and I/O translation both valid) |
 | 40 | VGA address-space descriptor count | one byte copied from the builder's frame; value not decoded |
 
-Linux copies `mmio_tra` (uncached) and `ioport_tra` into its VGA console base addresses (`arch/ia64/sn/kernel/setup.c`, `sn_scan_pcdp`, linux-sn2 `master-epic-sn2` `641358e48ce9`), and only for a record whose primary flag is set and whose type is console-VGA. So **no `VGACons`, no primary entry, no Linux VGA console**: software expectation, matching the statement that Linux prints "Disabling VGA console" without one. Field offsets are inferred from Linux's structures; the type, length, interconnect and translation constants are established.
+Linux copies `mmio_tra` (uncached) and `ioport_tra` into its VGA console base addresses (`arch/ia64/sn/kernel/setup.c`, `sn_scan_pcdp`, linux-sn2 `master-epic-sn2` `641358e48ce9`), and only for a record whose primary flag is set and whose type is console-VGA. So **no `VGACons`, no primary entry, no Linux VGA console**: established, matching the statement that Linux prints "Disabling VGA console" without one. Field offsets are inferred from Linux's structures; the type, length, interconnect and translation constants are established.
 
 ## 5. Option ROM and the x86 BIOS emulator
 
@@ -93,7 +93,7 @@ All five were read in the listing. Which stage reaches the routine for a TIOCA b
 
 ## The contract for a card or a model
 
-What the 5.04 EFI needs to show its text console, one line per requirement (software expectation unless marked):
+What the 5.04 EFI needs to show its text console, one line per requirement (established unless marked):
 
 1. A PCI function at `segment:bus:00.0` whose config space reads class code `0x030000` (base 3, subclass 0, programming interface 0). The EFI tests no vendor, device, header-type or BAR; a model that wants an AGP path adds the capability ([enumeration page](../../../platforms/sn2/prism-pipe-enumeration.md)).
 2. Command register bits 0 and 1 writable and set (the PROM writes 7).

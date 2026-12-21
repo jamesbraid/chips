@@ -10,7 +10,7 @@ The block is not described by the Linux Visual Workstation code. Everything here
 Unit `cobalt_mc`, macro prefix `COBALT_MC`.
 Default source: SGI NT 4.0 HAL halborg.dll 1.3 (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see devices/cobalt/README.md.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

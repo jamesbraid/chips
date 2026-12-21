@@ -2,7 +2,7 @@
 
 The two Prism boards are inferred to carry an R350 (FireGL X2PRO-256, `1002:4e4b`) and an R420 (FireGL X3-256, `1002:4a4d`) ([pipe page](prism-pipe-enumeration.md#3-ids)). This page lists what public Linux `radeon` and Mesa's `r300` driver need differently for the second, checked against the sources rather than taken from the existing delta page, and adds the Mesa-side differences that page does not list.
 
-**Grades.** *established*: read in the public file named. *software expectation*: what the driver needs, never a silicon fact (a public driver says what software expects, not what the chip does). *inferred*: reasoned, reason given. *unknown*: not settled. *observed* is not used: no capture is held. Sources: [voyager](https://github.com/jamesbraid/voyager) `devices/display/r350-r420-delta.md` at `ddfc4bd` (read, then each of its claims re-checked below); Linux `db2ddb871435` (`drivers/gpu/drm/radeon/r420.c`, `r300.c`, `r100.c`, `radeon_agp.c`, `radeon_asic.c`, `radeon_reg.h`, `r500_reg.h`, `r300_reg.h`, `r420d.h`, `include/drm/drm_pciids.h`); Mesa `9ce7a2ef35a` (`src/gallium/drivers/r300/r300_chipset.c`, `r300_chipset.h`, `r300_context.c`, `r300_screen.c`, `r300_emit.c`, `r300_texture_desc.c`); the held T2 Prism ISO's firmware files (hashes in [the scoping note](prism-graphics.md#2-what-the-prom-efi-and-linux-touch)). Nothing was run.
+**Grades.** *established*: read in the public file named. *established*: what the driver needs, never a silicon fact (a public driver says what software expects, not what the chip does). *inferred*: reasoned, reason given. *unknown*: not settled. *established* is not used: no capture is held. Sources: [voyager](https://github.com/jamesbraid/voyager) `devices/display/r350-r420-delta.md` at `ddfc4bd` (read, then each of its claims re-checked below); Linux `db2ddb871435` (`drivers/gpu/drm/radeon/r420.c`, `r300.c`, `r100.c`, `radeon_agp.c`, `radeon_asic.c`, `radeon_reg.h`, `r500_reg.h`, `r300_reg.h`, `r420d.h`, `include/drm/drm_pciids.h`); Mesa `9ce7a2ef35a` (`src/gallium/drivers/r300/r300_chipset.c`, `r300_chipset.h`, `r300_context.c`, `r300_screen.c`, `r300_emit.c`, `r300_texture_desc.c`); the held T2 Prism ISO's firmware files (hashes in [the scoping note](prism-graphics.md#2-what-the-prom-efi-and-linux-touch)). Nothing was run.
 
 ## Re-check of the delta page
 
@@ -26,7 +26,7 @@ Linux loads `radeon/R300_cp.bin` for R300 and R350 and `radeon/R420_cp.bin` for 
 
 ## 3. Register deltas Linux needs (R420 over R300, R350 being R300 as far as Linux is concerned)
 
-All established in the files above, software expectation as to meaning.
+All established in the files above, established as to meaning.
 
 - **Pipes**: section 1; `GA_ENHANCE` gets bits 2 and 3 (Linux's comment: a workaround for a deadlock; their meaning is unknown, a model can store them).
 - **Memory controller**: an index/data pair at `0x1f8`/`0x1fc` installed as the MC accessors for R420 and later; the registers behind it are not named for R420 (unknown). `MC_FB_LOCATION`, `MC_AGP_LOCATION` and `AGP_BASE` go through the same `r300_mc_program` as R300; the memory-width probe in `r300_mc_init` is shared.
@@ -49,7 +49,7 @@ Mesa orders the families R300, R350, RV350, RV370, RV380, R420, ... (`amd_family
 | texture macro-tile switch | `family >= CHIP_R350` rule (`rv350_mode`) in both | same | `r300_texture_desc.c:225, 479` |
 | Hi-Z and Z-mask RAM sizes, cmask | `R300_HIZ_LIMIT`, `PIPE_ZMASK_SIZE`, cmask | same | `r300_chipset.c:46-53, 81-88` |
 
-The voyager page says Z compression is 4x4 for R300 and R350 and 8x8 "starts at RV350" and lists the R400 shader and 3Dc differences; it does not list the hyper-Z, discard-threshold and invariant-state differences, which an R300-based model's register blocks must accept for an R420 guest (software expectation).
+The voyager page says Z compression is 4x4 for R300 and R350 and 8x8 "starts at RV350" and lists the R400 shader and 3Dc differences; it does not list the hyper-Z, discard-threshold and invariant-state differences, which an R300-based model's register blocks must accept for an R420 guest (established).
 
 ## 5. What a model for each board must provide
 

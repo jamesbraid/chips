@@ -42,10 +42,9 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 
 - IRIX sets the FIFO-enable bit of the FIFO control register and reads the interrupt-identification, line-status and
   modem-status registers once to clear stale causes; the PROM console is polled and writes IER 0, MCR 3 and FCR 7
-  (software expectation, [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
+  (established, [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
 - The baud clock is set through the prescaler in the scratch position while DLAB is set: the PROM stores `0x18`
-  (divide by 12 of 22 MHz), and IRIX picks the prescaler 6 to 29 that gives the smallest baud error (software
-  expectation, see the same section).
+  (divide by 12 of 22 MHz), and IRIX picks the prescaler 6 to 29 that gives the smallest baud error (established, see the same section).
 
 ## Interrupts
 
@@ -92,7 +91,7 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 ## Software expectations
 
 - IRIX attaches ports 1 and 2 at CRIME vector 4 with the DMA-aware driver, using three masks per port; Linux uses a
-  PIO 8250 driver with level interrupts; the PROM console polls (software expectation, [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
+  PIO 8250 driver with level interrupts; the PROM console polls (established, [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
 
 ## Algorithms
 
@@ -118,13 +117,13 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 - Worked case: prescaler register `0x18` (divide by 12) gives 1.8333 MHz, so divisor 12 gives 9548 baud, 0.5 per cent
   below 9600 (arithmetic from the formulas above).
 - What drivers do: the PROM stores `0x18`; IRIX tries prescalers 6 to 29 and keeps the one with the smallest baud
-  error; Linux assumes 1.8432 MHz and never writes the prescaler (software expectation, see the MACE page).
+  error; Linux assumes 1.8432 MHz and never writes the prescaler (established, see the MACE page).
 - Both are the TI part's arithmetic; MACE adds no computation to the port.
 
 ## Errata and driver workarounds
 
 - The one workaround is the OUT2 gating question above: a driver that wants interrupts should set MCR bit 3, as Linux
-  does (software expectation).
+  does (established).
 - Linux never writes the prescaler and so depends on the PROM's value; a driver that sets it must use 22 MHz (see the
   MACE page).
 

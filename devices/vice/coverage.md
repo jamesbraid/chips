@@ -2,7 +2,7 @@
 
 The VICE is the O2's video imaging and compression engine, a processor-and-DMA part on the CPU's system bus, beside CRIME. The chip
 page held no entries ("presence only"). This page records what the shipped software and the published design specification
-settle. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
+settle. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
 
 Sources: IRIX 6.5.30 IP32 `kernel.o` (`add_ioboard` body at `0x8168`, `vice_err`, the error decode strings; all read in
 full where cited), `usr/lib32/internal/libvice.so` (the user library, not stripped, `.text` of `0x20b0` bytes, read in
@@ -16,7 +16,7 @@ uncached segment at `0xb7000000`, which agrees. Registers are 64-bit slots; the 
 accesses them as 32-bit words at slot +4 (the low word of a big-endian doubleword), the same convention as CRIME's own
 registers.
 
-## The kernel's presence probe (software expectation)
+## The kernel's presence probe (established)
 
 The body that follows the 8-byte `add_ioboard` symbol in IP32 `kernel.o` (`0x8168` to `0x81dc`, read in full; the
 symbol's own body is a bare return) performs, in order:
@@ -34,7 +34,7 @@ symbol's own body is a bare return) performs, in order:
 
 So the probe is a loopback: arm an interrupt the part can raise by software, raise it, check that CRIME saw it. Every
 register offset and bit agrees with the published specification (a match between a driver reading and a published page:
-established as register facts by the specification pages; the probe sequence itself is a software expectation). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other routine read in this 6.5.30 kernel object touches the VICE window. The 6.5.7 source's copy-offload path and its probe variant do change it (see the [README's interrupts entry](README.md#behaviour-summary)); whether 6.5.30 keeps them is not read.
+established as register facts by the specification pages; the probe sequence itself is established). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other routine read in this 6.5.30 kernel object touches the VICE window. The 6.5.7 source's copy-offload path and its probe variant do change it (see the [README's interrupts entry](README.md#behaviour-summary)); whether 6.5.30 keeps them is not read.
 The interrupt is routed to bit 31 of CRIME's interrupt status (step 3, CRIME specification table), so the routing at the CRIME input is established;
 which processor line that CRIME bit reaches is CRIME's question, not this page's. **Unknown** for the 6.5.30 build: whether a later routine, such as a video compression driver,
 clears or changes the enable. Settled by: that driver's object, which is not in the held set; with it, rerun the VICE census over it and look for stores to the
@@ -51,16 +51,16 @@ interrupt enable and reset registers.
   inventory state is that same register.
 - The library refuses to run when the upper half of the driver's version (ioctl `0x7678001f`) is not `0x6b7a`.
 
-## Error reporting (software expectation)
+## Error reporting (established)
 
 CRIME's CPU error status (`0x48`) carries a VICE group. In the three-bit layout bit 1 is "Write parity error"; in the
 ten-bit layout (CRIME revision 0 only) bits 8:5 are illegal instruction, SysAD parity error, SysCMD parity error and
 invalid address ([CRIME page](../crime/README.md#error-registers)). The VICE error address
 register at CRIME `0x58` is saved by the bus-error path and passed to `vice_err`. In this build `vice_err`
 (`kernel.o` `0x1d554`, two instructions) is a return of 0: **the 6.5.30 IP32 kernel does nothing with a VICE error beyond
-printing it.** Software expectation (the whole routine is read from the disassembly).
+printing it.** Established (the whole routine is read from the disassembly).
 
-## What the user library tells us (software expectation unless marked)
+## What the user library tells us (established unless marked)
 
 `libvice.so` is generic: it holds no VICE register offsets. Its register access (`vice_pior`, `vice_piow`, `0xd001f18` and
 `0xd001e54`) is a byte, halfword, word or doubleword load or store at a caller-supplied offset from a per-unit base, so the

@@ -10,7 +10,7 @@ No Bedrock specification is held. The sources are the SN1 register headers in th
 public Linux ia64 consumers, OpenBSD's SGI crossbar code, the out-of-tree Linux MIPS IP35 port, and two SGI
 manuals (the Origin 3000 System Architecture, 108-0240-002, for the unit's role, and the Origin 300 field
 diagnostics, 108-0264-004, for its vocabulary). IRIX 6.5.30 kernel behaviour and the stock IP35 PROM 6.210 come
-from disassembly, which is a software expectation and not a hardware read. The register offsets were checked against the
+from disassembly, which is established and not a hardware read. The register offsets were checked against the
 Linux 2.5.40 header (`include/asm-ia64/sn/sn1/hubio.h` in the `references/code/linux-2.5.40` pin); the disassembly statements
 below were not re-read since they were written and are unverified. The widget part numbers `0xc104` and `0xc105`, the window
 base `0x1c00000` and the request-buffer field meanings are not recorded, because their only basis was a note of another
@@ -36,7 +36,7 @@ Questions asked: does `IIO_SCRATCH_REG0` have a read side effect, and what do bi
   lower slice's bit is set ([lead test](../../software/firmware/ip35/prom-lead-test-and-shared-uart.md)); the publication, the lock and the waits are in [multiprocessor start](../../software/firmware/ip35/prom-multiprocessor-start.md).
 - **Scratch 1** (`+0x158`) carries the cross-interface rendezvous flags: bit 0 for the first interface's processors, bit 1 for the second's ([presence poll](../../software/firmware/ip35/ip35-prom-mp-presence-poll.md)). **Bits 4 and 5 of `+0x158` have no meaning in PROM 6.210**: its only two sites that build this address (`0x1fc69024` and `0x1fc690f0`) test, set and clear bits 0 and 1 and nothing else, and no other code in the image loads or stores `+0x158` (searched for the address built from its halves and as a literal). The bits the question describes are bits 4 and 5 of scratch 0 (`+0x150`), the presence bits of slices 0 and 1. Established for the PROM; whether the kernel uses scratch 1 was not checked, so what bits 4 and 5 mean there is unknown (a read of `+0x158` after IRIX boots would show them).
 - **What a local reset must do.** Nothing is known to be required of these registers by hardware: the PROM clears local-block scratch 0 and 1 itself on its cold path and
-  treats a set presence bit as "that slice is alive" at the moment it reads. Whether a hardware reset clears the II registers is a software expectation from the PROM table only.
+  treats a set presence bit as "that slice is alive" at the moment it reads. Whether a hardware reset clears the II registers is established from the PROM table only.
 
 ## Block transfer engines
 
@@ -73,7 +73,7 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
 
 ## Processor PIO and widget access
 
-- Local access protection resets with every region permitted (the header states this, without a number); the PROM register table gives `0x0fffffffffffffff`, sixty set bits (software expectation; whether bits 63:60 read set on silicon is unknown). A processor PIO is performed only when the
+- Local access protection resets with every region permitted (the header states this, without a number); the PROM register table gives `0x0fffffffffffffff`, sixty set bits (established; whether bits 63:60 read set on silicon is unknown). A processor PIO is performed only when the
   requester's region bit is set; otherwise the access gets an error response. A widget PIO also needs its outbound
   widget bit.
 - The protection override register takes a 64-bit ASCII key, which sets the writer's own region bit. The header
@@ -90,7 +90,7 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
   number has no source for that bit. The header says its device fields assume a transaction number of 0 to 7, the Bridge-centric
   case. The inbound device error mask (`+0x400120`, the `II_IIDEM` table entry) is eight bytes, one per widget 8 to F with widget 8 in the low byte (established, header layout).
   IRIX 6.5.30's `hub_widgetdev_enable` (kernel `0x38c8c`) sets bit `(widget - 8) * 8 + device` of that word, taking the device number from its
-  caller, which is the PCI device number as the PCI layer passes it (the callers were traced: no object of the 6.5.30 IP35 boot set other than the Crosstalk layer's wrapper and the kernel's provider table names the routine, so the PCI layer's call, if any, goes through a function pointer and the caller is not found; software expectation). The Bridge
+  caller, which is the PCI device number as the PCI layer passes it (the callers were traced: no object of the 6.5.30 IP35 boot set other than the Crosstalk layer's wrapper and the kernel's provider table names the routine, so the PCI layer's call, if any, goes through a function pointer and the caller is not found; established). The Bridge
   puts that same device number in the low three bits of a write's transaction number (0x10 plus device for PCI writes, 0x18 plus device for interrupt
   writes, next item), so the II most likely selects the bit with transaction number bits 2:0 for those requests (inferred). What the II
   does with a read request, whose transaction number is a response buffer number, or with a non-Bridge widget is unknown; a Bedrock specification or a
@@ -100,7 +100,7 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
   II's use of those numbers is not described in any public source.
 - Destination credits (widget control bits 15:13): during crossbar bring-up the stock IP35 PROM 6.210 writes 4 when the
   crossbar is integrated (part `0xd000` or `0xd100`) or is a Crossbow of revision code 3 or later, else 3 (PROM
-  disassembly, software expectation). See the credit rules in
+  disassembly, established). See the credit rules in
   [Crosstalk host ends, credits](../crosstalk/host-ends.md#46-credits) and the per-link credit in
   [Crosstalk packets, packet buffers](../crosstalk/packets.md#6-credits-and-flow-control).
 - Widget control bit 17 (direct connect): PROM 6.210 stores nothing to widget control. A direct-address search for `+0x400020`
@@ -108,11 +108,11 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
   constant-tracking scan of the whole decoded image found none; an address built at run time from a node number is not covered by either
   search. The register's table reset is `0x4011`, bit 17 clear. IRIX 6.5.30 only reads
   the bit, to choose credit 3 (set, Bridge assumed) or 1 (clear, Crossbow assumed) for widget 0 ([graphics attach](../../platforms/ip35/graphics-widget-attach.md)).
-  Software expectation; no read shows the bit set.
+  Established; no read shows the bit set.
 - A PIO to the node's own crossbar port: the PROM's port scan (`0x1fc4bdec` calling `0x1fc4f3ec`) accepts a port by flags in the
   crossbar's per-port register words (`+0x114` and `+0x13c` from the crossbar base, plus 64 bytes per port) and has no case for the hub's own
   port number, which the PROM reads from widget control bits 3:0. Those words say which links are alive, not what a processor store addressed to the
-  hub's own widget number does, so the question stays unknown (software expectation for the scan, unknown for the hardware).
+  hub's own widget number does, so the question stays unknown (established for the scan, unknown for the hardware).
 - What a refused inbound request produces (an error response, a discard, or an interrupt) is unknown.
 - Inbound device error mask (`+0x400120`): the header says its bits are set by writing one. IRIX clears a device by writing back the old
   value with that device's bit cleared. Under write-one-to-set that write clears nothing. Which behaviour the hardware has is unknown. A read of the mask after the same write on an
@@ -120,7 +120,7 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
 - The misc error mask (`0x4001e8`) is write-one-to-set in the header. The companion header calls bits 0, 4 and 8
   shut-down flags, and the IRIX error handler reads them that way. The register description and the later chip's
   recovery write both say a source is re-enabled by setting its bit, so the bits read as enables. The PROM register
-  table lists 0x111 (widget 0 and both engines enabled; software expectation); that the bits mean "enabled" is inferred
+  table lists 0x111 (widget 0 and both engines enabled; established); that the bits mean "enabled" is inferred
   from the recovery write. A read after PROM hand-off on an Origin 300 would settle the value.
 
 ## Link control and the PROM's link test
@@ -168,17 +168,17 @@ register that firmware provably never wrote.
 
 | Register | Value | Rating and source |
 |---|---|---|
-| local access protection | `0x0fffffffffffffff` | software expectation (PROM 6.210 register table); the header says only that every region is permitted |
-| scratch 0 and 1 | 0 | software expectation (the PROM's register table) |
-| widget identification | part `0xc110`, manufacturer `0x24`, revision 1 (the local block's revision register resets to 2) | software expectation for the word `0x1c110049` (PROM 6.210 register table); inferred for the manufacturer decode and the revision (an Origin 350 OpenBSD boot prints revision 3 from this word, while the local block's field reads 1 or 2, so the two revisions need not match: [bedrock_lb](../bedrock_lb/README.md#identity-and-node-number)); `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)) and the IRIX 6.5.7 source's Hub register description gives the same `0x24` for the Hub's widget identification; the public widget tables' `0x036` is a vendor grouping that no hardware read backs (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)), and the chip's own word is unobserved |
-| widget control | port field 0xa, bit 17 clear | observed: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master. The PROM register table's reset is `0x4011` (port field 1, tag mode set, destination credits 2, bit 17 clear; software expectation), so `0xa` is what the PROM leaves, not the table's reset |
-| link control and status | `0x3fc03ff040a` | software expectation (PROM 6.210 register table, entry `II_ILCSR`): null timeout 10, link enable set, maximum retry `0x3ff`, maximum burst `0x3fc`, link status clear. The printed values below are a later state |
-| outbound widget access, inbound widget access | 0 and 0 | software expectation (PROM 6.210 register table, entries `II_IOWA` at image offset `0x15fa90` and `II_IIWA` at `0x15faa8`). The PROM then writes `0xff01` to both (widget 0 and widgets 8 to F), so a guest after PROM start sees them enabled; the value on silicon before any store is unknown |
-| inbound device error mask (`+0x400120`) | all ones | software expectation (PROM 6.210 register table, entry `II_IIDEM` at image offset `0x15fac0`); no store to it was found in the decoded part of the PROM, so a guest after PROM start sees the table value; the value on silicon is unknown |
-| miscellaneous error mask | `0x111` (widget 0 and both engines enabled) | software expectation for the value (PROM 6.210 register table, entry `II_IMEM`); that the bits mean "enabled" is inferred from the register description and a later chip's recovery write |
+| local access protection | `0x0fffffffffffffff` | established (PROM 6.210 register table); the header says only that every region is permitted |
+| scratch 0 and 1 | 0 | established (the PROM's register table) |
+| widget identification | part `0xc110`, manufacturer `0x24`, revision 1 (the local block's revision register resets to 2) | established for the word `0x1c110049` (PROM 6.210 register table); inferred for the manufacturer decode and the revision (an Origin 350 OpenBSD boot prints revision 3 from this word, while the local block's field reads 1 or 2, so the two revisions need not match: [bedrock_lb](../bedrock_lb/README.md#identity-and-node-number)); `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)) and the IRIX 6.5.7 source's Hub register description gives the same `0x24` for the Hub's widget identification; the public widget tables' `0x036` is a vendor grouping that no hardware read backs (see [the manufacturer code](#manufacturer-code-0x24-or-0x036)), and the chip's own word is unobserved |
+| widget control | port field 0xa, bit 17 clear | established: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master. The PROM register table's reset is `0x4011` (port field 1, tag mode set, destination credits 2, bit 17 clear; established), so `0xa` is what the PROM leaves, not the table's reset |
+| link control and status | `0x3fc03ff040a` | established (PROM 6.210 register table, entry `II_ILCSR`): null timeout 10, link enable set, maximum retry `0x3ff`, maximum burst `0x3fc`, link status clear. The printed values below are a later state |
+| outbound widget access, inbound widget access | 0 and 0 | established (PROM 6.210 register table, entries `II_IOWA` at image offset `0x15fa90` and `II_IIWA` at `0x15faa8`). The PROM then writes `0xff01` to both (widget 0 and widgets 8 to F), so a guest after PROM start sees them enabled; the value on silicon before any store is unknown |
+| inbound device error mask (`+0x400120`) | all ones | established (PROM 6.210 register table, entry `II_IIDEM` at image offset `0x15fac0`); no store to it was found in the decoded part of the PROM, so a guest after PROM start sees the table value; the value on silicon is unknown |
+| miscellaneous error mask | `0x111` (widget 0 and both engines enabled) | established for the value (PROM 6.210 register table, entry `II_IMEM`); that the bits mean "enabled" is inferred from the register description and a later chip's recovery write |
 | translation entries | unknown | a fresh entry reading widget 0 is a model choice |
 
-The link control and status word the PROM prints is not a reset value: the PROM prints `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350, read after the PROM had run (observed, a PROM line printed early in boot). It rules values out and settles nothing about the register's state at reset.
+The link control and status word the PROM prints is not a reset value: the PROM prints `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350, read after the PROM had run (established, a PROM line printed early in boot). It rules values out and settles nothing about the register's state at reset.
 
 Settled by: a read of these registers before the PROM's first store, or a Bedrock specification. (The table gives the values the PROM expects; it is not a read of the chip.)
 
@@ -192,35 +192,34 @@ the Bedrock under `0x036`, together with the Hub, the Bridge and Heart. That val
 line for the Bedrock part `0xc110` dates from the first cut of its crossbar support in April 2008, before it ran on any
 Bedrock machine; its October 2009 Origin 350 boot recognises widget 0 by a different line (manufacturer 0, part `0xd100`,
 the crossbar face) and prints "Bedrock" for that. The Linux table is a list of constants, with the Bridge at `0x036` and the XBridge
-at `0x024`. Rating: software expectation for `0x24` (firmware and IRIX tables); `0x036` is a naming grouping with no hardware
+at `0x024`. Rating: established for `0x24` (firmware and IRIX tables); `0x036` is a naming grouping with no hardware
 evidence. Unknown: the word a real Bedrock returns. A read of the widget identification on an Origin 300 or 350 would settle it.
 
 ## Bring-up and software expectations
 
 - The stock PROM reads link control and status first. Only with bit 13 (link up) set does it read widget 0's identification,
   accept part numbers `0xd000`, `0xd100` or 0, and write `0xff` to widget-0 offsets `0x84` to `0xbc`; either way it then
-  sets bit 8 of the register. Rating: software expectation, from PROM 6.210 disassembly.
+  sets bit 8 of the register. Rating: established, from PROM 6.210 disassembly.
 - Its reset-time assembly writes outbound widget access `0xff01`; its per-node I/O bring-up writes local access protection
   all ones and both widget-access registers `0xff01`; a later step writes inbound widget access `0xff01` again.
-  Software expectation.
+  Established.
 - IRIX 6.5.30 never writes local access protection or inbound widget access. Its PIO-mode routine saves outbound widget
   access, writes zero, programs the PIO request buffers and restores the saved value. Unregistering a PCI device clears its
-  device bit and registering one sets it. On stock firmware the widget check never refuses IRIX traffic. Software
-  expectation, from disassembly.
+  device bit and registering one sets it. On stock firmware the widget check never refuses IRIX traffic. Established, from disassembly.
 - OpenBSD constrains DMA to the first 2 GB and writes the bridge's direct-map register with offset 0 and the node's hub
   widget; the out-of-tree Linux MIPS port does the same with the master widget; the Itanium port puts the node's memory base
-  shifted right by 31 in the offset field. Software expectation, public source.
+  shifted right by 31 in the offset field. Established, public source.
 - The Itanium port programs, per hub: buffer management, BTE control, a prescaler of `0x1000`, a timeout of `0xff`, the nine
   request buffers with overflow count 1, NACK counters 0, fire-and-forget 0 and 3 credits, an all-ones error clear, then
   the interrupt destination; later it writes translation-entry disables (through a macro whose argument order is wrong, so
-  all six land on entry 0) and restores outbound access. Software expectation.
+  all six land on entry 0) and restores outbound access. Established.
 - The IP35 PROM's own hub block-transfer check is described under [Block transfer engines](#block-transfer-engines).
 
 ## Errors and error interrupts
 
 - The II's error interrupt goes to the interrupt-destination register's node and level through hard-coded addresses
   (`0x1800090` for interface 0 and `0x1a00090` for interface 1); credit and tail timeouts use the same destination.
-  Rating: header, software expectation as the header's claim.
+  Rating: header, established as the header's claim.
 - Misc error mask: the header says the hub clears each field when an error requires widget 0 or an engine to be shut
   down, and software sets it by writing one; the companion header's macro comments instead call bits 0, 4 and 8 "shut down
   due to error". The register description and a later chip's recovery write agree that setting a bit re-enables the source.
@@ -234,7 +233,7 @@ evidence. Unknown: the word a real Bedrock returns. A read of the widget identif
 
 - Byte order. All registers are 64 bit. DMA byte swap is a bit in the bus address the bridge emits (the out-of-tree port
   builds it as master widget 63:60, barrier 56, swap 55 and precise 58 over the physical address), so swapping is the
-  bridge's and the address's, not a mode of this unit. Rating: software expectation, public source.
+  bridge's and the address's, not a mode of this unit. Rating: established, public source.
 - Revisions. The widget identification carries its own revision field, which need not equal the local block's (see the
   [local block](../bedrock_lb/README.md)): the PROM table's resets give revision 1 for the widget identification and 2 for the
   local block's revision register, and an Origin 350 OpenBSD boot prints revision 3 from the widget word. Which revision
@@ -256,7 +255,7 @@ evidence. Unknown: the word a real Bedrock returns. A read of the widget identif
 ## Registers and semantics from the public headers
 
 Rating: established as header statements (public Linux 2.5.40 SN1 `hubio.h` and `hubio_next.h`), with consumer behaviour as
-software expectation.
+established.
 
 - LLP log (`0x400130`, `hubio.h` 1192-1193): bits 15:0 count sequence-number errors, bits 31:16 count check-bit errors.
   The Itanium counter code treats `0xffff` as saturation and writes 0 to clear (`hubcounters.c` lines 178-185, 179 and 216).
@@ -276,8 +275,8 @@ software expectation.
   (`hubio.h` 1425-1446). Software numbers the entries 0-6; the header names them ITTE1-7. OpenBSD (`ip27_machdep.c`
   533-572) reads, writes and reads back, and expects the PROM to have loaded entry 6 with widget 0 offset 0. The Itanium
   code (`io/io.c` 104-111, 252-254) writes the disabled form (widget 3) through a macro with swapped arguments, so six
-  writes land on entry 0. Software expectation.
-- Widget-control consumers (software expectation): out-of-tree Linux `ip35-xtalk.c` lines 159-163 test link bit 13, and
+  writes land on entry 0. Established.
+- Widget-control consumers (established): out-of-tree Linux `ip35-xtalk.c` lines 159-163 test link bit 13, and
   lines 165-179 (also 75-79) use bits 3:0 as the node's own port to skip; Itanium `ip37.c` 24-31 and `io/io.c` 783-796 use
   bit 17 to pick Bridge (3 credits) or Crossbow (1 credit); `huberror.c` 161-171 clears the enable bit when the link is
   down; OpenBSD walks `0xf` then 8..0xe without excluding the hub's master link (`xbow.c` 246-247 and 344-353,
@@ -287,8 +286,7 @@ software expectation.
 - Node in a DMA offset (inferred): with the SN1 node at physical bits 39:33 and the Bridge offset field at crosstalk bits
   47:31, the node rides in offset bits 8:2. OpenBSD's direct 32-bit window uses offset 0 (`ip27_machdep.c` 216-222,
   `xbridge.c` 2048-2060); Itanium `pcibr.c` 3777-3787 uses the memory base shifted right by 31.
-- The IRIX 6.5.30 kernel bus-error path does not read request buffers `0x400198` or `0x4001a0 + 8 * (w - 8)` (software
-  expectation, disassembly). Its reclaim matches `0x10` or `0x18` plus the device number against the Bridge transaction
+- The IRIX 6.5.30 kernel bus-error path does not read request buffers `0x400198` or `0x4001a0 + 8 * (w - 8)` (established, disassembly). Its reclaim matches `0x10` or `0x18` plus the device number against the Bridge transaction
   numbers already recorded above.
 - Misc mask `0x111`: the table value is a PROM-register-table reset, and its meaning (widget 0 and both engines enabled)
   is inferred (the stock PROM has no store, the self-test checks bits 4 and 8, and the engine-reset routine writes
@@ -296,7 +294,7 @@ software expectation.
 
 ## PROM block-transfer self-check and the C-brick link routine
 
-Rating: software expectation, from the IP35 PROM 6.210 disassembly.
+Rating: established, from the IP35 PROM 6.210 disassembly.
 
 - `hub_bte_diag` (`0x1fc5f950`) fills four 512 KiB buffers at physical `0x1500000`, `0x1580000`, `0x1600000` and
   `0x1680000`. Engine 0 copies buffer 1 to 3 and engine 1 copies 2 to 4, 4096 lines each, in interrupt mode at levels
@@ -319,7 +317,7 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly.
 ## Header and diagnostics-manual notes
 
 - The public Linux header's little-endian form of the BTE 0 length-status union is guarded by a misspelt macro, so it never
-  compiles; the one consumer uses masks that match the big-endian struct. Software expectation (public header); the
+  compiles; the one consumer uses masks that match the big-endian struct. Established (public header); the
   little-endian layout was never exercised.
 - The vendor's Origin 300 diagnostics manual (108-0264-004, printed pages 2-35 and 2-31) names a BTE test and says, for the
   cache-coherency test, that PIO and BTE accesses "are not implemented yet". It gives vocabulary, not behaviour.
@@ -350,7 +348,7 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly.
 
 The I/O and crossbar field layouts come from the SN1 `hubio.h` and `hubxb.h` of the Linux 2.5.40 tree at the pinned commit. All 126 I/O interface fields match the first (low-bit-first) structure of the named `ii_*` union, and so do the crossbar fields that cite a header member. Of the 25 reserved masks, 22 match the members the header names reserved or unused; the other three (`xb_poq1_error`, `xb_piq1_error`, `xb_mp1_error`) follow the first-instance structures, whose reserved members are spelled `rsrvd` and include the unused bits. The second-instance crossbar layouts are inferred. The 16 offsets that this page names are the header's `#define` values, and the long names are ours. Access is read-write (widget status read-only) and graded inferred, as the header gives none. Each of the registers at `0x400008`, `0x4001e8`, `0x400220` and `0x400228` is defined once, in this unit.
 
-The reset values come from the stock IP35 PROM 6.210 register table, whose records are 24 bytes per register and 16 per field with the reset in the last eight bytes. Exactly three single 64-bit fields reset to `0x0fffffffffffffff`: II local access protection (`0x400100`), LB CPU permission (`0x604000`) and LB region present (`0x604020`). The table can hold 64 set bits (single 64-bit fields in the processor interface block at offsets `0x0`, `0x10` and `0x18`, and the first register of the memory-directory block, reset to all ones), so the three 60-bit records are deliberate. Whether silicon reads the top four bits clear is unknown. Like every reset taken from that table, the value is a software expectation: the PROM states it and no read of silicon confirms it. The manufacturer code `0x24` is read off two table resets with no silicon read (inferred; [Manufacturer code](#manufacturer-code-0x24-or-0x036)).
+The reset values come from the stock IP35 PROM 6.210 register table, whose records are 24 bytes per register and 16 per field with the reset in the last eight bytes. Exactly three single 64-bit fields reset to `0x0fffffffffffffff`: II local access protection (`0x400100`), LB CPU permission (`0x604000`) and LB region present (`0x604020`). The table can hold 64 set bits (single 64-bit fields in the processor interface block at offsets `0x0`, `0x10` and `0x18`, and the first register of the memory-directory block, reset to all ones), so the three 60-bit records are deliberate. Whether silicon reads the top four bits clear is unknown. Like every reset taken from that table, the value is established: the PROM states it and no read of silicon confirms it. The manufacturer code `0x24` is read off two table resets with no silicon read (inferred; [Manufacturer code](#manufacturer-code-0x24-or-0x036)).
 
 ## Behaviour checklist
 

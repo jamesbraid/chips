@@ -5,7 +5,7 @@ order in which the PROM 4.0.5D programs the MC. The MC registers themselves are 
 else the PROM does is on [the PROM software page](../../software/firmware/ip20/prom-software.md). The interrupt controller whose six lines the MC forwards to the CPU is [INT2](../../devices/int2/README.md); which
 device drives which bit is [the interrupt routing table](interrupts.md).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Sources are named per row: *map* is the MC specification's physical map
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Sources are named per row: *map* is the MC specification's physical map
 (section 4); *IRIX* is the public tree's `sys/IP20.h`, `mc.h` and `IP20addrs.h` (the same text ships as headers with IRIX
 6.5); *NetBSD* is `sys/arch/sgimips/gio/gio.c` (a public driver, used here only to confirm probe addresses).
 
@@ -43,7 +43,7 @@ The MC has four banks, each four identical SIMMs, 36 bits wide with parity, size
 groups of sockets (A, B, C; 384 MiB at most), see [the board page](README.md#memory). The MC maps a CPU or GIO address to a
 bank when the address' bits 29:22 fall in the bank's base and size range; the bank words are `memcfg0` (banks 0 and 1) and `memcfg1`
 (banks 2 and 3). The largest SIMMs go lowest and a bank's base must be a multiple of its size. Details and the PROM's probe algorithm:
-[devices/mc](../../devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation). **established**.
+[devices/mc](../../devices/mc/README.md#memory-sizing-and-the-bank-registers-established). **established**.
 
 If two valid banks overlap, or an address maps to no valid bank, the access bus-errors and `cpu_err_stat.addr` is set (spec 5.12 and 5.15).
 

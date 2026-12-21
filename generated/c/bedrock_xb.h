@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 437bce05004ebd8ae566162f77f4ef3043b535cf6ca10b5b4bac12e6e7e20c5f */
+/* input sha256 4ea6fbed89041f7c532914b3e207bbe8931953970b9bd0e77ad094414e7d897c */
 /* Bedrock internal crossbar (XB) registers outside the census */
 #ifndef BEDROCK_GEN_H
 #define BEDROCK_GEN_H
@@ -263,16 +263,13 @@
  * headers: register names, offsets and field layouts, first-error source codes,
  * XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS */
 #define BEDROCK_XB_MMQ_ERROR                         0x700050 /* inferred */
-/* software expectation */
-#define BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_SHIFT      12
+#define BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_SHIFT      12 /* established */
 #define BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_MASK       0x3ull
 #define BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_INPLACE (BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_MASK << BEDROCK_XB_MMQ_ERROR_TAIL_TIMEOUT_SHIFT)
-/* software expectation */
-#define BEDROCK_XB_MMQ_ERROR_UNDERFLOW_SHIFT         8
+#define BEDROCK_XB_MMQ_ERROR_UNDERFLOW_SHIFT         8 /* established */
 #define BEDROCK_XB_MMQ_ERROR_UNDERFLOW_MASK          0x3ull
 #define BEDROCK_XB_MMQ_ERROR_UNDERFLOW_INPLACE (BEDROCK_XB_MMQ_ERROR_UNDERFLOW_MASK << BEDROCK_XB_MMQ_ERROR_UNDERFLOW_SHIFT)
-/* software expectation */
-#define BEDROCK_XB_MMQ_ERROR_OVERFLOW_SHIFT          4
+#define BEDROCK_XB_MMQ_ERROR_OVERFLOW_SHIFT          4 /* established */
 #define BEDROCK_XB_MMQ_ERROR_OVERFLOW_MASK           0x3ull
 #define BEDROCK_XB_MMQ_ERROR_OVERFLOW_INPLACE (BEDROCK_XB_MMQ_ERROR_OVERFLOW_MASK << BEDROCK_XB_MMQ_ERROR_OVERFLOW_SHIFT)
 
@@ -314,12 +311,10 @@
  * headers: register names, offsets and field layouts, first-error source codes,
  * XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS */
 #define BEDROCK_XB_NIQ_ERROR                         0x700068 /* inferred */
-/* software expectation */
-#define BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT  4
+#define BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT  4 /* established */
 #define BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_MASK   0x3ull
 #define BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_INPLACE (BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_MASK << BEDROCK_XB_NIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT)
-/* software expectation */
-#define BEDROCK_XB_NIQ_ERROR_OVERFLOW_SHIFT          0
+#define BEDROCK_XB_NIQ_ERROR_OVERFLOW_SHIFT          0 /* established */
 #define BEDROCK_XB_NIQ_ERROR_OVERFLOW_MASK           0x3ull
 #define BEDROCK_XB_NIQ_ERROR_OVERFLOW_INPLACE (BEDROCK_XB_NIQ_ERROR_OVERFLOW_MASK << BEDROCK_XB_NIQ_ERROR_OVERFLOW_SHIFT)
 
@@ -331,20 +326,16 @@
  * headers: register names, offsets and field layouts, first-error source codes,
  * XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS */
 #define BEDROCK_XB_IOQ_ERROR                         0x700070 /* inferred */
-/* software expectation */
-#define BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_SHIFT      12
+#define BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_SHIFT      12 /* established */
 #define BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_MASK       0x3ull
 #define BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_INPLACE (BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_MASK << BEDROCK_XB_IOQ_ERROR_TAIL_TIMEOUT_SHIFT)
-/* software expectation */
-#define BEDROCK_XB_IOQ_ERROR_UNDERFLOW_SHIFT         8
+#define BEDROCK_XB_IOQ_ERROR_UNDERFLOW_SHIFT         8 /* established */
 #define BEDROCK_XB_IOQ_ERROR_UNDERFLOW_MASK          0x3ull
 #define BEDROCK_XB_IOQ_ERROR_UNDERFLOW_INPLACE (BEDROCK_XB_IOQ_ERROR_UNDERFLOW_MASK << BEDROCK_XB_IOQ_ERROR_UNDERFLOW_SHIFT)
-/* software expectation */
-#define BEDROCK_XB_IOQ_ERROR_OVERFLOW_SHIFT          4
+#define BEDROCK_XB_IOQ_ERROR_OVERFLOW_SHIFT          4 /* established */
 #define BEDROCK_XB_IOQ_ERROR_OVERFLOW_MASK           0x3ull
 #define BEDROCK_XB_IOQ_ERROR_OVERFLOW_INPLACE (BEDROCK_XB_IOQ_ERROR_OVERFLOW_MASK << BEDROCK_XB_IOQ_ERROR_OVERFLOW_SHIFT)
-/* software expectation */
-#define BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_SHIFT      0
+#define BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_SHIFT      0 /* established */
 #define BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_MASK       0x3ull
 #define BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_INPLACE (BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_MASK << BEDROCK_XB_IOQ_ERROR_INVALID_XSEL_SHIFT)
 
@@ -356,12 +347,10 @@
  * headers: register names, offsets and field layouts, first-error source codes,
  * XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS */
 #define BEDROCK_XB_IIQ_ERROR                         0x700078 /* inferred */
-/* software expectation */
-#define BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT  4
+#define BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT  4 /* established */
 #define BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_MASK   0x3ull
 #define BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_INPLACE (BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_MASK << BEDROCK_XB_IIQ_ERROR_DEADLOCK_TIMEOUT_SHIFT)
-/* software expectation */
-#define BEDROCK_XB_IIQ_ERROR_OVERFLOW_SHIFT          0
+#define BEDROCK_XB_IIQ_ERROR_OVERFLOW_SHIFT          0 /* established */
 #define BEDROCK_XB_IIQ_ERROR_OVERFLOW_MASK           0x3ull
 #define BEDROCK_XB_IIQ_ERROR_OVERFLOW_INPLACE (BEDROCK_XB_IIQ_ERROR_OVERFLOW_MASK << BEDROCK_XB_IIQ_ERROR_OVERFLOW_SHIFT)
 

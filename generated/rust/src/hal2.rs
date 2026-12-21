@@ -1,7 +1,7 @@
 // @generated from devices/hal2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 7351beb4687d84d6e47371b82692d8166139fbb06cf6bb435736b2e07c8aa7b2
+// input sha256 62da40ba2b12dc2a89d25687b674d734cbfcab9488a053beaff8439f8f512cab
 // HAL2 audio chip (Indy and Indigo2): direct window and indirect registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

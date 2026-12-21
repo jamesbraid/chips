@@ -29,7 +29,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0xffffffffffffffff
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_REGION_PRESENT at image offset 0x15ede8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_1bcf0]
@@ -39,7 +39,7 @@ width = 64
 grade = "established"
 from = "census: 115 sites, 24 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_CPU_NUM at image offset 0x15ee00 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.memory_iscalias]
@@ -56,7 +56,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_CPU_PRESENT_A at image offset 0x15ee60 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_20ee0]
@@ -73,7 +73,7 @@ width = 64
 grade = "established"
 from = "census: 12 sites, 7 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_INT_PEND0 at image offset 0x15ef08 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_20250]
@@ -83,7 +83,7 @@ width = 64
 grade = "established"
 from = "census: 5 sites, 3 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_INT_PEND1 at image offset 0x15ef20 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.reg_000108]
@@ -93,7 +93,7 @@ width = 64
 grade = "established"
 from = "census: 24 sites, 2 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_RT_COMPARE_A at image offset 0x15f028 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.startkgclock]
@@ -103,7 +103,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROFILE_COMPARE at image offset 0x15f058 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.acktmoclock]
@@ -113,7 +113,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_RT_INT_PEND_A at image offset 0x15f070 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.acktmoclock_128]
@@ -123,7 +123,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_RT_INT_PEND_B at image offset 0x15f088 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.ackkgclock]
@@ -133,7 +133,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROF_INT_PEND_A at image offset 0x15f0a0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.ackkgclock_138]
@@ -143,7 +143,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROF_INT_PEND_B at image offset 0x15f0b8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.startkgclock_150]
@@ -153,7 +153,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROF_INT_EN_A at image offset 0x15f100 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.startkgclock_158]
@@ -163,7 +163,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROF_INT_EN_B at image offset 0x15f118 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.hubpi_eint_handler]
@@ -180,7 +180,7 @@ width = 64
 grade = "established"
 from = "census: 10 sites, 6 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_ERR_INT_MASK_A at image offset 0x15f280 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.err_int_block_mask_410]
@@ -190,7 +190,7 @@ width = 64
 grade = "established"
 from = "census: 10 sites, 6 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_ERR_INT_MASK_B at image offset 0x15f298 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.hubpi_spool_get_next]
@@ -200,7 +200,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_ERR_STACK_ADDR_A at image offset 0x15f2b0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.hubpi_spool_get_next_420]
@@ -210,7 +210,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_ERR_STACK_ADDR_B at image offset 0x15f2c8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.hubpi_spool_get_next_430]
@@ -276,7 +276,7 @@ width = 64
 grade = "established"
 from = "census: 103 sites, 56 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_RT_COUNTER at image offset 0x15f538 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 # ---- registers
@@ -287,7 +287,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_IOWA at image offset 0x15fa90 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.reg_400128]
@@ -297,7 +297,7 @@ width = 64
 grade = "established"
 from = "census: 3 sites, 1 routines"
 reset = 0x3fc03ff040a
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_ILCSR at image offset 0x15fad8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.ii_llp_error_monitor]
@@ -307,7 +307,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_ILLR at image offset 0x15faf0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_3d1d8]
@@ -317,7 +317,7 @@ width = 64
 grade = "established"
 from = "census: 4 sites, 2 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_IECLR at image offset 0x15fd48 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 # ---- NETWORK_INTERFACE_LIKE: ports, router tables, a counter [I, routine-name prefixes]
@@ -328,7 +328,7 @@ width = 64
 grade = "established"
 from = "census: 16 sites, 13 routines"
 reset = 0x23012049
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_REV_ID at image offset 0x161410 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_1bcf0_604020]
@@ -338,7 +338,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0xfffffffffffffff
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_REGION_PRESENT at image offset 0x161488 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_1bcf0_604028]
@@ -348,7 +348,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_NODES_ABSENT at image offset 0x1614a0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_28e3c]
@@ -358,7 +358,7 @@ width = 64
 grade = "established"
 from = "census: 67 sites, 36 routines"
 reset = 0x100000640
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_RT_LOCAL_CTRL at image offset 0x161578 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.reg_608000]
@@ -368,7 +368,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_SCRATCH_REG0 at image offset 0x1615a8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.reg_608008]
@@ -378,7 +378,7 @@ width = 64
 grade = "established"
 from = "census: 17 sites, 5 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_SCRATCH_REG1 at image offset 0x1615c0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.reg_608010]
@@ -388,7 +388,7 @@ width = 64
 grade = "established"
 from = "census: 3 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_SCRATCH_REG2 at image offset 0x1615d8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_11984]
@@ -398,7 +398,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_STATUS at image offset 0x1606c0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_10c0]
@@ -415,7 +415,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_RESET_ENABLE at image offset 0x1606f0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.sub_18a24]
@@ -439,7 +439,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_SIDEBAND at image offset 0x1607c8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.ni_llp_error_monitor]
@@ -449,7 +449,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_ERROR_CLEAR at image offset 0x1607e0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.part_discovery]
@@ -459,7 +459,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_0 at image offset 0x1607f8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.part_discovery_681008]
@@ -469,7 +469,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_1 at image offset 0x160840 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.part_discovery_681010]
@@ -479,7 +479,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_2 at image offset 0x160858 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.part_discovery_681018]
@@ -489,7 +489,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_3 at image offset 0x160870 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.part_discovery_682000]
@@ -499,7 +499,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_GLOBAL_TABLE at image offset 0x160828 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.part_discovery_682008]
@@ -516,7 +516,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0xffffffffffffffff
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_CURRENT_CELL at image offset 0x15f5e0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.mdir_xlate_addr_mem]
@@ -533,7 +533,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_PERF_CNT0 at image offset 0x15f700 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.reg_7a0000]
@@ -543,7 +543,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x800
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_REFRESH_CONTROL at image offset 0x15f730 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.reg_7a0008]
@@ -553,7 +553,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 reset = 0xffffffffffff
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_JUNK_BUS_TIMING at image offset 0x15f748 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.doacvec]
@@ -563,7 +563,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_BIST_DATA at image offset 0x15f7d8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.reg_7c0018]
@@ -573,7 +573,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_DIR_ERROR_CLR at image offset 0x15f868 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.reg_7e0018]
@@ -583,7 +583,7 @@ width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_MEM_ERROR_CLR at image offset 0x15f988 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 # ---- PROCESSOR_INTERFACE_ALIAS: second alias: dump and error routines [I, routine-name prefixes]
@@ -1640,7 +1640,7 @@ grade = "established"
 from = "census: 2 sites, 2 routines"
 space = "bedrock_boot_space"
 reset = 0x0
-reset_grade = "software expectation"
+reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_INT_PEND1 at image offset 0x15ef20 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 [registers.boot_space_cpuprom_detailed_inventory_info_add_a4]

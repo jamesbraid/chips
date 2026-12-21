@@ -1,16 +1,16 @@
 <!-- generated from devices/uv_bau/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7b784fec6a468f4ab8f5bf817006cf071c564c28281bd0f3d53d082224c26387 -->
+<!-- input sha256 0a92b361906ec7ab8375826da655ef3715f4de6755731ff24ba3b770cc073c14 -->
 
 # UV broadcast assist unit (BAU): descriptor, payload queue and constants
 
-The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is software expectation.
+The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is established.
 
 Unit `uv_bau`, macro prefix `UV_BAU`.
 Default source: Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Words
 

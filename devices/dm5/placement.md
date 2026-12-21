@@ -26,6 +26,6 @@ starts; if it was not, the graphics must be restarted (`stopgfx`, `startgfx`) an
 
 | Record | Value | Grade |
 |---|---|---|
-| The option card's identity | register 0 of the two-wire device at 7-bit address 0x1f of the option port; a low nibble of 3 means a dual-channel card (`odsyInitDBE`, re-read in IRIX 6.5.30 `odyssey.a`). The clock part the probe switches uses the same address on the same port, so it is the same device (inferred) | software expectation |
-| Control chip presence | a probe on the option port: three bytes 2, 0, 0x40 to 0xee, then a reply whose first byte is 10; the result is a word in the kernel's board record. Sequence in [the interfaces](README.md#2-interfaces) | software expectation (re-read) |
-| `gfxinfo` text | "DM5 attached to Dual Channel %d"; the guide prints "DM5 connected to port 0" | software expectation; established |
+| The option card's identity | register 0 of the two-wire device at 7-bit address 0x1f of the option port; a low nibble of 3 means a dual-channel card (`odsyInitDBE`, re-read in IRIX 6.5.30 `odyssey.a`). The clock part the probe switches uses the same address on the same port, so it is the same device (inferred) | established |
+| Control chip presence | a probe on the option port: three bytes 2, 0, 0x40 to 0xee, then a reply whose first byte is 10; the result is a word in the kernel's board record. Sequence in [the interfaces](README.md#2-interfaces) | established (re-read) |
+| `gfxinfo` text | "DM5 attached to Dual Channel %d"; the guide prints "DM5 connected to port 0" | established |

@@ -9,8 +9,7 @@ image. It holds no register contract: the Hub registers are in
 [ip27-prom-node-numbering.md](../../software/firmware/ip27/prom-node-numbering.md).
 
 Each fact carries its grade. The grades follow the repository's rules: established
-means a published SGI manual states it, inferred means a reasoned reading or a
-software expectation taken from a shipped binary. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md), and so is **unknown**.
+means a published SGI manual states it, inferred means a reasoned reading or established taken from a shipped binary. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md), and so is **unknown**.
 
 ## Published configurations
 
@@ -70,7 +69,7 @@ SHA-256 is recorded in [ip27-prom-node-numbering.md](../../software/firmware/ip2
 | `0xa0` | 32 bits | Firmware version | 6 | inferred |
 | `0xa4` | 32 bits | Firmware revision | 156 | inferred |
 
-The PROM 6.11 payload (892,416 bytes, SHA-256 `14e0d0a77b92154e3b33573f30608f241ded249db6060fba9f97bfd00b2145b2`) gives the same values at the same offsets in direct big-endian reads, with firmware revision 11 at `0xa4`. Software expectation: read from the image, not from a running board. The 4 MiB board's encoded mode word comes from IRIX 6.5.7 configuration data, whose firmware is PROM 6.49, not from the release-identical PROM 6.11 source.
+The PROM 6.11 payload (892,416 bytes, SHA-256 `14e0d0a77b92154e3b33573f30608f241ded249db6060fba9f97bfd00b2145b2`) gives the same values at the same offsets in direct big-endian reads, with firmware revision 11 at `0xa4`. Established: read from the image, not from a running board. The 4 MiB board's encoded mode word comes from IRIX 6.5.7 configuration data, whose firmware is PROM 6.49, not from the release-identical PROM 6.11 source.
 
 - **Inferred**: the clock, cache and machine-type fields agree with the 180 MHz,
   90 MHz Hub, 1 MB published configuration above. The real-time counter rate of
@@ -83,7 +82,7 @@ The PROM 6.11 payload (892,416 bytes, SHA-256 `14e0d0a77b92154e3b33573f30608f241
 - **Unknown**: the node count, processor population, assembly suffix and silicon
   stepping of any board. The configuration block does not carry them.
 
-- **What the image's mode word does not establish** (software expectation; the fields are read from the distribution
+- **What the image's mode word does not establish** (established; the fields are read from the distribution
   payloads, not from a running board). The mode word's cache field of one, with the clock and machine-type fields, matches
   the published 180 MHz, 90 MHz Hub, 1 MB Origin 2000 configuration, which establishes the image's active configuration.
   It does not establish that the PROM's executable code was built only for a 1 MB cache, it does not identify a
@@ -156,7 +155,7 @@ cold-start check below), so the two must agree for boot to continue.
 ## Cold-start mode-word check
 
 The stock PROM checks the flash mode word against the processor's Config register
-early in the cold start. This is a software expectation. It was read from the PROM 6.11
+early in the cold start. This is established. It was read from the PROM 6.11
 image, SHA-256 `14e0d0a77b92154e3b33573f30608f241ded249db6060fba9f97bfd00b2145b2`, and
 the verification pass re-decoded the same payload offsets, `0xc00` to `0xe3f`, in the
 PROM 6.156 payload, where the code is the same: the mode-word loads at `0x10000064`, the

@@ -10,7 +10,7 @@ MACE timer block: the 32-bit counter, the three 32-bit compare registers that se
 Unit `mace_timer`, macro prefix `MACE_TIMER`.
 Default source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

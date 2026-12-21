@@ -3,13 +3,13 @@
 Also searched as: memory bank probe, bank size probe, back-door probe, decoder widening, `MD_MEMORY_CONFIG` bank
 fields, directory SIMM (premium or standard), DIMM mode initialisation, memory and directory initialisation engine.
 This page covers the Hub memory and directory unit (offsets `0x200000` to `0x2000ff`, see
-[README](README.md)). The basis is the public IRIX 6.5.7 source of the IP27 PROM's memory code (software expectation for that
+[README](README.md)). The basis is the public IRIX 6.5.7 source of the IP27 PROM's memory code (established for that
 source; the shipped 6.156 image was not re-read step by step, so a different PROM release is inferred to match).
 
 ## What is and is not hardware-assisted
 
 There is **no hardware engine that fills memory or the directory**. The PROM does three separate things, in this order
-(software expectation):
+(established):
 
 1. **DIMM mode words.** For each of the 16 select values (two per bank, memory and directory) it writes
    `MD_MEM_DIMM_INIT` (`0x200090`) and `MD_DIR_DIMM_INIT` (`0x200098`) with the select in bits 35:32 and the value
@@ -37,7 +37,7 @@ The directory entry holds 48 bits in the premium format and 16 bits in the stand
 
 ## The bank size probe (`mdir_config`)
 
-This is the step that decides which of the eight banks exist and how big they are (software expectation, IRIX source):
+This is the step that decides which of the eight banks exist and how big they are (established, IRIX source):
 
 1. **Widen the decoder.** The PROM ORs all eight three-bit bank size fields (bits 23:0 of `MD_MEMORY_CONFIG`) to 7
    (512 MB each) and sets the premium-directory bit 28. The purpose, stated in the code, is that an access to a bank
@@ -58,7 +58,7 @@ This is the step that decides which of the eight banks exist and how big they ar
    the premium bit set only if every fitted bank is premium. Mixed standard and premium banks are all treated as
    standard, and finding no memory prints a message. The widened value is **not** restored: it is overwritten.
 
-Consequence for a model (software expectation from the code): the probe tells an absent bank from a present one **only** by
+Consequence for a model (established from the code): the probe tells an absent bank from a present one **only** by
 the read-back. An absent bank's back door must therefore accept the writes without faulting and must not return the
 written pattern in its low 16 bits; zero and all ones both qualify. A back door that reads back what was written
 makes every bank look present, and the sizing walk then touches real memory in banks that do not exist.

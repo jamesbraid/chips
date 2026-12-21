@@ -7,7 +7,7 @@ field positions are in `devices/mace_ethernet/registers.toml`, and this page doe
 them. The page covers what the defs cannot say: behaviour, timing, interactions
 and what the specification leaves open. The multicast hash algorithm is under Address filter. The incoming message queue and the transmit diagnostic words (`0x80`, `0x88`, `0xc0` to `0xf8`) are read-only and marked diagnostic or reserved, so the page gives them no meaning (unknown); the backoff seed has its own register entry.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 Source:
 
@@ -18,8 +18,7 @@ Source:
   `c339f4010dea`, the pinned `references/code/linux` revision. **[openbsd]** OpenBSD
   `sys/arch/sgi/dev/if_mec.c` at `7011342f6a72`, the pinned `references/code/openbsd` revision.
 
-The facts below come from the specification. A bullet that cites a driver is a
-software expectation and is graded inferred. It shows what software assumes, not
+The facts below come from the specification. A bullet that cites a driver is established and is graded inferred. It shows what software assumes, not
 what the chip does. No capture is used.
 
 ## Block and access
@@ -126,10 +125,10 @@ what the chip does. No capture is used.
   to 512 entries, so N follows from the ring size mask; neither says where the
   pointers wrap (unknown, [mace] 74 and 78). Would be settled by running a ring past its last entry on a part and reading the read pointer, or by the chip's RTL.
 - Linux uses 64 entries (`TX_RING_ENTRIES 64` in `meth.h`), so its driver
-  exercises only the 8 KiB ring (software expectation, inferred; [linux]).
+  exercises only the 8 KiB ring (established, inferred; [linux]).
 - Linux advances its consumer modulo 64 and compares it with the transmit read
   alias in bits 23 to 16 only, eight bits rather than the nine-bit field
-  (software expectation, inferred; `TX_INFO_RPTR` in `meth.h`, transmit completion
+  (established, inferred; `TX_INFO_RPTR` in `meth.h`, transmit completion
   in `meth.c`).
 
 ## Transmit command and pointers
@@ -154,7 +153,7 @@ what the chip does. No capture is used.
   page 79. Which one applies is unresolved (unknown). Would be settled by a transmit with an abort condition (a collision storm on a real part) and a read of the DMA-control enable bits afterwards.
 - Linux sets the completion-interrupt bit on every transmit and uses inline data
   or one or two concatenation pointers. It never sets bit 23 on the ordinary
-  path, and OpenBSD defines bit 23 without setting it (software expectation, inferred; `meth.c`
+  path, and OpenBSD defines bit 23 without setting it (established, inferred; `meth.c`
   transmit paths, `MEC_TXCMD_TERMDMA` in `if_mec.c`).
 
 ## Receive clusters and FIFO
@@ -187,25 +186,25 @@ what the chip does. No capture is used.
   inference from the layout (inferred). The page does not state it, and no
   capture checks it.
 - Linux's receive read-index alias covers bits 11 to 8, four bits, which matches
-  a sixteen-entry FIFO (software expectation, inferred; `METH_INT_RX_RPTR_MASK`
+  a sixteen-entry FIFO (established, inferred; `METH_INT_RX_RPTR_MASK`
   in `meth.h`, line 187, pinned `references/code/linux` commit `c339f4010dea`).
   The header also keeps a commented-out earlier definition of the mask as
   `0x1F00`, which includes bit 12 (line 186), and its comment on the live line asks
-  whether the FIFO has 16 or 32 entries (software expectation, inferred).
+  whether the FIFO has 16 or 32 entries (established, inferred).
   NetBSD defines the alias as `0x1f00`, five bits shifted by 8
   (`MEC_INT_RX_MCL_FIFO_ALIAS`, `sys/arch/sgimips/mace/if_mecreg.h` line 76), which
-  agrees with the specification's five-bit alias. OpenBSD (SGI port, `sys/arch/sgi/dev/if_mecreg.h` and `if_mec.c`, `7011342f6a72`) also defines the five-bit alias but masks the extracted value down to its descriptor index before it walks completions, and its comment questions modulo-32 counting; NetBSD defines the five-bit alias and separate generation fields, and its receive loop walks packets whose status word is valid rather than counting the alias. Neither driver says what bit 12 means (software expectation; none measures generation readback or the wrap). Five alias bits do not by themselves imply a 32-entry FIFO: storage is 16 addresses ([mace] 75, 80). A model that toggles each generation when its index goes from 15 to 0 makes the five-bit alias count pops modulo 32; that is one reading consistent with the layout (inferred), not a measured rule.
+  agrees with the specification's five-bit alias. OpenBSD (SGI port, `sys/arch/sgi/dev/if_mecreg.h` and `if_mec.c`, `7011342f6a72`) also defines the five-bit alias but masks the extracted value down to its descriptor index before it walks completions, and its comment questions modulo-32 counting; NetBSD defines the five-bit alias and separate generation fields, and its receive loop walks packets whose status word is valid rather than counting the alias. Neither driver says what bit 12 means (established; none measures generation readback or the wrap). Five alias bits do not by themselves imply a 32-entry FIFO: storage is 16 addresses ([mace] 75, 80). A model that toggles each generation when its index goes from 15 to 0 makes the five-bit alias count pops modulo 32; that is one reading consistent with the layout (inferred), not a measured rule.
 
 ## Receive packets, buckets and status
 
 - Each packet starts on a 256-byte bucket boundary (established, [mace] 80).
 - With start offset four, packet bytes begin at byte 34 of the bucket: the status
   doubleword, three padding doublewords and two zero bytes. Linux uses that layout
-  (`METH_RX_HEAD 34` in `meth.h`) with start offset four (software expectation,
+  (`METH_RX_HEAD 34` in `meth.h`) with start offset four (established,
   inferred; arithmetic from [mace] 73 and 80).
 - Linux stops receive DMA after an address-FIFO underflow and sets it again on the
   next repost. After reset it refills all sixteen address slots without draining
-  the FIFO first (software expectation, inferred; `meth.c` underflow handler and
+  the FIFO first (established, inferred; `meth.c` underflow handler and
   reset path). The driver does not show that the chip clears its own enable bits.
 - The first doubleword of the first bucket holds the status vector, and the
   packet data follows. Doublewords before the start offset are padding, and
@@ -215,7 +214,7 @@ what the chip does. No capture is used.
 - The specification does not say whether the length includes the four-byte check
   sequence; the checksum does include it (see below). Linux, OpenBSD and NetBSD
   all subtract four bytes from the length before passing a packet up, so the
-  length includes the check sequence (software expectation, inferred; `meth.c`
+  length includes the check sequence (established, inferred; `meth.c`
   and `if_mec.c` receive paths). The specification text says only that the length
   "records the true length of the packet in bytes" ([mace] 81). Settled by:
   receiving a frame of known length on a real O2 and reading the status length.
@@ -229,8 +228,7 @@ what the chip does. No capture is used.
   valid packet bytes, excluding the preamble and including the CRC. Any final
   carry is folded back in (established, [mace] 80 and 81).
 - Software removes the header bytes and the CRC itself (established, [mace] 81).
-- Linux and OpenBSD define the checksum field but do not read it (software
-  expectation, inferred; `meth.h` status structure, `MEC_RXSTAT_CKSUM` in
+- Linux and OpenBSD define the checksum field but do not read it (established, inferred; `meth.h` status structure, `MEC_RXSTAT_CKSUM` in
   `if_mec.c`).
 - The specification does not state the byte pairing into 16-bit words. NetBSD's
   consumer implies network-order adjacent bytes, with an odd last byte in bits
@@ -268,10 +266,10 @@ what the chip does. No capture is used.
   routine is stated for a big-endian machine and works on the address as a byte array.
 - IRIX computes the same top six bits with its CRC routine and sets bit `1 << index`
   of its copy of the mask for each joined group, which puts index 0 at the least
-  significant mask bit (software expectation; `mace_laf_hash`, `LAF_SETBIT`). The
+  significant mask bit (established; `mace_laf_hash`, `LAF_SETBIT`). The
   specification does not say which end of the register is index 0.
 - Linux and OpenBSD both write the first octet of the station address to bits 47
-  to 40 and the last octet to bits 7 to 0 (software expectation, inferred;
+  to 40 and the last octet to bits 7 to 0 (established, inferred;
   `load_eaddr` in `meth.c`, `mec_reset` in `if_mec.c`). That is the reverse of
   the byte map above. Which mapping the chip applies is unresolved, and no capture
   settles it. Would be settled by programming a known station address and sending the chip a frame addressed to it, with the two byte orders tried in turn, on a real O2.
@@ -285,14 +283,14 @@ what the chip does. No capture is used.
   data register and poll busy until it clears (established, [mace] 76).
 - The read-start reset value is not given (unknown, [mace] 76).
 - Linux scans PHY addresses 0 to 31 and keeps the first whose identifier register
-  is neither all ones nor all zeros (software expectation, inferred; `mdio_probe`
+  is neither all ones nor all zeros (established, inferred; `mdio_probe`
   in `meth.c`).
 - OpenBSD notes that an early scan can see responses at addresses 10 and 11 that
-  settle to address 8 shortly after reset (software expectation, inferred;
+  settle to address 8 shortly after reset (established, inferred;
   `if_mec.c` lines 694 to 702). That is a driver observation, not a reset value,
   and it does not say which PHY any machine has.
 - Linux's debug build names the ICS1890 among the PHY identifiers it can print
-  (software expectation, inferred; `meth.c` debug output). That does not show
+  (established, inferred; `meth.c` debug output). That does not show
   that any O2 has that part.
 
 ## Reset
@@ -314,18 +312,18 @@ what the chip does. No capture is used.
   70 and 76).
 - Linux pulses MAC core reset, writes DMA control with both enables clear, zeroes
   its software transmit cursors, programs the ring base, and only then sets the
-  enables before the first transmit (software expectation, inferred; `meth.c`
+  enables before the first transmit (established, inferred; `meth.c`
   probe and open paths).
 - OpenBSD's initialisation first runs its stop routine, which writes DMA control zero (`mec_stop`, `if_mec.c` line 1030), then
   its reset routine pulses core reset and writes DMA control zero again (`mec_reset`, lines 672 to 689), then sets up the ring
-  and receive FIFO and enables DMA (`mec_init`, lines 604 to 660; software expectation, read in the OpenBSD sgi port).
+  and receive FIFO and enables DMA (`mec_init`, lines 604 to 660; established, read in the OpenBSD sgi port).
 - Those driver sequences do not isolate what core reset does to the transmit
   read index. Readback after partial or isolated sequences is unknown.
 
 - The printed block diagrams (MACE 2.0 pages 69 and 82) draw the MAC110 core apart from the DMA and FIFO logic and show a global reset input, without tying MAC control bit 0 to each of those reset domains. So the "MAC Reset" column values are established for the domain they name, while that domain's connection to an isolated software write of core-reset bit 0, and its timing, are unknown (established for the diagrams; **unknown** for the fan-out; a readback of the DMA-control and FIFO registers between an isolated pulse and any other write would settle it).
 - Page 75 says the FIFO address register file is preserved by reset, while table 46 prints a reset of zero for its address bits. Reading the stored addresses as unchanged while count and indexes clear is the text's side of that conflict; the table's side is unsettled (**unknown**; see above).
-- NetBSD's reset path writes DMA control zero both before and after the core-reset pulse (`sys/arch/sgimips/mace/if_mec.c`, NetBSD `07004b2a9dac`; software expectation). None of the three public drivers reads DMA-enable back between an isolated pulse and its next DMA-control write.
-- IRIX's Ethernet module (IRIX 6.5.30) pulses the low word of MAC control, releases or replaces its software receive buffers and reposts newly allocated addresses without draining the old FIFO. Its stop path clears only the transmit-enable bit, from a DMA-control read taken after the pulse, so it does not unconditionally disable receive. When a buffer allocation fails it posts fewer than sixteen clusters and sets the receive threshold to the number actually posted (software expectation, read from the module's disassembly). This is what a part must tolerate: the FIFO holds only the freshly posted addresses after the pulse, and a pulse with receive enabled must not leave stale cluster ownership behind (inferred from that sequence; no source states the hardware does this).
+- NetBSD's reset path writes DMA control zero both before and after the core-reset pulse (`sys/arch/sgimips/mace/if_mec.c`, NetBSD `07004b2a9dac`; established). None of the three public drivers reads DMA-enable back between an isolated pulse and its next DMA-control write.
+- IRIX's Ethernet module (IRIX 6.5.30) pulses the low word of MAC control, releases or replaces its software receive buffers and reposts newly allocated addresses without draining the old FIFO. Its stop path clears only the transmit-enable bit, from a DMA-control read taken after the pulse, so it does not unconditionally disable receive. When a buffer allocation fails it posts fewer than sixteen clusters and sets the receive threshold to the number actually posted (established, read from the module's disassembly). This is what a part must tolerate: the FIFO holds only the freshly posted addresses after the pulse, and a pulse with receive enabled must not leave stale cluster ownership behind (inferred from that sequence; no source states the hardware does this).
 
 
 ## Diagnostic interrupt request and transmit status vector
@@ -381,7 +379,7 @@ what the chip does. No capture is used.
 
 ## Narrow accesses the shipped software uses
 
-The specification publishes 64-bit programmed I/O only. The accesses below are what the stock O2 PROM, the IRIX 6.5.7 standalone and kernel Ethernet code and the IRIX 6.5.30 kernel Ethernet object (39,944 bytes) make, offsets from the block base `0x1f280000`. On the big-endian bus the 32-bit field of a register is the word at register offset `+4`. These are software expectations of widths and placement, not measurements of MACE byte lanes (software expectation).
+The specification publishes 64-bit programmed I/O only. The accesses below are what the stock O2 PROM, the IRIX 6.5.7 standalone and kernel Ethernet code and the IRIX 6.5.30 kernel Ethernet object (39,944 bytes) make, offsets from the block base `0x1f280000`. On the big-endian bus the 32-bit field of a register is the word at register offset `+4`. These are software expectations of widths and placement, not measurements of MACE byte lanes (established).
 
 | Register (aligned offset) | Software access | What it relies on |
 | --- | --- | --- |
@@ -394,32 +392,32 @@ The specification publishes 64-bit programmed I/O only. The accesses below are w
 | Station `0xa0`, secondary `0xa8`, multicast `0xb0`, ring base `0xb8` | aligned 64-bit writes | all 48 station bits, 64 filter bits and ring-base bits 31:13 must survive. Narrow writes here are not used. |
 | Cluster FIFO port `0x100` to `0x1f8` | 32-bit write at an alias `+4` | enqueue one 4 KiB-aligned address; the low twelve bits are discarded; all 32 aliases are one FIFO. |
 
-- The stock PROM advances its software transmit index modulo 64, writes it with the 16-bit access at `0x36`, then reads the same halfword back until it equals the written value, rewriting while they differ (software expectation, PROM disassembly; the older standalone source does the same). The readback is the accepted software write pointer in bits 8:0, not the DMA-owned read pointer at `0x34`; a part whose `0x36` read does not return it would leave the poll running forever. The published pointer fields and reset values support that readback but do not state the byte strobes of a 16-bit access (inferred).
+- The stock PROM advances its software transmit index modulo 64, writes it with the 16-bit access at `0x36`, then reads the same halfword back until it equals the written value, rewriting while they differ (established, PROM disassembly; the older standalone source does the same). The readback is the accepted software write pointer in bits 8:0, not the DMA-owned read pointer at `0x34`; a part whose `0x36` read does not return it would leave the poll running forever. The published pointer fields and reset values support that readback but do not state the byte strobes of a 16-bit access (inferred).
 - The specification's table prints the second incoming-message diagnostic words at `0x98` twice and omits `0x90`; the shipped code does not touch them (see Block and access).
 
 ## Station-address byte order: what software writes
 
-The specification's filter prose compares the first destination byte received from the wire with station bits 7:0 and then successive bytes with higher octets ([mace] 77). IRIX (the standalone and kernel code, the PROM setup and the 6.5.30 kernel object), Linux and OpenBSD all instead build a 64-bit value of two zero bytes followed by the six station bytes, so on the big-endian CPU the first address byte lands in bits 47:40 (software expectation). No source records a station-register write together with a received unicast frame, so which comparison order the chip applies, or whether the published prose uses a different bit numbering, is **unknown**. Until it is settled, a model should compare in the driver order (first octet at bits 47:40), since every software write uses it (software expectation). A readback of the register does not settle it; writing an asymmetric address in the software-packed form and injecting one frame for that address and one for its byte-reversed twin on a part would.
+The specification's filter prose compares the first destination byte received from the wire with station bits 7:0 and then successive bytes with higher octets ([mace] 77). IRIX (the standalone and kernel code, the PROM setup and the 6.5.30 kernel object), Linux and OpenBSD all instead build a 64-bit value of two zero bytes followed by the six station bytes, so on the big-endian CPU the first address byte lands in bits 47:40 (established). No source records a station-register write together with a received unicast frame, so which comparison order the chip applies, or whether the published prose uses a different bit numbering, is **unknown**. Until it is settled, a model should compare in the driver order (first octet at bits 47:40), since every software write uses it (established). A readback of the register does not settle it; writing an asymmetric address in the software-packed form and injecting one frame for that address and one for its byte-reversed twin on a part would.
 
 ## DMA addresses and the CRIME window
 
 - The Ethernet tables describe a 32-bit physical transmit-ring base, receive-buffer addresses and optional transmit-data pointers, and do not say the engine inserts address bit 30 ([mace] 9, 70, 75, 78 to 80, 169 to 178). The CRIME 1.5 specification (revision 0.3, PDF 47 to 52, table 3-4) marks MACE DMA addresses below `0x40000000` reserved, puts CRIME RAM at `0x40000000` to `0x7fffffff` and no-ECC RAM at `0x80000000` to `0xbfffffff` (established).
-- The stock PROM stores low physical addresses (for example a transmit-ring base near `0x01100000`) for the ring base, receive buffers and optional transmit-data pointers, and the older IRIX standalone source does the same. The IRIX 6.5.30 kernel object calls a physical-address helper for its buffers; the object alone does not show which address a linked kernel hands it (software expectation). OpenBSD adds `0x40000000` to MACE DMA addresses explicitly; Linux's ip32 helper adds it only when the device pointer is null, and its Ethernet driver passes a device pointer to the DMA mapping calls (software expectation).
+- The stock PROM stores low physical addresses (for example a transmit-ring base near `0x01100000`) for the ring base, receive buffers and optional transmit-data pointers, and the older IRIX standalone source does the same. The IRIX 6.5.30 kernel object calls a physical-address helper for its buffers; the object alone does not show which address a linked kernel hands it (established). OpenBSD adds `0x40000000` to MACE DMA addresses explicitly; Linux's ip32 helper adds it only when the device pointer is null, and its Ethernet driver passes a device pointer to the DMA mapping calls (established).
 - **Unknown:** how a low address in a MACE Ethernet descriptor or buffer pointer reaches RAM on an O2 (an undocumented translation in the fitted CRIME or MACE revision, or the PROM relying on another path). Would be settled by a CRIME/MACE-link address capture or a revision-matched specification; none is held. The fitted CRIME revision is itself unknown.
 - A transmit starts with a 128-byte descriptor fetch at the ring base before any payload pointer is read ([mace] 78, 79), so a bad ring base fails at the descriptor fetch, not at payload DMA (inferred from the published format).
 
 ## What the stock PROM and the IRIX Ethernet code do
 
-- The stock PROM's network path registers the controller, scans the PHY addresses through MDIO, checks link, programs the station address, allocates the transmit ring and submits receive buffers. The older standalone source describes the same order and gives up when it finds no known PHY, no link, or a group (multicast) station address (software expectation; the PROM path from reset to loader entry is not one continuous verified route).
-- The PROM reserves and clears a 64 KiB backing tile for transmit storage but its active ring is 64 entries of 128 bytes (8 KiB) selected by the 8 KiB ring-size field; the larger tile does not select a 64 KiB ring (software expectation, PROM disassembly). The older standalone path uses 128-byte entries, a pool of 4 KiB-aligned receive buffers and polls for completion, keeping a short packet inline and a longer one through a concatenation pointer.
-- The older IRIX kernel source selects a 16 KiB transmit ring and sixteen 4 KiB receive buffers, writes the transmit data back from the cache before DMA, invalidates receive buffers before reuse and after completion, and refills the cluster FIFO after processing (software expectation). The older kernel reads the combined interrupt status 64-bit wide, reclaims transmit entries and receive buffers, then clears selected causes with 32-bit writes; the 6.5.30 object keeps that mixed-width pattern. MACE must make a receive DMA's data visible in memory before it presents the completion interrupt (established, [mace] 179, same-source ordering).
+- The stock PROM's network path registers the controller, scans the PHY addresses through MDIO, checks link, programs the station address, allocates the transmit ring and submits receive buffers. The older standalone source describes the same order and gives up when it finds no known PHY, no link, or a group (multicast) station address (established; the PROM path from reset to loader entry is not one continuous verified route).
+- The PROM reserves and clears a 64 KiB backing tile for transmit storage but its active ring is 64 entries of 128 bytes (8 KiB) selected by the 8 KiB ring-size field; the larger tile does not select a 64 KiB ring (established, PROM disassembly). The older standalone path uses 128-byte entries, a pool of 4 KiB-aligned receive buffers and polls for completion, keeping a short packet inline and a longer one through a concatenation pointer.
+- The older IRIX kernel source selects a 16 KiB transmit ring and sixteen 4 KiB receive buffers, writes the transmit data back from the cache before DMA, invalidates receive buffers before reuse and after completion, and refills the cluster FIFO after processing (established). The older kernel reads the combined interrupt status 64-bit wide, reclaims transmit entries and receive buffers, then clears selected causes with 32-bit writes; the 6.5.30 object keeps that mixed-width pattern. MACE must make a receive DMA's data visible in memory before it presents the completion interrupt (established, [mace] 179, same-source ordering).
 - Standalone network boot (IRIX 6.5.7 source, a release-dependent expectation): BOOTP retries up to eight times with five-second waits; TFTP retries up to four times with longer waits; open sends a read request and acknowledges the first data block, later reads acknowledge each following block; executable-format checks precede the jump to the loader entry.
-- The standalone code selects receive start offset one (first frame byte at bucket offset 10: status doubleword plus two pad bytes); the kernel computes its offset from its receive-header layout; Linux uses offset four (byte 34) (software expectation; arithmetic from [mace] 73 and 80).
+- The standalone code selects receive start offset one (first frame byte at bucket offset 10: status doubleword plus two pad bytes); the kernel computes its offset from its receive-header layout; Linux uses offset four (byte 34) (established; arithmetic from [mace] 73 and 80).
 
 
 ## Bring-up sequence
 
-The specification gives no start-up sequence. What the IRIX driver does, in order (software expectation,
+The specification gives no start-up sequence. What the IRIX driver does, in order (established,
 read from the IRIX Ethernet driver's hardware-init path):
 
 0. At attach, write zero to the station address, the secondary address and the multicast mask (the specification gives no reset value for them).
@@ -441,34 +439,34 @@ read from the IRIX Ethernet driver's hardware-init path):
     timer.
 
 IRIX also discards one PHY register-1 read after reset on revision 1 or later, because the register latches
-(software expectation).
+(established).
 
 Linux and OpenBSD reset the core, write DMA control with both enables clear, program the ring base, then enable
 (see Reset). The three orderings agree that DMA control is written after the rings and clusters are set up
-(software expectation).
+(established).
 
 ## Error behaviour
 
 - Hardware: flags 3 (transmit memory error), 4 (transmit abort) and 7 (receive FIFO overflow) stop DMA and are
   fatal; flag 6 is not fatal (established, [mace] 72). Reading the status vector tells the abort reason (established, [mace] 72).
-- IRIX responses (software expectation): on memory error it stops transmit DMA, drops the queued buffers and
+- IRIX responses (established): on memory error it stops transmit DMA, drops the queued buffers and
   resynchronises both ring pointers to the hardware read pointer; on abort of a revision 0 or 1 part it resets
   the MAC and reinitialises everything, and on a later revision it only sets transmit enable again; on receive
   FIFO overflow it reinitialises everything; on cluster FIFO underflow it counts the error and shortens the
   interrupt delay by one tick; on link failure, only if the link was previously up, it prints a no-carrier message and drops the ring.
-- A stuck transmitter is caught by a software watchdog, not by hardware (software expectation).
+- A stuck transmitter is caught by a software watchdog, not by hardware (established).
 
 ## Revision differences
 
 - MAC control bits 31:29 are the implementation revision. The specification (revision 2.0) resets it to 1:
   0 is the initial implementation, 1 is the first revision with improved transmit concatenation support
   (established, [mace] 71).
-- IRIX treats revision 0 as MACE 1.0 (software expectation): it forces 100 Mbit operation and does not
+- IRIX treats revision 0 as MACE 1.0 (established): it forces 100 Mbit operation and does not
   start PHY link-status reads (it calls link monitoring broken on that part), refuses transmit gather lists whose
   inner segments are not a multiple of eight bytes (so revision 0 needs dword-length segments), and it
   resets the whole MAC on a transmit abort for any revision below 2. Revision 2 is tested for by the driver but
   no specification held describes it.
-- Linux prints the revision at probe and does not branch on it (software expectation, `meth.c`). OpenBSD's use of the revision field was not read; settled by reading `if_mec.c` for the revision field.
+- Linux prints the revision at probe and does not branch on it (established, `meth.c`). OpenBSD's use of the revision field was not read; settled by reading `if_mec.c` for the revision field.
 - Unknown: the behaviour of a revision above 1, and any other revision 0 differences; would be settled by an
   earlier or later MACE specification (not held) or by reading the revision of fitted parts.
 
@@ -477,19 +475,19 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
 - IRIX uses 8-bit, 16-bit and 32-bit programmed I/O against these registers (the receive FIFO read index by
   byte, the transmit write pointer by halfword, the rest mostly by word), where the specification publishes only
   64-bit access. Narrow accesses therefore work on real hardware at the addresses IRIX uses (inferred from
-  software expectation; the exact lane for each width is the driver's register layout, not read here).
+  established; the exact lane for each width is the driver's register layout, not read here).
 - IRIX reads the interrupt status with a 64-bit read, retries when reserved bits read non-zero, and uses the
-  receive and transmit pointer aliases in it to find new work without reading the FIFO (software expectation).
+  receive and transmit pointer aliases in it to find new work without reading the FIFO (established).
 - IRIX uses the receive partial checksum: it adds a TCP/UDP pseudo-header, subtracts the Ethernet header and
   the CRC bytes, and accepts the packet when the folded sum is all ones. For an odd frame length it subtracts the
   CRC bytes with their byte order swapped, which implies the sum pairs bytes from the start of the frame and
-  the CRC straddles a pair (inferred from that arithmetic). Linux and OpenBSD ignore the field (software expectation).
+  the CRC straddles a pair (inferred from that arithmetic). Linux and OpenBSD ignore the field (established).
 
 ## Errata and driver workarounds
 
 - The specification has no Ethernet bug list; its bug list covers the PCI host bridge of revision 0 only
   ([mace] 167).
-- Driver workarounds (software expectation): the IRIX items under Revision differences for MACE 1.0, a PHY
+- Driver workarounds (established): the IRIX items under Revision differences for MACE 1.0, a PHY
   register toggle ("tickle the scrambler") each time link goes down on a Quality QS6612X, per-PHY-revision
   register fix-ups, and discarding the first latched PHY status read.
 - OpenBSD notes PHY responses at addresses 10 and 11 that settle to address 8 after reset; see PHY bus.
@@ -501,13 +499,12 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
   an external PHY is attached through MII.
 - Which PHY a given O2 carries is not established by any held document. IRIX recognises four parts (see
   Bring-up sequence). The public Linux driver names the ICS1890 and its identifier agrees with
-  [that PHY's page](../ics1890/README.md); OpenBSD sees the PHY at MDIO address 8 after settling (software
-  expectation). The PHY's own address strap, and the board's use of the MACE collision and link pins, are
+  [that PHY's page](../ics1890/README.md); OpenBSD sees the PHY at MDIO address 8 after settling (established). The PHY's own address strap, and the board's use of the MACE collision and link pins, are
   unknown; would be settled by an O2 motherboard schematic (not held) or a register 2 and 3 read from a machine.
 
 ## Driver and specification evidence
 
-**Reset ordering in public drivers (software expectation).** NetBSD writes DMA control zero before and
+**Reset ordering in public drivers (established).** NetBSD writes DMA control zero before and
 after the MAC core reset and then rebuilds ring and receive FIFO state before enabling DMA (`if_mec.c:861-899, 913-934, 1383-1384`). Linux's close
 disables DMA and its transmit timeout repeats reset, rebuilds the rings and re-enables DMA (`meth.c:271-305, 357-369, 730-753`). OpenBSD stops DMA
 before pulsing core reset and initialises ring and FIFO before enabling DMA (`if_mec.c:603-689, 1014-1041`): `mec_init` calls `mec_stop` (DMA control
@@ -527,7 +524,7 @@ sixteen receive buffers after their stop and reset sequences. Packet data starts
 immediately before it, and status is the first doubleword of the first 256-byte bucket (MACE pp. 80 to 81; established). Whether the length in status
 includes the four-byte FCS: the specification text (section 4.5.5) says only
 that the length "records the true length of the packet in bytes", and section 4.5.3 says software subtracts unwanted header bytes and the CRC from the
-checksum. Nothing there states the FCS is in the length, so the length rating is inferred from the drivers (software expectation; see Receive packets, buckets and status).
+checksum. Nothing there states the FCS is in the length, so the length rating is inferred from the drivers (established; see Receive packets, buckets and status).
 
 **Receive checksum.** NetBSD consumes the partial checksum: it subtracts network-order Ethernet header words and subtracts the CRC with a different
 byte arrangement when the frame length is odd (`if_mec.c:1746-1835`). The checksum field is named but not read by Linux (`meth.h:67-87`) or OpenBSD

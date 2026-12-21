@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "6bf41918ecd6bd80a141d99c9e31b7ea201a03209d8cc1e3f66694a659682274",
+ "input_sha256": "d8874c287335a3c4ce0e1851f5ce84e8ca8b7c7a41f0a912c74202105812f03f",
  "schema": "defs-flat/1",
  "source": "devices/router_origin3000_rbrick/registers.toml",
  "profile": "public",

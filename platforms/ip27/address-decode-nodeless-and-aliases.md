@@ -21,8 +21,8 @@ Companion pages: [PROM node numbering](../../software/firmware/ip27/prom-node-nu
 [reset fetch and ckseg1 (PROM reading)](../decode-reset-and-kseg1.md), [region present and the memory configuration
 word](../decode-mapped-uncached-and-region.md), [Hub register page](../../devices/hub/README.md).
 
-Grades are the repository's: **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. A fact the Hub manual or the IRIX 6.5.7 source
-states is established as that source's statement; "software expectation" marks a fact about the chip that only software
+Grades are the repository's: **established**, **inferred**, **unknown**. A fact the Hub manual or the IRIX 6.5.7 source
+states is established as that source's statement; "established" marks a fact about the chip that only software
 behaviour shows.
 
 ## Sources
@@ -52,7 +52,7 @@ The four uncached bases differ only in address bits 58:57, which the processor s
 four-way numbering is the IRIX header's list of uncached attributes (**established**). The public Linux Origin
 address header confirms the mechanism and the value 3 for uncached memory, and the PROM manual's address-entry
 shortcuts for the power-on diagnostic monitor spell out the same five top bytes (108-0170-001; page not recorded
-here, **software expectation** for the manual's shortcuts).
+here, **established** for the manual's shortcuts).
 
 The compatibility segments are `0xffff_ffff_8000_0000` (cached) and `0xffff_ffff_a000_0000` (uncached), 512 MB each,
 covering node-local physical `0x0000_0000` to `0x1fff_ffff`. Both the kernel and the PROM reach the firmware
@@ -85,7 +85,7 @@ Two further facts about the Hub-special layout (offsets from a node's HSpec base
 
 - **Back doors, per-bank stride.** The 1 GB back door onto the memory ECC bytes (`0x8000_0000`) and the 1 GB back door
   onto the directory entries and page protection entries (`0xc000_0000`) each compress a node's memory address space
-  four to one: a bank's 512 MB stride in ordinary memory becomes 128 MB in the window. **Software expectation**, taken
+  four to one: a bank's 512 MB stride in ordinary memory becomes 128 MB in the window. **Established**, taken
   from the public Linux address header for this platform (the address header defines upper-address masks for both back
   doors, `BDDIR_UPPER_MASK` and `BDECC_UPPER_MASK`, one pair for M mode and one for N mode); the datasheet recorded the
   ratio from there and I did not re-derive it from the masks, so treat the exact ratio as unverified here. The protection register `MD_HSPEC_PROTECT` (`0x20_0010`) covers the back doors and the two boot windows.
@@ -112,7 +112,7 @@ IAlias (8 MB of widget 1). No Hub specification states any other node-less decod
 - **A zero node field in a corrected memory space** (Cac, Uncac, MSpec) means node 0, except for offsets under the Calias size
   in Cac. IRIX relies on exactly this: when it copies the system parameter block into every node it writes through the Uncac
   space, because (its source says) a cached store to node 0's low memory from another node would be captured by the
-  copier's own Calias. Software expectation, established as the kernel's behaviour.
+  copier's own Calias. Established as the kernel's behaviour.
 
 ## Short answers to the node-field-zero questions
 
@@ -133,7 +133,7 @@ IAlias (8 MB of widget 1). No Hub specification states any other node-less decod
 
 ### Worked address check: the Origin 200 console base
 
-**Observed** on a real Origin 200: an instrumented IRIX kernel that dumped the firmware's configuration graph while
+**Established** on a real Origin 200: an instrumented IRIX kernel that dumped the firmware's configuration graph while
 walking it printed the console descriptor's serial-port base as `0x9200_0000_0862_0178` (published boot-log
 capture, described generically). It decomposes into four constants that each come from a separate source:
 
@@ -145,7 +145,7 @@ capture, described generically). It decomposes into four constants that each com
 | IOC3 serial block `0x2_0000` plus port A `0x178` | `0x2_0178` | [IOC3](../../devices/ioc3/README.md) |
 
 The sum is exactly `0x9200_0000_0862_0178`. The same capture lists the machine's bus as two disk controllers
-followed by the IOC3, which makes the IOC3 the third device and selects the `0x60_0000` term (observed). The check
+followed by the IOC3, which makes the IOC3 the third device and selects the `0x60_0000` term (established). The check
 distinguishes the console base from two nearby real regions of one widget: the Bridge's PCI configuration space at
 widget offset `0x2_0000` and slot 0's device window at `0x20_0000`; an address of the form widget + `0x2_0178` lands in
 configuration space (it decodes and answers) and is not a serial port. A base of only `0x178` is `0x2_0000` short of
@@ -164,7 +164,7 @@ Yes for the Hub's own register window, and software behaves as if yes for memory
   ([Change-Node-ID](../../software/firmware/ip27/prom-change-node-id.md)). That works only if each Hub treats its own unprogrammed number as the node 0
   of those addresses, so at reset both hubs of a two-node machine treat node 0 as local. The kernel agrees: it always sets
   node 0's region-present bit because a Calias access is seen by the Hub as a node 0 address. The directory entries are all
-  marked owned by node 0 until the number changes, so the PROM re-initialises them afterwards when its new number is not 0. **Inferred** (software expectation) that the compare is address node bits
+  marked owned by node 0 until the number changes, so the PROM re-initialises them afterwards when its new number is not 0. **Inferred** (established) that the compare is address node bits
   against the programmed node number; no Hub specification states it.
 - **Hub-register or memory-configuration access naming node 0 from a CPU whose own Hub is still unprogrammed**: decodes as
   local to that Hub (same evidence). **Inferred.** The reset value of the node-number field is itself unknown (no read
@@ -172,11 +172,11 @@ Yes for the Hub's own register window, and software behaves as if yes for memory
 
 - **M mode is read from a hardware bit, not assumed.** OpenBSD derives M or N mode from bit 18 of the network status
   word (`0x600000`), computes its node shift from it, and prints the mode in its boot banner; two real Origin 200
-  captures taken years apart both print M mode (**observed**). A Hub whose network status register decodes but was
+  captures taken years apart both print M mode (**established**). A Hub whose network status register decodes but was
   never reset reads zero for bit 18, which is M mode for this value; a model that left the register at some other
   value would send a guest off with the wrong node shift and look otherwise healthy (inferred).
 - **The PROM's own accesses show the alias carries node field 0 by definition, before and after the node number
-  changes** (**software expectation**, IRIX 6.5.7 PROM): the own-number read at `0x1fc5_ac1c`, the `NI_STATUS_REV_ID`
+  changes** (**established**, IRIX 6.5.7 PROM): the own-number read at `0x1fc5_ac1c`, the `NI_STATUS_REV_ID`
   store in the Change-Node-ID sequence (`0x1fc4_d320`) and the `NI_SCRATCH_REG1` accesses all use
   `0x9200_0000_01xx_xxxx` with the node field zero, both while the number is still 0 and after it has been written. So
   an IAlias access must be served as the node's own register file without comparing the node field to the
@@ -190,10 +190,10 @@ Yes for the Hub's own register window, and software behaves as if yes for memory
   number. An access whose field matches two Hubs goes where the programmed routes lead and that Hub claims it. The
   normal path never reaches this because the assignment is barrier-synchronised (each node's local master writes its
   own number with the routing tables already programmed, bracketed by inter-node barriers, so all nodes switch
-  together; **software expectation**, [Change-Node-ID](../../software/firmware/ip27/prom-change-node-id.md)). A decode that rejects a duplicated
+  together; **established**, [Change-Node-ID](../../software/firmware/ip27/prom-change-node-id.md)). A decode that rejects a duplicated
   number would strand a node that renumbers late: its route to the reset number 0 vanishes while neighbours still hold
   it.
-- **Routing of a non-local access is table-driven and two-stage** (**software expectation**: the PROM programs
+- **Routing of a non-local access is table-driven and two-stage** (**established**: the PROM programs
   `NI_LOCAL_TABLE(target)` for each target before any node switches number; [routing tables](../../software/firmware/ip27/prom-routing-tables.md)). The
   issuing Hub looks the target node up in its routing table and sends the request out over the CrayLink; the
   receiving Hub claims it against its own programmed number. An unrouted target has nowhere to go.

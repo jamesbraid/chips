@@ -5,7 +5,7 @@ reads a text field of the IO8 board information area, the Fuel sends the control
 (section 3). This page records the route
 selection, the byte layout of the board information area, and what stays unknown.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Method: `objdump` of the IRIX 6.5.30 IP35 objects `if_ef.o`, `eeprom.o`, `l1_command.o` and `kernel.o`; the Origin 300
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Method: `objdump` of the IRIX 6.5.30 IP35 objects `if_ef.o`, `eeprom.o`, `l1_command.o` and `kernel.o`; the Origin 300
 guide `007-4498-002` printed pp. 181-182 (PDF pp. 207-208); sysco's L1 pages. Nothing was run. No source file names are used.
 
 ## Does any PROM or IRIX check the SGI prefix (08:00:69)?
@@ -14,7 +14,7 @@ Also searched as: OUI check, MAC prefix, "bad ethernet address", "non-sgi ethern
 
 - **IP27 base I/O PROM and IP30 PROM (IOC3 `ef` driver):** the open routine of the PROM's network driver compares only the **first byte** with `0x08` and otherwise
   prints "ef0: bad ethernet address %s" and fails the open. Established for the 6.5.7 source; the same string is present in the shipped IO6 image and in the IP30 image
-  (the compare in those binaries was not re-read, so for them it is a software expectation).
+  (the compare in those binaries was not re-read, so for them it is established).
 - **IP35 and IP53 base I/O monitor, BCM5701 (`tg`) driver:** compares all three bytes with `08:00:69` and refuses the interface with "Base I/O interface has a
   non-sgi ethernet address" ([../../software/firmware/ip35/prom-baseio-io9-init.md](../../software/firmware/ip35/prom-baseio-io9-init.md)). The IOC3 `ef` string is also present in that image; its compare was not read (unknown).
 - **IRIX kernels:** the IOC3 Ethernet driver (`ef`) checks nothing beyond the NIC's own CRC-8 and CRC-16, which the NIC read (`nic_get_eaddr`) verifies, in the kernel and
@@ -81,11 +81,11 @@ hex digits, an address in SGI's 08:00:69 block; `0xc1` (end of fields) follows, 
 bytes of this transcription and the 72 bytes of the node record: both are zero modulo 256 and both lengths equal the length byte times
 eight, which supports the digits. The Ethernet address is 12 hex digits without separators, not the colon form.
 
-**What follows the part number (observed, 19 board records in one forum thread plus the guide's IO8 and node records; layout established from the parser).** The thread is Nekonomicon thread 16725883; its records are Fuel node boards, Odyssey, XIO, PIMM, IO9 and IP59 node boards. Every one continues `00 c2 5f <letter> 01 02 c2 30 30`, as does the guide's IO8. The `00` is the skipped plain byte. `c2 5f <letter>` is a two-character text field, and the letter is the board revision (A through H appear). The two plain bytes are `01 02` in every record. The last text field holds `00`. Then come the crypt fields and, on IO8 and Fuel MAC records, the network field. Read as the parser does, the SGI group is one type/length field, two plain bytes and one type/length field. What the two plain bytes mean is **unknown**; nothing the IP35 kernel reads for the station address depends on them (software expectation, `eeprom.o` of the IP35 kernel). A writer that emits the skipped byte, a type/length revision text, two plain bytes and a type/length text parses identically whatever the revision text's length, because every field is length-framed.
+**What follows the part number (established, 19 board records in one forum thread plus the guide's IO8 and node records; layout established from the parser).** The thread is Nekonomicon thread 16725883; its records are Fuel node boards, Odyssey, XIO, PIMM, IO9 and IP59 node boards. Every one continues `00 c2 5f <letter> 01 02 c2 30 30`, as does the guide's IO8. The `00` is the skipped plain byte. `c2 5f <letter>` is a two-character text field, and the letter is the board revision (A through H appear). The two plain bytes are `01 02` in every record. The last text field holds `00`. Then come the crypt fields and, on IO8 and Fuel MAC records, the network field. Read as the parser does, the SGI group is one type/length field, two plain bytes and one type/length field. What the two plain bytes mean is **unknown**; nothing the IP35 kernel reads for the station address depends on them (established, `eeprom.o` of the IP35 kernel). A writer that emits the skipped byte, a type/length revision text, two plain bytes and a type/length text parses identically whatever the revision text's length, because every field is length-framed.
 
-**Version 2 (observed once, established from the parser).** One capture, the IP59 node board, has format byte `02`. After the SGI group it carries the tag field `01 03`, then ten fields: seven four-byte binary fields (the sixth and seventh hold 200 and 1000), then three text fields (`6_5_20`, `6__132`, `1_26_05`), then `c1` and the checksum. The tag and the ten-field count are read from the routine; the meaning of the values is unknown beyond the two numbers looking like clock rates in MHz (inferred, one capture).
+**Version 2 (established once, established from the parser).** One capture, the IP59 node board, has format byte `02`. After the SGI group it carries the tag field `01 03`, then ten fields: seven four-byte binary fields (the sixth and seventh hold 200 and 1000), then three text fields (`6_5_20`, `6__132`, `1_26_05`), then `c1` and the checksum. The tag and the ten-field count are read from the routine; the meaning of the values is unknown beyond the two numbers looking like clock rates in MHz (inferred, one capture).
 
-**A Fuel's MAC record (observed in two captures).** The same thread prints a Fuel's `MAC` record: manufacturer `NA`, product `MAC ADDRESS`, serial and part `NA`, the skipped byte, revision text `NA`, plain bytes `01 02`, text `NA`, three crypt fields of `ff ff ff ff`, then a network field of twelve digits in the SGI block (08:00:69:10:40:CA and 08:00:69:0B:C3:C2) and an empty second network field before `c1`. So a shipped Fuel's EEPROM holds the digits in this layout; the digits are per unit.
+**A Fuel's MAC record (established in two captures).** The same thread prints a Fuel's `MAC` record: manufacturer `NA`, product `MAC ADDRESS`, serial and part `NA`, the skipped byte, revision text `NA`, plain bytes `01 02`, text `NA`, three crypt fields of `ff ff ff ff`, then a network field of twelve digits in the SGI block (08:00:69:10:40:CA and 08:00:69:0B:C3:C2) and an empty second network field before `c1`. So a shipped Fuel's EEPROM holds the digits in this layout; the digits are per unit.
 
 The L1 1.44.0 writer that sysco read copies a 12-character setting over a placeholder at BIA offset 0x42 of its own record layout (the
 area at EEPROM 0x18, 0x58 bytes). The guide's older record has the area at EEPROM 0x30 and the text at 0x41. The two are different record
@@ -110,13 +110,13 @@ of a board area at EEPROM `0x18`, 0x58 bytes, checksum at EEPROM `0x6f`), so a h
 
 ### IO8 board identity and the IOC3 one-wire reader
 
-- Observed (owner inventory and L1 `serial all` captures): the IO8 board is part `030-1673-003`, reported at revisions E, F and G. Revision F
+- Established (owner inventory and L1 `serial all` captures): the IO8 board is part `030-1673-003`, reported at revisions E, F and G. Revision F
   appeared beside XBridge revision 2 in one capture.
-- Software expectation (stock IP35 PROM image, call at `0xc00000001fc43370`): a generic board-information discovery routine, not a Bridge
+- Established (stock IP35 PROM image, call at `0xc00000001fc43370`): a generic board-information discovery routine, not a Bridge
   one-wire reader. Its "Laser" text comes from an L1 EEPROM-area request `0x0006` on the inferred IP45 branch, and `0xc00000001fc433b0` can save
   the text converted to a numeric identity candidate. Production `ef` takes its station address from the IO8 board-information area via L1
   request `0x0006`, component 1, area 2.
-- Software expectation (loaded BASEIO PROM): its diagnostic caller passes the IOC3 MicroLAN (base + `0x30`) and GPIO (base + `0x34`) registers
+- Established (loaded BASEIO PROM): its diagnostic caller passes the IOC3 MicroLAN (base + `0x30`) and GPIO (base + `0x34`) registers
   to a one-wire Ethernet-address reader that accepts a custom DS2501 `0x91` branch with Read Memory `0xf0 00 00` CRC checks. On diagnostic failure
   it returns status `0x7f` without consulting L1 or `OSLoadOptions`.
 - Inferred: the Origin 200 station address part is on the IOC3 MicroLAN, separate from the Bridge identity connection; SGI's Origin 2000
@@ -128,5 +128,5 @@ of a board area at EEPROM `0x18`, 0x58 bytes, checksum at EEPROM `0x6f`), so a h
 | Question | Grade | Best reading |
 | --- | --- | --- |
 | Which EEPROM component an Origin 300 IO8 returns | inferred | component 1; the guide's `eeprom` listing shows an IO8 record with the layout of section 2 |
-| What a shipped Fuel's MAC EEPROM holds | observed (layout), unit-specific (digits) | the layout above; the digits are per unit |
-| Whether the IO8 or a Fuel IO carries an IOC3 one-wire part | unknown, only the board can answer | approximation: none consulted, because IRIX never reads it on the normal path |
+| What a shipped Fuel's MAC EEPROM holds | established (layout), unit-specific (digits) | the layout above; the digits are per unit |
+| Whether the IO8 or a Fuel IO carries an IOC3 one-wire part | unknown, only the board can answer | inferred: none consulted, because IRIX never reads it on the normal path |

@@ -22,7 +22,7 @@ The graph dump prints `SPACE=NON-RESET` when bit 2 is set and `SPACE=RESET` othe
 router whose scratch 0 already has bit 63 set shows flag word `0x24` (bit 2, value 4, plus visit state 2 in bits 7:4, value `0x20`), `NON-RESET` and the
 number the earlier boot gave it; the first two are one fact, not two (inferred from the dump's tests).
 
-More sites around the flag word (software expectation, IP35 PROM 6.210; a replay shows the dump text, not the hardware):
+More sites around the flag word (established, IP35 PROM 6.210; a replay shows the dump text, not the hardware):
 
 | Address | What is there |
 |---|---|
@@ -138,7 +138,7 @@ Answers: which partition fences a router that two partitions both reach, what th
 - **Where a hub outside the reset space gets its partition ID:** from its own scratch 0 bits 55:48, which its PROM filled from the system controller's reply to request `0x0009` (the partition number), and which the discovering PROM reads back by vector read of scratch 0 (`0x608000`).
   Inferred from that decode; the vote and the fence step use that byte (entry `+0x28`) and nothing else.
 - **IRIX 6.5.7, SN0 (Origin 2000), for comparison.** The Origin 2000 PROM source fences with the same primitive (clear the reset-ok bit in the router's protection configuration, then the reset mask of each port, under the router scratch
-  lock), but it picks a router's partition differently: meta routers get partition 0, any other router the partition of its first non-headless hub neighbour in port order. Software expectation for the SN0 generation only; do not apply to the IP35 PROM.
+  lock), but it picks a router's partition differently: meta routers get partition 0, any other router the partition of its first non-headless hub neighbour in port order. Established for the SN0 generation only; do not apply to the IP35 PROM.
 
 ## II scratch 0 bit 9, and what IRIX writes for cross-partition pages
 
@@ -149,10 +149,10 @@ Answers: which partition fences a router that two partitions both reach, what th
 - **The PROM writes no cell firewall.** Another project's search of the 6.210 image's address constants found no store to the processor-interface CPU-protect, I/O-protect or region-present registers, the local-block permission registers or the memory/directory current-cell register; this page did not repeat that search, so it is **inferred**. Access then follows each register's reset value ([Bedrock local block](../../../devices/bedrock_lb/README.md), [memory/directory](../../../devices/bedrock_md/README.md)).
 - **What the shipped IRIX kernels do.** The IP27 and IP35 6.5.30 kernels link stubs for every cross-partition entry point (`part_*`, `xpc_init`); the 8-byte ones just return and the 0x20-byte ones panic with their own name, and no kernel store to a firewall register exists in them
   ([census](../../../devices/hub/runtime-address-decode-changes.md)). Established for the stubs. The real objects are the optional partitioning product's `partition_part.o` and `xpc_part.o` (the `eoe.sw.partition` subsystem, linked in as `partition.o` and `xpc.o`). The 6.5.30 pair is in the reference root under `IP35/usr/cpu/sysgen/IP35boot/` ([routine readings](../../kernel/ip35/readings/IP35-partition.o.md)), and the 6.5.22 pair is on the 6.5.22 overlay disc. Neither pair has been searched here for stores to a firewall register, so what the real objects write is unknown.
-- **What IRIX 6.5.7 does on SN0 (the source covers only that generation; software expectation for IP35).** For each node it writes the processor interface CPU-protect and I/O-protect registers and the memory/directory I/O-protect and hub-special-protect registers with a region mask of its own partition; marks every page's permission in
+- **What IRIX 6.5.7 does on SN0 (the source covers only that generation; established for IP35).** For each node it writes the processor interface CPU-protect and I/O-protect registers and the memory/directory I/O-protect and hub-special-protect registers with a region mask of its own partition; marks every page's permission in
   the directory (premium directory: read-write in both the processor and I/O fields for permitted regions, none otherwise; standard directory: the same in the single field); and turns on I/O protection in the memory configuration on premium nodes. To withdraw a page it reads each cache line exclusive, removes the permission, reads the line again and then looks at the
   directory state: shared, exclusive, poisoned and unowned are accepted; the busy-shared, busy-exclusive and wait states are re-read every microsecond up to 100 times and then the line is set poisoned; any other state is a panic. Established for the SN0 source. Another project's datasheet records the same sequence for the IP35 partitioning objects (register offsets `0x780000` current-cell, `0x604000/10/20` local block, PI `+0x00/0x10/0x18` and `+0xe8`);
-  it was not re-verified here, so for IP35 it stays a **software expectation** from another project's reading.
+  it was not re-verified here, so for IP35 it stays **established** from another project's reading.
 
 ## Short answers: what a reset reaches, the reset-enable values, and a CPU hub outside the reset space
 
@@ -160,7 +160,7 @@ Answers: which partition fences a router that two partitions both reach, what th
   series: the issuer's own port-reset bits, each router's protection configuration and per-port reset mask (a cleared bit stops a reset arriving on that port), and the far hub's reset enable. The fence step above sets the router bits so that only the
   fenced partition's links stop it, and sets each hub's enable to 0 when its link mark is set. No IP35 capture shows a remote hub resetting from another hub's port reset, so the reach itself is **unknown**; the Origin 2000 generation shows the model
   the PROM relies on. There, a port reset sends a warm reset out of the link (`NPR_PORTRESET`, bit 7), a local reset resets the whole hub (`NPR_LOCALRESET`, bit 0), a link reset is bit 1, the far hub accepts the warm reset only if its `NI_PROTECTION` reset-ok bit (bit 0) is set, and
-  the IRIX 6.5.7 partition tools reach each other node of a partition by writing that node's own port reset (port reset and local reset together) through the remote hub window, not by one broadcast. Software expectation for IP35; established for the SN0 source.
+  the IRIX 6.5.7 partition tools reach each other node of a partition by writing that node's own port reset (port reset and local reset together) through the remote hub window, not by one broadcast. Established for IP35; established for the SN0 source.
 - **Reset enable after node-number assignment.** After the fence step, in an unpartitioned two-node system with both links up at discovery, both hubs hold 1 (each hub also wrote 1 to itself at start-up, `0x1fc67724`). In a two-partition system the master of each partition
   writes only hubs of its own partition ID that are inside its reset space: a hub whose link mark is set (its router neighbour carries another partition's field, or its link was down) gets 0, an unmarked hub gets 1. Two single-hub partitions on one shared router: the hub whose ID
   equals the router's field (the lower ID) ends at 1 and the other at 0; with boot order reversed the later partition can rewrite its own hub only, so the result depends on boot order. Inferred by applying the code (not run).

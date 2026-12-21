@@ -25,12 +25,12 @@ vendor code or private implementation name is copied into this contract.
 |---|---|---|
 | Processor count/family | One R5000, not an R10000 or RM5271 alias | Published product, observed inventory |
 | Nominal processor clock | 200,000,000 Hz | Published offering. Not an exact oscillator measurement |
-| PRId/FCR0 | `0x00002321` / `0x00002310` | Observed raw IP32 pair, corroborated by reported revision 2.1 / 1.0 |
+| PRId/FCR0 | `0x00002321` / `0x00002310` | Established raw IP32 pair, corroborated by reported revision 2.1 / 1.0 |
 | Primary caches | Separate 32 KiB, two-way, 32-byte lines | Original MIPS/NEC documentation and matching boot report |
-| Secondary cache | Present, 1 MiB, 32-byte lines | Observed capacity and line size. Direct mapping follows the applicable NEC manual (inferred) |
+| Secondary cache | Present, 1 MiB, 32-byte lines | Established capacity and line size. Direct mapping follows the applicable NEC manual (inferred) |
 | Memory endianness | Big endian | The SGI board runs the chip big-endian; the chip supports other modes |
 | Count rate | Count at half the pipeline clock: nominal 100 MHz for a 200 MHz CPU | NEC default and the observed approximately 100 MHz timer. Not a factory strap measurement |
-| EC, processor/system divisor | **Unknown physical value.** No factory value was captured | CPU speed alone allows multiple legal system clocks. No factory EC value was captured. Stock PROM and IRIX 6.5.30 never read it ([below](#what-the-stock-prom-and-irix-kernel-do-on-an-r5000)), so any legal value is an approximation for guest-visible behavior. `x-r5000-ec` overrides it for development |
+| EC, processor/system divisor | **Unknown physical value.** No factory value was captured | CPU speed alone allows multiple legal system clocks. No factory EC value was captured. Stock PROM and IRIX 6.5.30 never read it ([below](#what-the-stock-prom-and-irix-kernel-do-on-an-r5000)), so any legal value is inferred for guest-visible behavior. `x-r5000-ec` overrides it for development |
 | EP, writeback timing | **Unknown physical value.** No factory value was captured | No factory mode-stream or raw Config evidence. Never read by that software, same limit. `x-r5000-ep` overrides it for development |
 | Software Config K0/SE at cold reset | Hardware undefined. Cleared CPU policy selects K0=2/SE=0 | Functional defaults, not factory values. Stock PROM overwrites K0 and clears SE before using any cache, so the defaults do not conflict with it |
 | Exact PCA suffix/PCB and processor marking | **Unresolved** | Catalogue establishes a family, not an exact manufactured assembly/vendor/stepping |
@@ -47,7 +47,7 @@ The CPU speed alone allows several legal system clocks, so EC cannot be derived 
 
 ## What the stock PROM and IRIX kernel do on an R5000
 
-Sources: the chips reverse-engineering notes on the PROM ([PROM and the R5000](../../software/firmware/ip32/prom-r5000.md); images 4.8 and 4.18 read routine by routine, sixteen others surveyed) and a reading of the IRIX 6.5.30 IP32 kernel objects (earlier kernels not read). The authors read shipped binaries and ran no hardware. Every row below is a **software expectation** at the notes' established grade unless it says otherwise; a software expectation is not a hardware contract. Identifiers from the binaries are omitted.
+Sources: the chips reverse-engineering notes on the PROM ([PROM and the R5000](../../software/firmware/ip32/prom-r5000.md); images 4.8 and 4.18 read routine by routine, sixteen others surveyed) and a reading of the IRIX 6.5.30 IP32 kernel objects (earlier kernels not read). The authors read shipped binaries and ran no hardware. Every row below is **established** at the notes' established grade unless it says otherwise; established is not a hardware contract. Identifiers from the binaries are omitted.
 
 **Identity and CPU workarounds.**
 

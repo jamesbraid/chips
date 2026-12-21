@@ -2,17 +2,17 @@
 
 Status: **draft, not independently reviewed.** Companion to the [video-in page](video-in.md) (how a capture starts and what the completion packet carries), the [LINC register map](linc-register-map.md) and the [DIVO scoping datasheet](README.md). This page answers what the buffer holds: the byte layout of each packing the VL plug-in offers, what the packer files are, which rows each field takes, and what one completion packet covers. `B2` is the 2.4 software defined in the scoping datasheet. Nothing here comes from a real board.
 
-Grades follow [AGENTS.md](../../AGENTS.md) and map to the six ratings a QEMU manual page uses:
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. This page splits established in two:
 
-| Grade here | Meaning | QEMU rating |
-|---|---|---|
-| **established (guide)** | a published page states it: SGI *DIVO Option and DIVO-DVC Option Owner's Guide*, 007-3524-004, cited by printed page | established |
-| **SE** | the shipped plug-in, firmware or packer files do exactly this (a binary reading; what software sends and expects, not proof of what the board does) | software expectation |
-| **inferred** | a reasoned reading, reasoning given | inferred |
-| **approximation** | a stand-in a model must choose | approximation |
-| **unknown** | not settled; the route is on [video-in.md section 8](video-in.md#8-what-the-shipped-software-leaves-open) | unknown |
+| Grade here | Meaning |
+|---|---|
+| **established (guide)** | a published page states it: SGI *DIVO Option and DIVO-DVC Option Owner's Guide*, 007-3524-004, cited by printed page |
+| **SE** | established from a binary: the shipped plug-in, firmware or packer files do exactly this (what software sends and expects, not proof of what the board does) |
+| **inferred** | a reasoned reading, reasoning given |
+| **inferred** | a stand-in a model must choose |
+| **unknown** | not settled; the route is on [video-in.md section 8](video-in.md#8-what-the-shipped-software-leaves-open) |
 
-Where [video-in.md](video-in.md) writes "established (F)" for a function read in full from the firmware, the rating is SE under the table above; that page keeps its own wording.
+Where [video-in.md](video-in.md) writes "established (F)" for a function read in full from the firmware, the grade is SE under the table above; that page keeps its own wording.
 
 ## Sources and exposure
 
@@ -54,7 +54,7 @@ Read with objdump and readelf from the toolchain image, plus decompiler output u
 
 Every colour-space or packing change runs `divoColorspaceSetup` (`0x5ffebdc0`): it loads the packer for the memory node's packing by name (`divoLoadPackerFromDisk`, `0x5ffe5d00`; `.pb` when the pipe record's second word is non-zero, which is the capture pipe, see [video-in.md](video-in.md) section 2), sends the 1280-byte microcode body (section 5), writes the packer configuration bits to window word `0x05000510`, and writes the colour matrix to board addresses `0x07e00048` and `0x07e0004c` and the mode words to `0x07e00050` and `0x07e00054`. A change of packing alone also checks that the width is still a multiple of the group (section 3). SE.
 
-The buffer holds the memory node's colour space. The video side of the capture is 4:2:2:4 serial or 4:4:4:4 dual serial (the source node's `VL_FORMAT`, guide p. 25); the board converts between the two (guide appendix D, not read for this page). A model that does not convert should present video-side data through a YCbCr packing in the CCIR601 space. approximation.
+The buffer holds the memory node's colour space. The video side of the capture is 4:2:2:4 serial or 4:4:4:4 dual serial (the source node's `VL_FORMAT`, guide p. 25); the board converts between the two (guide appendix D, not read for this page). A model that does not convert should present video-side data through a YCbCr packing in the CCIR601 space. inferred.
 
 Old-style packing numbers (1 to 32) are accepted and mapped to a new packing plus a colour space: the mapping routine at `0x5ffe8080` returns 58 (R4444_8) for 1 and 2, 61 (R242_8) for 5, 62 (4_8) for 6, 74 for 16, 57 (4444_8) for 22, 64 (4444_10_10_10_2) for 24 and 25, 70 (4444_10_in_16_L) for 30 and 55 (444_8) for 32; the dispatch accepts no other old value, and refuses every other value below 0x33. The guide's old names (for example `VL_PACKING_YVYU_422_8` for R242_8 and `VL_PACKING_Y_8_P` for 4_8, p. 87 and 85) fit 5 and 6; pairing the others with old names needs the VL header. SE for the mapping, inferred for the names.
 
@@ -134,7 +134,7 @@ Notes on the inventory: `H` and `G` are the file-header and derived sources abov
 
 The two doubles of the Rice case are read through the global pointer at `gp - 31264` and `gp - 31256` (gp is `0x5fffe4e8`): `0x5fff6ac8` holds 1.07 and `0x5fff6ad0` holds 0.125, so the +7 rounds a bit count up before the scale to bytes and 1.07 leaves 7% headroom. The height `+0x3c` is 243 or 288 in field mode and 486 or 576 in frame mode (the plug-in's defaults; `VL_SIZE` can change it), and the uncompressed case does not halve it. Rows are packed with no gap, so a row starts at row number x row bytes, and the buffer ends after the last row; it is not rounded to a page. The DMA page count is the buffer bytes over 16384, rounded up, and the firmware refuses a mismatch ([video-in.md](video-in.md) section 3 item 4). The driver's cap of `0x32a000` bytes is 720 x 576 x 8, one 576-line frame at 64 bits per pixel. Worked values at 720 wide: 2424_8 (2160 bytes per row) is 524,880 bytes per 525 field and 1,049,760 per 525 frame; R4444_8 (2880 bytes per row) is 829,440 per 625 field and 1,658,880 per 625 frame. Which control sets the raster flag at `+0x2c` was not traced. SE.
 
-**Pad bits.** For `_L` packings (value left-justified), the guide says a reader may assume the low pad bits copy the top bits of the component; for `_R` packings the high pad bits are zero (or, for the 12- and 13-bit signed `_R` packings, sign extension); `x` bits are undefined (guide p. 81 and 82). A capture model, as the writer, should fill pad bits that way. approximation.
+**Pad bits.** For `_L` packings (value left-justified), the guide says a reader may assume the low pad bits copy the top bits of the component; for `_R` packings the high pad bits are zero (or, for the 12- and 13-bit signed `_R` packings, sign extension); `x` bits are undefined (guide p. 81 and 82). A capture model, as the writer, should fill pad bits that way. inferred.
 
 ## 4. Byte-offset tables
 
@@ -664,7 +664,7 @@ Observations about the files: the `.z` and `.l8` suffixes exist only for the six
 - **Field mode (4).** `video_in_vip_program_dmas` (F `0x8000f3d0`) programs one transfer per field into consecutive pages. A buffer is one field's active lines, line 0 first, in memory order. SE.
 - **Frame mode (1).** `video_frin_vip_program_dmas` (F `0x80012540`) programs each field with a row skip equal to the row length, so a field's lines land on every other row of the buffer. The buffer is lines-per-field x 2 rows. Field line `k` of the field written to the even rows is row `2k`; for the other field it is row `2k + 1`. SE.
 
-**Which field takes which rows.** The firmware's choice is made in `video_frin_vip_program_dmas` from three values: `dominance` (control word 7, 0 or 1), `timing` (0 for 525, 1 for 625) and the low bit of `field_count`. With `odd = ((dominance == 0) != (timing == 0)) != ((field_count & 1) == 0)` the field goes to the odd rows when `odd` and to the even rows otherwise. Checked in the page-by-page loop: when `odd` is clear every segment starts on an even row, when set on an odd row (F `0x80012b94` and `0x80012ba4`). The same expression with the roles of timing and dominance appears in the MSC thread (F `rpc_msc_thread` `0x800089f0`). The stride set-up for the page-by-page loop is at `0x800126b4` to `0x800126bc` (software expectation, disassembly). SE. Written out:
+**Which field takes which rows.** The firmware's choice is made in `video_frin_vip_program_dmas` from three values: `dominance` (control word 7, 0 or 1), `timing` (0 for 525, 1 for 625) and the low bit of `field_count`. With `odd = ((dominance == 0) != (timing == 0)) != ((field_count & 1) == 0)` the field goes to the odd rows when `odd` and to the even rows otherwise. Checked in the page-by-page loop: when `odd` is clear every segment starts on an even row, when set on an odd row (F `0x80012b94` and `0x80012ba4`). The same expression with the roles of timing and dominance appears in the MSC thread (F `rpc_msc_thread` `0x800089f0`). The stride set-up for the page-by-page loop is at `0x800126b4` to `0x800126bc` (established, disassembly). SE. Written out:
 
 | Standard | Dominance | Field count even | Field count odd |
 |---|---|---|---|

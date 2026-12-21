@@ -1,7 +1,7 @@
 # DM2 VBOB control messages
 
 Status: **draft, not independently reviewed.** Part of the [DM2 scoping datasheet](README.md). Pipe start, field parity, the stream counter and the output-raster arithmetic are in the [pipe and timing note](pipes-timing.md).
-Grades: **E** software expectation (read from shipped code; established only where a published manual or a measurement is cited) (read in disassembly or the object's own tables), **I** inferred, **U** unknown, each with what would settle it. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
+Grades: **E** established (read from shipped code; established only where a published manual or a measurement is cited) (read in disassembly or the object's own tables), **I** inferred, **U** unknown, each with what would settle it. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md).
 Decompiler output was used for navigation only; every E below was checked against instructions or data.
 
 ## Sources

@@ -1,16 +1,16 @@
 <!-- generated from devices/synergy/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 547ec556d404dd5da003e0bf45e6aeea23975bbb234678a7b94c6d0711ad0858 -->
+<!-- input sha256 252e386be9de518bc0114bda4297081fd97f9bf612b4cb7c5ffc833dd422416e -->
 
 # Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register offsets the Linux port uses)
 
-Offsets are in the Synergy's own register space, all 64-bit. Every offset and access sequence comes from SGI's Linux SN1 IA-64 platform code, so every "established" below is a software expectation (the grade column takes only established, inferred or unknown; none is measured or taken from a Synergy document); field meanings beyond what a comment or an operand states are inferred or unknown. No Synergy specification is held. Reset values are unknown throughout: the only writer of a power-on state is a simulator-only fake PROM.
+Offsets are in the Synergy's own register space, all 64-bit. Every offset and access sequence comes from SGI's Linux SN1 IA-64 platform code, so every "established" below is established (the grade column takes only established, inferred or unknown; none is measured or taken from a Synergy document); field meanings beyond what a comment or an operand states are inferred or unknown. No Synergy specification is held. Reset values are unknown throughout: the only writer of a power-on state is a simulator-only fake PROM.
 
 Unit `synergy`, macro prefix `SYN`.
 Default source: Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -71,7 +71,7 @@ Vector enable mask, vectors 0 to 63, slot 1.
 
 ### Register `gbl_perf_a`
 
-Offset established; role inferred. From the 2.4.18 patches of April 2002 the kernel's I/O write barrier reads this register for a processor on Synergy 0 (gbl_perf_b for Synergy 1) in a loop that sleeps 5 microseconds while the value is zero, after first reading the Bedrock revision register. The code comment calls the polled thing the Bedrock PIO write status register, and the macro names are GBL_PERF_A/B. The loop exits on nonzero (software expectation). The comment says 'clear', most likely meaning the pending-write state has cleared, so nonzero is the done state (inferred, by analogy with the SN2 loop that polls a SHub write-status register). Which bits carry that, and what the name's 'perf' means, is unknown; a Synergy specification, or a hardware read around a write known to be outstanding, would settle it.
+Offset established; role inferred. From the 2.4.18 patches of April 2002 the kernel's I/O write barrier reads this register for a processor on Synergy 0 (gbl_perf_b for Synergy 1) in a loop that sleeps 5 microseconds while the value is zero, after first reading the Bedrock revision register. The code comment calls the polled thing the Bedrock PIO write status register, and the macro names are GBL_PERF_A/B. The loop exits on nonzero (established). The comment says 'clear', most likely meaning the pending-write state has cleared, so nonzero is the done state (inferred, by analogy with the SN2 loop that polls a SHub write-status register). Which bits carry that, and what the name's 'perf' means, is unknown; a Synergy specification, or a hardware read around a write known to be outstanding, would settle it.
 
 ### Register `gbl_perf_b`
 

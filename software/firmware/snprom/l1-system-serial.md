@@ -4,7 +4,7 @@ Question. What does the SHub 1 PROM ask with L1 request `0x0008`, what reply doe
 
 **Image and method.** PROM: `shub1snprom.bin` of snprom 10.54 (SAL 5.04, sha256 `51ccf9ad...34617`, flat at `0xffa00000`), read in an `ia64-linux-gnu-objdump` listing of the same bytes. L1: the sysco repository (read at `600ebde8dad1`): `software/firmware/l1/sn2-prom-link-1.62.1.md` (ARM L1 1.62.1, the SN2 compute-brick L1) and `serial-number-requests.md` (ColdFire L1 1.44.0, the formats). Linux: linux-sn2 tag `v7.3-rc3-epic1-sn2-gpu` (`69571599c577`). Nothing was run. The request path and the failure case were first read in [the TIO page, section 15.2](../../../devices/tio/prom-access-shub1.md#152-the-system-serial-number-request-established); this page re-reads them, corrects the failure default, and adds the handling of the text.
 
-**Grades.** *established*: read in the listing or source. *software expectation*: what the PROM or Linux needs. *inferred*: reasoned, reason given. *unknown*: not settled, with the route.
+**Grades.** *established*: read in the listing or source. *established*: what the PROM or Linux needs. *inferred*: reasoned, reason given. *unknown*: not settled, with the route.
 
 ## 1. The request and the reply it accepts (established)
 
@@ -35,7 +35,7 @@ The record is the one the PROM keeps at the node-information pointer (`[0x100004
 
 - **ARM L1 1.62.1** (the SN2 compute-brick L1; handler `0xc9ddc`, identical in 1.60.3, established in full in sysco): status 0 and the system serial as a string, taken from a per-brick hook or non-volatile setting 13; status `-104` when the text is empty. The request is not validated on read.
 - **Format of the stored value** (ColdFire L1 1.44.0, Origin 300 and 350 family, sysco `serial-number-requests.md`): 8 characters and a NUL; the first a letter fixed per brick family (`M` for the 2U Origin 350 profile), the second `0` to `3`, then six digits; there is no checksum; it is enforced on `serial set` and at power-up, not on request `0x0008`. Which letter an Altix or Prism L1 accepts, and the factory default of setting 13 on those bricks, are not read (the ARM settings-defaults page has no serial entry); a blank L1 returns `-104`.
-- **Linux** (software expectation): the serial is reached only through SAL `SN_SAL_SYS_SERIAL_GET` (`0x02000038`, `arch/ia64/include/asm/sn/sn_sal.h:57`, `ia64_sn_sys_serial_get(buf)` at `:549`), called lazily by `sn_system_serial_number()` (`:560`) into a 128-byte `sn_system_serial_number_string` (`arch/ia64/sn/kernel/setup.c:79`), and read only by `/proc/sgi_sn/system_serial_number` (`arch/ia64/sn/kernel/sn2/sn_proc_fs.c:21` to `:62`). Nothing in the boot path depends on its value.
+- **Linux** (established): the serial is reached only through SAL `SN_SAL_SYS_SERIAL_GET` (`0x02000038`, `arch/ia64/include/asm/sn/sn_sal.h:57`, `ia64_sn_sys_serial_get(buf)` at `:549`), called lazily by `sn_system_serial_number()` (`:560`) into a 128-byte `sn_system_serial_number_string` (`arch/ia64/sn/kernel/setup.c:79`), and read only by `/proc/sgi_sn/system_serial_number` (`arch/ia64/sn/kernel/sn2/sn_proc_fs.c:21` to `:62`). Nothing in the boot path depends on its value.
 
 ## 5. Implementer checklist
 

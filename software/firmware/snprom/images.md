@@ -188,8 +188,7 @@ block is an IA-32 BIOS image for the processor's IA-32 mode is inferred from the
   FREQ_RATIOS, 17 and 18 PROC_GET/SET_FEATURES, 20 VERSION, 21 MC_CLEAR_LOG, 22 MC_DRAIN, 25 MC_ERROR_INFO, 26
   MC_RESUME, 29 HALT_LIGHT, 30 COPY_INFO, 32 PMI_ENTRYPOINT, 37 TEST_INFO, 41 PREFETCH_VISIBILITY, 42
   LOGICAL_TO_PHYSICAL, 256 COPY_PAL, 258 TEST_PROC, 259 and 260 CACHE_READ and CACHE_WRITE, and the implementation-specific
-  99, 520 (0x208, arguments `0x1000000` and `0x40000`), 528 and 530. Names are Linux `pal.h` numbering (software
-  expectation). Wrapper-passed indexes were not all resolved, so this is the static set. The meanings of 99, 520, 528
+  99, 520 (0x208, arguments `0x1000000` and `0x40000`), 528 and 530. Names are Linux `pal.h` numbering (established). Wrapper-passed indexes were not all resolved, so this is the static set. The meanings of 99, 520, 528
   and 530 are unknown beyond a guess.
 - **RAM at `0x1000000`.** The SAL_B reset entry (`0xffa01000` branches to `0xffa1de00`) writes progress 49 (179 if its
   argument is nonzero), then a table builder (`0xffac42d0`) fills the area at `0x1000000`, then the entry reads

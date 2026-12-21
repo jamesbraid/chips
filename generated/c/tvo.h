@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2bd8ed33f2f1627fb2dfb907b24d93497bfed3abb355a9cddc0f74abd0014721 */
+/* input sha256 3ea05056739b23a7e6d1e29b49f801caa961c198b54c54eef17ad7ca794c7659 */
 /* TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words
  * and the serial controller the shipped firmware uses for it */
 #ifndef TVO_GEN_H
@@ -19,14 +19,11 @@
  */
 /* pixel_mux: rw32, space dg_bus, reset unknown; display-generator firmware,
  * read as a listing */
-/* software expectation */
-#define TVO_PIXEL_MUX_OFFSET                         0x6300u
-/* software expectation */
-#define TVO_PIXEL_MUX_BIT6_SHIFT                     6
+#define TVO_PIXEL_MUX_OFFSET                         0x6300u /* established */
+#define TVO_PIXEL_MUX_BIT6_SHIFT                     6 /* established */
 #define TVO_PIXEL_MUX_BIT6_MASK                      0x1u
 #define TVO_PIXEL_MUX_BIT6_INPLACE (TVO_PIXEL_MUX_BIT6_MASK << TVO_PIXEL_MUX_BIT6_SHIFT)
-/* software expectation */
-#define TVO_PIXEL_MUX_MUX_SHIFT                      0
+#define TVO_PIXEL_MUX_MUX_SHIFT                      0 /* established */
 #define TVO_PIXEL_MUX_MUX_MASK                       0x3fu
 #define TVO_PIXEL_MUX_MUX_INPLACE (TVO_PIXEL_MUX_MUX_MASK << TVO_PIXEL_MUX_MUX_SHIFT)
 
@@ -39,10 +36,8 @@
  */
 /* option_mode: w32, space dg_bus, reset unknown; display-generator firmware,
  * read as a listing */
-/* software expectation */
-#define TVO_OPTION_MODE_OFFSET                       0x8400u
-/* software expectation */
-#define TVO_OPTION_MODE_BOARD_TYPE_SHIFT             11
+#define TVO_OPTION_MODE_OFFSET                       0x8400u /* established */
+#define TVO_OPTION_MODE_BOARD_TYPE_SHIFT             11 /* established */
 #define TVO_OPTION_MODE_BOARD_TYPE_MASK              0x3u
 #define TVO_OPTION_MODE_BOARD_TYPE_INPLACE (TVO_OPTION_MODE_BOARD_TYPE_MASK << TVO_OPTION_MODE_BOARD_TYPE_SHIFT)
 
@@ -56,8 +51,7 @@
  */
 /* i2c_data: rw32, space dg_bus, reset unknown; display-generator firmware, read
  * as a listing */
-/* software expectation */
-#define TVO_I2C_DATA_OFFSET                          0xa000u
+#define TVO_I2C_DATA_OFFSET                          0xa000u /* established */
 
 /*
  * Serial-bus controller control and status word. Written with 0x80 (reset),
@@ -80,32 +74,19 @@
  */
 /* i2c_ctl: rw32, space dg_bus, reset unknown; display-generator firmware, read
  * as a listing */
-/* software expectation */
-#define TVO_I2C_CTL_OFFSET                           0xa001u
+#define TVO_I2C_CTL_OFFSET                           0xa001u /* established */
 
-/* software expectation */
-#define TVO_BOARD_TYPE                               0x3u
-/* software expectation */
-#define TVO_I2C_CTRL_ENABLE                          0xc1u
-/* software expectation */
-#define TVO_I2C_CTRL_RESET                           0x80u
-/* software expectation */
-#define TVO_I2C_CTRL_START                           0xc5u
-/* software expectation */
-#define TVO_I2C_CTRL_STOP                            0xc3u
-/* software expectation */
-#define TVO_I2C_STATUS_BUSY                          0x80u
-/* software expectation */
-#define TVO_I2C_STATUS_NOACK                         0x8u
-/* software expectation */
-#define TVO_SLAVE_READ                               0xefu
-/* software expectation */
-#define TVO_SLAVE_WRITE                              0xeeu
-/* software expectation */
-#define TVO_VOC_ID_0                                 0x5eu
-/* software expectation */
-#define TVO_VOC_ID_1                                 0x5fu
-/* software expectation */
-#define TVO_VOC_ID_2                                 0x60u
+#define TVO_BOARD_TYPE                               0x3u /* established */
+#define TVO_I2C_CTRL_ENABLE                          0xc1u /* established */
+#define TVO_I2C_CTRL_RESET                           0x80u /* established */
+#define TVO_I2C_CTRL_START                           0xc5u /* established */
+#define TVO_I2C_CTRL_STOP                            0xc3u /* established */
+#define TVO_I2C_STATUS_BUSY                          0x80u /* established */
+#define TVO_I2C_STATUS_NOACK                         0x8u /* established */
+#define TVO_SLAVE_READ                               0xefu /* established */
+#define TVO_SLAVE_WRITE                              0xeeu /* established */
+#define TVO_VOC_ID_0                                 0x5eu /* established */
+#define TVO_VOC_ID_1                                 0x5fu /* established */
+#define TVO_VOC_ID_2                                 0x60u /* established */
 
 #endif /* TVO_GEN_H */

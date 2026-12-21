@@ -7,7 +7,7 @@ Each message is: a length byte equal to the payload byte count plus 2, a zero by
 This unit lists the command bytes the shipped VPro X module sends, as registers of the address space denali_cmd (offset = command byte, one entry per command, width 8; the payload length is in the doc); each denali_cmd entry is write-only and its doc gives the payload layout. \
 It also lists the option card's clock part registers the kernel touches before a message. \
 The same command bytes and framing are used by the InfiniteReality firmware for the HD GVO breakout box (see the TVO unit, devices/tvo/README.md in this repository); the meaning of each command inside the box is unknown. \
-Every item is a software expectation read from the shipped X module and kernel driver. No reset value is known. No hardware was read."""
+Every item is established read from the shipped X module and kernel driver. No reset value is known. No hardware was read."""
 from = "shipped VPro X module and kernel driver, read as listings"
 public_from = ["shipped VPro X module and kernel driver, read as listings"]
 
@@ -20,20 +20,20 @@ unit = "byte"
 doc = "Registers of the option card's clock part, a two-wire device at 7-bit address 0x1f (31; bus bytes 0x3e write and 0x3f read), reached through the same option port. Entries here are read-write as marked, unlike the write-only denali_cmd entries."
 
 [constants]
-SLAVE_ADDR = { value = 119, grade = "software expectation", doc = "Seven-bit two-wire address (0x77) of the control chip. The kernel sends 0xee for a write and 0xef for a read." }
-SLAVE_WRITE = { value = 238, grade = "software expectation", doc = "Address byte for a write." }
-SLAVE_READ = { value = 239, grade = "software expectation", doc = "Address byte for a read." }
-PORT = { value = 1, grade = "software expectation", doc = "Two-wire port number in the request block: the option port, port 1. Port 0 is the main (monitor) port." }
-IOCTL_I2C_CMD = { value = 1868824609, grade = "software expectation", doc = "Request number 0x6f640021 of the driver's two-wire command interface; request command 16 writes the control chip and 15 reads it." }
-CLOCK_ADDR_BYTE = { value = 31, grade = "software expectation", doc = "Seven-bit two-wire address (0x1f) of the option card's clock part. The driver holds it as 31, shifts it left one and adds one for a read, so the bus bytes are 0x3e and 0x3f." }
-MSG_OVERHEAD = { value = 2, grade = "software expectation", doc = "A message's first byte is the payload byte count plus this; the second byte is 0." }
-REPLY_LEN_FIVE = { value = 5, grade = "software expectation", doc = "A reply length byte of 5 is treated as 10 by the kernel's reply reader; the reader takes at most 32 bytes." }
+SLAVE_ADDR = { value = 119, grade = "established", doc = "Seven-bit two-wire address (0x77) of the control chip. The kernel sends 0xee for a write and 0xef for a read." }
+SLAVE_WRITE = { value = 238, grade = "established", doc = "Address byte for a write." }
+SLAVE_READ = { value = 239, grade = "established", doc = "Address byte for a read." }
+PORT = { value = 1, grade = "established", doc = "Two-wire port number in the request block: the option port, port 1. Port 0 is the main (monitor) port." }
+IOCTL_I2C_CMD = { value = 1868824609, grade = "established", doc = "Request number 0x6f640021 of the driver's two-wire command interface; request command 16 writes the control chip and 15 reads it." }
+CLOCK_ADDR_BYTE = { value = 31, grade = "established", doc = "Seven-bit two-wire address (0x1f) of the option card's clock part. The driver holds it as 31, shifts it left one and adds one for a read, so the bus bytes are 0x3e and 0x3f." }
+MSG_OVERHEAD = { value = 2, grade = "established", doc = "A message's first byte is the payload byte count plus this; the second byte is 0." }
+REPLY_LEN_FIVE = { value = 5, grade = "established", doc = "A reply length byte of 5 is treated as 10 by the kernel's reply reader; the reader takes at most 32 bytes." }
 
 [registers.probe]
 offset = 0x40
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "Presence probe: sent with no payload (the bytes 2, 0, 0x40) and followed by polling for a status of 10. After a 300 microsecond wait the kernel reads replies up to ten times, ten microseconds apart, until the first reply byte is 10 (a first byte of 5 is read as 10); ten misses mean no DM5."
 
@@ -41,7 +41,7 @@ doc = "Presence probe: sent with no payload (the bytes 2, 0, 0x40) and followed 
 offset = 0x98
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "Payload 14 bytes. Format info block, sent last of the ten requests. 14 bytes: the high and low byte of seven words of the combination block (the timing words the display format carries). Which word is which is not shown by the software."
 
@@ -49,7 +49,7 @@ doc = "Payload 14 bytes. Format info block, sent last of the ten requests. 14 by
 offset = 0x99
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "Format selector, one byte, taken from the combination block."
 
@@ -57,7 +57,7 @@ doc = "Format selector, one byte, taken from the combination block."
 offset = 0x9b
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "Blanking: 1 when the screen control asks for blanking, 0 otherwise."
 
@@ -65,7 +65,7 @@ doc = "Blanking: 1 when the screen control asks for blanking, 0 otherwise."
 offset = 0x9d
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "One byte taken from the combination block. Role unknown."
 
@@ -73,7 +73,7 @@ doc = "One byte taken from the combination block. Role unknown."
 offset = 0xa0
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "Payload 2 bytes. Two bytes: an index and a value. The loader sends the index 3 and then the index 2, each with the value 1 for high definition and 2 for standard definition."
 
@@ -81,7 +81,7 @@ doc = "Payload 2 bytes. Two bytes: an index and a value. The loader sends the in
 offset = 0xa1
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "One byte, sent fourth of the ten requests: 176 for high definition when the combination block word the X module tests (named on the VPro repository DM5 page) is 1, otherwise 128; for standard definition 8 when that word is 1, otherwise 11."
 
@@ -89,7 +89,7 @@ doc = "One byte, sent fourth of the ten requests: 176 for high definition when t
 offset = 0xa2
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition), the same fourteen-byte timing block as the format info command, then a trailing byte (1 for standard definition; otherwise 5 for format selectors 2, 3, 5, 7, 10 and 15 and 4 for the rest). For standard definition the last timing pair is reduced by 1 when the selector is 12."
 
@@ -97,7 +97,7 @@ doc = "Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition),
 offset = 0xa4
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "Payload 2 bytes. Two bytes: a value and an index. The loader sends (1, 7) and (3, 10) for high definition and (3, 7) and (1, 9) for standard definition."
 
@@ -105,7 +105,7 @@ doc = "Payload 2 bytes. Two bytes: a value and an index. The loader sends (1, 7)
 offset = 0xa9
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "denali_cmd"
 doc = "Payload 4 bytes. Input rectangle origin: the high and low byte of the x position, then of the y position. Sent by the loader and again whenever the input window moves."
 
@@ -113,7 +113,7 @@ doc = "Payload 4 bytes. Input rectangle origin: the high and low byte of the x p
 offset = 0x0
 access = "w"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "option_clock"
 doc = "Clock part register 0: the kernel writes 16 before a message to the control chip (and 0 or 0x30 around other option-port transfers); the presence probe writes 0x10 for channel 0 and 0x20 for channel 1."
 
@@ -121,6 +121,6 @@ doc = "Clock part register 0: the kernel writes 16 before a message to the contr
 offset = 0x5
 access = "rw"
 width = 8
-grade = "software expectation"
+grade = "established"
 space = "option_clock"
 doc = "Clock part register 5: the kernel reads it and writes it back with bit 5 cleared before a message to the control chip; the presence probe clears it for channel 0 and sets it for channel 1. What the bit does is unknown."

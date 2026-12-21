@@ -38,7 +38,7 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 - Release the external reset by clearing ring-base bit 0 (see [mace_isa](../mace_isa/README.md#bring-up-sequence)).
 - The serial ports are brought up as described in [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#bring-up-sequence).
 - The calendar clock is initialised by the IRIX monitor by switching to register bank 1, changing two extended control
-  registers and returning to bank 0; the kernel reads the time through BCD registers (software expectation, see
+  registers and returning to bank 0; the kernel reads the time through BCD registers (established, see
   [the MACE page](../mace/README.md#calendar-clock-established-sequences-inferred-chip) and
   [the DS1685 page](../ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32)).
 
@@ -48,7 +48,7 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
   pulse from the Super I/O) into slot 4. Serial devices: bits 20 and 26 (established, [mace] 125; see
   [mace_isa](../mace_isa/README.md#interrupts)).
 - IRIX wires the power button through the clock's alarm interrupt: the handler tests status bit 8 and bit 7 of clock
-  register 12 (software expectation, [the MACE page](../mace/README.md#interrupts-software-expectation-mace_intr-setmaceisavector-mace_mask_)).
+  register 12 (established, [the MACE page](../mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_)).
 
 ## DMA and descriptor formats
 
@@ -60,7 +60,7 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 
 - Each 8-bit register occupies a 256-byte slice of the internal view (established, [mace] 133). The clock code (and
   Linux and OpenBSD, for the clock and the serial ports) reads a register at offset `n` at `n + 7`; the IRIX parallel-port
-  driver reads at `n` itself (software expectation, [the MACE page](../mace/README.md#byte-order)). Which lanes of a slice decode
+  driver reads at `n` itself (established, [the MACE page](../mace/README.md#byte-order)). Which lanes of a slice decode
   as the register is unknown; settled by reading lanes 0 to 7 of one slice on hardware.
 - The bus is big-endian ([mace] 170).
 
@@ -90,9 +90,9 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 
 - IRIX reaches the clock through `cpu_rtcinit`, `powerintr`, `set_autopoweron`, `read_dallas_nvram`, `rtodc` and
   `wtodc`; the sequences are recorded on [the MACE page](../mace/README.md#calendar-clock-established-sequences-inferred-chip) and
-  [the DS1685 page](../ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32) (software expectation).
+  [the DS1685 page](../ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32) (established).
 - Linux binds the clock as a DS1685-class device at the MACE ISA base plus 0x20000 with a 0x100 register step and BCD mode
-  (software expectation, `ip32-platform.c`; see [the DS1685 page](../ds1685/README.md#driver-probe-linux-in-order)).
+  (established, `ip32-platform.c`; see [the DS1685 page](../ds1685/README.md#driver-probe-linux-in-order)).
 
 ## Errata and driver workarounds
 

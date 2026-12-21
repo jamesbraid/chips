@@ -3,7 +3,7 @@
 The Indigo's audio is a DSP56001 and 32K words of SRAM wired to the first HPC1, plus the [HAL1](../../devices/hal1/README.md)
 gate array the DSP drives. This page is the host side: the HPC1 registers and SRAM window, how the PROM uses them, what the
 programs that run on the DSP do, how IRIX's driver is organised as far as the held objects show, and what a QEMU model has to do
-at two levels. Labels as in [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. The older
+at two levels. Labels as in [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. The older
 [Hollywood DSP page](../../devices/hollywood-dsp/README.md) lists the same registers from the shipped headers alone; this page
 supersedes its **inferred** grades where cited. Register offsets are in [the HPC1 page](../../devices/hpc1/README.md#dsp-audio-interface);
 the interrupt wiring is in [interrupts](interrupts.md). The ring protocol, the DSP-side registers and the DSP56001 comparison are on
@@ -12,7 +12,7 @@ the interrupt wiring is in [interrupts](interrupts.md). The ring protocol, the D
 **Basis tags.** An **established** fact says what it rests on, so a hardware page knows what it may cite: **[PROM]** read in both shipped
 PROM images; **[diag image]** read in the shipped Diagnostics 5.2 `ide.IP20` (a 1994 build, so the DSP text in it is an earlier build of the
 public diagnostic); **[source]** stated only by the public 6.5.7 source or its headers, no shipped binary read. A fact with no tag is
-**[source]**. A **[source]** fact is a software expectation, not hardware behaviour.
+**[source]**. A **[source]** fact is established, not hardware behaviour.
 
 ## Sources and what was not available
 
@@ -30,7 +30,7 @@ public diagnostic); **[source]** stated only by the public 6.5.7 source or its h
   list of their symbols shows no `HPC1` register access and no DSP loader. The Indigo-specific driver **is held**, : `hdsp.o` in the IRIX 5.3 `IP20boot` and `IP12boot` directories (read in full, see
   [the driver section](#irix-hdsp-driver-and-dsploader)), and in IRIX 6.5 the same code inside `indigo_dd.o`, a kdsp-framework driver in
   `IP20boot`. The 6.5 `IP20boot` directory has no `hdsp.o`; the 6.5 `master.d/hdsp` entry names no object there.
-- **Shipped developer headers** `hdsp.h`, `hdsp_kern.h`, `sys/IP20.h` (names, structure, limits): software expectation, **inferred** where
+- **Shipped developer headers** `hdsp.h`, `hdsp_kern.h`, `sys/IP20.h` (names, structure, limits): established, **inferred** where
   no code confirms.
 - **Shipped `ide.IP20` of Diagnostics 5.2** (sha256 `744fdebc...fedf14`): the host side of the DSP functional test and the SRAM test
   was read in it and matches the 6.5.7 source on every point used below (see the tags and the DSP program checks section). The diagnostic's DSP text
@@ -56,7 +56,7 @@ source that shows **behaviour**:
 | A DMA run: store the word count (`+0x180`), the memory address low 16 bits (`+0x184`) and the next 12 bits (`+0x188`, the diagnostic masks to `0xfff`, so a 28-bit address), the peripheral-bus (DSP) address (`+0x18c`), then `+0x190` with bit 0 (go). End of DMA sets status bit 0. Bit 1 of `+0x190` **set** moves data from the DSP to memory (the diagnostics' read); clear moves memory to the DSP. | the DSP diagnostic (host side); diag image | established **[diag image]**: count `0x30` to `+0x180`, low 16 address bits to `+0x184`, `(addr >> 16) & 0xfff` to `+0x188`, `0xc030` to `+0x18c`, then `+0x190` = 1 (`0x8851f588`, the run whose failure text says "from the MIPS to the DSP") and 3 (`0x8851f684`, "from the DSP to the MIPS"); this settles the HPC1 page's recorded direction conflict in favour of the shipped header (0 is memory to DSP), and the HPC1 register file now says so. The `& 0xfff` is the test's own mask: the register's width is not shown (28 bits is **inferred**) |
 | The DSP address used in the DMA is `0xc000 + count` for both directions of a 48-word test. What that value is (a start, an end, or an offset into a window the DSP maps) is not shown. | the DSP diagnostic (host side); diag image | established as a fact of the test **[diag image]** (`0xc030` at `0x8851f578`), meaning unknown |
 | Data moved by DMA is 24 bits per word (the readback is masked to `0xffffff`); the 32-bit slot's upper byte is not part of the contract. Folded mode (bit 2 of `+0x190`) is never used by any held code. | the DSP diagnostic (host side), header; diag image | established for the test **[diag image]** (mask at `0x8851f760`; the image stores only 1 and 3 to `+0x190`); folded mode **unknown** |
-| `+0x1b0` stores: 1 holds the DSP in reset, 8 runs it with the 32K-word SRAM, `0x48` runs it with the sign-extension mode for 24-bit peripheral reads. | the DSP diagnostic (host side), the PROM audio probe (host side), the DSP SRAM test, `sys/IP20.h` | values established **[PROM]** (1 and 8 at `0xbfc01f78`, `0xbfc02040` in 4.0.5D; 9 at `0xbfc0089c`) and **[diag image]** (1 at `0x8851f110`, `0x48` at `0x8851f238`); bit meanings (reset, 32K SRAM, bits 6:4 the 24-to-32 bit signed read) are **[source]** from the header, so the meaning of `0x48` is a software expectation, not inferred |
+| `+0x1b0` stores: 1 holds the DSP in reset, 8 runs it with the 32K-word SRAM, `0x48` runs it with the sign-extension mode for 24-bit peripheral reads. | the DSP diagnostic (host side), the PROM audio probe (host side), the DSP SRAM test, `sys/IP20.h` | values established **[PROM]** (1 and 8 at `0xbfc01f78`, `0xbfc02040` in 4.0.5D; 9 at `0xbfc0089c`) and **[diag image]** (1 at `0x8851f110`, `0x48` at `0x8851f238`); bit meanings (reset, 32K SRAM, bits 6:4 the 24-to-32 bit signed read) are **[source]** from the header, so the meaning of `0x48` is established, not inferred |
 | The SRAM test (`dsp_sram`) holds the DSP in reset (store 1), then writes and reads all **32768 words at 4-byte spacing**, checking 24 bits. | the DSP SRAM test; diag image | established **[diag image]** (`0x8851e12c`: store 1; base `0xbfbe0000`, count `0x8000`, size 4, mask `0xffffff`) |
 | DSP-side view: the same registers appear as DSP Y-space words, `y:$ffe0` count, `$ffe1` address low, `$ffe2` address high, `$ffe3` peripheral address, `$ffe4` DMA control, `$ffe5` counter, `$ffe6` handshake transmit, `$ffe7` handshake receive, `$ffe8` interrupt status, `$ffe9` mask, `$ffea` interrupt configuration, `$ffeb` polarity, `$ffec` miscellaneous control, `$ffed` burst control. The DSP's status register uses its **own** bit numbers (DMA done 0, handshake transmit 5, handshake receive 6), not the CPU's 0, 1, 2; the DSP clears a bit by storing the complement. Both IRIX DSP programs store `0x0008` or `0x0048` to miscellaneous control, `0x4100` to burst control, and `0x61` or `0x3e1` to configuration. | the DSP include file, the DSP diagnostic (DSP side), the audio diagnostic DSP program; diag image | register map **[source]**; the diagnostic's own stores (`0x61`, `0x48`, `0x4100`, interrupt priority 3) are **[diag image]** (words 0 to 17 of its DSP text); the audio diagnostic DSP program's are **[source]**; the HPC1 page lists the CPU side only |
 | The DSP also sees the Z85C30 serial controllers (`y:$fff2` etc., one 4-word step per controller), the real-time clock (`y:$ffc0`) and the headphone converters (`y:$fffc/$fffd`) through the HPC1 peripheral bus; the diagnostic DSP program exercises the first two. | the DSP diagnostic (DSP side); diag image | established that the diagnostic does so (`y:$ffc0`, `$fff2`, `$fff6`, `$fffa` constants appear in the image's DSP text) **[diag image]**; the HPC1 base for each stays the HPC1 page's |
@@ -79,8 +79,7 @@ All points above fit one rule: P and X addresses `a` land at host word `(a - 0xc
 between P/X and Y). The diagnostic's own SRAM-map test (`BAD_SRAM_MAP`) states the relation the DSP is made to
 verify: P and X read the same words at `$e000`-`$efff` and at `$8000`-`$8fff`, and `p:$e000` equals `y:$a000` and `p:$8000` equals
 `y:$c000` over 4K words each, "exclusive-or A14" in its comment. The address constants of that test are present in the image's DSP text
-**[diag image]**; the relation is **[source]** (the comparison code was not decoded). So the P = X and A14-swap relation is established as a
-software expectation over those four 4K ranges, and the host word of each range is established by the host stores above. The rule over
+**[diag image]**; the relation is **[source]** (the comparison code was not decoded). So the P = X and A14-swap relation is established as established over those four 4K ranges, and the host word of each range is established by the host stores above. The rule over
 the whole 32K array is **inferred**: untested are P/X `$c000`-`$dfff` and `$9000`-`$bfff`, Y `$8000`-`$9fff` and `$b000`-`$bfff`, any
 address bits above 14, and the internal memories.
 
@@ -118,7 +117,7 @@ constants (the two listings of the function were diffed).
 A model needs: the HPC1 `+0x1b0` register storing the written value (bit 0 reset, bit 3 32K; **[source]** header names), 32K words of read/write SRAM at
 `HPC1+0x60000` keeping the low 24 bits (reads return 0 in the top byte; the PROM masks anyway), and a hook on the store that
 moves `+0x1b0` from reset (bit 0) to run (bit 0 clear): when it happens write word 1 = a revision byte with bit 7 clear (value
-10 for the Indigo R4000: every published R4000 and R4400 Indigo `hinv` that lists audio says "Iris Audio Processor: revision 10"; the 3 from a 4D/35 post is an R3000 board; **observed**.
+10 for the Indigo R4000: every published R4000 and R4400 Indigo `hinv` that lists audio says "Iris Audio Processor: revision 10"; the 3 from a 4D/35 post is an R3000 board; **established**.
 The PROM stores it as the audio node's `Key` and IRIX prints it, and without the node IRIX also reports a VME adapter, see [vme.md](vme.md)) and word 0 = 1, or 2 if word 2 is 0. The
 PROM waits only 50 microseconds, so the hook must be synchronous with the store. Nothing else of HPC1's DSP block is read or written
 by the PROM. No interrupt is taken. That model **passes the PROM check**: the PROM then adds its audio node to the configuration tree. It

@@ -2,7 +2,7 @@
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cd32e16df05a7e94c820b4eaa4cf04bad456010c0b59b6419093c02df7537bab -->
+<!-- input sha256 cd42e66e99131fd2a133c09d481e0b5fbc65cc93b3dfa3d445af3e5b61e37e2a -->
 <genxml unit="mace_ethernet" prefix="MACE_ETHERNET" title="O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)">
   <doc>The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). The incoming message queue (`0x80`, `0x88`, and two more rows printed at `0x98`, one probably meant for `0x90`) and the transmit diagnostic words (`0xc0` to `0xf8`) have no entry: the specification marks them read-only, diagnostic or reserved.</doc>
   <enum name="dest_filter_mode">
@@ -108,7 +108,7 @@
     <field name="seed" start="0" size="11" type="uint" grade="established"/>
   </struct>
   <struct name="STATION" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0xa0" access="rw" reset="unknown">
-    <doc>Physical station address, 48 bits. The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (software expectation, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved.</doc>
+    <doc>Physical station address, 48 bits. The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (established, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved.</doc>
     <field name="address_byte_5" start="40" size="8" type="uint" grade="established"/>
     <field name="address_byte_4" start="32" size="8" type="uint" grade="established"/>
     <field name="address_byte_3" start="24" size="8" type="uint" grade="established"/>

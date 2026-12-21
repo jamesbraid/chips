@@ -10,7 +10,7 @@ public_from = ["census:", "public Linux SN0 Hub memory/directory header", "shipp
 # devices/hub/registers.toml. Each word here is the bit layout of a register that the census names.
 # The header states no access type for any of them. Reset defaults in the header are software constants,
 # not a reset read from hardware, so they are graded inferred; resets carried from the IRIX register table
-# are software expectation and say so in reset_from.
+# are established and say so in reset_from.
 
 [words.MD_MIG_CANDIDATE_FORMAT]
 width = 64
@@ -258,14 +258,14 @@ from = "census: 6 sites, 1 routines"
 reset = 0x18b100002
 reset_grade = "inferred"
 reset_from = "IRIX software (source not cited), register MD_MLAN_CTL (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7608"
-doc = "Layout of the one-wire (Microlan) control register. The reset value is the IRIX table's and is software expectation at most: whether the completion bit resets set is unsettled (the public header's reset constant clears it and sets both phase fields to 0x31, with no consumer; the Bridge spec's equivalent bit also points to clear), so the reset is graded inferred."
+doc = "Layout of the one-wire (Microlan) control register. The reset value is the IRIX table's and is established at most: whether the completion bit resets set is unsettled (the public header's reset constant clears it and sets both phase fields to 0x31, with no consumer; the Bridge spec's equivalent bit also points to clear), so the reset is graded inferred."
 
 [registers.md_mlan_ctl.fields]
 phi1 = { bits = [33, 27], grade = "established", doc = "Seven-bit field at 33:27 (mask 0x7f shifted 27), named MLAN_PHI1 in the header. What the field shapes is not stated by the header or by any held source, so its timing meaning is unknown.", from = "public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)" }
 phi0 = { bits = [26, 20], grade = "inferred", doc = "Seven-bit field named MLAN_PHI0. The header's mask for it is 0x7f shifted by 27, the same place as PHI1, which contradicts its shift constant of 20. The position 26:20 is taken from the shift constant and is inferred. What the field shapes is not stated by the header or by any held source, so its timing meaning is unknown.", from = "public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)" }
 pulse = { bits = [19, 10], grade = "established", doc = "Ten-bit pulse field at 19:10 (mask 0x3ff shifted 10). The header gives no time unit, so the real pulse width is unknown.", from = "public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)" }
 sample = { bits = [9, 2], grade = "established", doc = "Eight-bit sample field at 9:2 (mask 0xff shifted 2). The header gives no time unit or reference point, so the real sample offset is unknown.", from = "public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)" }
-done = { bits = [1, 1], grade = "established", doc = "Done bit, bit 1, named MLAN_DONE in the header. The header's reset constant sets only the two phase fields, but the IRIX register reset table gives the whole register's reset as 0x18b100002, so done is set at reset by that table. Whether silicon resets it set is unsettled (software expectation; see the completion-bit conflict on the Hub memory and directory page).", from = "public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)" }
+done = { bits = [1, 1], grade = "established", doc = "Done bit, bit 1, named MLAN_DONE in the header. The header's reset constant sets only the two phase fields, but the IRIX register reset table gives the whole register's reset as 0x18b100002, so done is set at reset by that table. Whether silicon resets it set is unsettled (established; see the completion-bit conflict on the Hub memory and directory page).", from = "public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)" }
 rd_data = { bits = [0, 0], grade = "established", doc = "Read-data bit, bit 0, named MLAN_RD_DATA in the header.", from = "public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)" }
 
 [registers.md_slotid_ustat]

@@ -276,7 +276,7 @@ IRIX release trees, machine tables and API projects. These are not hardware.
 
 The L1 controller prints a name for the brick type it has decided it is. The table gives each letter with the L1 print name and its offset in `l1.bin` (IRIX 6.5.30, L1 1.44.0), the name the IRIX IP35 kernel gives it, the board record name the L1 matches to choose the letter, and the product. Print names are read from the first print table in the file; the letters and board names are from sysco `software/firmware/l1/personalities.md:66,76,91@a716f7f` and were rechecked against the strings. SGI's published L1 guide lists only c, i, p, r, x, n, g and ? (007-3938-005 Table 3-1, printed p.70); the Linux header uses the same letters in lower case. The IRIX host folds some letters before naming them: 4 and A to I, Y to X, E to #, & to N, 0 to V. A letter the host does not name prints as "Unknown" there. A letter with no entry in the L1 print table (A, G, I, N, P, R, T, X) prints as itself.
 
-Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../AGENTS.md): established, inferred, unknown.
 
 ### Origin 3000, Origin 300, Fuel and Chimera letters
 
@@ -753,7 +753,7 @@ Short names the topology script and the L1 print, initials, and a part label. Th
 ## Conflicts and unsure mappings
 
 Each entry below was rechecked against more sources after the first list was made. A conclusion carries a label:
-established, inferred or still unresolved. **Observed** and **software expectation** are as in [AGENTS.md](../AGENTS.md), and so are **approximation** and **unknown**. "Open" says what would settle what remains. Entries without a label
+established, inferred or still unresolved. **Established** are as in [AGENTS.md](../AGENTS.md), and so are **inferred** and **unknown**. "Open" says what would settle what remains. Entries without a label
 (Eclipse, Speedo and IP30, Ultra and Newpress, Hollywood, Ktown) were not rechecked and stand as first recorded.
 The tables mark unsure rows with "(?)". Nothing here is settled by preference.
 
@@ -935,7 +935,7 @@ appear in any SGI document other than the shipped IP35 header.
 **IP39.** Unresolved. The name sits in the IO7 PROM and IP35 kernel board-name lists beside IP45, IP34, IP53 and IP59, and the
 shipped topology script maps a hinv board named IP39 to the Origin 300 short name, the same as IP45. The chips page
 `devices/crosstalk/host-ends.md` calls IP39 the Onyx 4 board but cites no source, and two held Onyx4 hinv captures show an IP53 or IP59 node
-instead (the 2021 Onyx4 capture shows IP59_4CPU). Open: one hinv line from an IP39 board; the topology mapping is a software expectation only.
+instead (the 2021 Onyx4 capture shows IP59_4CPU). Open: one hinv line from an IP39 board; the topology mapping is established only.
 
 **The Chimera L1 types by product.** Established: type 9 is the Tezro tower (board record WS_INT_53, 12 of 12 held Tezro hinv
 captures; SGI's update guides say "Chimera desktop workstation"); type 7 is the Origin 350 server brick (2U_INT_53; the guides say

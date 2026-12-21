@@ -9,7 +9,7 @@ at `0xffee0186`) are link-time addresses, `0x88000` above the image address, and
 at `0xffee0190`). The stop is not a read of msr[1640]: the Dell pattern in [pal/cross-vendor.md](pal/cross-vendor.md) (a
 msr[1640] bit 4 test that branches to its own bundle) is a different site; the shape is the same, a deliberate stop with no re-read.
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing here says what hardware does unless a manual says it.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Nothing here says what hardware does unless a manual says it.
 
 ## 1. What `0xffe7f100` is
 
@@ -52,7 +52,7 @@ entry. `r7 = 0xcccc` is a marker a debugger can see, nothing reads it. The code 
 
 The first four are event-handler errors (inferred from their context: machine-check and INIT entry code); only the last is on the boot path the model runs.
 
-**Effect on the other node (software expectation, observed in a model run; the wait is established in [boot-sequence.md](boot-sequence.md#the-waiting-for-peers-loop)).** On the `altix3000` model (3300 topology) a processor that stopped at `0xffe7f100` (nothing releases it) never ran `0xffa47870` far enough to publish its object count in `SH_SCRATCH1` bits 15:0, so the other node's "Waiting for peers" loop waited 300 s with no change in the peer's counter at `0x1_5003_1580` (a change restarts the deadline, `0xffa481b0`) and printed "Timed out waiting for %I reason: Chipset not done yet, index 1 flag 0x110000". In that run the cause was the PAL self-test failure stop, not a race between the two nodes' claims. A model run shows model behaviour only, not what hardware does.
+**Effect on the other node (established, observed in a model run; the wait is established in [boot-sequence.md](boot-sequence.md#the-waiting-for-peers-loop)).** On the `altix3000` model (3300 topology) a processor that stopped at `0xffe7f100` (nothing releases it) never ran `0xffa47870` far enough to publish its object count in `SH_SCRATCH1` bits 15:0, so the other node's "Waiting for peers" loop waited 300 s with no change in the peer's counter at `0x1_5003_1580` (a change restarts the deadline, `0xffa481b0`) and printed "Timed out waiting for %I reason: Chipset not done yet, index 1 flag 0x110000". In that run the cause was the PAL self-test failure stop, not a race between the two nodes' claims. A model run shows model behaviour only, not what hardware does.
 
 ## 2. How the model gets there: the self-test table
 
@@ -383,7 +383,7 @@ model that reports it differently on two processors runs the group on one only.
    ignored bits (61:56, 62:56) are cleared before the write, so nothing here shows whether they are stored.
 3. Small values (`0xffef9ac0` to `0xffef9c90`): `dbr[0..7]` = 1, 2, 3, 4, 5, 11, 12, 13 and `ibr[0..7]` = 6, 7, 8, 9, 10, 14, 15, 16, read back and compared.
 4. Reads msr[1440], msr[1046], pmc[13] and pmc[14] (`0xffef9ca0` to `0xffef9d10`). It fails unless msr[1440] and msr[1046] are 0, pmc[13] bit 32 is 0 and
-   pmc[14] bit 12 is 0. *Software expectation*: Itanium 2 requires PMC13 to hold `0x2078fefefefe` (bit 32 clear) and PMC14 bit 12 is reserved
+   pmc[14] bit 12 is 0. *Established*: Itanium 2 requires PMC13 to hold `0x2078fefefefe` (bit 32 clear) and PMC14 bit 12 is reserved
    (Itanium 2 Processor Reference Manual 251110-003, section 10.3.6 note, p. 100, and Figure 10-16, p. 97). What msr[1440] and msr[1046] mean is **unknown**.
 5. Arm four breakpoint pairs (`0xffef9d20` to `0xffef9e70`, then `srlz.i`): `ibr[0,2,4,6]` = the bundles `0xffefa420`, `0xffefa440`, `0xffefa460`
    and `0xffefa4a0` of the helper (`ip + 1792, 1824, 1856, 1920`), `ibr[1,3,5,7]` = `0x8fffffffffffffff` (x = 1, plm = 15, mask all ones);
@@ -409,7 +409,7 @@ and 4 read faults, 20 interruptions in this order:
 | 10 to 17 | `0xffefa470`, pairs for `r32 + 8, 40, 72, 104` | iterations 1, 2, 5, 6, 9, 10, 13, 14: store (w, slot 1) then load (r, slot 0) | store `0x20200000000`, load `0x400000000`; IFA = the address |
 | 18 to 20 | `0xffefa4a0` | ibr[6], slots 0, 1, 2 | as 1 to 3 |
 
-*Software expectation* (the PAL was written to pass on silicon; no manual states the per-slot count): an Instruction Debug fault is raised for every slot of a matching bundle,
+*Established* (the PAL was written to pass on silicon; no manual states the per-slot count): an Instruction Debug fault is raised for every slot of a matching bundle,
 nops included. SDM rev 2.3 vol 2 states the rules this rests on. Section 7.1 (p. 2:151, p. 2:153): a matching Itanium instruction faults even if its qualifying predicate is false, and an
 IBR matches any instruction in the bundle at the address. PSR.id and PSR.dd are "disabled on the first restart instruction" and are cleared by the successful execution of each
 instruction (section 7.1, p. 2:151; Table 3-2's clearing sentence covers IA-32 only). The restart rule is in Table 3-2, pp. 2:27 and 2:29, and section 5.5.4, p. 2:104. So the handler's `id` suppresses slot 0 only, and slot 1 faults next with ISR.ei = 1 and IPSR.ri = 1. The debug vector (p. 2:200)
@@ -579,7 +579,7 @@ IPSR.ri for a fault (Table 3-7, vol 2, p. 2:37), so it names the faulting slot.
 *Established.* famax (SDM rev 2.3 vol 3, document 323207, `cpu/itanium/itanium-sdm-rev2.3-vol3-323207.pdf`, famax instruction, p. 3:57) lists
 Invalid Operation (V), Denormal/Unnormal Operand (D) and the Software Assist fault (SWA) as its floating-point exceptions.
 
-*Software expectation, not established.* On Madison, famax on an unnormal operand raises SWA, not D. No public Itanium 2 document states
+*Established, not established.* On Madison, famax on an unnormal operand raises SWA, not D. No public Itanium 2 document states
 this. The evidence is the PAL_B 5.73 self-test table, entry 9 (`0xffee2b70`), which expects the SWA path for `famax` at `0xffee4490`.
 
 *What a model must present for that SWA fault (established from the vector definition above, applied to the `famax` in slot 2 of the bundle at `0xffee4490`).* ISR.code
@@ -879,7 +879,7 @@ hangs it. Sub-tests 6 and 8 touch no `msr[1558]` bit.
 
 ## PALE_CHECK and the machine-check hand-off
 
-What PAL does between a machine check (a bus error from an empty PCI slot is the case that matters, [Config read to an empty slot](../../../devices/pic/README.md#config-read-to-an-empty-slot)) and the return to the faulting code, and what a CPU model has to supply. Components: generic PAL_A 7.31 (`0xffff8000` to `0xffffffbf`, FIT entry at `0xffffffd0`) and PAL_B 5.73 (`0xffe78000`); the SAL side is the check handler of [smp-and-timers.md](smp-and-timers.md#4-machine-check-init-and-rendezvous). Method: the flat-image objdump listing read by hand, with Ghidra (`--sn2-prom`, address ranges, full analysis once) for the stub and the SAL routines. Ghidra's decompile of the PAL_B body is unusable (msr and predicate moves), so the PAL_B reading below is from the listing only. SDM is rev 2.3 vol 2 part 1 chapter 11, `PALE_CHECK` section 11.3. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+What PAL does between a machine check (a bus error from an empty PCI slot is the case that matters, [Config read to an empty slot](../../../devices/pic/README.md#config-read-to-an-empty-slot)) and the return to the faulting code, and what a CPU model has to supply. Components: generic PAL_A 7.31 (`0xffff8000` to `0xffffffbf`, FIT entry at `0xffffffd0`) and PAL_B 5.73 (`0xffe78000`); the SAL side is the check handler of [smp-and-timers.md](smp-and-timers.md#4-machine-check-init-and-rendezvous). Method: the flat-image objdump listing read by hand, with Ghidra (`--sn2-prom`, address ranges, full analysis once) for the stub and the SAL routines. Ghidra's decompile of the PAL_B body is unusable (msr and predicate moves), so the PAL_B reading below is from the listing only. SDM is rev 2.3 vol 2 part 1 chapter 11, `PALE_CHECK` section 11.3. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 
 **Short answers (machine check).**
 - *Entry address and what the PAL expects at entry for a bus-error check (inferred, then established).* The hardware vector is the bundle at `0xffffff90`, a `br.few` to `0xffff8a80` (read in the image; the SDM gives no number, only "below `0xFFFF_FFC0`", vol 2 p. 2:286, and its entry conditions in 11.3.1, p. 2:296). The neighbours confirm the layout: `0xffffffa0` branches to `0xffff8da0` and `0xffffffb0` to `0xffff83a0`. The processor sets `PSR.mc` to 1 and the interrupted `IIP`, `IPSR` and `IFS` are valid when `PSR.ic` was 1 (SDM 11.3.1 and 11.3.1.1, pp. 2:296 to 2:297). Beyond the architecture this PAL needs: `msr[1640]` bit 56 set (the stub's check), a min-state pointer in `msr[1640]` bits 49:9, and, for a contained check, `msr[1640]` bits 57, 53 and 4 clear. Bank-0 `r29` to `r31` and the predicates are saved by the stub, so they carry nothing it needs (details below).

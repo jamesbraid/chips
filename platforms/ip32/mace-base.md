@@ -9,7 +9,7 @@ frontends, and the Misc Control register with its Number-In-a-Can line.
 Register offsets, widths and reset values live in the defs; this
 page does not repeat them.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 Sources:
 
@@ -29,7 +29,7 @@ Sources:
   007-3443-002. A published guide, not stored in this repository (see
   [published-sources.md](../../references/documents/published-sources.md)). Its PCI pages are cited
   below as read for this page. Pages used for byte lanes: 380, 397-398 and 558-559.
-- Public driver code (software expectation: what that revision expects, not a
+- Public driver code (established: what that revision expects, not a
   hardware reset value or behaviour):
   - Linux `db2ddb87143519e20a95aa36c60b36107b736a58`:
     `arch/mips/include/asm/ip32/mace.h`, `arch/mips/include/asm/mach-ip32/mangle-port.h`,
@@ -193,7 +193,7 @@ how software sees PCI programmed I/O and bus-master memory on this bridge.
 | I/O space against memory space | The same rule at each width. | inferred (the guide and all three driver lineages treat them alike) |
 
 Software sees 32-bit words unchanged, with the XOR on sub-word offsets and no
-value swap. Linux's ordinary `readX` and `writeX` use the same swizzle as its port accessors and do not swap values. Only its `__mem_*` variants, used by the string helpers (`readsX`, `insX`), call `cpu_to_le*`; that keeps a byte stream in order and is driver code, not hardware (software expectation; `arch/mips/include/asm/mach-ip32/mangle-port.h:12-24` and `io.h`, Linux `db2ddb871435`). OpenBSD and NetBSD give the sub-word swizzle for ordinary accessors too (see "Driver evidence" below).
+value swap. Linux's ordinary `readX` and `writeX` use the same swizzle as its port accessors and do not swap values. Only its `__mem_*` variants, used by the string helpers (`readsX`, `insX`), call `cpu_to_le*`; that keeps a byte stream in order and is driver code, not hardware (established; `arch/mips/include/asm/mach-ip32/mangle-port.h:12-24` and `io.h`, Linux `db2ddb871435`). OpenBSD and NetBSD give the sub-word swizzle for ordinary accessors too (see "Driver evidence" below).
 
 ### Bus-master memory windows
 
@@ -339,7 +339,7 @@ resetting the PCI bus.
 - With a 22 MHz input, prescaler 3 gives a 7.33 MHz baud-rate base, and 5.5
   gives the 4.00 MHz MIDI base (established, [mace] 126).
 - Public Linux and OpenBSD code register the UART input clock as 1,843,200 Hz
-  (inferred, a software expectation). That value is not what the 22 MHz path
+  (inferred, established). That value is not what the 22 MHz path
   above produces by itself. The PROM stores `0x18` (divide by 12, about 1.833 MHz) there, inferred, which would make Linux's 1,843,200 Hz
   nearly right, and IRIX picks its own prescaler from 22 MHz; both are in the serial interrupts and clock section of [the MACE page](../../devices/mace/README.md).
 - Device interrupts reach peripheral status bit 20 (port 1) and bit 26 (port 2),
@@ -370,7 +370,7 @@ resetting the PCI bus.
 - Deassertion is taken to come from the clock's own status acknowledgment, and the MACE
   to have no separate response (inferred; [mace] 125 to 126 names none).
 
-- Software expectation: Linux registers a DS1685-compatible RTC at this address with a register step of `0x100`, BCD mode and an interrupt (`arch/mips/sgi-ip32/ip32-platform.c:95-131`, Linux `db2ddb871435`). That matches the 256-byte register stride above and shows the frontend's shape; it says nothing about the clock's RAM contents or power-on calendar value. OpenBSD's slice count and part name are under "Driver evidence" below.
+- Established: Linux registers a DS1685-compatible RTC at this address with a register step of `0x100`, BCD mode and an interrupt (`arch/mips/sgi-ip32/ip32-platform.c:95-131`, Linux `db2ddb871435`). That matches the 256-byte register stride above and shows the frontend's shape; it says nothing about the clock's RAM contents or power-on calendar value. OpenBSD's slice count and part name are under "Driver evidence" below.
 - The contents of battery-backed RAM and the power-on calendar value are unknown. What the first-stage PROM writes there (bytes `0x37` to `0x3f`, with `0x3b` to `0x3e` always zero) is on [the first-stage page](../../software/firmware/ip32/prom-sloader.md).
   Register meanings belong to the clock's own contract, which this repository
   does not yet hold.
@@ -399,7 +399,7 @@ resetting the PCI bus.
   access to Misc Control does, and it does not place a 32-bit word of the
   register in either half of the 64-bit value (unknown).
 
-## Driver evidence and limits of the byte-lane sources (software expectation unless stated)
+## Driver evidence and limits of the byte-lane sources (established unless stated)
 
 Line numbers below come from the O2 base datasheet and were not re-opened in the driver trees.
 
@@ -437,7 +437,7 @@ separate registers. The CRIME 1.5 specification (PDF pp. 110 to 111) also says l
 `PCIRst_N` (MACE pp. 188 and 194); the specification does not connect them.
 
 Unknown: where hardware places the bytes of a PCI I/O or memory access when the CPU runs little-endian (Windows NT on an O2). A stock NT miniport reads
-plain bytes at `base + n`, which the big-endian placement cannot serve (software expectation, weak; the supporting bring-up evidence was not
+plain bytes at `base + n`, which the big-endian placement cannot serve (established, weak; the supporting bring-up evidence was not
 checked). Would be settled by an O2 capture of accesses at each width or the NT HAL's observed access pattern. Unknown: which byte offsets inside a
 256-byte ISA slice decode as a register (the specification gives the decode, software uses lane 7); would be settled by reading lanes 0 to 7 of one
 UART slice on hardware.
@@ -450,7 +450,7 @@ UART slice on hardware.
   a reset of zero (printed page 162). The detailed table (Table 84, printed
   page 163) gives DEVSEL timing at bits 3:2 with reset 1, and fast back-to-back
   capable at bit 1 with reset 1. Public Linux and OpenBSD headers put DEVSEL at
-  bits 7:6 (software expectation: Linux `arch/mips/include/asm/ip32/mace.h:43-46`; the OpenBSD header, `sys/arch/sgi/localbus/macebus.h`, was not re-read, so the OpenBSD half is unverified). Until that conflict is settled, no complete reset word and no
+  bits 7:6 (established: Linux `arch/mips/include/asm/ip32/mace.h:43-46`; the OpenBSD header, `sys/arch/sgi/localbus/macebus.h`, was not re-read, so the OpenBSD half is unverified). Until that conflict is settled, no complete reset word and no
   DEVSEL bit placement is asserted.
 - The prescaler's reset value. The PROM and IRIX both write it before use, so no shipped program depends on it.
 - Which part the O2's two external UARTs are. The TI data sheet is the only

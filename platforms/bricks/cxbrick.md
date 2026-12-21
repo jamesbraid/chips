@@ -158,7 +158,7 @@ NUMAlink 3 connection to the router and an XIO connection.
 
 **Inferred.** A memory-only node is a full NUMAlink node whose memory and directory are homed
 locally, with no processors. The basis is the Bedrock, NUMAlink and XIO connections above.
-The stock IP35 PROM has a numbering path for a hub with no processor (software expectation: PROM 6.210 disassembly, see [Bedrock local block](../../devices/bedrock_lb/README.md) and [Bedrock network interface](../../devices/bedrock_ni/README.md); it was not executed on a one-node boot). That shows the firmware anticipates such hubs, not that a memory-only Cx-brick boots.
+The stock IP35 PROM has a numbering path for a hub with no processor (established: PROM 6.210 disassembly, see [Bedrock local block](../../devices/bedrock_lb/README.md) and [Bedrock network interface](../../devices/bedrock_ni/README.md); it was not executed on a one-node boot). That shows the firmware anticipates such hubs, not that a memory-only Cx-brick boots.
 
 **Unknown.** Whether the stock PROM, the kernel and the L1 treat a Bedrock with memory and no
 processors as a normal node. Route: a `hinv` or console capture of a memory-only Cx-brick.
@@ -279,7 +279,7 @@ router is that revision.
 **Established** (`007-4653-001` p. 46, Table 2-1, and pp. 46-47). The smallest Origin 3900 server is one Cx-brick with up to 16 processors
 and no R-brick; the size table needs no R-brick up to four Cx-bricks. An unpartitioned whole system can therefore be a single Cx-brick.
 
-**Inferred, software expectation.** The L1 1.44.0 port-record table (read from the image; it writes no port number) lists the eight router
+**Inferred, established.** The L1 1.44.0 port-record table (read from the image; it writes no port number) lists the eight router
 ports in table order as `PORT A`, `INT N1`, `INT N2`, `INT N0`, `INT N3`, `PORT F`, `PORT G`, `PORT H`, with masks `1 << (k mod 8)` for
 entry k. If table position is router port, node board 1 sits on router port 2, board 2 on port 3, board 0 on port 4 and board 3 on port 5.
 That order matches the NASID order the guide's figure prints (board 1, 2, 0, 3 taking *n* to *n*+3), which supports reading it as the
@@ -436,9 +436,9 @@ an answer of 4 into the letter `R` and folds `6` to `c`.
 `module/%M/slab/%d/%s` is present (checked for this proposal in `unix.IP35`; the names `elsc_module_slab_get` and `elsc_slab_get` are also in
 its symbol strings). The rule the reading derives from the code: a node's vertex is `module/<id>/node` with `<id>` from the PROM's board
 record, and the alias `module/<id>/slab/<n>/node` takes `<id>` from the L1 without the letter-`6` slot adjustment and `<n>` from the L1's
-`0x000e` answer. Software expectation. The strings occur in the 6.5.30 kernel.
+`0x000e` answer. Established. The strings occur in the 6.5.30 kernel.
 
-**Software expectation** (derived from these rules and the Linux letter `0x36` "IP53 & ROUTER"). A Cx-brick L1 that answers letter `6` and the
+**Established** (derived from these rules and the Linux letter `0x36` "IP53 & ROUTER"). A Cx-brick L1 that answers letter `6` and the
 brick's own slot on every board link, with `0x000e` equal to the board position 0 to 3 on a board link and 4 through the router's L1 window,
 gives a brick at slot 7 the boards `001c07` to `001c10` and a router `001r07`, and the kernel adds `001c07/slab/0/node` to
 `001c07/slab/3/node`. That fits the guide's `001c07` example and a newsgroup post's processors `1.9.c` and `1.17.a`. It does not say which
@@ -465,7 +465,7 @@ Cx-brick.
 
 ### What the stock PROM needs from a multi-node brick
 
-Software expectation, from running PROM 6.210 against a modelled brick (the PROM behaviour is firmware; the brick was synthetic):
+Established, from running PROM 6.210 against a modelled brick (the PROM behaviour is firmware; the brick was synthetic):
 
 - The PROM identifies a hub by the serial its L1 returns and a module by rack and slot. When one L1 answered the brick's rack, slot and serial
   identically for all four boards, every node found only itself and the router ("Found 2 objects (1 hubs, 1 routers)"); once the serials

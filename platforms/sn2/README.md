@@ -7,7 +7,7 @@ the NUMAlink routers. No SHub, TIO or router register map is held yet, so these 
 what software sees, not registers.
 
 Grades follow [AGENTS.md](../../AGENTS.md): **established** (stated by SGI's Linux platform code at v5.3, or by a cited
-manual page), **inferred** (reasoned, reasoning given) and **unknown** (with the route that would settle it). **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. Linux
+manual page), **inferred** (reasoned, reasoning given) and **unknown** (with the route that would settle it). **Established** are as in [AGENTS.md](../../AGENTS.md), and so is **inferred**. Linux
 source is cited as `v5.3:path`. Manuals are cited by number and printed page; [the source index](../../references/documents/INDEX.md)
 lists each with what was read. Nothing here comes from IRIX: Altix and Prism ran Linux.
 

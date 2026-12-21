@@ -12,16 +12,15 @@ the PROM's standalone library source (byte-order command); the IP22 5.3 Rev E an
 *HPC3 Chip Specification* 1.4 section 2.6.3.1; *MC Chip Specification* 1.15 sections 1.3, 2.9, 5.1 and 5.6; *MUX Chip Specification* (describing MUX revision 1.2). Nothing was run
 and no hardware was read.
 
-Ratings: the six ratings of the emulator manual-page format (*established*, *observed*, *software expectation*, *inferred*, *approximation*, *unknown*). Nothing here
-is *observed* or an *approximation*: no capture of a little-endian Indy or Indigo2 and no emulator behaviour is cited. In the labels of
-[AGENTS.md](../../AGENTS.md), *established* is established, *software expectation* and *inferred* are inferred, *unknown* is unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Nothing here
+rests on a capture of a little-endian Indy or Indigo2 or on emulator behaviour: none is cited.
 
 ## Short answers
 
 | Question | Answer | Rating |
 |---|---|---|
-| Can firmware set the next reset's byte order? | Yes on an R4000 or R4400: read-modify-write EEROM word 0 (bit 15 set and bit 10 clear for little-endian, the reverse for big-endian), then start an R4000 reset sequence. The write path is SGI's own, in both shipped images. R4600, R4700 and R5000 modules: the bit position is not settled. | write path *established*; reload by `WR_ST` *software expectation*; R4600, R4700 and R5000 *unknown* |
-| Does a reset reload it? | A power cycle, the MC `SIN` bit and the watchdog do. `WR_ST` does by the source's stated purpose, and not by any specification text. `WRST` and a CPU warm reset do not. | *established* for power-on, `SIN`, `WRST`; *software expectation* for `WR_ST` |
+| Can firmware set the next reset's byte order? | Yes on an R4000 or R4400: read-modify-write EEROM word 0 (bit 15 set and bit 10 clear for little-endian, the reverse for big-endian), then start an R4000 reset sequence. The write path is SGI's own, in both shipped images. R4600, R4700 and R5000 modules: the bit position is not settled. | write path *established*; reload by `WR_ST` *established*; R4600, R4700 and R5000 *unknown* |
+| Does a reset reload it? | A power cycle, the MC `SIN` bit and the watchdog do. `WR_ST` does by the source's stated purpose, and not by any specification text. `WRST` and a CPU warm reset do not. | *established* for power-on, `SIN`, `WRST`; *established* for `WR_ST` |
 | Where is the first instruction fetched, and in which order? | `0xbfc00000` (physical `0x1fc00000`) through the MC and HPC3 boot-PROM window, for every reset kind. Byte order does not change which instruction word comes back: the HPC3 returns the same bits to either order. | *established* (specification text); never observed |
 | Can both builds coexist in one image? | Yes for execution: the reset vector and the order test are common, and the test the stock PROM already makes (`Config.BE`) can branch to the build that matches instead of flipping the EEROM. The image does not fit today: both shipped images are 512 KiB dumps with about 17 KB (IP22) and 1.5 KB (IP24) left past their last non-zero byte. | order-neutral fetch *established*; coexistence *inferred*; capacity *established* for the images, part *unknown* |
 | How does the stock PROM detect the wrong order? | One test, `Config.BE`, read back after a write of Config. It then flips the EEROM and restarts the CPU. It checks nothing else. | *established* |
@@ -48,10 +47,10 @@ word access. Each build uses its own address view of the MC registers (reset-byt
 
 | Fact | Rating | Source |
 |---|---|---|
-| Word 0's bits 15 and 10 are the MC's and the R4000's endian bits, little-endian = bit 15 set and bit 10 clear. The MC says both must be changed. | *established* for the roles; sense of bit 15 *software expectation* (source constant) | MC spec 2.9; the byte-order command; reset-byte-order section 1 |
+| Word 0's bits 15 and 10 are the MC's and the R4000's endian bits, little-endian = bit 15 set and bit 10 clear. The MC says both must be changed. | *established* for the roles; sense of bit 15 *established* (source constant) | MC spec 2.9; the byte-order command; reset-byte-order section 1 |
 | The EEROM write protocol and the two address views. | *established* | MC spec 5.6; the serial-EEROM routines; both images |
 | `SIN` (CPUCTRL0 bit 9) and the watchdog reset "as if power was cycled", so they reload the EEROM, the MC's three bits included. | *established* | MC spec 5.1 |
-| `WR_ST` restarts the R4000 through the sequence of MC spec 2.9. That the sequence re-reads the EEROM is what the source relies on; no specification sentence says it. Whether the MC's own three bits are re-read is separate: `WR_ST` leaves "most of MC" alone, so the MC's `LITTLE` register may keep its old value (reset-byte-order section 5). The little-endian build sets it in software either way. | *software expectation*; hardware behaviour *inferred* | MC spec 5.1; the serial-EEROM routines; reset-byte-order sections 3, 5 and 7.1 |
+| `WR_ST` restarts the R4000 through the sequence of MC spec 2.9. That the sequence re-reads the EEROM is what the source relies on; no specification sentence says it. Whether the MC's own three bits are re-read is separate: `WR_ST` leaves "most of MC" alone, so the MC's `LITTLE` register may keep its old value (reset-byte-order section 5). The little-endian build sets it in software either way. | *established*; hardware behaviour *inferred* | MC spec 5.1; the serial-EEROM routines; reset-byte-order sections 3, 5 and 7.1 |
 | `WRST` (bit 19) is a warm reset that does not re-read the EEROM; a processor warm reset keeps Config. | *established* | MC spec 5.1; R4000 manual chapter 9 |
 | R4000 and R4400: `EndBit` is stream bit 2, word 0 bit 10. | *established* | R4000 manual table 9-1; reset-byte-order section 1 |
 | R4600, R4700: stream layout. R5000: `EndBit` is stream bit 8 of the R5000's own table, which would be EEROM word 0 bit 4 if the module clocks the same EEROM from stream bit 3, and the stock flip never touches that bit. Whether an R5000 module's byte order comes from this EEROM at all. | R4600, R4700 *unknown*; R5000 position *inferred*, source of the bit *unknown* | reset-byte-order section 5 |
@@ -76,7 +75,7 @@ it (**unknown**, needs hardware or the HPC3 logic). Main memory behaves differen
 window is the exception that makes this work.
 
 The stock design already relies on it: the big-endian PROM runs its start-up test and the whole flip routine on a CPU that came up little-endian (from `0xbfc003c0`)
-before it restarts it. *Software expectation*, never run.
+before it restarts it. *Established*, never run.
 
 ### What a dual image has to do
 

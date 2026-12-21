@@ -2,7 +2,7 @@
 
 Question. On an IP35 machine (Origin 300/350, Onyx 350, Origin 3000 and the Fuel and Tezro boards that share the Bedrock), a graphics widget (InfiniteReality pipe, MGRAS/IMPACT, Odyssey/VPro) reaches host memory over Crosstalk without a PCI bridge. Which address does it put in its request to the Xbridge's crossbar section and the Bedrock, and what does the Bridge family do differently when it serves a PCI device?
 
-Method. objdump of the IRIX 6.5.30 IP35 kernel objects (`usr/cpu/sysgen/IP35boot/kernel.o`, `pcibr.o`), compared with the IP27 objects already read in [the Bridge page](../../devices/bridge/README.md#how-irix-6523-picks-a-dma-translation); the IRIX 6.5.7 source's SN1 address header (the SN1 address header) and the public Linux SN1 header for the node-number position; the KONA driver in the kona workspace for what a graphics widget does with the address. Nothing was run. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Method. objdump of the IRIX 6.5.30 IP35 kernel objects (`usr/cpu/sysgen/IP35boot/kernel.o`, `pcibr.o`), compared with the IP27 objects already read in [the Bridge page](../../devices/bridge/README.md#how-irix-6523-picks-a-dma-translation); the IRIX 6.5.7 source's SN1 address header (the SN1 address header) and the public Linux SN1 header for the node-number position; the KONA driver in the kona workspace for what a graphics widget does with the address. Nothing was run. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Answer
 

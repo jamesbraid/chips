@@ -1,7 +1,7 @@
 """generated from devices/cobalt/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 88aa714edbe1d555b25d745af73a3f86565e19c3627970e5bb68922ef5ab069b
+input sha256 94e2d1f4d96b196e210963c94e346dc6fd7d9519cab25fce904cdb5d1527760b
 Cobalt (system ASIC of the SGI Visual Workstation 320 and 540): the CPU block with its timer, and the interrupt controller"""
 
 UNIT = 'cobalt'

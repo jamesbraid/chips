@@ -2,7 +2,7 @@
 <!-- generated from devices/isp12160/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 77368501a92aa1e0a4d6c28cfe729c34ba66e5a7fe561dd4f2210af739291496 -->
+<!-- input sha256 2fb2e82a3b5d0e16e8a9229792591273e1043d0c73d8f29b2d032b65cfa93952 -->
 <genxml unit="isp12160" prefix="ISP12160" title="QLogic ISP12160 dual-channel Ultra3 SCSI host adapter (PCI 1077:1216), host registers, mailbox protocol and queue entry formats" from="QLogic ISP12160A data sheet (1999); QLogic QLA12160 hardware installation guide (2001); IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; IRIX 6.5 Octane SCSI driver object; Linux qla1280, NetBSD isp and OpenBSD qlw drivers (pins in references/documents/INDEX.md); stock PROM 6.210 SCSI diagnostic">
   <doc>The two-channel QLogic SCSI host adapter on the Origin 300 IO-8 board and the Origin 350 IO9 board (PCI 1077:1216). No vendor programming manual is held, so the host register map, mailbox protocol and queue entry formats rest on the IRIX source and shipped controller object and on three public drivers that agree. Grades say how each item was derived: established means the IRIX source or shipped object and at least one public driver state it, or a vendor document does; inferred means one source only, a name without a use, or a reading of a value's meaning; reset values are unknown throughout. The RISC firmware is not described here.</doc>
   <space name="dma_bank" unit="byte"/>

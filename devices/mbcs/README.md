@@ -7,7 +7,7 @@ when such a bitstream is loaded behind the TIO's FPGA port ([TIOCX](../tiocx/REA
 `mbcs.h` (linux-5.3 pin 4d856f72c10e; copyright 2005) define it. For this generation that code is the vendor's software
 source, so what it defines is **established** as a software definition, never as a measurement. Registers: [registers.md](registers.md) (27 registers).
 
-## Identification (software expectation, driver; inferred, the link to RASC)
+## Identification (established, driver; inferred, the link to RASC)
 
 - The driver's own description is "MOATB Core Services" and its Kconfig text is "SGI FPGA Core Services driver support", for "an SGI Altix with an attached SABrick".
   The expansion of MOATB is not given. The RASC user's guide (007-4718-007, printed pages 22 to 25) describes "Core Services" as the pre-synthesised block of the
@@ -16,13 +16,13 @@ source, so what it defines is **established** as a software definition, never as
   completion AMO or interrupt, an algorithm run with step control, debug registers, three RAMs, a transaction number in the error detail). That the driver and the guide
   describe the same block is **inferred** from this match; neither names the other.
 - The driver binds to part numbers `0xfff0` and `0xf001`, both with manufacturer 1, read from the widget identification word at offset 0 of the port's window.
-  Register `id` is that word: bit 0 is one, manufacturer 11:1, part 27:12 (software expectation, header). The Core Services driver never reads it; the TIO bus code reads the same word. Bits 35:28 are an
-  8-bit bitstream revision (header); the TIO bus code's revision field is bits 31:28 of the same word, so the two readings overlap (software expectation, both macros).
+  Register `id` is that word: bit 0 is one, manufacturer 11:1, part 27:12 (established, header). The Core Services driver never reads it; the TIO bus code reads the same word. Bits 35:28 are an
+  8-bit bitstream revision (header); the TIO bus code's revision field is bits 31:28 of the same word, so the two readings overlap (established, both macros).
 - The driver ships: the SLES 9 SP3 ia64 kernel package carries `mbcs.ko` (sha256 `8b63a28a1e61654ac5acf7bd807a06a455814b16af6c0f17a11cdf7f9376cd18`) and the held SN2 kernel configuration sets `CONFIG_SGI_MBCS=m`. Its id table is `0xfff0` and `0xf001`, both manufacturer 1, as in the source. A Ghidra listing of the module's probe and interrupt routines (flat IA-64 image, no decompiler) matches the attach sequence, the `err_int_en` immediate and the completion handler below, including the driver bug in the quirks paragraph. Whether any system ran it is unknown.
 - The guide's 2.20 release adds streaming DMA, five independent RAM ports, completion signalling and local-memory error checking. The driver and header do not mention
   them. Which part numbers or register additions those bitstreams use is **unknown**.
 
-## Address layout (software expectation, header and driver)
+## Address layout (established, header and driver)
 
 The registers sit at the base of the port's 256 MiB window (offsets 0 to 0x318, with gaps). Further regions follow: a start page the driver maps to user space uncached,
 the debug registers at 0x100000, and three local RAMs at 0x200000, 0x400000 and 0x600000. The driver reads the first debug register as "algorithm number and revision" (high and low 32 bits)
@@ -34,7 +34,7 @@ Local RAM: the guide gives five physical SRAMs (8 MiB each on the blade) behind 
 in release 2.1 (pages 37 and 38). The driver's DMA local address has a 21-bit offset and a 2-bit RAM select, and the driver chooses the select from the byte offset (below 2 MiB, 4 MiB, 6 MiB, else 3). Its character device
 is limited to 1 MiB, so the select is always 0 through the driver. Which RAM select is which RAM, and what select 3 is, is **unknown**.
 
-## How software drives it (software expectation, driver)
+## How software drives it (established, driver)
 
 The driver's register-write macro stores, then loads the same address into an unused variable through a non-volatile pointer. The intent is a flush of a posted write, but a compiler may drop the load, so whether the shipped module reads back is **unknown**.
 
@@ -48,7 +48,7 @@ The driver's register-write macro stores, then loads the same address into an un
 4. **Algorithm run (sysfs file written with 1).** Write `alg_amo_dest`, `alg_int_dest` and `alg_step` (the step count, zero unless set), then read `control`, set `alg_done_int_en` and `alg_go`, write it back, and wait.
 5. **Completion.** Each of the three engines has its own interrupt destination, programmed with the address and vector the firmware call returned (bits 55:0 address, 63:56 vector). All three share one
    handler, which reads `status` and tests `rd_dma_done` (bit 42), `wr_dma_done` (45) and `alg_done` (48). For each it reads `control`, sets the matching clear bit (`rd_dma_clr` 39, `wr_dma_clr` 40, `alg_done_clr` 51) and writes it back.
-   The driver's attach clears with `alg_clr` (41), the handler with `alg_done_clr` (51): both are bits of `control`. The guide's sample test bench sets bits 39, 40 and 41 together in a step it calls the DMA clear, and never sets 51, so `alg_clr` is a software expectation of an end-of-run clear beside the two DMA clears; what either bit does beyond that is **unknown** (no held text describes bit 41 or bit 51).
+   The driver's attach clears with `alg_clr` (41), the handler with `alg_done_clr` (51): both are bits of `control`. The guide's sample test bench sets bits 39, 40 and 41 together in a step it calls the DMA clear, and never sets 51, so `alg_clr` is established of an end-of-run clear beside the two DMA clears; what either bit does beyond that is **unknown** (no held text describes bit 41 or bit 51).
 
 Driver quirks an emulator will meet: the host-to-RAM path clears the write-DMA completion flag instead of the read flag, so after the first read-DMA completion its wait returns at once (a driver bug, observable as a model that completes late);
 the probe ignores the result of the interrupt allocation; the user mapping is one page of the start region, so `status` and `control` are reachable from user space.
@@ -89,19 +89,19 @@ A figure in the guide (Figure 1-5, printed page 12) labels the blade's NUMAlink 
 
 | Section | Answer |
 |---|---|
-| register map | [Registers](registers.md#registers) (27 registers) and [address layout](#address-layout-software-expectation-header-and-driver) |
+| register map | [Registers](registers.md#registers) (27 registers) and [address layout](#address-layout-established-header-and-driver) |
 | reset values | Unknown: reset value of every register; the RASC design guide 007-4718-007 has no register table, so would be settled by a Core Services register reference (not held) or a read of an unwritten register on a RASC blade (hardware read, last resort); reset behaviour of the block as a whole is in [resets, run control and clocks](#resets-run-control-clocks-and-completion-ordering-published-design-guide) |
-| bring-up sequence | [How software drives it](#how-software-drives-it-software-expectation-driver) (attach sequence) and [identification](#identification-software-expectation-driver-inferred-the-link-to-rasc) |
-| interrupts | [Completion step of the driver sequence](#how-software-drives-it-software-expectation-driver) (three engines, one handler) and [interrupt generator](#resets-run-control-clocks-and-completion-ordering-published-design-guide) |
-| DMA and descriptor formats | [Host to local RAM and local RAM to host sequences](#how-software-drives-it-software-expectation-driver) and the [DMA control registers](registers.md#register-rd_dma_ctrl) |
+| bring-up sequence | [How software drives it](#how-software-drives-it-established-driver) (attach sequence) and [identification](#identification-established-driver-inferred-the-link-to-rasc) |
+| interrupts | [Completion step of the driver sequence](#how-software-drives-it-established-driver) (three engines, one handler) and [interrupt generator](#resets-run-control-clocks-and-completion-ordering-published-design-guide) |
+| DMA and descriptor formats | [Host to local RAM and local RAM to host sequences](#how-software-drives-it-established-driver) and the [DMA control registers](registers.md#register-rd_dma_ctrl) |
 | byte order | Unknown: no statement of byte order for the registers or the DMA data in the driver, header or 007-4718-007 (text search for endian found none); would be settled by a bitstream test bench on hardware or the Core Services register reference (not held); the sample test bench's data segments are least significant first in its text format only |
-| error behaviour | [Error record and parity handling](#resets-run-control-clocks-and-completion-ordering-published-design-guide) and [attach sequence error setup](#how-software-drives-it-software-expectation-driver); error detail fields are listed as unknown in [not known](#not-known) |
-| timing and ordering | [Completion ordering and clock](#resets-run-control-clocks-and-completion-ordering-published-design-guide) and [the driver's write-then-read macro](#how-software-drives-it-software-expectation-driver); Altix-wide posting rules in [the SHub page](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
-| revision differences | [Identification](#identification-software-expectation-driver-inferred-the-link-to-rasc) (RASC 2.20 additions and the part numbers 0xfff0 and 0xf001) |
-| software expectations | [How software drives it](#how-software-drives-it-software-expectation-driver) including the driver quirks an emulator will meet |
+| error behaviour | [Error record and parity handling](#resets-run-control-clocks-and-completion-ordering-published-design-guide) and [attach sequence error setup](#how-software-drives-it-established-driver); error detail fields are listed as unknown in [not known](#not-known) |
+| timing and ordering | [Completion ordering and clock](#resets-run-control-clocks-and-completion-ordering-published-design-guide) and [the driver's write-then-read macro](#how-software-drives-it-established-driver); Altix-wide posting rules in [the SHub page](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
+| revision differences | [Identification](#identification-established-driver-inferred-the-link-to-rasc) (RASC 2.20 additions and the part numbers 0xfff0 and 0xf001) |
+| software expectations | [How software drives it](#how-software-drives-it-established-driver) including the driver quirks an emulator will meet |
 | pixel formats and arithmetic | Not applicable: Core Services moves 64-bit values and 128-byte lines and interprets no pixel data; the algorithm block is bitstream-defined |
 | algorithms | Not applicable: Core Services has no hash, filter or checksum function; the algorithm block that runs is the user's bitstream, not part of this device |
-| errata and driver workarounds | [Driver quirks an emulator will meet](#how-software-drives-it-software-expectation-driver) (wrong completion flag cleared, ignored interrupt allocation result) |
+| errata and driver workarounds | [Driver quirks an emulator will meet](#how-software-drives-it-established-driver) (wrong completion flag cleared, ignored interrupt allocation result) |
 | board wiring | [RASC packaging](../../platforms/sn2/rasc.md#packaging-established-guide) and [TIOCX port](../tiocx/README.md#what-the-driver-establishes) |
 
 Checklist: complete

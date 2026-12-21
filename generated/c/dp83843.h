@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a6f3d43214672876d57f33793a3a7582aaf024392400b739430b75a18c04c311 */
+/* input sha256 2287be8d3503997f839c53e8cd213934c1b3397ec1fcfdc13842f47acda00388 */
 /* National DP83843 PHYTER 10/100 Mb/s transceiver, MII registers (Origin 300
  * IO-8) */
 #ifndef DP83843_GEN_H
@@ -222,7 +222,7 @@
  * PHY control. Bits 4:0 latch the PHYAD pins at reset, bit 9 the REPEATER strap
  * and bit 5 the FX_EN strap; the other defined fields reset to zero and bits
  * 15, 14 and 10 are reserved and read as zero. On an Origin 300 IO-8 board the
- * address field reads 1 (observed, from the boot log on the chip page); with
+ * address field reads 1 (established, from the boot log on the chip page); with
  * the repeater and fibre straps low, as a copper node, the register reads
  * 0x0001 (inferred: those straps are not held).
  */

@@ -1,7 +1,7 @@
 # Odyssey (VPro V10/V12) board NIC and the "NULL nic_info" alert
 
 Clean note for an implementer. Own words; binary addresses and public datasheets only.
-Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../AGENTS.md): established, inferred, unknown.
 
 Binaries: IRIX 6.5.30 `IP30boot/odyssey.a(odsy_init.o)` and `IP35boot/odyssey.a(odsy_init.o)`
 (driver), `IP30boot|IP35boot/nic.o` (host one-wire code, linked into `unix.IP30`/`unix.IP35`).
@@ -157,7 +157,7 @@ unreadable;" (2), "NIC:CRC failure reading interface;..." (3), "NIC:Not present 
 ## IP35 EEPROM path
 
 Source: IRIX 6.5.30 `unix.IP35` (symbols present, text addresses `0xc000000000...`) and
-`IP35boot/odyssey.a(odsy_init.o)`. Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown.
+`IP35boot/odyssey.a(odsy_init.o)`. Labels follow [AGENTS.md](../AGENTS.md): established, inferred, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown.
 Nothing here is hardware evidence for what a real V12 board holds. Disassembly was
 done with capstone; addresses below are kernel text unless named.
 

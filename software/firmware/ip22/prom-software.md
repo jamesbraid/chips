@@ -6,7 +6,7 @@ sha256 `7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a`. The i
 (image offset = address minus `0xbfc00000`). Addresses below are image addresses in that window. The `0x9fc` and `0xbfc` windows are the
 same bytes.
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Disassembly is from the MIPS objdump in the toolchain container; the decompiler was used for navigation only. Register
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Disassembly is from the MIPS objdump in the toolchain container; the decompiler was used for navigation only. Register
 names for the memory controller (MC) come from the public Linux `arch/mips/include/asm/sgi/mc.h`. The component class and type numbers
 come from the public NetBSD `arcbios.h`, whose SGI branch carries SGI's own numbering.
 
@@ -81,7 +81,7 @@ After that the reset path (established as call order, roles inferred):
 Covers the pre-flip path in both images, the same path for the Indy image, and what the PROM does on the far side of
 a flip-induced restart. Both images are the flat 524288-byte files listed in [prom-images.md](../prom-images.md), loaded at
 `0xbfc00000` with no container to unpack. The IP24 image is `SGI Version 5.3 Rev B10 R4X00/R5000 IP24 Feb 12, 1996` (sha256 `333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae`).
-Both were disassembled again for this page with a second disassembler; nothing differs from the reading above. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was run.
+Both were disassembled again for this page with a second disassembler; nothing differs from the reading above. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Nothing was run.
 
 **The pre-flip path agrees in both images.** `0xbfc00000` is `j 0xbfc003c0`. From there: Status is written with `0x30410000` (`SR`, bit 20, clear), Cause, PageMask, WatchLo and WatchHi are
 cleared, Config is written with `2`, read back, bit 15 is masked, and a clear bit calls the flip: `jal` at `0xbfc003f4` to `0xbfc01f00` in
@@ -332,7 +332,7 @@ Read in the IP22 5.3 Rev E image from the disassembly. Labels as above; the seco
   (the strings at `0xbfc03d70`), then EPC, ErrEPC, BadVaddr, RA, Cause, Status, and CacheErr, CpuParityErr (MC register at `0xbfa000ec`) and
   GioParityErr (MC `0xbfa000fc`), each as a plain hex number through the routine at `0xbfc03ff0`. CacheErr is read with a single
   `mfc0` (`0xbfc03b90`) and printed whole: no field of it is tested. So the stock IP22 PROM has no CacheErr decode to learn from, for any
-  processor. Rating: software expectation.
+  processor. Rating: established.
 - **`R4600_PARITY` is a name, not a decode (established).** The string at image offset `0x548ec` sits in a table of short names beside
   `PWR_INT` and `PWR_INHIBIT` (the interrupt-source name table the PROM keeps for the console), and the three messages "CPU Bus Error
   Interrupt", "CPU Parity Error Interrupt" and "GIO Parity Error Interrupt" follow at `0x549d0` to `0x54a10`. The one code reference is at

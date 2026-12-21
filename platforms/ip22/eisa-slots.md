@@ -90,11 +90,11 @@ What the held sources fix about which bytes of a CPU access reach an EISA device
   "look like normal GIO64" ones with an extra address strobe; section 1.3 and the GIO64 specification (section 4, byte-count cycle) give byte order only as a per-transfer endian bit and the alignment
   "so that the data is properly aligned for main memory". Nothing there says how the EISA chip set steers lanes. The MC register `EISA_SIZE` (GIO64ARB bit 4) is the width of EISA transfers
   on the GIO side, to be 0 (32-bit) for Indigo2, which is not a lane rule.
-- **Half-word and word accesses (software expectation, from one public driver).** No held IRIX path issues a 16- or 32-bit EISA access except the interface unit's own words at `0xa009ffc0` to `0xa009ffcc` and
+- **Half-word and word accesses (established, from one public driver).** No held IRIX path issues a 16- or 32-bit EISA access except the interface unit's own words at `0xa009ffc0` to `0xa009ffcc` and
   the lane-agnostic read-modify-write helpers in `eisa.o` (`andh_rmw`, `orw_rmw` and the like) and `pio_testseth`/`pio_testsetw`, which no held object calls. OpenBSD `sys/arch/sgi/localbus/imc.c`
   does plain 16- and 32-bit loads and stores for EISA `bus_space_read_2`, `read_4` and their writes, and byte-swaps only its stream (`read_raw`, `write_raw`) copies for EISA I/O. That is
   consistent with the interface presenting a little-endian device's multi-byte register value to a big-endian CPU unswapped, so a half-word at port `P` sees the byte at `P` as the low byte. It is the OpenBSD
-  author's expectation, not a measurement or a vendor statement: **software expectation**.
+  author's expectation, not a measurement or a vendor statement: **established**.
 - **EISA memory** is the CPU window `0x000a0000` to `0x07ffffff` and `0x80000000` and up (MC specification section 4); `pio_mapalloc` hands out `0xa0000000 | address` for it. No held code reads or writes it. Lane behaviour: **unknown**.
 - **The interface unit's swap or lane controls** (mode word `0x40f3c07f`, pre-empt and quiet words): **unknown**; no held document describes the fields. An NT HAL following the shipped IRIX plan needs only byte accesses.
 

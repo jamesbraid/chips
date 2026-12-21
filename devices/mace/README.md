@@ -102,7 +102,7 @@ callees are not read (unknown which registers they reach; settled by following t
 - **A `mace_rev` flag (established arithmetic, unexplained).** `pckm_attach` (`mhpckm.o`, read to its first branch)
   reads the 64-bit register at `0x310000` and tests bit 4: set gives `mace_rev` 1, clear gives 0. The PS/2 code then
   branches on `mace_rev` in `_pckm_pollcmd` only (the two relocations to the variable outside `pckm_attach`; see "Other sequences"). The specification calls bits 14:1 of that register
-  reserved and read as zero. The driver's source calls this register the MACE ID register, so IRIX treats bit 4 as an identifying bit (software expectation). Whether it is a revision strap the specification omits is **unknown**. What differs between the two values is the parity-flag handling in `_pckm_pollcmd` ("Other sequences"). Settling test: compare bit 4 of `0x310000` with the host bridge revision at `0x8000c` on a first-revision and a 2.0 part (the `ide` diagnostic prints the latter).
+  reserved and read as zero. The driver's source calls this register the MACE ID register, so IRIX treats bit 4 as an identifying bit (established). Whether it is a revision strap the specification omits is **unknown**. What differs between the two values is the parity-flag handling in `_pckm_pollcmd` ("Other sequences"). Settling test: compare bit 4 of `0x310000` with the host bridge revision at `0x8000c` on a first-revision and a 2.0 part (the `ide` diagnostic prints the latter).
 
 ## Register inventory
 
@@ -110,7 +110,7 @@ The census reaches **70 register rows** (one per 8-byte slot, except the PCI blo
 calendar-clock and parallel-port blocks, folded to 256-byte slots, the spacing the chip gives its 8-bit registers),
 755 access sites, every one a direct constant. Of the 70, **69 are in the specification's register map** and one
 (`0x304018`) is not. Grade is of the role and fields: **E** established (the routine that uses it read in full, or
-an arithmetic the code performs), **I** inferred, **U** unknown. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. Names are the specification's, except where the
+an arithmetic the code performs), **I** inferred, **U** unknown. **Established** are as in [AGENTS.md](../../AGENTS.md), and so is **inferred**. Names are the specification's, except where the
 audio driver's own strings are quoted. The identifiers in the units are a separate matter: a register carries a
 name source (a public NetBSD, Linux or specification spelling), and the rest, with every constant, are ours. Access and
 width in the census are what the instructions do (established wherever a site exists); the units give the
@@ -168,7 +168,7 @@ PS/2 (read by hand; **4 register kinds, not in the census**): the keyboard base 
 tested too); transmit goes through the helper `outb` (read in full; [PS/2 notes](../mace_ps2/mace-ps2.md)), which writes
 the byte at `base + 0x0` between two control writes. Established for the four offsets and the bit tests.
 
-## PCI error path (software expectation: `mace_pci_error`, `pci_error_intr`, `badaddr`, `VEC_dbe`, `mlreset`)
+## PCI error path (established: `mace_pci_error`, `pci_error_intr`, `badaddr`, `VEC_dbe`, `mlreset`)
 
 - **Hook-up.** `pcimh_attach` calls `setcrimevector(7, 1, mace_pci_error, 0, 0)`: the PCI error handler is the
   handler of CRIME vector 7. The specification (table 90, page 179) puts "PCI Error Conditions" in CRIME interrupt
@@ -196,7 +196,7 @@ the byte at `base + 0x0` between two control writes. Established for the four of
 - **A handler no one installs.** `pci_error_intr` (`kernel.o`) reads flags then address, prints "catastrophic error
   on PCI bus. flags = 0x%x addr 0x%x" when `flags & 0x3d000000` is non-zero (bits 29, 28, 27, 26 and 24), and then
   writes 0 to the flags. No call or address reference to it exists in any IP32 kernel object, driver or archive
-  member held, so the shipped kernel never installs it (software expectation, by absence over those files; the PROM, which is
+  member held, so the shipped kernel never installs it (established, by absence over those files; the PROM, which is
   not read, could still use it).
 - **Probing.** `badaddr`, `badaddr_val`, `wbadaddr` and `wbadaddr_val` (the kernel's "is there hardware here" probes)
   store 0 to CRIME offsets `0x48` and `0x250` (read back) and to the MACE error flags (read back), mark the thread
@@ -210,17 +210,17 @@ the byte at `base + 0x0` between two control writes. Established for the four of
   and `crm_vice_error_addr`, clear the status registers at `0x48` and `0x250` and the MACE flags (store 0), and go to
   the trap code. They never read the MACE flags: the MACE side of a bus error is only cleared.
 
-## Configuration cycles (software expectation: `pcimh_config_ptr_get`, `pcimh_config_ptr_set`)
+## Configuration cycles (established: `pcimh_config_ptr_get`, `pcimh_config_ptr_set`)
 
 The kernel never uses byte or halfword accesses to `0x80cfc`. A read writes the address word (the per-slot word plus
 `register & 0xfc`), reads the 32-bit data and shifts and masks it in software; a write of fewer than 4 bytes reads
 the word first, merges the new bytes and writes 32 bits back (both at interrupt level 7). For register offset 4
 (command and status) the old word that is merged keeps only its low 16 bits, so a write never stores ones into the
-status half (software expectation, arithmetic: `and 0xffff` on that path). The base-address sizing code writes all ones and reads
+status half (established, arithmetic: `and 0xffff` on that path). The base-address sizing code writes all ones and reads
 back, and skips a register that reads all ones; `ide`'s PCI test treats an all-ones read of the first word as "no
 device".
 
-## Interrupts (software expectation: `mace_intr`, `setmaceisavector`, `mace_mask_*`)
+## Interrupts (established: `mace_intr`, `setmaceisavector`, `mace_mask_*`)
 
 `setmaceisavector(vector, mask, handler)` accepts vector 4 or 5 only (anything else panics) and installs the handler
 in a table of ten 56-byte entries; the first use of each vector calls `setcrimevector` with `mace_intr` as the
@@ -272,7 +272,7 @@ writes it: it parses the text of the `dbaud` (unit 0) or `rbaud` (unit 1) enviro
 latch and the prescaler store reach the UART registers they are named for stays inferred; a bus capture of the first writes would settle it.
 IRIX `mh16550_config` (`0x534`) tries prescaler values 6 to 29 (divide by 3 to 14.5) of the constant 22,000,000 (`lui 0x14f; ori 0xb180` at `0x540` and
 `0x5b4`) for the smallest baud error, then writes LCR `0x80`, the prescaler (register 7), divisor high (register 1), divisor low (register 0) and the line
-format (`0x690`..`0x6e0`; *software expectation*). Linux declares a 1,843,200 Hz clock and never writes the prescaler, so it is right only if
+format (`0x690`..`0x6e0`; *established*). Linux declares a 1,843,200 Hz clock and never writes the prescaler, so it is right only if
 the PROM leaves `0x18` there (inferred; the 0.5 per cent shortfall of 22 MHz / 12 is within UART tolerance). A driver that sets the prescaler itself needs
 the 22 MHz figure, which comes from the specification diagram (established), not from software.
 
@@ -297,7 +297,7 @@ specification states for the external ISA space. The routines call the chip a "d
   registers `0x37` to `0x3e` one per 256 bytes in lane 7, so the one-byte loop is probably dead code in the shipped
   software (inferred).
 
-## Other sequences (software expectation)
+## Other sequences (established)
 
 - **ISA reset and ring base.** `isa_dma_buf_init` allocates an 8-page contiguous buffer, takes its address `&
   0xffff8000` and writes it zero-extended as one 64-bit store to `0x310000`, then flushes the bus. Bit 0 of the
@@ -333,7 +333,7 @@ specification states for the external ISA space. The routines call the chip a "d
   specification's "parity error". With `mace_rev` 0 it ignores that meaning: it always shifts the received byte right
   by one and, when bit 6 is set, ORs in `0x80`. On either revision a reply of `0xfe` (resend request) triggers a resend
   while resends remain, and `0xff` is skipped and polling continues. The driver's own comment (public IRIX source;
-  software expectation) gives the reason: a first-revision MACE takes the line-control bit as the start bit of the next
+  established) gives the reason: a first-revision MACE takes the line-control bit as the start bit of the next
   character, so the real start bit is read as data bit 0 and the top data bit is dropped, and a dropped 1 shows up as the
   parity flag; the driver shifts the byte right by one and restores bit 7 from the parity flag. The public Linux
   `maceps2.c` and NetBSD `macekbc.c` drivers ignore status bits 6 and 7 and branch on no revision, so they never exercise this
@@ -428,7 +428,7 @@ binaries show only which bits are read and cleared), the rest are open or partia
    binaries confirm only the master-abort-on-configuration case: IRIX treats it as the normal result of scanning an
    empty slot and drops it silently. The specification's table has an address-type bit for configuration space (20) and one for memory space (21) and none for I/O space, so
    a refused I/O window access can only set a master abort flag with neither 20 nor 21 (inferred from the table). The public Linux handler
-   reports the same three cases: bit 21 as a memory access, bit 20 as a configuration access, neither as unknown (software expectation).
+   reports the same three cases: bit 21 as a memory access, bit 20 as a configuration access, neither as unknown (established).
    What sets 26, 24 and 23 (detected system error, detected parity error, read buffer overrun) is **unknown**: the specification gives only the
    names, and neither public handler (Linux `pci-ip32.c`, NetBSD `pci_mace.c`) says more than to print them. Settled by: a read of the flags after a
    deliberate access to an unclaimed PCI memory window and to an unclaimed I/O window on a real O2. The held MACE specification (table 84, printed page 163) gives the names only, and has no host bridge logic description to settle them.
@@ -581,7 +581,7 @@ length and "branch over SHDR" structure).
 
 The specification (printed pages 121 to 125, 161 to 165 and 181) gives no start-up procedure: every block's reset state is in its own unit, and the one block with a reset line left asserted is the external ISA controller (ring base bit 0 resets to 1).
 
-Software expectation, IRIX 6.5.30 kernel and standalone code (read in full):
+Established, IRIX 6.5.30 kernel and standalone code (read in full):
 
 1. Clear the PCI error flags and write the PCI control register as one word (`mlreset`); the standalone library's PCI set-up does the same with a different value (see [mace_pci](../mace_pci/README.md#pci-control-0x1f080008-reset-value-and-what-firmware-leaves-in-it)).
 2. Allocate the 32 KiB ISA ring buffer area and write its base to `0x1f310000` with bit 0 clear, which releases the external controller reset (`isa_dma_buf_init`).
@@ -608,7 +608,7 @@ The chip specification is revision 2.0. The one published revision difference li
 
 ## Errata and driver workarounds
 
-The published errata are the host bridge revision 0 list ([PCI page](../mace_pci/README.md#revision-differences)) and the note that the earliest CRIME does not alias the upper 16 MB of PCI I/O and low memory. Driver workarounds (software expectation, IRIX): the `rad_dd` attach routine turns PCI read-ahead (control bit 11) off; PCI configuration is always accessed as 32-bit words with narrow fields merged in software; `pioflush` in the Ethernet driver reads through an alias of the audio status register to flush write buffering; the PS/2 code treats status bit 6 differently when the `0x310000` bit 4 flag is clear.
+The published errata are the host bridge revision 0 list ([PCI page](../mace_pci/README.md#revision-differences)) and the note that the earliest CRIME does not alias the upper 16 MB of PCI I/O and low memory. Driver workarounds (established, IRIX): the `rad_dd` attach routine turns PCI read-ahead (control bit 11) off; PCI configuration is always accessed as 32-bit words with narrow fields merged in software; `pioflush` in the Ethernet driver reads through an alias of the audio status register to flush write buffering; the PS/2 code treats status bit 6 differently when the `0x310000` bit 4 flag is clear.
 
 ## Board wiring
 
@@ -621,7 +621,7 @@ The O2 board's PCI device numbering, interrupt routing to CRIME, serial and cale
 | register map | [Register units](#register-units) |
 | reset values | [Reset expectations](#reset-expectations) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
-| interrupts | [Interrupts](#interrupts-software-expectation-mace_intr-setmaceisavector-mace_mask_) |
+| interrupts | [Interrupts](#interrupts-established-mace_intr-setmaceisavector-mace_mask_) |
 | DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error reporting](#error-reporting-for-a-refused-or-timed-out-cpu-access) |

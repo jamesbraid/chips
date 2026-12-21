@@ -10,7 +10,7 @@ genlock connectors (G3 p. 9, GV). A published procedure uses a DM3 to flash a bo
 
 ## 1. The channel
 
-One ioctl sends, one status flag and one event receive. All software expectation (K30 read in full; K35 and K27 carry the same
+One ioctl sends, one status flag and one event receive. All established (K30 read in full; K35 and K27 carry the same
 window constants `0x3800`, `0x38ec`, `0x3880`, `0x38f4` and timeout 250).
 
 **Send (ioctl `0x68647614`).** The library builds a buffer: word 0 the command number again, word at +8 the pipe (0 or 1),
@@ -80,7 +80,7 @@ Kinds 7 and 9 write the same register ids (0xa6, 0xa7 with bit 7) that the box l
 
 ## 4. The timing record (kind 3)
 
-Built from the library's timing row ([video-paths.md](video-paths.md) section 4) and the path parameters. Software expectation.
+Built from the library's timing row ([video-paths.md](video-paths.md) section 4) and the path parameters. Established.
 
 | Byte | Value |
 |---|---|
@@ -114,7 +114,7 @@ the mailbox. Bytes 0 and 1 of those frames are **unknown**.
   timing is 1080 25PsF and the signal ML 23, a clause that can never be true) means present. A custom format accepts any detected
   timing other than NONE. A change posts `0x40304` (SIGNAL_PRESENT) or `0x40305` (SIGNAL_LOST) with payload `0x304012`.
 
-**Wire timing codes** (software expectation, `vbobToMLtiming`):
+**Wire timing codes** (established, `vbobToMLtiming`):
 
 | Wire | Name | ML | Wire | Name | ML |
 |---|---|---|---|---|---|
@@ -178,12 +178,12 @@ byte 4 is stored as the library's route state. The info reply (kind 12) is retur
   the two codes of a route; none is used in normal operation). The physical jacks are labelled `HD out 1/2`, `HD in 1/2`,
   `SD out 1/2`, `SD in 1/2` (the shipped diagnostic script's loop test), with the LVDS connectors P1 and P2.
 - **Valid references.** The SD output jack's reference list is AUTODETECT, 525, 625; the HD output jack's list has 525, 625 and
-  every HD timing (software expectation, library tables). Whether the box enforces the guide's rule that 525 and 625 are only valid
+  every HD timing (established, library tables). Whether the box enforces the guide's rule that 525 and 625 are only valid
   on the HD genlock input ([video-paths.md](video-paths.md) section 7) is **unknown**.
 
 ## 7. What a VBOB peer must supply
 
-Software expectation unless marked.
+Established unless marked.
 
 1. Accept the transmit words (twelve halfwords at `0x803804 + 8k`) and the doorbell `0x8038ec`; raise CLINK_XMIT_DONE on either
    pipe's ring within about 250 ticks of each doorbell. One send is outstanding at a time. Whether the ack comes from the CLINK

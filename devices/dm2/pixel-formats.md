@@ -2,7 +2,7 @@
 
 Status: **draft, not independently reviewed.** Part of the [DM2 scoping datasheet](README.md). It records which memory pixel
 formats the DM2 (XT-DIGVID) data path takes, how software selects one, how the pixels are laid out, and which format
-Discreet Flame 9.0 requests by default. Grades follow [AGENTS.md](../../AGENTS.md): **E** read from shipped code or a table (a software expectation), or from a published manual's text or figure (established; named as such), **I** inferred, **U**
+Discreet Flame 9.0 requests by default. Grades follow [AGENTS.md](../../AGENTS.md): **E** read from shipped code or a table (established), or from a published manual's text or figure (established; named as such), **I** inferred, **U**
 unknown. A fact that rests on a reading across several pieces is I.
 
 ## Sources

@@ -15,7 +15,7 @@ driver header from the vendor, so the offsets and field positions are **establis
 tree has no SHub 1 header (its I/O interface header is the earlier Origin 2000 hub's, searched), so the
 confirm-against-IRIX step of the evidence order cannot be taken here. The SAL 5.04 PROM's own error-decoder name table
 independently lists all 166 header offsets (and one the header lacks, `0x400028`, which the PROM's table names `II_NOT_DONE`, with a single field `NOT_DONE_YET`; nothing else is known of its role, see [What the kernel actually uses](#what-the-kernel-actually-uses)), and the PROM's accesses agree with the header's field positions for the 60
-registers it touches (software expectation; [PROM II setup](#prom-ii-setup-on-the-main_three-path)). Role text paraphrases
+registers it touches (established; [PROM II setup](#prom-ii-setup-on-the-main_three-path)). Role text paraphrases
 the header's comments and is **inferred**. The header states reset behaviour in words for two things only: the local access protection register (ILAPR) resets to allow every node (all ones is our reading of that, **inferred**), and a CRB entry initialises only its valid, priority-count, timeout, timeout-valid and context-valid fields (no values given). Every other reset value is **unknown**.
 
 ## What the kernel actually uses
@@ -31,8 +31,8 @@ interrupt) touch fifteen of them (counting each CRB column once), and only on SH
 
 Everything else in the block is the II's configuration the PROM sets before the kernel runs: widget protection, the
 big-window translation table, link control, PIO request buffers and the like. A synthetic firmware that never
-programs them can leave them at zero for a kernel that never reads them; zero is a choice for a model (an approximation), not a known reset value, because reset values are unknown. The register at `0x400028`, which the header does not define, is named `II_NOT_DONE` (one field, `NOT_DONE_YET`) in the PROM's error-decoder table: each row of that table at `0xffc075b8` in the SAL 5.04 image is a 4-byte name offset, two 16-bit numbers (a running index, the field count) and the 8-byte register offset, and the pool of names starts at `0xffc08068`. Read from the image bytes; the role is **unknown** beyond the name. A read of any of the 166 defined registers
-must complete (software expectation: the PROM reads many of them before writing). What the hardware does for a read of an
+programs them can leave them at zero for a kernel that never reads them; zero is a choice for a model (inferred), not a known reset value, because reset values are unknown. The register at `0x400028`, which the header does not define, is named `II_NOT_DONE` (one field, `NOT_DONE_YET`) in the PROM's error-decoder table: each row of that table at `0xffc075b8` in the SAL 5.04 image is a 4-byte name offset, two 16-bit numbers (a running index, the field count) and the 8-byte register offset, and the pool of names starts at `0xffc08068`. Read from the image bytes; the role is **unknown** beyond the name. A read of any of the 166 defined registers
+must complete (established: the PROM reads many of them before writing). What the hardware does for a read of an
 offset in the block that the header does not define (an error response, a machine check or zero) is unknown; no access
 listed on this page is to one, and a SHub specification or a read on real hardware would settle it.
 
@@ -52,7 +52,7 @@ Two engines, each with six registers: length and status, source, destination, co
 interrupt address, 8 bytes apart; engine 1 is 64 KiB above engine 0. Lengths are in cache lines and the kernel's
 longest transfer is 65535 lines. Addresses are cache-line aligned.
 
-- **Sequence (software expectation, `bte_copy` in the SN2 BTE code).** Store the busy marker (`BTE_WORD_BUSY`, the complement of `BTE_WORD_AVAILABLE`, which is `IBLS_BUSY << 1`: every bit set except bit 21) in the notification word in memory, then write source,
+- **Sequence (established, `bte_copy` in the SN2 BTE code).** Store the busy marker (`BTE_WORD_BUSY`, the complement of `BTE_WORD_AVAILABLE`, which is `IBLS_BUSY << 1`: every bit set except bit 21) in the notification word in memory, then write source,
   destination, notification address, length, and last the control word. The control write starts the engine. The kernel
   writes the length register with a plain length and no busy bit; the header says a legitimate write sets busy and clears
   error. The kernel then waits until the notification word stops reading as the busy marker, so the notification word holds that marker, not zero, until the transfer completes. The kernel expects the engine to store a final status word at the notification address when the transfer ends (the kernel's expectation; what the hardware stores on success is unknown, see below). The kernel decides busy from the
@@ -64,7 +64,7 @@ longest transfer is 65535 lines. Addresses are cache-line aligned.
 - **Source and destination conversion.** The kernel clears the address-space bits before writing the source and the
   destination (the physical addresses it holds carry them) and keeps the node number in place. SHub 2 applies a further
   conversion (see the overlay).
-- **Error codes (software expectation for the kernel side).** The CRB error codes 0 to 7 (directory, poison, write, access,
+- **Error codes (established for the kernel side).** The CRB error codes 0 to 7 (directory, poison, write, access,
   partial write, partial read, timeout, crosstalk) are the hardware's. On an error interrupt the kernel finds the CRB that
   belongs to the engine, adds one to its code (so that zero can mean success) and itself writes the error flag (bit 16)
   and that code into the notification word the transfer's caller is waiting on. So the hardware does not report a
@@ -80,11 +80,11 @@ A SHub specification, or timed reads of the status register right after a contro
 `IIO_IMEM` (II offset `0x4001e8`, local MMR `0x1c001e8`, node-0 global form `0x8_01c0_01e8`) is the miscellaneous error mask:
 bit 0 widget 0 shut down, bit 4 BTE 0, bit 8 BTE 1, bit 12 clear-precise. The kernel does not read it in normal operation. Its
 BTE error handler reads it, sets bits 4 and 8 and writes it back with no test of the value, then writes `IIO_IECLR` and sets
-the soft-reset bit in `IIO_IBCR` (SGI Linux 2.4 and v5.3 `bte_error` code, software expectation). The handler runs when a copy never
+the soft-reset bit in `IIO_IBCR` (SGI Linux 2.4 and v5.3 `bte_error` code, established). The handler runs when a copy never
 completes: `bte_copy` polls the notification word for 40 s of cycle counter, then calls the error handler, which reaches that read.
 
 An SLES 9 SP3 ProPack guest (kernel 2.6.5-7.244-sn2, `vmlinuz-sn2` of the ProPack 4 SP3 installer disk, sha256 of the
-unpacked ELF `fa56fc37688f1826512718b7e46aa29ad0ea69e4e29dd9fbeb78b8de713a1be2`) reaches it as the first II access of a stalled copy, at `ip 0xa00000010008a290`. Disassembled (software expectation): that is
+unpacked ELF `fa56fc37688f1826512718b7e46aa29ad0ea69e4e29dd9fbeb78b8de713a1be2`) reaches it as the first II access of a stalled copy, at `ip 0xa00000010008a290`. Disassembled (established): that is
 `shub1_bte_error_handler+0x670` (function at `0xa000000100089c20`), an `ld8.acq` of `0xc0000000004001e8`; the value is ORed
 with 256 and 16 and written back (bits 8 and 4), with no compare of the read. Call chain: `bte_error_handler`
 (`0xa00000010008af00`, call at +0x1fc, conditional on a flag byte it loads), called from `bte_copy`
@@ -135,11 +135,11 @@ byte order choose the half.
   reserved (`shubio.h`, `ii_wid_u`). The PROM reads the widget 0 id with a size-4 access at `+0` (`0xffab14f0`, B11) and
   `0xffab15c0` then tests the part in bits 27:12 (`ld4.acq` of the returned word, `extr.u 12,16`, compare with `0xd000` and
   `0xd100`, at `0xffab16d0` to `0xffab16f0`). The status word is read with `ld4.acq` at `+0x8`, then `extr.u 6,4` (`0xffaaf340`):
-  both only make sense if `+0` and `+8` return the low 32 bits. Software expectation for `+0` (the PROM depends on it); inferred for `+4`
+  both only make sense if `+0` and `+8` return the low 32 bits. Established for `+0` (the PROM depends on it); inferred for `+4`
   returning bits 63:32, since no SN2 code reads an `8n+4` word of a widget register that this page found (no 32-bit register access exists in Linux `arch/ia64/sn`, and the PROM was checked only in the routines named here, not exhaustively). For II registers
   the PROM never uses 4 bytes: `0xffa0e5a0` is a single `ld8`.
 - **(b) Byte swap in transit.** None is visible to the processor on PIO. Software does no swap (below), and the register
-  fields are at their little-endian positions in the doubleword, so a PIO access is unswapped (software expectation as the software
+  fields are at their little-endian positions in the doubleword, so a PIO access is unswapped (established as the software
   contract; the hardware path itself is not described anywhere found, so nothing beyond the contract is claimed). The swap
   controls are all on the DMA side: IWC bit 0 `i_dma_byte_swap` (`shubio.h`, no description in either header; the PROM forms
   the address at `0xffaad9f6`, reads it with `ld8` (`0xffa0e5a0`), and writes the value `& ~1` at `0xffaada3c`, row B10; Linux never writes `IIO_IWC`), and the PIC's Device register bit 19 (`PCIBR_DEV_SWAP_DIR`),
@@ -150,7 +150,7 @@ byte order choose the half.
 - **(c) Linux accessors.** No `swab`, `cpu_to_*` or `le/be` conversion appears in `pcibr_reg.c`, `pcibr_dma.c`, `pcibr_ate.c`,
   `pcibr_provider.c`, `tioce_provider.c` or `io_init.c` (v5.3, searched; none in `arch/ia64/sn` at all outside unrelated
   `cpu_to_node` uses). The `pcireg_*` accessors are `__sn_readq_relaxed`,
-  `__sn_setq_relaxed`/`__sn_clrq_relaxed` and `writeq` on `u64` fields. Linux never reads the widget id: `bs_xid` comes from the SAL topology call. Software expectation.
+  `__sn_setq_relaxed`/`__sn_clrq_relaxed` and `writeq` on `u64` fields. Linux never reads the widget id: `bs_xid` comes from the SAL topology call. Established.
 - **(d) PROM.** Consistent with (a) to (c). The widget read helper `0xffab14f0` builds the window address from the nasid, the
   widget number and a link bit (no register offset, so `+0`) and calls `0xffaeb170` with size 4; that reaches the generic read
   at `0xffb0f4b0`, which accepts sizes 1, 2, 4 and 8. The helper itself returns `~0` when the status is zero, otherwise a 4-byte
@@ -159,7 +159,7 @@ byte order choose the half.
   returns the value in `r9` with status 0 (an unsupported size returns status 1 and value 0). Ghidra's listing with our IA-64
   module shows all four loads; the decompiler shows only the serialise (`srlz_i(); return 0;`), probably because the module's prototype returns only `r8` and so treats the loaded value in `r9` as dead (inferred, not checked further). Zero extension is the `ld` definition, not a PROM
   step; the width of the store into the result buffer and the call from `0xffb0f4b0` into `0xffb5cf20` were not re-traced.
-  Software expectation for the instructions; there is no swap in them.
+  Established for the instructions; there is no swap in them.
 
 Not covered: the Crossbow's own endian behaviour (the same reading applies to widget 0 `+0`, `+8` and `+0xc0`, but no
 crossbow-specific swap control was looked for), and TIO.
@@ -174,7 +174,7 @@ Ghidra with the IA-64 processor module; the decompiler gave the structure, and e
 access width quoted here was taken from or checked against the disassembly listing. Each function named was read in full.
 Register names and field layouts are the Linux v5.3 `shubio.h` ones ([registers.toml](registers.toml)). Nothing was run.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. A meaning that `shubio.h` does not give is never established. Crossbow
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. A meaning that `shubio.h` does not give is never established. Crossbow
 and PIC widget registers are not II registers; they are listed only where the PROM reaches them through the II windows.
 
 Other pages: [boot-sequence](../../software/firmware/snprom/boot-sequence.md#2-io-discovery-on-one-node-main_three),
@@ -190,12 +190,12 @@ Other pages: [boot-sequence](../../software/firmware/snprom/boot-sequence.md#2-i
   (`0x4363`, the part number the PROM also compares at `0xffa959ac`; the table is picked by `0xffa0f7e0`; that `0x4363` is SHub 1 is inferred from the image name and the table order, not from a header); the other three test 12311 (`0x3017`), 569 (`0x239`) and 17442 (`0x4422`). If the routine returns 0 or less (no I/O brick, the
   widget-0 id read fails, the widget 0 part is not `0xd000` or `0xd100`, or debug-switch bit 14 skips I/O; the branch is on `0 < r8`) `main` calls `0xffa0eae0(2, 1)`, which sets flag 2 in the PROM flag word `0x1_5003_1550` (local form `0x81_5003_1550`), and
   `main_three`'s I/O discovery (`0xffab38b0`) then skips itself, because its first test is that flag (through slot 32,
-  `0xffa0ebc0`). So what `main` sees in ILCSR and in widget 0 decides whether `main_three` discovers anything. (Software expectation
+  `0xffa0ebc0`). So what `main` sees in ILCSR and in widget 0 decides whether `main_three` discovers anything. (Established
   for both call chains, the flag test and the table choice.)
 - **The PROM programs no translation.** All seven translation table entries are written zero and never again. The IWI,
   IIDSR, IIDEM, local and SXB protection and override registers are never read or written on this path (ILAPR, ILAPO, IIDEM, ISLAPR, ISLAPO, IWI and IWS have no constant anywhere in the image; IIDSR, IWEL and the other ITTE users sit only in the block from `0xffb45080`, which no direct-call chain from `main` or `main_three` reaches: the chain roots are descriptors, the IWEIM routine's in the SAL procedure table `0xffc26380` to `0xffc264e0`, and one root has no static reference), and nothing is
   touched through a big window on this path (for even NASIDs; the odd-NASID window form is read in three routines, see [I/O discovery](#io-discovery-in-main_three-instruction-by-instruction-0xffab38b0), and the odd path is otherwise not analysed). Everything the first-stage PROM reaches in a widget goes through small windows; the
-  SAL runtime's mapper does program ITTEs (see [PIO windows](#pio-windows)). (Software expectation for the
+  SAL runtime's mapper does program ITTEs (see [PIO windows](#pio-windows)). (Established for the
   code read. A search of the whole SAL_B for the constants of those registers found users only in the memory test `0xffa7a960`
   (documented in [node-bringup](../../software/firmware/snprom/node-bringup.md)), the BTE error clean-up `0xffa94d40` and
   code at `0xffb45080` to `0xffb745e0`; no direct call from `main_three` reaches that last block, only table dispatch,
@@ -222,7 +222,7 @@ offset with bit 32 set, the big-window form); for every II constant the small-wi
 `0xffa952f0`, uses another local alias, `0x8000_0080_0141_0000` and `0x8000_0080_0142_0000` (local MMR space plus `0x100_0000`
 plus the offset); that this is the same register as the other forms is unknown (a read of one II register through both forms on a machine, or the SHub address-decode description, would settle it; neither is held). Every II register access goes through two helpers, `0xffa0e5a0` (64-bit load) and `0xffa0e640` (64-bit store); each
 clears psr.i and psr.dt (`rsm 0x24000`; psr.ic is not touched) around a single access, then runs `mf.a` and a serialise, so all
-accesses are single, ordered, uncached 8-byte accesses (software expectation). The helpers run in a frame of two (`sof=2`), so at a model stop inside them registers `r34` and above are out of frame and show stale values; a register read there is not evidence. Widget window accesses are 4-byte loads and stores
+accesses are single, ordered, uncached 8-byte accesses (established). The helpers run in a frame of two (`sof=2`), so at a model stop inside them registers `r34` and above are out of frame and show stale values; a register read there is not evidence. Widget window accesses are 4-byte loads and stores
 (`ld4.acq`, `st4.rel`) at `0x8_0000_0000 + nasid << 38 + link * 0x100_0000 + offset` for link 0 to 15 (small window `link`),
 the read of widget 0 at link 0, which Linux sends through a big window.
 
@@ -241,21 +241,21 @@ It runs first in `0xffaad720` (after B1 when the module type is 111).
 
 | Row | II registers (offset) | Direction and value | What a read must return | Grade |
 |---|---|---|---|---|
-| A0 | non-II word at `0x1_1007_1080` (no Linux definition) | one write of 0 first | accept the store | software expectation; role unknown |
-| A1 | IPRTE_A 0 to 7 (`0x400308 + 8i`), IPRTE_B 0 to 7 (`0x400348 + 8i`) | for i = 0 to 7: read A, write A = 0, read B, write B = 0 | any; the value is discarded | software expectation; the writes mark every PIO read entry invalid (inferred) |
-| A2 | IPPR (`0x430008`), IPCR (`0x430000`) | IPPR read (discarded), then IPCR written 0 | any | software expectation |
-| A3 | WSTAT (`0x400008`) | write 0 | | software expectation |
-| A4 | IECLR (`0x4001f8`) | write `0x7ff_ffff_ffff` (bits 42:0: every defined clear bit and the reserved bits between them) | write-one-to-clear; clears all sticky error state | software expectation |
-| A5 | IGFX0 (`0x400140`), IGFX1 (`0x400148`) | write 2, write 3 (widget 2 and 3, node 0, PI 0) | read back the written value | software expectation |
-| A6 | ITTE1 to ITTE7 (`0x400160 + 8i`) | write 0, i ascending | a plain read/write register | software expectation |
-| A7 | IBCT0 (`0x410018`), IBCT1 (`0x420018`), IBLS0 (`0x410000`), IBLS1 (`0x420000`) | four reads, in that order, values discarded | any. The header says reading IBCT ends a transfer, so this stops both engines (inferred) | software expectation; meaning inferred |
-| A8 | IBLS (`+0x00`), IBSA (`+0x08`), IBDA (`+0x10`), IBNA (`+0x20`), IBIA (`+0x28`) of engine 0 then engine 1 | write 0 to each, IBCT not written | plain read/write | software expectation |
-| A9 | ILLR (`0x400130`) | write 0 | | software expectation |
-| A10 | CRB 0 to 14, doublewords A to E (`0x400400 + 0x30 * n + 8k`) | write 0, entry by entry, A before E (75 writes) | | software expectation |
-| A11 | IPRB0 (`0x400198`), then IPRB8 to IPRBF (`0x4001a0` to `0x4001d8`) | read-modify-write: set bit 42 (the header's `i_f`) | any; the other bits written back unchanged | software expectation; the header gives `i_f` no meaning, unknown |
-| A12 | IIEPH1 (`0x400220`), IIEPH2 (`0x400228`) | write 0 | | software expectation |
-| A13 | IWEIM (`0x400260`) | read-modify-write: set bit 15 (`ioq_req_overflow`) | any | software expectation |
-| A14 | ICTP (`0x4003c0`) | write `0x1fffff` | | software expectation |
+| A0 | non-II word at `0x1_1007_1080` (no Linux definition) | one write of 0 first | accept the store | established; role unknown |
+| A1 | IPRTE_A 0 to 7 (`0x400308 + 8i`), IPRTE_B 0 to 7 (`0x400348 + 8i`) | for i = 0 to 7: read A, write A = 0, read B, write B = 0 | any; the value is discarded | established; the writes mark every PIO read entry invalid (inferred) |
+| A2 | IPPR (`0x430008`), IPCR (`0x430000`) | IPPR read (discarded), then IPCR written 0 | any | established |
+| A3 | WSTAT (`0x400008`) | write 0 | | established |
+| A4 | IECLR (`0x4001f8`) | write `0x7ff_ffff_ffff` (bits 42:0: every defined clear bit and the reserved bits between them) | write-one-to-clear; clears all sticky error state | established |
+| A5 | IGFX0 (`0x400140`), IGFX1 (`0x400148`) | write 2, write 3 (widget 2 and 3, node 0, PI 0) | read back the written value | established |
+| A6 | ITTE1 to ITTE7 (`0x400160 + 8i`) | write 0, i ascending | a plain read/write register | established |
+| A7 | IBCT0 (`0x410018`), IBCT1 (`0x420018`), IBLS0 (`0x410000`), IBLS1 (`0x420000`) | four reads, in that order, values discarded | any. The header says reading IBCT ends a transfer, so this stops both engines (inferred) | established; meaning inferred |
+| A8 | IBLS (`+0x00`), IBSA (`+0x08`), IBDA (`+0x10`), IBNA (`+0x20`), IBIA (`+0x28`) of engine 0 then engine 1 | write 0 to each, IBCT not written | plain read/write | established |
+| A9 | ILLR (`0x400130`) | write 0 | | established |
+| A10 | CRB 0 to 14, doublewords A to E (`0x400400 + 0x30 * n + 8k`) | write 0, entry by entry, A before E (75 writes) | | established |
+| A11 | IPRB0 (`0x400198`), then IPRB8 to IPRBF (`0x4001a0` to `0x4001d8`) | read-modify-write: set bit 42 (the header's `i_f`) | any; the other bits written back unchanged | established; the header gives `i_f` no meaning, unknown |
+| A12 | IIEPH1 (`0x400220`), IIEPH2 (`0x400228`) | write 0 | | established |
+| A13 | IWEIM (`0x400260`) | read-modify-write: set bit 15 (`ioq_req_overflow`) | any | established |
+| A14 | ICTP (`0x4003c0`) | write `0x1fffff` | | established |
 
 That is 158 II accesses in the routine: 32 in A1, 2 in A2, 1, 1, 2, 7 in A3 to A6, 4 and 10 in A7 and A8, 1 in A9, 75 in A10, 18 in A11,
 2 in A12, 2 in A13 and 1 in A14. None depends on a reset value: every read is discarded or written back with a bit changed.
@@ -267,19 +267,19 @@ where stated.
 
 | Row | Site | II registers and widget accesses | What a read must return | Grade |
 |---|---|---|---|---|
-| B1 | `0xffab3170`, only if the L1 module type byte is 111 | ILCSR: set bit 8 (`wrmrst`), then write back the value read after it | bit 8 may self-clear | software expectation; why 111 unknown (the branch is a bare call with no message text, see Unknown below) |
-| B2 | `0xffab30e0` | IOWA (`0x400110`) and IIWA (`0x400118`) written `0xff01` | read back | software expectation; the bits are widget 0 and widgets 8 to F (header fields), that a one opens them is inferred |
-| B3 | `0xffab2e60` | ILCSR read; bit 13 (`llp_stat` bit 1, the header's `IIO_LLP_CSR_IS_UP`) is "I/O brick attached" in the PROM's own message | **bit 13 set**, else the routine returns 0 and I/O is skipped (flag 2) | software expectation |
-| B4 | `0xffab3020`, arg 0 | ILCSR: `d_avail_sel` (27:26) = 0 | | software expectation |
-| B5 | `0xffab3320`, arg 0 | WCR: `dir_con` (bit 17) = 0 | | software expectation |
-| B6 | `0xffab2f80` | ILCSR: `llp_en` (bit 10) = 1 | | software expectation |
-| B7 | `0xffab3640` | 4-byte read of widget 0 at window offset 8 (status); keeps bits 9:6 | any value; **bits 9:6 must be 8 to 15** (see X2 and C3); a failed read gives 0xf | access software expectation; the requirement inferred from the compare in C3; the field's meaning unknown |
-| B8 | `0xffab33e0` | WCR: bits 4:0 = that field (`wid`; `tag` cleared) | read back | software expectation |
-| B9 | `0xffa91260` | node and port records; no II offset constant was found beneath it | | software expectation for the absence of constants only |
-| B10 | `0xffaad9f6` | IWC (`0x400250`): read, write with bit 0 (`dma_byte_swap`) cleared, read; no wait | any | software expectation |
-| B11 | `0xffab14f0`, link 0 | 4-byte read of widget 0, offset 0 (the id): if the read fails or returns `0xffffffff`, I/O is skipped | the xbow id, part (27:12) `0xd000` or `0xd100` | software expectation; see C2 |
-| B12 | `0xffab34b0` then `0xffab3260`, if part is `0xd000` or `0xd100` | crossbow handshake and link flags (table X, rows X1 and X2), then WCR: set `tag` (bit 4) | | software expectation; any other part prints a warning, leaves WCR alone and makes the routine return 0, so `main` skips I/O (see [the handshake](#the-widget-0-handshake-io_llp_setup-0xffab34b0-and-what-follows-it)) |
-| B13 | `0xffab3780`, arg 3 | ILCSR: `nullto` (5:0) = 3 | | software expectation |
+| B1 | `0xffab3170`, only if the L1 module type byte is 111 | ILCSR: set bit 8 (`wrmrst`), then write back the value read after it | bit 8 may self-clear | established; why 111 unknown (the branch is a bare call with no message text, see Unknown below) |
+| B2 | `0xffab30e0` | IOWA (`0x400110`) and IIWA (`0x400118`) written `0xff01` | read back | established; the bits are widget 0 and widgets 8 to F (header fields), that a one opens them is inferred |
+| B3 | `0xffab2e60` | ILCSR read; bit 13 (`llp_stat` bit 1, the header's `IIO_LLP_CSR_IS_UP`) is "I/O brick attached" in the PROM's own message | **bit 13 set**, else the routine returns 0 and I/O is skipped (flag 2) | established |
+| B4 | `0xffab3020`, arg 0 | ILCSR: `d_avail_sel` (27:26) = 0 | | established |
+| B5 | `0xffab3320`, arg 0 | WCR: `dir_con` (bit 17) = 0 | | established |
+| B6 | `0xffab2f80` | ILCSR: `llp_en` (bit 10) = 1 | | established |
+| B7 | `0xffab3640` | 4-byte read of widget 0 at window offset 8 (status); keeps bits 9:6 | any value; **bits 9:6 must be 8 to 15** (see X2 and C3); a failed read gives 0xf | access established; the requirement inferred from the compare in C3; the field's meaning unknown |
+| B8 | `0xffab33e0` | WCR: bits 4:0 = that field (`wid`; `tag` cleared) | read back | established |
+| B9 | `0xffa91260` | node and port records; no II offset constant was found beneath it | | established for the absence of constants only |
+| B10 | `0xffaad9f6` | IWC (`0x400250`): read, write with bit 0 (`dma_byte_swap`) cleared, read; no wait | any | established |
+| B11 | `0xffab14f0`, link 0 | 4-byte read of widget 0, offset 0 (the id): if the read fails or returns `0xffffffff`, I/O is skipped | the xbow id, part (27:12) `0xd000` or `0xd100` | established; see C2 |
+| B12 | `0xffab34b0` then `0xffab3260`, if part is `0xd000` or `0xd100` | crossbow handshake and link flags (table X, rows X1 and X2), then WCR: set `tag` (bit 4) | | established; any other part prints a warning, leaves WCR alone and makes the routine return 0, so `main` skips I/O (see [the handshake](#the-widget-0-handshake-io_llp_setup-0xffab34b0-and-what-follows-it)) |
+| B13 | `0xffab3780`, arg 3 | ILCSR: `nullto` (5:0) = 3 | | established |
 
 The B rows give 21 II accesses (26 with the module-111 reset in B1), plus 3 for the IWC read inline in `0xffaad720`.
 
@@ -292,14 +292,14 @@ Reached from `main_three` at `0xffad756c`. Gates, none touching the II: master p
 
 | Row | Site | Accesses | What a read must return | Grade |
 |---|---|---|---|---|
-| C1 | `0xffab3720` (in `0xffab0560`) | WCR read (`0x400020`), bits 3:0 = `wid` | what B8 wrote | software expectation |
-| C2 | `0xffab15c0` through `0xffaeb170`, after C1 and C3 to C6 (`0xffab15c0` calls `0xffab0560` first) | 4-byte read of widget 0 window offset 0 (id), through the machine-check protected helper that returns 0 on a fault or timeout | part `0xd000` or `0xd100`; anything else prints "New Widget %x connected to HUB." and stops without klconfig entries | software expectation |
-| C3 | `0xffab0560`, `0xffaaf630` | read link flag word of links 8 to 15 until one has bit 2 (up to 8 reads); that link number must equal WCR `wid` | the flag B12 set on the hub's own link, so `wid` must be 8 to 15, or "*** early return from xbow_init" prints | software expectation |
-| C4 | `0xffab0560` | widget 0 write sequence (table X, row X4) | accept | software expectation |
-| C5 | `0xffab0560`, per valid link | table X rows X5 to X8 | see the table | software expectation |
-| C6 | `0xffab0130`, called for the hub's own link (part assumed `0xc120`) | `0xffab3580`: WCR `dst_crd` (15:13) = 4 | read back | software expectation |
-| C7 | `0xffab0f10` | WCR read again; widget 0 id read (`0xffab1800`, a plain load); master scan again; link scan `0xffab0900`; per link id read | as above | software expectation |
-| C8 | `0xffab0c00`, twice for a PIC at `0xd102`, once per bus | WCR read each time, used as the PIC direct-map widget field | what B8 wrote | software expectation |
+| C1 | `0xffab3720` (in `0xffab0560`) | WCR read (`0x400020`), bits 3:0 = `wid` | what B8 wrote | established |
+| C2 | `0xffab15c0` through `0xffaeb170`, after C1 and C3 to C6 (`0xffab15c0` calls `0xffab0560` first) | 4-byte read of widget 0 window offset 0 (id), through the machine-check protected helper that returns 0 on a fault or timeout | part `0xd000` or `0xd100`; anything else prints "New Widget %x connected to HUB." and stops without klconfig entries | established |
+| C3 | `0xffab0560`, `0xffaaf630` | read link flag word of links 8 to 15 until one has bit 2 (up to 8 reads); that link number must equal WCR `wid` | the flag B12 set on the hub's own link, so `wid` must be 8 to 15, or "*** early return from xbow_init" prints | established |
+| C4 | `0xffab0560` | widget 0 write sequence (table X, row X4) | accept | established |
+| C5 | `0xffab0560`, per valid link | table X rows X5 to X8 | see the table | established |
+| C6 | `0xffab0130`, called for the hub's own link (part assumed `0xc120`) | `0xffab3580`: WCR `dst_crd` (15:13) = 4 | read back | established |
+| C7 | `0xffab0f10` | WCR read again; widget 0 id read (`0xffab1800`, a plain load); master scan again; link scan `0xffab0900`; per link id read | as above | established |
+| C8 | `0xffab0c00`, twice for a PIC at `0xd102`, once per bus | WCR read each time, used as the PIC direct-map widget field | what B8 wrote | established |
 
 That is 7 II register accesses in `main_three`: 4 WCR reads (C1, C7, two in C8) and the 3 of C6. A search of every function reachable by direct call from `main_three` finds II register constants only in `0xffab3580`, `0xffab3720` and the BTE error clean-up `0xffa94d40` (whose IECLR bits 17 and 18 are the BTE bits).
 
@@ -310,14 +310,14 @@ so names and meanings are unknown; offsets, widths and values are what the code 
 
 | Row | Access | Value or test | What a read must return | Grade |
 |---|---|---|---|---|
-| X1 | read widget 0 `+0x08` again, take bits 9:6, write them to `+0xc0`, read `+0xc0` until it equals what was written; at the end write 1 to `+0xc8` and read it back (`0xffaaf340`, `0xffaaf400`, from `0xffaaf8b0`) | no bound: the loop waits 1 ms per pass forever if `+0xc0` does not hold the value | `+0xc0` reads back exactly the 4-bit value written (a 32-bit compare, so bits 31:4 read 0); the status word at `+0x08` is read once, not per pass; `+0xc8` is written and read back with the value discarded, so any behaviour is accepted | software expectation |
-| X2 | link flag word of the hub's link `wid`, at `+0x118 + 0x40 * (wid & 7)` (`0xffaaf8b0`): set bit 0; set bit 1 if a node operation (table slot 54, `0xffa5d6a0`, the NI port status routine; the object it is read from was not traced) returns non-zero; then bit 2 (master): set bits 0 and 2 on the own link unless link `0xa` (link `0xb` when `wid` is `0xa`) already has bit 2; when `wid` is `0xa` and `0xb` has it, move it to `0xa`; `0xffaaf630` later finds the master by scanning links 8 to 15 | the word is plain storage to the PROM; bit 0 "hub's own link", bit 1 "NUMAlink up", bit 2 "master" (inferred) | 32-bit read/write storage | software expectation; meanings inferred |
-| X3 | per link block base `0x100 + 0x40 * (link & 7)`: `+0x10` bit 31 (link alive), `+0x38` bit 5 (widget present) | a link is valid if both set; for a `0xd100` crossbow, link `0xb` is valid if alive and link `0xf` always | the hub's own link and the PIC's link: both bits set; others: clear | software expectation; meanings inferred |
-| X4 | `+0x50` read first, then writes in this order: `+0x38` = 0, `+0x30` = master link `<< 16`, `+0x28` = `0x4000`, `+0x40` = 0, `+0x20` = `0x3c`, `+0x48` = `0x3ff1be0` | `st4.rel`; these offsets are the standard widget configuration block (`p_wid_*` in `pic.h`) | accept; reads of `+0x50` return anything | software expectation; for the PIC names and offsets software expectation, for the crossbow inferred |
-| X5 | per valid link whose flag bit 0 is clear: widget `link` `+0x20` written `link | 0xf003000`; if widget 0 is `0xd100`, `+0x80_0020` too (`0xffab0380`) | the widget's own `wid` in the low nibble (inferred) | accept | software expectation |
-| X6 | per valid link (not the hub's own): 4-byte id read at the link window; `0xffffffff` skips the link; part `0xd102` or `0xd112` is a PIC in `xbow_init`; the later walk in `0xffab0f10` sets up only `0xd102` (see [the instruction-level trace](#io-discovery-in-main_three-instruction-by-instruction-0xffab38b0)) | `0xd102` on a Altix 350 | | software expectation |
-| X7 | for a PIC link: link block `+0x08` = `0x80000`, `+0x18` = 0, `+0x20` = 0, then poll `+0x10` bit 31 up to 100 times at 1 ms | | alive within 100 ms | software expectation |
-| X8 | link credits (`0xffab0130`): link block `+0x08` bits 22:18 = table credits; widget `+0x20` (and `+0x80_0020` for a PIC) masked-written with `4 << shift`; 1 ms wait. Table at `0xffbe10e0`: `0xc120` credits 4 mask `0xe000` shift 13; `0xd102` and `0xd112` credits 3, mask `0xf000` shift 12; `0xd000` and `0xd100` credits 4, mask `0x7c0000` shift 18 | | read/write registers | software expectation |
+| X1 | read widget 0 `+0x08` again, take bits 9:6, write them to `+0xc0`, read `+0xc0` until it equals what was written; at the end write 1 to `+0xc8` and read it back (`0xffaaf340`, `0xffaaf400`, from `0xffaaf8b0`) | no bound: the loop waits 1 ms per pass forever if `+0xc0` does not hold the value | `+0xc0` reads back exactly the 4-bit value written (a 32-bit compare, so bits 31:4 read 0); the status word at `+0x08` is read once, not per pass; `+0xc8` is written and read back with the value discarded, so any behaviour is accepted | established |
+| X2 | link flag word of the hub's link `wid`, at `+0x118 + 0x40 * (wid & 7)` (`0xffaaf8b0`): set bit 0; set bit 1 if a node operation (table slot 54, `0xffa5d6a0`, the NI port status routine; the object it is read from was not traced) returns non-zero; then bit 2 (master): set bits 0 and 2 on the own link unless link `0xa` (link `0xb` when `wid` is `0xa`) already has bit 2; when `wid` is `0xa` and `0xb` has it, move it to `0xa`; `0xffaaf630` later finds the master by scanning links 8 to 15 | the word is plain storage to the PROM; bit 0 "hub's own link", bit 1 "NUMAlink up", bit 2 "master" (inferred) | 32-bit read/write storage | established; meanings inferred |
+| X3 | per link block base `0x100 + 0x40 * (link & 7)`: `+0x10` bit 31 (link alive), `+0x38` bit 5 (widget present) | a link is valid if both set; for a `0xd100` crossbow, link `0xb` is valid if alive and link `0xf` always | the hub's own link and the PIC's link: both bits set; others: clear | established; meanings inferred |
+| X4 | `+0x50` read first, then writes in this order: `+0x38` = 0, `+0x30` = master link `<< 16`, `+0x28` = `0x4000`, `+0x40` = 0, `+0x20` = `0x3c`, `+0x48` = `0x3ff1be0` | `st4.rel`; these offsets are the standard widget configuration block (`p_wid_*` in `pic.h`) | accept; reads of `+0x50` return anything | established; for the PIC names and offsets established, for the crossbow inferred |
+| X5 | per valid link whose flag bit 0 is clear: widget `link` `+0x20` written `link | 0xf003000`; if widget 0 is `0xd100`, `+0x80_0020` too (`0xffab0380`) | the widget's own `wid` in the low nibble (inferred) | accept | established |
+| X6 | per valid link (not the hub's own): 4-byte id read at the link window; `0xffffffff` skips the link; part `0xd102` or `0xd112` is a PIC in `xbow_init`; the later walk in `0xffab0f10` sets up only `0xd102` (see [the instruction-level trace](#io-discovery-in-main_three-instruction-by-instruction-0xffab38b0)) | `0xd102` on a Altix 350 | | established |
+| X7 | for a PIC link: link block `+0x08` = `0x80000`, `+0x18` = 0, `+0x20` = 0, then poll `+0x10` bit 31 up to 100 times at 1 ms | | alive within 100 ms | established |
+| X8 | link credits (`0xffab0130`): link block `+0x08` bits 22:18 = table credits; widget `+0x20` (and `+0x80_0020` for a PIC) masked-written with `4 << shift`; 1 ms wait. Table at `0xffbe10e0`: `0xc120` credits 4 mask `0xe000` shift 13; `0xd102` and `0xd112` credits 3, mask `0xf000` shift 12; `0xd000` and `0xd100` credits 4, mask `0x7c0000` shift 18 | | read/write registers | established |
 
 ### D. Block transfer for PI-to-memory credits (conditional)
 
@@ -337,9 +337,9 @@ zero-fills a 1 KiB buffer with the BTE (`0xffa952f0`: engine 0 or 1 by cr.lid bi
 notify and zero fill; polls the notify word for up to 10,000,000 timer units, microseconds by inference, see the BTE section) and re-reads the credits until they reach 8 or 1,000,000
 units pass (messages "BTE failed trying to adjust pi2md credits" and "pi2md request credits at:%d, should be %d"). With 8 on the
 first read the BTE is not used. If the BTE reports an error (bit 16 of the notify word)
-`0xffa94d40` runs an error clean-up (CRB scan, ICDR, IMEM, IECLR, IBCR). Software expectation for the sequence; what a model must return:
+`0xffa94d40` runs an error clean-up (CRB scan, ICDR, IMEM, IECLR, IBCR). Established for the sequence; what a model must return:
 credits 8 on the first read of `0x81_2006_0980` avoids all of it (inferred). The PROM skips the call when processor id register 2
-equals the platform-simulation marker `0xaeeeeeee8badbeef` (software expectation).
+equals the platform-simulation marker `0xaeeeeeee8badbeef` (established).
 
 ### What a model must answer to reach "Loading EFI"
 
@@ -354,12 +354,12 @@ equals the platform-simulation marker `0xaeeeeeee8badbeef` (software expectation
 ### Skips on a single node
 
 - **Debug-switch bit 14** (`0xffa975e0(14)` in `0xffaad720`) prints "---- DEBUG - skipping I/O initialization" and
-  returns -1. Software expectation. It is a different switch from the NUMAlink one (bit 11).
+  returns -1. Established. It is a different switch from the NUMAlink one (bit 11).
 - **No brick or no widget 0:** ILCSR bit 13 clear (B3) or the widget 0 id read failing (B11) returns 0, `main` sets flag 2 and
-  `main_three` prints nothing for I/O. Software expectation.
+  `main_three` prints nothing for I/O. Established.
 - **"XBow link %d:no NUMAlink, skipping" (`0xffab0f10`):** for a link whose part is `0xc120`, other than the hub's own link,
   and whose flag word bit 1 is clear, the walk skips it. Bit 1 is set in X2 only if the NI port status call says up. On one node
-  with no cable, no other link reports `0xc120` and the case does not arise. Software expectation for the test; the NI call's
+  with no cable, no other link reports `0xc120` and the case does not arise. Established for the test; the NI call's
   identity inferred from the operation table slot.
 
 The xbow registers are on [the Crossbow page](../xbow/README.md) and its [family notes](../xbow/family.md#widget-0-the-switch-itself):
@@ -374,7 +374,7 @@ Unknown, each with what would settle it:
   else (a search of SAL_B for its address as an immediate): the boot set-up writes 0 (row A0), and an error-handling routine reached through a descriptor
   table (`0xffb73050`, which reads the II widget status, CRB management and miscellaneous error mask) reads it and, if bit 63 is clear,
   writes bit 63 plus the real-time clock at `0x1_101c_0000` shifted left 8. So firmware uses it as a first-II-error time-stamp slot
-  (inferred; software expectation for the accesses). What the hardware does with it is unknown; the PROM's SHub register-name table has
+  (inferred; established for the accesses). What the hardware does with it is unknown; the PROM's SHub register-name table has
   a record for it at `0xffbfcde0` whose name was not decoded, and a SHub register specification would settle it.
 - Why module type 111 needs a warm reset. 111 is `0x6f`, the letter `o`, which Linux names `L1_BRICKTYPE_OPUS` (the
   [klconfig page](../../platforms/sn2/klconfig.md) maps it to the onboard I/O board). On that type the PROM pulses ILCSR warm reset before
@@ -391,8 +391,7 @@ second II set-up routine, `0xffb714a0`, after boot: id `0x0200004a` (descriptor 
 `SN_SAL_GET_PROM_FEATURE_SET`, but which of the ids reaches `0xffb714a0` for which arguments was not traced. Both go through `0xffb2d450`, which calls
 `0xffb45a10` only when its third argument is non-zero; `0xffb45a10` loops over a per-node table, skips the slots whose halfword reads -1, and calls `0xffb714a0` with the NASID of each other
 slot (loop bound and table layout read only for those two tests). The shared dispatcher of the other OEM ids
-(`0xffb1e660`, two of its cases) also reaches `0xffb2d450`. Read from the listing of `0xffb714a0` in full (software
-expectation); every access is an 8-byte one through `0xffa0e5a0` and `0xffa0e640`, at `0x8_0000_0000 + 0x180_0000 + offset | nasid << 38`.
+(`0xffb1e660`, two of its cases) also reaches `0xffb2d450`. Read from the listing of `0xffb714a0` in full (established); every access is an 8-byte one through `0xffa0e5a0` and `0xffa0e640`, at `0x8_0000_0000 + 0x180_0000 + offset | nasid << 38`.
 
 | Step | II register (offset) | Direction and value | Note |
 |---|---|---|---|
@@ -585,7 +584,7 @@ Address forms. "II" is `0x8_0180_0000 + offset + (nasid << 38)` with bit 63 set,
 NASID bit 35 is left out (`0xffaaf8b0`, `0xffab14f0`, `0xffab3640` all test NASID bit 0). W0 accesses are 4-byte
 `ld4.acq` / `st4.rel`. The odd-NASID forms are read in the listings of `0xffab3640`, `0xffab14f0` and `0xffab0130` (the W0 status read, the
 link-window id read and the credit step); other odd-NASID paths were not analysed. An odd NASID is the TIO form and does not occur on a
-one-node Altix 350 (software expectation for the forms; inferred for the TIO reading).
+one-node Altix 350 (established for the forms; inferred for the TIO reading).
 
 | # | Where | Space, offset, width | Dir | Value written / what it is compared with | Keeps the Altix 350 path | 2.4 name; PROM name | Grade |
 |---|---|---|---|---|---|---|---|
@@ -658,20 +657,20 @@ halfword (+0x30) and calls `xbow_init`.
 
 | # | Site | Space, offset, width | Dir | Value, compare, exit | Value that keeps the one-node Altix 350 path | 2.4 name; PROM name | Grade |
 |---|---|---|---|---|---|---|---|
-| 1 | `0xffab0560` (`0xffab3720`) | II `0x400020`, 8 | R | bits 3:0 (`0xffab3720` returns the doubleword `& 0xf`; the caller's sign extension of a byte changes nothing): `wid` | 8 to 15 | `IIO_WCR.wid`; `II_WCR` | software expectation |
-| 2 | `0xffaaf630`, first call | W0 `+0x118 + 0x40*(L&7)` for L = 8, 9, ... 15 (that is block L `+0x18`), 4 | R, up to 8 | stops at the first word with bit 2 set and returns L; none gives 0 | the word of link `wid` has bit 2 set (the PROM set it, row X2) | PROM `xbow_port_info[].port_flag`; message "Check_master: link %d is master" | software expectation |
-| 3 | `0xffab05cc` | none | test | master == `wid`, else prints "*** early return from xbow_init: master 0x%x, link 0x%x" (scanning again for the message) and returns | equal | | software expectation |
-| 4 | `0xffab066c` | none | call | `0xffaf2700` is `r8 = 0; return`; `0xffaf26f0` the same: both are empty stubs | | | software expectation |
-| 5 | `0xffab06b0` | W0 `+0x50`, 4 | R, value unused | one read before the stores | any | `WIDGET_TFLUSH` (word `0x54`); none | software expectation (read happens, value ignored); role inferred |
-| 6 | `0xffab06c0` to `0xffab0710` | W0 `+0x38` = 0; `+0x30` = master link `<< 16`; `+0x28` = `0x4000`; `+0x40` = 0; `+0x20` = `0x3c`; `+0x48` = `0x3ff1be0`, 4 each, in this order, once | W | no read back | accepted | `WIDGET_INTDEST_LOWER_ADDR`, `_UPPER_ADDR`, `WIDGET_REQ_TIMEOUT`, `WIDGET_ERR_CMD_WORD`, `WIDGET_CONTROL`, `WIDGET_LLP_CFG`; none | software expectation (offsets, values, order); register names inferred from the standard widget header |
-| 7 | loop `0xffab0720` (`0xffaaf700`, `0xffaaf430`) | block L `+0x10`, `+0x38`, 4, for L from the current link to 15 (links below 8 skipped) | R | valid if block `+0x10` bit 31 is set and block `+0x38` bit 5 is set. Otherwise: if W0's part (`ld4` at `+0` bits 27:12) is `0xd100`, link `0xb` is valid when `+0x10` bit 31 is set and link `0xf` is always valid. Otherwise invalid. A link with `+0x38` bit 5 set and `+0x10` bit 31 clear prints "WARNING: xbow_base: 0x%lx link: %d Widget present, but link not alive!" and is invalid (the message is not printed when the link is already valid by the `0xd100` exception). Returns the first valid link, -1 when none | the hub's own link and the PIC's link: both bits set. Any other link: `+0x38` bit 5 clear | `XB_LINK_STATUS` word `0x14`, `XB_STAT_LINKALIVE`; `XB_LINK_AUX_STATUS` word `0x3c`, `XB_AUX_STAT_PRESENT` (0x20) | software expectation |
-| 8 | `0xffab078c` (`0xffaaf7e0`) | block L `+0x18`, 4 | R | bit 0: the hub's own link (set at row X2 above) | own link only | `port_flag` | software expectation; meaning inferred |
-| 9 | not own link: `0xffab0520` then `0xffab0380` | W0 `+0` (4, R, the part again), then link L window `+0x20` = `(L | 0xf003000)` and, if W0's part is `0xd100`, also link L window `+0x80_0020`; each read back (value discarded) | R, W, R | `0xf003000` is `XBAR_CREDIT 3` in bits 15:12 plus bits 27:24 (all other bits of the old value are overwritten); low nibble L | accepted, any read | `WIDGET_CONTROL` word `0x24` (`WIDGET_WIDGET_ID` bits 3:0, `WIDGET_LLP_XBAR_CRD` bits 15:12); none | software expectation (offsets, value); bits 27:24 unnamed in the header: unknown |
-| 10 | `0xffab08cc` (`0xffab14f0`) | link L window `+0`, 4, through `0xffaeb170` | R | helper returns 0 on a failed protected read and the PROM maps that to `~0`; `0xffffffff` skips the link (and does a discarded read of block L `+0x28`, `0xffaaf840`) | the PIC's id word; for any other link nothing may answer (see "What an empty window returns" below) | `WIDGET_ID` | software expectation |
-| 11 | `0xffab07b0` | none | test | part (id bits 27:12) `0xd102` or `0xd112` takes row 12; anything else goes to row 13 | `0xd102` | | software expectation |
-| 12 | `0xffab0040(W0, L)` | block L `+0x28`, 4, R, discarded; `+0x08` = `0x80000`; `+0x18` = 0; `+0x20` = 0; then poll `+0x10` bit 31 | R, W, W, W, R | writes in that order. Poll: read, count, if bit 31 clear wait 1000 us (`0xffa0db90`) and read again; at most 100 reads and 100 waits; no message and no failure on timeout | bit 31 set within the first reads (the PROM does not need it) | `XB_LINK_STATUS_CLR` word `0x2c`; `XB_LINK_CTRL` word `0xc` (`XB_CTRL_WIDGET_CR_MSK` 22:18: `0x80000` is 2 credits); `XB_LINK_ARB_UPPER`, `XB_LINK_ARB_LOWER`; none | software expectation; note the writes also clear the PROM's flag word for that link |
-| 13 | `0xffab07d0` (`0xffab0130`, `0xffaaff60`) | block L `+0x08` RMW: `& ~0x7c0000 | credits << 18`; credits from the table at `0xffbe10e0` (`0xc120` 4, `0xd102` and `0xd112` 3, `0xd000` and `0xd100` 4; an unknown part prints "WARNING: Using default link credit counts" and takes 2); then link L window `+0x20` RMW masked by the table: for `0xd102` clear `0xf000`, set `0x4000`, and the same at `+0x80_0020`; 1 ms wait. For the hub's own link (part assumed `0xc120`): II `0x400020` RMW bits 15:13 = 4 (`0xffab3580`), read back, 10 ms wait | R, W (and R) | | accepted | `XB_LINK_CTRL`, `WIDGET_CONTROL.LLP_XBAR_CRD`, `IIO_WCR.dst_crd` | software expectation |
-| 14 | after the loop (`0xffab16b0`) | W0 `+0`, 4, via `0xffaeb170` | R | part `0xd000` or `0xd100` else prints "New Widget %x connected to HUB." and returns 0 | `0xd100` | `WIDGET_ID` | software expectation |
+| 1 | `0xffab0560` (`0xffab3720`) | II `0x400020`, 8 | R | bits 3:0 (`0xffab3720` returns the doubleword `& 0xf`; the caller's sign extension of a byte changes nothing): `wid` | 8 to 15 | `IIO_WCR.wid`; `II_WCR` | established |
+| 2 | `0xffaaf630`, first call | W0 `+0x118 + 0x40*(L&7)` for L = 8, 9, ... 15 (that is block L `+0x18`), 4 | R, up to 8 | stops at the first word with bit 2 set and returns L; none gives 0 | the word of link `wid` has bit 2 set (the PROM set it, row X2) | PROM `xbow_port_info[].port_flag`; message "Check_master: link %d is master" | established |
+| 3 | `0xffab05cc` | none | test | master == `wid`, else prints "*** early return from xbow_init: master 0x%x, link 0x%x" (scanning again for the message) and returns | equal | | established |
+| 4 | `0xffab066c` | none | call | `0xffaf2700` is `r8 = 0; return`; `0xffaf26f0` the same: both are empty stubs | | | established |
+| 5 | `0xffab06b0` | W0 `+0x50`, 4 | R, value unused | one read before the stores | any | `WIDGET_TFLUSH` (word `0x54`); none | established (read happens, value ignored); role inferred |
+| 6 | `0xffab06c0` to `0xffab0710` | W0 `+0x38` = 0; `+0x30` = master link `<< 16`; `+0x28` = `0x4000`; `+0x40` = 0; `+0x20` = `0x3c`; `+0x48` = `0x3ff1be0`, 4 each, in this order, once | W | no read back | accepted | `WIDGET_INTDEST_LOWER_ADDR`, `_UPPER_ADDR`, `WIDGET_REQ_TIMEOUT`, `WIDGET_ERR_CMD_WORD`, `WIDGET_CONTROL`, `WIDGET_LLP_CFG`; none | established (offsets, values, order); register names inferred from the standard widget header |
+| 7 | loop `0xffab0720` (`0xffaaf700`, `0xffaaf430`) | block L `+0x10`, `+0x38`, 4, for L from the current link to 15 (links below 8 skipped) | R | valid if block `+0x10` bit 31 is set and block `+0x38` bit 5 is set. Otherwise: if W0's part (`ld4` at `+0` bits 27:12) is `0xd100`, link `0xb` is valid when `+0x10` bit 31 is set and link `0xf` is always valid. Otherwise invalid. A link with `+0x38` bit 5 set and `+0x10` bit 31 clear prints "WARNING: xbow_base: 0x%lx link: %d Widget present, but link not alive!" and is invalid (the message is not printed when the link is already valid by the `0xd100` exception). Returns the first valid link, -1 when none | the hub's own link and the PIC's link: both bits set. Any other link: `+0x38` bit 5 clear | `XB_LINK_STATUS` word `0x14`, `XB_STAT_LINKALIVE`; `XB_LINK_AUX_STATUS` word `0x3c`, `XB_AUX_STAT_PRESENT` (0x20) | established |
+| 8 | `0xffab078c` (`0xffaaf7e0`) | block L `+0x18`, 4 | R | bit 0: the hub's own link (set at row X2 above) | own link only | `port_flag` | established; meaning inferred |
+| 9 | not own link: `0xffab0520` then `0xffab0380` | W0 `+0` (4, R, the part again), then link L window `+0x20` = `(L | 0xf003000)` and, if W0's part is `0xd100`, also link L window `+0x80_0020`; each read back (value discarded) | R, W, R | `0xf003000` is `XBAR_CREDIT 3` in bits 15:12 plus bits 27:24 (all other bits of the old value are overwritten); low nibble L | accepted, any read | `WIDGET_CONTROL` word `0x24` (`WIDGET_WIDGET_ID` bits 3:0, `WIDGET_LLP_XBAR_CRD` bits 15:12); none | established (offsets, value); bits 27:24 unnamed in the header: unknown |
+| 10 | `0xffab08cc` (`0xffab14f0`) | link L window `+0`, 4, through `0xffaeb170` | R | helper returns 0 on a failed protected read and the PROM maps that to `~0`; `0xffffffff` skips the link (and does a discarded read of block L `+0x28`, `0xffaaf840`) | the PIC's id word; for any other link nothing may answer (see "What an empty window returns" below) | `WIDGET_ID` | established |
+| 11 | `0xffab07b0` | none | test | part (id bits 27:12) `0xd102` or `0xd112` takes row 12; anything else goes to row 13 | `0xd102` | | established |
+| 12 | `0xffab0040(W0, L)` | block L `+0x28`, 4, R, discarded; `+0x08` = `0x80000`; `+0x18` = 0; `+0x20` = 0; then poll `+0x10` bit 31 | R, W, W, W, R | writes in that order. Poll: read, count, if bit 31 clear wait 1000 us (`0xffa0db90`) and read again; at most 100 reads and 100 waits; no message and no failure on timeout | bit 31 set within the first reads (the PROM does not need it) | `XB_LINK_STATUS_CLR` word `0x2c`; `XB_LINK_CTRL` word `0xc` (`XB_CTRL_WIDGET_CR_MSK` 22:18: `0x80000` is 2 credits); `XB_LINK_ARB_UPPER`, `XB_LINK_ARB_LOWER`; none | established; note the writes also clear the PROM's flag word for that link |
+| 13 | `0xffab07d0` (`0xffab0130`, `0xffaaff60`) | block L `+0x08` RMW: `& ~0x7c0000 | credits << 18`; credits from the table at `0xffbe10e0` (`0xc120` 4, `0xd102` and `0xd112` 3, `0xd000` and `0xd100` 4; an unknown part prints "WARNING: Using default link credit counts" and takes 2); then link L window `+0x20` RMW masked by the table: for `0xd102` clear `0xf000`, set `0x4000`, and the same at `+0x80_0020`; 1 ms wait. For the hub's own link (part assumed `0xc120`): II `0x400020` RMW bits 15:13 = 4 (`0xffab3580`), read back, 10 ms wait | R, W (and R) | | accepted | `XB_LINK_CTRL`, `WIDGET_CONTROL.LLP_XBAR_CRD`, `IIO_WCR.dst_crd` | established |
+| 14 | after the loop (`0xffab16b0`) | W0 `+0`, 4, via `0xffaeb170` | R | part `0xd000` or `0xd100` else prints "New Widget %x connected to HUB." and returns 0 | `0xd100` | `WIDGET_ID` | established |
 
 After `xbow_init` returns, `0xffab0f10(W0 pointer, ...)` builds the hardware graph. Its hardware accesses, in order: II `0x400020`
 (row 1 again); `0xffab19f0` which reads the W0 id (`0xffab1800`, `ld4` at `+0`, copied into the crossbar record as part and
@@ -697,7 +696,7 @@ A link counts as present and up for `main_three` when block L `+0x38` bit 5 and 
 exceptions are the `0xd100` widget 0: link `0xf` counts as valid whatever its bits say, and link `0xb` when only bit 31 is set. The
 hub's own link needs the flag word bit 0 (row 8, set earlier by the handshake) and is valid by the same bit test. The PROM never
 tests bit 2 of the flag word for presence: it is the "master" marker (row 2). The `+0x118 + 0x40 * (L & 7)` reads at `0xffaaf630` are
-the master scan, not a link-up test. Software expectation.
+the master scan, not a link-up test. Established.
 
 ### What an empty window returns
 
@@ -725,7 +724,7 @@ How a processor load or store reaches a widget through the SHub 1 II. Source: th
 what the PROM programs. Addresses below are node-global: `0x8_0000_0000 | nasid << 38 | node offset`, with bit 63 added
 for a physical uncached access.
 
-**Which window (software expectation, header macros).** The node offset splits on bits 31:29 (for offsets below 4 GiB, bit 32 clear):
+**Which window (established, header macros).** The node offset splits on bits 31:29 (for offsets below 4 GiB, bit 32 clear):
 
 | Node offset | Window |
 |---|---|
@@ -738,7 +737,7 @@ window number `n` in address bits 31:29 is Linux index `n - 1` and register `IIO
 the stand-in for small window 0, so only indices 0 to 5 (windows 1 to 6) are handed out. The flush-list code in
 `pcibr_dma.c` indexes its copy of the ITTEs by the address bits themselves, which confirms the numbering.
 
-**The ITTE (software expectation, header for the fields).** `IIO_ITTEn` is at `0x400160 + 8 * (n - 1)`; widget number bits 11:8,
+**The ITTE (established, header for the fields).** `IIO_ITTEn` is at `0x400160 + 8 * (n - 1)`; widget number bits 11:8,
 offset bits 4:0, I/O-space bit 12 (Linux's `HUB_PIO_MAP_TO_MEM` is 0 and `_TO_IO` is 1; what a set bit does in hardware:
 **unknown**, no shipped software sets it). The Crosstalk address is `(ITTE[4:0] << 29) | node offset[28:0]` on the widget
 `ITTE[11:8]`, so a window reaches 32 steps of 512 MiB, 16 GiB of a widget; whether a clear I/O bit is "memory" and a set
@@ -749,9 +748,9 @@ never written does: **unknown** (the PROM writes every entry before use, below).
 index 5); window-relative `0x70_0008`. With ITTE6 = `0xf02` (widget 15, offset 2, the value the PROM's mapper writes for
 a PIC bus 0 memory BAR at PCI address `0x70_0000`, below) the Crosstalk address is `0x4070_0008` on widget 15: PCI memory
 `0x70_0008` of head 0. The decode is inferred from the definitions; the ITTE6 value is the PROM's mapper computation
-(software expectation as code) applied to a BAR address read off the stop (inferred).
+(established as code) applied to a BAR address read off the stop (inferred).
 
-**What the PROM programs (software expectation as code, SAL_B).**
+**What the PROM programs (established as code, SAL_B).**
 - The first-stage set-up (`0xffab1cc0`) writes all seven entries 0, as above.
 - A hub provider routine (`0xffb70960`; reached through the provider tables, its caller not traced) initialises the hub's
   mapping table: sixteen small windows at `base + i << 24` (`i << 28` for an odd, TIO, NASID), six big-window slots,
@@ -771,7 +770,7 @@ a PIC bus 0 memory BAR at PCI address `0x70_0000`, below) the Crosstalk address 
 - One reader exists, `0xffb6f4a0`: from a node address it takes the nasid (bits 48:38) and the window (bits 31:29), and for a
   non-zero window loads ITTE `0x400160 + 8 * (window - 1)` (8-byte load), caches it, takes the widget from bits 11:8 and treats
   an offset of 6 or more (Crosstalk address `0xc000_0000` and up, the PIC bus 1 alias) as the second head; window 0 uses the
-  small-window bits 27:24 instead. This is the PROM's own use of the numbering above (software expectation), the same decode as the public Linux
+  small-window bits 27:24 instead. This is the PROM's own use of the numbering above (established), the same decode as the public Linux
   2.4 SN2 `shubio.c` error handler (`window - 1`, `(itte & 0x1f) << 29`).
 - A literal search for the move-long immediates of the entry addresses (`0x400160` to `0x400188`, `0x1c00160` to `0x1c00188`,
   and the global `0x8000_0008_01c0_0160` forms) and for 8-byte data literals finds users only in the five SAL_B functions above, none in

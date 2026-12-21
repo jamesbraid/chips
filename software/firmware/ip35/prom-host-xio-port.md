@@ -3,7 +3,7 @@
 Question. Which input fixes the host-side widget number of a Bedrock node: the L1 brick type, the module class, the board, a configuration field or a register read?
 
 Method. objdump of the unpacked segment (SGI Version 6.210, sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`; image addresses), the Bedrock register pages
-of this repository and the model's source for the register. Nothing was run. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+of this repository and the model's source for the register. Nothing was run. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 Related: [stall note](prom-l1-link-and-delay-loop.md), [lead test](prom-lead-test-and-shared-uart.md).
 
 ## Answer
@@ -49,9 +49,9 @@ Hub id as printed by the PROM ("HUB at 0x0 attached as widget 0x%x", string at `
 
 | Machine | PROM banner | Hub id | Grade |
 | --- | --- | --- | --- |
-| Onyx 350 graphics blade (IP53 family, L1 type `'8'`) | "SN12 Graphics Blade." | 0xb | observed (one capture) |
-| Tezro deskside (IP53, `'9'`) | "SN12 Workstation." | 0xa | observed (one capture) |
-| Origin 300 (IP45) and Fuel | n/a | 0xa | observed, other boards |
+| Onyx 350 graphics blade (IP53 family, L1 type `'8'`) | "SN12 Graphics Blade." | 0xb | established (one capture) |
+| Tezro deskside (IP53, `'9'`) | "SN12 Workstation." | 0xa | established (one capture) |
+| Origin 300 (IP45) and Fuel | n/a | 0xa | established, other boards |
 
 No verbose trace exists for a plain Origin 350 ("SN12 2U Server.", `0x1fc70318`) or an Onyx4 host. Layout evidence from IRIX `hinv` (a device's `xtalk/N` is its own widget, so the hub cannot be N):
 

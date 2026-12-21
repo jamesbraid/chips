@@ -1,7 +1,7 @@
 <!-- generated from devices/ad1843/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8a01ecb4cfa89ba77c7b1740b0f6a7c802cc477487050ee45cc0bbe70fc36cb6 -->
+<!-- input sha256 cb3ca0708e3e5b8243047cbfe1702470feb5a8f7064e37af1e035ecc85159b50 -->
 
 # Analog Devices AD1843 stereo codec: the 29 internal registers
 
@@ -10,7 +10,7 @@ The AD1843 serial-port codec used by the O2 MACE audio interface. Register numbe
 Unit `ad1843`, macro prefix `AD1843`.
 Default source: Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages..
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -54,7 +54,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 
 ### Register `status_id`
 
-INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; a public OpenBSD capture of one O2 prints revision 1 for its fitted part (observed, that machine only; no register read is held here) (established, register pages 28-50 and summary page 52).
+INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; a public OpenBSD capture of one O2 prints revision 1 for its fitted part (established, that machine only; no register read is held here) (established, register pages 28-50 and summary page 52).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

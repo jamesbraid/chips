@@ -9,7 +9,7 @@ The registers of the Indy and Indigo2 HPC3 that the audio path programs: the eig
 
 Unit `hal2_hpc3`, macro prefix `HAL2_HPC3`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

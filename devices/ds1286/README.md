@@ -11,18 +11,17 @@ Also called: Dallas Watchdog Timekeeper, "the Indy clock", "the Indigo2 clock", 
 
 The first sections describe the IP22 and IP28 DS1286; the next section covers the Origin 200/2000 DS1386 and M48T35, which have their own year rules.
 
-Labels follow the repository's [AGENTS.md](../../AGENTS.md). On this page **established** is kept for what a data sheet page states, and **software
-expectation** tags what a shipped binary, the public IRIX source or a public driver does (the repository would call a routine read in full established; here it describes the software, not the chip). **Inferred**
+Labels follow the repository's [AGENTS.md](../../AGENTS.md). On this page **established** is kept for what a data sheet page states, and **established** tags what a shipped binary, the public IRIX source or a public driver does (the repository would call a routine read in full established; here it describes the software, not the chip). **Inferred**
 means a reasoned reading. **Unknown** means the sources do not settle it, with the route that would. Only the data sheet sections
-(register map, reset values, behaviour, error behaviour, timing) are established; every reading of IRIX, the PROMs or Linux is a software expectation.
+(register map, reset values, behaviour, error behaviour, timing) are established; every reading of IRIX, the PROMs or Linux is established.
 
 ## DS1386 and M48T35 on the Origin 200/2000 (IP27): year pivot and the fresh-chip question
 
 Also called: DS1386, the Origin 200/2000 BaseIO Timekeeper, the M48T35. These boards keep the time of day in one byte-wide part on the IOC3 byte bus (select 0, a 32 KB non-volatile RAM with the clock in its top bytes; see the [IOC3 page](../ioc3/README.md)). The part is either a Dallas DS1386 or an SGS-Thomson M48T35; IRIX and the PROM tell them apart at run time. There is no DS1687 on these boards (the DS1687 is on the Octane, see [DS1685](../ds1685/README.md)).
 
-- **Year pivot: none.** Both the PROM and the IRIX 6.5.7 kernel read a two-digit BCD year byte and add 1970, so 00 to 99 mean 1970 to 2069; the kernel writes `year - 1970`. There is no century byte and no window. The kernel then compensates for the chip's own leap-year counting (its two-digit year 0 is 1970, which the chip counts as a leap year but 1970 was not) using a one-bit record in non-volatile memory of which part of the leap cycle the chip was last written in; if that record is missing it assumes the current cycle, prints a warning telling the operator to check the date and keeps the time. A later IP35 kernel uses 1968 instead (see [the IOC4 clock page](../ioc4/bytebus-clock.md)). The IP27 6.5.30 kernel agrees for the year: its `rtodc` (`0xc0000000000487b0`) decodes the BCD year byte at offset `0xa` and adds 1970 (`addiu` at `0xc0000000000489ac`), and its `wtodc` (`0xc000000000048e20`) starts its calendar loop at 1970 and writes `year - 1970` (`addiu` at `0xc000000000048ed8`). The routines were read for the year only, not in full. **Software expectation** (IRIX 6.5.7 source; PROM source; 6.5.30 `unix.IP27`).
-- **How the part is told apart.** With updates frozen (control byte, offset `0xb`, set to 0) a value of `0xff` is written to the day byte (offset 6) and updates are re-enabled (`0x80`); if `0xff` reads back the part is an M48T35 (a plain RAM byte there, its clock registers are at `0x7ff8` to `0x7fff`), otherwise a DS1386 (whose day register keeps only three bits). Seconds, minutes, hours, date, month and year sit at offsets 1, 2, 4, 8, 9 and 10 on the DS1386 (day of week at 6); the M48T35 reads are bracketed by setting and clearing a read-protect bit (`0x40`) in its control byte at `0x7ff8`, writes by a write-enable bit (`0x80`). **Software expectation.**
-- **Fresh or blank part.** No image is needed. The PROM and kernel read the time registers raw: there is no validity or battery-flag check on the DS1386 path. Reading a zeroed part gives seconds, minutes and hours of 0, and day and month of 0, which pass the kernel's range checks (it only rejects seconds or minutes above 59, hours above 23, day above 31 or month above 12 and then substitutes 18 May 1998 with a warning). A part with a bad time is therefore harmless to boot. The datasheet leaves register contents undefined at power-up. **Software expectation** for the software side; the contents of a new part are **unknown** (settled by a power-up read on hardware).
+- **Year pivot: none.** Both the PROM and the IRIX 6.5.7 kernel read a two-digit BCD year byte and add 1970, so 00 to 99 mean 1970 to 2069; the kernel writes `year - 1970`. There is no century byte and no window. The kernel then compensates for the chip's own leap-year counting (its two-digit year 0 is 1970, which the chip counts as a leap year but 1970 was not) using a one-bit record in non-volatile memory of which part of the leap cycle the chip was last written in; if that record is missing it assumes the current cycle, prints a warning telling the operator to check the date and keeps the time. A later IP35 kernel uses 1968 instead (see [the IOC4 clock page](../ioc4/bytebus-clock.md)). The IP27 6.5.30 kernel agrees for the year: its `rtodc` (`0xc0000000000487b0`) decodes the BCD year byte at offset `0xa` and adds 1970 (`addiu` at `0xc0000000000489ac`), and its `wtodc` (`0xc000000000048e20`) starts its calendar loop at 1970 and writes `year - 1970` (`addiu` at `0xc000000000048ed8`). The routines were read for the year only, not in full. **Established** (IRIX 6.5.7 source; PROM source; 6.5.30 `unix.IP27`).
+- **How the part is told apart.** With updates frozen (control byte, offset `0xb`, set to 0) a value of `0xff` is written to the day byte (offset 6) and updates are re-enabled (`0x80`); if `0xff` reads back the part is an M48T35 (a plain RAM byte there, its clock registers are at `0x7ff8` to `0x7fff`), otherwise a DS1386 (whose day register keeps only three bits). Seconds, minutes, hours, date, month and year sit at offsets 1, 2, 4, 8, 9 and 10 on the DS1386 (day of week at 6); the M48T35 reads are bracketed by setting and clearing a read-protect bit (`0x40`) in its control byte at `0x7ff8`, writes by a write-enable bit (`0x80`). **Established.**
+- **Fresh or blank part.** No image is needed. The PROM and kernel read the time registers raw: there is no validity or battery-flag check on the DS1386 path. Reading a zeroed part gives seconds, minutes and hours of 0, and day and month of 0, which pass the kernel's range checks (it only rejects seconds or minutes above 59, hours above 23, day above 31 or month above 12 and then substitutes 18 May 1998 with a warning). A part with a bad time is therefore harmless to boot. The datasheet leaves register contents undefined at power-up. **Established** for the software side; the contents of a new part are **unknown** (settled by a power-up read on hardware).
 
 ## Sources
 
@@ -40,7 +39,7 @@ Also called: DS1386, the Origin 200/2000 BaseIO Timekeeper, the M48T35. These bo
 
 Disassembly was made with a MIPS objdump.
 
-## Access window (software expectation, from the code)
+## Access window (established, from the code)
 
 The IP22 kernel reaches the chip through kseg1 at `0xbfbe0000`. Each register is a 32-bit word on a
 four-byte stride. The offsets the write routine stores to, with the byte it stores in the
@@ -64,41 +63,41 @@ century.
 
 | Software | Read: chip year to calendar year | Write: calendar year to chip year | Rating |
 |---|---|---|---|
-| IRIX 6.5-base, IP28 | `1940 + yy`, for every `yy` in 0 to 99 | `year - 1940`, then BCD | software expectation |
-| IRIX 6.5-base, IP22 | `1970 + yy` when `yy < 45`; `1940 + yy` when `yy >= 45` | `year - g` (see below); on the non-miniroot path a `yy < 45` read rewrites `yy + 30`, which is `year - 1940` | software expectation |
-| Linux `rtc-ds1286` | `yy + 70` when `yy < 45`; `yy + 40` otherwise, as `tm_year` | `year - 1940`, minus 100 when that is 100 or more | software expectation |
+| IRIX 6.5-base, IP28 | `1940 + yy`, for every `yy` in 0 to 99 | `year - 1940`, then BCD | established |
+| IRIX 6.5-base, IP22 | `1970 + yy` when `yy < 45`; `1940 + yy` when `yy >= 45` | `year - g` (see below); on the non-miniroot path a `yy < 45` read rewrites `yy + 30`, which is `year - 1940` | established |
+| Linux `rtc-ds1286` | `yy + 70` when `yy < 45`; `yy + 40` otherwise, as `tm_year` | `year - 1940`, minus 100 when that is 100 or more | established |
 
 ### IP28
 
-- **Software expectation.** `rtodc` adds 1940 to the decoded year (`addiu a6,a7,1940` at `0x6f64`; the leap
+- **Established.** `rtodc` adds 1940 to the decoded year (`addiu a6,a7,1940` at `0x6f64`; the leap
   test starts from it, and the loop counts down from `year - 1`, `addiu ...,1939` at `0x7008`).
   `wtodc` writes `year - 1940` as BCD (`addiu v1,a5,-1940` at `0x7240`). The round trip is consistent.
-- **Software expectation.** There is no pivot and no stored correction. Neither routine reads a century or a
+- **Established.** There is no pivot and no stored correction. Neither routine reads a century or a
   gp-relative word for the year.
-- **Software expectation.** For calendar year 2040, `wtodc` computes `year - 1940 = 100` and emits BCD `0xa0`
+- **Established.** For calendar year 2040, `wtodc` computes `year - 1940 = 100` and emits BCD `0xa0`
   with no wrap. `rtodc` decodes `0xa0` as 100, so the code round-trips 2040. Linux wraps to `yy = 0`
   instead and reads 1940. What the chip does with `0xa0` is **unknown**: the data sheet gives the year as 00 to 99 and does not cover a larger BCD byte; a write of `0xa0` and a read-back on a DS1286 would settle it.
 
 ### IP22
 
-- **Software expectation.** `rtodc` tests `yy < 45` (`sltiu at,a4,45` at `0x7f50`). Below 45 it sets the
+- **Established.** `rtodc` tests `yy < 45` (`sltiu at,a4,45` at `0x7f50`). Below 45 it sets the
   decoded year to `yy + 30` and counts years from 1970, so the result is `1970 + yy`. At 45 and above
   it counts from 1940, so the result is `1940 + yy`. Linux's read path (`tm_year < 45` gets `+30`,
   then `+40` for all) gives the same two results. The two kernels agree on every read.
-- **Software expectation.** The pivot is 45. Calendar years 1970 to 2039 are readable. Years 1985 to 2014 come
+- **Established.** The pivot is 45. Calendar years 1970 to 2039 are readable. Years 1985 to 2014 come
   from two byte values (`yy` 15 to 44 through the 1970 base, `yy` 45 to 74 through the 1940 base);
   1970 to 1984 and 2015 to 2039 come from one each.
-- **Software expectation.** On the path where the miniroot flag byte is zero, a `yy < 45` read rewrites the year
+- **Established.** On the path where the miniroot flag byte is zero, a `yy < 45` read rewrites the year
   byte as `yy + 30` in BCD (`addiu a5,a4,30`, then the write-back at `0x80b8`). That is `year - 1940`
   for those years, the same convention IP28 and Linux write.
-- **Software expectation.** On the path where the miniroot flag is set, `rtodc` stores the constant 1970 into a
+- **Established.** On the path where the miniroot flag is set, `rtodc` stores the constant 1970 into a
   gp-relative word (`sw at,-32652(gp)` at `0x7f70`). The word has no name in `kernel.o`.
-- **Software expectation.** `wtodc` writes `year - g`, loading the gp-relative word (`lw v1,-32652(gp)` at
+- **Established.** `wtodc` writes `year - g`, loading the gp-relative word (`lw v1,-32652(gp)` at
   `0x8334`, then `subu v1,a5,v1`). Both it and the miniroot store at `0x7f70` carry a `.sdata`
   relocation. The same immediate also appears at `0xaba8`, `0xabd8` and `0xad48` with a `.sbss`
   relocation, where it holds a clock-interrupt pointer. Whether those are the same word depends on
   the link, which this object does not show.
-- **Software expectation.** In normal operation the chip holds `year - 1940`: a read rewrites years before
+- **Established.** In normal operation the chip holds `year - 1940`: a read rewrites years before
   2015 into that form and Linux writes `year - 1940` too. The `.sdata` image of this object holds `0x794`
   (1940) at the word `wtodc` loads (offset `0x64`, from the object's gp value `0x7ff0` and the displacement
   `-32652`), the same place and value as in the 6.5.22 object (next section). The object is in the reference
@@ -107,18 +106,18 @@ century.
 ## IRIX 6.5.22 and the stock PROMs
 
 - **IRIX 6.5.22 IP22 `kernel.o`** (`IP22boot`, sha256 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`), `rtodc` at `0x7b4c`,
-  `wtodc` at `0x7da4`. **Software expectation.** The code matches the 6.5-base reading: `yy < 45` (`sltiu` at `0x7c08`) gets `+30`, the
+  `wtodc` at `0x7da4`. **Established.** The code matches the 6.5-base reading: `yy < 45` (`sltiu` at `0x7c08`) gets `+30`, the
   year is `yy' + 1940` (`addiu` at `0x7c5c`), and with the miniroot flag clear a `yy < 45` read writes `yy + 30` back as BCD (`0x7d64` to `0x7d88`).
   With the flag set it stores 1970 into the gp word instead (`0x7c40`).
 - **`g` is 1940 outside the miniroot.** The word `wtodc` subtracts (`0x7f94`, then `subu` at `0x7f98`) is `.sdata` offset `0x64`: the gp-relative
   displacement `-32652` plus the object's gp value `0x7ff0` (`.reginfo`). The initialised `.sdata` image holds `0x00000794` there. So
   `wtodc` writes `year - 1940` as BCD in normal operation and `year - 1970` in the miniroot, and a year of 2015 or later writes a valid byte
-  (2015 to 2039 give 75 to 99). **Software expectation** for 6.5.22. The clock-interrupt pointer that shares the displacement
+  (2015 to 2039 give 75 to 99). **Established** for 6.5.22. The clock-interrupt pointer that shares the displacement
   is in `.sbss`, so it is a different word. This closes the first open question and the 2015 question above for 6.5.22.
 - **The two bases agree after the first read.** A chip byte below `0x45` that IRIX reads as `1970 + yy` is rewritten to `yy + 30`, which the
   PROM reads as `1940 + (yy + 30)`: the same year. A clock set by the PROM or by Linux (`year - 1940`) reads the same under IRIX for 1985 to 2039.
   A chip last written by the miniroot holds `year - 1970`; the PROM reads a byte below `0x45` of that kind 30 years early.
-- **PROMs (IP22 5.3 Rev E, IP24 5.3 Rev B10, IP28 6.2 Rev A).** **Software expectation** for IP22 and IP24; IP28 has the matching `1940` constant at `0xbfc2ab70`
+- **PROMs (IP22 5.3 Rev E, IP24 5.3 Rev B10, IP28 6.2 Rev A).** **Established** for IP22 and IP24; IP28 has the matching `1940` constant at `0xbfc2ab70`
   and was not read further. The clock window is `0xbfbe0000`, a 32-bit store or load per register, the same word offsets as above.
   - Read (IP22 `0xbfc0dfe8`, caller `0xbfc0d980`): the year register is read whole, decoded as BCD and added to **1940** (`addiu` at `0xbfc0db00`).
     There is no pivot and no rewrite. IP24 has the same code (`0xbfc0d4e0`).
@@ -126,7 +125,7 @@ century.
   - Reset of an invalid clock ("Warning: time invalid, resetting clock to epoch.", routine `0xbfc0df90`): writes 12 July 1993 10:00:00 with year byte `0x53`
     (53 + 1940 = 1993). This is the PROM's evidence that its base is 1940.
   - The `date [mmddhhmm[ccyy|yy][.ss]]` command (handler `0xbfc125f8`; it calls the parser `0xbfc12260` at `0xbfc12688`, then the write routine `0xbfc0dba8`).
-    **Software expectation** (whole parser read). A four-digit year is used as typed (`cc * 100 + yy`, no base added). A two-digit year `yy` is compared with 70 by `slti at,a0,70`
+    **Established** (whole parser read). A four-digit year is used as typed (`cc * 100 + yy`, no base added). A two-digit year `yy` is compared with 70 by `slti at,a0,70`
     (`0xbfc12538`, in the delay slot of the `beqz` at `0xbfc12534`). The `beqz at` at `0xbfc125b4` carries `li v0,1900` in its delay slot (`0xbfc125b8`), which runs
     whether or not the branch is taken. At 70 or above the branch goes to `0xbfc125c4` with v0 = 1900. Below 70 it falls through to the `b` at `0xbfc125bc`, whose delay slot
     (`li v0,2000`, `0xbfc125c0`) overwrites 1900. The code then adds v0 to `yy`: 00 to 69 become 2000 to 2069 and 70 to 99 become 1970 to 1999. IP24 has the same layout
@@ -135,29 +134,29 @@ century.
 
 ## Leap years and the epoch
 
-- **Software expectation.** Both routines count years from 1970. The leap test is `year & 3` only. There is no
+- **Established.** Both routines count years from 1970. The leap test is `year & 3` only. There is no
   divide-by-100 or divide-by-400 step on either platform.
 - **Inferred.** Inside the windows above, `mod 4` and the Gregorian rule agree, because 2100 lies
   outside them. The mismatch starts at 2100.
-- **Software expectation.** The epoch of 1970 is the same as the Unix epoch. The calendar loop starts there, and
+- **Established.** The epoch of 1970 is the same as the Unix epoch. The calendar loop starts there, and
   so does the year that `wtodc` counts up from.
 
 ## Public drivers and the IP35 base
 
 - **Linux.** The read path matches IRIX on both platforms (table above). The write path matches IRIX
   IP28 and the IRIX IP22 normal-mode rewrite for 1940 to 2039. Linux wraps 2040 to 1940 and IRIX IP28 does not. Linux writes `year - 1940` without the gp word, so Linux
-  never depends on `g` (software expectation).
-- **OpenBSD and NetBSD** (public drivers, **software expectation**). NetBSD's sgimips clock driver reads a chip year below 45 as `yy + 1970` and otherwise as `yy + 1940`,
+  never depends on `g` (established).
+- **OpenBSD and NetBSD** (public drivers, **established**). NetBSD's sgimips clock driver reads a chip year below 45 as `yy + 1970` and otherwise as `yy + 1940`,
   and writes `year - 1970` for calendar years before 1985 and `year - 1940` from 1985, so it follows the IRIX read rule (it has no per-board base). OpenBSD's sgi driver
   picks its base at attach by comparing the firmware's year with the chip's year byte: 1970 or 1940, falling back to 1940 for any other result, and then reads and writes
   `year - base` with no pivot at 45. OpenBSD's comment records that an older Indy PROM (5.1) used 1970 and the 5.3 PROM uses 1940, consistent with the IP22 and IP24 5.3 PROM read above.
 - **IP35 (for comparison, not a DS1286 part).** The IP35 IOC4 base of 1968 is on
-  [the IOC4 clock page](../ioc4/bytebus-clock.md). The `rtodc` constant is 1968 (software expectation: `addiu a5,v0,1968` at kernel.o `0x2a434`). The `wtodc` subtraction has not been read (unknown).
+  [the IOC4 clock page](../ioc4/bytebus-clock.md). The `rtodc` constant is 1968 (established: `addiu a5,v0,1968` at kernel.o `0x2a434`). The `wtodc` subtraction has not been read (unknown).
 
 ## Register map (data sheet)
 
 **Established** (data sheet figure 2, page 4, and the register text, pages 5 and 6). 64 byte-wide registers, address inputs A0 to A5. On IP22 and
-IP28 register `n` is at `0xbfbe0000 + 4n` as a 32-bit word with the data in the low byte (software expectation, "Access window"), which agrees with
+IP28 register `n` is at `0xbfbe0000 + 4n` as a 32-bit word with the data in the low byte (established, "Access window"), which agrees with
 every offset in that table.
 
 | Reg | IP22 offset | Content |
@@ -183,7 +182,7 @@ registers the same way, so the earlier open question about register names is set
 
 - **Update and freeze.** The external time registers refresh every 10 ms from an internal copy unless TE (command bit 7) is zero or the oscillator is
   off. Writing TE zero freezes the external copy while the internal counters keep running; setting it again loses no time (page 5). This is the
-  bit IRIX clears before a read or write and sets after (software expectation, `0x2c` in the access table).
+  bit IRIX clears before a read or write and sets after (established, `0x2c` in the access table).
 - **Time-of-day alarm.** Mask bits are bit 7 of registers 3, 5 and 7: all zero matches minutes, hours and day, mask the day for a daily alarm,
   mask hours and day for hourly, all three for once a minute (figure 3, page 6). TDF sets when the alarm matches and clears when any alarm register is
   read or written.
@@ -199,12 +198,12 @@ registers the same way, so the earlier open question about register names is set
 **Established** (page 5): only one initial state is stated, the oscillator-off bit EOSC in the month register, set as shipped. The data sheet gives no
 power-up value for any other register, TDF, WAF or the user RAM. There is no reset pin. On power-up normal operation resumes once VCC has been above 4.5 V for 150 ms
 (pages 2 and 10).
-**Software expectation:** IRIX clears EOSC before every time write and the PROM treats a bad time as "time invalid, resetting clock to epoch"
+**Established:** IRIX clears EOSC before every time write and the PROM treats a bad time as "time invalid, resetting clock to epoch"
 (see the PROM section above). **Unknown:** the contents of a new or flat-battery part; would be settled by a read of a power-cycled part on hardware.
 
 ## Bring-up sequence
 
-**Software expectation** (IP22 kernel clock access function, `wtodc` path): clear EOSC in the month register, clear TE, store seconds, minutes,
+**Established** (IP22 kernel clock access function, `wtodc` path): clear EOSC in the month register, clear TE, store seconds, minutes,
 hours masked `0x3f` (24-hour mode), date, month, year and day of week, set TE. The store to the month register is the BCD month, so it also leaves
 EOSC and ESQW zero. The PROM's write routine (`0xbfc0dba8` on IP22, the store loop at `0xbfc0e084`; IP22 5.3 Rev E, read in full) uses the same order, with one difference at the start: it clears
 EOSC in the month register first, then TE, then stores seconds, minutes, hours (masked `0x3f`), date, month, year and day of week, sets TE, and finally rewrites user RAM
@@ -213,7 +212,7 @@ Nothing else is configured: the alarm, watchdog and interrupt control bits are t
 
 ## Interrupts and the alarm
 
-**Software expectation:** the IP22 and IP28 board code touches the command register in three places, and a search of those files found no interrupt handler for the chip.
+**Established:** the IP22 and IP28 board code touches the command register in three places, and a search of those files found no interrupt handler for the chip.
 Power-down: set WAM and zero registers C and D ("so the machine knows it was turned off"), then repeat a store to the front-panel power register
 while polling TDF; if the alarm has fired, set TDM, read the hours alarm register to clear it and try again. Auto power-on (`syssgi` auto power-on
 request): write the minutes, hours and day alarm registers, set IPSW (INTA is the time-of-day output) and clear TDM. The PROM's reset code does the
@@ -223,20 +222,20 @@ same watchdog and alarm cleanup on a power switch interrupt. Where INTA and INTB
 
 **Established** (pages 2 and 7): below about 4.25 V the chip write-protects the registers and ignores all inputs; the oscillator, alarms and
 interrupt outputs keep running on the lithium cell; pull-ups on INTA and INTB must not exceed 3.0 V in battery backup. TDF and WAF are read-only. There is no battery-low flag
-on this part. Reads or writes made while the counters transfer can return mixed data unless TE is used (page 5). **Software expectation:**
+on this part. Reads or writes made while the counters transfer can return mixed data unless TE is used (page 5). **Established:**
 the kernel flags a bad clock in user RAM byte 0 bit 0 ("Battery RAM use") and prints a warning; the PROM validates the fields and rewrites 12 July
 1993.
 
 ## Timing and ordering
 
 **Established:** 10 ms update period, alarm check at the 99 to 00 hundredths transition, 150 ms after VCC rises above 4.5 V before the first access,
-interrupt pulse of at least 3 ms in pulse mode, access time 150 ns (pages 5, 6, 8 and 10). **Software expectation:** the kernel brackets every
+interrupt pulse of at least 3 ms in pulse mode, access time 150 ns (pages 5, 6, 8 and 10). **Established:** the kernel brackets every
 access with TE and runs it at raised interrupt priority; a store to TE must reach the chip before the field stores, so the sequence is
 order-sensitive. The HPC3 generates the bus cycle.
 
 ## Errata and driver workarounds
 
-The data sheet lists no errata. Workarounds in IRIX, all **software expectation**: the year is stored as years since 1940 so that the chip's own
+The data sheet lists no errata. Workarounds in IRIX, all **established**: the year is stored as years since 1940 so that the chip's own
 leap-year logic, which the data sheet only says is correct to 2100, lines up with real leap years (the IRIX source comment says a 1970 base made
 the chip treat 1994 as a leap year); the one-time rewrite of a year byte below 45 to the 1940 base, skipped in the miniroot; the hour read masked
 to `0x3f` and written in 24-hour form; the day of week repaired at boot when it disagrees with the calendar; and, for the R4400, the PROM's
@@ -244,15 +243,15 @@ reset-loop guard in battery RAM ("Battery RAM use"). The year details are in "Th
 
 ## Battery RAM use
 
-**Software expectation** (IRIX 6.5.7 board code and IP22 PROM assembly): user RAM byte 0 bit 0 is the "clock date invalid" flag the kernel sets on
+**Established** (IRIX 6.5.7 board code and IP22 PROM assembly): user RAM byte 0 bit 0 is the "clock date invalid" flag the kernel sets on
 a lost battery or a file-system time ahead of the clock and clears on a successful write; user RAM byte 2 is the PROM's "reset in progress" flag
-that stops the R4400 workaround reset from looping. The 6.5.7 source agrees with the PROM reading: its header names byte 0 bit 0 the invalid flag, byte 1 the IP26 secondary-cache size record and byte 2 a "resetting the system" marker, so the 5.3 PROM and the 6.5.7 source use the bytes the same way (software expectation). On boards without the 93CS56 EEPROM the PROM environment also lives in the battery RAM (the DS1386 path on the
+that stops the R4400 workaround reset from looping. The 6.5.7 source agrees with the PROM reading: its header names byte 0 bit 0 the invalid flag, byte 1 the IP26 secondary-cache size record and byte 2 a "resetting the system" marker, so the 5.3 PROM and the 6.5.7 source use the bytes the same way (established). On boards without the 93CS56 EEPROM the PROM environment also lives in the battery RAM (the DS1386 path on the
 [IP22 PROM environment page](../../software/firmware/ip22/prom-environment.md)).
 
 ## Revisions and board variants
 
 The DS1286 is the 64-register part. The IRIX header says the DS1386 (8 KiB or 32 KiB) is register-compatible with it and puts its extra RAM after the
-64 registers, in 8 KiB and 32 KiB sizes (**software expectation**). The Origin 200 and 2000 part is covered in the
+64 registers, in 8 KiB and 32 KiB sizes (**established**). The Origin 200 and 2000 part is covered in the
 IP27 section above. Which IP22 and IP24 boards carry a DS1286 and which a DS1386 is not stated by a held schematic (**unknown**); a board parts list or a photograph of the chip marking would settle it.
 
 ## Board wiring
@@ -263,7 +262,7 @@ inference); would be settled by an IP22 or IP24 schematic.
 
 ## Open questions
 
-1. **The gp word that IP22 `wtodc` subtracts.** Settled for the 6.5.22 object (above) and the 6.5-base object: both hold 1940 in `.sdata` at offset `0x64`, and the miniroot read path stores 1970 there. The 6.5.7 source initialises it the same way (software expectation, source).
+1. **The gp word that IP22 `wtodc` subtracts.** Settled for the 6.5.22 object (above) and the 6.5-base object: both hold 1940 in `.sdata` at offset `0x64`, and the miniroot read path stores 1970 there. The 6.5.7 source initialises it the same way (established, source).
 2. **Register names.** Settled by the data sheet register map above; the routines' offsets match it.
 3. **Control bit 7 at `0x2c`.** Settled: it is TE, the transfer enable (data sheet page 5). IRIX clears it to freeze the
    external registers and sets it to release them.
@@ -277,7 +276,7 @@ inference); would be settled by an IP22 or IP24 schematic.
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts and the alarm](#interrupts-and-the-alarm) |
 | DMA and descriptor formats | Not applicable: the chip is a byte-wide memory-style peripheral with no request pin or bus master (pin list, page 1) |
-| byte order | [Access window](#access-window-software-expectation-from-the-code) |
+| byte order | [Access window](#access-window-established-from-the-code) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revisions and board variants](#revisions-and-board-variants) |

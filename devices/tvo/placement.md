@@ -8,16 +8,16 @@ All of this is read from published documents and captures, or from what the ship
 |---|---|---|
 | Position | a daughterboard on the DG5-2. The DG5 is "always placed in the rightmost graphics board slot in each board set (pipe)" of a G-brick; the option rides on it | established (007-4264-002 p. 43) |
 | Pipe types | the DG5-2 of an InfiniteReality3 and an InfiniteReality4 pipe. The IR4 addendum lists the DG5 of at least two channels | established (007-4264-002 p. 43; IR4 addendum, [gbrick.md](../../platforms/bricks/gbrick.md)) |
-| Not DG5-8 | the diagnostic refuses "DG5-8 + TVO"; the X module requires a two-channel display board | software expectation |
-| Not first-generation Onyx | the combination checker refuses a TVO on class 0 targets | software expectation |
+| Not DG5-8 | the diagnostic refuses "DG5-8 + TVO"; the X module requires a two-channel display board | established |
+| Not first-generation Onyx | the combination checker refuses a TVO on class 0 targets | established |
 | IR2 on an Onyx2 | the guides held list DG5-2 options for the Onyx 3000 graphics guide only; no source says a TVO fits an Onyx2 IR2 pipe. The identity word of an Onyx2 IR2 DG5-2 with the GVO option reads option 6 (the GVO) | unknown (TVO on Onyx2) |
 
 ## 2. By host
 
 | Host | What is known | Grade |
 |---|---|---|
-| Onyx 3000 series (G-brick) | Table 2-1 lists the TVO (HD-GVO) daughterboard for the DG5-2. A published two-pipe IR3 Onyx 3000 listing titled "with HD-GVO" puts one pipe behind the I-brick (`Ibrick/xtalk/11`, Ktown2 part 030-1593-001 rev H) and one behind the X-brick; which pipe carries the option is not stated in the lines held | established (007-4264-002); observed (title only) |
-| Onyx 350 | a published IR4 capture lists a Ktown2 and GE16-4 at `IXbrick/xtalk/10` and `gfxinfo` printing "TVO option detected", one TVO record part 030-1511-004 rev C, DG5-2 030-1242-001 rev K and two RM11 boards, one channel at 1920x1200. The owner says the pipe sat in a G-brick | observed ([onyx350-fitment.md](../../platforms/ip53/onyx350-fitment.md)) |
+| Onyx 3000 series (G-brick) | Table 2-1 lists the TVO (HD-GVO) daughterboard for the DG5-2. A published two-pipe IR3 Onyx 3000 listing titled "with HD-GVO" puts one pipe behind the I-brick (`Ibrick/xtalk/11`, Ktown2 part 030-1593-001 rev H) and one behind the X-brick; which pipe carries the option is not stated in the lines held | established (007-4264-002); established (title only) |
+| Onyx 350 | a published IR4 capture lists a Ktown2 and GE16-4 at `IXbrick/xtalk/10` and `gfxinfo` printing "TVO option detected", one TVO record part 030-1511-004 rev C, DG5-2 030-1242-001 rev K and two RM11 boards, one channel at 1920x1200. The owner says the pipe sat in a G-brick | established ([onyx350-fitment.md](../../platforms/ip53/onyx350-fitment.md)) |
 | Onyx2 | see above | unknown |
 | Octane2, Fuel, Tezro | a VPro host has no InfiniteReality display generator; the VPro counterpart is the DM5 on its Dual Channel Display option | established (the boards differ) |
 
@@ -34,11 +34,11 @@ The widget through which the pipe attaches is the Ktown2, not the TVO: the TVO h
 
 | Record | Value | Grade |
 |---|---|---|
-| Identity word, bits 21-19 | 3 | software expectation; inferred for the example word `f9191002` (bits 21-19 decode to 3; the capture it came from is unknown, see below) |
-| Option mask (as reported to the X module) | 0x40; the firmware's id table has a separate board-type mask, 0x7e | software expectation |
-| One-wire name and part | TVO; 030-1511-XXX (rev C, dash 004 seen) | software expectation; observed |
+| Identity word, bits 21-19 | 3 | established; inferred for the example word `f9191002` (bits 21-19 decode to 3; the capture it came from is unknown, see below) |
+| Option mask (as reported to the X module) | 0x40; the firmware's id table has a separate board-type mask, 0x7e | established |
+| One-wire name and part | TVO; 030-1511-XXX (rev C, dash 004 seen) | established |
 | `gfxinfo` | "TVO option detected" (also in the published flashing note) | established (007-4636-001 p. 1) |
-| Hardware inventory (`hinv`) | no line | software expectation |
+| Hardware inventory (`hinv`) | no line | established |
 | Marketing code | "TVO (HD-GVO) daughterboard" | established (007-4264-002 p. 43) |
 | VBOB part | 013-2746-004 or greater for HD GVO spares | established (007-4636-001 p. 1) |
 

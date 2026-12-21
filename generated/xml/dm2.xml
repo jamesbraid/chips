@@ -2,7 +2,7 @@
 <!-- generated from devices/dm2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 58809a3fe2e83051ce8f84040fa248e73a22b43ce7e665398badedb6dfe01b4b -->
+<!-- input sha256 5938d0cf5a235acdd6c0e1e7b6fbf7245bec108f0227950246449393a39eac33 -->
 <genxml unit="dm2" prefix="DM2" title="DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts" from="shipped kernel driver and media library readings">
   <doc>Register and word contract of the DM2 board's 16 MiB widget window, as the shipped kernel driver, the user-space media module and the board's diagnostic use it. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the odd (low) 32-bit word of a slot, at slot base plus 4, so every GIF register here is listed as 0x800000 + R + 4, where R is the register number (the slot offset) that the library and the diagnostic use. The input and output colour-converter blocks have two register layouts, one per FPGA image, and the two are not unified: they live in separate address spaces, xcc_prog (the images the media module loads) and xcc_diag (the images only the diagnostic loads). No reset value of any register is known.</doc>
   <space name="xcc_prog" unit="byte"/>
@@ -66,7 +66,7 @@
     <field name="gv0_vector" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="XG_CONFIG" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x64" access="r" reset="unknown">
-    <doc>XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes. The diagnostic decodes it from its own table (0 is 256K entries, 1 is 32K, 2 is 64K and the accepted value, 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), a software expectation that agrees with the kernel except for code 0; no hardware read shows which code a real XG presents. The type code indexes a three-string table (order established).</doc>
+    <doc>XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes. The diagnostic decodes it from its own table (0 is 256K entries, 1 is 32K, 2 is 64K and the accepted value, 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), established that agrees with the kernel except for code 0; no hardware read shows which code a real XG presents. The type code indexes a three-string table (order established).</doc>
     <field name="mapram_type" start="6" size="2" type="xg_mapram_type" grade="established"/>
     <field name="mapram_size_code" start="3" size="3" type="uint" grade="established"/>
     <field name="subsystem" start="0" size="3" type="uint" grade="established"/>
@@ -124,11 +124,11 @@
     <field name="entry_addr" start="0" size="20" type="uint" grade="established"/>
   </struct>
   <struct name="XG_NIC" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x9c" access="rw" reset="unknown">
-    <doc>Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established. The accessor stores a pulse value in bits 11:10 and a sample value in bits 3:2, polls bit 1 until it sets (done), waits the requested microseconds and returns bit 0 (the sampled line). That bit protocol is a software expectation, read from the public IRIX accessor and the kernel driver's copy of it; no hardware read exists. The diagnostic stores bits 15:2 as plain storage, which covers the bits the accessor writes and leaves done and data out of its read-back test.</doc>
-    <field name="pulse" start="10" size="2" type="uint" grade="software expectation"/>
-    <field name="sample" start="2" size="2" type="uint" grade="software expectation"/>
-    <field name="done" start="1" size="1" type="uint" grade="software expectation"/>
-    <field name="data" start="0" size="1" type="uint" grade="software expectation"/>
+    <doc>Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established. The accessor stores a pulse value in bits 11:10 and a sample value in bits 3:2, polls bit 1 until it sets (done), waits the requested microseconds and returns bit 0 (the sampled line). That bit protocol is established, read from the public IRIX accessor and the kernel driver's copy of it; no hardware read exists. The diagnostic stores bits 15:2 as plain storage, which covers the bits the accessor writes and leaves done and data out of its read-back test.</doc>
+    <field name="pulse" start="10" size="2" type="uint" grade="established"/>
+    <field name="sample" start="2" size="2" type="uint" grade="established"/>
+    <field name="done" start="1" size="1" type="uint" grade="established"/>
+    <field name="data" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="FPGA_PROG" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x120000" access="rw" reset="unknown">
     <doc>GIF FPGA programming and status register. Read layout (this register): DONE and INIT for each FPGA in adjacent bit pairs. The message calls the GIF INIT bit INIT_L, active low, so it reads 1 when the pin is not asserted. The pairs run in the order GIF, packer, unpacker, input colour converter, output colour converter, VIF, HDOC, CLINK, which is not the order of the library's FPGA numbers. Names are inferred. The write layout is the word FPGA_PROG_WRITE.</doc>

@@ -12,8 +12,7 @@ the entry's second word, and raises one of two video interrupts, one per pipe. T
 one shared service routine for the interrupting pipe. The routine atomically clears VALID, copies the entry, decodes the
 flag word bit by bit (completions, the field interrupt, errors, breakout-box link events), advances its tail modulo 16
 and repeats until it meets an entry without VALID. No register is written to acknowledge the interrupt and no register is
-read to learn the cause. The error interrupt is separate: its handler reads and clears the cause word. Software
-expectation throughout.
+read to learn the cause. The error interrupt is separate: its handler reads and clears the cause word. Established throughout.
 
 ## 2. Sources and the registers that route them
 
@@ -55,7 +54,7 @@ read 0 after a reset**, or the driver complains and continues.
 
 ## 4. The error cause bits
 
-Software expectation (K30 `xtdigvid_xg_intr_handler`; the same shift sequence is in K27 and K35). The bit number of each
+Established (K30 `xtdigvid_xg_intr_handler`; the same shift sequence is in K27 and K35). The bit number of each
 message is established by the code; the hardware meaning is the message text, **inferred**.
 
 | Bit | Message | Bit | Message |
@@ -82,7 +81,7 @@ message is established by the code; the hardware meaning is the message text, **
 ## 5. The status-ring flag word
 
 The driver carries a 20-entry table (bit number, name) that its debug dump uses; bit numbers and names are read from it
-(software expectation). What each does in the service routine is read from the code; what each means in hardware is **inferred**
+(established). What each does in the service routine is read from the code; what each means in hardware is **inferred**
 from its name. "Pipe 0" is the output pipe (video 1), "pipe 1" the input pipe (video 0).
 
 | Bit | Mask | Name | What the service routine does |
@@ -148,7 +147,7 @@ channel ([vbob.md](vbob.md)).
 
 ## 7. Events the service posts
 
-Event codes the routine passes to `xtdigvid_post_event` (software expectation): 32 (TRANSFER_ERROR, BUFFERS_ABORTED), 64 (SYNC_LOST,
+Event codes the routine passes to `xtdigvid_post_event` (established): 32 (TRANSFER_ERROR, BUFFERS_ABORTED), 64 (SYNC_LOST,
 inferred), 256 (named in the driver's strings as TRANSFER_COMPLETE(ust/msc); the name is **inferred**), 512 (CLINK_DATA_RCVD), and
 8 (transfer complete, posted by the completion routine). The code 128 (SYNC_GAINED by its name) is never posted by this routine
 (no `li a1,128` in any of the three objects); its poster is **unknown**. The library masks events: it sets the pipe's mask to

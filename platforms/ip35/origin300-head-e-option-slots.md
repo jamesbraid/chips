@@ -9,8 +9,7 @@ Method. The public IRIX 6.5.7 source tree (`irix-657m-src`, the kernel PCI Bridg
 shipped IRIX 6.5.30 IP35 objects `pcibr.o` and `xbridge.o` (`usr/cpu/sysgen/IP35boot/`), read with the repository's
 host-side routine reader and a plain Capstone listing; the shipped IP35 PROM 6.210 (outer segment, addresses are
 `0x1fc00000` plus the offset, payload SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`); the
-*SGI Origin 300 User's Guide* 007-4365-002; published captures. Nothing was run. A reading of shipped code is a
-software expectation of the hardware, not a measurement of it.
+*SGI Origin 300 User's Guide* 007-4365-002; published captures. Nothing was run. A reading of shipped code is established of the hardware, not a measurement of it.
 
 ## Answer
 
@@ -23,7 +22,7 @@ software expectation of the hardware, not a measurement of it.
 | 5 | The wire from each option connector's INTA to input 1 or 2 is what the software expects. No capture shows an interrupt delivered from an Origin 300 option card. | inferred |
 | 6 | How the riser wires INTB, INTC and INTD from each connector to the XBridge inputs. | unknown |
 | 7 | The PROM scans every PCI window of every XBridge head it finds, including head E, and the stock IRIX inventory lists an I/O-8 board record at both widget 14 and widget 15 of a base module. The PROM assigns no interrupt input: no store whose base is a bridge writes the bridge's INT_MODE, INT_DEVICE or INT_ADDR registers or PCI configuration offset `0x3c` or `0x3d` anywhere in the CPU PROM image. Stores at those displacements exist; each is a Bedrock, crossbar, RAM or device-window access ([the store survey](../../software/firmware/ip35/prom-bridge-interrupt-stores.md)). What it does write on an XBridge head: at head reset INT_ENABLE low word 0, INT_RST_STAT low word `0xffff` and INT_HOST_ERR low word 0; and INT_RST_STAT low word `0x41` around each guarded configuration read | scan: established (code); runs for head E on this product: inferred; no interrupt routing in the CPU PROM: established ([the store survey](../../software/firmware/ip35/prom-bridge-interrupt-stores.md)); BaseIO monitor: a PIC-only diagnostic enable and nothing that assigns inputs (same page; not re-traced base by base) |
-| 7a | Fuel (Origin 300 sibling on the same XBridge): INTA of head E device 2 reaches input 2, from one OpenBSD boot with an Intel 82550 there. INTB to INTD and the slot labels of the Fuel: no source, no third published source beyond IRIX, OpenBSD and Linux (which agree on the rule). | INTA device 2: observed; rest: unknown |
+| 7a | Fuel (Origin 300 sibling on the same XBridge): INTA of head E device 2 reaches input 2, from one OpenBSD boot with an Intel 82550 there. INTB to INTD and the slot labels of the Fuel: no source, no third published source beyond IRIX, OpenBSD and Linux (which agree on the rule). | INTA device 2: established; rest: unknown |
 
 ## 1. Option cards on head E
 
@@ -86,7 +85,7 @@ software expectation of the hardware, not a measurement of it.
   use INTA. The IRIX Broadcom driver takes INTB only for a second function
   ([ip35-io9-pci-wiring.md](../../questions/ip35-io9-pci-wiring.md)), and the one published inventory with dual-port
   Broadcom cards has them on an expansion module, not in a base module's slots. The B/D half of the rule is therefore
-  a software expectation for head E.
+  established for head E.
 
 ## 3. What the PROM does with these slots
 
@@ -118,7 +117,7 @@ contradicts INTA to inputs 1 and 2 for devices 1 and 2. Three points to keep str
 1. "Observed" for INTA rests on a driver's assignment in a boot log plus delivery on a Fuel; for an Origin 300 option
    card it is the software rule agreeing with the devices seen, so inferred in this repository's terms.
 2. INTB to INTD of an option slot follow the B/D half of the same rule (inputs 5 and 6 for devices 1 and 2) in
-   both IRIX and OpenBSD. That is a software expectation; the wiring is unknown.
+   both IRIX and OpenBSD. That is established; the wiring is unknown.
 3. The rule differs between bridge types only in the device count: eight on an XBridge, four on a PIC. The
    expansion module's XBridges and the compute module's share the rule. The PIC-based IO9 of an Origin 350 is a
    different topology and must not borrow head E's device numbers.

@@ -5,7 +5,7 @@ Also called: sash, sash64, standalone shell, `bootp()`, `bootp()host:file`, BOOT
 (IP27 PROM). The loader that starts `sash` is on [../../software/firmware/ip27/prom-boot-loader.md](../../software/firmware/ip27/prom-boot-loader.md); the variables are on
 [../../software/firmware/ip27/prom-environment.md](../../software/firmware/ip27/prom-environment.md). The older-machine equivalent is [netboot on the Indy](../ip20/netboot.md).
 
-Ratings follow [AGENTS.md](../../AGENTS.md). **established** means read in the public IRIX 6.5.7 tree (PROM libraries and `sash`) and
+Labels follow [AGENTS.md](../../AGENTS.md). **established** means read in the public IRIX 6.5.7 tree (PROM libraries and `sash`) and
 written in our own words. The 6.156 PROM binary was not re-read for this page.
 
 ## Short answers

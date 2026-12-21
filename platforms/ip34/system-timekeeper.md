@@ -9,7 +9,7 @@ Fuel decoder question.
 
 Each fact carries one label, as on the other chip pages here. **Established** means the
 manufacturer specification states it. **Inferred** means a public driver, owner observations or
-arithmetic on either supports it. A driver's software expectation is inferred: it says what the
+arithmetic on either supports it. A driver's established is inferred: it says what the
 software assumes, not what the chip does. **Unknown** means the sources do not settle it, with the
 route that would. No fact here was measured on a board.
 

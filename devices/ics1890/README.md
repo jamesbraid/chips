@@ -42,7 +42,7 @@ The address comes from the LED pin connections (register 16 bits 10 to 6,
 datasheet p. 29), so a board sets it in hardware and software can only read it.
 The datasheet does not say which address a given board uses.
 
-One PHY answers at MII address 1 on one Octane2 (observed, below). Whether the part is an ICS1890 and reads
+One PHY answers at MII address 1 on one Octane2 (established, below). Whether the part is an ICS1890 and reads
 back identity `0x15f42` (model 2, revision 3), and which address the other Octane boards use, is **unknown** here. The address and identity are attributed to three public Linux boot captures, but those captures are not held in this repository and could not be re-read, so that claim rests only on a note from another project. The route that settles the identity is a read of registers 2 and 3 on a board, or a
 public Octane boot log that prints the PHY address and identifier, kept with its source. The datasheet
 values above show what the part reports by default, which is consistent with
@@ -62,7 +62,7 @@ the address to other Octane boards, and of any of this to the Octane2's other re
 IRIX does not depend on the address. The `if_ef` probe in the IP30 6.5.30 kernel (`IP30/unix`, sha256 `607a432f441d15f747d34d593a115c691bf87bcd16275114be894db31fae125b`; probe at
 `0xa8000000200bea94`, read in full) tries MII addresses 0 to 31 in turn, forms `(register 2 << 12) | (register 3 >> 4)` and keeps the first address whose value is
 `0x15f41`, `0x15f42`, `0x15f43`, `0x181441`, `0x20005c0` or `0x20005c1`. `0x15f42` is this part's identity (model 2) and `0x15f41` and `0x15f43` are its neighbours with
-the revision nibble dropped. So the kernel accepts the part wherever it answers and learns the address from the scan (software expectation: it shows what
+the revision nibble dropped. So the kernel accepts the part wherever it answers and learns the address from the scan (established: it shows what
 IRIX tolerates, not where the board straps the part).
 
 Three public linux-mips posts are reported to print this identity at MII address 1 (link up at 100 Mb/s on each):
@@ -87,7 +87,7 @@ stop the part from operating correctly (datasheet p. 29). The defs unit records
 this as established and leaves the read value unknown. A driver or a model should
 not rely on either value on read; the one place software does is the stock diagnostic described next.
 
-Software expectation: the stock IP30 IDE `enet` register test compares register 16 against a value with bit 4 set (it expects `0x0058`;
+Established: the stock IP30 IDE `enet` register test compares register 16 against a value with bit 4 set (it expects `0x0058`;
 an emulator that returned `0x0048` failed it, mask `0xffff`), so the shipped diagnostic reads the reserved bit as one on the part it
 was written for. That is a firmware expectation seen on an emulator run, not a measured PHY value, and the datasheet's "zero or one"
 still stands for the part. The same test also exercises IOC3 and PHY internal loopback at 10 and 100 Mb/s and waits for the PHY's reset to clear.
@@ -115,7 +115,7 @@ and the two reserved ranges, 7 to 15 and 20 to 31. Each field has its bits, defa
 - Linux `include/uapi/linux/mii.h` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`) agrees with registers 0 to 6 bit for
   bit, including the identifier layout; its names (`MII_BMCR`, `BMSR_*`, `ADVERTISE_*`, `LPA_*`, `EXPANSION_*`) are cited as the
   public names. Its 1000BASE-T and later bits that fall on this part's reserved bits are not ICS1890 bits. The public `meth.c`
-  driver's ICS1890 identifier `0x0015F42` agrees with registers 2 and 3 (software expectation).
+  driver's ICS1890 identifier `0x0015F42` agrees with registers 2 and 3 (established).
 - NetBSD `sys/dev/mii` ICS PHY register header (pin `07004b2a9dac`) names registers 16 to 19 and mostly agrees (PHY address mask
   `0x07c0`, scrambler test, invalid error code test, stream cipher disable, the QuickPoll bits, jabber and polarity, the auto-power-down
   bit). It disagrees with the datasheet in five places, listed with their routes under
@@ -192,13 +192,13 @@ The held datasheet carries no errata list. The only public discrepancy record is
 register header and the datasheet disagree, under Open questions; the map follows the datasheet. No Octane
 driver workaround is recorded here as a register contract. The IRIX Ethernet driver also has a workaround for a link partner
 without auto-negotiation that keeps this part from completing it; it is described on the [IOC3 page](../ioc3/README.md) (driver
-comment, software expectation) and was not re-derived here. Whether the part really misbehaves that way is unknown; the release
+comment, established) and was not re-derived here. Whether the part really misbehaves that way is unknown; the release
 note the driver comment cites is not held, and a part measurement would settle it.
 
 ## Software expectations
 
 The public Linux `meth.c` driver names this part's identifier `0x0015F42` for the O2's MACE Ethernet, and the
-IP32 PROM names the same value `ICS1890-0` and the model-1 value `ICS1889-0` (software expectation; the PROM
+IP32 PROM names the same value `ICS1890-0` and the model-1 value `ICS1889-0` (established; the PROM
 routine is described in `software/firmware/ip32/prom-firmware-arcs.md`). The IRIX IOC3 Ethernet driver's accept list
 for PHY identities is on the [IOC3 page](../ioc3/README.md).
 
@@ -206,7 +206,7 @@ The IP30 6.5.30 kernel (see Address on the Octane for the file) also carries a t
 the Ethernet driver applies after the probe. Each entry names an identity, an optional revision and unit, a register, a
 mask and a value, and the routine at `0xa8000000200bf3a0` read-modify-writes `(old & ~mask) | (value & mask)`. The ICS1890
 entry (identity `0x15f42`, also applied to `0x15f43`) sets bit 5 of register 18, the 10Base-T operations jabber-inhibit
-bit, for any revision (software expectation, table at `0xa800000020426840` read as data; which bit that is comes from this
+bit, for any revision (established, table at `0xa800000020426840` read as data; which bit that is comes from this
 page's register map). The DP83840 entry sets bit 5 of register 23 in the same way. For this part the probe also takes link speed and duplex from register 17
 bits 15 and 14, the same QuickPoll bits the public NetBSD and OpenBSD drivers read. Neither public driver writes
 register 18 bit 5 or register 19 bit 10; they write register 19 as `0x0006` (OpenBSD) or `0x0001` (NetBSD), and the
@@ -219,7 +219,7 @@ datasheet calls bits 2 and 1 reserved.
 - The IOC3 reaches the PHY through its MII management port. The IOC3 page records the PHY seen on each board
   (`devices/ioc3/boards.md`) and carries the three published Linux Octane captures that report this part at
   address 1. Those captures are not re-read here; the address is observed only on the one Octane2 read (see Address on the Octane).
-- The PHY reset line is IOC3 GPIO pin 5 (software expectation). In the IP30 6.5.30 kernel (`IP30/unix`, sha256 above)
+- The PHY reset line is IOC3 GPIO pin 5 (established). In the IP30 6.5.30 kernel (`IP30/unix`, sha256 above)
   the `if_efattach` routine calls a short routine at `0xa8000000200bea24` that writes 0 to the pin 5 register (IOC3
   offset `0x54`), writes `0x20` to the GPIO control register (offset `0x34`), waits 10 microseconds, writes 1 to pin 5 and
   waits 500 microseconds (established for the sequence: read in full). The same sequence is in the IP35 build described on

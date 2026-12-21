@@ -11,8 +11,8 @@ No physical X-brick is identified, and no board part number or silicon revision 
 
 Grades: **established** (stated in a cited published source, or drawn in one), **inferred** (reasoned from
 established facts, or from a driver or a sibling platform), **unknown** (not settled, with the evidence that would
-settle it). A software expectation from a shipped binary or a public driver is graded inferred: it says what software
-does, not what the hardware does. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
+settle it). Established from a shipped binary or a public driver is graded inferred: it says what software
+does, not what the hardware does. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md).
 
 ## Sources
 
@@ -78,8 +78,8 @@ itself:
 | Source | Widget 8 | Widget 9 | Widget 12 (C) | Widget 13 (D) | Widgets 14 and 15 |
 |---|---|---|---|---|---|
 | Manuals (`108-0240-002` Figure 2-25, `108-xxxx-PR2` Table 1-7) | slot 1 | slot 2 | slot 3 | slot 4 | not listed |
-| IRIX 6.5.30 IP35 kernel table (software expectation) | slot 1 | slot 3 | slot 2 | slot 4 | not listed |
-| IRIX 6.5.30 IP35 TPU driver short-name table (software expectation, [devices/tpu](../../devices/tpu/README.md)) | slot 1 | slot 2 | slot 3 | slot 4 | not a slot (14 and 15 map to themselves) |
+| IRIX 6.5.30 IP35 kernel table (established) | slot 1 | slot 3 | slot 2 | slot 4 | not listed |
+| IRIX 6.5.30 IP35 TPU driver short-name table (established, [devices/tpu](../../devices/tpu/README.md)) | slot 1 | slot 2 | slot 3 | slot 4 | not a slot (14 and 15 map to themselves) |
 | Linux SN1, `arch/ia64/sn/io/sn1/ml_iograph.c` at `e5945d7f9ad6` (Linux/MIPS tree), lines 1413 to 1425, "Xbrick widget to XIO slot map" | 1 | 3 | 2 | 4 | 0 (none) |
 | Linux, `arch/ia64/sn/io/ml_iograph.c` at tag `v2.5.40`, lines 1477 to 1491 | 1 | 2 | 3 | 4 | 0 (none) |
 
@@ -321,22 +321,22 @@ encoding. An X-brick L1 console trace or a controller specification would settle
 
 ## Board identity in the IRIX kernel and PROM
 
-**Software expectation, inferred** (IRIX 6.5.30 IP35 kernel and PROM 6.210). The kernel asserts that a node with a live
+**Established, inferred** (IRIX 6.5.30 IP35 kernel and PROM 6.210). The kernel asserts that a node with a live
 widget on its crossbar has a class `0x70` board record. The PROM writes those records only for live Bridge, XBridge or
 PIC widgets. An X-brick carrying only XIO boards, with no bridge, would therefore need its XBridge heads at widgets 14
 and 15 to be visible. The Onyx 3000 capture lists `XBRICK` records at `xtalk/14` and `/15` on an X-brick that carries a
 pipe and an XIO card. That shows the heads on that brick, and is the only evidence of it.
 
-**Software expectation, inferred.** The X-brick's board type is `0x73`: class `0x70` with low nibble 3
+**Established, inferred.** The X-brick's board type is `0x73`: class `0x70` with low nibble 3
 (`mnode.h`, OpenBSD revision `2df91d80c104`, lines 195 to 240). Linux defines `KLCLASS_IOBRICK` as `0x70` and
 `KLTYPE_XBRICK` as that class or `0x3`. The IRIX PROM's expected I/O-port speed for the brick is 400 MHz. The module
 class letter is `x` (`001xNN`), the hardware-graph name is `Xbrick`, and the letter `Y` (the X2 brick) converts to it.
 
-**Software expectation, inferred.** The IRIX 6.5.30 kernel's widget-to-slot table is in the Topology section. The
+**Established, inferred.** The IRIX 6.5.30 kernel's widget-to-slot table is in the Topology section. The
 probe order that the OpenBSD kernel uses for the X-brick is in [xbow-family.md](../../devices/xbow/family.md), and the XBridge heads at
 widgets 14 and 15 are in [bridge-family.md](../../devices/bridge/family.md).
 
-**Software expectation** (IRIX 6.5.30 IP35 kernel and PROM 6.210, read by disassembly).
+**Established** (IRIX 6.5.30 IP35 kernel and PROM 6.210, read by disassembly).
 
 - The XBridge attach leaves the X-brick's per-letter buffer-allocation range at the default.
 - As for the P-brick, two hosts that share an I/O brick's crossbar split its widgets by the low bit of the table

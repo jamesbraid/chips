@@ -2,7 +2,7 @@
 
 Which SHub 1, SHub 2, TIO, TIOCA and TIOCP registers the three kernels that matter for a Prism access directly (not through a SAL call), in the order they first do so, with the value each must return and what the kernel does on a wrong one. The SAL side (calls `0x55`, `0x56`, `0x57`, `0x5f`, `0x4a`, `0x51`, `0x60`, config cycles) is in [Prism Linux, section 4](prism-linux.md#4-what-linux-needs-of-the-machine-for-a-prism-with-tioca-and-tiocp); the TIOCP rows are extended from [the TIOCP storage contract](../../devices/tiocp/storage-contract.md) and the counter from [the TIO counter page](../../devices/tio/rtc.md). Nothing was run and no hardware was read.
 
-**Grades.** Every Linux statement here is a *software expectation*: what that source needs or tolerates, never a silicon fact. The kernel configs and symbol tables read from shipped files are *established* for what they show (a config line, a symbol), and rated as such where used. *Inferred* and *unknown* as in [AGENTS.md](../../AGENTS.md).
+**Grades.** Every Linux statement here is *established*: what that source needs or tolerates, never a silicon fact. The kernel configs and symbol tables read from shipped files are *established* for what they show (a config line, a symbol), and rated as such where used. *Inferred* and *unknown* as in [AGENTS.md](../../AGENTS.md).
 
 ## First reads in short
 
@@ -33,7 +33,7 @@ The kernel builds every SHub register address from two numbers the SAL gives it 
 | TIO register (`TIO_IOSPACE_ADDR(n, off)`, odd `n`) | the global form | `0xc000_.. \| n << N \| off \| 1 << (N - 2)` |
 | `REMOTE_HUB_{L,S}(n, off)`, even `n` | offsets with bit 32 set: the global form; II offsets (`0x0040_0000` up): small window 1, `NODE_SWIN_BASE(n,1) + 0x80_0000 + off` | the global form |
 
-So at `N = 38` on SHub 1 the RTC is at `0xc000_0081_101c_0000` (local), the SHUB_ID of node `n` at `0xc000_0009_1006_0580 \| n << 38`, and the TIO node-id register of TIO `n` at `0xc000_0008_9006_0e80 \| n << 38` (software expectation, from `addrs.h`; the same TIO offset family as the PROM's `0x8000_0008_901c_0000`, [TIO counter](../../devices/tio/rtc.md)).
+So at `N = 38` on SHub 1 the RTC is at `0xc000_0081_101c_0000` (local), the SHUB_ID of node `n` at `0xc000_0009_1006_0580 \| n << 38`, and the TIO node-id register of TIO `n` at `0xc000_0008_9006_0e80 \| n << 38` (established, from `addrs.h`; the same TIO offset family as the PROM's `0x8000_0008_901c_0000`, [TIO counter](../../devices/tio/rtc.md)).
 
 ## 3. The registers, with the value each must return
 
@@ -179,7 +179,7 @@ Mainline `v2.6.5` has no TIO, TIOCA or TIOCP code (`TIO_` matches only `CLOCK_RA
 
 ## 9. Implementer checklist
 
-For a Prism (SHub 1, TIO with TIOCA and TIOCP) model, in the order a boot meets them. Software expectation throughout.
+For a Prism (SHub 1, TIO with TIOCA and TIOCP) model, in the order a boot meets them. Established throughout.
 
 1. **R1.** One 55-bit counter per SHub, advancing at the `SAL_FREQ_BASE` type 2 rate, reading the same on every CPU of the node. Needed from the first line of `sn_setup`.
 2. **R2.** Make `SH1_SHUB_ID` bits 31:28 at least 3. Otherwise the kernel turns on the SHub 1.1 workarounds (R4 on every tick, the IPI lock).

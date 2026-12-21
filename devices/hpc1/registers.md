@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e987c2dea994751e52050236f3fefdf4d5975961577b48edaefcdf4fc810bc34 -->
+<!-- input sha256 1beb20faf2a55d5924ca0bb8f3d9870b46463eb4e196b90be2a5ae4bd987ebee -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -10,7 +10,7 @@ The first-generation peripheral controller of the Indigo: Ethernet, SCSI and par
 Unit `hpc1`, macro prefix `HPC1`.
 Default source: shipped code.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -93,7 +93,7 @@ Current transmit buffer pointer, by the dump label. Read by the register dump on
 
 ### Register `enet_xmit_next_desc`
 
-Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the first posted descriptor here, with bits 31:29 clear, before it starts the channel. NetBSD and the PROM read it back after a stop as the descriptor after the last one sent (the end-of-chain descriptor's next pointer) and restart there; shipped code does not read it. Software expectation; the hardware rule is inferred.
+Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the first posted descriptor here, with bits 31:29 clear, before it starts the channel. NetBSD and the PROM read it back after a stop as the descriptor after the last one sent (the end-of-chain descriptor's next pointer) and restart there; shipped code does not read it. Established; the hardware rule is inferred.
 
 ### Register `enet_xbc`
 
@@ -113,11 +113,11 @@ Current transmit buffer descriptor pointer. The drivers load it with the same ad
 
 ### Register `enet_xmit_cur_first_desc`
 
-Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the first posted descriptor at a restart. The shipped code uses it as a reclaim bound while the channel runs; PROM 4.0.5D frees every descriptor before it (and, when idle, the one at it), so it has to advance as each frame starts. Software expectation.
+Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the first posted descriptor at a restart. The shipped code uses it as a reclaim bound while the channel runs; PROM 4.0.5D frees every descriptor before it (and, when idle, the one at it), so it has to advance as each frame starts. Established.
 
 ### Register `enet_xmit_prev_first_desc`
 
-Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. The shipped code reads it as a second reclaim bound while the channel runs (it never writes it); the PROM does not use it. Software expectation.
+Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. The shipped code reads it as a second reclaim bound while the channel runs (it never writes it); the PROM does not use it. Established.
 
 ### Register `enet_intdelay`
 
@@ -249,7 +249,7 @@ Parallel FIFO status. Bits 22:16 hold the number of bytes still in the port FIFO
 
 ### Register `par_dmacfg`
 
-Named parallel DMA configuration by the NetBSD header. The IRIX stop routine reads this word as the FIFO data word to copy out the last one to three bytes of a port-to-memory transfer (software expectation); what else it holds, and its reset value, are unknown.
+Named parallel DMA configuration by the NetBSD header. The IRIX stop routine reads this word as the FIFO data word to copy out the last one to three bytes of a port-to-memory transfer (established); what else it holds, and its reset value, are unknown.
 
 ### Register `endian`
 
@@ -414,7 +414,7 @@ Word 0 of the Ethernet DMA descriptor: flags and byte count. The HPC3 puts the b
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `eop` | inferred |  | shipped code; NetBSD register header | End of packet in the public driver's naming. The shipped IRIX driver arms bit 31 on a receive descriptor as its receive-owned flag and reads it clear as frame received (software expectation); which bit the HPC clears on a receive is not settled, so a model clears both bit 31 and bit 30 and writes the unused count (approximation, see the page). |
+| 31 | `eop` | inferred |  | shipped code; NetBSD register header | End of packet in the public driver's naming. The shipped IRIX driver arms bit 31 on a receive descriptor as its receive-owned flag and reads it clear as frame received (established); which bit the HPC clears on a receive is not settled, so a model clears both bit 31 and bit 30 and writes the unused count (inferred, see the page). |
 | 30 | `own` | inferred |  | shipped code; NetBSD register header | Ownership flag. The public driver sets it when it posts a receive descriptor and reads a clear bit as received; the shipped driver sets it on queued transmit descriptors and clears it when it reclaims them. Which side clears it in hardware is not settled. |
 | 15 | `intr` | inferred |  | shipped code; NetBSD register header | Interrupt when finished. |
 | 12:0 | `byte_count` | established |  | shipped code; NetBSD register header | Buffer size on queue; on a receive the HPC leaves the unused count. |

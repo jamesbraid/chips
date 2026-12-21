@@ -4,7 +4,7 @@ Also searched as: Hub memory-bank back door, `mdir_config`, bank probe, absent-b
 "Bank %d: %s MB (%s)", "Mixed standard and premium memory", `size_back_door`, `bd_type`, `bd_alias`, eight-byte store at bank base plus 0x18.
 
 Question answered: how does the Origin 200 and 2000 CPU PROM decide which of the eight 512 MB bank windows hold memory, how big each is, and whether
-the directory is standard or premium, and what does that mean for a model of the Hub's back-door windows. Ratings follow [AGENTS.md](../../../AGENTS.md).
+the directory is standard or premium, and what does that mean for a model of the Hub's back-door windows. Labels follow [AGENTS.md](../../../AGENTS.md).
 **Established** here means the public IRIX 6.5.7m source (the PROM's memory and directory code) and PROM 6.156 (`ip27prom.img`, load `0xc00000001fc00000`)
 agree: the functions below were read in full in both. The Hub register layout is in [devices/hub_md/README.md](../../../devices/hub_md/README.md) and
 [decode-mapped-uncached-and-region.md](../../../platforms/decode-mapped-uncached-and-region.md).

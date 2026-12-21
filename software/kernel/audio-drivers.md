@@ -2,7 +2,7 @@
 
 Scope: every audio driver object, master file, configuration line and inventory string found in the IRIX 6.5.30 and 6.5.22
 builds held here, which hardware each drives, which builds carry it, and which SGI product shipped with that hardware. Labels as
-in [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. I read the driver objects named below as a binary
+in [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. I read the driver objects named below as a binary
 reader (instruction level, with the toolchain's call and argument summary); for these drivers this page is binary-only. Survey
 of the options per machine: [survey.md](audio-survey.md). The DM8 board: [dm8.md](../../devices/dm8/README.md).
 

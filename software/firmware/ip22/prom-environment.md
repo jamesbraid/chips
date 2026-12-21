@@ -2,7 +2,7 @@
 
 The PROM keeps its environment (`setenv`, `printenv`, the variables that boot reads) in a 93CS56 serial EEPROM on the HPC3. This page covers the layout, the checksum, the defaults and the write order, for the IP22 image `SGI Version 5.1 Rev B IP22 Sep 16, 1993 (BE)`, part 070-8127-002, sha256 `be6b22c3b90adf6eebc18da11ce49e59292eeab35b694c6e8bd75ef485a40241`. Byte offsets are from the start of the store.
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The part is the 93CS56, not the DS1286 or DS1386 RAM. The checksum and init routines take the serial path when bit 0 of the system ID register (physical byte `0x1fbd985b`; the public Linux header says these IOC registers must not be word-accessed) is set. This image reads that bit as its machine test and so runs the serial path on IP22. Established: the PROM read in the routine, and the public Linux header that names the bit `SGIOC_SYSID_FULLHOUSE`. The same image also holds the DS1386 path (base `0x1fbe0100`, one byte per 32-bit word), which the Indy PROM takes. The Indy image's accessors are decoded in the section "DS1386 path in the IP24 image" below (the IP22 image shows no routine of that shape in a scan for a `0xbfbe` base with offset `0x100`). The Indy image `070-9101-011` has the same record table: the same offsets, lengths and defaults. Its write path is not decoded here. IP28 is not covered.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. The part is the 93CS56, not the DS1286 or DS1386 RAM. The checksum and init routines take the serial path when bit 0 of the system ID register (physical byte `0x1fbd985b`; the public Linux header says these IOC registers must not be word-accessed) is set. This image reads that bit as its machine test and so runs the serial path on IP22. Established: the PROM read in the routine, and the public Linux header that names the bit `SGIOC_SYSID_FULLHOUSE`. The same image also holds the DS1386 path (base `0x1fbe0100`, one byte per 32-bit word), which the Indy PROM takes. The Indy image's accessors are decoded in the section "DS1386 path in the IP24 image" below (the IP22 image shows no routine of that shape in a scan for a `0xbfbe` base with offset `0x100`). The Indy image `070-9101-011` has the same record table: the same offsets, lengths and defaults. Its write path is not decoded here. IP28 is not covered.
 
 ## Layout
 
@@ -46,7 +46,7 @@ Each variable has a fixed offset and length, and its value is a NUL-terminated s
 
 The offsets of the first 250 bytes come from the IRIX header; byte 250 onward is the protected Ethernet address. Established.
 
-On IP26 and IP28 offset 242 is the one-character `boottune` setting (the free area then starts at 243 and is 7 bytes); IP22 and IP24 leave all 8 bytes free. The IP28 player reads it ([../../../platforms/ip22/boot-chime.md](../../../platforms/ip22/boot-chime.md)); software expectation (IP22 NVRAM layout header; the offset arithmetic checks against volume at 232).
+On IP26 and IP28 offset 242 is the one-character `boottune` setting (the free area then starts at 243 and is 7 bytes); IP22 and IP24 leave all 8 bytes free. The IP28 player reads it ([../../../platforms/ip22/boot-chime.md](../../../platforms/ip22/boot-chime.md)); established (IP22 NVRAM layout header; the offset arithmetic checks against volume at 232).
 
 ## Checksum
 
@@ -81,7 +81,7 @@ Both branches of the PROM's `init_env` walk the same 27-record table (the table 
 | eaddr | `ff:ff:ff:ff:ff:ff` | established string; whether reinit writes it: unknown |
 | every other record | empty | established; not written on reinit (inferred) |
 
-The consumers of `console`, `AutoLoad`, the OSLoad fields and `netaddr` are the strings the image holds. Software expectation.
+The consumers of `console`, `AutoLoad`, the OSLoad fields and `netaddr` are the strings the image holds. Established.
 
 ## setenv and the write order
 
@@ -115,7 +115,7 @@ Blank store: the exact bytes after reinitialising an erased store are unknown. T
 
 ## Observed
 
-A PROM-console capture of a live IP22 ran `printenv`: `console=g`, `diskless=0`, `dbaud=9600`, `volume=128`, `sgilogo=y`, `autopower=y`, `AutoLoad=Yes`, `TimeZone=PST8PDT`, plus `netaddr` and `eaddr`. The runtime-only variables `ConsoleIn`, `ConsoleOut`, `NoAutoLoad` and `cpufreq` are set in memory and not stored. Observed. `volume=128` is not the default, so that store was set after reinit.
+A PROM-console capture of a live IP22 ran `printenv`: `console=g`, `diskless=0`, `dbaud=9600`, `volume=128`, `sgilogo=y`, `autopower=y`, `AutoLoad=Yes`, `TimeZone=PST8PDT`, plus `netaddr` and `eaddr`. The runtime-only variables `ConsoleIn`, `ConsoleOut`, `NoAutoLoad` and `cpufreq` are set in memory and not stored. Established. `volume=128` is not the default, so that store was set after reinit.
 
 ## Checks against the Linux headers and the emulator
 
@@ -143,7 +143,7 @@ Not yet checked:
 ## DS1386 path in the IP24 image
 
 Read in the IP24 5.3 Rev B10 image (sha256 `333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae`, 524288 bytes, loaded at `0xbfc00000`), disassembled with the toolchain container's objdump. Labels as above; rating
-*software expectation* for what the stock PROM does.
+*established* for what the stock PROM does.
 
 - **Write: one 32-bit store per byte (established).** The routine at `0xbfc11144` takes the battery-RAM offset in `a0`, a count in `a1` and a
   buffer in `a2`. It builds the base `0xbfbe0100` (`lui`/`ori` at `0xbfc11144` to `0xbfc1114c`), adds `a0 << 2`, then for each byte loads it

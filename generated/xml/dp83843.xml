@@ -2,7 +2,7 @@
 <!-- generated from devices/dp83843/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a6f3d43214672876d57f33793a3a7582aaf024392400b739430b75a18c04c311 -->
+<!-- input sha256 2287be8d3503997f839c53e8cd213934c1b3397ec1fcfdc13842f47acda00388 -->
 <genxml unit="dp83843" prefix="DP83843" title="National DP83843 PHYTER 10/100 Mb/s transceiver, MII registers (Origin 300 IO-8)" from="DP83843 revision B datasheet">
   <doc>The MII management registers of the DP83843 transceiver on the Origin 300 IO-8 board. The IOC3 Ethernet controller reaches the part through its MII port, so only the registers a guest can read or write through that port are here. Offsets are MII register numbers, one per 16-bit register. The registers below are the ones the DP83843 datasheet, revision B, describes with bit meanings or reset values; the rest of the register map is not transcribed. The DP83840A that the Origin 200 carries is a different part with its own bit meanings for registers 0x17 and 0x18, and it is not described by this unit. Grades say how each item was derived from the datasheet; none of it was measured on a board, and reset values are unknown unless stated.</doc>
   <space name="mii" unit="reg"/>
@@ -72,7 +72,7 @@
     <field name="rx_filt_ds" start="2" size="1" type="uint" grade="established" from="DP83843 revision B datasheet, PDF pp. 61-62 (printed pp. 60-61), Table 22"/>
   </struct>
   <struct name="PHYCTRL" size="2" grade="established" from="DP83843 revision B datasheet, PHY control register, PDF pp. 62-63 (printed pp. 61-62), Table 23; register number from Table 5, PDF p. 46 (printed p. 45)" register="yes" offset="0x19" access="rw" space="mii" reset="unknown">
-    <doc>PHY control. Bits 4:0 latch the PHYAD pins at reset, bit 9 the REPEATER strap and bit 5 the FX_EN strap; the other defined fields reset to zero and bits 15, 14 and 10 are reserved and read as zero. On an Origin 300 IO-8 board the address field reads 1 (observed, from the boot log on the chip page); with the repeater and fibre straps low, as a copper node, the register reads 0x0001 (inferred: those straps are not held).</doc>
+    <doc>PHY control. Bits 4:0 latch the PHYAD pins at reset, bit 9 the REPEATER strap and bit 5 the FX_EN strap; the other defined fields reset to zero and bits 15, 14 and 10 are reserved and read as zero. On an Origin 300 IO-8 board the address field reads 1 (established, from the boot log on the chip page); with the repeater and fibre straps low, as a copper node, the register reads 0x0001 (inferred: those straps are not held).</doc>
     <field name="tw_eqsel" start="12" size="2" type="uint" grade="established" from="DP83843 revision B datasheet, PDF p. 62 (printed p. 61), Table 23"/>
     <field name="tw_blw_ds" start="11" size="1" type="uint" grade="established" from="DP83843 revision B datasheet, PDF p. 62 (printed p. 61), Table 23"/>
     <field name="repeater" start="9" size="1" type="uint" grade="established" from="DP83843 revision B datasheet, PDF p. 63 (printed p. 62), Table 23"/>

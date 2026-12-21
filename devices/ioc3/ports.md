@@ -3,7 +3,7 @@
 Bit meanings and layouts the [chip page](README.md) leaves out for the non-Ethernet ports. Ethernet is on
 [ethernet.md](ethernet.md); which board enables which port is on [boards.md](boards.md). Labels follow
 [AGENTS.md](../../AGENTS.md); **established** means read in the public IRIX 6.5.7 source (installed IOC3 header and the keyboard,
-one-wire and serial drivers) or a published capture, and a driver is a software expectation, not a chip measurement.
+one-wire and serial drivers) or a published capture, and a driver is established, not a chip measurement.
 
 ## Serial receive timer
 
@@ -12,7 +12,7 @@ one-wire and serial drivers) or a published capture, and a driver is a software 
   **Established** (header and driver).
 - **Arming.** Bit 31 of the serial receive counter-index register arms the timer. The timer starts at the first received byte
   after arming, and an expiry raises the receive-timeout interrupt; the driver then drains the ring and re-arms. **Established**
-  as software expectation (driver order); the exact hardware restart rule is **unknown**, settled by the IOC3 specification or a
+  as established (driver order); the exact hardware restart rule is **unknown**, settled by the IOC3 specification or a
   bus trace of an idle line.
 - **Ethernet receive timer.** Same idea, different register; its tick is **unknown**, see [ethernet.md](ethernet.md).
 
@@ -32,7 +32,7 @@ Bit tables are the words `KM_CSR_FORMAT` (offset `0x9c`) and `KM_RD_FORMAT` (off
   ports with the third setting, bits 23:22), then sets the timeout-enable bit of each port it finds. A stuck port is freed by
   pulling the clock low for 1.6 ms. **Established** (driver). The meaning of the three clamp settings beyond that is
   **unknown**, settled by the IOC3 specification.
-- **Behaviour the Linux serio driver relies on** (`drivers/input/serio/ioc3kbd.c`, Linux `db2ddb87143519e20a95aa36c60b36107b736a58`; software expectation). The controller is a bit-level line engine, not an 8042. It waits for the port's
+- **Behaviour the Linux serio driver relies on** (`drivers/input/serio/ioc3kbd.c`, Linux `db2ddb87143519e20a95aa36c60b36107b736a58`; established). The controller is a bit-level line engine, not an 8042. It waits for the port's
   write-pending bit to clear before each transmit write; its only initialisation write to the control register sets the keyboard and mouse hold-clock-low-after-three-characters bits, which arms receive; on the one
   shared keyboard and mouse interrupt (status bit 22) it reads both receive registers and dispatches whichever carries valid flags, oldest first; and a read of a receive register drains it: the accumulated
   bytes, their valid and error flags and the fourth-byte overflow flag clear and any clock clamp is released, so the next characters accumulate from empty. Linux assigns the timeout status to bits 16 and 17 and the
@@ -41,8 +41,8 @@ Bit tables are the words `KM_CSR_FORMAT` (offset `0x9c`) and `KM_RD_FORMAT` (off
   three received characters. A PS/2 character is 11 bits, 0.66 to 1.1 ms at a 10 to 16.7 kHz clock, which is the pace a clamped device resumes at after the read that empties the holding; whether the data-available
   line is per character or a level over the holding, and the chip's own resume gap, are unknown (a trace of the gap between a receive read and the next interrupt on a physical IOC3 would settle them).
 - **The pending bits are a transmit-busy flag (established).** The register header comments bits 0 and 1 as the keyboard or mouse port "xmitting or resetting", and IRIX's own diagnostic print calls them "write pending". The bit reads set from the data write until the frame has gone out, and while the port is being reset. IRIX's wait routine polls it up to 250 times at 50 microseconds (12.5 ms) and then goes on to write anyway; Linux's driver gives up with a timeout error and does not write. A frame lasts about a millisecond, so neither wait expires in normal use.
-- **A transmit write while the pending bit is set (approximation; only the chip can settle it).** No held source or driver depends on the result: IRIX and Linux disagree on what to do after the wait, and neither expects the write to be accepted. Best reading: the header calls the bit a transmitter-busy flag, so a write during it is not a new frame; a model may drop it, and a model that instead overwrites the pending byte would also satisfy every driver. Rated an approximation, not a hardware fact.
-- **Four-byte wheel packets (inferred).** The receive register has three slots and the fourth character sets the overflow flag if it arrives before a read (header: "4th char recvd before this read"). With the third-character clamp that IRIX attach sets (bits 22 and 23 of `0x9c`, "pull clock low after three characters"), the device is held after the third character until a read of the receive register drains the slots and releases the clamp; the fourth character then arrives into an empty register, so no overflow occurs and the packet is delivered as three characters, then one. IRIX does not meet this case in practice: the kernel's mouse set-up sends only default, resolution and status commands and the stand-alone driver adds one sample-rate command (40 a second), so neither sends the three-rate sequence that switches a wheel mouse to four-byte reports (software expectation, from the absence of that sequence in both drivers). Linux hands each character to its generic mouse layer one at a time, so a wheel mouse works the same way. With no clamp set, a fourth character before a read would set the overflow flag and the oldest three would stay in the slots (inferred from the header comment).
+- **A transmit write while the pending bit is set (inferred; only the chip can settle it).** No held source or driver depends on the result: IRIX and Linux disagree on what to do after the wait, and neither expects the write to be accepted. Best reading: the header calls the bit a transmitter-busy flag, so a write during it is not a new frame; a model may drop it, and a model that instead overwrites the pending byte would also satisfy every driver. Rated inferred, not a hardware fact.
+- **Four-byte wheel packets (inferred).** The receive register has three slots and the fourth character sets the overflow flag if it arrives before a read (header: "4th char recvd before this read"). With the third-character clamp that IRIX attach sets (bits 22 and 23 of `0x9c`, "pull clock low after three characters"), the device is held after the third character until a read of the receive register drains the slots and releases the clamp; the fourth character then arrives into an empty register, so no overflow occurs and the packet is delivered as three characters, then one. IRIX does not meet this case in practice: the kernel's mouse set-up sends only default, resolution and status commands and the stand-alone driver adds one sample-rate command (40 a second), so neither sends the three-rate sequence that switches a wheel mouse to four-byte reports (established, from the absence of that sequence in both drivers). Linux hands each character to its generic mouse layer one at a time, so a wheel mouse works the same way. With no clamp set, a fourth character before a read would set the overflow flag and the oldest three would stay in the slots (inferred from the header comment).
 - **Boards with no external PS/2 ports.** The Origin 300 IO-8 board's IOC3 has no PS/2 connector (Linux's fall-through population for
   that identity enables Ethernet and PS/2 only, and the board has no external ports; inferred). Whether the keyboard and mouse register
   bank still decodes on such a board is **unknown** from a held source; a read of `0x9c` on a real IO-8 would settle it. Also unknown on
@@ -59,7 +59,7 @@ is on the chip page; the part's memory layout is this.
 1. Reset the bus and select the part. IRIX accepts family codes `0x09`, `0x89` and `0x91` for the address part, and skips code
    `0x0b`. A programmable family (`0x08`, `0x06`, `0x04`, `0x0a`, `0x0c`) is also accepted. Published OpenBSD captures of 31
    Origin 200 machines print the part as family `0x11` with a serial number starting `5e7`; with the custom bit the family
-   reads `0x91`. **Established** (source, observed).
+   reads `0x91`. **Established** (source, established).
 2. Send command `0xf0` followed by two zero address bytes, then read 14 bytes.
 3. Layout of the 14 bytes, **established** (source):
 
@@ -74,16 +74,16 @@ is on the chip page; the part's memory layout is this.
 The CRC-16 is the reflected `0xA001` polynomial with initial value 0, stored complemented, so running it over bytes 1 to 13 leaves
 the residue `0xb001`. Both checks were recomputed for this page. **Established** (source; arithmetic checked).
 
-Commands the drivers use on this part (software expectation, Linux and OpenBSD): Search ROM `0xf0`; Match ROM `0x55` (OpenBSD `owmac` always uses it); Skip ROM `0xcc` (Linux, with one
+Commands the drivers use on this part (established, Linux and OpenBSD): Search ROM `0xf0`; Match ROM `0x55` (OpenBSD `owmac` always uses it); Skip ROM `0xcc` (Linux, with one
 part on the bus); plain Read Memory `0xf0`; Read Data with CRC `0xc3` (Linux); and Read Status `0xaa` at address `0x0001`, four redirection bytes (OpenBSD). Per the published part
 specification plain `0xf0` carries a leading CRC-8 and a final CRC only at the end of memory, while `0xc3` appends a CRC-8 per 32-byte page (established, Maxim/Dallas). The CRC-8 is the
 Dallas polynomial x^8+x^5+x^4+1 (reflected `0x8c`), seed 0, not inverted; the leading CRC over `{0xf0, 0, 0}` is `0x8d`. Family `0x91` is the custom-bit (`0x80`) variant of the DS2501 type `0x11`
 (512 bit); Dallas UniqueWare parts are `0x91` (DS2501-UNW) and `0x89` (DS2502-UNW). Linux sizes `0x91` at 64 bytes against 128 for a DS2502 and reads `0x09`, `0x89` and `0x91` through one page-read
-routine (software expectation). Page zero: Linux reads 16 bytes and checks 13; OpenBSD reads 32 and uses bytes 0 and 5 to 10. With no one-wire part OpenBSD sets the MAC to `ff:ff:ff:ff:ff:ff`; with
+routine (established). Page zero: Linux reads 16 bytes and checks 13; OpenBSD reads 32 and uses bytes 0 and 5 to 10. With no one-wire part OpenBSD sets the MAC to `ff:ff:ff:ff:ff:ff`; with
 a board-identity part and no table entry it prints "unknown flavour" and returns without attaching. Survey of the 31 published Origin 200 captures: they cover 40 controllers or buses and exactly one
-Ethernet-address part (family `0x91`) sits on each, 40 of 40; a board-identity part (families `0x0b` or `0x0f`, read by `owserial`) is never seen (observed).
+Ethernet-address part (family `0x91`) sits on each, 40 of 40; a board-identity part (families `0x0b` or `0x0f`, read by `owserial`) is never seen (established).
 
-Further facts on the same part (software expectation from the drivers, part specification where stated):
+Further facts on the same part (established from the drivers, part specification where stated):
 
 - OpenBSD's `owmac` selects the part by Match ROM with the eight identity bytes it found, never Skip ROM, so a Match ROM carrying a different 64-bit value must leave the part unselected; its match test needs
   the custom-family flag, family byte `0x91` (or plain `0x09`) and the top twelve serial bits `0x5e7`. The remaining 36 serial bits are constrained by neither driver.
@@ -130,7 +130,7 @@ TI datasheet SLLS222A, table 16, **established** for that part) is:
 
 ## Parallel port register file and transfer sequence
 
-Software expectation from the IRIX parallel driver and public Linux and NetBSD PC parallel-port drivers; the part behind the registers is described above. The IRIX-only evidence rests on vendor
+Established from the IRIX parallel driver and public Linux and NetBSD PC parallel-port drivers; the part behind the registers is described above. The IRIX-only evidence rests on vendor
 objects, and neither Linux nor OpenBSD drives the IOC3 parallel port.
 
 | IRIX offset | Register | Bits |

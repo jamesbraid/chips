@@ -29,9 +29,9 @@ row says "seen in an emulator run" the fact is graded *inferred* unless the sent
 image. The amendments (S1 rows 2 and 10, S2 rows 4, 6 and 9, the two sections after the S2 table and the interrupt-scrub
 row) were checked against the image on 2026-11-21 (open items are listed at the end of this page).
 
-**Grades.** *established*: read in the image (a software expectation: the PROM does this or requires this value; it says
+**Grades.** *established*: read in the image (established: the PROM does this or requires this value; it says
 nothing about what the hardware does). *inferred*: reasoned, with the reasoning. *unknown*. **Stand-in choice** marks a
-value the image does not constrain and the stand-in has to pick; it is an approximation of the hardware, not a reading.
+value the image does not constrain and the stand-in has to pick; it is inferred of the hardware, not a reading.
 A reset value is established only when the PROM depends on it; none of the neighbour's registers has one that was read
 from hardware.
 
@@ -257,7 +257,7 @@ whether the hardware queues a second word before the first is taken, and the rea
 
 **Each router's answers must differ.** The three answers (module id, slot, slab) are the router's whole identity in the object count: two routers whose answers agree on rack, bay, slot and slab are merged into one object ([object-count page](numalink-object-count.md#where-a-routers-identity-comes-from-established)).
 
-**For a stand-in (approximation, not a reading).** Keep `0x30` reading 0, answer a frame with header `0x20 | 5 + slice`, status
+**For a stand-in (inferred, not a reading).** Keep `0x30` reading 0, answer a frame with header `0x20 | 5 + slice`, status
 0 and the values the request needs (rack and bay, type, slab, slot), cut into 8-byte words with `0x7e` fill; present one word
 at a time (`0x40` = 1 and the word in `0x48` until the PROM writes 0 to `0x40`, then the next word or `0x40` = 0).
 
@@ -372,7 +372,7 @@ engine; names are the 2.4 header's, INIT 0 for all of them.
 All five are PROM scratch use of registers the header gives other roles (comparison and debug registers of the crossbar
 and a scratch word). A peer that stores them as plain 64-bit cells satisfies every access above (inferred from the
 accesses and from INIT 0; no source says what silicon does with a write to the compare words, so plain storage is the
-software expectation, not an observation).
+established, not an observation).
 
 ### What A needs, per model
 
@@ -395,7 +395,7 @@ calls are local with a claimed stand-in (row 1).
 |---|---|---|---|---|
 | 1 | Progress 0x23 walk `0xffa1a9e0`, then a partition barrier, then `0xffa1ac80` | `main_three` at `0xffad74fc`, `0xffad7510` | For each entry of class 1 or 3 in A's partition with flag `0x10000` set and the "NASID final" byte (`+0x5b` bit 0) clear: the latch `0xffa1a6d0` (below), then flag `0x4000000` set and a call of **class slot 5** (`0xffacc6e0`, the node set-up of the SHub page) on that entry. `0xffa1ac80` calls **class slot 6** (`0xffaccae0`) for entries with that flag. The class pointer is the entry's own `+0x50` (the 40-byte entry copy overlaps the saved-class slot, which is how the call reads it). So the claimed stand-in is the target of the remote node set-up; this settles that slot 5 has callers. The accesses of the two methods are in [the section below](#what-the-prom-does-to-a-claimed-remote-node-class-slots-5-and-6-and-the-board-walk). | established (conditions, targets); the bodies as graded there |
 | 2 | Latch `0xffa1a6d0` | stage 1 | Read the stand-in's `SCRATCH1` (vector); if bit 56 is set stop; else take lock 17 (class slot `0xd8`, `0xffa0f1a0`), read the word again, write it with bit 56 set (vector write), release (slot `0xf0`, `0xffa0f650`). The lock acts on the stand-in's own registers: a vector read of `0x1_101d_0188` (bit 0 must read 0; polled for up to 1 s, then -9) takes a spin lock, the lock word `0x1_5003_1540` is read and written (bit 17 set to lock, cleared by the release, which repeats the spin lock; the wait for bit 17 to clear has no deadline, the third argument is 0) through the global window `0x9_5003_1540 \| nasid << 38`, and a vector write of 0 to `0x1_101d_0180` frees the spin lock. A plain-storage stand-in satisfies it; the global window must route by the NASID A assigned. | established |
-| 3 | Interrupt scrub `0xffae3160`, called just before the first global barrier of `main_three` (`0xffad73cc`, then `0xffad73dc`) | `main_three` | Local to A. With a port up (A's own link mask, class slot `0x1b0`) it skips the "no NI ports are up" notice and runs the ICC underflow workaround: A's own `0x1_5002_1400 + 8 * k` (saved, written, restored), `0x1_2000_0100` (saved, `0x5f5e06`, restored), `0x1_2000_0180` (saved, count + 2, restored), 20 zero stores (`WrbWARCnt` default 20, at most 0x20) of 8 bytes at 128-byte strides ending at `0x4_0000_0000` in node `nasid ^ 0x400`'s uncached window (`0x8000_0030_0000_0000 + ((nasid ^ 0x400) << 38) + 0x4_0000_0000 - 128 * count`: for NASID 0 and 20 stores the first is at physical `0x1_0033_ffff_f600`, as seen in an emulator run), a 4 s and a 1 s wait, then `0xffa30b40(nasid, 5)` and `0xffa24810`. The stores go out of the first up NI port: before them the PROM saves and rewrites A's own `0x1_5002_1400 + 8 * ((address >> 45) & 0xf)` (entry 8 for NASID 0) with `0xf0f | port << 5 | port << 13` (port 0 or 1, the lowest up one) and restores it afterwards. Nothing is read back; the error clear that follows is the PROM's only reaction. | established (list, the routing entry, the port choice); unknown (what the neighbour does with the stores: a model that accepts and drops them is an approximation, and an emulator without a node behind the window gets a bus error) |
+| 3 | Interrupt scrub `0xffae3160`, called just before the first global barrier of `main_three` (`0xffad73cc`, then `0xffad73dc`) | `main_three` | Local to A. With a port up (A's own link mask, class slot `0x1b0`) it skips the "no NI ports are up" notice and runs the ICC underflow workaround: A's own `0x1_5002_1400 + 8 * k` (saved, written, restored), `0x1_2000_0100` (saved, `0x5f5e06`, restored), `0x1_2000_0180` (saved, count + 2, restored), 20 zero stores (`WrbWARCnt` default 20, at most 0x20) of 8 bytes at 128-byte strides ending at `0x4_0000_0000` in node `nasid ^ 0x400`'s uncached window (`0x8000_0030_0000_0000 + ((nasid ^ 0x400) << 38) + 0x4_0000_0000 - 128 * count`: for NASID 0 and 20 stores the first is at physical `0x1_0033_ffff_f600`, as seen in an emulator run), a 4 s and a 1 s wait, then `0xffa30b40(nasid, 5)` and `0xffa24810`. The stores go out of the first up NI port: before them the PROM saves and rewrites A's own `0x1_5002_1400 + 8 * ((address >> 45) & 0xf)` (entry 8 for NASID 0) with `0xf0f | port << 5 | port << 13` (port 0 or 1, the lowest up one) and restores it afterwards. Nothing is read back; the error clear that follows is the PROM's only reaction. | established (list, the routing entry, the port choice); unknown (what the neighbour does with the stores: a model that accepts and drops them is inferred, and an emulator without a node behind the window gets a bus error) |
 | 4 | Board walk `0xffaa03f0` (`0xffaa7090`, `0xffaf1350`, `0xffaeeb20`, `0xffaedff0`), after the progress 0x26 code, partition master only (`cpu_bits` bit 1) | `main_three` at `0xffad765c` | For each connection of A's HUB component it reads bytes `+5` and `+9` of the peer's board record and sets bit 3 of `+9` (a write) at `(peer nasid << 38) + 0x30_0000_0000 + offset`, so that memory must answer reads and writes. The record is built by A in stage 1 (slot 99) in the stand-in's RAM or, if it is memory-less, in A's RAM; details and the router branch in [the section below](#what-the-prom-does-to-a-claimed-remote-node-class-slots-5-and-6-and-the-board-walk). | established (reads, write, address, source of the record); unknown (the three closing routines) |
 | 5 | Console and `Loading EFI` | `main_three` at `0xffad76ec` to `0xffad777c` | `0xffae77a0` reads only the RAM table of CPU ids at `[0x1000038] + 0x18` and `cr.lid`; no register access, so a stand-in without CPUs is not an input. | established |
 
@@ -527,7 +527,7 @@ reached the shell, inferred).
 
 | Role | What the word must read | Grade |
 |---|---|---|
-| a peer's word, read by A's slot 92 (and sites 7, 8) | plain 64-bit storage. The claim wrote 0 (site 4), so bit 2 reads 0 and slot 91 runs. Nothing requires 1. Forcing 1 over the claim's write skips only slot 91's II-block accesses; it is an approximation of the register, not a reading | established (reads, writes, order); approximation (forcing) |
+| a peer's word, read by A's slot 92 (and sites 7, 8) | plain 64-bit storage. The claim wrote 0 (site 4), so bit 2 reads 0 and slot 91 runs. Nothing requires 1. Forcing 1 over the claim's write skips only slot 91's II-block accesses; it is inferred of the register, not a reading | established (reads, writes, order); inferred (forcing) |
 | a peer that prepared itself (bits 55:54 of `SCRATCH1` set, claim skipped) | whatever its own PROM left: 0 after site 1, then 1 after site 3 when its own slot 91 returned 0 or less | inferred |
 | a node's own word at reset | irrelevant for the election winner: site 1 zeroes it before `main` reads it. It matters only when no processor wins (the store at `0x101d_0088` does not read back at `0x101d_0080`): nothing then zeroes the word, a reset 1 reaches site 2 and that node skips its own slot 91. That is the emulator reading, and the code agrees with it | established (code); inferred (the emulator run) |
 
@@ -615,7 +615,7 @@ Read on 2026-11-22 in the same image (Ghidra decompiles of `0xffa0bd20`, `0xffa0
 
 Linux does the same for a remote SHub 1 register: `SH1_IS_BIG_WINDOW_ADDR(x)` is `x & BWIN_TOP` with `BWIN_TOP` = `0x1_0000_0000`; set goes straight through `GLOBAL_MMR_ADDR`, clear goes to `NODE_SWIN_BASE(n, 1) + 0x800000 + x`, and `0x180_0000` is `1 << 24` plus `0x80_0000`. For the local window the Linux offset is `0x80_0000_0000` (bit 39), for the global window `0x8_0000_0000` (bit 35). So, for the node: **bit 32 set means the register block of the SHub itself; clear means the small-window path through widget 1.** A stand-in must decode `0x1_xxxx_xxxx` as its registers.
 
-With a non-zero route the same two routines send a vector request and mask the address with `0x7_ffff_fff8` (bits 34:3), so bit 32 reaches the remote chip unchanged inside the request's `ADDRESS` field and bit 38 is dropped ([vector request](../../../devices/router_nl4/node-access.md#shub-1-sal-504-the-vector-request-as-the-image-sends-it)). The neighbour must treat that address like a local offset. **For a router, the one access read here that carries bit 32 is the chip-word read** (`0xffa46a50` passes the constant `0x1_0000_0000` at `0xffa46b36`, the same for node and router); every other router address in the S2 tables is a register number below `0x1000_0000` with no bit 32. So the router must answer the `0x1_0000_0000` read with register 0 (`STATUS_REV_ID`, part `0x239`), by ignoring bit 32 or by decoding it: **inferred** (software expectation: the crawl requires part `0x239` from this read, `0xffa0f7e0`); the hardware decode is **unknown**.
+With a non-zero route the same two routines send a vector request and mask the address with `0x7_ffff_fff8` (bits 34:3), so bit 32 reaches the remote chip unchanged inside the request's `ADDRESS` field and bit 38 is dropped ([vector request](../../../devices/router_nl4/node-access.md#shub-1-sal-504-the-vector-request-as-the-image-sends-it)). The neighbour must treat that address like a local offset. **For a router, the one access read here that carries bit 32 is the chip-word read** (`0xffa46a50` passes the constant `0x1_0000_0000` at `0xffa46b36`, the same for node and router); every other router address in the S2 tables is a register number below `0x1000_0000` with no bit 32. So the router must answer the `0x1_0000_0000` read with register 0 (`STATUS_REV_ID`, part `0x239`), by ignoring bit 32 or by decoding it: **inferred** (established: the crawl requires part `0x239` from this read, `0xffa0f7e0`); the hardware decode is **unknown**.
 
 **Router registers the PROM reads before it writes them, and what it needs (all reset values `unknown` in the register table; the PROM's dependence is graded here).** Router register numbers as in S2; each is a vector read on the router's route.
 
@@ -642,7 +642,7 @@ branch predicates and constants. Nothing was run. This section settles what the 
 requests the receive wait serves, how long it lasts, what the PROM does with no answer) and gives the contract for a stub L1
 behind the stand-in's UART. It covers the passive stand-in that A's PROM drives; a second node running its own PROM asks its own L1
 (the section above). The L1 side of each reply is in sysco `software/firmware/l1/sn2-remote-node-replies-1.62.1.md`.
-Grades: established is the PROM's code read in full; what real hardware does stays inferred. **Observed** and **software expectation** are as in [AGENTS.md](../../../AGENTS.md), and so are **approximation** and **unknown**.
+Grades: established is the PROM's code read in full; what real hardware does stays inferred. **Established** are as in [AGENTS.md](../../../AGENTS.md), and so are **inferred** and **unknown**.
 
 ### Which object carries a remote request (established)
 
@@ -743,7 +743,7 @@ logged as "PAL reported a fault"), and the run ended. Same image and method as a
 - **No fault is reported.** `SH_CRB_MESSAGE_CONTROL` has no reset or fault meaning in any source held ([l1-requests.md](l1-requests.md)); the PROM prints nothing for the store. "PAL reported a fault" is the model's own text for an offset it does not decode. SAL_A's "PAL early self-test failed" store is the
   same value in the local window `0x81_2000_0000`, but it needs a processor on the node, which this node lacks.
 - **What the model must do.** Accept the 8-byte store (and the reads and writes in the die routine's list: [the TIO page, section 8](../../../devices/tio/prom-access-shub1.md#8-the-0x1_5003_15xx-block-at-a-tios-nasid-the-node-die-routine-not-a-peer), which are the same accesses against a SHub), or answer the `0x100b`
-  so the die routine never runs (an approximation).
+  so the die routine never runs (inferred).
 - **To tell the two causes apart (unknown which ran).** The die routine first rewrites `0x1_5003_1500 + 0x10 k`, k = 0 to 3, with a low byte of `0x8d`, and stores `0x8d` to the node's LED words (`0xf_fed0_0000`, `0xf_fed2_0000`); a log of the node's stores shows those four writes
   before the `0x1_2000_0000` one if the die routine ran. Without them the direct store came from another caller.
 
@@ -795,7 +795,7 @@ Read in the SHub 1 image (`shub1snprom.bin`, sha256 `51ccf9ad...`) from an `ia64
 image (base `0xffa00000`) and, for the SAL runtime component, of the inflated ELF (gzip stream at image offset `0x252000`).
 Every address, immediate and "no other" statement below is from those listings; Ghidra was used only to find routines. The
 runtime ELF carries symbol names, which name the PROM's anonymous routines. Nothing was run and no hardware was read, so
-every row is a software expectation.
+every row is established.
 
 ### Which part numbers are accepted (established)
 

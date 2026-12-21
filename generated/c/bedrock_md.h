@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 29a1ef8690e800ab8e423bf019fbd746681e7179ee9d29fc239f9defbd1a7329 */
+/* input sha256 b7ef3939620b94779ff8840d40eb2c4fd413cc94452072c6d6ad02425e9f2400 */
 /* Bedrock memory and directory (MD) registers: field layouts, reset statements,
  * error records and backdoor carriers */
 #ifndef BEDROCK_MD_GEN_H
@@ -386,8 +386,8 @@
  * Performance counter 0. The header describes a 41-bit count; the events that
  * advance it are not given. The Itanium console code and the boot firmware of
  * this machine class both use the word as a lock word by setting and clearing
- * bits, which the header does not sanction. That use is a software expectation,
- * inferred.
+ * bits, which the header does not sanction. That use is established as what the
+ * software does, and inferred for the hardware.
  */
 /* perf_counter0: rw64, reset 0x0; Linux 2.5.40 SN1 memory-directory register
  * header */

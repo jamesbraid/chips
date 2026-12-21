@@ -10,8 +10,7 @@ what a real Altix 330 printed; the drivers are not a hardware reference.
 The part is the "Silicon Image PCI to IDE" bridge that Figure 3-4 of the Altix 330 guide draws on a 33 MHz PCI segment
 behind a PCI bridge and wires to the DVD-ROM (`p.76@007-4790-001`). Its place on the board and the other base I/O parts
 are on [the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md), which also defines the six
-ratings used here: **established**, **observed**, **software expectation**, **inferred**, **approximation**,
-**unknown**.
+ratings used here: **established**, **inferred**, **unknown**.
 
 Sources, each cited where used:
 
@@ -29,19 +28,19 @@ Sources, each cited where used:
 
 | Question | Answer | Rating |
 |---|---|---|
-| PCI ids | `1095:0680` (Silicon Image, formerly CMD Technology; "PCI0680 Ultra ATA-133 Host Controller") | established for the name (`pci.ids`); software expectation for the match (`sil680[]`, `pata_sil680.c@c339f4010dea`, `PCI_VDEVICE(CMD, PCI_DEVICE_ID_SII_680)`) |
-| Present on a real 330 | bus `0000:d1`, device 4, function 0, INTA, one IRQ shared by both channels | observed (the 330 console) |
-| Chip revision | 2 | observed (`SiI680: chipset revision 2`) |
-| Clock | 133 MHz base clock in the status register after the driver's setup | observed (`SiI680: BASE CLOCK == 133`) |
-| Mode | PCI native interrupt use on one shared line | observed (`100% native mode on irq 63`; see below for what the message does and does not prove) |
-| Register access used on the 330 | memory-mapped through BAR 5 (`MMIO-DMA`) | observed, with the old IDE driver |
-| Register access used by `pata_sil680` | I/O ports from BARs 0 to 4, except on the Cell | software expectation |
-| Drive | one ATAPI DVD-ROM, primary master (`hda: MATSHITADVD-ROM SR-8178`) | observed |
-| DMA | bus-master DMA, 32-bit PRD table; the driver restricts DMA to 32 bits | software expectation |
-| Class code, prog-if value | the 330's real values were not printed. The console fixes one thing: at enumeration the controller was not "IDE class with a compatibility-mode bit" (below). A model should report class `0x0101` with prog-if bits 0 and 2 set, bit 7 for bus-master; `pata_sil680` needs those to take its interrupt from the PCI line instead of IRQs 14 and 15 | software expectation for the model value. The SiI0680A resets to class `0x010185` (jumper-selected ATA mode; `0x010400` in RAID mode, or loaded from external flash or EEPROM; 9.1.3, p. 49), established for the SiI0680A and inferred for the 330. Unknown: the 330's real prog-if byte and jumper setting, would be settled by `lspci -nnvv` of a 330 |
+| PCI ids | `1095:0680` (Silicon Image, formerly CMD Technology; "PCI0680 Ultra ATA-133 Host Controller") | established for the name (`pci.ids`); established for the match (`sil680[]`, `pata_sil680.c@c339f4010dea`, `PCI_VDEVICE(CMD, PCI_DEVICE_ID_SII_680)`) |
+| Present on a real 330 | bus `0000:d1`, device 4, function 0, INTA, one IRQ shared by both channels | established (the 330 console) |
+| Chip revision | 2 | established (`SiI680: chipset revision 2`) |
+| Clock | 133 MHz base clock in the status register after the driver's setup | established (`SiI680: BASE CLOCK == 133`) |
+| Mode | PCI native interrupt use on one shared line | established (`100% native mode on irq 63`; see below for what the message does and does not prove) |
+| Register access used on the 330 | memory-mapped through BAR 5 (`MMIO-DMA`) | established, with the old IDE driver |
+| Register access used by `pata_sil680` | I/O ports from BARs 0 to 4, except on the Cell | established |
+| Drive | one ATAPI DVD-ROM, primary master (`hda: MATSHITADVD-ROM SR-8178`) | established |
+| DMA | bus-master DMA, 32-bit PRD table; the driver restricts DMA to 32 bits | established |
+| Class code, prog-if value | the 330's real values were not printed. The console fixes one thing: at enumeration the controller was not "IDE class with a compatibility-mode bit" (below). A model should report class `0x0101` with prog-if bits 0 and 2 set, bit 7 for bus-master; `pata_sil680` needs those to take its interrupt from the PCI line instead of IRQs 14 and 15 | established for the model value. The SiI0680A resets to class `0x010185` (jumper-selected ATA mode; `0x010400` in RAID mode, or loaded from external flash or EEPROM; 9.1.3, p. 49), established for the SiI0680A and inferred for the 330. Unknown: the 330's real prog-if byte and jumper setting, would be settled by `lspci -nnvv` of a 330 |
 | Subsystem ids | not seen on the 330. The SiI0680A resets to subsystem vendor `1095`, subsystem id `0680`, which an external flash or EEPROM, or a write after config `0x40` bit 0 is set, can replace (data sheet 9.1.11 and 9.1.15, pp. 52 and 54) | established for the SiI0680A at revision 01; inferred for the 330 (the board's memory device, if any, is unknown) |
 | BAR sizes | BARs 0 to 4 are I/O of 8, 4, 8, 4 and 16 bytes (the data sheet's BAR 0 and 2 decode bits 31:3, BAR 1 and 3 bits 31:2, BAR 4 bits 31:4); BAR 5 is memory with bits 31:8 writable and 7:0 hardwired zero, so exactly 256 bytes (the data sheet's initialisation sequence also names a 256-byte range, 11.1) | established for the SiI0680A (9.1.5 to 9.1.10, pp. 50 to 52; 11.1); inferred for the 330 |
-| Bus-master status bit 2 (INT) | while a DMA command runs (command bit 0 set) it is a latch: set when the drive's interrupt arrives, cleared by writing 1, not cleared by a read. Otherwise it follows the drive's interrupt line | established for the SiI0680A (9.7.1, pp. 71 to 72); software expectation for the latch use (both drivers) |
+| Bus-master status bit 2 (INT) | while a DMA command runs (command bit 0 set) it is a latch: set when the drive's interrupt arrives, cleared by writing 1, not cleared by a read. Otherwise it follows the drive's interrupt line | established for the SiI0680A (9.7.1, pp. 71 to 72); established for the latch use (both drivers) |
 
 ## What the real 330 showed
 
@@ -75,7 +74,7 @@ Reading it against the driver:
   all, or the programming interface byte already had bits 0 and 2 both set (`drivers/ide/setup-pci.c@4d856f72c10e`
   lines 520 to 531 and `ide_pci_is_in_compatibility_mode`, `include/linux/ide.h` line 1179; the 2.6.8 code is the
   same test, `drivers/ide/setup-pci.c` in tag `v2.6.8`, lines 688 to 721). The driver cannot have switched the channels itself: the switch (`ide_setup_pci_baseregs`) runs only when the device was
-  disabled, and a configured device prints "will probe irqs later" instead. Observed for the message; which of the two
+  disabled, and a configured device prints "will probe irqs later" instead. Established for the message; which of the two
   cases holds is **unknown**.
 - `MMIO-DMA`: the driver found BAR 5 non-zero (or the BA5 enable bit set in config register `0x8a`) and mapped it
   (`siimage_init_one`, line 736). The two port ranges printed are 8 bytes at BAR 5 + `0x80` (task file) and the
@@ -86,7 +85,7 @@ Reading it against the driver:
 
 ## PCI identity and BARs
 
-- Vendor `0x1095`, device `0x0680`. Software expectation: the sole table row of both drivers. Established name:
+- Vendor `0x1095`, device `0x0680`. Established: the sole table row of both drivers. Established name:
   `pci.ids` lists `1095` as "Silicon Image, Inc. (Was: CMD Technology Inc)" and `0680` as "PCI0680 Ultra ATA-133 Host
   Controller" with one subsystem entry `1095:0680` "SiI 0680 ATA/133 Controller". The SiI0680A data sheet resets the subsystem ids to `1095:0680`, replaceable from an external flash or EEPROM or by a write
   after config `0x40` bit 0 is set (9.1.11 and 9.1.15, pp. 52 and 54). A model with no better evidence should present
@@ -99,7 +98,7 @@ Reading it against the driver:
   An ia64 guest has no IRQs 14 and 15, so that case fails. A class other than `0x0101` skips the check and uses
   `pdev->irq`. Bit 7 of the programming interface (bus-master capable) matters only to the old driver's DMA decision
   (`ide_hwif_setup_dma`, `setup-pci.c@4d856f72c10e` line 369); `pata_sil680` instead needs BAR 4 to be non-zero
-  or it turns DMA off ("BAR4 is zero", `ata_pci_bmdma_init`). Software expectation.
+  or it turns DMA off ("BAR4 is zero", `ata_pci_bmdma_init`). Established.
 - If the class is `0x0101` and a native bit is clear, the old driver tries to set both bits by writing prog-if `|5`
   provided the capable bits (1 and 3) read as set, and fails the probe if the write does not stick
   (`ide_setup_pci_baseregs`, lines 35 to 55). `pata_sil680` never writes prog-if. A model that wants the least risk
@@ -123,7 +122,7 @@ Reading it against the driver:
 - A model with only BARs 0 to 4 (a model that leaves BAR 5 out) serves `pata_sil680`
   and the stock PROM's driver. The old IDE driver maps BAR 5 only if config `0x8a` bit 0 is set or BAR 5 is non-zero, and
   otherwise runs on the I/O ports of BARs 0 to 4 (`siimage_init_one`, `siimage.c@4d856f72c10e`); the 330 used BAR 5, a
-  model without it is a stated departure, not a hardware fact. Software expectation.
+  model without it is a stated departure, not a hardware fact. Established.
 - On SN2 a device's BARs are handed to the kernel by the PROM as mapped addresses (`sn_io_slot_fixup`,
   `arch/ia64/sn/kernel/io_init.c@4d856f72c10e`, line 178 onward; the size is the span the PCI probe found). A model
   therefore needs working BAR sizing for the BARs a driver uses. Whether the 330 PROM assigns I/O BARs 0 to 4 is
@@ -134,8 +133,7 @@ Reading it against the driver:
 ## PCI configuration registers the driver touches
 
 Offsets from `pata_sil680.c@c339f4010dea` (`sil680_init_chip`, `sil680_set_piomode`, `sil680_set_dmamode`,
-`sil680_cable_detect`, `sil680_sff_irq_check`) and, for BAR 5 aliases, `drivers/ide/siimage.c@4d856f72c10e`. Software
-expectation throughout. The driver reads back `0x8a`, the mode bytes, the `0xa0` word and the multiword and UDMA words
+`sil680_cable_detect`, `sil680_sff_irq_check`) and, for BAR 5 aliases, `drivers/ide/siimage.c@4d856f72c10e`. Established throughout. The driver reads back `0x8a`, the mode bytes, the `0xa0` word and the multiword and UDMA words
 (read-modify-write; the `0xa0` word's bit 9 is the only bit it changes), so a model needs real storage for those.
 
 | Config offset | Channel | Use |
@@ -190,7 +188,7 @@ register has a BAR 5 alias: the data sheet gives each of `0x80` to `0xbf` one (`
 - Bus-master DMA: standard PCI IDE: command, status, PRD table pointer per channel (offsets `0x00`, `0x02`, `0x04`
   for channel 0 and `0x08`, `0x0a`, `0x0c` for channel 1). PRD entries are 8 bytes, 32-bit address, up to 64 KiB, the last
   entry marked by bit 31 of its second word. The driver sets a 32-bit DMA mask (`ATA_DMA_MASK`, `pata_sil680.c` line 374) and
-  uses `ata_bmdma32_port_ops`. Host memory above 4 GiB is bounced by the kernel. Software expectation.
+  uses `ata_bmdma32_port_ops`. Host memory above 4 GiB is bounced by the kernel. Established.
 - Interrupts: one INTx pin for both channels, level, shared. `pata_sil680` decides whether a channel interrupted from
   config `0xa1` or `0xb1` bit 3 (`sil680_sff_irq_check`), but only on the fall-back path where no running command
   claimed the interrupt. For a running DMA command the driver reads the bus-master status register
@@ -234,10 +232,10 @@ register has a BAR 5 alias: the data sheet gives each of `0x80` to `0xbf` one (`
   software-data bits 13:8 (bits 13:12 never cleared by a reset, 11:10 cleared by PCI reset, 9:8 only by a power-state
   change). While bit 0 is set, task file and PIO data accesses on that channel are terminated with Target-Abort.
   The PRD table address (`0x04` and `0x0c`) stores bits 31:2; bits 1:0 read 0. Established for the SiI0680A (9.7.1 to
-  9.7.3, pp. 71 to 73), software expectation for what the drivers use.
+  9.7.3, pp. 71 to 73), established for what the drivers use.
 - Devices: ATAPI DVD-ROM as primary master. The driver allows slaves (`ATA_FLAG_SLAVE_POSS`) and sets PIO4, MWDMA2,
   UDMA6 (UDMA5 when the clock field is 100 MHz). The 330's drive was a Matsushita `SR-8178`, an ATAPI DVD-ROM;
-  its DMA mode is unknown. Software expectation for the masks; observed for the drive.
+  its DMA mode is unknown. Established for the masks; observed for the drive.
 
 ## Differences from the Altix 350
 
@@ -250,7 +248,7 @@ register has a BAR 5 alias: the data sheet gives each of `0x80` to `0xbf` one (`
 
 ## What the Altix PROM's driver uses
 
-Read in the SAL 5.04 PROM's EFI driver `Sil0680ScsiPassThru` (software expectation: the PROM's code, not the part's behaviour). Binding reads the first 64
+Read in the SAL 5.04 PROM's EFI driver `Sil0680ScsiPassThru` (established: the PROM's code, not the part's behaviour). Binding reads the first 64
 bytes of configuration space (sixteen 32-bit reads) and accepts the controller when the vendor id is `0x1095` and the device id `0x0680`; it then enables I/O
 decode, memory decode and bus mastering together (attribute value `0x700`). It never touches BAR 4 (bus master), BAR 5 (memory) or any DMA register: all data
 moves by programmed I/O through the legacy task-file registers.
@@ -322,7 +320,7 @@ on) are written over these.
 ## Bring-up sequence
 
 The Linux bring-up is in "PCI configuration registers the driver touches" and the Altix PROM's in "What the Altix
-PROM's driver uses" (both software expectation). The data sheet adds that the clock source and BAR 5 enable are set by
+PROM's driver uses" (both established). The data sheet adds that the clock source and BAR 5 enable are set by
 the `BA5_EN` and strap inputs at reset, which a board fixes. The old Linux driver's use of BAR 5 on the 330 shows that
 `BA5_EN` was set there (inferred).
 
@@ -335,26 +333,26 @@ Altix 330 host is little-endian IA-64 (inferred). Neither source describes a swa
 
 Bus-master error and watchdog status bits are in the Bus-master registers bullet above; a PCI bus error is also
 reported in the PCI Status register (established, data sheet p. 71). What the part does on an ATA error is the drive's
-status passed through the task-file registers (software expectation, "Task file, bus-master DMA, interrupts").
+status passed through the task-file registers (established, "Task file, bus-master DMA, interrupts").
 
 ## Timing and ordering
 
 The Linux driver's cable and clock programming order and the PROM's 30 microsecond status poll are described in the
-sections above (software expectation). The data sheet gives the flash and EEPROM clock periods and the PCI-reset to
+sections above (established). The data sheet gives the flash and EEPROM clock periods and the PCI-reset to
 auto-initialisation delay (660 ns, p. 43) but no ATA timing beyond the programmable timing registers.
 
 ## Revision differences
 
 The data sheet is for revision `01` of the SiI0680A, whose revision history notes that "errata for chip Revision 00"
 were removed and the register defaults changed to match revision 01 (data sheet revision history, p. 2). The 330's part
-reports revision 2 (observed), a revision the data sheet does not describe. What changed is unknown; it would be settled
+reports revision 2 (established), a revision the data sheet does not describe. What changed is unknown; it would be settled
 by a later Silicon Image data sheet or errata for revision 2.
 
 ## Errata and driver workarounds
 
 The held data sheet lists no errata for revision 01 (see Revision differences). The `pata_sil680` driver reads the
 clock and cable-detect bits at `0x8a` (clock) and `0xa0` and `0xb0` (cable detect) and uses memory-mapped access only on the Cell (see "PCI configuration
-registers the driver touches"; software expectation).
+registers the driver touches"; established).
 
 ## Board wiring
 

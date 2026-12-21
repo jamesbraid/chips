@@ -2,7 +2,7 @@
 
 What the shipped software and the public drivers settle about the IOC3, and what stays open. The register inventory and
 per-routine readings are on [the chip page](README.md); this page grades the coverage questions that were
-open. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
+open. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
 
 Sources: IRIX 6.5.30 IP35 objects `ioc3.o`, `if_ef.o`, `ecpplp.o` (all routines cited were read in full unless a line says
 otherwise); the shipped Ethernet driver's tunable file (`var/sysgen/master.d/if_ef`), from which only the numeric values
@@ -163,7 +163,7 @@ for the polling. Route: a published hardware note. Valid end state otherwise.
 ## Parallel DMA register bits as the IRIX header defines them
 
 The 6.5.5 parallel-port header (the kernel's parallel-port register header) and the PCI IOC3 header define the words at `0x88`, `0x98` and `0x8c`
-(software expectation; the header is a software definition, not a hardware measurement, and Linux's public headers carry no
+(established; the header is a software definition, not a hardware measurement, and Linux's public headers carry no
 per-bit definition). Context count registers (`0x88`, `0x98`): bits 16:0 are the byte count (up to 131071) and read back the outstanding
 count; bit 30 marks the context ready; bit 31 marks it last, so terminal count is asserted after it. DMA control `0x8c`: bits 0 to 2 are
 context A (enabled, last, busy; read-only copies of its ready and last bits and a busy indication), bits 3 to 5 the same for context B, bit 29
@@ -171,5 +171,5 @@ the direction (clear writes to the peripheral, set reads from it), bit 30 resets
 That settles the meaning the table above leaves open for bit 29 and bit 30 at the level of software expectation: `plp_dma` clears bit 29, so
 the IRIX transfer is always toward the peripheral, and no routine read sets it. What the silicon does with bit 29 set is still **unknown**
 and would be settled by setting it alone and observing the transfer. Completion in the IRIX parallel driver pulses bit 30 high then low and
-then polls the arbiter diagnostic fields until the parallel master is idle (software expectation).
+then polls the arbiter diagnostic fields until the parallel master is idle (established).
 

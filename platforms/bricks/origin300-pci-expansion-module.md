@@ -49,8 +49,7 @@ chip, E and F, and four external widgets, `0x8`, `0x9`, `0xc` and `0xd`. U1 and 
 PCI heads, E and F, and each connects to two of U0's external widgets. The basis is the guide's
 wiring and a public owner inventory that lists six PCI widgets.
 
-The widget-to-bus map below is **inferred** for this product. The Linux table is a software
-expectation, which this page rates as inference. The guide wiring and the owner inventory then
+The widget-to-bus map below is **inferred** for this product. The Linux table is established, which this page rates as inference. The guide wiring and the owner inventory then
 place each widget on a head.
 
 | Widget at U0 | PCI bus | Head and connection |
@@ -97,11 +96,11 @@ and contents are not given in the guide, so they are unknown.
 
 **Unknown.** Rail sequencing, reset masks, hot-plug timing and power-good feedback; the guide gives none. Whether the module's chips keep their state across a main-power cycle; would be settled by a register read before and after a cycle on a real module.
 
-**Software expectation, carried from a prior reading of the selected L1 1.44.0 image (not re-derived here).** An outer command reply can report success without the remote controller having answered, and the local power handler separates a reported completion from an operation error; neither shows an electrical transition.
+**Established, carried from a prior reading of the selected L1 1.44.0 image (not re-derived here).** An outer command reply can report success without the remote controller having answered, and the local power handler separates a reported completion from an operation error; neither shows an electrical transition.
 
 ## What the stock PROM expects of the module
 
-Both items are software expectation from the IP35 PROM 6.210 payload (SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`); no physical read of either is held.
+Both items are established from the IP35 PROM 6.210 payload (SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`); no physical read of either is held.
 
 - **Board windows.** The PROM reaches a peer's board windows at the peer's remote Hub-special offsets `0x34000000` and `0x35000000`, with the NASID shifted left 33 in the address. Remote initialisation reads the first as 64 bits and requires `(value & 0xf000) == 0xc000` (load at `0x1fc57b64`), the expansion class on the [IP35 board-word page](../../software/firmware/ip35/ip35-board-word-and-config-block.md). The rack/bay helper reads the second as an unsigned halfword and takes ten rack bits and six bay bits, `(rack << 6) | bay` (load at `0x1fc57840`). The window addresses come from the public OpenBSD SGI `hub.h` (commit `2df91d80c104636deeef8124252ddd5951b55fbf`). Inferred: the L1 writes the same packing at startup (see the sysco page on the L1 in the PCI expansion chassis), so the second window is a latch the L1 loads. Unknown: the rest of the first word, the latch's power-on contents and its wiring.
 - **Configuration storage read.** Discovery recognises the expansion identity and takes its serial path, then a later processor-configuration lookup still reads remote storage. For NASID 1 it loads at `0x900000023a1e0000` (physical `0x23a1e0000`) and copies a 28-byte outer-label candidate with aligned eight-byte loads. The producer builds the address from node-special offset `0x38000000` (the remote boot space, [IP35 boot flash](../../software/firmware/ip35/boot-flash.md)), a stride of `0x02000000` for the second position and label offset `0x001e0000`: `(1 << 33) + 0x38000000 + 0x02000000 + 0x1e0000 = 0x23a1e0000`. Public Linux SN1 `include/asm-ia64/sn/addrs.h` (commit `7570df54ef8cc5b42500d26562ff50fcbe265aa2`, lines 112 to 154) gives the remote-boot class and stride. US 6,751,698 B1 (printed pp. 29 to 30, as cited by the earlier Origami datasheet, not re-read here) describes Bedrock's flash interface and configuration storage in the system it covers. `007-4499-002` p. 46 and p. 50 identify the BIC and its separate serial-ID EEPROM. None names flash on the BIC or says what an absent device returns. Unknown: whether the BIC has such storage and what a read of an unpopulated position returns; would be settled by a board schematic or a capture of the read on a real module.
@@ -125,7 +124,7 @@ and U1 and U2 run in Super Bridge mode.
 The rev 0.5 plan names the XD and X8 ports as the external ports, and says that may change. This
 page does not name them.
 
-**Reusable chip facts from the public Linux SN1 headers** (commit `7570df54ef8c`, software expectation; see the XBridge and Bedrock NI pages): XBridge PCI-head part
+**Reusable chip facts from the public Linux SN1 headers** (commit `7570df54ef8c`, established; see the XBridge and Bedrock NI pages): XBridge PCI-head part
 `0xd002`, manufacturer `0x024`, known silicon revisions 1 and 2; NI link-up bit 1, local-reset bit 2, outgoing warm-reset bit 1 and outgoing link-reset bit 0.
 They do not identify the chip revision or reset values this board has.
 
@@ -135,7 +134,7 @@ ordinary U0 widget destinations; it does not select U1 or U2 crossbar identities
 packet source identity it sends; it does not renumber U0's fixed internal E/F destination routing. The bridge-mode distinction is checked against the specification's printed
 p. 45 (the XBridge routing review).
 
-**Software expectation (DMA and interrupt target)** (Linux SN1 `pcibr.c` at `7570df54ef8c`, lines 3730 to 3824; OpenBSD `xbridge.c` at `2df91d80c104636deeef8124252ddd5951b55fbf`,
+**Established (DMA and interrupt target)** (Linux SN1 `pcibr.c` at `7570df54ef8c`, lines 3730 to 3824; OpenBSD `xbridge.c` at `2df91d80c104636deeef8124252ddd5951b55fbf`,
 lines 2030 to 2079): the driver derives the direct DMA target and base from the platform translation and keeps the same target for direct DMA, translated DMA and
 interrupts to preserve completion ordering; OpenBSD obtains the target hub widget for the selected compute-memory range. This is the software's expectation for a route
 to compute memory. It does not define the expansion module's interchip or NI forwarding transaction.

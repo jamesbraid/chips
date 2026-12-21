@@ -2,7 +2,7 @@
 
 Does any shipped SGI PROM or IRIX tool support a little-endian MIPS machine, and what can change a machine's byte order? This page
 reads 170 PROM images and the IRIX 6.5 and 6.5.30 boot, diagnostic and flash binaries for that question only. Windows NT for MIPS
-(little-endian kernel, little-endian ARC firmware) is the reason to ask. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The image totals (170 images, `jr ra`
+(little-endian kernel, little-endian ARC firmware) is the reason to ask. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. The image totals (170 images, `jr ra`
 counts, absence of a pattern) are the result of one scan, described under "Images read"; a pattern that was not found is inferred
 absent, not established absent.
 
@@ -274,16 +274,16 @@ is what the images say they do:
 
 The IP27 PROM source has a four-instruction leaf routine named `get_endian` that returns 1 when Config bit 15 is clear (little-endian)
 and 0 when it is set (the IP27 PROM source (assembly helpers), declared in `libasm.h`). It only reads: `mfc0` Config, shift right 15, mask 1, exclusive-or
-with 1, return. Established, rated *software expectation*. It sets, selects and drives nothing, so it is not an agent that loads or changes the
+with 1, return. Established, rated *established*. It sets, selects and drives nothing, so it is not an agent that loads or changes the
 mode bits.
 
 - **The same 24 bytes are in the shipped payloads.** A byte-pattern search finds the routine once in each of the IP27 6.11 payload (`0x1fc04660`),
   the IP27 6.156 payload (`0x1fc045e0`) and the IP35 6.210 and 6.211 payloads (`0x1fc04104`), and at `0x1fc04660` with a symbol of that name and
-  size 24 in the unstripped PROM 6.48 executable the source tree carries (the 6.11 and 6.48 addresses agree). Established, *software expectation*.
+  size 24 in the unstripped PROM 6.48 executable the source tree carries (the 6.11 and 6.48 addresses agree). Established, *established*.
 - **Nothing calls it.** In all four payloads and in the 6.48 executable no `jal` or `j` targets it, no `ori`, `addiu` or `daddiu` forms its
   low address, and the source has no caller. The only 8-byte matches of its address in the 6.48 executable are in its symbol table and debug sections. So it is
   carried as dead code, and no IP27 or IP35 PROM tests the byte order it reports. An indirect call through a computed pointer is not
-  excluded by the scan; no data pointer to it was found. Established for the scan, *software expectation*.
+  excluded by the scan; no data pointer to it was found. Established for the scan, *established*.
 - **Not read:** the IP27 4.9 to 5.19 images that carry its name. Whether any of them calls it is **unknown**; the route is to read those
   six images with the same pattern search. The held 6.11 and later builds do not call it.
 
@@ -315,7 +315,7 @@ mode bits.
 Source: the IRIX 6.5.7 tree, the standalone firmware source and the IRIX product build definitions, read at each
 site named. Where a held image covers the same code, the sections above read it; the offsets and strings here were checked against the
 held IP22 5.3 Rev E, IP24 5.3 Rev B10 and IP28 6.2 Rev A images only where said, and not against the IP20 4.0.5D image, which was not at
-hand. Each item is established as what the source says, rated *software expectation*, unless marked.
+hand. Each item is established as what the source says, rated *established*, unless marked.
 
 - **One little-endian product exists in the build rules.** The product definition for a little-endian Indigo (the IRIX product build definitions;
   comments: kernel and standalone tree for every IP20 graphics option) is the only one in the directory that sets the compiler and linker

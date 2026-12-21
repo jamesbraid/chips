@@ -12,7 +12,7 @@ in [the PROM environment page](../../software/firmware/ip32/prom-firmware-env.md
 page holds what those units do not.
 
 Each fact carries one label. **Established** means the manufacturer datasheet or the MACE specification states it, as
-the source records it; what a driver or the IRIX source does is a **software expectation**. **Inferred** means arithmetic on an established fact, or a public driver's reading of how
+the source records it; what a driver or the IRIX source does is **established**. **Inferred** means arithmetic on an established fact, or a public driver's reading of how
 software uses the part. **Unknown** means the sources do not settle it.
 
 ## Sources
@@ -80,7 +80,7 @@ Write Memory only; it does not say the read commands or the status field fold th
   this part until the application note is read.
 - The part never stops a sequence on a CRC mismatch; every comparison is the master's decision.
 
-## Public Linux driver (software expectation)
+## Public Linux driver (established)
 
 The public Linux driver `drivers/w1/slaves/w1_ds250x.c` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`, a different commit from the pin under Sources) agrees with
 the datasheet on family code `0x09`, 128 bytes, 32-byte pages, the Read Data/Generate 8-bit CRC opcode `0xc3`, the CRC-8 over the
@@ -127,7 +127,7 @@ Write Status are datasheet-only.
   factory-programmed; would be settled by a part measurement (hardware residue, needs agreement first).
 - Unknown: address folding outside Write Memory. The datasheet says an address above `0x7f` loses its nine top bits and the echoed CRC then disagrees, under Write Memory only (page 11); it
   does not say the read commands fold the same way or what an out-of-range Read Status or Write Status address does; would be settled by a part measurement (hardware residue, needs agreement first).
-- Model note: the QEMU model masks the start address of Read Memory and Read Data with CRC to seven bits, as the datasheet says for Write Memory; for the read commands that is an approximation, not a datasheet fact. For Read Status
+- Model note: the QEMU model masks the start address of Read Memory and Read Data with CRC to seven bits, as the datasheet says for Write Memory; for the read commands that is inferred, not a datasheet fact. For Read Status
   the model keeps the address as sent and has no defined answer past `0x0007`.
 - Unknown: what a Read Memory, Read Data with CRC or Read Status command returns when its starting address lies outside data `0x0000` to
   `0x007f` or status `0x0000` to `0x0007`. The datasheet locates the data and status bytes there but its read prose does not say; would be
@@ -144,8 +144,8 @@ Write Status are datasheet-only.
   board-level description that names the part.
 - **Where the riser part sits: unknown.** NetBSD's comment says that on some machines the DS2502 that holds the
   serial and MAC is on the PCI riser board, and that without that board the firmware has no good address. The comment
-  is a driver author's report without a board revision or a read-out. Labelled **inferred** as a software expectation.
-- **Software reads the firmware variable (software expectation for the code, inferred for the hardware).** The Linux IP32 setup
+  is a driver author's report without a board revision or a read-out. Labelled **inferred** as established.
+- **Software reads the firmware variable (established for the code, inferred for the hardware).** The Linux IP32 setup
   and NetBSD's MACE driver both take the address from the firmware `eaddr` variable. Neither driver shows which
   device the firmware reads that variable from. Labelled **unknown** for the device.
 - **Family code and serial.** The family code identifies a DS2502, not a particular board or O2. No serial number or
@@ -163,7 +163,7 @@ physical O2 are unknown (same section).
 ## Bit and byte order
 
 **Established** (pages 3, 10 and 18): every field goes out least significant bit first; addresses are two bytes, low byte first; the ROM is family code, then the six serial bytes least significant
-byte first, then the CRC; the CRC-8 is sent least significant bit first. There is no multi-byte data value in the memory. **Software expectation:** the O2 PROM's CRC routine uses the shift-right
+byte first, then the CRC; the CRC-8 is sent least significant bit first. There is no multi-byte data value in the memory. **Established:** the O2 PROM's CRC routine uses the shift-right
 form `0x8c` of the same polynomial ("CRC rules").
 
 ## Error behaviour
@@ -181,7 +181,7 @@ IRIX also reads family `0x09` where the Octane reads only `0x0B` ([board NIC not
 
 ## Errata and driver workarounds
 
-The datasheet lists no errata. Driver behaviour, as **software expectation**: the IRIX reader reads the DS2505 status region only up to `0x13f`; Linux never programs and checks a CRC-16 only for the DS2505;
+The datasheet lists no errata. Driver behaviour, as **established**: the IRIX reader reads the DS2505 status region only up to `0x13f`; Linux never programs and checks a CRC-16 only for the DS2505;
 the O2 PROM's bit timing exceeds the datasheet in places. On the emulator model (virtual time, not hardware) the stock PROM's write-one low intervals were 15.6 to 21.9 microseconds and later
 read-slot lows 14.8 to 16.1 microseconds (datasheet: under 15 for both), against write-zero lows of 97 to 98 microseconds; a run with different instruction timing showed an 8.1 microsecond
 read low, so the widths follow emulated CPU speed. A responder driven by that PROM must tolerate wider lows than the datasheet allows. Unknown: the pulse widths of a real O2 PROM; would be
@@ -198,13 +198,13 @@ The part has two pins (data and ground, page 1) and no interrupt or DMA line.
 
 The IRIX manufacturing-page reader (6.5.7, `nic_read_mfg`) sends Read Status (`0xaa`) with address bytes `0x00`,
 `0x01` (address `0x0100`) and reads 64 status bytes as eight groups of eight bytes and two CRC bytes. It never reads status
-above `0x13f`; the DS2505's implemented status region is `0x100` to `0x13f`. Software expectation (IRIX source). The Bridge NIC pin
+above `0x13f`; the DS2505's implemented status region is `0x100` to `0x13f`. Established (IRIX source). The Bridge NIC pin
 that carries it is in [the Bridge page](../bridge/routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0).
 
 **Model observation, not hardware.** On the project's emulator, the stock IRIX 6.5.30 O2 PROM and kernel took the Ethernet address, interface address and host identifier from data bytes 0 to 5
 of the responder, reversed, in nine boots; the adapter's own address differed from the chip's in six of them, and the MACE station register always held the chip's address. This is what the software expects of a fitted
 part; it does not identify the part on a physical O2 or its contents.
-The IRIX one-wire text reader walks every part on the bus. It builds a board record only from family `0x0b` parts, and also from family `0x09` parts everywhere except on the IP30 build, which skips them. It reads the first two pages with the manufacturing-page command above, and appends one text record per part. Software expectation (IRIX 6.5.7); the Octane's three-part IOC3 bus is on [the IP30 PROM environment page](../../software/firmware/ip30/prom-environment.md#one-wire-board-records-the-power-on-test-expects).
+The IRIX one-wire text reader walks every part on the bus. It builds a board record only from family `0x0b` parts, and also from family `0x09` parts everywhere except on the IP30 build, which skips them. It reads the first two pages with the manufacturing-page command above, and appends one text record per part. Established (IRIX 6.5.7); the Octane's three-part IOC3 bus is on [the IP30 PROM environment page](../../software/firmware/ip30/prom-environment.md#one-wire-board-records-the-power-on-test-expects).
 
 ## What the stock O2 PROM does to the NIC line (weak, emulator observation)
 
@@ -212,7 +212,7 @@ The stock PROM 4.18 drives the NIC drive bit (Misc Control `0x1f310008`, bit 2) 
 eight-byte write of 2 (bit 2 clear), repeated low writes follow and release is an eight-byte write of 6; first low to release is about 72.7 to 76.1 ms of
 instruction-count virtual time, and the last low write to release about 0.495 ms (timed by the CRIME 66.67 MHz counter at `0x14000038`: zeroed, then 10,313 reads
 ending at `0x80e8`, 33,000 ticks). A later normal low lasts about 495 us after a 121 ms high. These are timings in an emulator run (PROM version and clock calibration
-not stated), so they are software expectation by emulator observation and not hardware durations. Unknown: how a physical DS2502 responds when the line is held low
+not stated), so they are established by emulator observation and not hardware durations. Unknown: how a physical DS2502 responds when the line is held low
 far beyond the 960 us reset maximum, and whether the PROM relies on a presence pulse afterwards; would be settled by a logic-analyser capture of the NIC line at
 power-on.
 

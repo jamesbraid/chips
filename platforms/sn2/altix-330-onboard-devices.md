@@ -12,8 +12,8 @@ has a register-contract page of its own. The machine itself, its guide and the c
 
 | Part | Contract page | Ids | Rating of the identification |
 |---|---|---|---|
-| LSI SAS/SATA controller | [lsisas1064](../../devices/lsisas1064/README.md) | `1000:0050`, LSISAS1064, driver line observed | observed (part); software expectation (ids) |
-| Silicon Image PCI to IDE | [sii680](../../devices/sii680/README.md) | `1095:0680`, SiI680 revision 2, driver line observed | observed (part and revision); software expectation (ids) |
+| LSI SAS/SATA controller | [lsisas1064](../../devices/lsisas1064/README.md) | `1000:0050`, LSISAS1064, driver line observed | established (part); established (ids) |
+| Silicon Image PCI to IDE | [sii680](../../devices/sii680/README.md) | `1095:0680`, SiI680 revision 2, driver line observed | established (part and revision); established (ids) |
 | Broadcom Dual GigE | [bcm5704](../../devices/bcm5704/README.md) | vendor `14e4` inferred; device **unknown**, BCM5704C `1648` the leading candidate; the PROM's own Broadcom driver lists BCM5704 ids and no BCM5714 or 5715 id (inferred, weak) | inferred, weak |
 | NEC USB Host Controller | [upd720101](../../devices/upd720101/README.md) | `1033:0035` (two OHCI) and `1033:00e0` (EHCI), µPD720101 | inferred from three functions and INTA/B/C; the ids are the family's `pci.ids` entries, inferred for the 330 |
 
@@ -25,10 +25,10 @@ This page and the part pages rate every fact on a six-step scale, finer than thi
 | Rating | Meaning here | Label in AGENTS.md |
 |---|---|---|
 | established | a published page of a manual, data sheet or ID list says it, cited by page and revision | established |
-| observed | a named capture from a real Altix 330 shows it; the capture is not a reset value | established as a reading of the capture (the capture is a software-printed log, never a register read) |
-| software expectation | what a public driver file does, or the LSI headers shipped with it; the file is read, the chip's behaviour is not measured | established as the file's contents; the behaviour behind it stays inferred (as on [the VSC 7174 page](../../devices/vsc7174/README.md)) |
+| established | a named capture from a real Altix 330 shows it; the capture is not a reset value | established as a reading of the capture (the capture is a software-printed log, never a register read) |
+| established | what a public driver file does, or the LSI headers shipped with it; the file is read, the chip's behaviour is not measured | established as the file's contents; the behaviour behind it stays inferred (as on [the VSC 7174 page](../../devices/vsc7174/README.md)) |
 | inferred | a reasoned reading; the reasoning is on the page | inferred |
-| approximation | a choice a model makes that the evidence does not fix | not a fact; never used as one |
+| inferred | a choice a model makes that the evidence does not fix | not a fact; never used as one |
 | unknown | not settled; the page says what would settle it | unknown |
 
 ## Sources
@@ -57,10 +57,10 @@ picture in [the 330 page](altix-330.md#base-io-parts). The console gives the sam
 
 | Part | Bus and device | Functions and INT pins | Rating |
 |---|---|---|---|
-| LSI SAS1064 | `0000:01`, device 1 | 1 function, INTA | observed |
-| Broadcom | `0000:02`, device 1 | 2 functions, INTA and INTB | observed |
-| NEC USB | `0000:d0`, device 2 | 3 functions, INTA, INTB and INTC | observed |
-| Silicon Image SiI680 | `0000:d1`, device 4 | 1 function, INTA | observed |
+| LSI SAS1064 | `0000:01`, device 1 | 1 function, INTA | established |
+| Broadcom | `0000:02`, device 1 | 2 functions, INTA and INTB | established |
+| NEC USB | `0000:d0`, device 2 | 3 functions, INTA, INTB and INTC | established |
+| Silicon Image SiI680 | `0000:d1`, device 4 | 1 function, INTA | established |
 
 - The bus numbers are what the PROM left behind, not a guess: `01` and `02` are consecutive, which fits the figure's B0 and
   B1, and `d0` and `d1` are far above them, which fits the two bridges' secondary buses. Whether `d0` and `d1` sit behind
@@ -72,7 +72,7 @@ picture in [the 330 page](altix-330.md#base-io-parts). The console gives the sam
   the log shows (62 for the LSI, 63 for the Silicon Image) are the kernel's and say nothing about the hardware.
 - The PIC pin rule on [the 350 base I/O page](altix-350-base-io.md#interrupt-route-to-the-shub) (INTA to pin `d - 1`, INTB
   to `(d + 3) & 7` for a device `d` on the PIC's own bus) is established for the 350's PIC and inferred for the 330's.
-  For devices behind a bridge the PROM first applies the standard bridge swizzle (a card at device `c` turns pin `p` into `((p - 1 + c) mod 4) + 1`; [PIC page](../../devices/pic/README.md#which-pic-pin-an-inta-to-intd-lands-on-and-what-sal-call-0x02000057-returns-snprom-1054-and-443-shub-1)) and then uses the bridge's own device number on the PIC bus. For the SiI680 (device 4 on bus `d1`, INTA, observed) INTA is unchanged, so its line is **PIC head-1 pin `d_bridge - 1`**, with `d_bridge` the PCI device number of the bridge whose secondary bus is `d1`: pin 1 for a bridge at device 2, pin 2 for device 3. Inferred: the swizzle table is read in the PROM, but the 330's bridge device numbers are unknown and the PROM was not run on a 330. The NEC part at device 2 on `d0` rotates INTA to INTC, which shares INTA's pin.
+  For devices behind a bridge the PROM first applies the standard bridge swizzle (a card at device `c` turns pin `p` into `((p - 1 + c) mod 4) + 1`; [PIC page](../../devices/pic/README.md#which-pic-pin-an-inta-to-intd-lands-on-and-what-sal-call-0x02000057-returns-snprom-1054-and-443-shub-1)) and then uses the bridge's own device number on the PIC bus. For the SiI680 (device 4 on bus `d1`, INTA, established) INTA is unchanged, so its line is **PIC head-1 pin `d_bridge - 1`**, with `d_bridge` the PCI device number of the bridge whose secondary bus is `d1`: pin 1 for a bridge at device 2, pin 2 for device 3. Inferred: the swizzle table is read in the PROM, but the 330's bridge device numbers are unknown and the PROM was not run on a 330. The NEC part at device 2 on `d0` rotates INTA to INTC, which shares INTA's pin.
 
 ## What a model needs for Linux to probe each part
 

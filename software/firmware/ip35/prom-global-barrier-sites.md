@@ -35,7 +35,7 @@ The text of the message the routine prints is `Global barrier (line %d)` (hardwa
 
 So each barrier is a set pass over every non-headless hub followed by a clear pass, in discovery order. The mechanism and the wait's per-poll delay are the ones on the pages linked at the top.
 
-### The handshake, per role (software expectation, re-read at `0x1fc5ea08` to `0x1fc5ed24`)
+### The handshake, per role (established, re-read at `0x1fc5ea08` to `0x1fc5ed24`)
 
 The barrier line number is stored in bits 34:19 of the lead's own scratch 1 (the line is shifted left 19, the old field cleared with
 `0xfffffff80007ffff`) and the phase is bit 13. A lead writes only its own scratch 1, by local store to
@@ -92,13 +92,13 @@ From the calls of the master's routine (`0x1fc60df0` to `0x1fc61130`) and the me
 | Node-ID distribution | `0x1fc610a8` calls `0x1fc5cc60` | `Distributing NASIDs`; failure `Node ID distribution failed` |
 | Barrier 4823, then later 4928, 5089, 5300 | sites above | as above |
 
-The offset add, the 64-or-more branch, the headless-hub marking loop (`0x1fc61000` to `0x1fc610a4`) and the routine `0x1fc578ec` called between 7714 and 7715 (called from `0x1fc5bb0c`, `0x1fc5bc30` and `0x1fc5bd84`; that it is the CPU-less node initialiser is read: it prints `Initializing headless node at nasid %d` at `0x1fc579d0` inside it, and the [memory-controller page](prom-md-config.md) names the same routine the per-node routine; see [initialising CPU-less nodes](../../../platforms/ip35/partitioning.md#initialising-cpu-less-nodes-software-expectation-prom-6210)) were read as code only and not exercised.
+The offset add, the 64-or-more branch, the headless-hub marking loop (`0x1fc61000` to `0x1fc610a4`) and the routine `0x1fc578ec` called between 7714 and 7715 (called from `0x1fc5bb0c`, `0x1fc5bc30` and `0x1fc5bd84`; that it is the CPU-less node initialiser is read: it prints `Initializing headless node at nasid %d` at `0x1fc579d0` inside it, and the [memory-controller page](prom-md-config.md) names the same routine the per-node routine; see [initialising CPU-less nodes](../../../platforms/ip35/partitioning.md#initialising-cpu-less-nodes-established-prom-6210)) were read as code only and not exercised.
 
-### Verbose-only lines and the route entry cleared around barrier 4823 (software expectation, re-read)
+### Verbose-only lines and the route entry cleared around barrier 4823 (established, re-read)
 
 The master's step lines "Master System Topology Graph (pre-nasid_assign):", "Calculating NASIDs", "Calculating routes",
 "Distributing routing tables" and "Distributing NASIDs" are all printed by the verbose-gated routine `0x1fc67d4c` (see
-[the numbering text switch](../../../platforms/ip35/nasid-numbering.md#what-turns-the-numbering-text-on-software-expectation-code-re-read)), so none prints
+[the numbering text switch](../../../platforms/ip35/nasid-numbering.md#what-turns-the-numbering-text-on-established-code-re-read)), so none prints
 without debug switch `0x0004` or `verbose 1`. The failure texts of the steps ("NASID calculation failed", "Router table calculation
 failed", "Router table distribution failed", "Node ID distribution failed") use the unconditional routine, and each is followed by the
 failure-indicator call with codes `0xac`, `0xad`, `0xae`, `0xaf` and a branch back into the normal path.
@@ -111,7 +111,7 @@ does not depend on that entry.
 
 After the number change each lead builds node addresses from its new number n: the vector engine through
 `0x9200000001800000 + (n << 33) + 0x60c0xx`, the discovery table at `0xa800000002000000 | n << 33` (the barrier reads the master's
-index from it), and the route cache at `0x9600000003000000 | n << 33` (software expectation: `0x1fc5eae4` to `0x1fc5eaf4`,
+index from it), and the route cache at `0x9600000003000000 | n << 33` (established: `0x1fc5eae4` to `0x1fc5eaf4`,
 `0x1fc530bc` to `0x1fc530d4`). That the hub decodes these as its own registers and memory is inferred, as on
 [the local block page](../../../devices/bedrock_lb/README.md).
 

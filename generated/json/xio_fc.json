@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "47874a2231747803c0ae165dec0e02d326504f08db61a51c5d47a087f5a00b1c",
+ "input_sha256": "977fef3f6c47f74cd0a93397784403833de0312fdb6f569f1e2c885a65fd9c9c",
  "schema": "defs-flat/1",
  "source": "devices/xio_fc/registers.toml",
  "profile": "public",
@@ -412,7 +412,7 @@
    "name": "REG_DONE_QUEUE_POSITION",
    "value": 108,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -436,7 +436,7 @@
    "name": "REG_NEW_TCB_CONSUMER",
    "value": 106,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -444,7 +444,7 @@
    "name": "REG_SEEPROM_ADDR",
    "value": 106,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -452,7 +452,7 @@
    "name": "REG_SEEPROM_CMD",
    "value": 107,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -460,7 +460,7 @@
    "name": "REG_SEEPROM_DATA_HIGH",
    "value": 105,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -468,7 +468,7 @@
    "name": "REG_SEEPROM_DATA_LOW",
    "value": 104,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -572,7 +572,7 @@
    "name": "SEEPROM_ADDR_WRITE_ENABLE",
    "value": 192,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -580,7 +580,7 @@
    "name": "SEEPROM_CMD_BUSY",
    "value": 1,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -588,7 +588,7 @@
    "name": "SEEPROM_CMD_ENABLE_DISABLE",
    "value": 65,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -596,7 +596,7 @@
    "name": "SEEPROM_CMD_READ",
    "value": 97,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -604,7 +604,7 @@
    "name": "SEEPROM_CMD_WRITE",
    "value": 81,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",
@@ -628,7 +628,7 @@
    "name": "SEEPROM_WORD_MAX",
    "value": 63,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",

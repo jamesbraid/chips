@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 58809a3fe2e83051ce8f84040fa248e73a22b43ce7e665398badedb6dfe01b4b */
+/* input sha256 5938d0cf5a235acdd6c0e1e7b6fbf7245bec108f0227950246449393a39eac33 */
 /* DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA
  * load, GIF register file and word layouts */
 #ifndef DM2_GEN_H
@@ -161,10 +161,9 @@
  * software. The subsystem field must read 1. The map-RAM size code is printed
  * by the kernel as the code times 32 kilobytes. The diagnostic decodes it from
  * its own table (0 is 256K entries, 1 is 32K, 2 is 64K and the accepted value,
- * 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), a software expectation that
- * agrees with the kernel except for code 0; no hardware read shows which code a
- * real XG presents. The type code indexes a three-string table (order
- * established).
+ * 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), established that agrees
+ * with the kernel except for code 0; no hardware read shows which code a real
+ * XG presents. The type code indexes a three-string table (order established).
  */
 /* xg_config: r32, reset unknown; shipped kernel driver and media library
  * readings */
@@ -332,28 +331,24 @@
  * The offset and accessor are established. The accessor stores a pulse value in
  * bits 11:10 and a sample value in bits 3:2, polls bit 1 until it sets (done),
  * waits the requested microseconds and returns bit 0 (the sampled line). That
- * bit protocol is a software expectation, read from the public IRIX accessor
- * and the kernel driver's copy of it; no hardware read exists. The diagnostic
- * stores bits 15:2 as plain storage, which covers the bits the accessor writes
- * and leaves done and data out of its read-back test.
+ * bit protocol is established, read from the public IRIX accessor and the
+ * kernel driver's copy of it; no hardware read exists. The diagnostic stores
+ * bits 15:2 as plain storage, which covers the bits the accessor writes and
+ * leaves done and data out of its read-back test.
  */
 /* xg_nic: rw32, reset unknown; shipped kernel driver and media library readings
  */
 #define DM2_XG_NIC_OFFSET                            0x9cu /* established */
-/* software expectation */
-#define DM2_XG_NIC_PULSE_SHIFT                       10
+#define DM2_XG_NIC_PULSE_SHIFT                       10 /* established */
 #define DM2_XG_NIC_PULSE_MASK                        0x3u
 #define DM2_XG_NIC_PULSE_INPLACE (DM2_XG_NIC_PULSE_MASK << DM2_XG_NIC_PULSE_SHIFT)
-/* software expectation */
-#define DM2_XG_NIC_SAMPLE_SHIFT                      2
+#define DM2_XG_NIC_SAMPLE_SHIFT                      2 /* established */
 #define DM2_XG_NIC_SAMPLE_MASK                       0x3u
 #define DM2_XG_NIC_SAMPLE_INPLACE (DM2_XG_NIC_SAMPLE_MASK << DM2_XG_NIC_SAMPLE_SHIFT)
-/* software expectation */
-#define DM2_XG_NIC_DONE_SHIFT                        1
+#define DM2_XG_NIC_DONE_SHIFT                        1 /* established */
 #define DM2_XG_NIC_DONE_MASK                         0x1u
 #define DM2_XG_NIC_DONE_INPLACE (DM2_XG_NIC_DONE_MASK << DM2_XG_NIC_DONE_SHIFT)
-/* software expectation */
-#define DM2_XG_NIC_DATA_SHIFT                        0
+#define DM2_XG_NIC_DATA_SHIFT                        0 /* established */
 #define DM2_XG_NIC_DATA_MASK                         0x1u
 #define DM2_XG_NIC_DATA_INPLACE (DM2_XG_NIC_DATA_MASK << DM2_XG_NIC_DATA_SHIFT)
 

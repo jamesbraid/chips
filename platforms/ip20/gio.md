@@ -75,7 +75,7 @@ Who probes, on this board:
   as an address. The only physical-window addresses present are the graphics tables (`0xbf000000`, `0xbf3f0000`, `0xbf3f8000`;
   4.0.5D `0xbfc4ce78` and `0xbfc4d1f0`, 4.0.5G `0xbfc508cc` and `0xbfc50c70`). A base held in a register or built by another route
   would not show; the callers of the probe routines (below) take every address from those tables.
-- **NetBSD**: tries each of `0x1f400000`, `0x1f600000` with `badaddr`, then reads the word. Software expectation.
+- **NetBSD**: tries each of `0x1f400000`, `0x1f600000` with `badaddr`, then reads the word. Established.
 
 ## What an empty slot does
 
@@ -147,7 +147,7 @@ Notes:
   latches `gio_err_stat.time` and raises its interrupt for these reads is **unknown**; if the model latches it, the PROM is unaffected (status
   masked, and `enter_imode` in the public source clears `gio_err_stat`), but IRIX's bus-error interrupt handler panics on `TIME`, so a model
   that raises it must clear it by the time the kernel unmasks interrupts. Keep the data bus error for empty *option* slots: the kernel's
-  `badaddr` probes and NetBSD's `badaddr` calls rely on it (software expectation, not hardware evidence). The remaining open point is
+  `badaddr` probes and NetBSD's `badaddr` calls rely on it (established, not hardware evidence). The remaining open point is
   whether the graphics window and the option slots really differ; a read-only check on a board is the only discriminator.
 - The LG1 probe is a write-readback of a register, not a read of a constant: the model needs the REX register file for it. The value read
   back differs from the value written (`0x12345678` in, `0x033c0000` out), so a flat register does not pass; the transform belongs

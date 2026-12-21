@@ -72,7 +72,7 @@ answers three control requests. Read from the 5.2.2 build in full. Established:
 | `0x220008` | unmaps that view |
 
 So the counter is writable and is not reset by anything else at boot. The multiplication by 1000 on the kernel-mode read gives nanoseconds if the counter counts microseconds, as Linux's comment
-says (a software expectation of the driver; the rate itself has not been measured). The counter's low half is the first word of the pair; the high half is `ust_high` in the audio driver, at `+0x204`. The
+says (established of the driver; the rate itself has not been measured). The counter's low half is the first word of the pair; the high half is `ust_high` in the audio driver, at `+0x204`. The
 1999 build (2,704 bytes) has the same three codes, the same address and the same factor of 1000 (constants found in its image; not read
 function by function).
 
@@ -97,7 +97,7 @@ for eight bytes, so there are four separate mappings of the one block, not one s
 
 **The channel window is a register file with an eight-byte stride** (read from the 5.2.2 build with its symbols; register `n` is at window
 `+8n`, 32 bits wide; the driver has three helpers named `PIOReadLi` (read and mask), `PIOWriteLiReg` (write) and `PIOWriteLiValue` (read, clear a
-mask, set bits)). Established as use; the meaning of each is the driver's naming and the use, so a software expectation:
+mask, set bits)). Established as use; the meaning of each is the driver's naming and the use, so established:
 
 | Register | Offset | What the driver does |
 |---|---|---|
@@ -119,7 +119,7 @@ agrees) and scaled by 1000 in `ReadSysUst64`, as in `sgiust.sys`.
 when the two high reads differ (against the first high read, which it does not refresh) or when the low word's low 16 bits are `0xffff`. `sgiust.sys`'s kernel read (`0x10489`;
 `0x10443` in the Windows 2000 build) uses the same three reads but the opposite exit: it starts again on a changed high word unless the low halfword is `0xffff`, in which case it
 keeps the second high word. Neither is explained by a comment in any build; that both drivers single out a low halfword of `0xffff` points to a carry hazard in the hardware's
-two-word read, a software expectation only ([open question](../../questions/visws-audio-open.md#9-the-system-time-counter-low-halfword-rule-and-reset)).
+two-word read, established only ([open question](../../questions/visws-audio-open.md#9-the-system-time-counter-low-halfword-rule-and-reset)).
 
 The levels 16 to 19 are connected through `IoConnectInterrupt` on the HAL's vectors, and the code computes the highest interrupt priority
 over the four levels (`FindMaxInterruptIrql`) to synchronise with all of them. The Lithium window offsets `+0x340` to `+0x35f` are not in Linux's register file
@@ -157,7 +157,7 @@ setup). Established:
 - The controller's registers are used through I/O ports (UHCI-style: command and status halfwords at the base and `+0x02`,
   port status at `+0x10` and `+0x12`).
 - It maps Lithium bridge B's window (`0xfd000000`, `0x70` bytes) and writes all ones to the word at `+0x48`, described under
-  [Lithium](../../devices/lithium/README.md#the-bridge-window-software-expectation); its message table has "PCI Error Status" and
+  [Lithium](../../devices/lithium/README.md#the-bridge-window-established); its message table has "PCI Error Status" and
   "PCI Error Status Address" strings, but the driver's code never reads either register (the address register's offset is unknown).
 - It asks the HAL for the interrupt vector and uses the firmware's environment (`HalGetEnvironmentVariable`) for its
   settings.

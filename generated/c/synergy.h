@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 547ec556d404dd5da003e0bf45e6aeea23975bbb234678a7b94c6d0711ad0858 */
+/* input sha256 252e386be9de518bc0114bda4297081fd97f9bf612b4cb7c5ffc833dd422416e */
 /* Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register
  * offsets the Linux port uses) */
 #ifndef SYN_GEN_H
@@ -85,12 +85,12 @@
  * (gbl_perf_b for Synergy 1) in a loop that sleeps 5 microseconds while the
  * value is zero, after first reading the Bedrock revision register. The code
  * comment calls the polled thing the Bedrock PIO write status register, and the
- * macro names are GBL_PERF_A/B. The loop exits on nonzero (software
- * expectation). The comment says 'clear', most likely meaning the pending-write
- * state has cleared, so nonzero is the done state (inferred, by analogy with
- * the SN2 loop that polls a SHub write-status register). Which bits carry that,
- * and what the name's 'perf' means, is unknown; a Synergy specification, or a
- * hardware read around a write known to be outstanding, would settle it.
+ * macro names are GBL_PERF_A/B. The loop exits on nonzero (established). The
+ * comment says 'clear', most likely meaning the pending-write state has
+ * cleared, so nonzero is the done state (inferred, by analogy with the SN2 loop
+ * that polls a SHub write-status register). Which bits carry that, and what the
+ * name's 'perf' means, is unknown; a Synergy specification, or a hardware read
+ * around a write known to be outstanding, would settle it.
  */
 /* gbl_perf_a: r64, reset unknown; Linux 2.4.18 IA-64 patch series and Linux
  * v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush,

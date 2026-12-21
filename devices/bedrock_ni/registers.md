@@ -1,16 +1,16 @@
 <!-- generated from devices/bedrock_ni/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8ab9d01e49d64a2260efce22eb2d0d53a4e422737e9fe396b3611dc197d24445 -->
+<!-- input sha256 7594b55861f7d28162cf273bdcba9b09b7117393b399162cb1d8306e4bcd90ba -->
 
 # Bedrock network interface (NI) registers: field layouts, port error bits and routing tables
 
-Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value. The reset values on each register come from the stock Origin 300 PROM's register table (a software expectation, not a hardware read); the headers name one more, the port parameters default, which is the same word.
+Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value. The reset values on each register come from the stock Origin 300 PROM's register table (established, not a hardware read); the headers name one more, the port parameters default, which is the same word.
 
 Unit `bedrock_ni`, macro prefix `BEDROCK_NI`.
 Default source: Linux 2.5.40 SN1 register headers: names, offsets and field layouts.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

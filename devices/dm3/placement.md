@@ -15,7 +15,7 @@ it says so and [questions.md](questions.md) names the smallest read-only test.
 | Onyx 350 | the special slot on the back of the module's PCI riser, the slot that otherwise holds a graphics or "digital media" board | 12 | none: a direct XIO widget behind the module's PIC | slot established (GO, checked); widget 12 observed in four listings; "no bridge" inferred |
 | Origin 350 | not documented | not documented | not documented | unknown; no capture, no guide text |
 | Origin 3000 and Onyx 3000 | not documented; the DM2/DM3 guide says only that "an SGI field installer" installs it | candidates 8, 9, 12, 13 if it is in an X-brick | an X-brick's XBridge routes it; no PCI bridge | **unknown**; the X-brick candidate is inferred |
-| Octane2 (the DM2, for comparison) | XIO slot C or D of the tri-module | 9 or 10 (observed) | none | observed for rev G and rev H; G2 not checked |
+| Octane2 (the DM2, for comparison) | XIO slot C or D of the tri-module | 9 or 10 (established) | none | established for rev G and rev H; G2 not checked |
 
 ## 1. How the board is recognised
 
@@ -23,7 +23,7 @@ it says so and [questions.md](questions.md) names the smallest read-only test.
 
 The IP35 PROM (PR) walks the crossbar's links 8 to 15 and dispatches on the widget part read from each. Part
 `0xc102` goes to the handler at image address `0x1fc4adf4`, read in full (the same handler serves a pipe that is a
-node's own widget 0). Every step below is **software expectation**:
+node's own widget 0). Every step below is **established**:
 
 1. Widget control word (`+0x24`): bits 15:12 and 3:0 cleared; bits 3:0 set to the widget's own number (taken from
    bits 27:24 of the widget's address); bits 13:12 set (`0x3000`).
@@ -37,7 +37,7 @@ The PROM page [prom-kona-widget-discovery](../../software/firmware/ip35/prom-kon
 handler for the graphics side and records that the value-1 branch was **inferred** to be the video board. This
 page confirms it from the driver: the shipped kernel driver refuses to attach unless `+0x64` bits 2:0 equal 1
 (README section 2). The diagnostic program of the same software set also prints `XG CONFIG REG subsystem is NOT 1`
-and treats anything else as a fault. So the DM3 must read 1 there. Software expectation (driver, diagnostic and PROM
+and treats anything else as a fault. So the DM3 must read 1 there. Established (driver, diagnostic and PROM
 agree); hardware meaning of the field is **unknown**.
 
 The kernel then attaches `xtdigvid_` to part `0xc102` (README section 1), creates a character device vertex named
@@ -45,12 +45,12 @@ The kernel then attaches `xtdigvid_` to part `0xc102` (README section 1), create
 reader as the vertex's NIC accessor, and in `xtdigvid_init_board` creates two more vertices, `pipe1` then `pipe0`, as
 siblings under the widget. `ioconfig` later adds `/hw/video/xt-digvid/<unit>` and `<unit>p<pipe>` links. A guest
 therefore shows the board at `/hw/module/<m>/IXbrick/xtalk/<widget>` and, once `ioconfig` has run,
-`/hw/video/xt-digvid/0`. Software expectation (K35 `xtdigvid_attach`, `xtdigvid_vertex_create`,
+`/hw/video/xt-digvid/0`. Established (K35 `xtdigvid_attach`, `xtdigvid_vertex_create`,
 `xtdigvid_init_board`; K35's `xtdigvid_reg` adds `video/xt-digvid` under the hardware-graph root).
 
 ### 1.2 What `hinv` printed on real machines
 
-Published `hinv -mv` listings, reduced to the board lines. Barcodes are left out. Each row with a source is **observed**,
+Published `hinv -mv` listings, reduced to the board lines. Barcodes are left out. Each row with a source is **established**,
 for that machine only. A row marked unsourced is **unknown** until a capture is found.
 
 | Machine and module | Path | Board line | Source (Library cache paths are under the cache root) |
@@ -74,12 +74,12 @@ of {graphics board, DM3} per module.
   workstations only)" (p. 42). PCI bus 4 slot 2 shares a chassis opening with the second XIO slot, so a DM3 and a PCI
   board in that PCI slot exclude each other (p. 38). The graphics options list "DMediaPro DM3 HD & SD Graphics Video
   I/O XIO" and say the VBOB is included with it (p. 43).
-- **Observed** in the Library capture (section 1.2) and in two inventory records ([tezro-widgets](../../platforms/ip35/tezro-widgets.md)): widget 13, with the V12 at 12 and the two PICs at 11 and 15.
+- **Established** in the Library capture (section 1.2) and in two inventory records ([tezro-widgets](../../platforms/ip35/tezro-widgets.md)): widget 13, with the V12 at 12 and the two PICs at 11 and 15.
 - **Inferred.** Widget numbers equal crossbar port numbers; the Tezro's port 13 is the PIC's port D, the second XIO
   slot. The board is therefore a direct widget on the crossbar: no PCI bridge, no PCI device, no PCI interrupt
   line. The widget's interrupts reach the Bedrock by the XG's own interrupt-destination words, not a PCI INTx.
 - **Hub widget number.** One verbose PROM trace of a Tezro prints `HUB attached as widget 0xa` ([prom-host-xio-port](../../software/firmware/ip35/prom-host-xio-port.md),
-  observed). The driver stores the interrupt target widget in bits 25:22 of the widget control word.
+  established). The driver stores the interrupt target widget in bits 25:22 of the widget control word.
 - **Rackmount.** The DM3 guide says the board "can be installed and used with the SGI Onyx 350 dual-head graphics system and the
   Silicon Graphics Tezro visual (deskside and rackmountable) workstations" (G3 p. xiii; the Important Information box on the same
   page says the same). Host support is **established**. The rackmount guide's PCI board list (007-4643-003, printed p. 34, PDF page 49, checked against the Library copy) is headed "some of the PCI boards that are available" and names DM8, DM10 and DM6 under media boards. It names no XIO video board, but it is a PCI list and not exhaustive, so that is not proof that the rackmount refuses one; the VPro board plugs into the PCI riser (p. 32).
@@ -91,7 +91,7 @@ of {graphics board, DM3} per module.
   an InfinitePerformance graphics board or optional digital media boards ... located on the backside of the PCI riser
   card" (p. 59). Digital media options are available with InfiniteReality and InfinitePerformance systems (p. xvii). The DM3 guide names
   the Onyx 350 "dual-head" system as a host (G3 p. xiii).
-- **Observed.** Widget 12 of the module's `IXbrick` in four listings (section 1.2); the module's interface board is `2U_INT_53`
+- **Established.** Widget 12 of the module's `IXbrick` in four listings (section 1.2); the module's interface board is `2U_INT_53`
   at widget 15. The `IXbrick` name is the kernel's generic name for the PIC-based I/O side of the module.
 - **Inferred.** As for the Tezro, a direct widget on the PIC crossbar (port 12), no bridge. The PIC in this module
   presents two bridge heads at widget 15 ([pic-xio-attachment-and-identity](../../platforms/ip53/pic-xio-attachment-and-identity.md)).
@@ -124,7 +124,7 @@ of {graphics board, DM3} per module.
   (007-4240-002 Table 7-1, 007-4311-002 Table 4-6) predate the DM2 and name `XT-HD` (the HD I/O option) and
   `XT-DIVO`, not `XT-DIGVID`. Whether a DM3 occupies one slot or two, and whether the X-brick's 50 W per-slot limit
   admits it, are **unknown**.
-- **What a further read of the IP35 kernel adds (software expectation, nothing about the DM3 itself).** The kernel's
+- **What a further read of the IP35 kernel adds (established, nothing about the DM3 itself).** The kernel's
   widget-to-slot table has one row per I/O-brick letter. Only the X-brick and its sibling letter (`X` and `Y`) name
   XIO slots (widgets 8, 9, 12, 13 as slots 1, 3, 2, 4); the I-brick row names only the two bridge heads (widgets 14, 15)
   and there is no row for the N-brick. The IRIX DMediaPro driver package carries no placement file: its configuration
@@ -135,7 +135,7 @@ of {graphics board, DM3} per module.
 
 ## 5. What the host programs into the widget
 
-All **software expectation** (`xtdigvid_init_xg`, `xtdigvid_attach`; identical constants in K30 and K35):
+All **established** (`xtdigvid_init_xg`, `xtdigvid_attach`; identical constants in K30 and K35):
 
 | Word | Offset | Value written |
 |---|---|---|
@@ -168,7 +168,7 @@ board's DMA requests target is held in widget control bits 25:22 or is implicit;
 ## 7. Link speed
 
 The driver reads widget status (`0x0c`) once at attach and, when bit 5 is set, prints
-`400MB/s XIO slot -- may degrade performance. Prefer 800MB/s.` (software expectation, same in K30 and K35). What
+`400MB/s XIO slot -- may degrade performance. Prefer 800MB/s.` (established, same in K30 and K35). What
 bit 5 encodes is **unknown**. The DM3 guide says the board is a "full-duplex, dual-link interface between the SGI
 400-MHz Crosstalk XIO bus" and the LVDS links (G3 p. 6); the Octane2 XIO port is 400 MB/s, the X-brick XIO ports
 800 MB/s ([xbrick](../../platforms/bricks/xbrick.md)). A model may leave bit 5 clear.

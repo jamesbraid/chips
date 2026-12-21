@@ -1,7 +1,7 @@
 // @generated from devices/dm2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 58809a3fe2e83051ce8f84040fa248e73a22b43ce7e665398badedb6dfe01b4b
+// input sha256 5938d0cf5a235acdd6c0e1e7b6fbf7245bec108f0227950246449393a39eac33
 // DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -731,7 +731,7 @@ pub mod xg_mapram_err_addr {
 pub mod xg_nic {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x9c;
-    pub mod pulse { // bits 11:10, software expectation
+    pub mod pulse { // bits 11:10, established
         pub const SHIFT: u32 = 10;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -741,7 +741,7 @@ pub mod xg_nic {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod sample { // bits 3:2, software expectation
+    pub mod sample { // bits 3:2, established
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -751,7 +751,7 @@ pub mod xg_nic {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod done { // bits 1:1, software expectation
+    pub mod done { // bits 1:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -761,7 +761,7 @@ pub mod xg_nic {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod data { // bits 0:0, software expectation
+    pub mod data { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

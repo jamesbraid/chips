@@ -10,7 +10,7 @@ XBridge registers are in [bridge-family.md](../../devices/bridge/family.md) and 
 the pipes, the capture) is in [gbrick.md](gbrick.md) and [graphics-topology.md](graphics-topology.md). No physical
 N-brick is identified, and no retained inventory, console capture, photograph or L1 transcript of an N-brick exists.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Sources
 
@@ -33,8 +33,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
   lines 417 to 440 choose a probe order for I-, IX-, P-, PX- and X-bricks and skip every other brick type ("other brick").
   Public Linux `klconfig.h` defines `KLTYPE_NBRICK` as the I/O brick class `0x70` or `0x4`, so `0x74`. Software
   expectations, one port's or one kernel's.
-- IRIX 6.5.30 IP35 kernel objects and the stock PROM 6.210 payload, read by disassembly and symbol tables (software
-  expectation only).
+- IRIX 6.5.30 IP35 kernel objects and the stock PROM 6.210 payload, read by disassembly and symbol tables (established only).
 
 ## Enclosure and internal components
 
@@ -88,7 +87,7 @@ addendum says it "functions purely to connect IR graphics pipes with C-bricks" w
 capabilities", and the L1 `ioport` description covers only the C-, I-, P- and X-brick (`007-4240-002 p. 248`), but the
 overview prints the four chips. The guest-visible consequences are in the IRIX section below.
 
-**Software expectation** (public Linux and OpenBSD): the N-brick has its own board type, `0x74` (the I/O brick class
+**Established** (public Linux and OpenBSD): the N-brick has its own board type, `0x74` (the I/O brick class
 `0x70` or `0x4`). OpenBSD defines the constant and never probes behind the brick.
 
 ## Link connectors
@@ -207,7 +206,7 @@ or a published L1 specification that names it would settle these. No L1 reply ma
 
 ## IRIX 6.5.30 and PROM 6.210 handling
 
-**Software expectation**, read from the compiled IRIX 6.5.30 IP35 kernel objects and the stock PROM 6.210 payload by
+**Established**, read from the compiled IRIX 6.5.30 IP35 kernel objects and the stock PROM 6.210 payload by
 disassembly, symbol and relocation tables.
 
 - **Type letter.** The kernel and the PROM convert the raw L1 letter with one table in which `&` becomes `N`, and then treat

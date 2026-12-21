@@ -1,7 +1,7 @@
 """generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 4b4b507619bdf082045cdc767ef8ff5760e952279f8a5aab7fdc0085d86c637e
+input sha256 838aad01b3c08f7f95a918fb1e51053ba72217ac54911d242085182fdd077149
 Hub memory and directory register layouts and constants outside the census"""
 
 UNIT = 'hub_md_extra'

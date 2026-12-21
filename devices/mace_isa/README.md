@@ -37,8 +37,7 @@ facts are software expectations from their public source.
 - Interrupt status and mask: the specification prints no reset value for the mask, and status bits follow their
   sources (see Interrupts). Unknown: the mask reset value; the held specification's table 52 and interrupt table (printed pages 122 and 125) print
   none, and it has no logic description to give it. A read of the mask before any software write on a real machine would settle it. A guest cannot assume zero:
-  IRIX and Linux both write the mask before enabling a source, so neither depends on the reset value (software
-  expectation).
+  IRIX and Linux both write the mask before enabling a source, so neither depends on the reset value (established).
 
 ## Bring-up sequence
 
@@ -54,9 +53,9 @@ facts are software expectations from their public source.
   or a parallel driver found through the driver-record route above, would settle it.
 - IRIX allocates an eight-page contiguous buffer, writes its 32 KiB-aligned physical address as one 64-bit store
   (bit 0 clear) and flushes the bus; the diagnostic monitor also writes zero and prints "ISA Bus and Parallel Port
-  reset negated" (software expectation; [the MACE page](../mace/README.md#other-sequences-software-expectation)).
+  reset negated" (established; [the MACE page](../mace/README.md#other-sequences-established)).
 - Linux programs the ring base from the audio driver and sets and clears
-  mask bits per source as each driver requests its interrupt (software expectation, `sgio2audio.c`, `ip32-irq.c`).
+  mask bits per source as each driver requests its interrupt (established, `sgio2audio.c`, `ip32-irq.c`).
 
 ## Interrupts
 
@@ -67,7 +66,7 @@ facts are software expectations from their public source.
 - Only bits 16, 22 and 28 are read/write (the parallel device request and the two transmit pair requests); every other
   listed bit is read-only and cleared at its source (established, [mace] 125).
 - Linux treats the edge-triggered sources by reading the status register and writing it back with that bit cleared,
-  and unmasks by setting the mask bit; the others only mask (software expectation, `ip32-irq.c`).
+  and unmasks by setting the mask bit; the others only mask (established, `ip32-irq.c`).
 - The keyboard and mouse poll flags (bits 10 and 12) exist so that the hard clock interrupt handler can service those
   ports without taking their interrupts; the specification's handler example tests them (established, [mace] 133 and
   134, section 5.7.1). Whether the polls also raise the slot 5 group when unmasked is not stated (unknown); see
@@ -119,31 +118,29 @@ facts are software expectations from their public source.
 - The specification (revision 2.0) has no ISA revision notes and its bug list is for the PCI host bridge only
   ([mace] 167).
 - IRIX tests bit 4 of the ring-base register as a revision flag for its PS/2 driver; the bit is reserved in the
-  specification (software expectation; see [mace_ps2](../mace_ps2/mace-ps2.md#revision-differences)).
+  specification (established; see [mace_ps2](../mace_ps2/mace-ps2.md#revision-differences)).
 - Unknown: whether anything else in this block differs between MACE 1.0 and 2.0; would be settled by the MACE 1.0
   specification (not held).
 
 ## Software expectations
 
 - IRIX `mace_intr` reads the status register, calls each registered handler whose mask intersects it, or for a
-  threaded handler clears its bits in the mask and wakes the thread; nothing writes the status (software
-  expectation, [the MACE page](../mace/README.md#interrupts-software-expectation-mace_intr-setmaceisavector-mace_mask_)).
+  threaded handler clears its bits in the mask and wakes the thread; nothing writes the status (established, [the MACE page](../mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_)).
 - The specification names bit 4 "Red LED Enable" and bit 5 "Green LED Enable", 0 enabled (colour active) and 1
   disabled, so the bits are active low (established as the specification's statement, [mace] 124, table 54; the public
   Linux header agrees). IRIX sets the LEDs by clearing or setting the red and green bits of the miscellaneous register;
-  clear lights, set extinguishes (software expectation; polarity conflict in questions/mace-register-conflicts.md). The
+  clear lights, set extinguishes (established; polarity conflict in questions/mace-register-conflicts.md). The
   code evidence for active low: the standalone PROM's LED-on routine sets both bits and then clears the requested ones, and its LED-off
   routine sets them; the kernel's `set_leds(0)` sets only the red bit and any other argument clears both, which makes
   its stated rule (the kernel never lights red alone and never turns the LED off) hold only if clear means lit; the PROM
   debug-card diagnostics also set a bit to turn that LED off. Against it: the register's header comment in the same
   source says 1 illuminates, and NetBSD's header comments say the same. The code agrees with the specification, so active
-  low stands (software expectation for the code, established for the specification's table); that the board wires each
+  low stands (established for the code, established for the specification's table); that the board wires each
   bit to the colour the table names is not shown by any source held (unknown; a photograph of the front LED in a known
   boot phase would settle it).
-- Linux reads and writes these registers for its interrupt chip and for the audio ring base only (software
-  expectation).
+- Linux reads and writes these registers for its interrupt chip and for the audio ring base only (established).
 
-- The stock IP32 PROM reaches the miscellaneous control register with four-byte accesses at physical `0x1f310008` and `0x1f31000c` (the two halves of the 64-bit register on the big-endian bus), then a read-modify-write that keeps the first word and clears bits 4 and 5 (the LEDs) in the second; the sequence repeats after a callback and the immediate sequence does not sample the identity bit 3 (software expectation, PROM disassembly). Public Linux (64-bit kernel build, an eight-byte stride for the field), OpenBSD and NetBSD use eight-byte reads and writes of this register (software expectation). None measures what MACE does with a four-byte access: whether it accepts it, the byte-strobe placement, or which half a word lands in is **unknown**; a four-byte read at `0x1f310008` and `0x1f31000c` on a part, compared with the eight-byte read, would settle it.
+- The stock IP32 PROM reaches the miscellaneous control register with four-byte accesses at physical `0x1f310008` and `0x1f31000c` (the two halves of the 64-bit register on the big-endian bus), then a read-modify-write that keeps the first word and clears bits 4 and 5 (the LEDs) in the second; the sequence repeats after a callback and the immediate sequence does not sample the identity bit 3 (established, PROM disassembly). Public Linux (64-bit kernel build, an eight-byte stride for the field), OpenBSD and NetBSD use eight-byte reads and writes of this register (established). None measures what MACE does with a four-byte access: whether it accepts it, the byte-strobe placement, or which half a word lands in is **unknown**; a four-byte read at `0x1f310008` and `0x1f31000c` on a part, compared with the eight-byte read, would settle it.
 - The register's reset value is 0x20 (only green LED disable set); bit 2 resets low (identity line held low) and bit 3 (sampled line) reads low at reset (established, printed pages 122 and 124). The calendar-clock module, not the Number-In-a-Can line, holds the system serial number and Ethernet address per printed page 121; the cited pages do not name the fitted identity part or its contents. The one-wire part's timing and content are on [the DS2502 page](../ds2502/README.md).
 
 

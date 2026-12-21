@@ -2,7 +2,7 @@
 
 The SHub 2 PROM (SAL 1.54, snprom 10.54 build 70399, `shub2snprom.bin`) reads and writes a group of 64-bit words at offsets `0x5003_1000` to `0x5003_1bff` of the node's register space. This page settles what they are. Neighbours: the chip page [devices/shub/shub2.md](../../../devices/shub/shub2.md), the address map [../../../platforms/sn2/address-map.md](../../../platforms/sn2/address-map.md), the SHub 1 equivalents [devices/shub/prom-reset.md](../../../devices/shub/prom-reset.md).
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 
 ## Answer
 

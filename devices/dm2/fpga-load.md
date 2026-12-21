@@ -3,7 +3,7 @@
 Status: **draft, not independently reviewed.** Part of the [DM2 scoping datasheet](README.md),
 which carries the board identity and the rest of the register map. This page is the whole path by which the
 user-space ML module puts eight FPGA configurations onto the board, and what it reads back to decide each
-load worked. Labels follow [AGENTS.md](../../AGENTS.md): **E** software expectation (read from shipped code; established only where a published manual or a measurement is cited), **I** inferred, **U** unknown. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
+load worked. Labels follow [AGENTS.md](../../AGENTS.md): **E** established (read from shipped code; established only where a published manual or a measurement is cited), **I** inferred, **U** unknown. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md).
 Section 9 lists every U with what would settle it. Section 10 lists where this page corrects the scoping
 datasheet.
 

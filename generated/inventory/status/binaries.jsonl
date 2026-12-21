@@ -17,10 +17,10 @@
 {"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":16,"section":"Which release has an IP12 kernel","state":"To do"}
 {"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":17,"section":"Which release has an IP12 kernel","state":"To do"}
 {"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":18,"section":"What it sends and expects","state":"To do"}
-{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":102,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
+{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":102,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":103,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":104,"section":"Graphics probes against IP20","state":"To do"}
-{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-software-expectation","grade":"named-only","row":105,"section":"Vertical-blanking status in VME status bit 0 (software expectation)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established","grade":"named-only","row":105,"section":"Vertical-blanking status in VME status bit 0 (established)","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":109,"section":"Differences by device","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":110,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":113,"section":"Evidence and its limits","state":"To do"}
@@ -771,10 +771,10 @@
 {"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2772,"section":"IOC4","state":"To do"}
 {"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2773,"section":"IOC4","state":"To do"}
 {"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2774,"section":"IOC4","state":"To do"}
-{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2798,"section":"Objects (software expectation, every routine read)","state":"Done"}
-{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2803,"section":"Objects (software expectation, every routine read)","state":"Done"}
-{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2804,"section":"Objects (software expectation, every routine read)","state":"Done"}
-{"doc":"devices/scan/README.md#objects-software-expectation-every-routine-read","grade":"understood","row":2805,"section":"Objects (software expectation, every routine read)","state":"Done"}
+{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"understood","row":2798,"section":"Objects (established, every routine read)","state":"Done"}
+{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"understood","row":2803,"section":"Objects (established, every routine read)","state":"Done"}
+{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"understood","row":2804,"section":"Objects (established, every routine read)","state":"Done"}
+{"doc":"devices/scan/README.md#objects-established-every-routine-read","grade":"understood","row":2805,"section":"Objects (established, every routine read)","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2810,"section":"IP35 build","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2811,"section":"How the tree is filled","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-ksync_metered.a-sema.o.md#readings-ip35usrcpusysgenip35bootksync_meteredasemao","grade":"named-only","row":2825,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ksync_metered.a(sema.o)`","state":"To do"}

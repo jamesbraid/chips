@@ -127,7 +127,7 @@ at the stop was read: it shows what the PROM does with a given CPUID, never what
 
 ## `hinv -v` ending in "Unexpected exception in ARCS mode"
 
-- **It is not 540-specific. Observed.** The same stop happens on a 320 (family 6 model 5) and a 540 (model 7) PROM run: the System
+- **It is not 540-specific. Established.** The same stop happens on a 320 (family 6 model 5) and a 540 (model 7) PROM run: the System
   and Processor lines and the two-line `Features:` list print, then the exception. The stop is a page fault at
   `1.1005@0x110b6b9` with `CR2` = 0 and `EAX` = 0, paging on, reported by `1.1005@0x1109133`.
 - **What it reads. Established (`0x110b538` to `0x110b6f2`, `0x110aeed`).** Nothing from the processor: the node printer reads the

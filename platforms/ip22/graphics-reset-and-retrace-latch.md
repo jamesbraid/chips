@@ -34,7 +34,7 @@ On an Indigo2 the same two drivers pulse `PORT_CONFIG` (byte `0x1fbd901f`, INT2 
 
 ## The retrace latch
 
-The graphics board raises a retrace pulse on GIO interrupt line 2, which the interrupt controller shows as local 1 bit 7 ([vector registration](../../devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation), [slot interrupts](gio-graphics-slots.md#interrupts-established)). Nothing in the shipped software sets the latch: the board does, once per frame (**inferred**, from the handlers only ever clearing it). What software does to acknowledge it:
+The graphics board raises a retrace pulse on GIO interrupt line 2, which the interrupt controller shows as local 1 bit 7 ([vector registration](../../devices/int2/README.md#vector-registration-in-the-ip20-kernel-established), [slot interrupts](gio-graphics-slots.md#interrupts-established)). Nothing in the shipped software sets the latch: the board does, once per frame (**inferred**, from the handlers only ever clearing it). What software does to acknowledge it:
 
 | Machine | Latch control | Sequence in the retrace handler | Where |
 |---|---|---|---|
@@ -46,7 +46,7 @@ The Indigo2 masks come from a per-slot table in the driver's data: `0x08` for th
 
 The Express handler runs the board work first (`Gr2RetraceHandler`, which polls the vertical status bit as described on the INT2 page) and clears the latch last, so a new retrace can raise the line again as soon as the handler returns. **Established** for the order.
 
-What the IOC2 specification says about `0x1fbd984c`: a read-write byte whose bits "can be configured as either an input or output by setting the respective bit of the GC Select register" at `0x1fbd9848`, both of which "should get initialized to 0xFF" (printed pp. 16 and 22), so every bit is a plain output. It assigns no function to any bit. The retrace-latch function of bit 0 therefore rests on the Express driver alone: **software expectation**. The clear-then-set polarity (low clears, high re-arms) is **inferred** from the Indigo2's active-low `PORT_CONFIG` bits, which carry an `_N` suffix in the interrupt-controller header.
+What the IOC2 specification says about `0x1fbd984c`: a read-write byte whose bits "can be configured as either an input or output by setting the respective bit of the GC Select register" at `0x1fbd9848`, both of which "should get initialized to 0xFF" (printed pp. 16 and 22), so every bit is a plain output. It assigns no function to any bit. The retrace-latch function of bit 0 therefore rests on the Express driver alone: **established**. The clear-then-set polarity (low clears, high re-arms) is **inferred** from the Indigo2's active-low `PORT_CONFIG` bits, which carry an `_N` suffix in the interrupt-controller header.
 
 The PROM clears the latch once before it probes a board, with the same pairs (`0xbfc1a7d8` to `0xbfc1a808` for the Indy general-control bit; `0xbfc1a810` to `0xbfc1a83c` for `PORT_CONFIG` bits 3 and 4 together, on a board whose system-ID bits 7:5 are not 001, the discrete interrupt controller). The branch test is `0xbfc0b738`: nonzero when those bits are 001. A Full House board with bits 7:5 equal to 001 takes neither branch. **Established** for the code; which retail boards read 001 is unknown here.
 

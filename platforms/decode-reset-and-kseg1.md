@@ -12,7 +12,7 @@ Questions answered, for the Origin 2000/Onyx2 node controller (Hub, IP27) and th
    PROM or IRIX use ckseg1 for anything besides the reset fetch and early PROM code?
 5. What node number does a Bedrock hold out of reset, and what is the first PROM access to the node-number field?
 
-Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Companion pages: [IP27 node numbering](../software/firmware/ip27/prom-node-numbering.md),
+Labels follow [AGENTS.md](../AGENTS.md): established, inferred, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Companion pages: [IP27 node numbering](../software/firmware/ip27/prom-node-numbering.md),
 [IP35 reset window](../questions/ip35-reset-window.md), [IP35 boot flash](../software/firmware/ip35/boot-flash.md),
 [write timing](../devices/hub/config-write-timing.md) and
 [run-time decode changes](../devices/hub/runtime-address-decode-changes.md). Register pages:

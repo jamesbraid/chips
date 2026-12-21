@@ -10,7 +10,7 @@ One external serial port of the MACE chip, a 16550-compatible UART. Offsets are 
 Unit `mace_uart`, macro prefix `MACE_UART`.
 Default source: TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

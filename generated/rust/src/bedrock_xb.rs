@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_xb/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 437bce05004ebd8ae566162f77f4ef3043b535cf6ca10b5b4bac12e6e7e20c5f
+// input sha256 4ea6fbed89041f7c532914b3e207bbe8931953970b9bd0e77ad094414e7d897c
 // Bedrock internal crossbar (XB) registers outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -558,7 +558,7 @@ pub mod xb_mp1_error {
 pub mod xb_mmq_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x700050;
-    pub mod tail_timeout { // bits 13:12, software expectation
+    pub mod tail_timeout { // bits 13:12, established
         pub const SHIFT: u32 = 12;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -568,7 +568,7 @@ pub mod xb_mmq_error {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod underflow { // bits 9:8, software expectation
+    pub mod underflow { // bits 9:8, established
         pub const SHIFT: u32 = 8;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -578,7 +578,7 @@ pub mod xb_mmq_error {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod overflow { // bits 5:4, software expectation
+    pub mod overflow { // bits 5:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -643,7 +643,7 @@ pub mod xb_noq_error {
 pub mod xb_niq_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x700068;
-    pub mod deadlock_timeout { // bits 5:4, software expectation
+    pub mod deadlock_timeout { // bits 5:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -653,7 +653,7 @@ pub mod xb_niq_error {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod overflow { // bits 1:0, software expectation
+    pub mod overflow { // bits 1:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -668,7 +668,7 @@ pub mod xb_niq_error {
 pub mod xb_ioq_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x700070;
-    pub mod tail_timeout { // bits 13:12, software expectation
+    pub mod tail_timeout { // bits 13:12, established
         pub const SHIFT: u32 = 12;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -678,7 +678,7 @@ pub mod xb_ioq_error {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod underflow { // bits 9:8, software expectation
+    pub mod underflow { // bits 9:8, established
         pub const SHIFT: u32 = 8;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -688,7 +688,7 @@ pub mod xb_ioq_error {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod overflow { // bits 5:4, software expectation
+    pub mod overflow { // bits 5:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -698,7 +698,7 @@ pub mod xb_ioq_error {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod invalid_xsel { // bits 1:0, software expectation
+    pub mod invalid_xsel { // bits 1:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -713,7 +713,7 @@ pub mod xb_ioq_error {
 pub mod xb_iiq_error {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x700078;
-    pub mod deadlock_timeout { // bits 5:4, software expectation
+    pub mod deadlock_timeout { // bits 5:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
@@ -723,7 +723,7 @@ pub mod xb_iiq_error {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod overflow { // bits 1:0, software expectation
+    pub mod overflow { // bits 1:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {

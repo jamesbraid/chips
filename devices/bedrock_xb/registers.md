@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_xb/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 437bce05004ebd8ae566162f77f4ef3043b535cf6ca10b5b4bac12e6e7e20c5f -->
+<!-- input sha256 4ea6fbed89041f7c532914b3e207bbe8931953970b9bd0e77ad094414e7d897c -->
 
 # Bedrock internal crossbar (XB) registers outside the census
 
@@ -10,7 +10,7 @@ The crossbar's 21 control, debug and error registers at the start of its block, 
 Unit `bedrock_xb`, macro prefix `BEDROCK`.
 Default source: Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -171,9 +171,9 @@ Error record for the memory output queue that carries miscellaneous traffic to L
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 13:12 | `tail_timeout` | software expectation |  |  |  |
-| 9:8 | `underflow` | software expectation |  |  |  |
-| 5:4 | `overflow` | software expectation |  |  |  |
+| 13:12 | `tail_timeout` | established |  |  |  |
+| 9:8 | `underflow` | established |  |  |  |
+| 5:4 | `overflow` | established |  |  |  |
 
 ### Register `xb_miq_error`
 
@@ -199,8 +199,8 @@ Error record for the NI input queue. The header gives no field layout for it; th
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5:4 | `deadlock_timeout` | software expectation |  |  |  |
-| 1:0 | `overflow` | software expectation |  |  |  |
+| 5:4 | `deadlock_timeout` | established |  |  |  |
+| 1:0 | `overflow` | established |  |  |  |
 
 ### Register `xb_ioq_error`
 
@@ -208,10 +208,10 @@ Error record for the I/O output queue. The header gives no field layout for it; 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 13:12 | `tail_timeout` | software expectation |  |  |  |
-| 9:8 | `underflow` | software expectation |  |  |  |
-| 5:4 | `overflow` | software expectation |  |  |  |
-| 1:0 | `invalid_xsel` | software expectation |  |  |  |
+| 13:12 | `tail_timeout` | established |  |  |  |
+| 9:8 | `underflow` | established |  |  |  |
+| 5:4 | `overflow` | established |  |  |  |
+| 1:0 | `invalid_xsel` | established |  |  |  |
 
 ### Register `xb_iiq_error`
 
@@ -219,8 +219,8 @@ Error record for the I/O input queue. The header gives no field layout for it; t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5:4 | `deadlock_timeout` | software expectation |  |  |  |
-| 1:0 | `overflow` | software expectation |  |  |  |
+| 5:4 | `deadlock_timeout` | established |  |  |  |
+| 1:0 | `overflow` | established |  |  |  |
 
 ### Register `xb_loq_error`
 

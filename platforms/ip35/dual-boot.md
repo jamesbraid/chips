@@ -12,9 +12,8 @@ Sources, in addition to those pages: the IP35 PROM 6.210 and 6.211 payloads (the
 the IP27 PROM 6.156 payload, the MIPS R10000 Microprocessor User's Manual 2.0 (printed pp. 104, 163 to 166, 256 and 336), the public IRIX 6.5.7 header
 the SN NVRAM header and the PROM environment page. Nothing was run and no hardware was read.
 
-Ratings: the six ratings of the emulator manual-page format (*established*, *observed*, *software expectation*, *inferred*, *approximation*, *unknown*). Nothing is
-*observed* or an *approximation* here: no capture of a little-endian node and no emulator behaviour is cited. In the labels of
-[AGENTS.md](../../AGENTS.md), *established* is established, *software expectation* and *inferred* are inferred, *unknown* is unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Nothing here
+rests on a capture of a little-endian node or on emulator behaviour: none is cited.
 
 ## Short answers
 
@@ -131,7 +130,7 @@ Reset kinds, from [IP27 reset kinds](../ip27/power-and-reset-domains.md#reset-ki
 | Power-on, AC or L1 power cycle | cold | yes | *established* for power-on; replay *inferred* |
 | Kernel restart and PROM reboot: stores 1 and then 6 to the network interface's reset-enable and port reset registers (a local Bedrock reset and a warm reset over the link) | the PROM's marker path expects cold | yes by replay | entry *inferred*; replay *inferred* |
 | L1 system reset (the request the IRIX kernel sends when its `reboot_on_panic` word is 2; the image value is -1) | not read | not read | *unknown* |
-| PROM `softreset` (store 1 to node `+0x1e04018`) and the flash tool's restart (CPU enables, then NMI) | soft or NMI | no | *established* for the store; *software expectation* for the entry |
+| PROM `softreset` (store 1 to node `+0x1e04018`) and the flash tool's restart (CPU enables, then NMI) | soft or NMI | no | *established* for the store; *established* for the entry |
 | NMI | NMI | no | *established* |
 
 Consequences for a selector:

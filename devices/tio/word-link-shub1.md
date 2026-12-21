@@ -4,7 +4,7 @@ Question. The Prism's SAL 5.04 PROM writes `0x030006f0ff0f057e` and `0x7e7e7e7e7
 the route, what does the PROM do on a reply and on silence, and what does the PROM-version request `0x100b` over it ask?
 
 **Image and method.** `shub1snprom.bin` of snprom 10.54 (SAL 5.04, sha256 `51ccf9ad...34617`, flat at `0xffa00000`). Ghidra (IA-64 module, `--sn2-prom --sal-runtime`) for the control flow, `ia64-linux-gnu-objdump`
-for every address and constant quoted. Nothing was run and no hardware was read. The SHub 2 image's copy of this layout was not re-read. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Companion pages: [what the PROM does to a TIO](prom-access-shub1.md), [the L1 request list](../../software/firmware/snprom/l1-requests.md).
+for every address and constant quoted. Nothing was run and no hardware was read. The SHub 2 image's copy of this layout was not re-read. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Companion pages: [what the PROM does to a TIO](prom-access-shub1.md), [the L1 request list](../../software/firmware/snprom/l1-requests.md).
 
 **Not re-derived in this repository.** The SHub 1 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin` (sha256 above), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xffa00000` and compare the cited addresses.
 
@@ -116,7 +116,7 @@ The eight identical stores of each word in the third emulator run are one reques
   up to the port's write routine; sysco, "The general request set of the ColdFire 2 MB L1"). So a TIO behind an ARM controller leaves the PROM waiting 3 s and running the die routine for the TIO, which it survives; behind a
   ColdFire controller it is answered and no die routine runs (inferred for both: no log names the controller).
 - **What a model should do.** Pick the controller it claims. Silence mimics the ARM program and needs the SHub-form offsets of the TIO page's section 8 for the die routine's accesses at the TIO's NASID. Status 0 with no
-  arguments is the real reply of the ColdFire image; for an ARM controller it would be an approximation and should say so.
+  arguments is the real reply of the ColdFire image; for an ARM controller it would be inferred and should say so.
 
 ## Unknowns and what would settle each
 

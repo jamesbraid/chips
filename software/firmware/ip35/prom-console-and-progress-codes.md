@@ -10,7 +10,7 @@ Method. Disassembly of the unpacked IP35 PROM segment (SGI Version 6.210, load 0
 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`; addresses below are image addresses), compared with the
 progress-code names and values that the IRIX 6.5 source for the Origin 2000 PROM (the ancestor of this PROM) uses; read from IRIX
 source, the progress-code list, the network-UART routines and the pod console selection routine, and written here in our own words.
-Every code below was found by reading the store, not by assuming the ancestor's value. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Companion pages:
+Every code below was found by reading the store, not by assuming the ancestor's value. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Companion pages:
 [the delay loop and the L1 link](prom-l1-link-and-delay-loop.md), [boot waits and the reply parser](prom-boot-waits-and-reply-parser.md),
 [reset barrier](ip35-prom-reset-barrier.md), [multiprocessor start](prom-multiprocessor-start.md).
 

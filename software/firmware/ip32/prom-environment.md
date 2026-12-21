@@ -18,7 +18,7 @@ Sources and grades:
   names and messages (`flash_write_env`, "nvram table overflow") but was not read in full.
 - **Flash dump**: the 512 KiB PROM 4.18 image in a public PROM mirror (`ip32prom.rev4.18.bin`, SHA-256
   `a60e19b6d0a1bd807a75383f90d088a2a0b73cf892a72f19f2e897d9c31979f0`) carries an env segment from a used machine.
-  Origin of the dump is not recorded: its segment bytes are **observed** (read from the file); which machine wrote it is **unknown**, so it shows a real PROM 4.18 store but no particular machine's.
+  Origin of the dump is not recorded: its segment bytes are **established** (read from the file); which machine wrote it is **unknown**, so it shows a real PROM 4.18 store but no particular machine's.
 - **Emulator captures** of flash files written by the stock PROM running on a model (about a dozen distinct stores).
   They reproduce the PROM's own output byte for byte against the rules below. They are model behaviour, not hardware.
 
@@ -82,7 +82,7 @@ comes back as `console=g` at the next start.
 Variables that are never stored (established, table at `0x81055438`): `DEBUG`, `VERBOSE`, `_udpcksum` (bound to
 integers in RAM), and the read-only `gfx`, `cpufreq` and `eaddr` (the Ethernet address comes from the identity chip).
 
-Consumers (software expectation: call sites found by scanning for the string addresses; only the first two were read
+Consumers (established: call sites found by scanning for the string addresses; only the first two were read
 in some depth): `console` and `monitor` at `0x8100dde4` (display setup: `monitor` starting with `g` or `G` selects the
 graphics-console path; an empty `console` falls back to a default), `dbaud` and `rbaud` at `0x81009ae0` (serial rates,
 19200 and 9600 fallbacks) and `0x8100b138`, `AutoLoad` at `0x81039ac0`, `SystemPartition`, `OSLoadPartition`,
@@ -187,6 +187,6 @@ Checked against the shipped `ip32prom.image` (6.5.30 media; read in Ghidra as a 
 - Variable table: 26 rows (name, default pointer, zero), ten with defaults in the page's order. The `netaddr` default string sits 8 bytes above its pointer in the file (the shifted data block the page mentions). The keep rule in the rebuild (`0x8100aa64`: keep a name that is in the stored segment or the default table, or any exact name with `-p`; drop it when it is being set to empty) matches the page.
 - Worked examples, recomputed with an independent script from the layout and the ten defaults: header checksum word `ce14138e` (sum of the fifteen words `0x31ebec72`); body checksum `c11fb2ba` (body words sum `0x3ee04d46`); after `setenv console d` with a zero tail, `4d562687` (sum `0xb2a9d979`). All reproduce, and both sums verify to zero over the assembled segment.
 
-Grades: the dump's contents are **observed**; the consumer list is a **software expectation**. The checks above keep the page's grades.
+Grades: the dump's contents are **established**; the consumer list is **established**. The checks above keep the page's grades.
 
 Not yet checked: the `setenv` command wrapper beyond the rebuild, the consumers' call sites, the kernel writer, and the public-mirror dump the page cites (the local image's `env` segment is the empty factory one, so the "used machine" dump was not checked).

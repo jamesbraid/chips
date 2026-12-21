@@ -2,7 +2,7 @@
 <!-- generated from devices/bedrock_xb/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 437bce05004ebd8ae566162f77f4ef3043b535cf6ca10b5b4bac12e6e7e20c5f -->
+<!-- input sha256 4ea6fbed89041f7c532914b3e207bbe8931953970b9bd0e77ad094414e7d897c -->
 <genxml unit="bedrock_xb" prefix="BEDROCK" title="Bedrock internal crossbar (XB) registers outside the census" from="Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS">
   <doc>The crossbar's 21 control, debug and error registers at the start of its block, the 14 error-clear registers and the first-error register. The census has only the block's row in the dump table. Names, offsets and field layouts come from the public Linux header; that header states no access direction, reset value or side effect, so every layout item is inferred. Reset values come from the shipped PROM register table (graded established in the retools sense; the hardware reset is unknown). Access is recorded as rw for the control and error registers, r for the first-error register and w for the clear registers: the first two are assumed from the header's wording, the first-error register is what the header says (not writable). Clear registers take the field layout of the register they clear. Bit positions are the little-endian layout the header gives first.</doc>
   <enum name="first_error_source">
@@ -95,9 +95,9 @@
   </struct>
   <struct name="XB_MMQ_ERROR" size="8" grade="inferred" from="Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS" register="yes" offset="0x700050" access="rw" reset="0x0">
     <doc>Error record for the memory output queue that carries miscellaneous traffic to LB, NI and II. The header gives no field layout for it; the PROM register table gives it the field list of xb_mp0_error.</doc>
-    <field name="tail_timeout" start="12" size="2" type="uint" grade="software expectation"/>
-    <field name="underflow" start="8" size="2" type="uint" grade="software expectation"/>
-    <field name="overflow" start="4" size="2" type="uint" grade="software expectation"/>
+    <field name="tail_timeout" start="12" size="2" type="uint" grade="established"/>
+    <field name="underflow" start="8" size="2" type="uint" grade="established"/>
+    <field name="overflow" start="4" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="XB_MIQ_ERROR" size="8" grade="inferred" from="Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS" register="yes" offset="0x700058" access="rw" reset="0x0">
     <doc>Error record for the memory input queue. The header says further errors of this queue are logged in the memory unit's input error registers.</doc>
@@ -111,20 +111,20 @@
   </struct>
   <struct name="XB_NIQ_ERROR" size="8" grade="inferred" from="Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS" register="yes" offset="0x700068" access="rw" reset="0x0">
     <doc>Error record for the NI input queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_piq0_error.</doc>
-    <field name="deadlock_timeout" start="4" size="2" type="uint" grade="software expectation"/>
-    <field name="overflow" start="0" size="2" type="uint" grade="software expectation"/>
+    <field name="deadlock_timeout" start="4" size="2" type="uint" grade="established"/>
+    <field name="overflow" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="XB_IOQ_ERROR" size="8" grade="inferred" from="Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS" register="yes" offset="0x700070" access="rw" reset="0x0">
     <doc>Error record for the I/O output queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_poq0_error.</doc>
-    <field name="tail_timeout" start="12" size="2" type="uint" grade="software expectation"/>
-    <field name="underflow" start="8" size="2" type="uint" grade="software expectation"/>
-    <field name="overflow" start="4" size="2" type="uint" grade="software expectation"/>
-    <field name="invalid_xsel" start="0" size="2" type="uint" grade="software expectation"/>
+    <field name="tail_timeout" start="12" size="2" type="uint" grade="established"/>
+    <field name="underflow" start="8" size="2" type="uint" grade="established"/>
+    <field name="overflow" start="4" size="2" type="uint" grade="established"/>
+    <field name="invalid_xsel" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="XB_IIQ_ERROR" size="8" grade="inferred" from="Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS" register="yes" offset="0x700078" access="rw" reset="0x0">
     <doc>Error record for the I/O input queue. The header gives no field layout for it; the PROM register table gives it the field list of xb_piq0_error.</doc>
-    <field name="deadlock_timeout" start="4" size="2" type="uint" grade="software expectation"/>
-    <field name="overflow" start="0" size="2" type="uint" grade="software expectation"/>
+    <field name="deadlock_timeout" start="4" size="2" type="uint" grade="established"/>
+    <field name="overflow" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="XB_LOQ_ERROR" size="8" grade="inferred" from="Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS" register="yes" offset="0x700080" access="rw" reset="0x0">
     <doc>Error record for the LB output queue.</doc>

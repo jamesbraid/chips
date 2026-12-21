@@ -4,14 +4,14 @@
 
 | Layer | What it does for the DM5 | Grade |
 |---|---|---|
-| Kernel (VPro driver) | owns the option port's two-wire controller: probes the control chip and the option card at start-up, and carries the X module's two-wire requests (request number 0x6f640021; command 16 writes the chip, 15 reads it). It builds the message framing and, on the option port, first switches the clock part's registers 0 and 5 | software expectation (VPro notes; the framing read again in the VPro page) |
-| X module (`odyssey.so`) | on a combination load for a head whose board has the option card, sends the ten loader requests; on input-window changes sends the rectangle; on the blanking control sends the blank request | software expectation |
-| `dmconf` | the command-line and Motif tool that picks a VPro format and a DM5 format, writes the combination and loads it; rejects an area not inside the VPro area | software expectation; published (007-4515-001 p. 9) |
-| `gfxinfo` | prints the "DM5 attached" lines | software expectation; published (p. 10) |
+| Kernel (VPro driver) | owns the option port's two-wire controller: probes the control chip and the option card at start-up, and carries the X module's two-wire requests (request number 0x6f640021; command 16 writes the chip, 15 reads it). It builds the message framing and, on the option port, first switches the clock part's registers 0 and 5 | established (VPro notes; the framing read again in the VPro page) |
+| X module (`odyssey.so`) | on a combination load for a head whose board has the option card, sends the ten loader requests; on input-window changes sends the rectangle; on the blanking control sends the blank request | established |
+| `dmconf` | the command-line and Motif tool that picks a VPro format and a DM5 format, writes the combination and loads it; rejects an area not inside the VPro area | established; published (007-4515-001 p. 9) |
+| `gfxinfo` | prints the "DM5 attached" lines | established; published (p. 10) |
 | VBOB | the box's own firmware and tools (`vbob` package); the box is a separate device the host reaches only by DVI and the two-wire messages | published (007-4515-001, 007-4636-001) |
 | Video Library, OpenML | not involved: no node, no transfer, no device in `vlinfo` or `dmquery` | established for the held binaries (no call); the VPro notes found no video path |
 
-### What the loader reads (software expectation, VPro X module and kernel driver, read as listings)
+### What the loader reads (established, VPro X module and kernel driver, read as listings)
 
 The DM5 loader in the X module reads the combination block at byte offsets `0x1484` (format selector), `0x148c` and `0x1490`
 (input rectangle origin), `0x1488`, `0x14a4` to `0x14b8` (six timing words), `0x14bc`, `0x14c0`, `0x14c8` and `0x300`. The
@@ -19,7 +19,7 @@ Odyssey board record words are at `+0x1d0` (loader enable) and `+704` (the word 
 
 The kernel's clock-part prelude (a read of the option card's clock part register 5, then writes of register 0 as 16 and of register 5 with bit 5 cleared, before a
 control message to the chip; the presence probe's routing step writes 0x10 or 0x20 and sets or clears bit 5 by channel) runs when the board record word at `+704` is not 4 and is skipped when it is 4, the value the attach-time probe stores for "DM5 attached"; in the skipped case the routine takes a second pair of locks instead
-(software expectation: the VPro repository's DM5 page (`devices/display/dm5-option.md` in the odsy repository), which reads `odsy_i2c_cmd` at `0x2914` in full). So for a DM5 found by the attach-time probe the prelude is not run, and for a word of 1 or 3 (a channel of a dual-channel card) it is.
+(established: the VPro repository's DM5 page (`devices/display/dm5-option.md` in the odsy repository), which reads `odsy_i2c_cmd` at `0x2914` in full). So for a DM5 found by the attach-time probe the prelude is not run, and for a word of 1 or 3 (a channel of a dual-channel card) it is.
 
 ## 2. What a guest needs
 

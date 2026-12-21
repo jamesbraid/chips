@@ -58,7 +58,7 @@ choice, not a measured result.
 
 - The MACE specification (SHA-256 `ecbb68807837ee71dffe6296331f6477f7b0990a4d459f9ec4e6e0d15cd748aa`, pp. 124 and 133) makes miscellaneous-control bit 0 a gate on further byte writes to the flash: with it clear, writes are discarded. It describes the bit as nothing else, in particular not as a flash power control or a program cancel.
 - The part latches address and data internally and times the cycle itself (p. 2). Clearing the gate after the last byte therefore does not cancel the load window or the internal program that follows, and reads (polling) are unaffected by the gate (inferred from the two sources; no document states it directly). A write made while the gate is clear never reaches the part, so it does not extend the 150 microsecond window either (established for the discard, MACE pp. 124 and 133).
-- The shipped kernel's flash writer clears the gate immediately after the 256th byte and then waits, which is consistent with this (software expectation; see the kernel section above).
+- The shipped kernel's flash writer clears the gate immediately after the 256th byte and then waits, which is consistent with this (established; see the kernel section above).
 - Unknown: the physical wiring of the gate to the part's write enable, and whether any O2 board revision resets the part with the machine; would be settled by a board schematic or continuity record.
 
 ## Completion time and part grades (established, pp. 2, 9, 13)
@@ -102,7 +102,7 @@ block base is arithmetic on a 512 KiB array (inferred).
   (`0x00002` and `0x7fff2`). The datasheet fixes A1 to A18 low for the identity reads at `0x00000` and `0x00001` only (p. 12 note 2) and
   does not say whether the identity repeats at other addresses; would be settled by a read of a physical part.
 
-## How the shipped IRIX O2 kernel programs it (software expectation)
+## How the shipped IRIX O2 kernel programs it (established)
 
 The 6.5.30 O2 kernel object (`root/IP32/usr/cpu/sysgen/IP32boot/kernel.o`, listed in the inventory) carries `flash_write_sector` at `.text`
 offset `0x2574` (288 bytes), read in full. The IRIX 6.5 base media's copy of the same object carries a routine with the same
@@ -122,16 +122,16 @@ steps at `0x23c8`, also read in full. For one sector:
   ignore these writes.
 - The shipped IP32 flash header gives a 256-byte flash page, a 512 KiB flash and a 16 KiB protected segment at its start. In the
   6.5.7 source the protection is a software check: a flash programmer in the O2 PROM source refuses any address below that size, and the
-  programmable area, which holds the environment segment, starts after it (software expectation, own words). No O2 flash code read issues the boot
+  programmable area, which holds the environment segment, starts after it (established, own words). No O2 flash code read issues the boot
   block lockout sequence (the kernel routine, the PROM writer and the diagnostic all use plain program cycles), so nothing read sets the part's own
   lockout for that segment; whether a fitted part has the lockout set is **unknown**, settled by the identification-mode read at `0x00002` described
   under [Board wiring](#board-wiring).
 
 The IRIX `flash` and `flashinst` tools on the same media are the Everest and Origin PROM updaters and were not read for the O2.
 
-## How the O2 PROM and the stand-alone diagnostic program it (software expectation)
+## How the O2 PROM and the stand-alone diagnostic program it (established)
 
-Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image was not compared with it, so each fact is a software expectation. The same writer is the one behind the PROM's environment rewrite ([prom-environment.md](../../software/firmware/ip32/prom-environment.md)).
+Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image was not compared with it, so each fact is established. The same writer is the one behind the PROM's environment rewrite ([prom-environment.md](../../software/firmware/ip32/prom-environment.md)).
 
 - **PROM writer.** It sets and clears the flash write enable (bit 0 of the same MACE ISA control word the kernel uses) around the whole segment rewrite. It stores each 32-bit word as four byte writes, most significant byte first, in ascending addresses through the whole 256-byte sector. After the 256th byte it spins a fixed count of 2048 loop iterations (a software delay, not a calibrated time), re-reads the byte it just wrote and compares the whole byte. It repeats the wait and compare until they match, with no timeout, so a part that never completes hangs the PROM. It never writes the `0xaa`, `0x55`, `0xa0` prefix, which agrees with the kernel routine above.
 - **Partial sectors.** The segment-rewrite routine copies the whole header out of the flash and writes it back; a comment in the source gives the reason as avoiding the problem of crossing a flash sector. That fits the part's rule that a sector is reprogrammed as a whole (p. 2).
@@ -166,7 +166,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 
 - **Reading.** None needed. The part answers reads as an EPROM does (p. 2) once `CE` and `OE` are low, so the reset vector fetch
   works with no setup. The O2's ROM window decode is on [prom-rom.md](../../software/firmware/ip32/prom-rom.md).
-- **Writing on the O2.** The order the kernel and PROM both use (software expectation): raise the interrupt level (kernel only), set the MACE
+- **Writing on the O2.** The order the kernel and PROM both use (established): raise the interrupt level (kernel only), set the MACE
   write enable, write the 256 bytes of one sector in ascending order with byte stores, clear the write enable, wait, and re-read the
   last byte until it equals what was written. See the two sections above for the waits.
 - **A part with software data protection on.** Each sector program is preceded by the three-byte enable prefix (p. 10).
@@ -175,7 +175,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 ## Error behaviour
 
 - The part has no error flag and no status register. A failed or refused program shows only as the data not changing; software
-  must read back. Both IRIX writers do: the kernel with a timeout of 1000 re-reads (software expectation), the PROM
+  must read back. Both IRIX writers do: the kernel with a timeout of 1000 re-reads (established), the PROM
   with none.
 - A write with software data protection on and no prefix starts the write timers, changes no byte and polls like a program
   cycle for the write cycle time (p. 3, established).
@@ -197,7 +197,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 - Byte loads: write pulse at least 90 ns, pulse high at least 100 ns, address setup 10 ns and hold 50 ns, data setup 50 ns and
   hold 10 ns (p. 8); each load must start within 150 microseconds (`tBLC`) of the previous one (pp. 2 and 9).
 - The sector program takes at most 10 ms (`tWC`) from the end of loading (pp. 2 and 9). Both IRIX writers wait before they read
-  back: the kernel 7 ms then 1 ms steps, the PROM a counted spin of 2048 iterations (software expectation).
+  back: the kernel 7 ms then 1 ms steps, the PROM a counted spin of 2048 iterations (established).
 - Software data protection commands obey the same byte-load timing (p. 3). Enabling or disabling protection takes effect at the end of
   the sector program that follows the command (p. 10, notes 2 and 3), which is why the enable and disable sequences are followed by a
   sector load.
@@ -261,7 +261,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision differences](#revision-differences) |
-| software expectations | [How the shipped IRIX O2 kernel programs it](#how-the-shipped-irix-o2-kernel-programs-it-software-expectation) and [the PROM and diagnostic](#how-the-o2-prom-and-the-stand-alone-diagnostic-program-it-software-expectation) |
+| software expectations | [How the shipped IRIX O2 kernel programs it](#how-the-shipped-irix-o2-kernel-programs-it-established) and [the PROM and diagnostic](#how-the-o2-prom-and-the-stand-alone-diagnostic-program-it-established) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 

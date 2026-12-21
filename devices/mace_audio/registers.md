@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_audio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3c062600e8dee40a6740b06ad3566660708cb960e67ff119266c584e8957b346 -->
+<!-- input sha256 8b7e87ebe8e4104aca979fefa3a3889bb09f515dc9d139edb7cb50597c0dc5bb -->
 
 # O2 MACE audio interface: codec command, stereo DMA ring control and pointers
 
@@ -10,7 +10,7 @@ MACE audio block: the codec reset, presence and command registers, and the three
 Unit `mace_audio`, macro prefix `MACE_AUDIO`.
 Default source: published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -31,8 +31,8 @@ Codec reset and presence, the mirrored ring pointers of the three engines (the c
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 24 | `volume_edge_24` | established |  | census: 12 sites, 7 routines | Latched on a rising edge of the second external volume push button (the IRIX volume timer treats this bit as volume up; software expectation). Clear by writing zero (established); writing one keeps the latch (inferred). |
-| 23 | `volume_edge_23` | established |  | census: 12 sites, 7 routines | Latched on a rising edge of an external volume push button (the IRIX volume timer treats this bit as volume down; software expectation). Clear by writing zero to the bit (established, table 27); that writing one keeps the latch is inferred from the bit being read/write. The two latches are ORed into one level-sensitive interrupt cause. The table does not name the button. |
+| 24 | `volume_edge_24` | established |  | census: 12 sites, 7 routines | Latched on a rising edge of the second external volume push button (the IRIX volume timer treats this bit as volume up; established). Clear by writing zero (established); writing one keeps the latch (inferred). |
+| 23 | `volume_edge_23` | established |  | census: 12 sites, 7 routines | Latched on a rising edge of an external volume push button (the IRIX volume timer treats this bit as volume down; established). Clear by writing zero to the bit (established, table 27); that writing one keeps the latch is inferred from the bit being read/write. The two latches are ORed into one level-sensitive interrupt cause. The table does not name the button. |
 | 22:16 | `playback2_read_alias` | established |  | census: 12 sites, 7 routines | Read-only alias of the playback 2 read pointer. |
 | 15:9 | `playback1_read_alias` | established |  | census: 12 sites, 7 routines | Read-only alias of the playback 1 read pointer. |
 | 8:2 | `capture_write_alias` | established |  | census: 12 sites, 7 routines | Read-only alias of the capture channel write pointer, in 32-byte blocks. |

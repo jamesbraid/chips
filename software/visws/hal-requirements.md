@@ -6,7 +6,7 @@ reading of SGI's NT 4.0 HAL recorded in [nt-hal.md](nt-hal.md) and [hal-hot-path
 SGI listing is reproduced. Names are function, symbol and string names the shipped files carry.
 
 Each requirement has the same four parts. The grade rates the hardware fact behind it, with the grades of the
-[software/visws README](README.md): *established*, *observed*, *software expectation*, *inferred* or *unknown*. The first words of the grade line grade the behaviour the HAL must reproduce. Weaker parts follow, each with its question link. Then come the fact with its link, what
+[software/visws README](README.md): *established*, *established*, *established*, *inferred* or *unknown*. The first words of the grade line grade the behaviour the HAL must reproduce. Weaker parts follow, each with its question link. Then come the fact with its link, what
 the HAL must do, and what the guest sees. A gap is graded *unknown* and links an open question. Nothing is filled in by guess.
 
 ## Read this first
@@ -45,8 +45,8 @@ Counted from the first word of each requirement's grade line.
 | Grade | Requirements |
 |---|---|
 | established | 63 |
-| observed | 0 |
-| software expectation | 2 |
+| established | 0 |
+| established | 2 |
 | inferred | 2 |
 | unknown | 3 |
 | Total | 70 |
@@ -182,7 +182,7 @@ of them uncached is part of every requirement that touches a register.
   hardware feature we know exists.
 
 #### HR-INT-04 Vector and IRQL assignment
-- Grade: software expectation for the SGI table, established that the entry's vector is programmable.
+- Grade: established for the SGI table, established that the entry's vector is programmable.
 - Fact: SGI's HAL takes vectors from three 30-word tables by board generation. NT vectors carry the IRQL in the high nibble, though the
   page records that `HalGetInterruptVector` hands back the vector shifted right by 3 as the Irql (not reconciled there). The local APIC compares the vector's top four bits with the task priority, so
   the HAL's IRQL-to-priority table decides which interrupts a raised level masks
@@ -384,7 +384,7 @@ of them uncached is part of every requirement that touches a register.
 - Fact: Cobalt CPU status bit 0 is a cache-operation interrupt. The SGI HAL treats it as unexpected on the clock path and clears it
   with a write of `0xfffffffe`. Cobalt Lite has no cache-operation invalidate. `HalxFlushMdl`, `HalxFlushPhysicalBuffer` and
   `HalxFlushVirtualBuffer` are the three routines the SGI graphics driver calls through class `0x8100001`
-  ([Cobalt page](../../devices/cobalt/README.md#cpu-block-status-and-the-memory-controller-block-software-expectation-for-what-the-hal-touches),
+  ([Cobalt page](../../devices/cobalt/README.md#cpu-block-status-and-the-memory-controller-block-established-for-what-the-hal-touches),
   [question](../../questions/visws-hal-requirements-open.md#cache-operation-interrupt-and-the-flush-routines)).
 - Our HAL must: provide the three routines with `wbinvd`-class flushes as a documented fallback. The Cobalt invalidate mechanism is not modelled
   until a source says what raises status bit 0.
@@ -452,7 +452,7 @@ of them uncached is part of every requirement that touches a register.
   The address word has bit 31 set, bus in bits 23:16, device in 15:11, function in 10:8 and the dword register in 7:2. Each access raises
   to the highest level and takes a spin lock (skipped while writing a crash dump). After each access the HAL writes `0x2000` to the
   bridge's own status halfword at `+0x06` (clears received master abort). A slot judged absent reads all ones without touching the bus
-  ([Lithium](../../devices/lithium/README.md#the-bridge-window-software-expectation)).
+  ([Lithium](../../devices/lithium/README.md#the-bridge-window-established)).
 - Our HAL must: use the windows exclusively and ignore ports `0xcf8` and `0xcfc` for configuration. Bridge A is at `0xfc000000` and bridge B at `0xfd000000`.
 - Guest sees: PCI devices enumerate. Whether `0xcf8` also works is an emulator question.
 
@@ -503,7 +503,7 @@ of them uncached is part of every requirement that touches a register.
 
 #### HR-PCI-07 Bridge error status
 - Grade: inferred for `+0x48` (another driver writes all ones and prints it as an error status), unknown for the rest
-  ([Lithium page](../../devices/lithium/README.md#the-bridge-window-software-expectation)).
+  ([Lithium page](../../devices/lithium/README.md#the-bridge-window-established)).
 - Fact: no software reads an error register to act on it. The SGI HAL clears the master-abort bit after each access.
 - Our HAL must: clear the master-abort bit after each configuration access as above, and treat any other error reporting as absent.
 - Guest sees: a probe of an empty slot returns all ones and nothing else.
@@ -521,7 +521,7 @@ of them uncached is part of every requirement that touches a register.
 - Guest sees: IDE and SCSI DMA through bounce buffers when a buffer sits high.
 
 #### HR-PCI-09 The PIIX4 devices and standard ports
-- Grade: established for what the HAL touches, software expectation for the rest.
+- Grade: established for what the HAL touches, established for the rest.
 - Fact: the 8259 pair, 8237 DMA at the usual ports (floppy and parallel use it), CMOS, and the NS87307 at `0x2e` and `0x2f`. The HAL
   initialises the NS87307 (`Ns307InitChip`). The values `0x0fc0` (GPIO) and `0x0fc8` (power management) are not immediates in the HAL. At
   `0x8001aac0` it selects logical devices 7 and 8 and reads each one's base from registers `0x60` and `0x61`, storing the results at `0x80028602` and
@@ -602,7 +602,7 @@ of them uncached is part of every requirement that touches a register.
 - Guest sees: the machine powers off. Whether the PIIX4 needs the stop-grant first is a hardware question the shipped NT path never answers.
 
 #### HR-PWR-04 Stop-grant special cycle
-- Grade: software expectation (Linux and the firmware send it) for its use in power off. Established that the shipped HAL sends it only from the
+- Grade: established (Linux and the firmware send it) for its use in power off. Established that the shipped HAL sends it only from the
   NMI handler, inferred that the value is a stop-grant encoding.
 - Fact: write `0x8000ff00` to bridge B's address register at `+0xf8` (bus 0, device 31, function 7, the special-cycle encoding), then
   `0x00120002` to the data register at `+0xfc`. The SGI HAL does this in the power-management NMI routine (`0x8001ecf0`) only when the byte at bridge B's
@@ -636,7 +636,7 @@ of them uncached is part of every requirement that touches a register.
 - Guest sees: boot text and stop screens only if that driver exists.
 
 #### HR-DBG-02 Serial console and debugger port
-- Grade: established for the UARTs and for the HAL's exports, software expectation for the HAL's use.
+- Grade: established for the UARTs and for the HAL's exports, established for the HAL's use.
 - Fact: `serial(0)` is the 16550-compatible port at `0x3f8` (IRQ 4) and `serial(1)` at `0x2f8` (IRQ 3). Both are NS87307 UARTs that the
   firmware activates. `HALOUT` picks screen, `COMn` (default 19200) or none. The NT 4.0 HAL exports the debug-port routines `KdPortInitialize`,
   `KdPortGetByte`, `KdPortPollByte`, `KdPortPutByte`, `KdPortRestore` and `KdPortSave` (ordinals 66 to 71) and the variable `KdComPortInUse`

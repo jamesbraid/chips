@@ -31,7 +31,7 @@ Census: [census/](census/) (`census.tsv`, `census-sites.tsv`, `call-sites.tsv`, 
 - Six sites were read by hand where the pass loses its state at a branch target. They are listed in the config's
   `by_hand` entries and flagged in `census.tsv`.
 - The census gives no reset value: no kernel code reads a register before writing it. The IP27 (Origin 2000) router's reset
-  values rest on the IRIX register description for that chip (software expectation) and are in
+  values rest on the IRIX register description for that chip (established) and are in
   [behaviour.md](behaviour.md#reset-state). The IP35 router has no held source for any reset value: unknown, settled by
   a router register document or a read of an idle router before firmware writes it.
 - One IP35 routine reaches router registers by a different route and is not in this census: `router_acquire_port_info`
@@ -99,7 +99,7 @@ The IP27 column's roles are call-census readings; [the IRIX register description
 
 ## IP27 roles from the vector register table
 
-The two IP27 tables above are call-argument censuses with roles inferred from the kernels' routine names. The IRIX register table that the PROM and the crash analyser compile in, read in [the Origin 2000 router register map](../router_origin2000/register-map.md), names more registers and gives some roles differently. Where they differ, use that page (software expectation):
+The two IP27 tables above are call-argument censuses with roles inferred from the kernels' routine names. The IRIX register table that the PROM and the crash analyser compile in, read in [the Origin 2000 router register map](../router_origin2000/register-map.md), names more registers and gives some roles differently. Where they differ, use that page (established):
 
 - Chip-wide `0x8` is `RR_PORT_RESET`, a write-side-effect register (bit 7 warm reset, bits 6:1 reset links 6 to 1, bit 0 the chip's administration block), written by the PROM's power-fail path and by link resets; it is not a status read. The per-port `+0x8` is `RR_STATUS_ERROR`, write one clears (the census saw reads only).
 - Per-port `+0x10` is `RR_HISTOGRAM`, four 16-bit buckets, write one clears, not a port counter. The zero writes in the census are the histogram resets.
@@ -107,7 +107,7 @@ The two IP27 tables above are call-argument censuses with roles inferred from th
 - Chip-wide `0x20` and `0x28` are two scratch registers: scratch 0 holds the cached one-wire number, the local identifier (bits 59:56) and a booted flag (bit 60); scratch 1 is a 16-bit lock taken by exchanging `0xffff` into it (success when the old low 16 bits read zero) and released by writing zero.
 - `0x30` is `RR_DIAG_PARMS`; the PROM read-modify-writes bits 14:12 on the power-fail path and IRIX does so at boot and power-off. The census missed this because it loses state at branch targets.
 - `0x38` is `RR_NIC_ULAN`, the one-wire master for the board's identity chip (the Linux header's `RR_DEBUG_ADDR` is a different name for the offset). Its divider fields are bits 33:27 and 26:20 (reset `0x31`), pulse 19:10 and sample 9:2.
-- Reset values exist in that table for every register (software expectation, see [Reset state](behaviour.md#reset-state)); the statement here that they are all unknown applies only to the IP35 build.
+- Reset values exist in that table for every register (established, see [Reset state](behaviour.md#reset-state)); the statement here that they are all unknown applies only to the IP35 build.
 
 ## Public-header comparison
 
@@ -140,7 +140,7 @@ Linux v2.5.0, and they match; the other macros were not compared. The machine-re
   the base but gives neither an entry count nor an entry layout. The IP35 PROM 6.210 writes 16 words at
   `P(L)+0x100+8i`, one per destination meta number (destination node number >> 7), each a single 0 to 15 value in its
   low bits, for each of the eight links ([platforms/ip35/metarouter-route-and-roles.md](../../platforms/ip35/metarouter-route-and-roles.md#router-table-distribution-e)).
-  Size 16 and the 8-byte stride are therefore a software expectation. The IP35 kernel never reaches it (below).
+  Size 16 and the 8-byte stride are therefore established. The IP35 kernel never reaches it (below).
 - **Meta routing table (U).** 16 entries (E), with no offset in the header. It has the global table's entry count;
   inferred to be the same table (both are indexed by the destination's upper bits), not established.
 - **Remote reset mask (established for the bit, unknown for the reset).** At the port base plus `0x18`. Bit `L-1` is the reset-allowed bit

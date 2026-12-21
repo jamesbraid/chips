@@ -8,7 +8,7 @@ after the download. It is read from the image alone, as MIPS code loaded at virt
 [byte-order.md](../byte-order.md); this page checks it and goes further. Where the two differ, this page is
 the current reading.
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Disassembly is from the MIPS `objdump` in the toolchain container; the decompiler was not needed. Register
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Disassembly is from the MIPS `objdump` in the toolchain container; the decompiler was not needed. Register
 fields of the R4000 Config and Status registers follow the R4000 manual's layout and were not re-read for this page. Hardware
 meanings are given only where the code itself shows a use; strings name things but name no register layout.
 

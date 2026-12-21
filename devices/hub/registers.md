@@ -1,7 +1,7 @@
 <!-- generated from devices/hub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e59d1938cbbcf3f35250df274a632cc9b908d3792d53e4c893f4960a8fd7a112 -->
+<!-- input sha256 6bf3fda6c1e7672aa1be30fb35d9b7dd0137dcc83b4f8e2f169659ff5265db35 -->
 
 # Hub (Origin 2000 node controller)
 
@@ -10,77 +10,77 @@ Offsets and widths are established: a load or store in the cited routine reaches
 Unit `hub`, macro prefix `HUB`.
 Default source: census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `pi_region_present` | 0x18 | rw | 64 |  |  | 0xffffffffffffffff (software expectation) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
-| `pi_cpu_num` | 0x20 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 136 sites, 20 routines |
-| `pi_max_crb_timeout` | 0x30 | w | 64 |  |  | 0x80 (software expectation) | established | census: 2 sites, 1 routines |
-| `pi_crb_sfactor` | 0x38 | w | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 1 routines |
-| `pi_cpu_present_a` | 0x40 | r | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_cpu_present_b` | 0x48 | r | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 1 routines |
-| `pi_cpu_enable_a` | 0x50 | r | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 2 routines |
-| `pi_cpu_enable_b` | 0x58 | r | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 2 routines |
-| `pi_nmi_a` | 0x70 | w | 64 |  |  | 0x0 (software expectation) | established | census: 3 sites, 3 routines |
-| `pi_int_pend0` | 0x98 | r | 64 |  |  | 0x0 (software expectation) | established | census: 11 sites, 8 routines (r); census: 2 sites, 2 routines (r, indexed) |
-| `pi_int_pend1` | 0xa0 | r | 64 |  |  | 0x0 (software expectation) | established | census: 5 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed) |
-| `pi_int_mask0_a` | 0xa8 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 4 sites, 4 routines |
-| `pi_int_mask1_a` | 0xb0 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 4 sites, 4 routines |
-| `pi_int_mask0_b` | 0xb8 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 2 routines |
-| `pi_int_mask1_b` | 0xc0 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 6 sites, 3 routines |
-| `pi_rt_compare_a` | 0x108 | w | 64 |  |  | 0x0 (software expectation) | established | census: 25 sites, 6 routines |
-| `pi_rt_compare_b` | 0x110 | w | 64 |  |  | 0x0 (software expectation) | established | census: 3 sites, 3 routines |
-| `pi_profile_compare` | 0x118 | w | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 2 routines |
-| `pi_rt_pend_a` | 0x120 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_rt_pend_b` | 0x128 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_prof_pend_a` | 0x130 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_prof_pend_b` | 0x138 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_rt_en_a` | 0x140 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_rt_en_b` | 0x148 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_prof_en_a` | 0x150 | w | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 2 routines (w); census: 1 sites, 1 routines (w, indexed) |
-| `pi_prof_en_b` | 0x158 | w | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 2 routines (w); census: 1 sites, 1 routines (w, indexed) |
-| `pi_gfx_int_cmp_a` | 0x320 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_gfx_int_cmp_b` | 0x348 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_err_stack_addr_a` | 0x418 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 4 sites, 3 routines (r); census: 2 sites, 1 routines (w, indexed) |
-| `pi_err_stack_addr_b` | 0x420 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 7 sites, 3 routines |
-| `pi_err_stack_size` | 0x428 | r | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 1 routines (r); census: 2 sites, 1 routines (r, indexed) |
-| `pi_hardreset_bit` | 0x20068 | w | 64 |  |  | 0x1 (software expectation) | established | census: 1 sites, 1 routines |
-| `pi_rt_count` | 0x30100 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 161 sites, 80 routines |
+| `pi_region_present` | 0x18 | rw | 64 |  |  | 0xffffffffffffffff (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
+| `pi_cpu_num` | 0x20 | rw | 64 |  |  | 0x0 (established) | established | census: 136 sites, 20 routines |
+| `pi_max_crb_timeout` | 0x30 | w | 64 |  |  | 0x80 (established) | established | census: 2 sites, 1 routines |
+| `pi_crb_sfactor` | 0x38 | w | 64 |  |  | 0x0 (established) | established | census: 2 sites, 1 routines |
+| `pi_cpu_present_a` | 0x40 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `pi_cpu_present_b` | 0x48 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 1 routines |
+| `pi_cpu_enable_a` | 0x50 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines |
+| `pi_cpu_enable_b` | 0x58 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines |
+| `pi_nmi_a` | 0x70 | w | 64 |  |  | 0x0 (established) | established | census: 3 sites, 3 routines |
+| `pi_int_pend0` | 0x98 | r | 64 |  |  | 0x0 (established) | established | census: 11 sites, 8 routines (r); census: 2 sites, 2 routines (r, indexed) |
+| `pi_int_pend1` | 0xa0 | r | 64 |  |  | 0x0 (established) | established | census: 5 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed) |
+| `pi_int_mask0_a` | 0xa8 | rw | 64 |  |  | 0x0 (established) | established | census: 4 sites, 4 routines |
+| `pi_int_mask1_a` | 0xb0 | rw | 64 |  |  | 0x0 (established) | established | census: 4 sites, 4 routines |
+| `pi_int_mask0_b` | 0xb8 | rw | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines |
+| `pi_int_mask1_b` | 0xc0 | rw | 64 |  |  | 0x0 (established) | established | census: 6 sites, 3 routines |
+| `pi_rt_compare_a` | 0x108 | w | 64 |  |  | 0x0 (established) | established | census: 25 sites, 6 routines |
+| `pi_rt_compare_b` | 0x110 | w | 64 |  |  | 0x0 (established) | established | census: 3 sites, 3 routines |
+| `pi_profile_compare` | 0x118 | w | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines |
+| `pi_rt_pend_a` | 0x120 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `pi_rt_pend_b` | 0x128 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `pi_prof_pend_a` | 0x130 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `pi_prof_pend_b` | 0x138 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `pi_rt_en_a` | 0x140 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `pi_rt_en_b` | 0x148 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `pi_prof_en_a` | 0x150 | w | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines (w); census: 1 sites, 1 routines (w, indexed) |
+| `pi_prof_en_b` | 0x158 | w | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines (w); census: 1 sites, 1 routines (w, indexed) |
+| `pi_gfx_int_cmp_a` | 0x320 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `pi_gfx_int_cmp_b` | 0x348 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `pi_err_stack_addr_a` | 0x418 | rw | 64 |  |  | 0x0 (established) | established | census: 4 sites, 3 routines (r); census: 2 sites, 1 routines (w, indexed) |
+| `pi_err_stack_addr_b` | 0x420 | rw | 64 |  |  | 0x0 (established) | established | census: 7 sites, 3 routines |
+| `pi_err_stack_size` | 0x428 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 1 routines (r); census: 2 sites, 1 routines (r, indexed) |
+| `pi_hardreset_bit` | 0x20068 | w | 64 |  |  | 0x1 (established) | established | census: 1 sites, 1 routines |
+| `pi_rt_count` | 0x30100 | rw | 64 |  |  | 0x0 (established) | established | census: 161 sites, 80 routines |
 | `md_mig_candidate_clr` | 0x200048 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `md_dir_error_clr` | 0x200058 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines (r); census: 4 sites, 3 routines (r, indexed) |
 | `md_protocol_error_clr` | 0x200068 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `md_mem_error_clr` | 0x200078 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines (r); census: 5 sites, 3 routines (r, indexed) |
 | `md_misc_error_clr` | 0x200088 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
-| `per_hub_init` | 0x2000c8 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `ifdr_fix_value` | 0x2000d0 | r | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `reply_queue_depth` | 0x2000d8 | r | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `rev_war_ctrl` | 0x2000e0 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 3 sites, 1 routines |
-| `md_ureg0_0` | 0x220000 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 6 sites, 2 routines (w); census: 22 sites, 6 routines (rw, indexed) |
-| `md_ureg0_1` | 0x220008 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 9 sites, 2 routines (w); census: 36 sites, 5 routines (rw, indexed) |
-| `md_ureg1_0` | 0x220080 | w | 64 |  |  | 0x0 (software expectation) | established | census: 38 sites, 9 routines |
-| `iio_iidem` | 0x400120 | rw | 64 |  |  | 0xffffffffffffffff (software expectation) | established | census: 5 sites, 3 routines |
-| `piomap_alloc` | 0x400160 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 5 sites, 4 routines |
-| `mlreset` | 0x400190 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `iio_ioprb_0` | 0x400198 | rw | 64 |  |  | 0x1 (software expectation) | established | census: 7 sites, 4 routines |
+| `per_hub_init` | 0x2000c8 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `ifdr_fix_value` | 0x2000d0 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `reply_queue_depth` | 0x2000d8 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `rev_war_ctrl` | 0x2000e0 | rw | 64 |  |  | 0x0 (established) | established | census: 3 sites, 1 routines |
+| `md_ureg0_0` | 0x220000 | rw | 64 |  |  | 0x0 (established) | established | census: 6 sites, 2 routines (w); census: 22 sites, 6 routines (rw, indexed) |
+| `md_ureg0_1` | 0x220008 | rw | 64 |  |  | 0x0 (established) | established | census: 9 sites, 2 routines (w); census: 36 sites, 5 routines (rw, indexed) |
+| `md_ureg1_0` | 0x220080 | w | 64 |  |  | 0x0 (established) | established | census: 38 sites, 9 routines |
+| `iio_iidem` | 0x400120 | rw | 64 |  |  | 0xffffffffffffffff (established) | established | census: 5 sites, 3 routines |
+| `piomap_alloc` | 0x400160 | rw | 64 |  |  | 0x0 (established) | established | census: 5 sites, 4 routines |
+| `mlreset` | 0x400190 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `iio_ioprb_0` | 0x400198 | rw | 64 |  |  | 0x1 (established) | established | census: 7 sites, 4 routines |
 | `iio_ibcn` | 0x400200 | w | 64 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `error_devenable` | 0x4002c8 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `iio_prte_0` | 0x400308 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 4 sites, 1 routines |
-| `iio_icto` | 0x4003b8 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `iio_ictp` | 0x4003c0 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
+| `iio_prte_0` | 0x400308 | rw | 64 |  |  | 0x0 (established) | established | census: 4 sites, 1 routines |
+| `iio_icto` | 0x4003b8 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `iio_ictp` | 0x4003c0 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
 | `iio_icrb_a` | 0x400400 | rw | 64 | 15 |  | unknown | established | census: 14 sites, 9 routines |
 | `iio_icrb_b` | 0x400408 | rw | 64 | 15 |  | unknown | established | census: 11 sites, 6 routines |
 | `iio_icrb_c` | 0x400410 | r | 64 | 15 |  | unknown | established | census: 6 sites, 5 routines |
 | `iio_icrb_d` | 0x400418 | r | 64 | 15 |  | unknown | established | census: 2 sites, 2 routines |
-| `iio_ibsa_0` | 0x410008 | r | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `iio_ibda_0` | 0x410010 | r | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `iio_ibsa_1` | 0x420008 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
-| `iio_ibda_1` | 0x420010 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
-| `iio_ibna_1` | 0x420020 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `ni_scratch_reg0` | 0x600100 | w | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `ni_scratch_reg1` | 0x600108 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 14 sites, 2 routines |
+| `iio_ibsa_0` | 0x410008 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `iio_ibda_0` | 0x410010 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `iio_ibsa_1` | 0x420008 | rw | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
+| `iio_ibda_1` | 0x420010 | rw | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
+| `iio_ibna_1` | 0x420020 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `ni_scratch_reg0` | 0x600100 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `ni_scratch_reg1` | 0x600108 | rw | 64 |  |  | 0x0 (established) | established | census: 14 sites, 2 routines |
 | `ni_vector` | 0x600208 | w | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `ni_vector_data` | 0x600210 | w | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `ni_vector_read_data` | 0x600310 | rw | 64 |  |  | unknown | established | census: 4 sites, 2 routines |

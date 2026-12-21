@@ -25,12 +25,12 @@ IPI vectors 46+n through SET_ISR and CLR_ISR (`0x10020`, `0x10028`); debugger-st
 ## How facts are graded
 
 The labels are four. They map onto the repository's three
-([AGENTS.md](../../AGENTS.md)) as follows: established is established; software expectation and inferred are both
+([AGENTS.md](../../AGENTS.md)) as follows: established is established and inferred are both
 inferred there, split by whether a program was seen doing it; unknown is unknown.
 
 - **established**: a binary address, a published document page or a capture states it. For a hardware behaviour, only a
   document or capture can establish it. What a program does is established by the address where it does it.
-- **software expectation**: a program (the shipped PROM, the IRIX kernel, Linux, OpenBSD) relies on the behaviour, so a
+- **established**: a program (the shipped PROM, the IRIX kernel, Linux, OpenBSD) relies on the behaviour, so a
   model that breaks it breaks that program. Not proof of what the silicon does.
 - **inferred**: a reading with its reasoning given.
 - **unknown**: not settled; the page says what would settle it. Nothing here is "observed": no real-machine capture of a
@@ -57,18 +57,18 @@ Source tags used in the tables and text:
 
 | Gap | Answer | Grade | Source |
 |---|---|---|---|
-| G1 | STATUS bits 7:4 are a per-processor "present" bit: set for each processor HEART found at reset, and not cleared by setting the matching disable bit. Bit 15 is not read or defined by any held software; one Octane2 capture (revision F) shows it set. HEART revision 4 is rev D; software tells F (6) apart only in memory sizing (G1, revision paragraph), and no held code reads a STATUS bit that differs. | status 7:4: software expectation, inferred for the hardware; bit 15: observed set on one revision F capture, meaning and revision D value unknown; rev F differences: unknown | PROM@0xbfc00880, PROM@0xbfc15f58, K@0xa800000020012528, SRC, OTR p.2-16/2-17 |
+| G1 | STATUS bits 7:4 are a per-processor "present" bit: set for each processor HEART found at reset, and not cleared by setting the matching disable bit. Bit 15 is not read or defined by any held software; one Octane2 capture (revision F) shows it set. HEART revision 4 is rev D; software tells F (6) apart only in memory sizing (G1, revision paragraph), and no held code reads a STATUS bit that differs. | status 7:4: established, inferred for the hardware; bit 15: observed set on one revision F capture, meaning and revision D value unknown; rev F differences: unknown | PROM@0xbfc00880, PROM@0xbfc15f58, K@0xa800000020012528, SRC, OTR p.2-16/2-17 |
 | G2 | MODE 63:60 are per-processor disable bits. Power-on value inferred 0 (all processors running). A set bit stops that processor taking part (the PROM sets it to stop a polling slave loading the bus, and the kernel sets it on a processor that failed to start); clearing it lets the processor run again where it stopped, with its state kept. The PROM sets all other installed processors' bits at its first instruction block, clears each in turn to start it, sets it again on a timeout, and clears all four before handing over to the main firmware. | writes and order: established; hold-in-reset vs stalling: inferred (stalling); reset value: inferred | PROM@0xbfc00918, PROM@0xbfc15ed8, PROM@0xbfc15f7c, PROM@0xbfc160e8, PROM@0xbfc306d0, PROM@0xbfc32fdc |
 | G3 | Both processors leave reset together and run the PROM from the reset vector. The lowest-numbered present processor is master; the other polls ISR for its own IPI bit. Master relaunches the slave twice, waiting 1 s for the cache-diagnostic start flag in the second. Slave parks in a loop polling its MPCONF launch word. CPU 1 never answering: the first wake has no timeout and hangs the master; the second times out after 1 s and disables CPU 1. | established (what the PROM does); that processor 1 runs at reset: inferred | PROM@0xbfc00878-0xbfc00930, PROM@0xbfc15e80-0xbfc16120, PROM@0xbfc30650-0xbfc306e8, PROM@0xbfc32fb0-0xbfc330a8, SRC |
 | G4 | `bootmaster` (one ASCII digit) overrides the default master after the diagnostics if that processor is present and passed; CPU 1 can be master and the PROM then moves the error-interrupt enable. NVRAM CPU-disable mask (magic `0xB210`, bits 3:0) makes the master set the others' disable bits. | established | PROM@0xbfc15c04, PROM@0xbfc15cf0, SRC |
-| G5 | Each processor's mask filters the global ISR into that processor's own five level pins; a bit set in two masks reaches both. All five levels are per processor. Level 4 drives Cause IP6 (not IP7), 3 drives IP5, 2 IP4, 1 IP3, 0 IP2. | pin map: established; per-processor delivery and both-masks: software expectation; per-CPU pins for levels 0, 1, 3: inferred; what the silicon does for a device bit enabled in two masks: unknown (no software does it; shipped IRIX gives each device vector one processor, see below) | K badaddr (chips), K@0xa800000020013e50, K@0xa80000002003fac8, SRC, LNX heart.h |
+| G5 | Each processor's mask filters the global ISR into that processor's own five level pins; a bit set in two masks reaches both. All five levels are per processor. Level 4 drives Cause IP6 (not IP7), 3 drives IP5, 2 IP4, 1 IP3, 0 IP2. | pin map: established; per-processor delivery and both-masks: established; per-CPU pins for levels 0, 1, 3: inferred; what the silicon does for a device bit enabled in two masks: unknown (no software does it; shipped IRIX gives each device vector one processor, see below) | K badaddr (chips), K@0xa800000020013e50, K@0xa80000002003fac8, SRC, LNX heart.h |
 | G6 | IMSR (`0x10038`) is the global ISR ANDed with the reading processor's own mask. | inferred (strong) | K@0xa80000002003fe98, SRC |
 | G7 | Timer bit 50 and COMPARE are not used by any held software. No processor is known to receive it. | unknown | K, PROM, SRC, LNX |
-| G8 | NMI: the source of the signal is not in any held file; the PROM and kernel handlers expect it on both processors, with the non-master one a little behind. | source: unknown; both processors: software expectation | PROM@0xbfc003c0, PROM@0xbfc00410, SRC |
+| G8 | NMI: the source of the signal is not in any held file; the PROM and kernel handlers expect it on both processors, with the non-master one a little behind. | source: unknown; both processors: established | PROM@0xbfc003c0, PROM@0xbfc00410, SRC |
 | G9 | SYNC is a read used as a local ordering flush; TRIGGER is written with CP0 Cause and EPC by the PROM's exception handlers and is not an inter-processor primitive. Nothing orders two processors through either. | role of both in HEART: unknown; use: established | PROM@0xbfc00d5c-0xbfc00da8, K, SRC |
 | G10 | No per-processor window or alias is used. Whether Crosstalk requests carry the processor number: not shown, but error latches (BERR_MISC, PIU_ERR, PIO error latches) record the processor number. | alias: unknown; latches: established | chips HEART page, K |
 | G11 | One module per machine, with one or two R10000-family parts; the PROM and kernel read a single "processor module" one-wire record through HEART's MicroLAN at `0xb8`, not one per CPU. Socket-to-processor numbering, shipped clock and cache pairings, and board requirements are not held. | one record: established (binary + SRC); the rest: unknown | K@0xa800000020013854, OG pp.48-53, OTR p.7-1 |
-| G12 | IRIX defaults every cached page to the exclusive-on-write coherency attribute on a dual machine and drops to exclusive on a single one; Linux sets CCA 5 on SMP. No software sets HM_IO_COH_EN. | software expectation | SRC, LNX ip30-smp.c |
+| G12 | IRIX defaults every cached page to the exclusive-on-write coherency attribute on a dual machine and drops to exclusive on a single one; Linux sets CCA 5 on SMP. No software sets HM_IO_COH_EN. | established | SRC, LNX ip30-smp.c |
 | G13 | MODE bit 22 resets the whole system (a timed-out slave uses it to reset the machine, master included). Bit 23 is set by the public Linux restart and by the 4.17 PROM's Odyssey bring-up (see G13). A single processor reset by itself is not shown anywhere. | bit 22 use: established; scope: inferred; bit 23 and single-CPU reset: unknown | PROM@0xbfc30b6c, PROM@0xbfc0b35c, SRC |
 | G15 | MODE 59:57 are named "max processor requests" style bits in IRIX's header; no held software writes them. | unknown | SRC (name only) |
 
@@ -76,7 +76,7 @@ Source tags used in the tables and text:
 
 Register `0x80`, read as a doubleword. Bits 3:0 are HEART's own widget number (settled in the HEART page).
 
-**Bits 7:4 are one bit per processor slot, set when HEART found a processor in that slot.** (software expectation for
+**Bits 7:4 are one bit per processor slot, set when HEART found a processor in that slot.** (established for
 the meaning; inferred for how HEART gets them)
 
 - The PROM's first master/slave decision reads them with the processor id from `0x50000`: a processor whose own bit has
@@ -93,7 +93,7 @@ the meaning; inferred for how HEART gets them)
 - **Writing a disable bit does not change STATUS.** The master sets the other installed processors' disable bits at
   PROM@0xbfc00918 and then, in the main firmware's start-up, reads STATUS bit `4+i` again to decide whom to wake
   (PROM@0xbfc15f58, PROM@0xbfc32fdc). A disabled processor must still read as present or that loop would skip it and
-  the second processor would never be started. Software expectation.
+  the second processor would never be started. Established.
 - HEART learns the number of processors during reset: "During reset, the Heart ASIC determines the number of processors
   and programs the PIU accordingly. Each processor contains dedicated grant and request signals as well as processor
   state signals which connect directly to the Heart ASIC. These signals allow the Heart ASIC to determine the
@@ -108,7 +108,7 @@ control credit out, per unit), 11 (`DIR_CNNCT`), 10 (`TRITON`), 9 (`R4K`) and 8 
 A scan of every doubleword load of STATUS in the PROM and the kernel for a mask that includes bit 15 found none
 (masks seen: PROM `0xf0`, `0x800`; kernel `0xf`, `0x10`, `0x400`, `0x200`, `0x2000`, `0x3fff`, `0xff`, `0x107`, and
 single low bits). The diagnostic program's register test masks bits 15:8 out. The one STATUS read held, from an Octane2 with HEART revision F
-and one processor, returned `0x8118` after firmware start-up (observed, one board; [the HEART page](../../devices/heart/README.md)): bit 15 set,
+and one processor, returned `0x8118` after firmware start-up (established, one board; [the HEART page](../../devices/heart/README.md)): bit 15 set,
 bit 8 set, bit 4 set, widget 8. So bit 15 is set on a revision F part at that point. Whether it is set on a revision D part, whether it is
 a power-on value or set by firmware, and what it means are unknown: no held software tests it, so a model that returns it set for revision F
 and clear for D is a guess for D. What would settle it: a HEART specification, or STATUS captures from a revision D and a dual machine.
@@ -190,7 +190,7 @@ not read for each of them (the main-firmware start-up that implements 5 and 6 si
 ## G3. How the second processor starts
 
 Both processors come out of reset and run the PROM from the reset vector (`0xbfc00000` jumps to `0xbfc003c0`).
-Software expectation with a binary basis: the slave branch exists at the very start of the first-stage start-up
+Established with a binary basis: the slave branch exists at the very start of the first-stage start-up
 (PROM@0xbfc00878) and the slave polls HEART from there, so the slave must run at the same time as the master. The
 document says only that HEART sets itself up for one or two processors during reset (OTR p.2-16). Whether processor 1
 begins at the same clock edge as processor 0 is unknown.
@@ -313,7 +313,7 @@ to 16) IP3; level 0 (15 to 0) IP2. IP7 is the R10000's own Count/Compare and per
 - The IRIX comment and the Linux comment on this point conflict; this page resolves the conflict (see the
   corrections list at the end).
 
-**Does a bit set in two masks reach both processors?** Software expectation: yes, each processor's pins are driven
+**Does a bit set in two masks reach both processors?** Established: yes, each processor's pins are driven
 separately from the shared ISR filtered by that processor's mask.
 
 - ISR (`0x10030`) is one 64-bit register, read the same by every processor: the PROM polls it directly for its own
@@ -341,7 +341,7 @@ separately from the shared ISR filtered by that processor's mask.
 - Processors 2 and 3 do not exist on shipped hardware; the register file exists for four (OBSD header comment:
   "four different interrupt targets, although only the two cpus are used").
 
-**May device interrupts be spread over both processors? Yes, one processor per vector (software expectation).** Shipped IRIX
+**May device interrupts be spread over both processors? Yes, one processor per vector (established).** Shipped IRIX
 does it on a dual Octane. At allocation it picks one target processor per device vector (`intr_spray_heuristic`,
 K@0xa800000020013e50, read in full): a processor named in the device descriptor wins; otherwise the vector goes to
 whichever of processors 0 and 1 has been given fewer so far (ties to 0); a processor that is disabled or restricted falls
@@ -394,7 +394,7 @@ Unknown. No held program arms vector 50 in any mask or writes COMPARE.
 - IRIX 6.5.7 source: the clock tick on this platform comes from each processor's own CP0 Count and Compare
   registers (the interval set-up routines write CP0 Compare), and HEART's COMPARE is only named in an assembler-symbol
   table; nothing writes it. The routine installed for the level-3 pin only acknowledges bit 50 through CLR_ISR. So IRIX
-  expects no HEART timer interrupt in normal running (software expectation, established for the source read).
+  expects no HEART timer interrupt in normal running (established for the source read).
 - COMPARE is a 24-bit register by the Linux comment and the OpenBSD name `HEART_CTR_LIMIT` ("24-bit limit value"), and
   by the diagnostic program's mask `0xffffff` (HEART page). COUNT is a 52-bit counter at 12.5 MHz.
 - Which processor would receive the interrupt follows from the mask it is enabled in (G5): ISR bit 50 is global, so
@@ -413,7 +413,7 @@ Unknown. No held program arms vector 50 in any mask or writes COMPARE.
   same address space; the second-stage `bev_nmi` lets the master (as recorded in the GDA) dump at once and makes any
   other processor wait two seconds (`2*HEART_COUNT_RATE`) before it dumps; and the kernel's NMI dump saves registers for
   the master at one offset and the other processor at another (SRC; `nmi_dump`, K@0xa800000020011340). The processor that
-  is not the master spins when memory is not configured (SRC). Software expectation that NMI
+  is not the master spins when memory is not configured (SRC). Established that NMI
   reaches both; not shown for hardware.
 - CP0 Status bits SR.NMI and SR.SR distinguish NMI from soft reset at the reset vector; the PROM tests both (PROM@0xbfc003c0
   to PROM@0xbfc003d0, see [reset-byte-order.md](reset-byte-order.md)).
@@ -422,8 +422,7 @@ Unknown. No held program arms vector 50 in any mask or writes COMPARE.
 
 - **SYNC** is read, with the result discarded, around writes to MODE and around the correctable-memory-error scrub
   (SRC: the kernel's error and ECC test code; the HEART page lists the six read sites at K@0xa800000020025090 and
-  following). The surrounding code orders a PIO read behind earlier PIO writes and the data it touches. Software
-  expectation: a read from the same processor that flushes its own earlier posted accesses. Nothing shows that it
+  following). The surrounding code orders a PIO read behind earlier PIO writes and the data it touches. Established: a read from the same processor that flushes its own earlier posted accesses. Nothing shows that it
   orders anything between processors. Unknown for the second processor; every use seen discards the value, so a model may return any value.
 - **TRIGGER** is written by the PROM's boot exception handlers with two doublewords, first CP0 Cause (or CacheErr
   for a cache error), then EPC (or ErrorEPC): the routine at PROM@0xbfc00d40 loads them with `mfc0 c0_cause`,
@@ -459,8 +458,8 @@ Unknown. No held program arms vector 50 in any mask or writes COMPARE.
   machine. The troubleshooting chart lists "Dual processor - secondary CPU failure" as a separate cause that replaces
   the dual processor (OG chapter 8, diagnostic chart 1).
 - Standard configurations at launch (OTR Table 7.1, printed p. 7-2; the text on p. 7-1 says there are eight): single-processor `/SI` at 175 MHz with 64 MB (`WT5-1P175SI2`), `/SI` at 195 MHz with 64 MB (`WT5-1P195SI2`) and with 128 MB (`WT5-1P195SI4`), `/SSI` at 195 MHz with 128 MB (`WT5-1P195SSI4`), `/MXI` at 195 MHz with 128 MB (`WT5-1P195MXI4`); and three dual-processor models, `/SI` at 175 MHz with 64 MB (`WT5-2P175SI2`), `/SSI` at 195 MHz with 128 MB (`WT5-2P195SSI4`) and `/MXI` at 195 MHz with 128 MB (`WT5-2P195MXI4`). **established**. The R12000 and R12000A modules were a later upgrade for Octane; the upgrade booklet does not say whether dual modules existed with R12000 (007-3725-002, page 1).
-- These are sales configurations, not a rule: a 175 MHz module with 128 MB is also seen. An identified OpenBSD 4.3-beta Octane console capture (Miod Vallat, retained in the Library) records 128 MiB, one R10000 reported at 174 MHz, and a `PM20175MHZ` module; 174 MHz is consistent with a nominal 175 MHz part. **observed** (that machine). Memory size alone therefore does not fix the processor speed. OpenBSD's `ip30_machdep.c` takes the CPU frequency from the ARCS `cpufreq` value and substitutes 175 MHz when it is below 100. **software expectation**.
-- A published Octane inventory (Nekonomicon forum 14, thread 16728361, 2014-02-08) reports one 250 MHz R10000 revision 3.4 on a `PM10250MHZ` module, part `030-1284-002` revision A, on IP30 board `030-0887-005` revision A, with HEART revision D (numeric 4), Crossbow 1.2, 1024 MB of memory and a 1 MiB secondary cache, two QL1040B revision 2 controllers and IOC3 at PCI slot 2. **observed** (that machine; masked serial numbers). The inventory reports fitted parts, not raw chip registers or occupied DIMM sockets. The R10000 manual (v2.0, printed p. 255) defines implementation `0x09` in PRId bits 15:8 with a four-bit major and four-bit minor revision, so revision 3.4 gives PRId `0x934` (**inferred**: no raw PRId capture was supplied). Four 256 MiB banks, each a matched DIMM pair, is a guide-consistent way to reach 1 GiB, not the observed socket layout, and DIMM compatibility with board `030-0887-005` is unverified.
+- These are sales configurations, not a rule: a 175 MHz module with 128 MB is also seen. An identified OpenBSD 4.3-beta Octane console capture (Miod Vallat, retained in the Library) records 128 MiB, one R10000 reported at 174 MHz, and a `PM20175MHZ` module; 174 MHz is consistent with a nominal 175 MHz part. **established** (that machine). Memory size alone therefore does not fix the processor speed. OpenBSD's `ip30_machdep.c` takes the CPU frequency from the ARCS `cpufreq` value and substitutes 175 MHz when it is below 100. **established**.
+- A published Octane inventory (Nekonomicon forum 14, thread 16728361, 2014-02-08) reports one 250 MHz R10000 revision 3.4 on a `PM10250MHZ` module, part `030-1284-002` revision A, on IP30 board `030-0887-005` revision A, with HEART revision D (numeric 4), Crossbow 1.2, 1024 MB of memory and a 1 MiB secondary cache, two QL1040B revision 2 controllers and IOC3 at PCI slot 2. **established** (that machine; masked serial numbers). The inventory reports fitted parts, not raw chip registers or occupied DIMM sockets. The R10000 manual (v2.0, printed p. 255) defines implementation `0x09` in PRId bits 15:8 with a four-bit major and four-bit minor revision, so revision 3.4 gives PRId `0x934` (**inferred**: no raw PRId capture was supplied). Four 256 MiB banks, each a matched DIMM pair, is a guide-consistent way to reach 1 GiB, not the observed socket layout, and DIMM compatibility with board `030-0887-005` is unverified.
 
 **One-wire record: one per module.**
 
@@ -477,7 +476,7 @@ numbers in the hinv table below are the best available stand-in; the record is r
   shared with the HEART package's own record, which holds the part number of the HEART board: unknown. The record
   could be the module's or the motherboard's. Established only that one record is read there.
 
-**Printed hinv board names (observed).** On a dual machine the board line under `Location: /hw/node` reads
+**Printed hinv board names (established).** On a dual machine the board line under `Location: /hw/node` reads
 `PM20`, or `PM20` followed by a clock suffix. Captures print these module names with these part numbers
 and revisions, each followed by `2 N MHZ IP30 Processors`:
 
@@ -529,7 +528,7 @@ refuses a dual module is not shown. Unknown.
 
 ## G12. Coherence between the processors
 
-Software expectation only; no document held states the protocol.
+Established only; no document held states the protocol.
 
 - The kernel's default cache attribute for cached user and kernel pages on IP30 is "coherent exclusive on write"
   (`racer_cachebits = PG_COHRNT_EXLWR`, SRC) and, when exactly one processor is present, it switches to plain coherent

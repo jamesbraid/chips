@@ -1,7 +1,7 @@
 // @generated from devices/router_origin3000_rbrick/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6bf41918ecd6bd80a141d99c9e31b7ea201a03209d8cc1e3f66694a659682274
+// input sha256 d8874c287335a3c4ce0e1851f5ce84e8ca8b7c7a41f0a912c74202105812f03f
 // Origin 3000 R-brick router registers outside the census (vector space)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

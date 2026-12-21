@@ -9,7 +9,7 @@ Runs of consecutive Hub registers seen as one array each, so that the end of the
 
 Unit `hub_windows`, macro prefix `HUB_WIN`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

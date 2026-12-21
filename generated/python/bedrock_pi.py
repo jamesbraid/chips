@@ -1,7 +1,7 @@
 """generated from devices/bedrock_pi/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 1158c49e065762c155f4251ad866dede918307774fdb04b5150ff0c3aef08fa4
+input sha256 1b3990c7282de2471beb5b6f63c1bb3074075d3df3456aafe79deeff172cb968
 Bedrock processor interface (PI) registers: field layouts, interrupt banks, real-time clock, graphics credits and error capture"""
 
 UNIT = 'bedrock_pi'

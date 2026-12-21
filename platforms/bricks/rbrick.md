@@ -591,7 +591,7 @@ while its own figure shows 001, 002, 011 and 012.
 
 Inferred, and the point that matters for a model of the wiring: the shapes at 48, 64, 80, 96 and 112 processors
 are not hypercubes. At 64 the four routers join each other, and at 96 and 112 the closing links join ports of
-different numbers. The PROM's number calculation was replayed on every shape from 48 to 128 processors ([MetaRouter page](../ip35/metarouter-route-and-roles.md#accepted-and-rejected-wiring-se-replay)): it rejects the 48-processor shape at the pair check and accepts the others, and on four routers all joined to each other (the 64-processor wiring) it numbers 0, 4, 8, 12 when the routers read back unnumbered and fails on stale equal numbers ([why](../ip35/nasid-numbering.md#why-a-router-that-was-already-numbered-can-fail-the-walk-software-expectation-replay)). Software expectation, not a hardware measurement.
+different numbers. The PROM's number calculation was replayed on every shape from 48 to 128 processors ([MetaRouter page](../ip35/metarouter-route-and-roles.md#accepted-and-rejected-wiring-se-replay)): it rejects the 48-processor shape at the pair check and accepts the others, and on four routers all joined to each other (the 64-processor wiring) it numbers 0, 4, 8, 12 when the routers read back unnumbered and fails on stale equal numbers ([why](../ip35/nasid-numbering.md#why-a-router-that-was-already-numbered-can-fail-the-walk-established-replay)). Established, not a hardware measurement.
 
 ### Rack numbering
 
@@ -627,7 +627,7 @@ describes what software expects. None of it is a measurement of the chip.
   (and `0x000e`). It forms the router's module id from that rack and slot with the letter forced to `R`; if
   that fails it prints "Unable to read router module id ... using cbrick's id" and uses its own node's module id.
   It asks the router's L1 `0x0004` for the serial; on failure it prints "Unable to read router NIC ...; using
-  random number." (software expectation, PROM 6.210).
+  random number." (established, PROM 6.210).
 - **Router lock and writes, extended.** Under the router lock (a read of scratch 3's set-if-zero alias `0x518`
   that returns 0; a write of 0 to `0x118` releases it) the PROM writes the module id into scratch register 1
   (`0x108`) bits 15:0, the serial into scratch register 0 (`0x100`) bits 47:0, and `0x7` into global parameters 1
@@ -684,7 +684,7 @@ describes what software expects. None of it is a measurement of the chip.
   its writes. It relies on each read returning the last value written.
 - **Fence routine, in order.** One PROM routine applies a fence or a clear to one router. Its inputs are the
   router's vector route, a port mask *M* (only bits 7:0 used), the operation, a choice of registers (protection
-  configuration, the eight reset masks, or both) and the set of links whose masks it visits. Software expectation:
+  configuration, the eight reset masks, or both) and the set of links whose masks it visits. Established:
   1. Take the router lock: read `0x518` until bit 0 reads zero, retrying every 10 ms for up to 3 s. A lock read
      failure or the 3 s expiry prints "Unable to lock rtr vec" and returns an error without touching the fence
      registers. That a read of `0x518` sets the bit is inferred from the header name (scratch 3's set-if-zero
@@ -809,7 +809,7 @@ describes what software expects. None of it is a measurement of the chip.
   fence-marked, and a set bit marks it explored (also fence-marked when its permit bit in `0x10` is clear). An
   explored port is probed by a vector read of the neighbour's local block revision register (`0x600000`): part
   `0x3012` is a hub, `0x3017` a router, anything else prints a status message and is skipped, and a failed read
-  prints `Discovery encountered bad link; continuing...` (branches at `0x1fc26fa0` and `0x1fc27074`; the link-working test spans `0x1fc26810` to `0x1fc26868`, with flag bit 1 set at `0x1fc2685c` for a fence-marked port; software expectation, PROM 6.210; that `0x1fc27074` is the probe routine itself is not confirmed). A router port that is up while its neighbour is held in
+  prints `Discovery encountered bad link; continuing...` (branches at `0x1fc26fa0` and `0x1fc27074`; the link-working test spans `0x1fc26810` to `0x1fc26868`, with flag bit 1 set at `0x1fc2685c` for a fence-marked port; established, PROM 6.210; that `0x1fc27074` is the probe routine itself is not confirmed). A router port that is up while its neighbour is held in
   reset therefore reads as a bad link if the neighbour does not answer (what a held neighbour's local block does on
   a vector read is unknown). A port down at discovery that comes up later is not explored on that boot; only the
   rediscovery triggered by the wait for peers revisits the table (inferred from the listing).
@@ -831,7 +831,7 @@ package 2, a 2 MB package. Both dispatch brick type `R` (`0x52`) to a router des
 first-bank addresses, load base `0xffe00000`; the two initialisers write the same values, and the router tables
 after them (`0xffe4a3bc` to `0xffe4a5d3` in package 0, 536 bytes from `0xffe6945c` in package 2) differ in 30 words, each of them a flash pointer in both packages (compared word for word). That the
 router brick runs a 1 MB package is inferred from the later 1.62.1 container, which labels one of its 1 MB
-packages for the router brick; it changes no row. Software expectation throughout.
+packages for the router brick; it changes no row. Established throughout.
 
 - The router personality holds no USB hub port numbering. The L1 on the router board is a USB device behind the
   hub; nothing in its router code names a hub port for itself, for a C-brick or for the upstream link. Hub

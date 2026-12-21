@@ -6,7 +6,7 @@ already in flight, whether the chip guarantees anything, and what the shipped PR
 kernels do around each write. Names used by askers: NI_STATUS_REV_ID, PI_REGION_PRESENT, PI_CALIAS_SIZE,
 MD_MEMORY_CONFIG, local-block `rev_id`, `region_present`, `calias_size`, `memory_config`, NASID.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Addresses are link addresses in the named build;
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Addresses are link addresses in the named build;
 "IP27" is the Origin 2000/Onyx2 Hub platform, "IP35" the Bedrock platform (Origin 300/3000).
 
 ## Short answer

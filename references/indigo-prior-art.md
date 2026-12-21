@@ -172,8 +172,7 @@ From `assets/prom-catalog.toml` (sha256 and sizes also in [../software/firmware/
 Missing: the IP20 4.0.5G Rev B PROM (MAME lists it as dumped over serial from the boot monitor), the 4D/30 PROM, and earlier IP12
 revisions. No boot captures are held for any of these.
 
-Shipped IRIX 6.5 base media under `refs/irix-media/6.5-base` (shipped binaries and headers, citable as software
-expectation) is richer than the holdings page assumed:
+Shipped IRIX 6.5 base media under `refs/irix-media/6.5-base` (shipped binaries and headers, citable as established) is richer than the holdings page assumed:
 
 - `usr/gfx/ucode/ge7.bin` (611432 bytes) and `hq2.bin` (58682 bytes), the GR2 geometry and command microcode. `usr/gfx/ucode/GR2/vof/`
   has the video output format files (`30hz.u` to `72hz.u`, `ccir50.u`, `ccir60.u`, `adjntsc.bin`, `adjpal.bin`).
@@ -192,7 +191,7 @@ IRIX 5.3 network-install images exist for the Indy only in the harness catalogue
 |---|---|---|
 | Held MC, HPC3, GIO64, Seeq specifications, Newport sibling specs | Register layouts of parts shared with the Indy generation | high, with the caveat that the Indigo revisions differ |
 | HP-1 schematic | Which chips exist, how they connect | high for connectivity, no register content |
-| Shipped IP20 kernel objects and headers, PROMs | Software expectation for MC, HPC1, INT2, LG1, GR2 on IP20; PROM reset behaviour | high, if read to the project's evidence order |
+| Shipped IP20 kernel objects and headers, PROMs | Established for MC, HPC1, INT2, LG1, GR2 on IP20; PROM reset behaviour | high, if read to the project's evidence order |
 | NetBSD sgimips | HPC1, INT2, IMC, LG1, GR2 console, haud registers | high for what it uses, partial coverage |
 | MAME ip12, ip20, hpc1, int2, light | Independent model; address maps, interrupt wiring, the DSP RAM size | medium; a cross check, not evidence |
 | techomancer/gr2 | GR2 register names and the board-variant table | medium; machine-generated and reads vendor source |

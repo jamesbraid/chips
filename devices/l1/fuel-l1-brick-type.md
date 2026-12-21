@@ -14,7 +14,7 @@ version 1.48.1, package sha256 prefix `38ee84025c55df1e`) was compared byte for 
 on [the Fuel PROM paths page](../../software/firmware/ip35/prom-fuel-class-paths.md) and
 [the PROM brick-class page](../../software/firmware/ip35/ip35-prom-l1-brick-class.md).
 
-## 1. The reply to request `0x0003` (software expectation, 1.44.0 and 1.48.1)
+## 1. The reply to request `0x0003` (established, 1.44.0 and 1.48.1)
 
 [The request 3 page](brick-type-reply.md) reads the same reply path in the "Base 1MB" package (package 0) and the "MIPS 2MB"
 package of 1.48.1. This page reads the **Fuel/PE/Origin 300** package (package 1), the one whose label names the Fuel. The two
@@ -35,14 +35,14 @@ that it holds in this package.
   substitutions: stored `8` with the byte at `0x300002fa` equal to 4 becomes `7` (`0xffe12078` to `0xffe12088`), and stored `=`
   with a zero table value (the value `0xffe547d0` gave at `0xffe11ed8`) becomes `#` (`0xffe1206a` to `0xffe12074`). The letter
   is appended at `0xffe121f4`.
-- **Software expectation: the board-name matcher sets the letter.** The routine at `0xffe55254` (called once from `0xffe105a0`) compares
+- **Established: the board-name matcher sets the letter.** The routine at `0xffe55254` (called once from `0xffe105a0`) compares
   the first bytes of the board name it was given with a list and stores one letter at `0x300002f8`. The cases read, in order:
   `IP35` gives `C`; `KCARL1` gives `G`; **`IP34` gives `A` (`0x41`, strncmp of four bytes with the text at `0xffe55be8`,
   store at `0xffe55322`)**; `POWERON` gives `T`; `X2PWR` gives `Y`; `NIPWR` gives `&`; `NPWR` gives `N`; `RPWR` gives `R`; `TWPWRIN`
   gives `6`; `WS_INT_53` gives `9`; `2U_INT_53` gives `7` (`0xffe5542c`); `PBRICK` gives `P`; `IBRICK` gives `I`; `XBRICK` gives `X`; `X2BRICK` gives `Y`; `PXBRICK` gives
   `#`; `IP45` gives `4`; `PEBRICK` and `PEBRICK5V` give `%`. The `ROUTER` case (compare at `0xffe5546c`) and the part of the routine after
   `0xffe55598` (a second `2U_INT_53` test, the `BIC` name, and one branch that stores `?` at `0xffe556da`) were not decoded. The board name pointer comes from `0xffe6bc04` (not read).
-- **Software expectation: the console type-name parser has no `ip34` name.** The routine at `0xffe60ab8` (two callers, `0xffe146a4` and
+- **Established: the console type-name parser has no `ip34` name.** The routine at `0xffe60ab8` (two callers, `0xffe146a4` and
   `0xffe146da`, which store the result through the setter `0xffe58758` with selectors 9 and `0x10`) accepts either one
   letter (the accepted set is `# % & = A G I J K N P R X Y`, upper-cased by `0xffe7d4c0`, and `A` is in it) or one of the
   names `ip35` (`C`), `ip37` (`3`), `ip45` (`4`), `ip41` (`5`), `twister` (`6`), `vortix` (`@`), `opus` (`O`), `gemini` (`B`),
@@ -57,9 +57,9 @@ that it holds in this package.
 |---|---|---|
 | For a node board whose name starts `IP34`, the firmware's stored letter after start-up is `A`, so the reply to request 3 carries `A` as its second integer, unless a console command stored another letter. | inferred | the matcher and the reply path are read; that a Fuel board's name text starts `IP34`, and that no later store changes the byte, are not shown |
 | The IP35 PROM expects `A` (upper case) from a Fuel: its type conversion maps `A` and `4` to `I`, and a lower-case `a` (the public Linux header's value for `L1_BRICKTYPE_IP34`, `0x61`) is outside the range it converts. | established for the PROM routine; inferred for what a Fuel sends | [the PROM paths page](../../software/firmware/ip35/prom-fuel-class-paths.md), item 3 |
-| The same mechanism gives `4` for `IP45`, which agrees with a public Origin 300 console line that prints "4-brick". | observed for the Origin 300; inferred for the link to the matcher | the capture is cited on [the brick-class page](../../software/firmware/ip35/ip35-prom-l1-brick-class.md) |
+| The same mechanism gives `4` for `IP45`, which agrees with a public Origin 300 console line that prints "4-brick". | established for the Origin 300; inferred for the link to the matcher | the capture is cited on [the brick-class page](../../software/firmware/ip35/ip35-prom-l1-brick-class.md) |
 | A real Fuel controller returns rack, bay and `A` for request 3, with the rack and bay it was configured with. | unknown | no frame captured on a Fuel; a public Fuel `l1cmd ver` capture reports 1.48.1 (carried from a prior note; not re-read here) |
-| The Fuel controller's stored rack and bay are rack 1, bay 1 on the two public Fuel PROM captures that print them. | observed (PROM output), not a controller reply | carried from a prior note; not re-read here |
+| The Fuel controller's stored rack and bay are rack 1, bay 1 on the two public Fuel PROM captures that print them. | established (PROM output), not a controller reply | carried from a prior note; not re-read here |
 
 ## Not settled
 

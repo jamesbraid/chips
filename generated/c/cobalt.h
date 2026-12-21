@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 88aa714edbe1d555b25d745af73a3f86565e19c3627970e5bb68922ef5ab069b */
+/* input sha256 94e2d1f4d96b196e210963c94e346dc6fd7d9519cab25fce904cdb5d1527760b */
 /* Cobalt (system ASIC of the SGI Visual Workstation 320 and 540): the CPU block
  * with its timer, and the interrupt controller */
 #ifndef COBALT_GEN_H
@@ -110,11 +110,10 @@
  * on it. Those equality tests bound nothing for a board that is neither 0xa0
  * nor 0xa8, and the CMOS copy is never acted on in the code read. The same
  * expression is the self-test's Cobalt-I/O Bus row result, so a word outside
- * 0xa0 to 0xaf makes that row a soft failure (software expectation, PROM
- * console path page); what other revisions read is inferred only from the
- * Cobalt:a4 revision text a real machine reports. Byte and dword reads both
- * occur. The register is only ever read, so no reset value is known. Addresses:
- * the Cobalt README.
+ * 0xa0 to 0xaf makes that row a soft failure (established, PROM console path
+ * page); what other revisions read is inferred only from the Cobalt:a4 revision
+ * text a real machine reports. Byte and dword reads both occur. The register is
+ * only ever read, so no reset value is known. Addresses: the Cobalt README.
  */
 /* cpu_rev: r32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
  * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual
@@ -204,11 +203,10 @@
  * is used; it takes all ones minus that count as the rate, rounded to the
  * nearest 10,000, with no range test. For that to measure one second the write
  * must set the running count at once, not only a reload that waits for the next
- * expiry (software expectation; the hardware behaviour is inferred). After
- * calibration the HAL also writes the computed tick reload here (halborg.dll
- * 1.3, addresses in the Cobalt README), then sets timer_run and clears
- * timer_mask. The HAL never reads this register back. Addresses: the Cobalt
- * README.
+ * expiry (established; the hardware behaviour is inferred). After calibration
+ * the HAL also writes the computed tick reload here (halborg.dll 1.3, addresses
+ * in the Cobalt README), then sets timer_run and clears timer_mask. The HAL
+ * never reads this register back. Addresses: the Cobalt README.
  */
 /* cpu_timeval: rw32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
  * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual

@@ -1,7 +1,7 @@
 # DM2 (XT-DIGVID): the DMA start path in `xtdigvid_dma`
 
 Status: **contract part, not independently reviewed.** Labels follow [AGENTS.md](../../AGENTS.md):
-**E** software expectation (read from shipped code; established only where a published manual or a measurement is cited), **I** inferred, **U** unknown. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). It extends section 4 of the
+**E** established (read from shipped code; established only where a published manual or a measurement is cited), **I** inferred, **U** unknown. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). It extends section 4 of the
 [scoping datasheet](README.md), which said the body of `xtdigvid_dma` was unread, and corrects
 three of that page's statements (section 8). Register offsets are from the widget PIO window base, as in the scoping page.
 The GIF register list (start addresses, raster words) is a sibling part; this page lists only what `xtdigvid_dma` itself stores.

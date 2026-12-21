@@ -1,7 +1,7 @@
 """generated from devices/bedrock_md/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 29a1ef8690e800ab8e423bf019fbd746681e7179ee9d29fc239f9defbd1a7329
+input sha256 b7ef3939620b94779ff8840d40eb2c4fd413cc94452072c6d6ad02425e9f2400
 Bedrock memory and directory (MD) registers: field layouts, reset statements, error records and backdoor carriers"""
 
 UNIT = 'bedrock_md'

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "437bce05004ebd8ae566162f77f4ef3043b535cf6ca10b5b4bac12e6e7e20c5f",
+ "input_sha256": "4ea6fbed89041f7c532914b3e207bbe8931953970b9bd0e77ad094414e7d897c",
  "schema": "defs-flat/1",
  "source": "devices/bedrock_xb/registers.toml",
  "profile": "public",
@@ -544,7 +544,7 @@
    "name": "xb_mmq_error.tail_timeout",
    "hi": 13,
    "lo": 12,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -552,7 +552,7 @@
    "name": "xb_mmq_error.underflow",
    "hi": 9,
    "lo": 8,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -560,7 +560,7 @@
    "name": "xb_mmq_error.overflow",
    "hi": 5,
    "lo": 4,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -646,7 +646,7 @@
    "name": "xb_niq_error.deadlock_timeout",
    "hi": 5,
    "lo": 4,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -654,7 +654,7 @@
    "name": "xb_niq_error.overflow",
    "hi": 1,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -676,7 +676,7 @@
    "name": "xb_ioq_error.tail_timeout",
    "hi": 13,
    "lo": 12,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -684,7 +684,7 @@
    "name": "xb_ioq_error.underflow",
    "hi": 9,
    "lo": 8,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -692,7 +692,7 @@
    "name": "xb_ioq_error.overflow",
    "hi": 5,
    "lo": 4,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -700,7 +700,7 @@
    "name": "xb_ioq_error.invalid_xsel",
    "hi": 1,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -722,7 +722,7 @@
    "name": "xb_iiq_error.deadlock_timeout",
    "hi": 5,
    "lo": 4,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",
@@ -730,7 +730,7 @@
    "name": "xb_iiq_error.overflow",
    "hi": 1,
    "lo": 0,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "bedrock_xb",

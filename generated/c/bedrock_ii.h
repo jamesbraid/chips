@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 95176e2390c7d03231f5a06c3c296bd1a0b3f2b7d062970503011a0e67f0b690 */
+/* input sha256 8b190b9e105333479f6795fa0ffec17627f6591c4cd28ec31450bc941c7b589d */
 /* Bedrock I/O interface (II) registers: field layouts, block transfer engines
  * and reset values */
 #ifndef BEDROCK_II_GEN_H

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "ade48ad6eef6ce51734376eb2ff3122c0d910f3ea20d3c149e2a0ae12e05f98c",
+ "input_sha256": "fa52017559dfeef09128f02498f36831c60e4bcc5d5832a4813606ab1fa6ac37",
  "schema": "defs-flat/1",
  "source": "devices/dm5/registers.toml",
  "profile": "public",
@@ -17,7 +17,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -31,7 +31,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -45,7 +45,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -59,7 +59,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -73,7 +73,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -87,7 +87,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -101,7 +101,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -115,7 +115,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -129,7 +129,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -143,7 +143,7 @@
    "stride": 1,
    "space": "denali_cmd",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -157,7 +157,7 @@
    "stride": 1,
    "space": "option_clock",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -171,7 +171,7 @@
    "stride": 1,
    "space": "option_clock",
    "reset": "unknown",
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -180,7 +180,7 @@
    "name": "CLOCK_ADDR_BYTE",
    "value": 31,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -189,7 +189,7 @@
    "name": "IOCTL_I2C_CMD",
    "value": 1868824609,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -198,7 +198,7 @@
    "name": "MSG_OVERHEAD",
    "value": 2,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -207,7 +207,7 @@
    "name": "PORT",
    "value": 1,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -216,7 +216,7 @@
    "name": "REPLY_LEN_FIVE",
    "value": 5,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -225,7 +225,7 @@
    "name": "SLAVE_ADDR",
    "value": 119,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -234,7 +234,7 @@
    "name": "SLAVE_READ",
    "value": 239,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   },
   {
@@ -243,7 +243,7 @@
    "name": "SLAVE_WRITE",
    "value": 238,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "shipped VPro X module and kernel driver, read as listings"
   }
  ]

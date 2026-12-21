@@ -8,7 +8,7 @@ board by its package marking. Which Fuel function it serves, the L1's storage or
 the generated reference is `devices/ds1742/registers.md`. This page holds what that unit does not carry.
 
 Each fact carries one label. **Established** means the manufacturer specification states it, as the
-source records it; the data sheet relied on is Maxim (now Analog Devices) DS1742/DS1742W, 19-6715 revision 6/13, held in the Library at root `origami-docs`, path `library/cache/io-chip/analog-devices-ds1742-datasheet.pdf`; what a driver or shipped software does is a **software expectation**. **Inferred** means a public driver, a board marking or a reasoned reading of one
+source records it; the data sheet relied on is Maxim (now Analog Devices) DS1742/DS1742W, 19-6715 revision 6/13, held in the Library at root `origami-docs`, path `library/cache/io-chip/analog-devices-ds1742-datasheet.pdf`; what a driver or shipped software does is **established**. **Inferred** means a public driver, a board marking or a reasoned reading of one
 supports it. **Unknown** means the sources do not settle it, with the route that would. No fact here
 was measured on a board.
 
@@ -88,19 +88,19 @@ contents of a fresh or flat-battery part, including whether the oscillator is st
 **Established** (datasheet pages 3 and 4, setting-the-clock section replaced in revision 6/13): to set the clock set W (control bit 7) to halt updates, load all eight
 registers, then write 00h to the control register, which clears W and transfers the new values; the century bits are replaced by the value written when W is cleared. A control write that sets W or R ignores the century bits it carries and leaves the stored century alone (page 4).
 To read, set R (bit 6), read, then write 00h to release; clearing R does not alter the century. To start a stopped part clear OSC (seconds bit 7). The X bits in the day, month, date and hour registers must be written 0.
-**Software expectation** (OpenBSD `ds1742_gettime` and `ds1742_settime`): the driver reads the control byte, sets `0x40` (read) or `0x80` (write), writes it back, accesses the fields, then reads the control
+**Established** (OpenBSD `ds1742_gettime` and `ds1742_settime`): the driver reads the control byte, sets `0x40` (read) or `0x80` (write), writes it back, accesses the fields, then reads the control
 byte again and clears the bit. Its seconds write is a plain BCD value, which clears OSC, so setting the time starts a stopped oscillator.
 
 ## Byte order and the byte bus
 
-**Established:** every register is one byte and BCD, so no field spans a byte. **Software expectation:** on the IOC3 and IOC4 byte buses the processor reaches the part with byte
+**Established:** every register is one byte and BCD, so no field spans a byte. **Established:** on the IOC3 and IOC4 byte buses the processor reaches the part with byte
 loads and stores at natural offsets on a big-endian host, and a little-endian host uses offset XOR 3 ([IOC4 byte lanes](../ioc4/bytebus-clock.md#byte-lanes)); no wider access is used.
 
 ## Error behaviour
 
 **Established** (pages 2, 3, 4, 6 and 7): below VPF the part deselects and blocks bus access before it switches to the cell, which keeps the clock running and the RAM held; a guest reset that leaves it powered clears neither. With the frequency-test bit (day bit 6) set and the oscillator running, the seconds LSB toggles at 512 Hz (page 4); BF (day bit 7) reads one while the cell is healthy and zero when it is exhausted,
 in which case clock and RAM are questionable (not writable); OSC set means the oscillator is stopped; a write that leaves an X bit set can misbehave ("must be written 0", note under table 2).
-**Software expectation:** OpenBSD's `ds1742_gettime` reads neither BF nor OSC.
+**Established:** OpenBSD's `ds1742_gettime` reads neither BF nor OSC.
 
 ## Timing and ordering
 
@@ -121,14 +121,14 @@ counts only two year digits, so the year base is software's: OpenBSD's IP35 bran
 
 ## Errata and driver workarounds
 
-The datasheet carries no errata. Revision 6/13 rewrote the setting-the-clock text, so a driver written to an older revision may clear the century by writing 00h. **Software expectation:** OpenBSD's
-`dsrtc` driver labels the IOC3 byte-bus placement a guess, prints `DS1742W` without probing, and does not read the century field. **Software expectation, IRIX 6.5.30 IP35 kernel** (read in full, [IOC4 byte-bus page](../ioc4/bytebus-clock.md#which-map)): for an IOC3 it first probes the register layout (it writes 0 to byte `0b`, `ff` to byte 6 and `80` to byte `0b`, then reads byte 6) and takes the 32 KiB layout only if it reads `ff`; it
+The datasheet carries no errata. Revision 6/13 rewrote the setting-the-clock text, so a driver written to an older revision may clear the century by writing 00h. **Established:** OpenBSD's
+`dsrtc` driver labels the IOC3 byte-bus placement a guess, prints `DS1742W` without probing, and does not read the century field. **Established, IRIX 6.5.30 IP35 kernel** (read in full, [IOC4 byte-bus page](../ioc4/bytebus-clock.md#which-map)): for an IOC3 it first probes the register layout (it writes 0 to byte `0b`, `ff` to byte 6 and `80` to byte `0b`, then reads byte 6) and takes the 32 KiB layout only if it reads `ff`; it
 writes 0 to the weekday byte on every set, which also clears the frequency-test bit; it never reads or writes the century; and it replaces a calendar field out of range with a fixed 1998 date. The only L1 firmware held is the 1.44.0
-image from the IRIX 6.5.30 media. Its strings name an L1 NVRAM (dump and write commands by offset and length, and a brick-type setting), an EEPROM for serial numbers, and a command that writes standard Fuel data to a MAC EEPROM, and no Timekeeper part or clock-setting command for a battery clock. It was not traced to the bus address the NVRAM commands drive. IRIX has no kernel build for the IP34 board: the 6.5.30 media carries kernels for IP22, IP27, IP30, IP32 and IP35 only, and the Fuel question is read from the IP35 kernel above (software expectation). **Unknown:** whether the L1's NVRAM is this part, and other workarounds in the Fuel's own L1 firmware; would be settled by tracing the NVRAM dump command's handler in that image to its bus address and comparing it with the part's 2 KiB window.
+image from the IRIX 6.5.30 media. Its strings name an L1 NVRAM (dump and write commands by offset and length, and a brick-type setting), an EEPROM for serial numbers, and a command that writes standard Fuel data to a MAC EEPROM, and no Timekeeper part or clock-setting command for a battery clock. It was not traced to the bus address the NVRAM commands drive. IRIX has no kernel build for the IP34 board: the 6.5.30 media carries kernels for IP22, IP27, IP30, IP32 and IP35 only, and the Fuel question is read from the IP35 kernel above (established). **Unknown:** whether the L1's NVRAM is this part, and other workarounds in the Fuel's own L1 firmware; would be settled by tracing the NVRAM dump command's handler in that image to its bus address and comparing it with the part's 2 KiB window.
 
 ## IO9 and IOC4 byte-bus use
 
-**Software expectation** (OpenBSD attach and `dsrtc`): the driver's comment names a DS1747 or compatible part; it maps a 32 KiB software span at byte-bus select 0 and takes a subregion at
+**Established** (OpenBSD attach and `dsrtc`): the driver's comment names a DS1747 or compatible part; it maps a 32 KiB software span at byte-bus select 0 and takes a subregion at
 `+0x7ff0`, accessing the clock at `0x7ff8` to `0x7fff` of that span (`0x87ff8` to `0x87fff` as IOC4 offsets), where a native DS1742 would have it at `0x7f8` to `0x7ff`. The driver's `0x7ff0` to
 `0x7fff` subregion is a window, not a second register bank, and the IOC4 child index is an attachment identifier, not evidence for an RTC interrupt. A DS1747 has 512 KiB with its clock at
 `0x7fff8`; neither the printed name nor the span fixes the fitted part. The Origin 350, Onyx 350 and Tezro side is the [DS1744](../ds1744/README.md) page.
@@ -142,7 +142,7 @@ Fuel: the DS1742W-120 package is marked on the IP34 board; public evidence calls
 
 - Unknown: the part of the system Timekeeper on Fuel. Its connection is answered as far as software goes: the IP35 IRIX 6.5.30 kernel (`nvram_baseinit`, `rtodc`, `wtodc`,
   read in full) takes the console chip's identity word, and for an IOC3 (`0x000310a9`) sets one byte pointer at the chip's byte-bus select 0, offset `0x80000`, for both the NVRAM and the clock, with
-  the clock in the top eight bytes of the 32 KiB span. **Software expectation**; the full reading is on [the IOC4 byte-bus page](../ioc4/bytebus-clock.md#the-part-and-the-window). No held source names the fitted part, so it
+  the clock in the top eight bytes of the 32 KiB span. **Established**; the full reading is on [the IOC4 byte-bus page](../ioc4/bytebus-clock.md#the-part-and-the-window). No held source names the fitted part, so it
   would be settled by a Fuel board schematic, or a revision-specific measurement with its provenance recorded. The
   [system Timekeeper page](../../platforms/ip34/system-timekeeper.md) has the driver's byte map and year base.
 - Unknown: the address decode of the IOC3 path. OpenBSD addresses its presumed Fuel system clock through IOC3

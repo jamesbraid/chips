@@ -2,7 +2,7 @@
 
 Scope. The BASEIO (I/O) PROM monitor inside `ip35prom.img` 6.210 (gzip ELF at image offset `0x8cbb0`, linked at
 `0xc000000013000000`), read in Ghidra as a flat image and checked against the disassembly. Addresses are monitor
-addresses. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+addresses. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 
 ## Established
 

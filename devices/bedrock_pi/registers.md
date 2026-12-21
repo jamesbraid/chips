@@ -1,16 +1,16 @@
 <!-- generated from devices/bedrock_pi/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1158c49e065762c155f4251ad866dede918307774fdb04b5150ff0c3aef08fa4 -->
+<!-- input sha256 1b3990c7282de2471beb5b6f63c1bb3074075d3df3456aafe79deeff172cb968 -->
 
 # Bedrock processor interface (PI) registers: field layouts, interrupt banks, real-time clock, graphics credits and error capture
 
-Offsets are hub-relative inside one processor interface. The second interface repeats the same layout 2 MiB higher in the node window (see the processor-interface page). Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 processor-interface register header, so they are established as header facts. Behaviour the header gives only in its comments is inferred. Access modes the header does not state are assumed read and write and labelled so in the text. The header gives no reset value for any register. The reset values listed come from the stock Origin 300 PROM's register table (a software expectation, not a hardware read); a register with none listed has an unknown reset.
+Offsets are hub-relative inside one processor interface. The second interface repeats the same layout 2 MiB higher in the node window (see the processor-interface page). Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 processor-interface register header, so they are established as header facts. Behaviour the header gives only in its comments is inferred. Access modes the header does not state are assumed read and write and labelled so in the text. The header gives no reset value for any register. The reset values listed come from the stock Origin 300 PROM's register table (established, not a hardware read); a register with none listed has an unknown reset.
 
 Unit `bedrock_pi`, macro prefix `BEDROCK_PI`.
 Default source: Linux 2.5.40 SN1 processor-interface register header: names, offsets and field layouts.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

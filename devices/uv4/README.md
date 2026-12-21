@@ -18,7 +18,7 @@ Reference: [registers.toml](registers.toml), [registers.md](registers.md).
 
 ## Access width, byte order and ordering
 
-Linux runs the hub's x86-64 processors little-endian. The kernel reads and writes hub registers as 64-bit loads and stores (`readq` and `writeq` in its local, global 64-bit and global 32-bit window helpers) and uses one-byte stores only for the 64 system-controller interface slots (linux-5.3 `uv_hub.h`; software expectation). The helpers add no read-back or barrier. Whether register stores are posted, and in what order they reach the hub, is **unknown**: no held source says. Routes: a UV hub reference, or a trace of a UV system. The UV administration guides 007-5629-005 and 007-5636-006 were searched on 2026-12-13 and hold no register facts.
+Linux runs the hub's x86-64 processors little-endian. The kernel reads and writes hub registers as 64-bit loads and stores (`readq` and `writeq` in its local, global 64-bit and global 32-bit window helpers) and uses one-byte stores only for the 64 system-controller interface slots (linux-5.3 `uv_hub.h`; established). The helpers add no read-back or barrier. Whether register stores are posted, and in what order they reach the hub, is **unknown**: no held source says. Routes: a UV hub reference, or a trace of a UV system. The UV administration guides 007-5629-005 and 007-5636-006 were searched on 2026-12-13 and hold no register facts.
 
 ## Behaviour checklist
 
@@ -30,7 +30,7 @@ Linux runs the hub's x86-64 processors little-endian. The kernel reads and write
 | interrupts | [Interrupts, IPIs, NMI and the timer](../../platforms/uv/README.md#interrupts-ipis-nmi-and-the-timer) |
 | DMA and descriptor formats | [BAU descriptor, payload and the queue entry the UV4 proc interrupt queue also uses](../uv_bau/README.md#message-formats) and [GRU control blocks](../uv_gru/README.md#layout-of-one-chiplet-128-mib) (the BAU driver runs on UV4 and manages its proc interrupt queue; the GRU driver does not, see [what the GRU driver supports](../uv_gru/README.md#what-the-driver-supports)) |
 | byte order | [Access width, byte order and ordering](#access-width-byte-order-and-ordering) |
-| error behaviour | Unknown: what the hub does on a bad MMR access, a NUMAlink error or a nonexistent node is not in the kernel header; would be settled by a hub reference (none held) or a UV trace. Unit-level results are in the [BAU status codes](../uv_bau/README.md#sequence-software-expectation-tlb_uvc) and [GRU exception causes](../uv_gru/README.md#instruction-set) |
+| error behaviour | Unknown: what the hub does on a bad MMR access, a NUMAlink error or a nonexistent node is not in the kernel header; would be settled by a hub reference (none held) or a UV trace. Unit-level results are in the [BAU status codes](../uv_bau/README.md#sequence-established-tlb_uvc) and [GRU exception causes](../uv_gru/README.md#instruction-set) |
 | timing and ordering | [Access width, byte order and ordering](#access-width-byte-order-and-ordering); the real-time clock and timer comparator are in [the interrupt and timer table](../../platforms/uv/README.md#interrupts-ipis-nmi-and-the-timer) |
 | revision differences | [This generation versus the others](../../platforms/uv/README.md#hub-generations), [UV4A notes](../../platforms/uv/mmr-address-map.md#uv4a) and [the MMR address map](../../platforms/uv/mmr-address-map.md#uv-hub-mmr-address-map) |
 | software expectations | [Platform page: address spaces, node numbering and firmware interface](../../platforms/uv/README.md#address-spaces-the-cpu-sees) |

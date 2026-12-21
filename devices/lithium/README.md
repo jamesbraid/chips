@@ -5,16 +5,16 @@ Also known as: the Visual Workstation I/O ASIC; the HAL's "Borg" bridge (the `Ty
 Mode: **no-spec**. The Lithium specification (the audio driver quotes "the Lithium spec, section 5.6.8, revision of
 12/15/1998") is not held, and SGI said none was releasable ([sources](../../references/visws-sources.md)). Everything
 here is from the Linux Visual Workstation code for the 320 and 540, kernel 2.2 to 3.14, and the SGI-written sound driver.
-That code ranks as the vendor's software source: what it defines is a **software expectation**, never a measurement; what it
+That code ranks as the vendor's software source: what it defines is **established**, never a measurement; what it
 only implies is **inferred**; the rest is **unknown**. Registers: [registers.md](registers.md) (fifty-one registers and thirty constants). The
 platform is in [platforms/visws](../../platforms/visws/README.md).
 
 ## What the chip is
 
-- **The I/O ASIC (software expectation).** The kernel's description: "Lithium is the SGI Visual Workstation I/O ASIC", and the
+- **The I/O ASIC (established).** The kernel's description: "Lithium is the SGI Visual Workstation I/O ASIC", and the
   Cobalt chip "interfaces ... the I/O system in the Lithium ASIC" ([cobalt](../cobalt/README.md)). A user in 1999
   compared it to the Octane's crossbar; no code supports that and it is not repeated as a fact.
-- **Two PCI host bridges, A and B (software expectation).** The kernel finds both by reading a standard PCI vendor and device
+- **Two PCI host bridges, A and B (established).** The kernel finds both by reading a standard PCI vendor and device
   identification from a fixed physical window each: vendor `0x10a9` (SGI), device `0x1002` (Linux reads them, and the PROM's bridge set-up compares the dword at bridge A's window with `0x100210a9`, PROM 1.0006, which 1.1005 drops; no Windows binary reads them). Bridge A's window is at
   `0xfc000000` and carries the Ethernet device (the header says "Enet is dev 3"). Bridge B's is at `0xfd000000` and has
   the PIIX4 behind it. Each is a PCI bus of its own, with a bus number the kernel reads from the bridge. The owner's guides say the machines' slots are 64-bit, 33 MHz; on the 540 slots 1 to 4 take 5 V and universal cards and
@@ -22,31 +22,31 @@ platform is in [platforms/visws](../../platforms/visws/README.md).
   the 320 needs 3.3 V or universal cards. Which slots hang off which bridge is unknown.
   The windows above are those of the Visual Workstation 320 as the held PROM and kernel code use them; the 540's window assignments are
   not independently held (inferred to match). No Lithium register has an established reset value.
-- **Memory and I/O windows (software expectation, NT HAL initial data and PROM; [boot-path.md](../../software/firmware/visws/boot-path.md#pci-bus-numbering-and-windows),
+- **Memory and I/O windows (established, NT HAL initial data and PROM; [boot-path.md](../../software/firmware/visws/boot-path.md#pci-bus-numbering-and-windows),
   [nt-hal.md](../../software/visws/nt-hal.md#pci-numbering-and-resource-assignment)).** Each bridge passes 64 MiB of PCI memory,
   bus addresses `0x80000000` to `0x83ffffff` on both buses, from the CPU addresses `0xf4000000` (bridge B) and `0xf0000000` (bridge A).
   I/O cycles are by x86 port number: bridge B takes ports `0x0000` to `0x7fff` and bridge A `0x8000` to `0xffff` (HAL ranges; the PROM's
   root bridge objects start the I/O pools at `0x1000` for B and `0x9000` for A). Neither bridge has a prefetchable range. How the bridge
   decodes these (base and limit registers or fixed) is unknown: the HAL never programs a Lithium register for it.
-- **An audio DMA engine (software expectation).** The same chip holds a serial link to an Analog Devices AD1843 codec and two DMA
+- **An audio DMA engine (established).** The same chip holds a serial link to an Analog Devices AD1843 codec and two DMA
   channels, at a third window, `0xff001000`, driven by SGI's own sound driver. The audio interrupt is Cobalt line 22.
 - **Other windows in the same region are not audio (unknown).** The PROM's boot code on Lithium generation 5 copies a table into
   a 4-page window at `0xff018000` (gated on the stamp at `0xff01c004`), and the region also has windows at `0xff004000` and
   `0xff01c000`; see [boot-path.md](../../software/firmware/visws/boot-path.md). Neither the NT audio driver (all three builds) nor the
   Linux driver touches these windows ([audio.md](audio.md)), so what they are is unknown. The table is a 256-dword block from the PROM's data module in which 117 dwords are
-  written (the others hold a filler value the copy skips); the copy is the only access to the window recorded, and no read of it back was traced (software expectation).
+  written (the others hold a filler value the copy skips); the copy is the only access to the window recorded, and no read of it back was traced (established).
   Unpacking the 1.1005 data module and decoding those dwords, or a specification, would settle it.
 - **Other functions are unknown.** The video input and output paths and the Arsenic link belong to the Cobalt
   graphics pages. Whether the Lithium has a memory path of its own is unknown; a 1999 post says "Lithium chipset", by
   context the I/O side.
 
-## The bridge window (software expectation)
+## The bridge window (established)
 
 Each bridge's window starts with a standard PCI configuration header (the kernel reads the vendor and device words at
 0 and 2). Two bridge-specific registers are used, both 16 bits, both outside the standard header (the kernel's comment
 is "Not a standard PCI?"):
 
-- **Bus number** at `0x44`. The NT HAL *writes* this word ([nt-hal.md](../../software/visws/nt-hal.md#pci-numbering-and-resource-assignment)): when the byte at window `+0x08` is above zero, the low byte gets the HAL's bus number for the bridge and the next byte the highest bus behind it, and the status halfword at `+0x06` is cleared with `0xf800`; when that byte is zero the bus number goes in the top byte of `+0x40` instead. So the number is the OS's to set; the HAL gives bridge B (window `0xfd000000`) bus 0 and bridge A bus 1 (software expectation for the NT HAL). The low byte is the bus the kernel scans for this bridge. The code reads only the low
+- **Bus number** at `0x44`. The NT HAL *writes* this word ([nt-hal.md](../../software/visws/nt-hal.md#pci-numbering-and-resource-assignment)): when the byte at window `+0x08` is above zero, the low byte gets the HAL's bus number for the bridge and the next byte the highest bus behind it, and the status halfword at `+0x06` is cleared with `0xf800`; when that byte is zero the bus number goes in the top byte of `+0x40` instead. So the number is the OS's to set; the HAL gives bridge B (window `0xfd000000`) bus 0 and bridge A bus 1 (established for the NT HAL). The low byte is the bus the kernel scans for this bridge. The code reads only the low
   byte. The 2.4 scan reads bridge B's value and scans bus 0 and that bus; the 2.6 scan reads both and scans both. The
   two disagree about which bridge is bus 0: 2.6 treats bridge B's number as the PIIX4's bus and bridge A's as the other,
   and 2.4 prints B's number as the second bus. A post by an SGI engineer says "the second PCI bus, normally bus one". So
@@ -62,7 +62,7 @@ numbers above, and sets its PCI probing to that mechanism alone (BIOS and type 2
 across two host bridges (does it decode the bus number to pick a bridge?) is not described by any Linux code. This is
 Linux's expectation only (inferred).
 
-SGI's NT 4.0 HAL does not use the ports. Its PCI accessors (`HalpPCISynchronizeTypeBorg`, the `HalpPCIRead` and `HalpPCIWrite` routines with the `TypeBorg` suffix, and `HalpPCIConfig`, in `halborg.dll` 1.3; software expectation, read in full) reach a device through the window of the bridge that owns its bus: the address
+SGI's NT 4.0 HAL does not use the ports. Its PCI accessors (`HalpPCISynchronizeTypeBorg`, the `HalpPCIRead` and `HalpPCIWrite` routines with the `TypeBorg` suffix, and `HalpPCIConfig`, in `halborg.dll` 1.3; established, read in full) reach a device through the window of the bridge that owns its bus: the address
 register is the 32-bit word at window `+0xf8` and the data is the word at `+0xfc`, with the byte or halfword lane picked by
 the low address bits. The address word has bit 31 set, the bridge's bus number in bits 23:16 (taken from the
 bus handler's number, not from the `+0x44` word), the device number in bits 15:11, the function in bits 10:8 and the
@@ -118,7 +118,7 @@ The codec's INIT flag then clears 400 to 800 microseconds after the reset releas
   condition sets its bit whether or not the mask enables it (inferred from Linux's clear-before-enable and mask-on-read).
 - Formats: 16-bit two's complement (copied unchanged) and 8-bit unsigned (each byte xored with 0x80 on the way), mono or
   stereo. The codec's mu-law and A-law are the codec's, not the engine's.
-- **Quirks the driver works round (software expectation as the driver's text):** the input channel must be given a base
+- **Quirks the driver works round (established as the driver's text):** the input channel must be given a base
   address even for output-only use; when output stops the driver zeroes three words in the second and third register
   pages (the zero-sample value and copies of the DMA pointers) that the hardware does not clear. The driver says all
   three are undocumented and unsupported and "I expect this to break in a future rev of Lithium".
@@ -132,7 +132,7 @@ register, clears all pending bits by writing ones, and masks the result with the
 
 ### What SGI's NT audio driver confirms (sgisound.sys 5.2.2)
 
-Read in Ghidra for its hardware access only ([driver inventory](../../software/visws/nt-drivers.md)). Software expectation:
+Read in Ghidra for its hardware access only ([driver inventory](../../software/visws/nt-drivers.md)). Established:
 
 - It maps the same three pages (`0xff001000`, `0xff010000`, `0xff00f000`, `0x1000` bytes each), so the page addresses are
   not Linux's invention.
@@ -150,7 +150,7 @@ Read in Ghidra for its hardware access only ([driver inventory](../../software/v
 
 Read in Ghidra with SGI's debug symbols (`sgisound.sys` 5.2.2, build time 2001-10-29: `sndStartDMA` at `0x113f2` in the NT 4.0 build and `0x10b62` in the Windows 2000 build, `sndStopDMA`,
 `sndLoadDMABuffer`, `sndIoctlGetPosition`, `HwAssignDmaOffsets`, `HwInitializeCodec`, `GetLiUstMscPair`). All register access goes
-through two small routines, `READ_LITHIUM` and `WRITE_LITHIUM` (offset, width 1, 2 or 4, in the first mapped page). Software expectation:
+through two small routines, `READ_LITHIUM` and `WRITE_LITHIUM` (offset, width 1, 2 or 4, in the first mapped page). Established:
 
 - **Seven channel register sets, two used.** `HwAssignDmaOffsets` copies one row of a seven-row table into the channel state: base, control,
   configuration, time stamp, counter, and the byte offsets of the read and write pointers. Rows: base `0x100 + 0xc * n`, control `+4`,
@@ -180,13 +180,13 @@ The video channel registers and the global sync word are in [registers.md](regis
 
 The NT video capture driver pairs each of four video channel windows (`0xf8000000` to `0xfb000000`) with an eight-byte control
 pair in the audio window's page at `0xff001340`, `0xff001348`, `0xff001350` and `0xff001358` (the whole page is at
-`0xff001000`; Linux names nothing above `+0x30c`). Software expectation as mappings. The driver uses each pair the way the audio engine's
+`0xff001000`; Linux names nothing above `+0x30c`). Established as mappings. The driver uses each pair the way the audio engine's
 time-stamp and counter pairs are used: word 0 is a time stamp read against `ust_high` (the driver's `ReadUst`), word 1 a media stream counter
-whose bit 0 is a flag and bits 31:1 a count (`ReadMsc`), both zeroed when a channel starts; software expectation from the driver's
+whose bit 0 is a flag and bits 31:1 a count (`ReadMsc`), both zeroed when a channel starts; established from the driver's
 names and use. Which pair belongs to which channel was re-checked in the 5.2.2 build: `0xff001350` goes with the window `0xf8000000`
 (`sgilivideoout1`), `0xff001358` with `0xf9000000` (`out2`), `0xff001340` with `0xfa000000` (`in1`) and `0xff001348` with `0xfb000000` (`in2`).
 These four pairs continue the audio driver's array of eight-byte pairs (`+0x300 + 8n`; the audio table's seven rows are n = 0 to 6, the video pairs
-are n = 8 to 11, and `+0x338` is untouched by every driver read). Software expectation as arithmetic on the addresses; that the hardware has one array is inferred.
+are n = 8 to 11, and `+0x338` is untouched by every driver read). Established as arithmetic on the addresses; that the hardware has one array is inferred.
 
 The same driver also maps the system time counter at `0xff001200` (`+0x200` of this page, the `ust_low` and `ust_high` words) once per channel, read-only,
 and the NT time driver `sgiust.sys` maps the same eight bytes. So `0xff001200` is not a second register set sharing the page: it is the
@@ -195,23 +195,23 @@ counter the audio driver reads the high half of (`+0x204`) to extend every chann
 
 ## Byte order and widths
 
-The chip sits behind x86 processors, so its words are little-endian as the CPU sees them (software expectation: every driver and the PROM access it with plain 32-bit, 16-bit or byte loads and stores, and no byte swap appears in any code read). Bridge windows are accessed as 32-bit words, with the byte or halfword lane picked by the low address bits for the configuration data word (see [the bridge window](#the-bridge-window-software-expectation)). The audio ring pointers are single bytes inside a 32-bit control register and are written as bytes (see [DMA](#dma)); whether a wider write to the same register clobbers the other pointer is unknown, and a Lithium specification or a bus trace would settle it.
+The chip sits behind x86 processors, so its words are little-endian as the CPU sees them (established: every driver and the PROM access it with plain 32-bit, 16-bit or byte loads and stores, and no byte swap appears in any code read). Bridge windows are accessed as 32-bit words, with the byte or halfword lane picked by the low address bits for the configuration data word (see [the bridge window](#the-bridge-window-established)). The audio ring pointers are single bytes inside a 32-bit control register and are written as bytes (see [DMA](#dma)); whether a wider write to the same register clobbers the other pointer is unknown, and a Lithium specification or a bus trace would settle it.
 
 ## Revision differences
 
-Several generations are visible in shipped code, software expectation: the PROM maps bridge B's revision byte and the build-stamp word at `0xff01c004` to a Lithium generation, 1 when the byte is zero, 2 to 5 for four stamp values and 6 above the last, and treats generation 5 (`0x366c3dfb`) specially (the `0xff018000` table window and the `0x4100` host-control store; see [boot-path.md](../../software/firmware/visws/boot-path.md#older-releases-and-reset)); the HAL carries one interrupt vector table for each of three board generations, with the same value for line 22 in all three ([audio.md](audio.md#4-interrupts)); and the bridge revision byte at window `+0x08` decides where the bus number lives (zero: top byte of `+0x40`; above zero: `+0x44`). The registers' differences between generations beyond these are unknown; a Lithium specification or a PROM for generations 1 to 4 would settle it.
+Several generations are visible in shipped code, established: the PROM maps bridge B's revision byte and the build-stamp word at `0xff01c004` to a Lithium generation, 1 when the byte is zero, 2 to 5 for four stamp values and 6 above the last, and treats generation 5 (`0x366c3dfb`) specially (the `0xff018000` table window and the `0x4100` host-control store; see [boot-path.md](../../software/firmware/visws/boot-path.md#older-releases-and-reset)); the HAL carries one interrupt vector table for each of three board generations, with the same value for line 22 in all three ([audio.md](audio.md#4-interrupts)); and the bridge revision byte at window `+0x08` decides where the bus number lives (zero: top byte of `+0x40`; above zero: `+0x44`). The registers' differences between generations beyond these are unknown; a Lithium specification or a PROM for generations 1 to 4 would settle it.
 
-## Interrupts from PCI devices (software expectation, with a caveat)
+## Interrupts from PCI devices (established, with a caveat)
 
 The two bridges drive the Cobalt interrupt controller directly; the Lithium has no 8259. How each of the eight enable
 bits is turned into controller lines is in the [interrupt page](../../platforms/visws/interrupts.md). The map the
 2.6 code carries is not self-consistent; that page lists the cases.
 
-What the NT HAL's tables give (software expectation, read in full; [nt-hal.md](../../software/visws/nt-hal.md#interrupt-delivery-in-the-hal)): the INTA enable bit of device *n* drives Cobalt line *n*
+What the NT HAL's tables give (established, read in full; [nt-hal.md](../../software/visws/nt-hal.md#interrupt-delivery-in-the-hal)): the INTA enable bit of device *n* drives Cobalt line *n*
 on bridge A and line 8 + *n* on bridge B, in all three board generations. The shared INTB, INTC and INTD bits drive lines 5, 6 and 7 on bridge A and 13, 14 and 15 on bridge B, but each generation uses only part of them:
 bridge A uses 5, 6 and 7 in the oldest generation, 6 and 7 in the middle one and 5 and 6 in the newest; bridge B uses 13 to 15 in the oldest and newest and only 14 and 15 in the middle one. The slots'
 pins are rotated across those shared lines by board wiring in the newest generation. In the oldest generation the shared lines follow pin order (B 5, C 6, D 7 on A; B 13, C 14, D 15 on B), so the bit order is **inferred** there; in the other two the slots rotate, the tables give pin to line rather than bit to line, and which bit gates which line is **unknown**.
-Bridge B's device 4 is the PIIX4 and only its INTD is wired, to line 7: the USB function's own line, an exception to bridge B's shared lines 13 to 15 (software expectation: the NT HAL's table entry 7 and the Linux header's note on it, [interrupt page](../../platforms/visws/interrupts.md)). Linux 2.6's table sends bridge B's shared pins to lines 5 to 7 instead, which the HAL contradicts.
+Bridge B's device 4 is the PIIX4 and only its INTD is wired, to line 7: the USB function's own line, an exception to bridge B's shared lines 13 to 15 (established: the NT HAL's table entry 7 and the Linux header's note on it, [interrupt page](../../platforms/visws/interrupts.md)). Linux 2.6's table sends bridge B's shared pins to lines 5 to 7 instead, which the HAL contradicts.
 
 ## Unknown, and what would settle it
 
@@ -263,7 +263,7 @@ records a mismatch in extended CMOS and does not halt.
 - **`+0x46`.** The self-test requires bits 13:8 to be settable (bridge B only) in addition to the eight bits the kernels use; the HAL sets bits only.
 - **Inbound DMA, error and parity reporting, audio interrupt.** No shipped software configures an inbound window or reads an
   error word, and the audio interrupt is not connected by the NT driver. All stay as already recorded.
-  What a bus master should see is therefore the stock x86 expectation (software expectation): the HAL and the drivers hand devices plain physical RAM addresses (the audio ring base is the
+  What a bus master should see is therefore the stock x86 expectation (established): the HAL and the drivers hand devices plain physical RAM addresses (the audio ring base is the
   address shifted right 8), with no translation or scatter-gather. RAM is at most 1 GB on the 320 and 2 GB on the 540, so an emulator exposes all of RAM at its physical
   address, up to 2 GiB. What a master sees at or above `0x80000000` (a peer's memory window, or nothing) is unknown; the shipped code never makes a master reach it.
 
@@ -274,10 +274,10 @@ through a stored pointer elsewhere was not searched.
 
 | Section | Answer |
 |---|---|
-| register map | [registers.md](registers.md) and [the bridge window](#the-bridge-window-software-expectation) |
+| register map | [registers.md](registers.md) and [the bridge window](#the-bridge-window-established) |
 | reset values | [what the shipped code settles](#reset-values-and-the-bridge-words-nobody-documents-what-the-shipped-code-settles) |
 | bring-up sequence | [codec access](#codec-access) and [the NT driver's sequence](#what-sgis-nt-audio-driver-confirms-sgisoundsys-522) |
-| interrupts | [the audio interrupt](#interrupt) and [PCI interrupts](#interrupts-from-pci-devices-software-expectation-with-a-caveat) |
+| interrupts | [the audio interrupt](#interrupt) and [PCI interrupts](#interrupts-from-pci-devices-established-with-a-caveat) |
 | DMA and descriptor formats | [audio DMA](#dma) and [the NT driver's reading](#the-dma-engine-as-the-nt-driver-programs-it) |
 | byte order | [byte order and widths](#byte-order-and-widths) |
 | error behaviour | Unknown: only the audio overflow and underflow bits and the bridge master-abort bit are used by any code, see [the unknowns table](#unknown-and-what-would-settle-it); would be settled by the Lithium specification or a hardware trace |

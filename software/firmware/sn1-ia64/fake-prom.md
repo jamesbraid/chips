@@ -11,7 +11,7 @@ firmware the simulated node ran and records what it needs underneath it. It says
 whose firmware is the PROM images in [software/firmware/snprom](../snprom/README.md).
 
 Grades follow the repository rules (see [AGENTS.md](../../../AGENTS.md)): `established` means read in SGI's Linux platform
-code at the version named, `inferred` means a reasoned reading, `unknown` means no source settles it. **Observed** and **software expectation** are as in [AGENTS.md](../../../AGENTS.md), and so is **approximation**. A line that rests
+code at the version named, `inferred` means a reasoned reading, `unknown` means no source settles it. **Established** are as in [AGENTS.md](../../../AGENTS.md), and so is **inferred**. A line that rests
 only on how the simulator was driven is marked "simulator" because it says what the simulator did, not what silicon does.
 
 Source snapshots. All paths are in the Linux history tree. "v2.5.0" is commit `381ab1f5`, "v2.5.72" is

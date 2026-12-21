@@ -7,7 +7,7 @@ register facts the sources state are in `devices/ds1744/registers.toml`, and the
 `devices/ds1744/registers.md`. This page holds what that unit does not carry.
 
 Each fact carries one label. **Established** means the manufacturer specification states it, as the
-source records it; what software does is a **software expectation**. **Inferred** means arithmetic on an established fact. **Unknown** means the sources
+source records it; what software does is **established**. **Inferred** means arithmetic on an established fact. **Unknown** means the sources
 do not settle it, with the route that would. No fact here was measured on a board.
 
 ## Sources
@@ -66,7 +66,7 @@ do not settle it, with the route that would. No fact here was measured on a boar
 
 ## IO9 board
 
-What is settled (software expectation): the Origin 350, Onyx 350 and Tezro IO9 carries "NVRAM and time-of-day clock" behind the IOC4 byte bus at select 0 (offset `0x80000`), one part holding both,
+What is settled (established): the Origin 350, Onyx 350 and Tezro IO9 carries "NVRAM and time-of-day clock" behind the IOC4 byte bus at select 0 (offset `0x80000`), one part holding both,
 and the shipped IP35 PROM keeps its environment in a 32 KiB span there, to `0x7fd0`, with the clock in the top eight bytes at `0x7ff8` to `0x7fff`. That aperture matches a 32 KiB part with a
 clock at `0x7ff8` exactly: a DS1744 or an M48T35 fits; a 2 KiB DS1742 would fit only if the board aliases address lines; a 512 KiB DS1747 does not fit (its clock sits at `0x7fff8`). OpenBSD prints
 `DS1742W` without probing, so the name identifies nothing. An owner report mentions a replacement "Dallas" part and a SNAPHAT in the IO9, which suits the M48T35 family but names no marking, and a
@@ -93,11 +93,11 @@ measured read named under "IO9 board".
 **Established** (pages 4 to 6; the setting-the-clock section was replaced in revision 6/13): to set the clock set W (control bit 7), load the eight registers, then write 00h to the control register,
 which clears W, loads the century bits from that write and transfers the new values; to read set R (bit 6), read, then write 00h; to start a stopped oscillator clear OSC (seconds bit 7). A control write that sets W or R ignores the century bits it carries and leaves the stored century alone (page 5). The unused X
 bits must be written 0. Unknown: whether a clock register write with W clear, or an OSC write without the W handshake, takes effect; the datasheet loads the registers only between a W set and clear.
-Would be settled by writing a seconds value with W clear on a revision-matched part and reading it back. Also unknown: whether the part advances the day-of-week register; the same part would settle it. **Software expectation:** OpenBSD's clock access on the IO9 sets and clears these bits by read-modify-write of the control byte ([DS1742W](../ds1742/README.md#bring-up-sequence)).
+Would be settled by writing a seconds value with W clear on a revision-matched part and reading it back. Also unknown: whether the part advances the day-of-week register; the same part would settle it. **Established:** OpenBSD's clock access on the IO9 sets and clears these bits by read-modify-write of the control byte ([DS1742W](../ds1742/README.md#bring-up-sequence)).
 
 ## Byte order and the byte bus
 
-**Established:** one byte per address, BCD fields, no multi-byte value. **Software expectation:** byte accesses at natural offsets on a big-endian host and offset XOR 3 on a little-endian host
+**Established:** one byte per address, BCD fields, no multi-byte value. **Established:** byte accesses at natural offsets on a big-endian host and offset XOR 3 on a little-endian host
 ([IOC4 byte lanes](../ioc4/bytebus-clock.md#byte-lanes)).
 
 ## Error behaviour

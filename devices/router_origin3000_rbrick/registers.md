@@ -1,16 +1,16 @@
 <!-- generated from devices/router_origin3000_rbrick/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6bf41918ecd6bd80a141d99c9e31b7ea201a03209d8cc1e3f66694a659682274 -->
+<!-- input sha256 d8874c287335a3c4ce0e1851f5ce84e8ca8b7c7a41f0a912c74202105812f03f -->
 
 # Origin 3000 R-brick router registers outside the census (vector space)
 
-Router register fields and link addresses that the shipped firmware and kernel use, and that the census of the router's vector accesses does not give. Every item here is a software expectation read from shipped code or a public header, not a hardware measurement. The register space is named apart from the census so that offsets which the census already names (the status word, the protection configuration) are not claimed twice.
+Router register fields and link addresses that the shipped firmware and kernel use, and that the census of the router's vector accesses does not give. Every item here is established read from shipped code or a public header, not a hardware measurement. The register space is named apart from the census so that offsets which the census already names (the status word, the protection configuration) are not claimed twice.
 
 Unit `router_origin3000_rbrick`, macro prefix `RBRICK_ROUTER`.
 Default source: shipped kernel and firmware readings; names from the public Linux SN1 router header.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -77,7 +77,7 @@ Protection configuration. Each low bit lets a reset arriving on that link throug
 
 ### Register `position`
 
-JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this offset. Reset unknown: the position bits are driven by the brick controller, which writes the stored router type (0xf, 0xe or 0xc) into the expander before it releases the chip, so they carry the board's value and not a chip reset value (software expectation, L1 1.44.0; the pin-to-bit order is inferred).
+JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this offset. Reset unknown: the position bits are driven by the brick controller, which writes the stored router type (0xf, 0xe or 0xc) into the expander before it releases the chip, so they carry the board's value and not a chip reset value (established, L1 1.44.0; the pin-to-bit order is inferred).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

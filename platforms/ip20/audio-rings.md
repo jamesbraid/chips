@@ -5,7 +5,7 @@ a handshake register. This page records the word layouts, who updates which inde
 register-level view of the same traffic (DMA, interrupt block, HAL1) is on [the microcode page](audio-microcode.md); the host side of
 boot and the PROM are on [the audio platform page](audio.md). Labels as in [AGENTS.md](../../AGENTS.md).
 
-**Basis.** Everything here is a **software expectation**: what two shipped programs do to each other. It says nothing about what the
+**Basis.** Everything here is **established**: what two shipped programs do to each other. It says nothing about what the
 HPC1 does beyond what those programs rely on. Tags: **[6.5 indigo_dd]** the IRIX 6.5 `indigo_dd.o` (an ELF object with its symbol table;
 disassembled with a MIPS decoder and its relocations applied, not Ghidra); **[5.3 hdsp]** the IRIX 5.3 `hdsp.o` (ECOFF, same method);
 **[lod]** the microcode `hdsp.lod`, decoded with the DSP56300-family disassembler in the shared tooling and read against the DSP56001

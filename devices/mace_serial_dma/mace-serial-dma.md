@@ -9,7 +9,7 @@ bytes as it goes. The register offsets, widths and bit meanings are in
 formats, the interaction with the UART, and the open questions. The UART
 frontend itself is in [mace-base.md](../../platforms/ip32/mace-base.md).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 Sources:
 
@@ -75,7 +75,7 @@ pages 47 to 50), which is established:
 | `0xc0000000` and up | reserved |
 
 IRIX writes the physical page address of a contiguous eight-page allocation as
-the ring base, with no offset added (software expectation: `isa_dma_buf_init`
+the ring base, with no offset added (established: `isa_dma_buf_init`
 in the IP32 kernel object, 0x9010 to 0x9084; the other writes to the register
 are the reset values 1 and 0). Whether that address falls in the window above
 depends on where the allocation lands, so the shipped software's ring base can
@@ -126,7 +126,7 @@ is `0x400` (established, [mace] 127, table 58).
   empty and all ones means full (established, [mace] 127, table 59). Equal
   pointers mean empty on an output ring, so at most 127 of the 128 blocks can
   be queued (inferred); IRIX's free-space rule leaves one block unused, which
-  agrees (software expectation). Page 128
+  agrees (established). Page 128
   says that equal pointers mean full on input. On an input ring, depth zero is
   empty on page 127, yet equal pointers, which also give depth zero, mean full
   on page 128. Page 128 also says the engine counts 64-bit words, while page
@@ -163,7 +163,7 @@ bit 4 through the serial and parallel group, described in
   receive ring base pointed at unmapped memory on an O2).
 - The page does not say what a write to a pair-request bit does. The
   public Linux O2 interrupt code reads the status word and writes it back with
-  the edge bit cleared. That is a software expectation, so the write behaviour
+  the edge bit cleared. That is established, so the write behaviour
   is inferred from it and not established.
 
 ## Packet formats
@@ -245,7 +245,7 @@ control byte and a data byte.
 
 ## Bring-up sequence
 
-The specification gives no sequence. What IRIX does (software expectation, read from the IRIX serial driver source):
+The specification gives no sequence. What IRIX does (established, read from the IRIX serial driver source):
 
 1. Install the interrupt handler for CRIME vector 4 with a mask of ISA status bits 20 to 24 and 26 to 30 (every cause
    except the two receive-overrun bits).
@@ -259,22 +259,22 @@ The specification gives no sequence. What IRIX does (software expectation, read 
 
 A polled transmit path exists for the console before interrupts run: IRIX clears the transmit channel's DMA enable
 and empty-interrupt bits, writes the UART transmit register directly after polling its line status, and writes the
-saved control value back (software expectation).
+saved control value back (established).
 
 ## Software expectations
 
 - Transmit: IRIX computes free space as the ring size minus the depth register minus 32 bytes, builds a 32-byte
   block holding up to 16 characters (control byte 0x40, write transmit holding register, for each), writes it at the
   write pointer, advances the pointer by 32 with wrap at 4096 and writes it to the write-pointer register
-  (software expectation).
+  (established).
 - Receive: IRIX reads one 32-byte block at its software read pointer, stops at an all-zero word, clears every
   entry it has read, advances its pointer by 32, wraps to zero at the end of the ring and writes the read-pointer
-  register. The clear is what lets the zero word mark the end of data (software expectation; matches [mace] 129).
+  register. The clear is what lets the zero word mark the end of data (established; matches [mace] 129).
 - IRIX takes the receive control byte flags as bit 0 overrun, bit 1 parity, bit 2 framing, bit 3 break and bit 7
-  valid, which is the Bits column of the specification table, not its description column (software expectation).
+  valid, which is the Bits column of the specification table, not its description column (established).
 - IRIX never builds a delay or modem-control command pair: it sends modem-control writes directly to the UART
-  (software expectation).
-- Linux does not use serial DMA: it binds both ports as PIO 8250 devices (software expectation; see
+  (established).
+- Linux does not use serial DMA: it binds both ports as PIO 8250 devices (established; see
   [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
 
 ## Byte order
@@ -293,15 +293,15 @@ saved control value back (software expectation).
   (unknown, Open questions 5).
 - A received character's own errors travel in the control byte (break, framing, parity, overrun); an overrun pair
   also stops DMA (established, [mace] 130; see Receive pairs).
-- IRIX passes the four flags up to its serial layer as notifications and keeps going (software expectation).
+- IRIX passes the four flags up to its serial layer as notifications and keeps going (established).
 
 ## Timing and ordering
 
 - A delay pair holds the channel for the given number of milliseconds (established, [mace] 129, section 5.2.4).
 - The threshold interrupts are levels (established, [mace] 125 and 179), so they follow the threshold condition as the
   depth changes (inferred).
-- Software writes the ring data before it moves the write pointer, as IRIX does (software expectation). The ring
-  is 4 KiB and IRIX wraps its software pointers at that size ([mace] 123; software expectation).
+- Software writes the ring data before it moves the write pointer, as IRIX does (established). The ring
+  is 4 KiB and IRIX wraps its software pointers at that size ([mace] 123; established).
 
 ## Revision differences
 
@@ -313,7 +313,7 @@ saved control value back (software expectation).
 ## Errata and driver workarounds
 
 - IRIX performs its programmed I/O to these registers through wrappers its source calls a workaround for a CRIME 1.1
-  programmed-I/O read bug and warns not to change (software expectation). The IRIX source describes the bug as CRIME 1.1
+  programmed-I/O read bug and warns not to change (established). The IRIX source describes the bug as CRIME 1.1
   issuing bogus (phantom) reads to MACE addresses on its own. The wrappers bracket every read of a MACE or ISA or PCI
   register with interrupts blocked, a delay before the read (default 5 us) and a delay after it (default 5 us, both
   kernel tunables), so earlier bogus reads finish first; the delay after is there because back-to-back writes right
@@ -322,7 +322,7 @@ saved control value back (software expectation).
   restore. Which CRIME revision an O2 carries is unknown, and the CRIME 1.5 specification held does not list this bug.
   An emulator with no CRIME 1.1 needs none of it.
 - The specification itself asks software to keep the UART data and line-status interrupts off in DMA mode ([mace]
-  129); IRIX complies (software expectation, see the MACE page).
+  129); IRIX complies (established, see the MACE page).
 
 ## Board wiring
 

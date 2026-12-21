@@ -2,7 +2,7 @@
 <!-- generated from devices/r10000_identity/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c17ccc7ccc6cf1ef47a7bd99c82d7b3e9888790808ced4ad3360f2be770c8e38 -->
+<!-- input sha256 9aa4c5162c0075084dc11975c90f789f1dde328407f69a8884cf9cb451091dbf -->
 <genxml unit="r10000_identity" prefix="R10K" title="R10000 family processor identity and secondary-cache configuration fields" from="Linux v6.6 MIPS headers and CPU driver">
   <doc>Constants for the MIPS R10000 processor family as the public Linux kernel identifies it: the implementation and revision fields of the PRId register, the revision split that separates the R16000 from the R14000, and the Config fields that set the secondary cache size and line. This unit holds constants only; the processor's register layouts are in devices/r10000_identity/README.md. Grades: established means a manual states it for the R10000 (the page cites the printed page); software expectation means a public driver says it and nothing else does; inferred means a reasoned reading; unknown items are listed in the page.</doc>
   <constant name="CONF_SB_BIT" value="0xd" grade="established" from="Linux 6.6 MIPS Config register definitions"/>
@@ -10,16 +10,16 @@
   <constant name="CONF_SS_MASK" value="0x70000" grade="established" from="Linux 6.6 MIPS Config register definitions"/>
   <constant name="CONF_SS_SHIFT" value="0x10" grade="established" from="Linux 6.6 MIPS Config register definitions"/>
   <constant name="IMP_R10000" value="0x9" grade="established" from="Linux 6.6 MIPS processor identity definitions"/>
-  <constant name="IMP_R12000" value="0xe" grade="software expectation" from="Linux 6.6 MIPS processor identity definitions"/>
-  <constant name="IMP_R14000" value="0xf" grade="software expectation" from="Linux 6.6 MIPS processor identity definitions"/>
+  <constant name="IMP_R12000" value="0xe" grade="established" from="Linux 6.6 MIPS processor identity definitions"/>
+  <constant name="IMP_R14000" value="0xf" grade="established" from="Linux 6.6 MIPS processor identity definitions"/>
   <constant name="PRID_IMP_MASK" value="0xff00" grade="established" from="Linux 6.6 MIPS processor identity definitions"/>
   <constant name="PRID_IMP_SHIFT" value="0x8" grade="established" from="Linux 6.6 MIPS processor identity definitions"/>
   <constant name="PRID_REV_MASK" value="0xff" grade="established" from="Linux 6.6 MIPS processor identity definitions"/>
   <constant name="R16000_DISPLAY_MAJOR_OFFSET" value="0x2" grade="inferred"/>
   <constant name="R16000_PRID_1GHZ" value="0xf50" grade="inferred"/>
-  <constant name="R16000_REV_MAJOR_MIN" value="0x3" grade="software expectation" from="Linux 6.6 MIPS CPU probe"/>
-  <constant name="R16000_TLB_ENTRIES" value="0x40" grade="software expectation"/>
+  <constant name="R16000_REV_MAJOR_MIN" value="0x3" grade="established" from="Linux 6.6 MIPS CPU probe"/>
+  <constant name="R16000_TLB_ENTRIES" value="0x40" grade="established"/>
   <constant name="SCACHE_LINE_BASE_BYTES" value="0x40" grade="established" from="Linux 6.6 MIPS R4K cache setup"/>
   <constant name="SCACHE_SIZE_UNIT" value="0x80000" grade="established" from="Linux 6.6 MIPS R4K cache setup"/>
-  <constant name="SCACHE_WAYS" value="0x2" grade="software expectation" from="Linux 6.6 MIPS R4K cache setup"/>
+  <constant name="SCACHE_WAYS" value="0x2" grade="established" from="Linux 6.6 MIPS R4K cache setup"/>
 </genxml>

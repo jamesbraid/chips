@@ -1,6 +1,6 @@
 # Installer hang under relocation (Debian 7.11 ia64, Linux 3.2.78)
 
-Sibling of [sn2-io-discovery-3.2.md](sn2-io-discovery-3.2.md). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Sibling of [sn2-io-discovery-3.2.md](sn2-io-discovery-3.2.md). Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## What hangs
 

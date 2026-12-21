@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 99b431dda9d2341685a03d2ad0aeecf36425873a44d908c8d705d13299e75760 */
+/* input sha256 3133a0def3ec7704245a4559d34f6946a86cabf6cf1688d64a7128d93ebd9834 */
 /* Neterion Xframe 10-Gigabit Ethernet controller (SGI 10-Gigabit Ethernet
  * card), the offsets, bits and layouts the held sources establish */
 #ifndef XFRAME_GEN_H

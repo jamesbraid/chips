@@ -3,7 +3,7 @@
 Also searched as: console selection, `pod_console`, device list "jien", junk UART, ELSC (MSC) UART, IOC3 UART, network console, bring-up port,
 blink pattern `0xff`, `0xbf`, `0xb3`, `getc_timeout`, LED flash value, PROM 6.5-base (6.11) against 6.5.30 (6.156).
 
-Ratings follow [AGENTS.md](../../../AGENTS.md). The source is the public IRIX 6.5.7m PROM source; the images are PROM 6.156 (`0x1fc00000`, IRIX 6.5.30
+Labels follow [AGENTS.md](../../../AGENTS.md). The source is the public IRIX 6.5.7m PROM source; the images are PROM 6.156 (`0x1fc00000`, IRIX 6.5.30
 media) and PROM 6.11 (IRIX 6.5 base media, build of 29 April 1998), both unpacked as one segment loaded at `0xc00000001fc00000`. The I/O-board PROM's
 console open is in [prom-console-input.md](prom-console-input.md). The monitor's commands are in [prom-pod-monitor.md](prom-pod-monitor.md).
 

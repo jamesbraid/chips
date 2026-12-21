@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8ab9d01e49d64a2260efce22eb2d0d53a4e422737e9fe396b3611dc197d24445 */
+/* input sha256 7594b55861f7d28162cf273bdcba9b09b7117393b399162cb1d8306e4bcd90ba */
 /* Bedrock network interface (NI) registers: field layouts, port error bits and
  * routing tables */
 #ifndef BEDROCK_NI_GEN_H

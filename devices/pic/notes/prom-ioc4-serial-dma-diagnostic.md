@@ -2,7 +2,7 @@
 
 The IP35 CPU PROM 6.210 `serial_dma` diagnostic loops UART port 0 of an IOC4 back to itself through DMA rings behind a
 PIC and checks 126 received ring entries against a fixed pattern; this page records every store its IOC4 path issues and every value
-it waits for. A second path, which reads as the IOC3 variant, is summarised at the end. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was run.
+it waits for. A second path, which reads as the IOC3 variant, is summarised at the end. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Nothing was run.
 
 Image: unpacked IP35 PROM segment (sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`, load address
 `0xc00000001fc00000`; addresses are image addresses). Global pointer `0xc00000001fd6f740`. Register names for the IOC4
@@ -81,7 +81,7 @@ In order, from `0x1fc47578` (IOC4 base `a0`, PIC window `a1`, `B` in `a2`):
 - The PROM drives only port 0. The other three ports are programmed and reset but sent no data.
 - The expected order of events is: DMA of the TX ring through the PIC direct window (`DIR_MAP` offset plus bit 31 of the
   PCI address), UART loopback inside the IOC4, DMA of the RX ring back, with data-valid set by entry 125 before the
-  PROM reads it. Which entries arrive and with which status bits is the PROM's expectation (**software expectation**);
+  PROM reads it. Which entries arrive and with which status bits is the PROM's expectation (**established**);
   it is not a measurement of a real IOC4.
 - Unknown: the receive status byte a real IOC4 writes for a loopback byte (`0x80`, `0xc0`, or something else). The PROM
   expects `0xc0` in all 126 entries but polls only for `0x80` in entry 125, so a part that wrote `0xc0` for data bytes and

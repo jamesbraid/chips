@@ -63,7 +63,7 @@ doc = "Set the selection timeout. Mailbox 1 is bus 0's value and mailbox 2 is bu
 value = 0x361d
 grade = "inferred"
 from = "IRIX 6.5 Bedrock-class controller object: the separate ISP12160 controller program it carries is 27,706 bytes, and the program's image header word at index 3 is this value"
-doc = "Length in 16-bit words of the controller program the IRIX 6.5 Bedrock-class object downloads to this part, read from zero-based image word 3. The value is the length of one shipped program. It is a software expectation, not a chip fact, and says nothing about the RAM the chip has."
+doc = "Length in 16-bit words of the controller program the IRIX 6.5 Bedrock-class object downloads to this part, read from zero-based image word 3. The value is the length of one shipped program. It is established, not a chip fact, and says nothing about the RAM the chip has."
 
 [constants.DRIVER_SELECTION_TIMEOUT_DEFAULT]
 value = 250

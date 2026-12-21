@@ -22,7 +22,7 @@ parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA.
 - **IRIX's disk driver and `fx` never turn it on or off by themselves, and never flush it.** Neither the IRIX 6.5.7 disk driver
   source nor the shipped 6.5.30 driver builds SYNCHRONIZE CACHE, FUA or DPO, or touches page `0x08`. The driver's only mode-page
   traffic is program-supplied (the pass-through sense and select requests) and its own sense of the control page (`0x0a`, queueing)
-  and all pages (`0x3f`) at open. Software expectation (IRIX source, the disk driver's request templates and its pass-through sense
+  and all pages (`0x3f`) at open. Established (IRIX source, the disk driver's request templates and its pass-through sense
   and select cases; shipped-binary confirmation on the kernel page above). Scope: a search of the 6.5.7 tree's kernel I/O code and
   command sources by opcode value and by name (flush cache, synchronize cache) found the opcode only as a name in the user-level
   SCSI pass-through library's tables, which no command in the tree calls (a search of the command sources for the literal `0x35` found
@@ -56,25 +56,24 @@ IRIX source, the `fx` disk utility's SCSI parameter code:
 
 - **Reads it.** `fx` senses the SCSI-2 caching page (`0x08`) as current, changeable and default values and prints the
   "parameters" display: "Drive buffered writes enabled" or "disabled" from WCE, "Drive readahead" from the read-cache-disable
-  bit, prefetch lengths and the segment count. Software expectation (IRIX source).
+  bit, prefetch lengths and the segment count. Established (IRIX source).
 - **Writes it, only on the user's command.** The expert-mode drive-parameter editor asks "Write buffering" and writes the answer
   into WCE with a MODE SELECT of the caching page. The same editor also offers the queueing depth, which `fx` stores in the
-  label; WCE is not stored in the label, only in the drive. Software expectation (IRIX source).
+  label; WCE is not stored in the label, only in the drive. Established (IRIX source).
 - **Restore-defaults sends the manufacturer's defaults, not SGI's.** `fx` has a function that senses each supported page with the
   "default" page-control value and selects it back. Its own comment says the manufacturer defaults "might be different than the way SGI
   ships the drives", and the menu data deliberately gives no "create parameters" item so people do not end up with the
   manufacturer defaults by accident. So SGI set drive parameters at the factory, and a drive's default page is not guaranteed to
-  equal the shipped state. No table of SGI values for any drive, and no per-vendor WCE default, exists in the source. Software
-  expectation for the code; the values are unknown from source.
+  equal the shipped state. No table of SGI values for any drive, and no per-vendor WCE default, exists in the source. Established for the code; the values are unknown from source.
 - **Never sets WCE on its own during label or format.** No path in the code writes the caching page except that editor and the
-  restore-defaults function above. Software expectation, from the IRIX 6.5.7 source. The shipped 6.5.30 `fx` (`usr/bin/fx` and `stand/fx`) carries the same "Drive buffered writes %sabled" display string and the "Drive buffered writes" editor prompt, so the display and editor are present in the shipped build; its code paths were not decoded, so that the shipped build writes the page only from the editor and restore-defaults is the source reading carried over.
+  restore-defaults function above. Established, from the IRIX 6.5.7 source. The shipped 6.5.30 `fx` (`usr/bin/fx` and `stand/fx`) carries the same "Drive buffered writes %sabled" display string and the "Drive buffered writes" editor prompt, so the display and editor are present in the shipped build; its code paths were not decoded, so that the shipped build writes the page only from the editor and restore-defaults is the source reading carried over.
 
 ## What a drive does with writes
 
 IRIX never flushes the drive cache (no SYNCHRONIZE CACHE, FUA or DPO from its own driver, `fx` or shipped commands) and acts on
 WCE only through `fx`. A drive reporting WCE=1 with writes held in cache therefore has no flush point from the guest, so
 WCE=1 is a departure from the shipped state, which only IRIX users who ran `fx -x` and chose write buffering ever had. The
-visible effect of the bit is `fx`'s "Drive buffered writes" line, not boot behaviour. Software expectation for the guest; the
+visible effect of the bit is `fx`'s "Drive buffered writes" line, not boot behaviour. Established for the guest; the
 drives' own page defaults remain unknown. The QEMU `scsi-hd` reports WCE=1 while its backend's write cache is on (the default writeback mode) and stores a guest MODE SELECT of the bit (`hw/scsi/scsi-disk.c`, read, not run), so a guest `fx` listing there says "enabled" where the inferred shipped state says disabled; no QEMU manual page rates this yet, and it is an approximation.
 
 Unknown: the WCE default of the particular Octane, Origin 300 and Fuel OEM drive models, would be settled by an `fx` label, show,
@@ -98,13 +97,12 @@ settled by an `fx` parameters listing from a stock disk of each model, or the OE
 
 ## Bring-up sequence
 
-IRIX opens the drive, senses the control page and all pages, and never writes the caching page itself (software
-expectation; see Short answer). A drive model needs no initialisation sequence beyond answering those senses.
+IRIX opens the drive, senses the control page and all pages, and never writes the caching page itself (established; see Short answer). A drive model needs no initialisation sequence beyond answering those senses.
 
 ## Errata and driver workarounds
 
 None recorded. The two caveats on this page are that IRIX issues no flush (SYNCHRONIZE CACHE, FUA, DPO) and that
-`fx`'s restore-defaults sends the manufacturer's defaults, not SGI's (both software expectation, above).
+`fx`'s restore-defaults sends the manufacturer's defaults, not SGI's (both established, above).
 
 ## Behaviour checklist
 

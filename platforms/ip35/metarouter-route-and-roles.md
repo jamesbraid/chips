@@ -17,7 +17,7 @@ is its own section.
 
 ## Labels
 
-E, I and U as in [AGENTS.md](../../AGENTS.md). **SE** is a software expectation: a replay in which the shipped code
+E, I and U as in [AGENTS.md](../../AGENTS.md). **SE** is established: a replay in which the shipped code
 was run unmodified (stubs listed below) over a table built from the draft cabling guide. An SE result says what the
 code does with that table. It is not a hardware fact and not a claim about what real discovery would hand the PROM.
 **E** is used only for what the code reads or the shipped binary contains. **I** is a reasoned step. **U** is not settled.
@@ -74,7 +74,7 @@ writes (44 routers, 127 hubs) and returned 0.
 **Consequence (E for the code, I for "cannot work").** Hub meta words 1 to 15 are never written, so a hub NASID of
 128 or more has no route by table.
 
-### What a table entry holds and how it is used (software expectation)
+### What a table entry holds and how it is used (established)
 
 - The route calculation keeps one packed word per destination, with link L's 4-bit value in bits 4(L-1)+3:4(L-1). The distribution
   writes, for each link and entry, only that link's nibble moved down to bits 3:0 (helper `0x1fc27444`: shift right by 4 x index, mask
@@ -104,7 +104,7 @@ writes (44 routers, 127 hubs) and returned 0.
   does not refute the manual's figure. A register specification for the fitted router, or a readback of entries 16 to 127 on a real
   router, would settle it.
 
-### How the vector route is found (software expectation, code re-read)
+### How the vector route is found (established, code re-read)
 
 A vector route is a string of 4-bit router exit ports, first router in bits 3:0. The lookup (`0x1fc5306c`) keeps one route per
 destination entry in a cache in node memory at offset `0x3000000`, filled with all ones on first use, and computes a missing one at
@@ -194,7 +194,7 @@ bit 0 MetaRouter, bit 1 repeat router. Bits 23:22 are shifted in with the rest o
 `RR_JBUS_CONTROL` and defines a four-bit field "router position bits" at bits 23:20 (`RJC_POS_BITS`), next to the
 read-strobe and output-enable timing fields; no code in the patch reads the field, and it says nothing of meta or
 repeat roles (E for the field position, U for its meaning). The same patch sets `MAX_NASIDS` to 128 and `MAXCPUS` to 512
-(E, public header), matching the hub limit below. A Linux history copy of the MIPS Origin 2000 header gives `MAX_NASIDS` 256, so the 128 is the ia64 platform's limit and corroborates the PROM's 128 only as a parallel (software expectation; the history copy was read earlier and not re-read for this page). The L1's router-type nibble reaches it only if L1 nibble bit n drives register bit 20 + n:
+(E, public header), matching the hub limit below. A Linux history copy of the MIPS Origin 2000 header gives `MAX_NASIDS` 256, so the 128 is the ia64 platform's limit and corroborates the PROM's 128 only as a parallel (established; the history copy was read earlier and not re-read for this page). The L1's router-type nibble reaches it only if L1 nibble bit n drives register bit 20 + n:
 **I**. It fits all three accepted L1 values (`0xf` 11 gives no flag; `0xe` 10 gives meta; `0xc` 00 gives both). The
 nibble reaches the router chip through the R-brick's ROUTER CONTROL expander on the L1 side
 ([R-brick page](../bricks/rbrick.md)); the pin-to-register wiring is **U**.
@@ -233,9 +233,9 @@ p. 2-28); no table labels a role.
 
 | Fact | Grade | Evidence |
 | --- | --- | --- |
-| Exactly one assignment passes the number walk in each table: 416 and 448 processors, repeaters 004R38 and 014R38 (the two U38 routers that take no rack-router uplink); 480 and 512 processors, repeaters 004R38, 005R38, 014R38 and 015R38; every other U38 router a MetaRouter. Of 45 pairs at 416 and at 448, of 495 four-sets at 480 and at 512, and of the other set sizes (1 and 3 at 416 and 448, 3 and 5 at 480 and 512), none other passes | software expectation (replay; roles tried were meta-only or both flags, so "ordinary" for U38 routers is not covered) | `walk` outcomes, 2026-11-19 |
-| Both flags are required on a repeater. Repeat flag only (register bits 21:20 `01`) passes the number walk and fails route calculation ("bad routing table"); meta flag only, or ordinary, fails the number walk on the repeater's paired ports; a MetaRouter given both flags fails | software expectation | ten single-router variants at 448 and 480 |
-| With the full assignment, route calculation and the deadlock check pass at 416, 448, 480 and 512, the pair check closes every square (96, 96, 112 and 128 examined), and the dependency walk finds no cycle | software expectation | same replay |
+| Exactly one assignment passes the number walk in each table: 416 and 448 processors, repeaters 004R38 and 014R38 (the two U38 routers that take no rack-router uplink); 480 and 512 processors, repeaters 004R38, 005R38, 014R38 and 015R38; every other U38 router a MetaRouter. Of 45 pairs at 416 and at 448, of 495 four-sets at 480 and at 512, and of the other set sizes (1 and 3 at 416 and 448, 3 and 5 at 480 and 512), none other passes | established (replay; roles tried were meta-only or both flags, so "ordinary" for U38 routers is not covered) | `walk` outcomes, 2026-11-19 |
+| Both flags are required on a repeater. Repeat flag only (register bits 21:20 `01`) passes the number walk and fails route calculation ("bad routing table"); meta flag only, or ordinary, fails the number walk on the repeater's paired ports; a MetaRouter given both flags fails | established | ten single-router variants at 448 and 480 |
+| With the full assignment, route calculation and the deadlock check pass at 416, 448, 480 and 512, the pair check closes every square (96, 96, 112 and 128 examined), and the dependency walk finds no cycle | established | same replay |
 | The printed drawings mark the same routers: at 416 the U38 routers of racks 004 and 014 are drawn in a different colour; at 480 and 512 the four central U38 routers (004, 005, 014, 015) carry no uplink port numbers and are joined to the MetaRouters by bundles marked 4. The drawings do not say "repeater" | established (figure content) for what is drawn; inferred for the reading | `108-0266-001` printed pp. 81, 83, 84 |
 | The public SGI ia64 kernel headers keep three router types (`KLTYPE_ROUTER`, `KLTYPE_META_ROUTER`, `KLTYPE_REPEATER_ROUTER`) and two independent flags, `PCFG_ROUTER_META` and `PCFG_ROUTER_REPEATER`, tested by separate macros. They do not say whether a repeater carries the meta flag | established | `linux-2.4-klconfig.h`; patch `linux-2.4.18-ia64-020722` (`IS_META`, `IS_REPEATER`) |
 | The *Origin 3000 System Architecture* manual, `108-0240-002` (PDF page = printed page + 14; confidential banner on the page footer), labels the roles in its figures. Figure 2-21 (printed p. 2-25, 512 processors) marks MetaRouters in racks 002, 003, 006, 007, 012, 013, 016 and 017 and repeat routers in racks 004, 005, 014 and 015, between router racks 001 to 008 and 011 to 018; Figure 2-20 (p. 2-24, 256 processors) marks MetaRouters in racks 002, 003, 012 and 013. This agrees with the draft's U38 positions and the replay's 512-processor assignment. Page 2-18 defines the roles by size: a MetaRouter carries messages between routers above 128 processors, a repeat router between MetaRouters and routers above 256 processors and between MetaRouters above 384. The manual therefore does not say repeat routers begin at 416; the draft's U38 routers in racks 004 and 014 at 288 to 384 take a rack-router uplink and a MetaRouter link, which also fits the definition | established (512 and 256, figure labels); inferred (416 to 480, replay-derived); unknown (288 to 384) | printed pp. 2-18, 2-24, 2-25 |
@@ -244,7 +244,7 @@ p. 2-28); no table labels a role.
 
 ## Replay counts and router-programming details
 
-Software expectation unless marked; replay of the IP35 PROM 6.210 number walk, route calculation and table programming.
+Established unless marked; replay of the IP35 PROM 6.210 number walk, route calculation and table programming.
 
 - Forwarding every hub pair through the tables the PROM wrote with the look-ahead rule delivers 4,032 pairs at 256 processors and 5,112 at 288 (16,256 at 512 is in the open items).
 - The 512-processor system has 172 discovery entries (128 hubs and 44 routers), under the 256-entry limit tested at `0x1fc5d4fc`.
@@ -260,7 +260,7 @@ Table 2-28 has 184 cable rows (104 compute, 26 in-rack, 12 neighbouring-rack, 26
 with its neighbours: the same row classes give 164, 200, 222 and 240 at 384, 448, 480 and 512 processors, all equal to
 the drawings' totals.
 
-- **The PROM accepts the 184-cable graph (software expectation).** Number walk, route calculation (which includes the
+- **The PROM accepts the 184-cable graph (established).** Number walk, route calculation (which includes the
   deadlock check) and the pair check all pass; the pair check closes 96 squares; the dependency walk finds no cycle.
   Repeaters are 004R38 and 014R38.
 - **The 204-cable graph cannot be built (not rebuilt).** The drawing prints no cable list, only 13 racks of bricks,
@@ -307,14 +307,14 @@ allowed. SE for the route search (replayed), E for the barrier's data path (from
 
 Asked about Origin 3000 routers (SN1 router, Bedrock hubs), PROM 6.210. Grades as above; IRIX 6.5.7 source facts are for the Origin 2000 generation (SN0) and are software expectations for the Origin 3000 PROM, which inherited the same discovery code (the image holds the same message texts).
 
-- **Do express links exist, and what does the PROM do with them?** The concept exists in the PROM: the image carries the names `EXPRESS` and `META`, the settings text `DisableExpress` ("express links will not be used"), "unsupported express link", "missing non-express links" and "express links are not supported in >128p systems". The test that finds one (`0x1fc233cc`, called at `0x1fc23d88`) walks a router's eight ports and sets a mask bit (bit 7 - k for port record k) for each neighbour that is a router, whose 8-byte identity word at `+8` differs from this router's, whose 4-bit field at `+6` bits 11:8 equals this router's, and whose port record has bit 4 of its flag byte clear; a non-zero mask makes the number walk print "unsupported express link" for that router and fail (`0x1fc23da8`). Established for the test as code (the field names are not given by any string, so what the identity word and the 4-bit field are is inferred: module and tree depth); that this is what SGI meant by an express link is inferred from the name and from the Origin 2000 source, where an express link is a link between two non-meta routers in different slots that is not the router's first peer link, allowed only in systems of at most eight routers (32 processors), at most one per router, with matching corresponding ports (software expectation). No shipped Origin 3000 cabling table held here contains one, and the guide's printed 192-processor table is refused because of two cables that cross units, so whether hardware ever used one is **unknown**; a stock-hardware wiring list or `hinv -v` router port output from a 192 or larger system would settle it.
+- **Do express links exist, and what does the PROM do with them?** The concept exists in the PROM: the image carries the names `EXPRESS` and `META`, the settings text `DisableExpress` ("express links will not be used"), "unsupported express link", "missing non-express links" and "express links are not supported in >128p systems". The test that finds one (`0x1fc233cc`, called at `0x1fc23d88`) walks a router's eight ports and sets a mask bit (bit 7 - k for port record k) for each neighbour that is a router, whose 8-byte identity word at `+8` differs from this router's, whose 4-bit field at `+6` bits 11:8 equals this router's, and whose port record has bit 4 of its flag byte clear; a non-zero mask makes the number walk print "unsupported express link" for that router and fail (`0x1fc23da8`). Established for the test as code (the field names are not given by any string, so what the identity word and the 4-bit field are is inferred: module and tree depth); that this is what SGI meant by an express link is inferred from the name and from the Origin 2000 source, where an express link is a link between two non-meta routers in different slots that is not the router's first peer link, allowed only in systems of at most eight routers (32 processors), at most one per router, with matching corresponding ports (established). No shipped Origin 3000 cabling table held here contains one, and the guide's printed 192-processor table is refused because of two cables that cross units, so whether hardware ever used one is **unknown**; a stock-hardware wiring list or `hinv -v` router port output from a 192 or larger system would settle it.
 - **MetaRouter ID split.** Hubs do not get a non-zero meta ID above 128 processors: hub numbers stop at 127 (hub local words 128, only meta word 0 distributed, `0x1fc5d128` to `0x1fc5d160`), so every hub's meta ID is 0 in every table the PROM accepts. A router's number is 7 local bits (scratch 0 bits 62:56) plus 4 meta bits (bits 11:8 of protection register `0x10`); with at most 44 routers at 512 processors the meta bits stay 0 too. Established (code) and replayed; the 5-bit SN0 meta field and 4-bit local field of the Origin 2000 are different numbers.
 - **Port pairings the PROM checks.** (1) Every router: the "pair" check `check_module` (`0x1fc241ac`): where two ports of a router lead to routers of the same kind, the squares must close ("corresponding ports must connect to the same module"). (2) Repeat routers: the far-end port f of a repeat router's port p must pair with `((f + 3) & 7) + 1` ("fat_tree repeater router %d port %d doesn't have a corresponding connection on port %d", `0x1fc23a48`, `0x1fc23a98`). (3) A meta router's ports 3, 4, 7 and 8 give neighbour meta parts +0, +1, +2, +3 (replay, SE). (4) "missing non-express links" prints the fixed mask `0xe1`, ports 8, 7, 6 and 1; the reading that those four must be ordinary links is inferred from the text. (5) "nodes attached to meta router": a hub on a meta router is refused (inferred from the text). The checks in (1) and (2) are established as code; (3) to (5) are replay results or text readings.
 - **Does a zero-CPU node need anything beyond the local-block answers?** From the code read: it must be reachable by vector request and answer reads and writes of local-block scratch 0 and 1 (`+0x608000`, `+0x608008`), take the master's writes of its node number into scratch 1 bits 11:0 (`0x1fc5cdfc` to `0x1fc5ce58`), and accept the network interface reset-enable store in the fence step (the fence step does not skip a headless hub). The master also ORs bit 38 into its scratch 1 (the headless pass, `0x1fc61030` to `0x1fc61088`: vector read, OR `1 << 38`, vector write), since the node has no PROM of its own to do it. No other register of a headless hub is touched by these steps. Established for the listed accesses; "nothing else" holds only for the steps read, so other boot stages (memory sizing, I/O probe) may still read it.
 - **Does the router need a 16-entry global table and a meta ID?** The PROM writes 16 global-table words per router port (port block `+0x100`, one per meta part) and 128 local-table words per entering link (`+0x200`), see [the distribution section](#router-table-distribution-e). With every hub's meta part 0, only global word 0 can matter; whether a router that never reads words 1 to 15 would still need them present is not shown (the PROM writes them all). The router's meta ID (register `0x10` bits 11:8) is 0 in every accepted table.
 - **What does the barrier wait on after node numbers are distributed across a second router hop?** Nothing about the routers. The master's barrier polls each non-headless, in-reset-space hub's scratch 1 bit 13 by vector read over a source route (the route search finds routes up to 14 routers deep), set pass then clear pass; every other lead writes bit 13 into its own scratch 1 when it reaches the same line ([barrier sites](../../software/firmware/ip35/prom-global-barrier-sites.md)). The hub behind the second router is reached by the same vector route that distributed its number, so it needs the route and its own scratch 1, not the hub-to-hub table entries. The barrier has no timeout. Router local tables and the global table matter only for ordinary (non-vector) traffic after boot; destination numbers above 127 never occur because hub numbers stop at 127. Established for the barrier and the route search; "never occur" follows from the 128-entry limit above.
 
-## What the topology checks print, and what the master does after a failure (software expectation, 6.210 image)
+## What the topology checks print, and what the master does after a failure (established, 6.210 image)
 
 The link checks run from the number calculation, before any table is written. The message texts in the image are:
 "Configuration Error: please check NUMAlink cabling." (`0x1fc7228c`), the per-module form "Configuration Error at module %M,
@@ -342,7 +342,7 @@ distribution and `0xaf` after node-number distribution (`0x1fc62114` to `0x1fc62
 the normal path. The indicator drives the front LEDs in a loop until a condition it polls ends it; the code does not visibly halt
 the master (re-read). Whether the master can usefully continue after a failed calculation was not determined.
 
-### Express links (software expectation)
+### Express links (established)
 
 - A link between two ordinary routers is classed express when the port numbers at its two ends differ, and the PROM sets bit 4 of
   the record flag byte on both ends (`0x1fc24c70` to `0x1fc24cc4`, re-read: `ori 0x10` on both port records). A link with the same

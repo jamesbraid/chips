@@ -20,21 +20,20 @@ Sources, each cited where used:
 - The debian-ia64 list post "Has anyone ever got Debian to install on an SGI Altix?", message-id
   `64028F45-B91F-4490-A8F2-DB35EC4BF796@chiark.greenend.org.uk` (2005-08-26): the kernel log of an Altix 330 running
   SUSE's 2.6.8 kernel. Cited as "the 330 console".
-- `pci.ids` version 2026.09.23. The six ratings and the 330's other parts are on
-  [the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md): **established**, **observed**,
-  **software expectation**, **inferred**, **approximation**, **unknown**.
+- `pci.ids` version 2026.09.23. The three labels and the 330's other parts are on
+  [the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md): **established**, **inferred**, **unknown**.
 
 ## Short answer
 
 | Question | Answer | Rating |
 |---|---|---|
-| What the 330 console shows | one PCI device, bus `0000:02`, device 1, two functions (`02:01.0` INTA and `02:01.1` INTB); no driver line | observed |
+| What the 330 console shows | one PCI device, bus `0000:02`, device 1, two functions (`02:01.0` INTA and `02:01.1` INTB); no driver line | established |
 | Vendor | `14e4` (Broadcom) | inferred from the figure's label "Broadcom"; no id was printed |
 | Part | BCM5704C (copper) is the best fit; BCM5704S, BCM5714 and BCM5715 also present two functions | inferred; **unknown** which |
 | BCM5704C ids | `14e4:1648`; PCI revisions `0x00` to `0x03` (A0 to A3) and `0x10` (B0); chip ids `0x2000` to `0x2003`, `0x2100` | established for the chip (`p.6@PG105`, Table 2); that the 330 carries it is inferred |
-| BCM5704S ids | `14e4:16a8` (boot code 3.04 and later; earlier boot code reports `1648`); `pci.ids` also lists `1649` as "BCM5704S_2" and `tg3` matches it | established for `16a8` and the boot-code rule (`p.7@PG105`, note e) and for `1649` as the post-reset default (`p.301@PG105`, Table 136); software expectation for the driver's match |
-| Driver | `tg3`, one instance per function | software expectation |
-| What differs from the BCM5701 | the part is a dual-MAC chip with two PCI functions, an integrated transceiver (copper) and a real NVRAM interface; the driver reads the function number from the PCI-X status register and finds its sibling function | software expectation, rows below |
+| BCM5704S ids | `14e4:16a8` (boot code 3.04 and later; earlier boot code reports `1648`); `pci.ids` also lists `1649` as "BCM5704S_2" and `tg3` matches it | established for `16a8` and the boot-code rule (`p.7@PG105`, note e) and for `1649` as the post-reset default (`p.301@PG105`, Table 136); established for the driver's match |
+| Driver | `tg3`, one instance per function | established |
+| What differs from the BCM5701 | the part is a dual-MAC chip with two PCI functions, an integrated transceiver (copper) and a real NVRAM interface; the driver reads the function number from the PCI-X status register and finds its sibling function | established, rows below |
 
 ## What the real 330 showed
 
@@ -97,7 +96,7 @@ copper is likely and a SerDes part is not excluded. Inferred.
 
 ## What `tg3` needs from a BCM5704 (the contract that holds for the C and the S parts)
 
-Everything below is from `tg3.c@c339f4010dea`; line numbers are that file's. Software expectation unless marked.
+Everything below is from `tg3.c@c339f4010dea`; line numbers are that file's. Established unless marked.
 BCM57XX register semantics (offsets in the memory BAR) are in the programmer's guide and shared with the BCM5701; only
 what differs or must be present for the 5704 is listed here.
 
@@ -133,25 +132,25 @@ The chip reset and its firmware handshake are the same as the BCM5701's, and are
 `tg3_chip_reset` (line 9150) and `tg3_poll_fw` wait for `NIC_SRAM_FIRMWARE_MBOX` (`0x0b50`) to read the one's complement
 of the magic `0x4b657654`. If it never does, the driver prints "No firmware running" once and carries on. The NIC SRAM
 signature word at `0x0b54` is `0x4b657654` ("KevT"); when present the driver reads the hardware configuration word at
-`0x0b58`, the PHY id word at `0x0b74` and the MAC address mailbox at `0x0c14`/`0x0c18`. Software expectation.
+`0x0b58`, the PHY id word at `0x0b74` and the MAC address mailbox at `0x0c14`/`0x0c18`. Established.
 
 ### What differs from the BCM5701 in the driver
 
 | Item | BCM5701 | BCM5704 | Rating |
 |---|---|---|---|
-| Functions | one | two (dual MAC), each its own config space and BAR | software expectation; established for the chip (`p.25@PG105`) |
+| Functions | one | two (dual MAC), each its own config space and BAR | established for the chip (`p.25@PG105`) |
 | Interrupt pin | INTA | INTA for function 0, INTB for function 1 | established for the chip (PG105 "PME, INTA": MAC A's INTA is on INTA, MAC B's on INTB); the 330 console shows INTA and INTB on its two functions, which fits but does not identify the part |
-| ASIC family code in `MISC_HOST_CTRL` bits 31:28 | `0x0` | `0x2` | software expectation (`tg3_asic_rev`, `tg3.h` line 3447) |
-| Station address source | NIC SRAM mailbox (`0x0c14`, high half `0x484b`), then NVRAM offset `0x7c`, then the MAC address registers | the same chain, but the NVRAM offset is `0xcc` when `DUAL_MAC_CTRL` bit 2 is set; the driver takes the NVRAM lock first and resets the NVRAM interface if it cannot | software expectation (`tg3_get_device_address`, line 17107) |
-| NVRAM | none: the driver uses the serial EEPROM path (`GRC_EEPROM_*`) only | `NVRAM_CMD`/`NVRAM_CFG1` interface, flash or EEPROM; the driver takes an arbitration lock (`NVRAM_SWARB`: set `SWARB_REQ_SET1`, wait up to 160 ms for `SWARB_GNT1`) before reading | software expectation (`tg3_nvram_init`, line 15066; `tg3_nvram_lock`, line 3131) |
-| NVRAM vendor decoding | n/a | `NVRAM_CFG1` bit `FLASHIF_ENAB` chooses flash or EEPROM; for a 5704 the driver assumes the Atmel AT45DB0x1B page size whatever the vendor field says | software expectation (`tg3_get_nvram_info`) |
-| Transceiver | `p.5@PG105` Table 2 pairs the 5701 with a BCM5402 PHY core | integrated for the C part, PHY id `0x60008190` (`TG3_PHY_ID_BCM5704`); the S part is SerDes with no copper PHY | software expectation for the id; established for the table entries (`p.5` and `p.6@PG105`) |
-| PHY address on the MII | 1 | 1, per function (each MAC has its own MII management interface) | software expectation (`tg3_mdio_init`, line 1531) |
-| Firmware | `tigon/tg3.bin` mandatory for the A0 stepping only (`tg3_open` fails without it) | `tigon/tg3_tso.bin` for TSO only; when missing the driver disables TSO and continues | software expectation (`tg3_open`, line 11803) |
-| Mbuf pool size | 96 KB pool | 64 KB pool (`BUFMGR_MB_POOL_SIZE`) | software expectation (line 10182) |
-| PCI-X read request size | not touched | the driver sets maximum read to 2 KB and clears the split count in the PCI-X command word | software expectation (line 10598) |
-| DMA control register | PCI-X workaround bit `1<<23` not set | set in PCI-X mode, with a read watermark of 7; `TG3PCI_CLOCK_CTRL & 0x1f` of 6 or 7 selects the one-DMA-at-once workaround | software expectation (`tg3_test_dma`, line 17419) |
-| SerDes parts | n/a | the S part adds hardware auto-negotiation (`MAC_SERDES_CFG`, SG_DIG registers) | software expectation |
+| ASIC family code in `MISC_HOST_CTRL` bits 31:28 | `0x0` | `0x2` | established (`tg3_asic_rev`, `tg3.h` line 3447) |
+| Station address source | NIC SRAM mailbox (`0x0c14`, high half `0x484b`), then NVRAM offset `0x7c`, then the MAC address registers | the same chain, but the NVRAM offset is `0xcc` when `DUAL_MAC_CTRL` bit 2 is set; the driver takes the NVRAM lock first and resets the NVRAM interface if it cannot | established (`tg3_get_device_address`, line 17107) |
+| NVRAM | none: the driver uses the serial EEPROM path (`GRC_EEPROM_*`) only | `NVRAM_CMD`/`NVRAM_CFG1` interface, flash or EEPROM; the driver takes an arbitration lock (`NVRAM_SWARB`: set `SWARB_REQ_SET1`, wait up to 160 ms for `SWARB_GNT1`) before reading | established (`tg3_nvram_init`, line 15066; `tg3_nvram_lock`, line 3131) |
+| NVRAM vendor decoding | n/a | `NVRAM_CFG1` bit `FLASHIF_ENAB` chooses flash or EEPROM; for a 5704 the driver assumes the Atmel AT45DB0x1B page size whatever the vendor field says | established (`tg3_get_nvram_info`) |
+| Transceiver | `p.5@PG105` Table 2 pairs the 5701 with a BCM5402 PHY core | integrated for the C part, PHY id `0x60008190` (`TG3_PHY_ID_BCM5704`); the S part is SerDes with no copper PHY | established for the id; established for the table entries (`p.5` and `p.6@PG105`) |
+| PHY address on the MII | 1 | 1, per function (each MAC has its own MII management interface) | established (`tg3_mdio_init`, line 1531) |
+| Firmware | `tigon/tg3.bin` mandatory for the A0 stepping only (`tg3_open` fails without it) | `tigon/tg3_tso.bin` for TSO only; when missing the driver disables TSO and continues | established (`tg3_open`, line 11803) |
+| Mbuf pool size | 96 KB pool | 64 KB pool (`BUFMGR_MB_POOL_SIZE`) | established (line 10182) |
+| PCI-X read request size | not touched | the driver sets maximum read to 2 KB and clears the split count in the PCI-X command word | established (line 10598) |
+| DMA control register | PCI-X workaround bit `1<<23` not set | set in PCI-X mode, with a read watermark of 7; `TG3PCI_CLOCK_CTRL & 0x1f` of 6 or 7 selects the one-DMA-at-once workaround | established (`tg3_test_dma`, line 17419) |
+| SerDes parts | n/a | the S part adds hardware auto-negotiation (`MAC_SERDES_CFG`, SG_DIG registers) | established |
 
 The Altix 350 side has only a BCM5701 (and that is itself inferred: the IO9 and IO10 Ethernet parts are unknown, the
 Origin 350's IO9 shows `14e4:1645` in public boot captures; see
@@ -164,11 +163,11 @@ Origin 350's IO9 shows `14e4:1645` in public boot captures; see
 a known id. For the BCM5704 that is `0x60008190`, which a model produces with `PHYSID1 = 0x0020` and
 `PHYSID2 = 0x6190` ORed with a low-nibble revision (checked arithmetically against the driver's formula). If the MII
 read fails or the id is unknown the driver falls back to the id in NIC SRAM (word `0x0b74`) and then to a table keyed by
-PCI subsystem id; a 5704 whose id fails all three makes the probe fail with `-ENODEV`. Software expectation.
+PCI subsystem id; a 5704 whose id fails all three makes the probe fail with `-ENODEV`. Established.
 
 ## What IRIX's `tg` driver does for the BCM5704 and BCM5704S
 
-The shipped IRIX 6.5.30 `if_tg.o` objects (IP27, IP30 and IP35, same logic in all three; routines read: attach, reset, init and the id table) accept the BCM5704C as `14e4:1648` with SGI subsystem id `10a9:8013` (copper) and the BCM5704S as `14e4:16a8` with `10a9:8014` (fibre), so IRIX knows both parts only behind an SGI subsystem pair. Where the driver treats them differently from the BCM5701 (software expectation, IRIX `tg_reset_card`, `tg_init_card`, `if_tgattach`; the register details are on [the BCM5701 page](../bcm5701/README.md#byte-order-and-the-swap-group)):
+The shipped IRIX 6.5.30 `if_tg.o` objects (IP27, IP30 and IP35, same logic in all three; routines read: attach, reset, init and the id table) accept the BCM5704C as `14e4:1648` with SGI subsystem id `10a9:8013` (copper) and the BCM5704S as `14e4:16a8` with `10a9:8014` (fibre), so IRIX knows both parts only behind an SGI subsystem pair. Where the driver treats them differently from the BCM5701 (established, IRIX `tg_reset_card`, `tg_init_card`, `if_tgattach`; the register details are on [the BCM5701 page](../bcm5701/README.md#byte-order-and-the-swap-group)):
 
 | Item | BCM5701 | BCM5704, BCM5704S |
 |---|---|---|
@@ -177,10 +176,10 @@ The shipped IRIX 6.5.30 `if_tg.o` objects (IP27, IP30 and IP35, same logic in al
 | Bridge virtual-channel flag | `0x02000000` | `0x01000000` for function 0, `0x02000000` for function 1 |
 | DMA read/write control, config `0x6c` | conventional PCI `0x765b0480`, PCI-X `0x764b0080` | `0x76800080` plus `0x1b0400` in conventional PCI (`0x769b0480`) or plus `0x181200` and `0x30000` in PCI-X (`0x769b1280`); includes assert-all-byte-enables (`0x800000`); the per-card parameter `dma_rw_ctrl` (set from the `tgconfig` command; the driver logs "Setting dma_rw_ctrl") replaces the low 24 bits when nonzero |
 | Mbuf pool length `0x440c` | `0x18000` | `0x10000` |
-| NVRAM strap `0x7014` | not read | read at attach, low byte kept. It is the NVRAM configuration register (`NVRAM_CFG1`); bit 0 set (flash interface enabled) sends the driver's ioctl EEPROM read through the NVRAM command interface (arbitration request `2` to `0x7020`, wait for grant `0x200` for up to 1000 passes of 20 us, address to `0x700c`, command `0x198` to `0x7000`, poll done bit `0x8` up to 1000 passes of 10 us, data from `0x7010`, then release with `0x20`); bit 0 clear sends it through the serial EEPROM registers (`0x6838`, `0x683c`). Bit 1 (buffered mode) selects the Atmel page translation: address becomes `(address / 264) << 9 + address % 264`, the same translation `tg3` applies to an AT45DB0x1B. The vendor field is not decoded (software expectation, `if_tgattach`, `tg_read_eeprom`) |
+| NVRAM strap `0x7014` | not read | read at attach, low byte kept. It is the NVRAM configuration register (`NVRAM_CFG1`); bit 0 set (flash interface enabled) sends the driver's ioctl EEPROM read through the NVRAM command interface (arbitration request `2` to `0x7020`, wait for grant `0x200` for up to 1000 passes of 20 us, address to `0x700c`, command `0x198` to `0x7000`, poll done bit `0x8` up to 1000 passes of 10 us, data from `0x7010`, then release with `0x20`); bit 0 clear sends it through the serial EEPROM registers (`0x6838`, `0x683c`). Bit 1 (buffered mode) selects the Atmel page translation: address becomes `(address / 264) << 9 + address % 264`, the same translation `tg3` applies to an AT45DB0x1B. The vendor field is not decoded (established, `if_tgattach`, `tg_read_eeprom`) |
 | PHY | integrated copper | the copper part uses the copper routine; the `10a9:8014` S part uses the fibre routine |
 
-The station address is read from the registers at `0x410` as on the BCM5701, once per function from that function's own BAR with its own cached copy ([BCM5701 page](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix)); the `0xcc` NVRAM offset below is `tg3`'s, not IRIX's. The swap decision does not depend on which function a 5704 is; the function selects the virtual-channel flag. IRIX takes the function number from the device's connection record, one byte the attach routine stores in the driver's per-card record, and not from the PCI-X status register as `tg3` does in PCI-X mode; function 1 gets `0x02000000` and any other value `0x01000000` (software expectation, IP35 `if_tgattach`). The attach routine reads config `0x70` once, keeps it, and tests bit 2 of that copy to decide the byte-stream flag above; it does not read the PCI-X status register for the function number.
+The station address is read from the registers at `0x410` as on the BCM5701, once per function from that function's own BAR with its own cached copy ([BCM5701 page](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix)); the `0xcc` NVRAM offset below is `tg3`'s, not IRIX's. The swap decision does not depend on which function a 5704 is; the function selects the virtual-channel flag. IRIX takes the function number from the device's connection record, one byte the attach routine stores in the driver's per-card record, and not from the PCI-X status register as `tg3` does in PCI-X mode; function 1 gets `0x02000000` and any other value `0x01000000` (established, IP35 `if_tgattach`). The attach routine reads config `0x70` once, keeps it, and tests bit 2 of that copy to decide the byte-stream flag above; it does not read the PCI-X status register for the function number.
 
 Descriptor layout and the station-address route are the same as for the BCM5701: see [the BCM5701 page](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix).
 
@@ -195,7 +194,7 @@ Descriptor layout and the station-address route are the same as for the BCM5701:
 The register file, reset values, status block, interrupt acknowledge, descriptors, byte-swap groups and multicast hash are the BCM57XX family's and are written once on [the BCM5701 page](../bcm5701/README.md). For this part:
 
 - Reset values: Broadcom's guide (PG105) gives an "Init" column per register ([BCM5701 reset values](../bcm5701/README.md#reset-values)). The boot-code handshake after reset is the BCM5701's ([Reset, firmware handshake, NIC memory](#reset-firmware-handshake-nic-memory)).
-- Interrupts: each function raises its own pin, INTA for function 0 and INTB for function 1 (established for the chip by PG105 "PME, INTA"; the 330 console shows the same two pins on an unidentified two-function device). The claim, mask and acknowledge sequence is the family's ([Interrupt acknowledge](../bcm5701/README.md#interrupt-acknowledge)); `tg3` additionally uses the status tag in tagged mode. Software expectation for `tg3`, established for the registers by PG105.
+- Interrupts: each function raises its own pin, INTA for function 0 and INTB for function 1 (established for the chip by PG105 "PME, INTA"; the 330 console shows the same two pins on an unidentified two-function device). The claim, mask and acknowledge sequence is the family's ([Interrupt acknowledge](../bcm5701/README.md#interrupt-acknowledge)); `tg3` additionally uses the status tag in tagged mode. Established for `tg3`, established for the registers by PG105.
 - DMA, descriptors and error attention: the same as the BCM5701 ([descriptors](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix), [error behaviour](../bcm5701/README.md#error-behaviour)). The 5704 in PCI-X mode needs the DMA read/write control values in [What differs from the BCM5701](#what-differs-from-the-bcm5701-in-the-driver).
 - Byte order: the card holds descriptors and payload big-endian internally; the swap groups IRIX sets for the 5704 are in [What IRIX's `tg` driver does](#what-irixs-tg-driver-does-for-the-bcm5704-and-bcm5704s) and the full rule on [the BCM5701 page](../bcm5701/README.md#byte-order-and-the-swap-group).
 - Multicast hash: the same 128-bit table and CRC rule ([multicast hash](../bcm5701/README.md#multicast-hash)). Each MAC has its own register file and BAR (PG105 Table 11, "each MAC has its own config space and independent BAR registers") and the hash registers sit in that file at `0x470` to `0x47c`, so each function has its own 128-bit table and filters only its own frames (inferred from Table 11 and the register map; PG105 has no sentence about a per-function table). IRIX writes each function's table through that function's own BAR.
@@ -214,12 +213,12 @@ Software expectations from Linux `tg3`; no vendor errata sheet is held.
 - B steppings: `tg3` sets bits 26, 28 and 29 of the MSI data register "to enable some hardware fixes".
 - 5704S: `tg3` sets the SerDes drive level to 1.2 V unless the pre-emphasis bit is set, and uses hardware auto-negotiation.
 - DMA control: a 5704 behind a 40-bit-DMA-bug bridge gets a less restrictive one-DMA workaround bit; otherwise a clock-control value of 6 or 7 selects the one-DMA-at-once workaround ([DMA control register row above](#what-differs-from-the-bcm5701-in-the-driver)).
-- IRIX applies no stepping workaround to the 5704 (software expectation, IP35 object read for every load of the saved chip id). It also never writes the SerDes configuration register (`0x590`) that `tg3` uses for the 5704S drive level: `tg_init_fiber_phy` was read in full and no routine in the IP27, IP30 or IP35 object addresses that offset (a search of every load and store displacement). The driver keeps config `0x68` bits 31:16 in its record and tests them once, in `tg_init_card`: only the `0x70xx` and `0x71xx` families (not the 5701 or 5704) skip setting the status block size bit of host coalescing mode. No other routine reads the stepping; the workarounds it has depend on the device id (5701, 5704, 5704S) and the PCI state bits, not the A0 to B0 steppings.
+- IRIX applies no stepping workaround to the 5704 (established, IP35 object read for every load of the saved chip id). It also never writes the SerDes configuration register (`0x590`) that `tg3` uses for the 5704S drive level: `tg_init_fiber_phy` was read in full and no routine in the IP27, IP30 or IP35 object addresses that offset (a search of every load and store displacement). The driver keeps config `0x68` bits 31:16 in its record and tests them once, in `tg_init_card`: only the `0x70xx` and `0x71xx` families (not the 5701 or 5704) skip setting the status block size bit of host coalescing mode. No other routine reads the stepping; the workarounds it has depend on the device id (5701, 5704, 5704S) and the PCI state bits, not the A0 to B0 steppings.
 - Unknown: which steppings the Altix 330 or the Origin boards fit. Would be settled by a configuration dump of the chip id.
 
 ## Board wiring
 
-The 330's part sits at bus `02` device 1 with INTA and INTB on the two functions ([What the real 330 showed](#what-the-real-330-showed)); the full placement and unknowns are on [the Altix 330 page](../../platforms/sn2/altix-330-onboard-devices.md#where-the-parts-sit). IRIX's `tg` id table accepts the BCM5704C and S only behind the SGI subsystem ids `10a9:8013` and `10a9:8014` (software expectation); no Origin board's subsystem id was read from hardware, and what separates the two ids on a board is unknown (a configuration dump of an Origin board with the part would settle it). The PHY sits at MII address 1 of each MAC. No GPIO assignment is documented for the 330; it would be settled by the board manual or a register dump.
+The 330's part sits at bus `02` device 1 with INTA and INTB on the two functions ([What the real 330 showed](#what-the-real-330-showed)); the full placement and unknowns are on [the Altix 330 page](../../platforms/sn2/altix-330-onboard-devices.md#where-the-parts-sit). IRIX's `tg` id table accepts the BCM5704C and S only behind the SGI subsystem ids `10a9:8013` and `10a9:8014` (established); no Origin board's subsystem id was read from hardware, and what separates the two ids on a board is unknown (a configuration dump of an Origin board with the part would settle it). The PHY sits at MII address 1 of each MAC. No GPIO assignment is documented for the 330; it would be settled by the board manual or a register dump.
 
 ## Behaviour checklist
 

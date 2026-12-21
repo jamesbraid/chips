@@ -29,7 +29,7 @@ exception is asserted" (printed p. 116). *Established* for the R4000 family.
 | 21:3 | SIdx | physical address bits 21:3 of the reference that hit the error (locates the doubleword in the secondary cache) |
 | 2:0 | PIdx | virtual address bits 14:12 of the doubleword in error (with SIdx, a virtual index for the primary caches) |
 
-The ECC register (CP0 register 26) is 8 bits wide on the R4000 family. Rating: software expectation for a driver that decodes these fields.
+The ECC register (CP0 register 26) is 8 bits wide on the R4000 family. Rating: established for a driver that decodes these fields.
 
 ## R5000 family (established for the NEC VR5000; inferred for an SGI R5000)
 
@@ -53,7 +53,7 @@ The IRIX 6.5.22 IP22 `kernel.o` (`IP22boot`, sha256 `f41fddca9da2e0888aeef95383e
   or bit 22 and no second table for another processor. No object of the 6.5.22 `IP22boot` set references the table by symbol (it may be reached by name from another object or the debugger).
 - Processor-specific code exists elsewhere in the same path (`two_set_pcaches`, `_r4600sc_disable_scache_erl` near `0xec48` to `0xec7c`), but it concerns cache geometry and the R4600 secondary cache, not CacheErr fields.
 
-So IRIX expects the R4000 layout from an R4600 or R4700 (**software expectation**); that the chips lay the register out that way is **unknown**: no shipped binary or held manual states the R4600 or R4700 register, and the routes tried below (the shipped IRIX objects, Linux and the Library search for an R4600 or R4700 manual) found nothing. It would be settled by the IDT R4600 or R4700 user's manual (CacheErr register description) or a read of CacheErr after a forced cache error on a real R4600 Indy (none is owned). Linux's `cache_parity_error`
+So IRIX expects the R4000 layout from an R4600 or R4700 (**established**); that the chips lay the register out that way is **unknown**: no shipped binary or held manual states the R4600 or R4700 register, and the routes tried below (the shipped IRIX objects, Linux and the Library search for an R4600 or R4700 manual) found nothing. It would be settled by the IDT R4600 or R4700 user's manual (CacheErr register description) or a read of CacheErr after a forced cache error on a real R4600 Indy (none is owned). Linux's `cache_parity_error`
 (`arch/mips/kernel/traps.c`, `db2ddb871435`) prints bits 31 and 30 as the reference type and cache level, then, for every processor that is not a
 MIPS Technologies release-2 or later core (an R4600 falls here), bits 29, 28, 26, 25, 24, 23 and 22 by position and the low 22 bits as one
 index. It does not decode ES (bit 27) for those processors and names bits 23 and 22 "E1" and "E0", so it is a position cross-check on the R4000

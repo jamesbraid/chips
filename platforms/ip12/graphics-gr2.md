@@ -3,7 +3,7 @@
 Whether the R3000 Indigo takes the Express (GR2) graphics board, how the PROM and IRIX find it, and what `cpuctrl` bit 8 ("GR2 GIO bus mode") is for. The probe words and the Entry (LG1)
 probes are on the [IP12 page](README.md#graphics-probes-against-ip20); this page adds what makes GR2 a supported option on this board.
 
-Labels are **established**, **observed**, **software expectation**, **inferred**, **approximation** and **unknown** per [AGENTS.md](../../AGENTS.md). Tags: **[public]** the HP-1 CPU board schematic 032-8044-003 revision C; **[binary]** PROM 4.0.1 Rev C
+Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tags: **[public]** the HP-1 CPU board schematic 032-8044-003 revision C; **[binary]** PROM 4.0.1 Rev C
 (070-8088-xxx, sha256 `00b95651...54c01`; addresses are its own), the IRIX 5.3 R3000-board objects `gr2.a`, `lg1.a`, `gr1.a`, `kernel.o` and the field diagnostic `hw_field.ide` (hashes in
 [ip12-binaries.md](../../references/ip12-binaries.md)), and the header `IP12.h`. Nothing was measured on a board.
 

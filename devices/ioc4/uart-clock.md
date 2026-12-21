@@ -2,17 +2,17 @@
 
 Question. The IOC4's four 16550 UARTs run from a clock derived from the PCI clock. How does software on an Origin 350,
 Onyx 350 or Tezro learn which of 33.33 MHz and 66.67 MHz it has, and do `+0x24` bits 3:0 or the PIC's speed field tell it?
-Ratings follow [AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
+Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md).
 
 ## Short answer
 
 | Software | Where the clock comes from | Rating |
 |---|---|---|
-| IRIX 6.5.30 IP35 kernel | The bus speed value from the PIC's bus record (itself built from the PIC Control speed field, bits 5:4). Value 1 gives 33,333,333 Hz; every other value, 66,666,667 Hz. Never reads `+0x24` | software expectation |
-| IP35 PROM 6.210 console set-up | Bits 5:4 of the low word at `+0x24` of the widget register block the IOC4 sits behind (the PIC Control speed field). Zero gives 33,333,333 Hz, non-zero 66,666,667 Hz. Never reads the IOC4's `+0x24` | software expectation as code; that the word is the PIC Control register inferred |
-| IP35 PROM 6.210 early serial set-up | A fixed divisor of 429 (`0x1ad`) with no read. That is 9600 baud from a nominal 66.0 MHz | software expectation as code; the 9600 baud meaning inferred |
-| OpenBSD | Bit 0 of the IOC4's `+0x24`: set means 66,666,667 Hz, clear 33,333,333 Hz | software expectation (driver) |
-| SGI Linux v5.3 | Measures the PCI clock against the host clock through the external interrupt output; under 20 ns per PCI clock gives 66.67 MHz, else 33.33 MHz | software expectation (driver) |
+| IRIX 6.5.30 IP35 kernel | The bus speed value from the PIC's bus record (itself built from the PIC Control speed field, bits 5:4). Value 1 gives 33,333,333 Hz; every other value, 66,666,667 Hz. Never reads `+0x24` | established |
+| IP35 PROM 6.210 console set-up | Bits 5:4 of the low word at `+0x24` of the widget register block the IOC4 sits behind (the PIC Control speed field). Zero gives 33,333,333 Hz, non-zero 66,666,667 Hz. Never reads the IOC4's `+0x24` | established as code; that the word is the PIC Control register inferred |
+| IP35 PROM 6.210 early serial set-up | A fixed divisor of 429 (`0x1ad`) with no read. That is 9600 baud from a nominal 66.0 MHz | established as code; the 9600 baud meaning inferred |
+| OpenBSD | Bit 0 of the IOC4's `+0x24`: set means 66,666,667 Hz, clear 33,333,333 Hz | established (driver) |
+| SGI Linux v5.3 | Measures the PCI clock against the host clock through the external interrupt output; under 20 ns per PCI clock gives 66.67 MHz, else 33.33 MHz | established (driver) |
 
 So the PIC speed field decides in both SGI-shipped programs. IOC4 `+0x24` bits 3:0 do not: IRIX and the PROM only
 write them (below), OpenBSD alone reads them.
@@ -33,7 +33,7 @@ otherwise, and compute the divisor as IRIX does (below). Fall back to 66,666,667
 - `ioc4_serial_attach` (`sio_ioc4.o` in `sduart.a`, `0xbdc`; archive sha256 `e68b526b...`) calls `pciio_businfo_get` and
   `pciio_businfo_bus_speed_get` (`0xcbc`, `0xcc4`), keeps the result, loads 33,333,333 (`0x1fca055`) and 66,666,667
   (`0x3f940ab`), and keeps the first only when the speed value equals 1 (`xor`, `sltiu`, `movz` at `0xdcc` to `0xde4`). It stores
-  the choice at port record `+160` (`0x1228`). Software expectation (read in full).
+  the choice at port record `+160` (`0x1228`). Established (read in full).
 - The speed value is built from the PIC. `pic_attach2` stores a halfword from the Control mode (bit 0) and speed field
   (shifted into bits 2:1), and `pcibr_businfo_get` maps it: halfword 0 (PCI, field 0) gives value 1; halfwords 2 and 3 (field 1) give 2;
   5 (PCI-X, field 2) gives 3; 7 (field 3) gives 4; halfwords 1, 4 and 6 give no value, which the record keeps as 0. See
@@ -41,7 +41,7 @@ otherwise, and compute the divisor as IRIX does (below). Fall back to 66,666,667
 - `set_baud_ti` (`0x83c`) takes the divisor as (clock plus 8 times the baud rate) divided by (16 times the baud rate), truncated to 16
   bits, and refuses it (returns 1, writes nothing) when the resulting rate, clock divided by 16 and by the divisor, differs from the request by more than
   1 percent of that resulting rate. It sets the divisor latch bit in line control, stores the low byte at UART `+0` and the high byte at `+1`, and
-  restores line control. Software expectation.
+  restores line control. Established.
 
 | Baud | Divisor at 33,333,333 Hz | at 66,666,667 Hz |
 |---|---|---|
@@ -58,7 +58,7 @@ All are within half a percent of the request.
 - Console set-up, `0x1fc29c88` (called from `0x1fc66894`). It takes the baud rate from the console descriptor (halfword at `+0x18`, 9600 when
   the value is not a supported one), reads the word at `+0x24` of the pointer at descriptor `+0x30`, masks `0x30`, and picks
   33,333,333 when the result is zero and 66,666,667 otherwise (`0x1fc29cbc` to `0x1fc29ce0`). It then computes the divisor with the same
-  formula as IRIX and programs it (`0x1fc29d44` to `0x1fc29dc4`). Software expectation as code.
+  formula as IRIX and programs it (`0x1fc29d44` to `0x1fc29dc4`). Established as code.
   The descriptor builder (`0x1fc2c39c`) stores its first argument at `+0x30`. It takes the widget number from bits 31:24 and the node
   from bits 39:33 (seven bits) of that argument, and builds the IOC4's configuration address from the same value as `+0x20000` (`+0x820000` for the second bus)
   plus `0x1000` per device (`0x1fc2c488` to `0x1fc2c4e4`). So the argument is the widget's register-space base, the PIC's. That the word at
@@ -66,7 +66,7 @@ All are within half a percent of the request.
   from the matching IRIX rule.
 - The IOC4 `+0x24` clear, in the same builder (`0x1fc2c4ac` to `0x1fc2c554`): for the IOC4 identification word the revision byte is
   compared with `0x4f` (79); at 79 or more, if the same speed field bits are zero, bits 3:0 of the IOC4's `+0x24` are cleared by a read, mask
-  and write. This is the condition IRIX's `ioc4_attach` uses (see the chip page). Software expectation as code; it closes the open question there about
+  and write. This is the condition IRIX's `ioc4_attach` uses (see the chip page). Established as code; it closes the open question there about
   what the PROM does: it does the same clear.
 - Early serial set-up, `0x1fc45624`, run for each of the four UARTs from `0x1fc4757c`: it writes 0 to `+6`, `0x80` to line control, 1 to divisor
   high and `0xad` to low (a divisor of 429), 6 to `+7`, 7 to line control, 0 to enable, 3 to modem control and 7 to FIFO control, waits, writes 1 to

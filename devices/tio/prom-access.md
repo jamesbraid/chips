@@ -14,7 +14,7 @@ addresses); every constant, accessor width and mask quoted as established was th
 the same bytes. Where only the decompiler shows a value (a merged mask, a loop bound), the entry says so and is graded inferred.
 Nothing was run and no hardware was read. Names in quotes are strings the image prints; the register names are ours.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Reset values are unknown throughout: the PROM writes each register before it relies on it, or ignores it.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Reset values are unknown throughout: the PROM writes each register before it relies on it, or ignores it.
 
 ## How the PROM addresses a TIO (established)
 
@@ -44,7 +44,7 @@ exactly part `0x4422`. The identification word is read once per node by `0xff423
 10.54 and at `0xff4ab02c` in 10.11). Of the table's slots about 80 are TIO methods; most are empty returns shared with the stub `0xff42c5a0`.
 A TIO node is called "headless" in the PROM's messages (no processors).
 
-## Order of events (software expectation unless marked)
+## Order of events (established unless marked)
 
 1. **Identification.** `0xff4231e0` reads the word at offset `0x8000_0000` (above), stores node id, part, revision and the route word, and
    the part selects the TIO table.
@@ -66,7 +66,7 @@ A TIO node is called "headless" in the PROM's messages (no processors).
        16-bit lane cleared (`& 0xfff0_fff0_fff0_fff0`).
      - Last, slot `0x108` (`0xff4af670`, called at `0xff46f58c`): read-modify-write of `0x90060e80`. Bits 45:32 get the caller-supplied NASID (14 bits,
        `dep.z` width 14 at 32) and bits 53:48 get `2^bitlen(arg >> 9)`, or 1 when `arg >> 9` is 0, truncated to 6 bits (`dep.z` width 6 at 48;
-       `0xff4af706` to `0xff4af75c`); every other bit is kept (masks `0xffffc000ffffffff` and `0xffc0ffffffffffff`). Software expectation. This settles the
+       `0xff4af706` to `0xff4af75c`); every other bit is kept (masks `0xffffc000ffffffff` and `0xffc0ffffffffffff`). Established. This settles the
        [question about TIO_NODE_ID](../../questions/tio-open.md#tio_node_id-upper-bits): the register is a read-write node-number register for a TIO and
        Linux's widget-format reading covers only bits 31:1. The meaning of the 6-bit value is inferred (the SHub 2 page names the same field
        `NODES_PER_BIT`).
@@ -78,7 +78,7 @@ A TIO node is called "headless" in the PROM's messages (no processors).
       reading, so the value is inferred), `0x901c0000` := 0, calls an empty method, builds two bit vectors of the node table (one of odd
       NASIDs, one of even, `0xff4af400`, using the 6-bit value just read back from `0x90060e80`), and writes the first vector's first four
       words to `0x90060000 + 0x80 * i`, `0xb000_8880 + 8 * i` and `0x90060800 + 0x80 * i` (i = 0 to 3) and the second vector's to
-      `0x90060280 + 0x80 * i`, `0xb000_88a0 + 8 * i` and `0x90060a00 + 0x80 * i`. Addresses and widths software expectation; the vector contents and
+      `0x90060280 + 0x80 * i`, `0xb000_88a0 + 8 * i` and `0x90060a00 + 0x80 * i`. Addresses and widths established; the vector contents and
       what they gate are inferred (likely sharer or presence masks).
    2. Slot `0x2f8` (`0xff4306a0` to `0xff430b00`): node object set-up; no TIO register access seen.
    3. Slot `0x2a8` (`0xff449a10`): writes two tables of (offset, value) pairs, then the interrupt target. The tables (82 and 9 pairs in
@@ -101,7 +101,7 @@ A TIO node is called "headless" in the PROM's messages (no processors).
    an effect, slot `0x2e8` (`0xff4ca6f0`), runs corelet discovery (below) unless flag 2 is set.
 5. **Interrupt enable** (not in the two init slots; slots `0x228`, `0x248`, `0x250`, `0x258`; call order not traced): see the interrupts section.
 
-### Early-init tables (software expectation, 10.54 `0xff6004d8` and `0xff600a00`)
+### Early-init tables (established, 10.54 `0xff6004d8` and `0xff600a00`)
 
 All are 8-byte stores. Value `-1` is all ones. Offsets carry bit 31.
 
@@ -119,28 +119,28 @@ First table (82 stores; the two lists below are grouped by value, not in store o
 Inferred from the pattern and from the PROM's error-name tables (`TIO_ICE_*`, `TIO_LB_*`, `TIO_XN*`, `TIO_NI0_*`, `TIO_NI1_*`): these are error
 summary clears (0), error mask or enable fills (-1) and detail clears. No register in these tables is read back by the code read.
 
-## Local block map (software expectation offsets, inferred roles)
+## Local block map (established offsets, inferred roles)
 
 Offsets the PROM uses against a TIO local block (chiplet 1), with the roles read from the code. No PROM-supplied name exists for any of
 them except where the image prints one.
 
 | Offset | Access (width 8) | What the PROM does | Grade |
 |---|---|---|---|
-| `0x8000_0000` | R | chip identification word: part bits 27:12 must be `0x4422`, revision 31:28 | software expectation |
-| `0x90060e80` | R, RMW | node-number register (above); revision in 31:28 is read by the revision method (`0xff4b0550`, slot `0x138`) and by the TIOCA attach (`0xff585010`) and corelet record builder (`0xff4cb310`) | software expectation |
-| `0x90060f00` | R | chip-info method (slot `0x298`, `0xff4a9320`): bit 0 flag, bits 3:1 index into the table 7, 10, 13, 20, 23, 30, 33, 36, bits 63:4 plus `0x65` (a rate or speed field); the result block also carries `0x6b`, `0x6b`, 0 and `0x4000`. Consumer: the port discovery slot `0x1c0` | software expectation (access), inferred (meaning) |
-| `0x90060700` | R, W, RMW | written `0x1_0000_0041` in early init (above); slot `0x140` writes `(x ^ arg) << 33 | (n/10 - 1) * 16` or `0x1_0000_0001`, slot `0x148` reads bits 33:32 as a mode (1 gives 2, 0 or 2 derive a value from a node-table lookup), slot `0x158` clears bit 0 and bits 33:32 and sets bit 32 | software expectation (access), inferred (value and meaning) |
-| `0x901c0000` | W 0, R | real-time clock counter (same offset as the SHub 1 `SH_RTC`): slot `0x150` writes, slot `0x160` reads | software expectation (access), inferred (meaning from the SHub 1 page) |
-| `0x901d0080` | R, W, RMW | advertisement or scratch word. Early init read-modify-writes it to set bits 57 and 40; `0xff4b0fc0` is a plain write. Other read-modify-write callers (found by independent review; only the bit-56 constant at `0xff42c6a6` re-checked here) set bit 58 (`0xff4190bc`), bit 40 (`0xff46cfa6`, `0xff47018c`), bits 57 and 40 (`0xff4dac3c`) and bit 56 (`0xff42c6b0`). | software expectation (access) |
-| `0x901d0100` | R | L1 state word: bits 15:8 returned by the chip-info method (`0xff4a9320`); also read by slot `0x250` | software expectation (access), inferred (meaning from the SHub 1 page) |
-| `0x901d0180`, `0x901d0188` | R, W, RMW | a bit-set register pair. Before a change the PROM calls `0xff4b1720` with `0x901d0188` and a count of 1,000,000, after it `0xff4b1770`, which writes 0 to `0x901d0180`, which reads as a lock and release (inferred). Slots `0xc8` to `0x100` test, set and clear single bits of `0x901d0188` (position n or n + 32) and one waits for a bit to clear with a timeout | software expectation (access), unknown (meaning) |
-| `0x90000300`, `0x90000480`, `0x90000500` | W | interrupt target set in early init (above) | software expectation |
-| `0x90000980`, `0x90000a00` | W, RMW | interrupt destination `(pid << 4) | 0x0e90_0000_0000_0000` and its enable bits 13 and 16 (slots `0x228`, `0x248`, `0x250`) | software expectation (access), inferred (meaning) |
-| `0x90010000`, `0x90010008` | R, W | status, with bits 0, 2 and 3 treated as pending (`& 0xd`) in slots `0x2c0` and `0x2c8`; `0x90010008` is written with the pending bits that were handled (slot `0x2c8`) and `0x0090_0000` in slot `0x228` | software expectation (access), inferred (meaning) |
-| `0x90010080`, `0x90010088` | R, W | the second copy of the same pair, `0x90010088` := `0x0090_0000` | software expectation (access), inferred (meaning) |
-| `0x90038080`, `0x90038180` | R | read by the status helper `0xff4a47b0`; the base `0x9003_8000` is the system-controller word link ([word-link page](word-link-shub1.md#register-contract), SHub 1 firmware; the SHub 2 copy is not re-read there) | software expectation (access), unknown (meaning) |
-| `0x90071a00` | W 0 | written 0 when a TIOCA corelet is attached (`0xff4caf50`, `0xff585010`) | software expectation (access) |
-| `0x9005_0xxx`, `0x9007_1xxx` | W | error clear and enable writes from the table above | software expectation (access), inferred (meaning) |
+| `0x8000_0000` | R | chip identification word: part bits 27:12 must be `0x4422`, revision 31:28 | established |
+| `0x90060e80` | R, RMW | node-number register (above); revision in 31:28 is read by the revision method (`0xff4b0550`, slot `0x138`) and by the TIOCA attach (`0xff585010`) and corelet record builder (`0xff4cb310`) | established |
+| `0x90060f00` | R | chip-info method (slot `0x298`, `0xff4a9320`): bit 0 flag, bits 3:1 index into the table 7, 10, 13, 20, 23, 30, 33, 36, bits 63:4 plus `0x65` (a rate or speed field); the result block also carries `0x6b`, `0x6b`, 0 and `0x4000`. Consumer: the port discovery slot `0x1c0` | established (access), inferred (meaning) |
+| `0x90060700` | R, W, RMW | written `0x1_0000_0041` in early init (above); slot `0x140` writes `(x ^ arg) << 33 | (n/10 - 1) * 16` or `0x1_0000_0001`, slot `0x148` reads bits 33:32 as a mode (1 gives 2, 0 or 2 derive a value from a node-table lookup), slot `0x158` clears bit 0 and bits 33:32 and sets bit 32 | established (access), inferred (value and meaning) |
+| `0x901c0000` | W 0, R | real-time clock counter (same offset as the SHub 1 `SH_RTC`): slot `0x150` writes, slot `0x160` reads | established (access), inferred (meaning from the SHub 1 page) |
+| `0x901d0080` | R, W, RMW | advertisement or scratch word. Early init read-modify-writes it to set bits 57 and 40; `0xff4b0fc0` is a plain write. Other read-modify-write callers (found by independent review; only the bit-56 constant at `0xff42c6a6` re-checked here) set bit 58 (`0xff4190bc`), bit 40 (`0xff46cfa6`, `0xff47018c`), bits 57 and 40 (`0xff4dac3c`) and bit 56 (`0xff42c6b0`). | established (access) |
+| `0x901d0100` | R | L1 state word: bits 15:8 returned by the chip-info method (`0xff4a9320`); also read by slot `0x250` | established (access), inferred (meaning from the SHub 1 page) |
+| `0x901d0180`, `0x901d0188` | R, W, RMW | a bit-set register pair. Before a change the PROM calls `0xff4b1720` with `0x901d0188` and a count of 1,000,000, after it `0xff4b1770`, which writes 0 to `0x901d0180`, which reads as a lock and release (inferred). Slots `0xc8` to `0x100` test, set and clear single bits of `0x901d0188` (position n or n + 32) and one waits for a bit to clear with a timeout | established (access), unknown (meaning) |
+| `0x90000300`, `0x90000480`, `0x90000500` | W | interrupt target set in early init (above) | established |
+| `0x90000980`, `0x90000a00` | W, RMW | interrupt destination `(pid << 4) | 0x0e90_0000_0000_0000` and its enable bits 13 and 16 (slots `0x228`, `0x248`, `0x250`) | established (access), inferred (meaning) |
+| `0x90010000`, `0x90010008` | R, W | status, with bits 0, 2 and 3 treated as pending (`& 0xd`) in slots `0x2c0` and `0x2c8`; `0x90010008` is written with the pending bits that were handled (slot `0x2c8`) and `0x0090_0000` in slot `0x228` | established (access), inferred (meaning) |
+| `0x90010080`, `0x90010088` | R, W | the second copy of the same pair, `0x90010088` := `0x0090_0000` | established (access), inferred (meaning) |
+| `0x90038080`, `0x90038180` | R | read by the status helper `0xff4a47b0`; the base `0x9003_8000` is the system-controller word link ([word-link page](word-link-shub1.md#register-contract), SHub 1 firmware; the SHub 2 copy is not re-read there) | established (access), unknown (meaning) |
+| `0x90071a00` | W 0 | written 0 when a TIOCA corelet is attached (`0xff4caf50`, `0xff585010`) | established (access) |
+| `0x9005_0xxx`, `0x9007_1xxx` | W | error clear and enable writes from the table above | established (access), inferred (meaning) |
 
 The `0x901d_0100`, `0x901c_0000` and `0x901d_0080` offsets, and `0x1006_0580`/`0x1006_0e80` for the identity word, are the TIO's counterparts to
 the SHub 1 registers the [SHub reset page](../shub/prom-reset.md) records at the same low offsets; that the TIO local block shares the layout
@@ -205,9 +205,9 @@ Late init calls `0xff4cc2d0` (the TIO bring-up, "tio_init"; same logic as the SH
   PCI access method that touches `0xb000_8100`.) The functions fill the `sn_irq_info` record Linux reads back (vector, bit, cpu, crosstalk address); the three
   entries `0xff556670`, `0xff59fe30` and `0xff5b0290` are PIO address translation, not interrupt code
   (see [bridge interrupts](bridge-interrupts-prom.md)).
-- Linux's own TIO-side expectations are on [the TIO page](README.md#interrupts-software-expectation-unless-marked). The kernel's error handler makes one
+- Linux's own TIO-side expectations are on [the TIO page](README.md#interrupts-established-unless-marked). The kernel's error handler makes one
   SAL call and panics on a non-zero result, so a model that returns success from `SN_SAL_HUB_ERROR_INTERRUPT` (`0x02000060`) is enough
-  for Linux; the PROM-side handler for it is read in [what the SHub 2 firmware decodes](README.md#what-the-shub-2-firmware-decodes-for-sn_sal_hub_error_interrupt-software-expectation).
+  for Linux; the PROM-side handler for it is read in [what the SHub 2 firmware decodes](README.md#what-the-shub-2-firmware-decodes-for-sn_sal_hub_error_interrupt-established).
 
 ## What Linux needs for the Prism AGP aperture through a TIOCA (established as code, from the kernel pages)
 
@@ -225,21 +225,21 @@ later if a model wants to avoid the revision A flush workaround (`PV910244`). Wh
 
 What a TIO model must do for the SHub 2 PROM to take one TIO from "node present" to a finished early and late init, and for Linux to see
 the widgets. This is a software contract. That the PROM then reaches the `Shell>` prompt and Linux logs in on a machine with a TIO is not
-software expectation here: no image was run, and the TIO is only one of the chips the PROM must find (see unknowns).
+established here: no image was run, and the TIO is only one of the chips the PROM must find (see unknowns).
 
 | # | Row | Needed behaviour | Grade |
 |---|---|---|---|
-| 1 | Identity word at LB offset `0x8000_0000` | bits 27:12 = `0x4422`, 31:28 = a revision, bits 11:0 plausible; readable before any write | software expectation (access), unknown (revision and low bits) |
-| 2 | `0x90060e80` node-number register | readable and writable (64-bit); the node-number method (flag clear only, see order of events) stores bits 45:32 and 53:48, keeps bits 47:46 and 31:0; bits 31:28 = the same revision | software expectation |
-| 3 | Route tables `0xd002_4000`..`0xd002_5000` per port (stride `0x2000`), `0xd002_0000`, `0xd002_0800`, `0xd002_1000`, `0xd003_0490/0500/04b0/04c0/0520` (stride `0x200`), `0xd000_0020` (stride `0x2000`) | plain read/write storage, 8 bytes. With the node flag clear the first tables are written blind and the rest of the list is written; with it set only the four tables are read-compare-written and the others are not touched | software expectation (access), inferred (which are optional) |
-| 4 | `0x90060700`, `0x901c0000`, `0x901d0080`, `0x90060000/0x90060280/0x90060800/0x90060a00` (stride `0x80`, four each), `0xb000_8880..8898`, `0xb000_88a0..88b8` | plain read/write storage; `0x901d0080` is read-modify-written (bits 57 and 40 set) by early init and other callers, so it must read back whatever was last stored | software expectation (access) |
-| 5 | The 91 early-init stores listed above (`0x9001_xxxx`, `0x9005_xxxx`, `0x9007_1xxx`, `0xb000_xxxx`, `0xd000_0048`, `0xd000_2048`, `0xd004_xxxx`) | writes accepted; values unobserved; no read-back found | software expectation (access) |
-| 6 | Interrupt registers `0x90000300/0480/0500/0980/0a00`, status pairs `0x90010000/0008/0080/0088` | writes accepted; reads of `0x90010000` and `0x90010080` return 0 (no pending bits; `& 0xd` must be 0) | software expectation (access), inferred (0 for no pending) |
-| 7 | `0x90060f00`, `0x901d0100` | readable; the values feed the port-discovery result (a rate index and a byte); any value avoids a fault, which values the later code accepts is not traced | software expectation (access), unknown (valid values) |
-| 8 | ITTE `0xb000_8800`..`0xb000_8838` | eight read/write words, zeroed by the constructor; an allocator writes valid entries `(addr >> 30 & 0xff) | (widget << 12) | 0x10000` and a release routine writes 0 (whether boot reaches the allocator is not traced); Linux never writes them | software expectation |
-| 9 | `0xb000_6100` bit 12 and `0xb000_8100` bit 61 | read-modify-write storage (clear bits); `0xb000_8100` is the kernel's `ice_frz_cfg` | software expectation |
+| 1 | Identity word at LB offset `0x8000_0000` | bits 27:12 = `0x4422`, 31:28 = a revision, bits 11:0 plausible; readable before any write | established (access), unknown (revision and low bits) |
+| 2 | `0x90060e80` node-number register | readable and writable (64-bit); the node-number method (flag clear only, see order of events) stores bits 45:32 and 53:48, keeps bits 47:46 and 31:0; bits 31:28 = the same revision | established |
+| 3 | Route tables `0xd002_4000`..`0xd002_5000` per port (stride `0x2000`), `0xd002_0000`, `0xd002_0800`, `0xd002_1000`, `0xd003_0490/0500/04b0/04c0/0520` (stride `0x200`), `0xd000_0020` (stride `0x2000`) | plain read/write storage, 8 bytes. With the node flag clear the first tables are written blind and the rest of the list is written; with it set only the four tables are read-compare-written and the others are not touched | established (access), inferred (which are optional) |
+| 4 | `0x90060700`, `0x901c0000`, `0x901d0080`, `0x90060000/0x90060280/0x90060800/0x90060a00` (stride `0x80`, four each), `0xb000_8880..8898`, `0xb000_88a0..88b8` | plain read/write storage; `0x901d0080` is read-modify-written (bits 57 and 40 set) by early init and other callers, so it must read back whatever was last stored | established (access) |
+| 5 | The 91 early-init stores listed above (`0x9001_xxxx`, `0x9005_xxxx`, `0x9007_1xxx`, `0xb000_xxxx`, `0xd000_0048`, `0xd000_2048`, `0xd004_xxxx`) | writes accepted; values unobserved; no read-back found | established (access) |
+| 6 | Interrupt registers `0x90000300/0480/0500/0980/0a00`, status pairs `0x90010000/0008/0080/0088` | writes accepted; reads of `0x90010000` and `0x90010080` return 0 (no pending bits; `& 0xd` must be 0) | established (access), inferred (0 for no pending) |
+| 7 | `0x90060f00`, `0x901d0100` | readable; the values feed the port-discovery result (a rate index and a byte); any value avoids a fault, which values the later code accepts is not traced | established (access), unknown (valid values) |
+| 8 | ITTE `0xb000_8800`..`0xb000_8838` | eight read/write words, zeroed by the constructor; an allocator writes valid entries `(addr >> 30 & 0xff) | (widget << 12) | 0x10000` and a release routine writes 0 (whether boot reaches the allocator is not traced); Linux never writes them | established |
+| 9 | `0xb000_6100` bit 12 and `0xb000_8100` bit 61 | read-modify-write storage (clear bits); `0xb000_8100` is the kernel's `ice_frz_cfg` | established |
 | 10 | Corelet windows `0x0`, `0x1000_0000`, `0x2000_0000` (chiplet 0) | an identification word per corelet, read as 4 bytes (`ld4.acq`, `tio_init` and the widget scan) and as 8 bytes (the klconfig component builder's `ld8` at `0xff4cb3f0`; corelet 3 in the scan): part `0xe000`/`0xe010` (TIOCP) or `0xe020` (TIOCA), manufacturer `0x24` (tested by the widget scan's match registry, not by `tio_init`); an absent corelet answers 0, or any part that matches none of these (what hardware returns is unknown; [the SHub 1 table](prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)) | established (code), unknown (hardware) |
-| 11 | `0xb000_be18` | reads `0xf` only when an FPGA port is present; any other value skips the CX port silently | software expectation (access), inferred (that `0xf` means a port is present) |
+| 11 | `0xb000_be18` | reads `0xf` only when an FPGA port is present; any other value skips the CX port silently | established (access), inferred (that `0xf` means a port is present) |
 | 12 | SHub target register at global offset `0x1000_0380` | accept a 64-bit store when the TIO's interrupt is forwarded by hand | inferred |
 | 13 | The vector path registers `0x1006_7000/7080/7100`, `0x1007_4000/4100` on the TIO | needed only when a node's route word is non-zero; unknown whether it is for a TIO | unknown |
 

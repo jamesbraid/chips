@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 efde384b6eb758fd2cae750d9a5b0a0fb167d12dd60d86e4eb89a82d26320383
+// input sha256 75333589d7cdad01faa75ddb4691a67e9ca9ddc816e5c6f7b15d57c0f58155fa
 // SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

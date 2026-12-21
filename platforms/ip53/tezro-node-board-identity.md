@@ -142,15 +142,15 @@ The archive prints other parts for IP53 boards, recorded here so the omission ab
 
 | Part | Name | Revisions seen | Clock, cache, tap, CPU revision | Status |
 |---|---|---|---|---|
-| `030-1956-002` | `IP53_4CPU` | `-B`, `-C` | 800 MHz, 4 MB, `0xa`, 2.2 | observed |
-| `030-1956-003` | `IP53_4CPU` | `-A` | 800 MHz, 4 MB, `0xa`, 2.2 | observed |
-| `030-1959-002` | `IP53_4CPU` | `-A`, `-B` | 800 MHz, 8 MB, `0xa`, 2.2 | observed |
-| `030-1959-003` | `IP53_4CPU` | `-C` | 800 MHz, 8 MB, `0xa`, 2.2 | observed |
+| `030-1956-002` | `IP53_4CPU` | `-B`, `-C` | 800 MHz, 4 MB, `0xa`, 2.2 | established |
+| `030-1956-003` | `IP53_4CPU` | `-A` | 800 MHz, 4 MB, `0xa`, 2.2 | established |
+| `030-1959-002` | `IP53_4CPU` | `-A`, `-B` | 800 MHz, 8 MB, `0xa`, 2.2 | established |
+| `030-1959-003` | `IP53_4CPU` | `-C` | 800 MHz, 8 MB, `0xa`, 2.2 | established |
 | `030-2013-001` | `IP53_4CPU` | `-D` | 800 MHz, 8 MB, `0xa`, 3.0 | covered by the Onyx 350 profile |
-| `030-2029-001` | `IP53_2CPU` | `-D` | 800 MHz, 4 MB, `0xa`, 3.0, slices A and C | observed |
-| `030-1868-002` | `IP53_4CPU` | `-A` | 700 MHz, 4 MB, `0xc`, 2.2 | observed |
-| `030-1812-002` | `IP53_4CPU` | `-C` | 700 MHz, 8 MB, `0xa`, 2.1 | observed |
-| `030-1863-001` | `IP53_2CPU` | `-D` | 600 MHz, 4 MB, `0xc`, 2.1, slices A and C | observed |
+| `030-2029-001` | `IP53_2CPU` | `-D` | 800 MHz, 4 MB, `0xa`, 3.0, slices A and C | established |
+| `030-1868-002` | `IP53_4CPU` | `-A` | 700 MHz, 4 MB, `0xc`, 2.2 | established |
+| `030-1812-002` | `IP53_4CPU` | `-C` | 700 MHz, 8 MB, `0xa`, 2.1 | established |
+| `030-1863-001` | `IP53_2CPU` | `-D` | 600 MHz, 4 MB, `0xc`, 2.1, slices A and C | established |
 
 The clock, cache, tap and processor-revision column is E
 from the archive, one tuple per part; the joins, counts and the systems each

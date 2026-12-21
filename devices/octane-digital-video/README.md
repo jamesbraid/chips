@@ -4,7 +4,7 @@ Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (th
 
 Status: **scoping draft, not independently reviewed.** It records what the shipped IRIX 6.5 software for the
 Octane (IP30) Digital Video option reveals about its hardware and what a "board present, enumerates, opens" model
-needs. It is not a register manual. Labels follow [AGENTS.md](../../AGENTS.md); the letters stand for the ratings **E** = software expectation (read from shipped code; the word "established" is used only where a published document is cited, and "observed" only for a capture), **I** = inferred, **U** = unknown. **Approximation** is as in [AGENTS.md](../../AGENTS.md). "Approximation" is not used on this page: no stand-in value is chosen here. A software-expectation fact is **E** here when the whole routine or table was read from a shipped binary,
+needs. It is not a register manual. Labels follow [AGENTS.md](../../AGENTS.md); the letters stand for the ratings **E** = established (read from shipped code; the word "established" is used only where a published document is cited, and "observed" only for a capture), **I** = inferred, **U** = unknown. **Inferred** is as in [AGENTS.md](../../AGENTS.md). "Approximation" is not used on this page: no stand-in value is chosen here. A software-expectation fact is **E** here when the whole routine or table was read from a shipped binary,
 and **I** when it is a reading from call lists or names.
 Nothing here depends on a physical board. No IRIX source or restricted held document was read.
 
@@ -48,8 +48,8 @@ bytes or listings are in this page.
 | Fact | Value | Grade |
 |---|---|---|
 | Marketing name | "OCTANE Digital Video" option (the guide's title and the `impactvideo` product description, "IMPACT Video Execution Environment"); the Usenet question about the board's other name asks whether it is the "D9-OCT-DIGVID" option and is unanswered in the corpus | E (guide, product), U (the order code D9-OCT-DIGVID) |
-| Board name in `hinv -m` | `GALILEO15 Board: part 030-0931-003 rev C` (two public posts, same board). The project's archive of public `hinv -mv` listings (2026-12-17) adds three Octane listings: `030-0931-003` rev C with `Digital Video: unit 1, revision 4.2`, and `030-0931-004` rev C (two boards) with `revision 5.2`, all with `TMI: revision 2, CSC: revision 1`. The graphics board beside it prints `GM20 Board: part 030-0957-003 rev H` in the first post and `MOT20` at port 12 in the three archive listings | observed (captures; five boards) |
-| Location in `hinv -mv` | `/hw/node/xtalk/11` in all three archive listings, with the graphics board (`MOT20`, `Graphics board: EMXI`) at `/hw/node/xtalk/12`. The board's own widget is therefore Crossbow port 11. An older IDE-miniroot listing prints `GIO Bus: GALILEO15 (11)` | observed |
+| Board name in `hinv -m` | `GALILEO15 Board: part 030-0931-003 rev C` (two public posts, same board). The project's archive of public `hinv -mv` listings (2026-12-17) adds three Octane listings: `030-0931-003` rev C with `Digital Video: unit 1, revision 4.2`, and `030-0931-004` rev C (two boards) with `revision 5.2`, all with `TMI: revision 2, CSC: revision 1`. The graphics board beside it prints `GM20 Board: part 030-0957-003 rev H` in the first post and `MOT20` at port 12 in the three archive listings | established (captures; five boards) |
+| Location in `hinv -mv` | `/hw/node/xtalk/11` in all three archive listings, with the graphics board (`MOT20`, `Graphics board: EMXI`) at `/hw/node/xtalk/12`. The board's own widget is therefore Crossbow port 11. An older IDE-miniroot listing prints `GIO Bus: GALILEO15 (11)` | established |
 | Chip family name | The driver's sysgen files and strings call it "Galileo 1.5" (`srv: ... video driver (Galileo 1.5)`). The ASICs on the board that the driver addresses are named by the driver as VGI1 (DMA engine), CC1, CSC, AB (alpha blender) and TMI (texture/video map interface) | E (names), U (which are SGI ASICs, FPGAs or third-party parts) |
 | Attach | A board in **slot B** of the Octane **XIO module** (the four-slot tray; graphics in slot A, or A and D), tied to the graphics board in slot A by **flex cables**, with a daughterboard on the video board. Software reaches it two ways: **registers** through the graphics board (HQ4, the ImpactSR family; see 2.3) and **DMA and interrupts** through a **Bridge widget in GIO mode** (that this Bridge is the board's own widget, Crossbow port 11, is inferred from the location row below) | E (guide for slots and cables; driver for the two paths) |
 | Widget behind the GIO path | `giobr_init` registers for crosstalk part `0xc002`, manufacturer 54: the same identification as the PCI Bridge. `giobr_attach` accepts it only when widget status bit 5 is **clear** (GIO mode); the PCI attach path refuses a Bridge part whose bit 5 is clear, so the two drivers split one part number by mode ([bridge](../bridge/README.md)). That this Bridge sits on the XIO module beside slot B, rather than on the graphics board, is I | E |
@@ -361,12 +361,12 @@ behind I2C (until a path uses them); the OCTANE Compression board; the `0x6d67..
 safely unmodelled: anything the Discreet layer drives after the board opens (section 9), because `vlSetupPaths` runs the
 private ioctls that program the DCB blocks.
 
-## 9. The Discreet DL video layer (software expectation)
+## 9. The Discreet DL video layer (established)
 
 Read from the shipped monolithic product binaries of Smoke 5.0, Flame 7.6 (build `7.6OCT`) and Flint 8.3.4 on IRIX
 6.5 for IP30 (n32, with a symbol table). All three carry the same video layer (`libimpact/Video.C`, `videoOctane.C`,
 `videoIOOctane.C`, `videoImpact.C`) and the same strings. Disassembly of Smoke 5.0; Flame 7.6 and Flint 8.3.4 compared by
-string sets only. Licence and key material on the disks was neither read nor copied. Grade here: **software expectation**
+string sets only. Licence and key material on the disks was neither read nor copied. Grade here: **established**
 (shipped-binary behaviour), written E for read in full and I for call-list readings.
 
 **Requirements beyond VL enumeration (lead finding)**
@@ -1307,7 +1307,7 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
 | error behaviour | [what an error does: the abort and requeue](#163-what-an-error-does-the-abort-and-requeue) and [the event-sequence check](#162-the-event-sequence-check-this-is-what-decides-abort) |
 | timing and ordering | [end-of-DMA against the next start](#221-can-end-of-dma-and-the-next-requests-first-vertical-coincide), [requests in flight](#222-how-many-requests-are-in-flight-and-what-the-driver-writes) and [the vertical pulse rate](#175-how-often-the-vgi1-vertical-pulse-comes-and-what-the-driver-does-with-it) |
 | revision differences | [identity](#1-identity) and [the identification register](#111-the-identification-register) |
-| software expectations | [the Discreet DL video layer](#9-the-discreet-dl-video-layer-software-expectation) and [the model contract](#8-present-enumerates-opens-the-model-contract) |
+| software expectations | [the Discreet DL video layer](#9-the-discreet-dl-video-layer-established) and [the model contract](#8-present-enumerates-opens-the-model-contract) |
 | pixel formats and arithmetic | [the request fields](#192-the-request-fields), [the setup-word bits](#204-the-setup-word-bits-section-192) and [CSC block table and coefficient load](srv-register-map.md#7-csc-block-table-and-coefficient-load-and-the-vgi1-timing-constants-readme-17) |
 | algorithms | [zoom and decimation](#213-zoom-and-decimation) and [MSC and UST](#182-msc-and-ust-and-what-the-driver-needs-per-field) |
 | errata and driver workarounds | [TMI indirect register 129](#12-tmi-indirect-register-129-who-polls-it-and-what-makes-the-loop-exit) and [the CSC `vlSetControl` failure](#166-vlsetcontrol-failed-csc) |

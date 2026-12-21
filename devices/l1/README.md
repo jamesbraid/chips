@@ -42,7 +42,7 @@ record, `dsll32` by 1). The scan lists the offsets from that base. Every access 
 (`ld`/`sd` with `andi 0xff` after a read), at an 8-byte stride; the bytes behave like a 16550 register file indexed 0 to 5
 (inferred from the tests below; the 16550 names are the public part's, a hypothesis for this chip). IRIX reaches the file only through this node-indexed address. Whether the same offset in the local special-space form (`+0x10000080` in place of `+0x30000080`, an alias a model may choose to decode) also reaches the UART is unknown; no held code uses it, and a read of that offset on a physical Origin 300 or 350 would settle it.
 
-Grades in the tables of this page are **established**, **inferred** and **software expectation** (see [AGENTS.md](../../AGENTS.md)): **established** means the offset or code, access width and use are read in the cited routine; **inferred** means a role taken from a routine name, from the 16550 hypothesis or from a sibling; **software expectation** means what the shipped IRIX code or a public header expects, not read from hardware; "established for the access, inferred for the role" splits the two. **Public-header agreement** means the public Linux header gives the same name and value (a cross-check, not a source). "Established for the code, the header names the role" in the request table means the code is read from the call and the role is the header's.
+Grades in the tables of this page are **established** and **inferred** (see [AGENTS.md](../../AGENTS.md)): **established** means the offset or code, access width and use are read in the cited routine; **inferred** means a role taken from a routine name, from the 16550 hypothesis or from a sibling; what the shipped IRIX code or a public header expects is established as software behaviour, not read from hardware; "established for the access, inferred for the role" splits the two. **Public-header agreement** means the public Linux header gives the same name and value (a cross-check, not a source). "Established for the code, the header names the role" in the request table means the code is read from the call and the role is the header's.
 
 | offset | 16550 role (inferred) | access | what the code does | grade |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Grades in the tables of this page are **established**, **inferred** and **softwa
 - `per_hub_init` (see [../bedrock/README.md](../bedrock/README.md)) stores 15 at `0x9000000030000000` plus `8 * slice + 192`;
   that block sits above the UART registers and is not touched by `l1.o`.
 
-## Baud rate and programming sequence (software expectation)
+## Baud rate and programming sequence (established)
 
 - `get_L1_baud` (`l1.o` `0x0`, 8 bytes) returns the constant 57600 (`dli 0xe100`). `uart_init` (`0xa8`, 716 bytes, read in
   full) takes the baud as its second argument and divides the constant 12,000,000 (`0xb71b00`) by the baud shifted left 4,
@@ -77,7 +77,7 @@ Grades in the tables of this page are **established**, **inferred** and **softwa
 A router brick has no node-local window to the L1, so `rtr_uart_putc` (`0x634`), `rtr_uart_getc` (`0x784`) and
 `rtr_uart_init` (`0x818`) use `vector_read_node` and `vector_write_node` with the register numbers below. The numbers are
 the router's second JBUS bank (the public router header names `RR_JBUS1(_D)` at `0x240 + 8 * D`) and follow the same
-16550 indexing. The register numbers and access are software expectation from the call arguments; the roles in the table's last column are
+16550 indexing. The register numbers and access are established from the call arguments; the roles in the table's last column are
 inferred from that indexing and from `uart_init`, which the routine mirrors. `rtr_uart_init` (`0x818`, read at its call sites) follows the
 order of `uart_init` with one difference: the interrupt-enable index receives 0 where the node-local routine writes 1.
 
@@ -90,7 +90,7 @@ order of `uart_init` with one difference: the interrupt-enable index receives 0 
 | `0x260` | 4 | w | 0x22 |
 | `0x268` | 5 | r | line status; `rtr_uart_putc` tests bit 5, `rtr_uart_init` bit 6 |
 
-## Packet framing (software expectation, `brl1_send` `0xf0c` and `crc16_calc` `0xc4c`, read in full)
+## Packet framing (established, `brl1_send` `0xf0c` and `crc16_calc` `0xc4c`, read in full)
 
 - A frame starts and ends with the byte 0x7e (126). Inside the frame a byte equal to 0x7e or 0x7d (125) is sent as 0x7d
   followed by the byte xor 0x20. The first byte after the opening flag is the caller's type byte (a3 of `brl1_send`); up to
@@ -111,7 +111,7 @@ order of `uart_init` with one difference: the interrupt-enable index receives 0 
 with level 4 and the interrupt routine, prints a diagnostic on failure and in either case calls `uart_intr_enable` with 1.
 `brl1_intrd` ends by calling `intr_unblock_bit` with that CPU and 4. Level 4 is bit 4 of the pending register at
 `+0x800098`: the IRIX Hub source numbers pending-register bit 0 as interrupt level 0 and hardwires bit 4 as the UART
-interrupt (software expectation for the Hub, IRIX source; the register offsets 0x90 and 0x98 match the Bedrock register table in the
+interrupt (established for the Hub, IRIX source; the register offsets 0x90 and 0x98 match the Bedrock register table in the
 IP35 PROM, [bedrock registers](../bedrock/registers.md), so that Bedrock has the same hardwired bit is inferred). The two
 registers are the node-indexed alias (`+0x1800000` plus the register offset,
 [bedrock views of one register](../bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents))
@@ -135,7 +135,7 @@ task 6 general requests (agreement).
 | `0x5` | `sc_version`, `iobrick_sc_version` | `L1_REQ_FW_REV` | established, public-header agreement |
 | `0x8` | `iobrick_get_sys_snum` | `L1_REQ_SYS_SERIAL` | established, public-header agreement |
 | `0x9` | `elsc_partition_get`, `peer_iobrick_partition_get` | `L1_REQ_PARTITION_GET` | established, public-header agreement |
-| `0xb` | sent by the stock IP35 PROM 6.210 only (two routines, entries `0x1fc57398` and `0x1fc5e878`), not by the kernel | none | partition-record flag: a two-bit non-volatile field whose nonzero answer makes the PROM fetch a record from the L2 and then send `0x1006`; the answer is `0` on a one-chassis machine (software expectation, PROM listing; that it is the PROM side of the `partdb` and `partmgr` path is inferred, see [partitioning](../../platforms/ip35/partitioning.md)) |
+| `0xb` | sent by the stock IP35 PROM 6.210 only (two routines, entries `0x1fc57398` and `0x1fc5e878`), not by the kernel | none | partition-record flag: a two-bit non-volatile field whose nonzero answer makes the PROM fetch a record from the L2 and then send `0x1006`; the answer is `0` on a one-chassis machine (established, PROM listing; that it is the PROM side of the `partdb` and `partmgr` path is inferred, see [partitioning](../../platforms/ip35/partitioning.md)) |
 | `0xa` | `sc_portspeed_get`, `peer_iobrick_portspeed_get` | `L1_REQ_PORTSPEED` | established, public-header agreement |
 | `0xc` | `iobrick_attached_bricks` | none | established; role inferred from the name |
 | `0xe` | `elsc_slab_get` | none | established; role inferred from the name |
@@ -146,14 +146,14 @@ task 6 general requests (agreement).
 | `0x1009` | `elsc_led_set` | none (the header has `0x1007` for the event subchannel) | established; role inferred |
 | `0x100a` | `elsc_evt_unreg` | none | established; role inferred from the name |
 | `0x100c` | `sc_set_system_state` | none | established; role inferred from the name |
-| `0x2001` | `elsc_system_reset` | header: `0x2001` is `L1_REQ_PCI_UP`, `0x2000` is `L1_REQ_RESET` | established that this routine sends `0x2001`; role inferred from the name and from the L1 firmware, which serves `0x2001` as the reset (software expectation); the header's numbering matches no firmware held, see below |
+| `0x2001` | `elsc_system_reset` | header: `0x2001` is `L1_REQ_PCI_UP`, `0x2000` is `L1_REQ_RESET` | established that this routine sends `0x2001`; role inferred from the name and from the L1 firmware, which serves `0x2001` as the reset (established); the header's numbering matches no firmware held, see below |
 | `0x2005` | `elsc_pwr_off` | none | established; role inferred from the name |
 | `0x2006` | `elsc_pwr_cycle` | none | established; role inferred from the name |
 | `0x2007`, `0x2008` | `elsc_ody_expander_get`, `elsc_ody_expander_set` | none | established; role inferred from the name |
 
 Conflict: the IP35 kernel sends `0x2001` for a system reset, and the L1 firmware 1.44.0 of IRIX 6.5.30
 serves `0x2001` as the system reset in every package (0, 1, 2, 3 and 5) and lists no handler for `0x2000`; so does the
-package 3 image of the Internal Support Tools 3.24 disc (software expectation, sysco `software/firmware/l1/request-codes.tsv`,
+package 3 image of the Internal Support Tools 3.24 disc (established, sysco `software/firmware/l1/request-codes.tsv`,
 handler `0xffe1335a` in the Origin 300 package). The public header, which comes from the later Altix-class tree, gives
 `0x2000` to a full reset, `0x2001` to PCI power-up, `0x2002` to PCI power-down and `0x2003` to PCI reset. Every one is the
 shipped number minus one (the shipped L1 serves `0x2002` to `0x2004` as PCI operations A to C, and the kernel's PCI verbs
@@ -169,7 +169,7 @@ which only selects a string: `0x2002` gives `u` (power up), `0x2003` gives `d` (
 (reset) (established: `iobrick_pci_pwr` `0x2874` and `peer_iobrick_pci_pwr` `0x2fa4` read in full, the three format and verb
 strings at `.rodata` `0x4a0`, `0x4b0`, `0x4c0`, `0x4c4` and `0x4c6`). The slot and bus power wrappers pass the caller's
 selector (`0x2002` or `0x2003`) through; the reset wrappers pass `0x2004`. The L1 1.44.0 command table has the matching rows (`pci <number> u|d|rst`
-and `pci <number> <number> u|d|rst`), which is the other end of the same exchange (software expectation, sysco
+and `pci <number> <number> u|d|rst`), which is the other end of the same exchange (established, sysco
 `software/firmware/l1/command-table.tsv`). The numbers `0x2002` to `0x2004` are the numeric requests the same L1 serves for
 PCI operations A to C, which the kernel does not send.
 
@@ -199,16 +199,16 @@ The host-protocol questions (L2 routing, console baud, no-argument requests) are
 |---|---|
 | register map | [Node-local UART](#node-local-uart-ip35-l1o), [router-side UART](#router-side-uart-ip35-rtr_uart_-in-l1o) and [registers](registers.md#registers) |
 | reset values | Unknown: no code reads a register before writing it, so no reset value is established (see [what this census covers](#what-this-census-covers-and-what-it-does-not)); would be settled by identifying the UART part on the L1 board and reading its datasheet (the 16550 roles are inferred, the part is not identified) or a read of an unwritten register on a brick (needs the owner's approval) |
-| bring-up sequence | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-software-expectation) and [what a model of the link needs](host-link.md#what-a-model-of-the-link-needs) |
+| bring-up sequence | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-established) and [what a model of the link needs](host-link.md#what-a-model-of-the-link-needs) |
 | interrupts | [Node-local UART](#node-local-uart-ip35-l1o) (interrupt identity, `+0x800090` clear and `+0x800098` pending) and [the SN2 host path](host-link.md#the-sn2-host-path) |
-| DMA and descriptor formats | [Framing](host-link.md#framing), [message body](host-link.md#message-body) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-software-expectation); the UART has no DMA, the packets are byte-wise |
-| byte order | [Message body](host-link.md#message-body) (big-endian integers) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-software-expectation); the UART registers are 64-bit accesses of the low byte, see [node-local UART](#node-local-uart-ip35-l1o) |
-| error behaviour | [Response](host-link.md#response) (status codes), [reassembly state and errors](irouter-chunk-transport.md#reassembly-state-and-errors-software-expectation) and [`uart_getc` return values](#baud-rate-and-programming-sequence-software-expectation) |
-| timing and ordering | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-software-expectation) (write order, `uart_delay` between writes, 100000-unit deadline) |
-| revision differences | [Firmware images and releases](../../software/firmware/l1-sysco/firmware-images.md#releases), [text commands by release](text-commands.md#releases) and [Fuel brick-type reply](fuel-l1-brick-type.md#1-the-reply-to-request-0x0003-software-expectation-1440-and-1481) |
+| DMA and descriptor formats | [Framing](host-link.md#framing), [message body](host-link.md#message-body) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-established); the UART has no DMA, the packets are byte-wise |
+| byte order | [Message body](host-link.md#message-body) (big-endian integers) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-established); the UART registers are 64-bit accesses of the low byte, see [node-local UART](#node-local-uart-ip35-l1o) |
+| error behaviour | [Response](host-link.md#response) (status codes), [reassembly state and errors](irouter-chunk-transport.md#reassembly-state-and-errors-established) and [`uart_getc` return values](#baud-rate-and-programming-sequence-established) |
+| timing and ordering | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-established) (write order, `uart_delay` between writes, 100000-unit deadline) |
+| revision differences | [Firmware images and releases](../../software/firmware/l1-sysco/firmware-images.md#releases), [text commands by release](text-commands.md#releases) and [Fuel brick-type reply](fuel-l1-brick-type.md#1-the-reply-to-request-0x0003-established-1440-and-1481) |
 | software expectations | [What a model of the link needs](host-link.md#what-a-model-of-the-link-needs) and [request codes sent to the brick controller](#request-codes-sent-to-the-brick-controller-ip35-l1_commando) |
 | pixel formats and arithmetic | Not applicable: a system-controller UART and message protocol with no pixel data |
-| algorithms | [Packet framing and the CRC-16](#packet-framing-software-expectation-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full) |
+| algorithms | [Packet framing and the CRC-16](#packet-framing-established-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full) |
 | errata and driver workarounds | Unknown: no read source names an erratum or a workaround for the UART or the protocol; would be settled by an SGI L1 firmware release-note document (none held: a Library search 2026-12-13 for L1 release notes found only a forum thread on the Origin 300 update procedure) |
 | board wiring | [Console and L1-to-L2 connectors of the IP53 family](console-connectors.md) and [where the UART is](host-link.md#where-the-uart-is) |
 

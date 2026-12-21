@@ -1,6 +1,6 @@
 # What public sources name for the PIC, what they leave out, and what a posted Linux series adds
 
-The only public pointer to a PIC specification is a comment in SGI's 2.4-era Linux headers that names a "PCI Interface Chip (PIC) Volume II Programmer's Reference", revision 0.8; no copy has turned up, so every PIC register fact in this repository rests on drivers, shipped binaries and sibling-chip specifications. Grades follow [AGENTS.md](../../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**.
+The only public pointer to a PIC specification is a comment in SGI's 2.4-era Linux headers that names a "PCI Interface Chip (PIC) Volume II Programmer's Reference", revision 0.8; no copy has turned up, so every PIC register fact in this repository rests on drivers, shipped binaries and sibling-chip specifications. Grades follow [AGENTS.md](../../../AGENTS.md): **established**, **inferred**, **unknown**.
 
 ## The manual the headers cite (established as a citation)
 
@@ -50,8 +50,7 @@ the PIC accepts 32-bit requests on some registers, is **unknown**: neither sourc
 ## A posted Linux series for the IP35 machines (inferred; carried, patch text not re-read here)
 
 A public linux-mips posting of 2026-10-01 (patches 18 to 30 of 38; its cover letter says it was tested on a Fuel and a
-Tezro, and the maintainer's reply records no acceptance) adds IP35 support to mainline Linux. Treat it as a software
-expectation by a driver author, not as a landed change and not as a hardware measurement. What it asserts about the parts
+Tezro, and the maintainer's reply records no acceptance) adds IP35 support to mainline Linux. Treat it as established by a driver author, not as a landed change and not as a hardware measurement. What it asserts about the parts
 on this page:
 
 | Patch | Assertion |

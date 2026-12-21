@@ -53,7 +53,7 @@ configuration, and the one with widget locations is an owner's stopgap
 
 ## V12 and optional XIO board placement
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 Sources: the tower guide above; the public hinv and gfxinfo captures in the
 the public capture archive (2,939 store entries searched); the stock IP35 PROM
 6.210 read statically (SHA-256
@@ -78,7 +78,7 @@ with 128 MB, five with BUZZ version B.2 and one with B.1. **No capture in the
 archive has a one-processor node board** (no `IP53_1CPU` or `IP59_1CPU` name in
 any capture), so there is no one-processor Tezro with a V12 to count.
 
-**The V10 record is a stopgap, not a shipped configuration** (observed: the
+**The V10 record is a stopgap, not a shipped configuration** (established: the
 owner's statement and the hinv; the sources are the odsy repository, commit
 `e2d9c1eb` (`devices/board/widget-placement.md`), and the chips repository at
 `2dd91b8a`, whose `platforms/ip53/product-configurations.md` lists only V12 on
@@ -195,7 +195,7 @@ widget or device numbers.
 
 | Fact | Label | Source |
 |---|---|---|
-| The four-processor Tezro's IO9 sits on the PIC at widget 15, head 0; the PROM lists, on that head, device 1 IOC4, device 2 a TI PCI-to-PCI bridge, device 3 QLogic 12160 and device 4 BCM5701. | Established (observed), one machine | Population report |
+| The four-processor Tezro's IO9 sits on the PIC at widget 15, head 0; the PROM lists, on that head, device 1 IOC4, device 2 a TI PCI-to-PCI bridge, device 3 QLogic 12160 and device 4 BCM5701. | Established (established), one machine | Population report |
 | Head 0 therefore has no unused device number on that IO9, which matches bus 1 having one slot on the tower. | Inferred | Same |
 | IRIX's `PCI bus 1 slot 4` for the IO9's gigabit Ethernet equals PROM configuration device 4, so IRIX's slot number is the configuration device number. | Inferred, from two different machines | The inventory in the tower composition proposal and the PROM listing above. |
 | The tower's second PIC is at widget 11 and carries buses 3 and 4; bus 2 is head 1 of the widget-15 PIC. | Inferred | The inventory lists interface boards at widgets 11 and 15. No capture ties a free slot to a widget and device. |
@@ -221,7 +221,7 @@ Tower, two or four processors:
 
 | Label | Widget and head | Device | INTA / INTC input | INTB / INTD input | Grade |
 |---|---|---|---|---|---|
-| Bus 1 slot 1 (IO9) | 15, head 0 | 1, 3, 4 | 0, 2, 3 | 4, 6, 7 | Observed. Device 2 of this head is a TI bridge; the onboard ICE1724 is listed behind it (inferred, above), and its secondary bus is otherwise **unknown**. |
+| Bus 1 slot 1 (IO9) | 15, head 0 | 1, 3, 4 | 0, 2, 3 | 4, 6, 7 | Established. Device 2 of this head is a TI bridge; the onboard ICE1724 is listed behind it (inferred, above), and its secondary bus is otherwise **unknown**. |
 | Bus 2 slots 1, 2, 3 | 15, head 1 | 1, 2, 3 | 0, 1, 2 | 4, 5, 6 | Inferred. A `PCI_SIO_UFC` board is observed at `pci-x/1/2` with its IOC3 at `PCI slot 2`, which fits bus 2 slot 2. |
 | Buses 3 and 4, slots 1 and 2 | 11, heads 0 and 1 | 1, 2 | 0, 1 | 4, 5 | Inferred. Which of bus 3 and bus 4 is head 0 is **unknown**. |
 
@@ -248,7 +248,7 @@ What the published inventories settle:
 
 | Fact | Grade | Evidence |
 |---|---|---|
-| All 11 single-module Tezro records that list adapter IDs and carry the IO9 part (10 captures; one capture contributes two records) show `104c:ac28` and `1412:1724`, each at `PCI slot 2`, and print `MAD revision 1, number 1`. One capture with two records and one record of another print the MAD line without adapter IDs. No Tezro record prints a second MAD. | Established (observed) | The published inventory corpus read record by record. The two two-module Tezro captures show neither the bridge nor a MAD line, which fits the rack guide's "optional audio"; both list an `Iris Audio Processor: version EMU revision A4` instead, which is not classified here. Six Origin 350 records carry the same IO9 part (`030-1771-005`); none shows `ac28` or a MAD line. No Origin 350 record of the 18 shows `ac28`. |
+| All 11 single-module Tezro records that list adapter IDs and carry the IO9 part (10 captures; one capture contributes two records) show `104c:ac28` and `1412:1724`, each at `PCI slot 2`, and print `MAD revision 1, number 1`. One capture with two records and one record of another print the MAD line without adapter IDs. No Tezro record prints a second MAD. | Established (established) | The published inventory corpus read record by record. The two two-module Tezro captures show neither the bridge nor a MAD line, which fits the rack guide's "optional audio"; both list an `Iris Audio Processor: version EMU revision A4` instead, which is not classified here. Six Origin 350 records carry the same IO9 part (`030-1771-005`); none shows `ac28` or a MAD line. No Origin 350 record of the 18 shows `ac28`. |
 | The tower's analog jacks (two RCA in, two RCA out, a 3.5 mm in and out, a microphone; tower guide 007-4564-001 page 32, rear view page 7) are served by the ICE1724, not by a RAD. | Inferred | The ICE1724 appears on every capture with the jacks and `ac28`; the guide names no chip. The jacks sit on the I/O daughtercard, which the guide calls an extension of the IO9. |
 | The ICE1724 sits behind the `104c:ac28` bridge. | Inferred | Listing order only; no capture gives a secondary-bus scan. Whether the bridge, the codec and the ICE1724 sit on the IO9 or on the daughtercard is **unknown**. |
 | The IRIX 6.5.30 IP35 `mad_dd` object (SHA-256 `905a72a73b0351378bc32c265ddae66b4f9f696b31e0eb9d65993acba78c1518`) takes its AC'97 path, a two-channel analog output, unless the subsystem config is the Revolution 7.1 board's. The Tezro tower takes the AC'97 path. | The object's two paths: established (disassembly notes in the chips workspace, second-hand). The tower taking the AC'97 path: inferred, from two in and two out. | `hinv` prints vendor and device only, so the subsystem ID and the AC'97 codec part are **unknown**. |

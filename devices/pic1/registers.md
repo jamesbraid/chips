@@ -1,7 +1,7 @@
 <!-- generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bf91b0063612355b1e21a171faaf335480757f2cb84aa7142451ebfff1505bd7 -->
+<!-- input sha256 deb3ad7d430e19d14f90d5f3bd4f6c38152bfa1f1158bada87d2efa2765844aa -->
 
 # PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)
 
@@ -9,7 +9,7 @@ The memory, bus and graphics-DMA interface chip of the R3000 Indigo board family
 
 Unit `pic1`, macro prefix `PIC1`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -89,7 +89,7 @@ Status and chip identity. Bit 0 is the R3010's FPPRES- pin level (set means no F
 | 5 | `vme_rmw` | inferred |  |  | Asserted during a VME read-modify-write (header, bit 5). NetBSD gives bit 4 for this. No held code reads the bit, so neither position is tested by software; the header is the shipped definition and is taken over the public driver. |
 | 3 | `gdma_done` | established |  |  | Asserted at the end of a graphics DMA (header). The PROM, kernel graphics drivers and diagnostics start a DMA and poll this bit for set: the PROM up to 100 times with a delay call between polls, the GR2 driver up to 500001 times one microsecond apart, the LG1 driver up to 50000. Whether it clears itself on the next start or by a write to parity_clear is unknown. |
 | 2 | `gdma_err` | established |  |  | Error in graphics DMA (header). No held software reads it; software polls bit 3 only. |
-| 0 | `fp_pin` | established |  |  | The R3010 FPPRES- pin level, so set means no FPU. The header comment says 'FP coprocessor present', which the code contradicts: the IRIX 5.3 kernel's fp_find (address 0x39c0 in the kernel object) reads the FPU implementation register only when the bit is clear and records no FPU when it is set, and the field diagnostic (0x800abd20, 0x800b3ee4) enables coprocessor 1 in Status only when the bit is clear. Software expectation from two shipped programs; the active-low pin name on schematic sheet 8 agrees. Not measured on a board. |
+| 0 | `fp_pin` | established |  |  | The R3010 FPPRES- pin level, so set means no FPU. The header comment says 'FP coprocessor present', which the code contradicts: the IRIX 5.3 kernel's fp_find (address 0x39c0 in the kernel object) reads the FPU implementation register only when the bit is clear and records no FPU when it is set, and the field diagnostic (0x800abd20, 0x800b3ee4) enables coprocessor 1 in Status only when the bit is clear. Established from two shipped programs; the active-low pin name on schematic sheet 8 agrees. Not measured on a board. |
 
 ### Register `memcfg0`
 

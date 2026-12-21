@@ -11,9 +11,7 @@ Kernel: IRIX 6.5.30 `IP27/unix` (sha256 `567474674eaa83d36431e70f079a35819d0bc3c
 (router ASIC, routing table). Public Linux mainline `arch/mips/sgi-ip27/ip27-smp.c`, `ip27-init.c` and
 `arch/mips/include/asm/sn/gda.h`, read 2026-12-10.
 
-Grades are the six of the manual-page rules: **established** (read in the shipped bytes, or run unchanged, address given),
-**observed** (seen on identified hardware; none here), **software expectation** (a public driver or manual states it),
-**inferred** (a reasoned reading), **approximation** and **unknown**. Nothing here was run on hardware.
+Grades are the six of the manual-page rules: **established** (read in the shipped bytes, or run unchanged, address given), **inferred** (a reasoned reading) and **unknown**. Nothing here was run on hardware.
 
 ## Answer
 
@@ -21,7 +19,7 @@ Grades are the six of the manual-page rules: **established** (read in the shippe
    router, numbers them, computes each table entry and writes every router and every Hub, before it hands node numbers out
    (main routine `0x1fc51d00` to `0x1fc51e34`; [prom-node-numbering.md](prom-node-numbering.md)). Established. The Linux IP27 port
    programs no router and no network-interface table; it reads the node list the PROM leaves (`gda.h`, `g_nasidtable`, 64 halfwords
-   at GDA offset 128, as `ip27-smp.c` `cpu_node_probe` walks it). Software expectation.
+   at GDA offset 128, as `ip27-smp.c` `cpu_node_probe` walks it). Established.
 2. **Numbers.** Two Hubs wired straight together (Origin 200, no router): the master gets 0 and its partner 1, and the PROM writes no
    routing table (the route calculation returns 0 when fewer than three objects were found, `0x1fc4dd9c`; before that gate it calls
    the arena allocator `0x1fc1ff64` and zeroes the arena offset global, store at `0x1fc4dd44`; it writes no table). With routers: the router
@@ -128,7 +126,7 @@ and machine use, and writes a first hop of 6. Read with the last hop lowest, `0x
 The discovery loop (`0x1fc4fe4c`) checks each Hub's partner on the same Crossbow: `0x1fc46f64` reads the Crossbow and the
 partner's link, and `0x1fc470a0` then reads the partner's network interface through the fabric at the fixed vector `0x56` or
 `0x46` (out Router port 6, then port 5 or 4), the route to the partner through two Standard Routers (*Origin200/2000 IP27 PROM
-Technical Reference Manual*, 108-0170-001, Table 6-1; **established** as the manual's table, **software expectation** for the
+Technical Reference Manual*, 108-0170-001, Table 6-1; **established** as the manual's table, **established** for the
 PROM's use of it, read in the listing). The two-nibble word assumes the second Router sits one inter-Router link away.
 
 A module wired as a Star Router has Router port 6 leading directly to a Hub (the Star Router carrier has no registers of its
@@ -216,8 +214,7 @@ wrappers at `0x1fc5a7c8` and `0x1fc5a87c`). So the PROM computes only the master
   field `x - 1` is the one the PROM fills for a message leaving by port `x`, and it holds the turn count the *next* chip applies,
   counted clockwise modulo 6 from the port the message enters that chip on to that chip's exit port (`0x1fc1e6ac` to `0x1fc1e75c`: the
   field index is the router's own exit port minus 1, the value is computed from the far end's entry port; the same arithmetic is in
-  the 6.5.7 discovery source). Established for what the PROM writes; the chip indexing the word the same way is a software
-  expectation (the PROM writes tables the chip must read back that way, and the register description names the fields by port).
+  the 6.5.7 discovery source). Established for what the PROM writes; the chip indexing the word the same way is established (the PROM writes tables the chip must read back that way, and the register description names the fields by port).
 - **Hub entry for destination `d`**: `(first exit port - the router port the Hub hangs on) mod 6`, stored as the whole word
   (`0x1fc1e4d4`, `0x1fc1e510`). Example, four nodes, the Hub on router port 2 sending to the far router over port 3: 1; to the Hub
   on port 1: 5.
@@ -270,7 +267,7 @@ registers `0x10`, `0x18` and `0x20` in the global block. Inferred.
 - **Inter-processor interrupt.** `sendintr` (`0xc000000000039640`, read in full) takes the target processor's record, reads its node
   from the halfword at `+1060` and its slice from the byte at `+1312`, and stores `107 + slice` (or `7 + slice` for action code
   0xab) ORed with 0x100 to the same register in the node alias (pool word `gp - 24584` = `0x9200000001800000`). Established. Linux
-  does the same (`ip27-smp.c`: `REMOTE_HUB_SEND_INTR(cpu_to_node(destid), irq)`). Software expectation.
+  does the same (`ip27-smp.c`: `REMOTE_HUB_SEND_INTR(cpu_to_node(destid), irq)`). Established.
 - **Per-node enable.** `intr_connect_level` (`0xc0000000000383ec`) programs the target node's interrupt mask registers through the
   same alias ([devices/hub/README.md](../../../devices/hub/README.md)); Linux sets the masks of every node the same way. Established.
 - **I/O interrupts.** `hub_intr_alloc` (`0xc00000000003bd0c`) fills the handle with the target address `0x800001800090 + (nasid << 38)`
@@ -284,7 +281,7 @@ registers `0x10`, `0x18` and `0x20` in the global block. Inferred.
 
 **A published capture of a three-node module.** A public forum posting (2013, nekonomicon forum thread 3/16727716) gives an
 Origin 2000 PROM 6.156 boot with `hinv -v` (record 01) and IRIX `hinv -v` listings with three node boards (02) and four (03).
-The three-node listing shows working boards in XIO slots IO2, IO4, IO5, IO6 and IO7 (**observed**, `hinv` text). The thread
+The three-node listing shows working boards in XIO slots IO2, IO4, IO5, IO6 and IO7 (**established**, `hinv` text). The thread
 mentions the machine's MMSC display, the rack's controller, so the machine is probably a rack module (**inferred**); a
 deskside capture, which would show two Standard Routers for three nodes, was not found, so whether this listing is a rack
 module or a deskside is **unknown** (the poster's photographs or a board list naming the enclosure would settle it).

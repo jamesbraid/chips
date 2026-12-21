@@ -1,7 +1,7 @@
 """generated from devices/r10000_identity/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 c17ccc7ccc6cf1ef47a7bd99c82d7b3e9888790808ced4ad3360f2be770c8e38
+input sha256 9aa4c5162c0075084dc11975c90f789f1dde328407f69a8884cf9cb451091dbf
 R10000 family processor identity and secondary-cache configuration fields"""
 
 UNIT = 'r10000_identity'

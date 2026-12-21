@@ -2,7 +2,7 @@
 
 What the shipped software and the public drivers settle about the TIOCP, the PCI-X bridge of the later (Altix-class)
 SN generation. Register-level facts live on [the chip page](README.md); this page grades each coverage
-question and says what would settle the rest. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+question and says what would settle the rest. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 Sources read for this page: IRIX 6.5.30 IP35 `pcibr.o` (the shared Bridge-family accessors, read in full where cited),
 the IRIX 6.5.30 IP35 `space.o` debug types, and the public Linux ia64 SN code of the 2.6.33 era
@@ -29,7 +29,7 @@ the IRIX 6.5.30 IP35 `space.o` debug types, and the public Linux ia64 SN code of
   in full). The Linux files read name no part number for the TIOCP bridge itself; they name the TIO widgets of the
   same family (`0xe020` for the TIOCA, `0xce00` for the TIOCE). That these parts are the "TIOCP" rests on the IRIX
   accessors, which treat them as chip type 3 everywhere else (**inferred**), and on the Altix PROMs' bridge classifier,
-  which returns type 3 for the same two parts (software expectation; [the chip page](README.md#which-product-carries-a-tiocp)).
+  which returns type 3 for the same two parts (established; [the chip page](README.md#which-product-carries-a-tiocp)).
   That the silicon's part field holds them is not measured.
 - **Two unrelated numberings, do not conflate: established.** IRIX's `pciio_asic_type_e` (UNKNOWN 0, MACE 1, BRIDGE 2,
   XBRIDGE 3, PIC 4, TIOCP 5) and the halfword at bridge record +114 (0 Bridge, 1 XBridge, 2 PIC, 3 TIOCP) are IRIX
@@ -70,7 +70,7 @@ Agreement by offset between a software accessor and a driver's header is two sof
   `+0x80000` are therefore not accesses a TIOCP ever makes: they are the scanner crediting the panic-guarded read to the
   TIOCP variant. Treat that census row as a scanner artifact. The Linux structure has no `+0x80000` register either; it
   has internal translation RAM only, in two copies (`+0x10000` with automatic parity, `+0x14000` with manual parity).
-  The `+0x14000` copy is in no IRIX accessor: **unknown** on the IRIX side, **software expectation** as a public driver's
+  The `+0x14000` copy is in no IRIX accessor: **unknown** on the IRIX side, **established** as a public driver's
   structure.
 
 ### Facts the shipped code does not hold but the public driver states (all driver naming, none measured)

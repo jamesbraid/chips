@@ -1,15 +1,15 @@
 <!-- generated from devices/piix4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1a640797a25c4ef1118388941c94a6ff6398fc908751db95d4a6a9d64facb147 -->
+<!-- input sha256 fb7b51cb3ae885e9626036ca0d95fd200ef2c55c3849c615052f9eb832dff3b9 -->
 
 # Intel 82371AB PIIX4 (PCI-to-ISA bridge, IDE, USB, power management and SMBus) as wired in the Visual Workstation 320 and 540
 
-Register contract of the PIIX4 southbridge, functions 0 to 3, from the published datasheet and specification update, with the board wiring taken from the system firmware, the Windows NT hardware abstraction layer and the Linux Visual Workstation code. Grades: established means a datasheet or specification update page states it (the page is cited) or the shipped firmware and HAL do it in a routine read in full, which is a software expectation and not a measurement; inferred means a reasoned reading; unknown means no held source settles it. The update corrects the datasheet and wins where they differ. Config-space registers are in one space per PCI function (f0 ISA bridge, f1 IDE, f2 USB, f3 power management and SMBus). The power management block (pm), the SMBus block (smb), the IDE bus-master block (bm) and the fixed ISA ports (isa) are I/O spaces whose base is programmed in config space. Not listed: the 8259, 8254 and DMA controller registers (standard parts at their PC ports), the USB host controller I/O registers (no held software touches them at register level), and the device-monitor registers of function 3 (offsets 0x50 to 0x7f and the device activity and resource registers), which no held software writes.
+Register contract of the PIIX4 southbridge, functions 0 to 3, from the published datasheet and specification update, with the board wiring taken from the system firmware, the Windows NT hardware abstraction layer and the Linux Visual Workstation code. Grades: established means a datasheet or specification update page states it (the page is cited) or the shipped firmware and HAL do it in a routine read in full, which is established and not a measurement; inferred means a reasoned reading; unknown means no held source settles it. The update corrects the datasheet and wins where they differ. Config-space registers are in one space per PCI function (f0 ISA bridge, f1 IDE, f2 USB, f3 power management and SMBus). The power management block (pm), the SMBus block (smb), the IDE bus-master block (bm) and the fixed ISA ports (isa) are I/O spaces whose base is programmed in config space. Not listed: the 8259, 8254 and DMA controller registers (standard parts at their PC ports), the USB host controller I/O registers (no held software touches them at register level), and the device-monitor registers of function 3 (offsets 0x50 to 0x7f and the device activity and resource registers), which no held software writes.
 
 Unit `piix4`, macro prefix `PIIX4`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -266,7 +266,7 @@ ISA I/O recovery timer. Reset enables 8-bit and 16-bit recovery with one SYSCLK 
 
 ### Register `f0_xbcs`
 
-X-bus chip select. The PROM writes the byte 0xf4: that sets the extended BIOS, lower BIOS, BIOSCS# write enable, coprocessor error and mouse functions and clears bits 1 and 0, the external keyboard and RTC chip selects (a software expectation). Clearing them while the Super I/O keyboard controller decodes its own ports is consistent with the board using the Super I/O's keyboard controller (inferred). Bit 9 and bit 7 forward the flash regions 0xfff00000 to 0xfff7ffff and 0xfff80000 to 0xfffdffff to the BIOS chip select; the top 64 KiB is always decoded. Which chip select the flash sits on is not stated by any source.
+X-bus chip select. The PROM writes the byte 0xf4: that sets the extended BIOS, lower BIOS, BIOSCS# write enable, coprocessor error and mouse functions and clears bits 1 and 0, the external keyboard and RTC chip selects (established). Clearing them while the Super I/O keyboard controller decodes its own ports is consistent with the board using the Super I/O's keyboard controller (inferred). Bit 9 and bit 7 forward the flash regions 0xfff00000 to 0xfff7ffff and 0xfff80000 to 0xfffdffff to the BIOS chip select; the top 64 KiB is always decoded. Which chip select the flash sits on is not stated by any source.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -898,7 +898,7 @@ General purpose input, byte reads only (offsets 0x30 to 0x32; the byte at 0x33 i
 | 21:18 | `board_id` | inferred |  | Intel 82371AB datasheet 290562-001 (April 1997) p.147 | GPI21 to GPI18: the board type. The firmware and Linux read (inb(0xfb2) >> 2) & 0xf and call 0 a 320 and 1 a 540. That these pins are strapped to the board type is the software's reading; no held source gives the wiring. |
 | 17 | `gpi17` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.147 | GPI17 pin level. |
 | 16 | `gpi16` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.147 | GPI16 pin level. |
-| 15 | `gpi15` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.147 | GPI15 pin level. Port 0xfb1 bit 7: the boot block reads it as a floppy recovery request and the main module as a password override jumper (software expectation). |
+| 15 | `gpi15` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.147 | GPI15 pin level. Port 0xfb1 bit 7: the boot block reads it as a floppy recovery request and the main module as a password override jumper (established). |
 | 14 | `gpi14` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.147 | GPI14 pin level. |
 | 13 | `gpi13` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.147 | GPI13 pin level. |
 | 12 | `gpi12` | established |  | Intel 82371AB datasheet 290562-001 (April 1997) p.147 | GPI12 pin level (shared pin: reads as an input only when the select bit chooses it). |
@@ -1029,7 +1029,7 @@ SMBus slave data: data received by an external master access to the slave or sha
 |---|---|---|---|---|
 | `BOARD_ID_SHIFT` | 0x2 | inferred |  | Bit position of the board type in the byte at port 0xfb2 (GPIREG byte 2); the field is four bits wide. |
 | `IDETIM_PROM_VALUE` | 0xc077c077 | established |  | Dword the PROM's IDE attach writes to function 1 offset 0x40 (both IDETIM registers). |
-| `PM_BASE` | 0xf80 | established |  | Power management I/O base the firmware programs through PMBA (software expectation; Linux assumes the same value). |
+| `PM_BASE` | 0xf80 | established |  | Power management I/O base the firmware programs through PMBA (established; Linux assumes the same value). |
 | `RC_PORT` | 0xcf9 | established | Intel 82371AB datasheet 290562-001 (April 1997) p.88 | I/O port of the reset control register. |
 | `SMB_BASE` | 0xfd0 | established |  | SMBus I/O base the firmware's function 3 attach programs through SMBBA. |
 

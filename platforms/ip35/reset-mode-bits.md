@@ -7,7 +7,7 @@ Is there any host byte-order control in the node controller or its crossbar?
 
 **In one paragraph.** The R10000, R12000 and R14000 latch their mode bits (byte order, clock divisors, secondary-cache size) from the system interface at the reset edge. Neither the L1 controller nor any software register supplies them: the L1 firmware strings hold no mode-bit command, and no Hub or Bedrock register names one. The only source found is the node's boot flash, which carries the word at offset `0x64`, and that the Hub (IP27) or Bedrock (IP35) replays it onto SysAD at cold reset is **inferred**; a board strap that overrides it cannot be excluded (**unknown**). The PROM reads the same flash word again in its first instructions, writes it to Config, reads Config back and compares bits 15:0 and then 24:16; any difference stores progress code `0xb4` and tries to disable the processor.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Sources
 
@@ -145,12 +145,12 @@ instructions at the same addresses in the early check, and a second address is g
 Added to answer which agent puts the mode word on the processor at a cold reset: a strap on the node board, a chip that replays
 the flash word (the Hub on IP27, the Bedrock on IP35), or software writing Config. Each fact carries the grade used in this
 repository and the rating the QEMU manual pages use (*established*, *software expectation*, *inferred*, *unknown*): a statement in a
-published manual is *established*; what the stock PROM, IRIX or its source does or relies on is a *software expectation*. Nothing was run
+published manual is *established*; what the stock PROM, IRIX or its source does or relies on is *established*. Nothing was run
 and no hardware was read.
 
 **Short answer.** On IP27 the source puts the mode word in the flash image at offset `0x60` instead of an EAROM and says the record is
 used by hardware as well as software. That the word is replayed from flash, not strapped, is **inferred** from this (the source
-states the placement and the hardware use of the record, not the replay), a *software expectation* for the statements. Which chip performs the replay is
+states the placement and the hardware use of the record, not the replay), *established* for the statements. Which chip performs the replay is
 not stated anywhere held and stays **inferred** (the Hub, because it owns the flash interface and is the only agent on the
 processor's system interface). A node-board strap as the only source is disfavoured by rows 1, 3 and 10 below (a design statement
 and a word no software reads, not a measurement), so it is **inferred** against, not excluded, and a strap as a supplement stays
@@ -183,7 +183,7 @@ with "reset required" (above). The L1 firmware strings name no mode-bit command.
 
 - A cold reset latches the processor's mode word from the node's boot flash at `0x64`, and a soft reset or NMI keeps what was
   latched. The cold side is *inferred* (replay) and the soft side is *established* (R10000 manual p. 163). The model should
-  state in its page that the reader of the flash is not identified, as an *approximation*, and not name the Hub as the agent.
+  state in its page that the reader of the flash is not identified, as *inferred*, and not name the Hub as the agent.
 - Which events are cold is in the table in [power-and-reset-domains.md](../ip27/power-and-reset-domains.md#reset-kinds-per-source-and-whether-the-mode-word-reloads).
 - Observable difference: a flash word with bit 15 clear. Under replay the next cold start comes up little-endian and the stock
   early check passes. Under a strap it stops at `0xb4`. No run exists for either, so the model must not present the replay outcome

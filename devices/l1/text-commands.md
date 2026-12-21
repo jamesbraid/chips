@@ -71,7 +71,7 @@ So for the three IP53-family types, plain `brick` prints, for example, `rack: 00
 
 Other forms of `brick` (strings at `0xffe2402a` to `0xffe24094`, handler cases not read): it can change the stored type ("brick type changed (nvram) (takes effect on next L1 reboot/power cycle)", "brick psuedo type changed ...", and an error "ERROR: can't change brick type."). That they are argument forms is inferred from the strings.
 
-## What a real machine printed (observed in a public capture)
+## What a real machine printed (established in a public capture)
 
 A public Tezro rack discussion prints `rack: 001, slot: 01, partition: none, type: Rackmount WS [2MB flash], serial:NGLxxx, source: EEPROM` and, for another module in the same rack, `rack: 001, slot: 02, partition: none, type: Chimera Server [2MB flash], serial:NRTxxx, source: EEPROM` (serials masked in the post; Nekonomicon thread 16719032). This shows the fields and the labels on a machine with a 2 MB flash image and an EEPROM identity; it does not name the L1 revision, the board each line belongs to or any default. The 2 MB flash and EEPROM values are not what an unset selector prints (`?` and `OTHER`), so the selectors are set from real state; their sources are **unknown**.
 
@@ -85,4 +85,4 @@ A public Tezro rack discussion prints `rack: 001, slot: 01, partition: none, typ
 - IRIX 6.5.12 to 6.5.30 `l1.bin` files: string search.
 - IRIX 6.5.30 `/usr/sbin/l1cmd` (strings only).
 - SGI L1 and L2 Controller Software User's Guide, 007-3938-006, printed pp. 55 to 56 (carried from a prior note; not re-read here): `brick` as a location and type query, no output layout.
-- Public forum capture cited above (observed for that machine only).
+- Public forum capture cited above (established for that machine only).

@@ -4,7 +4,7 @@ Question. On Indy (IP24), Indigo2 (IP22) and Power Indigo2 (IP28) the PROM talks
 
 Method. Disassembly of the Indy PROM `SGI Version 5.3 Rev B10 R4X00/R5000 IP24 Feb 12, 1996` (part 070-9101-011, 512 KB, sha256 `d7ffc8e1adf53650672c65c871295fc45a55e6a0823ffe2e28b2aaa541c3e515`, byte-swapped by 16 bits to read it; addresses are `0x9fc00000` plus the swapped-file offset). Read against IRIX software (source not cited; not quoted) and the published `prom(1M)` manual page. No IP22 or IP28 PROM image is held in the workspace roots, so IP22 and IP28 rest on the source, which builds one keyboard driver for all three. The kernel side is in kudzu (`software/kernel/headless-keyboard-ip22-ip32.md`). The sibling page for the O2 is [../ip32/prom-console-input.md](../ip32/prom-console-input.md).
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. No hardware capture of a headless Indy or Indigo2 is held, so nothing is **observed**.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. No hardware capture of a headless Indy or Indigo2 is held, so nothing is **established**.
 
 ## Controller registers
 
@@ -25,7 +25,7 @@ Each keyboard or mouse command goes through one routine (`0x9fc217ac`): wait for
 - Timeout bit set on a keyboard command: read and drop the data byte, abandon the 400-poll loop and send again at once. The mouse port never checks the timeout bit; only the 400 polls end it. Established.
 - After 400 empty polls the command is sent again. Up to **3 retries after the first try, 4 sends in all**, then the routine returns -1. Established. If no timeout bit ever appears each send waits about 100 ms, so a silent device costs about 0.4 s per command (inferred from the delay constants; the delay routine's accuracy was not checked).
 
-Keyboard probe (source, not located separately in the Indy image): write command byte `0x20` (mouse clock off), flush input (up to about 1/4 s), then send `0xf5` and send it again while the reply is `0xaa` (a stale self-test byte). A result of **-1 means no keyboard**; any other reply, even a non-acknowledge, counts as a keyboard. A present keyboard rings the bell, gets scan set 3 and make/break only on selected keys, and the command byte is written back to 0. Established (source). Software expectation: a keyboard answers `0xfa` to `0xf5`.
+Keyboard probe (source, not located separately in the Indy image): write command byte `0x20` (mouse clock off), flush input (up to about 1/4 s), then send `0xf5` and send it again while the reply is `0xaa` (a stale self-test byte). A result of **-1 means no keyboard**; any other reply, even a non-acknowledge, counts as a keyboard. A present keyboard rings the bell, gets scan set 3 and make/break only on selected keys, and the command byte is written back to 0. Established (source). Established: a keyboard answers `0xfa` to `0xf5`.
 
 Mouse probe: command byte `0x10` (keyboard clock off), flush, send `0xd4 0xf6`. If the reply is not `0xfa` the whole step is tried once more, so at most 2 x 4 sends. Only `0xfa` counts as a mouse; it then gets sample rate 40 (`0xf3 0x28`). Command byte back to 0. Established (source).
 
@@ -57,7 +57,7 @@ See the kudzu page. In short: the kernel does not read `ConsoleIn` or `ConsoleOu
 
 ## 5. What an absent device looks like at the controller
 
-This is what the PROM accepts as "absent". It is software expectation: no capture or manual in the repositories says which of these a real controller shows.
+This is what the PROM accepts as "absent". It is established: no capture or manual in the repositories says which of these a real controller shows.
 
 | Step | A model must make the PROM see | Result |
 |---|---|---|

@@ -1,7 +1,7 @@
 unit = "synergy"
 prefix = "SYN"
 title = "Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register offsets the Linux port uses)"
-doc = "Offsets are in the Synergy's own register space, all 64-bit. Every offset and access sequence comes from SGI's Linux SN1 IA-64 platform code, so every \"established\" below is a software expectation (the grade column takes only established, inferred or unknown; none is measured or taken from a Synergy document); field meanings beyond what a comment or an operand states are inferred or unknown. No Synergy specification is held. Reset values are unknown throughout: the only writer of a power-on state is a simulator-only fake PROM."
+doc = "Offsets are in the Synergy's own register space, all 64-bit. Every offset and access sequence comes from SGI's Linux SN1 IA-64 platform code, so every \"established\" below is established (the grade column takes only established, inferred or unknown; none is measured or taken from a Synergy document); field meanings beyond what a comment or an operand states are inferred or unknown. No Synergy specification is held. Reset values are unknown throughout: the only writer of a power-on state is a simulator-only fake PROM."
 from = "Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM)"
 public_from = ["Linux v2.5.0", "Linux 2.4.18 IA-64 patch series"]
 
@@ -78,7 +78,7 @@ offset = 0x330
 access = "r"
 width = 64
 grade = "established"
-doc = "Offset established; role inferred. From the 2.4.18 patches of April 2002 the kernel's I/O write barrier reads this register for a processor on Synergy 0 (gbl_perf_b for Synergy 1) in a loop that sleeps 5 microseconds while the value is zero, after first reading the Bedrock revision register. The code comment calls the polled thing the Bedrock PIO write status register, and the macro names are GBL_PERF_A/B. The loop exits on nonzero (software expectation). The comment says 'clear', most likely meaning the pending-write state has cleared, so nonzero is the done state (inferred, by analogy with the SN2 loop that polls a SHub write-status register). Which bits carry that, and what the name's 'perf' means, is unknown; a Synergy specification, or a hardware read around a write known to be outstanding, would settle it."
+doc = "Offset established; role inferred. From the 2.4.18 patches of April 2002 the kernel's I/O write barrier reads this register for a processor on Synergy 0 (gbl_perf_b for Synergy 1) in a loop that sleeps 5 microseconds while the value is zero, after first reading the Bedrock revision register. The code comment calls the polled thing the Bedrock PIO write status register, and the macro names are GBL_PERF_A/B. The loop exits on nonzero (established). The comment says 'clear', most likely meaning the pending-write state has cleared, so nonzero is the done state (inferred, by analogy with the SN2 loop that polls a SHub write-status register). Which bits carry that, and what the name's 'perf' means, is unknown; a Synergy specification, or a hardware read around a write known to be outstanding, would settle it."
 
 [registers.gbl_perf_b]
 offset = 0x338

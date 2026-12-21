@@ -1,7 +1,7 @@
 unit = "bedrock_ni"
 prefix = "BEDROCK_NI"
 title = "Bedrock network interface (NI) registers: field layouts, port error bits and routing tables"
-doc = "Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value. The reset values on each register come from the stock Origin 300 PROM's register table (a software expectation, not a hardware read); the headers name one more, the port parameters default, which is the same word."
+doc = "Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value. The reset values on each register come from the stock Origin 300 PROM's register table (established, not a hardware read); the headers name one more, the port parameters default, which is the same word."
 from = "Linux 2.5.40 SN1 register headers: names, offsets and field layouts"
 public_from = ["Linux 2.5.40", "shipped IRIX"]
 

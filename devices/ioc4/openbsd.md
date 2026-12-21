@@ -2,19 +2,19 @@
 
 Question. Which OpenBSD files drive the IOC4, what do they touch, and is there a NetBSD driver?
 OpenBSD has an IOC4 driver (the `iof` files); NetBSD has none. The [chip page](README.md#against-the-public-drivers-reported-after-the-reading-above) cites it. Ratings follow
-[AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
+[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md).
 
 ## Short answer
 
 - OpenBSD/sgi has an IOC4 driver, `iof(4)`, with the 16550 serial ports, the PS/2 controller and the clock attached beneath it. It has
-  **no** driver for the IOC4's ATA channel, serial ring DMA, GPIO pins or external interrupt. Software expectation.
+  **no** driver for the IOC4's ATA channel, serial ring DMA, GPIO pins or external interrupt. Established.
 - The files are in the last upstream OpenBSD tree that carried `sys/arch/sgi`, commit `7011342f6a72` (2021-05-01). The next commit
   upstream, `bfc185c1fc3` ("Retire OpenBSD/sgi"), deleted them; later OpenBSD trees do not have them. This repository's `openbsd` pin is that commit.
   A maintained fork continues the port; the IOC4 code in the files named here differs from the pin only by constification, a changed
   keyboard-translation call in `iockbc.c` and an added DMA hook in `xbridge.c` (`ip27_machdep.c` also has unrelated clock changes).
 - NetBSD has no IOC4 driver. A search of the whole NetBSD tree (`07004b2a9dac`, 2026-08-09) for the chip name finds nothing about this chip:
   the only hits are a Fusion-MPT header's `Ioc4Sep_t` page type and two test certificates. The `sgimips` port names IP27 and IP35 only in a model table
-  (`README.IPn`) and machine-type constants (`include/machtype.h`). Software expectation as absence of any IOC4 code.
+  (`README.IPn`) and machine-type constants (`include/machtype.h`). Established as absence of any IOC4 code.
 
 ## The files
 
@@ -36,7 +36,7 @@ All paths are under `sys/arch/sgi/`; line numbers are at `7011342f6a72`.
 ## What is not there
 
 - ATA. No `pciide` or other attachment exists for the IOC4's channel; `IOC4DEV_ATAPI` and its interrupt bit exist only as definitions and a
-  table row. A guest's DVD on an IO9 is not reachable from OpenBSD. Software expectation (every use of those names was read).
+  table row. A guest's DVD on an IO9 is not reachable from OpenBSD. Established (every use of those names was read).
 - Serial ring DMA. Only the 16550 registers and the pass-through interrupt bits are used; the ring base, producer and consumer registers are untouched.
 - The `0x20` control register: named, never accessed.
 - The external interrupt, GPIO pins and transceiver select. Nothing selects RS-232 or RS-422.

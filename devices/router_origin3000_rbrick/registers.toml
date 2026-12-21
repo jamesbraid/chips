@@ -1,7 +1,7 @@
 unit = "router_origin3000_rbrick"
 prefix = "RBRICK_ROUTER"
 title = "Origin 3000 R-brick router registers outside the census (vector space)"
-doc = "Router register fields and link addresses that the shipped firmware and kernel use, and that the census of the router's vector accesses does not give. Every item here is a software expectation read from shipped code or a public header, not a hardware measurement. The register space is named apart from the census so that offsets which the census already names (the status word, the protection configuration) are not claimed twice."
+doc = "Router register fields and link addresses that the shipped firmware and kernel use, and that the census of the router's vector accesses does not give. Every item here is established read from shipped code or a public header, not a hardware measurement. The register space is named apart from the census so that offsets which the census already names (the status word, the protection configuration) are not claimed twice."
 from = "shipped kernel and firmware readings; names from the public Linux SN1 router header"
 public_from = ["SGI Origin 3000", "Linux SN1 router header", "shipped firmware", "shipped kernel"]
 
@@ -40,7 +40,7 @@ access = "r"
 width = 64
 space = "vector"
 grade = "inferred"
-doc = "JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this offset. Reset unknown: the position bits are driven by the brick controller, which writes the stored router type (0xf, 0xe or 0xc) into the expander before it releases the chip, so they carry the board's value and not a chip reset value (software expectation, L1 1.44.0; the pin-to-bit order is inferred)."
+doc = "JBus control word (public header RR_JBUS_CONTROL). The PROM reads it during discovery for the router's two role flags; the census does not name this offset. Reset unknown: the position bits are driven by the brick controller, which writes the stored router type (0xf, 0xe or 0xc) into the expander before it releases the chip, so they carry the board's value and not a chip reset value (established, L1 1.44.0; the pin-to-bit order is inferred)."
 
 [registers.position.fields]
 meta_flag = { bits = [20, 20], grade = "inferred", doc = "Discovery inverts bits 21:20 and keeps them as its MetaRouter flag (this bit) and repeat-router flag (bit 21), so a clear bit sets the flag. Which pattern a real MetaRouter or repeat router reads is unknown; 10 and 00 follow only if the L1 role nibble 0xe and 0xc drives bit n to bit 20+n, which would make a repeat router clear both bits." }

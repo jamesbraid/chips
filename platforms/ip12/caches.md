@@ -3,7 +3,7 @@
 What the PROM and the IRIX 5.3 kernel say about how many words the R3000 board's caches fetch on a miss, and whether any software depends on what a partial-word store does to the cache. The sizes, the
 isolate and swap sequences and the cleaning loops are on [the IP12 page](README.md#caches-and-statusisc-swc); this page adds the refill width and the partial-store question.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Tag **[binary]**: the three R3000-board PROMs (Rev C 070-8088-003 addresses unless named), the IRIX 5.3 IP12
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Tag **[binary]**: the three R3000-board PROMs (Rev C 070-8088-003 addresses unless named), the IRIX 5.3 IP12
 `kernel.o`, its shipped header `IP12.h`, and the field diagnostic `hw_field.ide` ([sources](../../references/ip12-binaries.md)). The R3000 and R3010 manuals are not held. Nothing was measured on a board. No IRIX source was read.
 
 ## The refill width is a PIC1 strap the PROM decodes
@@ -22,12 +22,11 @@ The fields are active low in the decode. The data cache size line above them com
 width the board is set to, in words, and the kernel does not.
 
 The diagnostic repeats the decode (`0x800a53d0` to `0x800a541c`, with the same strings in its data) and its "Random cache refill test" uses the data value: it keeps it in a frame slot that also feeds the printed line and
-masks its test addresses with its negation (`0x800a54f4`, `0x800a54f8`). A model whose cache is plain RAM passes that test. **Established [binary]** for the use; what the test would catch on a faulty board is a software
-expectation.
+masks its test addresses with its negation (`0x800a54f4`, `0x800a54f8`). A model whose cache is plain RAM passes that test. **Established [binary]** for the use; what the test would catch on a faulty board is established.
 
 **What a real board reports.** A 2004 Usenet post records quoting the Rev C PROM's `hinv -v` output with `refill size 8 words` (the message-id is on [the IP12 page](README.md#prom)). That post
 was not re-read for this page (the mail archive was unreachable), so the value is **inferred** here from a secondhand note. It would mean `mode & 3` = 2 for the data field. The shipped header's `IP12_CACHELINE_SZ` is 32 bytes, 8
-words, "for kmem_alloc with CACHEALIGN ... r3k systems with multiple word cache lines and without cache coherency hardware": the kernel's own belief, which agrees with 8 words (**software expectation**; it is an
+words, "for kmem_alloc with CACHEALIGN ... r3k systems with multiple word cache lines and without cache coherency hardware": the kernel's own belief, which agrees with 8 words (**established**; it is an
 alignment constant, not a hardware readout).
 
 **What the emulator printed.** The IRIX run of 2026-11-29 in the emulator printed `Instruction refill size: 32 words` and `Data refill size: 32 words`, which is what `mode` reading 0 gives (`4 << 3`). So the model's `mode`

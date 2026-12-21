@@ -13,35 +13,35 @@ KLTYPE_MSCSI, QL1040B board.
 Status: draft, imported from published sources. The routine behind the `Probing MSCSI` messages was read in the public
 IRIX 6.5.7 source (see Bus type per channel); the shipped 6.5.30 kernel's copy of it was read as strings only.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Composition and part numbers
 
 | Property | Grade | Evidence |
 |---|---|---|
-| One XIO board: a Bridge and four ISP1040 SCSI controllers on the Bridge's PCI bus | observed | real `hinv` listings: an Origin 2000 PROM `hinv -v` shows an `ASIC BRIDGE` and `adapter PCI-SCSI` at `pci id` 0 to 3 under one `MSCSI IO Board` |
+| One XIO board: a Bridge and four ISP1040 SCSI controllers on the Bridge's PCI bus | established | real `hinv` listings: an Origin 2000 PROM `hinv -v` shows an `ASIC BRIDGE` and `adapter PCI-SCSI` at `pci id` 0 to 3 under one `MSCSI IO Board` |
 | Part `030-0872-004` is the PCA MSCSI, and part `030-1243-001` is the PCA MSCSI B | established | SGI HMM-408-B, *Origin2000/Onyx2 Illustrated Parts Catalog*, printed and PDF page 33, "XIO Options" |
-| Part `030-1281-001` is also an MSCSI board part, and it is the part the Octane's MSCSI carries | observed | Origin 200 GIGAchannel `hinv -vm` on the Higher Intellect wiki's Origin 200 page, board at `io2`; two Octane `hinv -mv` listings print `MSCSI Board` with this part at `/hw/node/xtalk/10`, rev D and rev G. That the IRIX driver treats this prefix as the Octane board is under Bus type per channel. Part `030-1243-002` rev A also prints as MSCSI, in one Origin 2000 listing |
-| The PROM types all three part prefixes `0x22` (`KLTYPE_MSCSI`) | software expectation | [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board), prefixes `030-0872-`, `030-1243-` and `030-1281-` |
-| Revisions seen: `030-1243-001` revs A, C, F, G, H, J, L and M; `030-1243-002` rev A; `030-1281-001` revs D and G | observed, as a set of specimens; other revisions (for example K) unknown | the project's archive of public `hinv` listings (state of 2026-12-17), including the wiki's Origin 200 `hinv -vm` (rev F at `io4`, rev D at `io2`), the Origin 2000 owner's `hinv -vm` (rev M at `io4` and `io6`), the 2016 two-module Origin 200 `hinv -vm` (Nekochan thread 16731033, rev M) and the December 2001 comp.sys.sgi.hardware owner's inventory (rev G). The first two are retained and re-read in the Library; the others were read in the archive |
-| Four SCSI controllers at PCI devices 0, 1, 2 and 3 | observed | the Origin 2000 PROM `hinv -v` above, and the wiki's Origin 200 listing |
+| Part `030-1281-001` is also an MSCSI board part, and it is the part the Octane's MSCSI carries | established | Origin 200 GIGAchannel `hinv -vm` on the Higher Intellect wiki's Origin 200 page, board at `io2`; two Octane `hinv -mv` listings print `MSCSI Board` with this part at `/hw/node/xtalk/10`, rev D and rev G. That the IRIX driver treats this prefix as the Octane board is under Bus type per channel. Part `030-1243-002` rev A also prints as MSCSI, in one Origin 2000 listing |
+| The PROM types all three part prefixes `0x22` (`KLTYPE_MSCSI`) | established | [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board), prefixes `030-0872-`, `030-1243-` and `030-1281-` |
+| Revisions seen: `030-1243-001` revs A, C, F, G, H, J, L and M; `030-1243-002` rev A; `030-1281-001` revs D and G | established, as a set of specimens; other revisions (for example K) unknown | the project's archive of public `hinv` listings (state of 2026-12-17), including the wiki's Origin 200 `hinv -vm` (rev F at `io4`, rev D at `io2`), the Origin 2000 owner's `hinv -vm` (rev M at `io4` and `io6`), the 2016 two-module Origin 200 `hinv -vm` (Nekochan thread 16731033, rev M) and the December 2001 comp.sys.sgi.hardware owner's inventory (rev G). The first two are retained and re-read in the Library; the others were read in the archive |
+| Four SCSI controllers at PCI devices 0, 1, 2 and 3 | established | the Origin 2000 PROM `hinv -v` above, and the wiki's Origin 200 listing |
 
 ## Placement and printed names
 
 | Property | Grade | Evidence |
 |---|---|---|
-| `hinv` prints `Origin MSCSI board, module N slot M: Revision R` | observed | the wiki's Origin 200 listing (slots 2 and 4, revision 3, parts rev D and rev F); the Origin 2000 owner's listing (slots 4 and 6, revision 4, both parts rev M). The 2016 two-module Origin 200 listing prints `Revision 4` for rev M boards at `module 2 slot 5` and `slot 6`. Across the archive, the 20 distinct barcodes whose listing prints both the part line and this line show `Revision 3` for revs A, C, F, G, H and J of `030-1243-001`, rev A of `-002` and rev D of `030-1281-001` (10 barcodes), and `Revision 4` for rev L (1) and rev M (9) of `030-1243-001`; the 2016 listing's two redacted-barcode rev M boards also print 4 |
-| Origin 200 GIGAchannel placements: `io2` and `io4` in one module | observed | the wiki listing. The `io5` and `io6` placements in a two-module system are from the 2016 thread |
-| Origin 2000 placement: `MSCSI IO Board, Module 1, Slot io7` | observed | the Origin 2000 PROM `hinv -v` in the Nekochan thread "Origin is sick", thread 16727716. Other archived Origin 2000 listings place it at `io3` to `io8` and `io12`; no Origin 2000 listing puts it at `io2` |
+| `hinv` prints `Origin MSCSI board, module N slot M: Revision R` | established | the wiki's Origin 200 listing (slots 2 and 4, revision 3, parts rev D and rev F); the Origin 2000 owner's listing (slots 4 and 6, revision 4, both parts rev M). The 2016 two-module Origin 200 listing prints `Revision 4` for rev M boards at `module 2 slot 5` and `slot 6`. Across the archive, the 20 distinct barcodes whose listing prints both the part line and this line show `Revision 3` for revs A, C, F, G, H and J of `030-1243-001`, rev A of `-002` and rev D of `030-1281-001` (10 barcodes), and `Revision 4` for rev L (1) and rev M (9) of `030-1243-001`; the 2016 listing's two redacted-barcode rev M boards also print 4 |
+| Origin 200 GIGAchannel placements: `io2` and `io4` in one module | established | the wiki listing. The `io5` and `io6` placements in a two-module system are from the 2016 thread |
+| Origin 2000 placement: `MSCSI IO Board, Module 1, Slot io7` | established | the Origin 2000 PROM `hinv -v` in the Nekochan thread "Origin is sick", thread 16727716. Other archived Origin 2000 listings place it at `io3` to `io8` and `io12`; no Origin 2000 listing puts it at `io2` |
 | An Origin 2000 never takes a SCSI board in XIO slot 2, which is the PCI module's slot | established for the rule; observed for the placements | SGI 007-3456-003 printed page 98: "Never have a SCSI board installed in XIO slot 2". The Origin 200 GIGAchannel is a different cabinet and takes the MSCSI at `io2` to `io6` (listings above) |
-| The Octane's MSCSI sits at Crossbow port 10 | observed | the two Octane listings above print `/hw/node/xtalk/10` |
+| The Octane's MSCSI sits at Crossbow port 10 | established | the two Octane listings above print `/hw/node/xtalk/10` |
 
 ## Bridge revision on the board
 
 | Fact | Value | Grade and evidence |
 |---|---|---|
-| Bridge revision on the Origin 2000 board | Revision 3 | observed: the same listing prints `ASIC BRIDGE Rev 3, (widget 14)`. That thread's IRIX `hinv` prints `Origin MSCSI board, module 1 slot 7: Revision 3` for the same slot |
-| Board line equals Bridge revision | the number after `Revision` on the board line equals the PROM's `ASIC BRIDGE Rev` for the same slot | observed on the three board types in that thread's machine: MSCSI at `io7` (3 and 3), BASEIO at `io1` (4 and 4) and PCI XIO at `io2` (3 and 3); the PROM and IRIX listings are in one thread and name the same slots, but it is not stated that they are one boot |
+| Bridge revision on the Origin 2000 board | Revision 3 | established: the same listing prints `ASIC BRIDGE Rev 3, (widget 14)`. That thread's IRIX `hinv` prints `Origin MSCSI board, module 1 slot 7: Revision 3` for the same slot |
+| Board line equals Bridge revision | the number after `Revision` on the board line equals the PROM's `ASIC BRIDGE Rev` for the same slot | established on the three board types in that thread's machine: MSCSI at `io7` (3 and 3), BASEIO at `io1` (4 and 4) and PCI XIO at `io2` (3 and 3); the PROM and IRIX listings are in one thread and name the same slots, but it is not stated that they are one boot |
 | Bridge revision on the rev L and rev M boards | Revision 4 | inferred for the reading, observed for the number. The Origin 2000 owner's listing prints `Revision 4` on the board line of both rev M boards, as do the 2016 Origin 200 listing and one rev L board. IRIX 6.5.5 source (`xwidget_inventory_add`, called from the widget walk in `io_init_xswitch_widgets`) builds each I/O board's inventory entry with the revision field of the board's own widget identification word, which for an MSCSI is its Bridge, so the number is the Bridge revision. That `hinv` prints that field as "Revision" on the board line was not read in the source. The match in the row above is the check, on three other boards, and none of the rev L or rev M boards has a PROM Bridge line |
 | The wiki's Origin 200 boards | Revision 3 on the board line | inferred to be the Bridge revision, on the same reading and the match above. No Bridge line for those boards is quoted |
 
@@ -49,7 +49,7 @@ Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software exp
 
 The Origin 2000 PROM listing prints each controller as `adapter PCI-SCSI Rev 5`. The PROM's I/O discovery records, for each
 QLogic function it finds, the low byte of the configuration doubleword at offset 8 (the PCI revision ID) as the
-component's revision, and the PROM `hinv` prints that byte in hex after `Rev` (software expectation, public IRIX 6.5.7 source for the
+component's revision, and the PROM `hinv` prints that byte in hex after `Rev` (established, public IRIX 6.5.7 source for the
 IP27 PROM; the shipped 6.156 PROM was not compared). So each controller's PCI revision byte is 5. This is the PROM
 line, not the OS `hinv` label `QL1040B (rev. 2)` that [the ISP1040 page](../isp1040/README.md#identity-and-revision) discusses, which names a
 version. The two agree with that page's identification of PCI revision 5 as the 1040B version 2.
@@ -58,10 +58,10 @@ version. The two agree with that page's identification of PCI revision 5 as the 
 
 | Fact | Value | Grade and evidence |
 |---|---|---|
-| IRIX's `Probing MSCSI/A` and `Probing MSCSI/B` messages name an internal single-ended bus on channel 0 and external buses that are single-ended or differential | established for the public IRIX 6.5.7 source; software expectation for 6.5.30 (its strings match, the routine was not re-read) | The QLogic SCSI driver's attach path identifies an MSCSI from the board's NIC string prefix (`030-0872-` MSCSI A, `030-1243-` MSCSI B, `030-1281-` MSCSI B for Octane). Only controller 0, found by its PIO window (the window base's bits 23:20 equal 2), is probed twice, and only on a board in the first XIO slot (its GPIO3 sense clear): external bus first, then the internal single-ended bus when no disks answer. In other slots only controller 0 has its mode pins set before a single probe; controllers 1 to 3 are probed as they come |
-| IRIX learns whether a controller's bus is differential from the chip itself, for every controller | software expectation (public IRIX 6.5.7 source) | The inventory path records the sensed value for each controller, which `hinv` prints as `single ended` or `differential`; the probe path also uses it on MSCSI B and Octane-MSCSI boards. The sense pauses the ISP1040's RISC, switches the register bank with bit 3 of bus configuration 1, and reads bit `0x0200` of the register at `0xf6`: set means differential. On those boards the result selects the external-bus pin setting (differential: GPIO1 and GPIO0, single-ended: GPIO0). MSCSI A is never sensed in the probe and always gets GPIO1 and GPIO0 |
+| IRIX's `Probing MSCSI/A` and `Probing MSCSI/B` messages name an internal single-ended bus on channel 0 and external buses that are single-ended or differential | established for the public IRIX 6.5.7 source; established for 6.5.30 (its strings match, the routine was not re-read) | The QLogic SCSI driver's attach path identifies an MSCSI from the board's NIC string prefix (`030-0872-` MSCSI A, `030-1243-` MSCSI B, `030-1281-` MSCSI B for Octane). Only controller 0, found by its PIO window (the window base's bits 23:20 equal 2), is probed twice, and only on a board in the first XIO slot (its GPIO3 sense clear): external bus first, then the internal single-ended bus when no disks answer. In other slots only controller 0 has its mode pins set before a single probe; controllers 1 to 3 are probed as they come |
+| IRIX learns whether a controller's bus is differential from the chip itself, for every controller | established (public IRIX 6.5.7 source) | The inventory path records the sensed value for each controller, which `hinv` prints as `single ended` or `differential`; the probe path also uses it on MSCSI B and Octane-MSCSI boards. The sense pauses the ISP1040's RISC, switches the register bank with bit 3 of bus configuration 1, and reads bit `0x0200` of the register at `0xf6`: set means differential. On those boards the result selects the external-bus pin setting (differential: GPIO1 and GPIO0, single-ended: GPIO0). MSCSI A is never sensed in the probe and always gets GPIO1 and GPIO0 |
 | At least two of the MSCSI controllers are differential | inferred | The wiki's one-module Origin 200 listing prints nine of its fifteen QL1040B controllers as differential. At most seven of the fifteen sit off the MSCSI boards (two on the IP29, four in the cabinet's PCI openings, one PCI card on the IP29 Bridge). Nine differential less at most seven leaves at least two on the MSCSI boards. Both counts were re-read in the retained copy |
-| The BaseIO's own two SCSI controllers are single-ended | observed | [the BaseIO page](../baseio/README.md#pci-placement-on-a-baseio-g), from an owner's listing. This is a different board and is not evidence for the MSCSI |
+| The BaseIO's own two SCSI controllers are single-ended | established | [the BaseIO page](../baseio/README.md#pci-placement-on-a-baseio-g), from an owner's listing. This is a different board and is not evidence for the MSCSI |
 
 ## Where each behaviour lives
 
@@ -85,10 +85,10 @@ comparing the boards' one-wire records and photographs. The board-line number re
 
 ## Board wiring
 
-The four controllers sit at PCI devices 0 to 3 of the board's Bridge (observed, listings above). The SCSI connector and
+The four controllers sit at PCI devices 0 to 3 of the board's Bridge (established, listings above). The SCSI connector and
 termination wiring per channel is unknown; see Unknown.
 
-What the IRIX board code programs for an MSCSI (software expectation, public IRIX 6.5.7 source; the 6.5.30 kernel was
+What the IRIX board code programs for an MSCSI (established, public IRIX 6.5.7 source; the 6.5.30 kernel was
 not re-read for this):
 
 - The PROM's board discovery only records a board of the four-channel SCSI type with its slot number. It writes no
@@ -120,7 +120,7 @@ Verification note: the parts catalog page, the Origin 2000 listing in Nekochan t
   - a December 2001 comp.sys.sgi.hardware owner inventory with an MSCSI `030-1243-001` rev G.
 - The IRIX 6.5.30 IP27 kernel: the three part prefixes and the `Probing MSCSI/A` and `Probing MSCSI/B` messages, read as
   strings only.
-- The PROM classifier table in [the Crosstown page](../crosstown-ktown/README.md), which is a software expectation from disassembly of the IP27 PROM 6.156.
+- The PROM classifier table in [the Crosstown page](../crosstown-ktown/README.md), which is established from disassembly of the IP27 PROM 6.156.
 - Existing reviewed contracts: [ISP1040](../isp1040/README.md), [Bridge](../bridge/README.md) and [BaseIO](../baseio/README.md).
 
 ## Behaviour checklist

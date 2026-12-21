@@ -120,12 +120,12 @@ Established, from SGI's Linux platform code (v5.3 tree). The TIO bridge chips th
   for its board (007-4772-001 p.26): the board may do 4x, the platform side offers 8x only. Established for both
   statements; their reconciliation is inferred (the board negotiates down, but a 4x-only card was not tested).
 - **The 2.6.5-7.308-rtgfx kernel (ProPack 4SP4 disc, read 2026-11-21).** `sgi-agp.ko` imports `tioca_list`,
-  `tioca_gart_found` and `tioca_fastwrite_enable` (`nm -u`, observed). Its source patch `patches.rtgfx/sgi-agp` creates one AGP
+  `tioca_gart_found` and `tioca_fastwrite_enable` (`nm -u`, established). Its source patch `patches.rtgfx/sgi-agp` creates one AGP
   bridge per TIOCA instance on `tioca_list`. The patch text is not in the two source trees read below, and their
   `sgi-agp.c` does not match this wording: it sets the bridge device to the last device on the list whatever its class,
   and creates the bridge whether or not a VGA AGP device exists. The later `sgi-agp-empty-bus` patch skips
   instances with an empty device list (established from the patch text). The driver therefore assumes one AGP display
-  device per TIOCA, a **software expectation**; the TIOCA count per XG2N stays **unknown**. `fglrx.ko` carries the strings
+  device per TIOCA, **established**; the TIOCA count per XG2N stays **unknown**. `fglrx.ko` carries the strings
   `Provider is TIOCA = %d` and the functions `firegl_snia_is_tioca` and `firegl_snia_closest_node` (established from the
   binary; the logic is not read). Its modinfo depends are `agpgart,usbcore`, and it has no PCI alias table, so the X server
   picks the board. The same kernel builds the TIOCE provider (`tioce_bus_fixup` in `System.map`); which Prism shape uses
@@ -139,7 +139,7 @@ Established, from SGI's Linux platform code (v5.3 tree). The TIO bridge chips th
   to find a VGA adapter (`v5.3:arch/ia64/sn/kernel/setup.c`, `sn_scan_pcdp`, comment above it). The Prism guide tells the
   user to put the Linux console monitor on pipe 0's left channel (007-4701-003 p.18). Established that the kernel needs
   PCDP; **inferred** that the Prism firmware publishes a PCDP VGA entry for that card. The 2019 boot logs show a PCDP v3
-  table at the address of the EFI HCDP entry (observed, as posted); its entries are not printed.
+  table at the address of the EFI HCDP entry (established, as posted); its entries are not printed.
 - **Two more kernel trees (read 2026-11-21).** `kernel-rtgfx-source-2.6.5-7.244` (ProPack 4 SP3 extensions disc) and
   `kernel-sltdebug-source-2.6.16.60-0.21` (ProPack 6 SP3) carry the same TIO files. The kernel's expectations, established
   as code; what they imply for the chip is inferred:
@@ -186,7 +186,7 @@ How the AGP boards attach to a node, from the manuals plus the parts index (infe
 ## TIOCA kernel expectations, 2.6.5-7.308
 
 Source: the 2.6.5-7.308 kernel source from the ProPack 4 SP4 extensions set, read with the build's own configuration
-(IA64 SN2 on, 16 KiB pages, `CONFIG_AGP_SGI_TIOCA=m`). Each row is a software expectation: what the kernel does and what it
+(IA64 SN2 on, 16 KiB pages, `CONFIG_AGP_SGI_TIOCA=m`). Each row is established: what the kernel does and what it
 asks of the PROM. What the chip does with it is inferred. Line numbers are in that tree. The mainline comparison uses search
 hits in the Library index for linux-3.2.78-ia64, not whole files.
 
@@ -414,8 +414,7 @@ Unknown:
   V-series and T2 rows for RV350 `4154`, RV370 `5B64`, RV380 `3E54`, RV410 `5E48` and R423 `5550`. The table has no `X2PRO`
   string (checked in the SP2, SP3 and SP4 builds of the extensions disc; the three tables list the same rows), so the
   chip of SGI's X2PRO-256 rests on the guide sample above, not on the driver. The X3-256 to R420 `4A4D` pairing is
-  established in the driver; that the Prism X3 board is that device is **inferred**. Reading the second field as the PCI device ID is a software
-  expectation. The public `pci.ids` names agree for `4A4D` and `4E4B`, but that list is external. SGI's `gfxtopology` maps
+  established in the driver; that the Prism X3 board is that device is **inferred**. Reading the second field as the PCI device ID is established. The public `pci.ids` names agree for `4A4D` and `4E4B`, but that list is external. SGI's `gfxtopology` maps
   the lspci names `R300`, `R350`, `RV350` and `R420` to board type `SG2` (script text, established).
 - Each board has 256 MB: 128 MB framebuffer plus 128 MB "retained-object" memory; the driver spills to system memory when
   that fills (007-4751-001 p.5; established). `/proc/dri/N/umm` reports a free AGP aperture of 1065091072 bytes, which is
@@ -820,7 +819,7 @@ Absent from the root filesystem (established, from the listing): `/etc/sgi-relea
 empty journal directory.
 
 What it does hold (established, from the listing): the kernel's `sgi-agp` module, `tioca_bus_fixup`, `tioca_*` and `tioce_*`
-symbols (a software expectation, not a chip count), and a modprobe file that sets `agpmode=8` for radeon on the TIO CA bridge.
+symbols (established, not a chip count), and a modprobe file that sets `agpmode=8` for radeon on the TIO CA bridge.
 
 Still wanted from a ProPack image; a listing of these would settle most of the unknowns:
 

@@ -3,8 +3,8 @@
 Status: **scoping draft, not independently reviewed.** It records what the shipped IRIX 6.5
 software for two XIO video boards reveals about their hardware, and how much remains
 unknown. It is not a register manual: the DM2 register map is partly located, the
-rest is sized in section 9. Labels follow [AGENTS.md](../../AGENTS.md): **E** software expectation (read from shipped code; established only where a published manual or a measurement is cited),
-**I** inferred, **U** unknown. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). The IRIX-side driver and daemon facts are in the sibling kernel
+rest is sized in section 9. Labels follow [AGENTS.md](../../AGENTS.md): **E** established (read from shipped code; established only where a published manual or a measurement is cited),
+**I** inferred, **U** unknown. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). The IRIX-side driver and daemon facts are in the sibling kernel
 repository's note on the DMediaPro and DIVO software stack; this page keeps the hardware.
 
 Also known as: DMediaPro DM2, XT-DIGVID, `xtdigvid` (kernel driver and `libdigvid.so` media library), "DM2 board"; its parts are the XG crosstalk ASIC, the GIF FPGA and the VBOB breakout box (the control link is called CLINK). The DM3 is the same design for Onyx 350 and Tezro hosts: see [DM3](../dm3/README.md).
@@ -77,7 +77,7 @@ window base.
 |---|---|---|
 | `0x04`, `0x0c`, `0x24`, `0x2c`, `0x34`, `0x3c` | the standard Crosstalk widget block (registers are the odd word of each 8-byte slot, [GIF page](gif-registers.md) section 3.0): ID (0x04, not read by this driver), status (0x0c), control (0x24), request timeout (0x2c, stored 0 once), interrupt destination upper (0x34) and lower (0x3c) addresses, per [crosstalk-link.md](../crosstalk/README.md). `xtdigvid_init_xg` writes control = `(a 4-bit value from the widget, **I** its number) | (target-id & 0xf) << 22 | 0x4200`, then the interrupt destination words from the interrupt object the kernel allocates (lower address word; upper 16 address bits plus the target id at bits 19:16), then sets control bit 17 (`0x20000`) to enable the XG error interrupt after the other setup. The error handler clears control bit 17 first and re-enables nothing; the XG init routine (attach and the board-reset ioctl) is the only code that sets it ([interrupts page](interrupts-status.md) section 2) | E (stores); I (field names, from the standard block) |
 | `0x5c` | packs three 8-bit interrupt vectors, graphics-video interrupt 0 in bits 7:0, interrupt 1 in bits 16:9, the XG error vector in bits 25:18, and ORs `0x20100` (bits 17 and 8) | E (stores); I (the two OR bits are per-source enables) |
-| `0x64` | read-only configuration word: bits 2:0 "subsystem", bits 5:3 map-RAM size in units of 32 (printed "mapram %dk"), bits 7:6 map-RAM "type" (the driver's own debug message) | E (reads); software expectation (the size-code and type tables, [GIF page](gif-registers.md) row `0x64`); U (what a real board presents) |
+| `0x64` | read-only configuration word: bits 2:0 "subsystem", bits 5:3 map-RAM size in units of 32 (printed "mapram %dk"), bits 7:6 map-RAM "type" (the driver's own debug message) | E (reads); established (the size-code and type tables, [GIF page](gif-registers.md) row `0x64`); U (what a real board presents) |
 | `0x6c` | XG error cause register: the error handler reads it, writes the same value back to clear it, then decodes bits (section 5) | E |
 | `0x74` | read-modify-write at init: `(x >> 16 & 0x3f) << 16 | (x >> 22 & 0x3f) << 22 | 0x3f40` | E (store); U (meaning) |
 | `0x94` | read after a map-RAM parity or invalid error: the offending map-RAM address, printed `%05x` | E |

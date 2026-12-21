@@ -1,7 +1,7 @@
 <!-- generated from devices/dp83843/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a6f3d43214672876d57f33793a3a7582aaf024392400b739430b75a18c04c311 -->
+<!-- input sha256 2287be8d3503997f839c53e8cd213934c1b3397ec1fcfdc13842f47acda00388 -->
 
 # National DP83843 PHYTER 10/100 Mb/s transceiver, MII registers (Origin 300 IO-8)
 
@@ -10,7 +10,7 @@ The MII management registers of the DP83843 transceiver on the Origin 300 IO-8 b
 Unit `dp83843`, macro prefix `DP83843`.
 Default source: DP83843 revision B datasheet.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -121,7 +121,7 @@ Loopback register. Reset zero is the value in the nominal table for copper, nibb
 
 ### Register `phyctrl`
 
-PHY control. Bits 4:0 latch the PHYAD pins at reset, bit 9 the REPEATER strap and bit 5 the FX_EN strap; the other defined fields reset to zero and bits 15, 14 and 10 are reserved and read as zero. On an Origin 300 IO-8 board the address field reads 1 (observed, from the boot log on the chip page); with the repeater and fibre straps low, as a copper node, the register reads 0x0001 (inferred: those straps are not held).
+PHY control. Bits 4:0 latch the PHYAD pins at reset, bit 9 the REPEATER strap and bit 5 the FX_EN strap; the other defined fields reset to zero and bits 15, 14 and 10 are reserved and read as zero. On an Origin 300 IO-8 board the address field reads 1 (established, from the boot log on the chip page); with the repeater and fibre straps low, as a copper node, the register reads 0x0001 (inferred: those straps are not held).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

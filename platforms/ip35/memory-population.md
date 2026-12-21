@@ -6,7 +6,7 @@ empty, how does it tell the operating system, and which software copes?
 
 Also searched as: bank swap, `kl_add_memory_ip35`, empty bank 0, `SwapBank`, Origin 300, Origin 350, Fuel, Tezro, DIMM population, OpenBSD IP35 panic. The OpenBSD handling of the bank swap is item 6 below; the PROM code path is items 3 to 5; the L1 DIMM and configuration text formats and any factory configuration data are not covered by any source held (unknown, settled by an L1 `dimm` and `config` capture of a one-pair board).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 Image addresses are for the CPU PROM segment `ip35prom` of SGI Version 6.210 (load address 0xc00000001fc00000, unpacked
 segment sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`) and for the BaseIO monitor ELF the
 same container carries (gzip stream at container offset 0x8cbb0, linked at 0xc000000013000000, unpacked sha256

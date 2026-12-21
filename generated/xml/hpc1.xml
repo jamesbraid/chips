@@ -2,7 +2,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e987c2dea994751e52050236f3fefdf4d5975961577b48edaefcdf4fc810bc34 -->
+<!-- input sha256 1beb20faf2a55d5924ca0bb8f3d9870b46463eb4e196b90be2a5ae4bd987ebee -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="shipped code">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped driver object, the shipped header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
@@ -20,7 +20,7 @@
     <doc>Current transmit buffer pointer, by the dump label. Read by the register dump only; no driver writes it.</doc>
   </struct>
   <struct name="ENET_XMIT_NEXT_DESC" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x10" access="rw" space="hpc1" reset="unknown">
-    <doc>Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the first posted descriptor here, with bits 31:29 clear, before it starts the channel. NetBSD and the PROM read it back after a stop as the descriptor after the last one sent (the end-of-chain descriptor's next pointer) and restart there; shipped code does not read it. Software expectation; the hardware rule is inferred.</doc>
+    <doc>Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the first posted descriptor here, with bits 31:29 clear, before it starts the channel. NetBSD and the PROM read it back after a stop as the descriptor after the last one sent (the end-of-chain descriptor's next pointer) and restart there; shipped code does not read it. Established; the hardware rule is inferred.</doc>
   </struct>
   <struct name="ENET_XBC" size="4" grade="inferred" from="shipped code; NetBSD register header" register="yes" offset="0x14" access="rw" space="hpc1" reset="unknown">
     <doc>Transmit byte count of the descriptor in progress. Named by the dump and by the public driver; no driver reads it in a decision.</doc>
@@ -35,10 +35,10 @@
     <doc>Current transmit buffer descriptor pointer. The drivers load it with the same address as the next-descriptor pointer when they start or restart the channel. When the channel is idle shipped code reads it to find the end of the last frame sent and accepts any descriptor inside that frame or the one at its end; hardware update rule inferred.</doc>
   </struct>
   <struct name="ENET_XMIT_CUR_FIRST_DESC" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x24" access="rw" space="hpc1" reset="unknown">
-    <doc>Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the first posted descriptor at a restart. The shipped code uses it as a reclaim bound while the channel runs; PROM 4.0.5D frees every descriptor before it (and, when idle, the one at it), so it has to advance as each frame starts. Software expectation.</doc>
+    <doc>Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the first posted descriptor at a restart. The shipped code uses it as a reclaim bound while the channel runs; PROM 4.0.5D frees every descriptor before it (and, when idle, the one at it), so it has to advance as each frame starts. Established.</doc>
   </struct>
   <struct name="ENET_XMIT_PREV_FIRST_DESC" size="4" grade="inferred" from="shipped code; NetBSD register header" register="yes" offset="0x28" access="rw" space="hpc1" reset="unknown">
-    <doc>Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. The shipped code reads it as a second reclaim bound while the channel runs (it never writes it); the PROM does not use it. Software expectation.</doc>
+    <doc>Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. The shipped code reads it as a second reclaim bound while the channel runs (it never writes it); the PROM does not use it. Established.</doc>
   </struct>
   <struct name="ENET_INTDELAY" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x2c" access="rw" space="hpc1" reset="unknown">
     <doc>Receive interrupt delay count. Bit 24 set (0x01000000) disables the delay; the shipped driver writes that value at initialisation and writes its tunable delay when it re-enables the delay after a received frame.</doc>
@@ -132,7 +132,7 @@
     <doc>Parallel FIFO status. Bits 22:16 hold the number of bytes still in the port FIFO; the stop routine drains that many bytes by hand when the count is under four.</doc>
   </struct>
   <struct name="PAR_DMACFG" size="4" grade="inferred" from="NetBSD register header; IRIX parallel-port driver stop routine" register="yes" offset="0xbc" access="rw" space="hpc1" reset="unknown">
-    <doc>Named parallel DMA configuration by the NetBSD header. The IRIX stop routine reads this word as the FIFO data word to copy out the last one to three bytes of a port-to-memory transfer (software expectation); what else it holds, and its reset value, are unknown.</doc>
+    <doc>Named parallel DMA configuration by the NetBSD header. The IRIX stop routine reads this word as the FIFO data word to copy out the last one to three bytes of a port-to-memory transfer (established); what else it holds, and its reset value, are unknown.</doc>
   </struct>
   <struct name="ENDIAN" size="4" grade="established" from="shipped code; NetBSD register header; Indigo PROM" register="yes" offset="0xc0" access="rw" space="hpc1" reset="unknown">
     <doc>DMA byte order of each channel and the controller revision. A set bit makes that channel's DMA words and descriptors little-endian; clear leaves them big-endian. Only the low byte is used.</doc>

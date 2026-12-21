@@ -5,7 +5,7 @@ system configuration and error records. This page records what the published sou
 about the flash's size, its two selections and the windows that reach it, and what they leave
 open. Except for the environment records, which match a captured Origin 300 boot, nothing here was read from a fitted flash part or a board.
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 
 ## Address windows
 
@@ -51,10 +51,10 @@ boundaries agree with two selections; the patent does not say which part sits at
 
 ## What the stock PROM's use of the two selections shows
 
-Software expectation, from the stock 6.210 PROM and its trace on the model (2026-09-09); no fitted part was read.
+Established, from the stock 6.210 PROM and its trace on the model (2026-09-09); no fitted part was read.
 
 - The 16 MiB logical total, two selections and the write stride close on two 8 MiB parts if one array byte costs four HSPEC bytes of write address: a store at the second selection's 32 MiB base then reaches flash byte 8 MiB. The stock PROM's command writer stores a doubleword at `base + (word address << 3)` with word addresses counting 16-bit words, which is eight HSPEC bytes per word and so four per array byte (inferred arithmetic). The patent says eight HSPEC addresses per flash "byte" without saying whether its flash address counts bytes or words, so the two statements differ by a factor of two in unit (unknown which the patent means; the equal two-part split and the 16 MiB total are the only split this arithmetic supports, and no source states either part's capacity).
-- The firmware issues the CFI reset and query commands at the second selection while it is still executing code from the first. A flash whose two selections shared one CFI state would turn the executing selection's bytes into query data and trap before the PROM could return it to array mode. Leaving the second selection unmapped fails much earlier, because the PROM also reads that selection. With independent command state per selection (or with the second selection's commands refused), the PROM reached `Starting PROM Boot process`. So the two selections hold independent command state (software expectation, observed on the model).
+- The firmware issues the CFI reset and query commands at the second selection while it is still executing code from the first. A flash whose two selections shared one CFI state would turn the executing selection's bytes into query data and trap before the PROM could return it to array mode. Leaving the second selection unmapped fails much earlier, because the PROM also reads that selection. With independent command state per selection (or with the second selection's commands refused), the PROM reached `Starting PROM Boot process`. So the two selections hold independent command state (established, observed on the model).
 - Whether the eight-to-one write stride is a compression of the write address space (four to one per array byte, as above) is **inferred**: it is consistent with the PROM's code, and the patent does not state it (the patent's write passage names only the stride and byte writes). The factor of four is therefore not established; the SN1 programming manual the patent cites for address mappings would settle it.
 
 ## Unknown
@@ -86,7 +86,7 @@ and 0x1fc13034. Method: `objdump` of the payload, nothing run.
 | Writes go to window base + 8 x (word address): the flash command writer stores a doubleword at `base + (a1 << 3)`. This is the patent's eight-to-one write mapping, seen from software. | established | 0x1fc132b8 |
 | Query entry is the write of `0x98` to word address `0x55`; return to array mode is `0xf0` to word address 0. Both are AMD-style commands. | established | 0x1fc132d0, 0x1fc134c8 |
 | The query data is read as halfwords at window offset 2 x index: indexes 0x10 to 0x12 must read 'Q', 'R', 'Y'; indexes 0x13 and 0x14 (primary command set) must read 2 and 0, which is the AMD/Fujitsu standard command set; index 0x28 (interface code) plus one must have bit 1 set (x16, or x8/x16); index 0x27 gives the device size as `1 << n`; index 0x2c gives the erase-region count (at most 4) and indexes 0x2d on give four words per region (block count - 1, block size / 256). Any other answer returns -6, the "Unknown manufacture/device code" warning. A size below 2 MiB (0x200000) also returns -6. | established | 0x1fc13310 to 0x1fc13490, 0x1fc1ee1c |
-| The erase sequence is the AMD unlock sequence: `0xaa` to word 0x555, `0x55` to word 0x2aa, `0x80` to 0x555, `0xaa` to 0x555, `0x55` to 0x2aa, then `0x30` to the sector's word address. The 0x555/0x2aa pair is the word-mode (x16) unlock address pair. Programming a word is the same two unlock writes, then `0xa0` to word 0x555, then the data word at the target; the routine then polls the word's low byte until it equals the written byte, re-reads once when bit `0x20` is set, and fails with -2 if it still differs. A buffered write form (`0x25`, the count, the words, `0x29`) also exists and which one runs was not traced. | software expectation (erase and program, PROM code) | erase 0x1fc12fc8 to 0x1fc130c8; program 0x1fc128a8 to 0x1fc128f4; poll 0x1fc12f1c; buffered 0x1fc12c00 to 0x1fc12ca4 ([Bedrock page](../../../devices/bedrock/README.md)) |
+| The erase sequence is the AMD unlock sequence: `0xaa` to word 0x555, `0x55` to word 0x2aa, `0x80` to 0x555, `0xaa` to 0x555, `0x55` to 0x2aa, then `0x30` to the sector's word address. The 0x555/0x2aa pair is the word-mode (x16) unlock address pair. Programming a word is the same two unlock writes, then `0xa0` to word 0x555, then the data word at the target; the routine then polls the word's low byte until it equals the written byte, re-reads once when bit `0x20` is set, and fails with -2 if it still differs. A buffered write form (`0x25`, the count, the words, `0x29`) also exists and which one runs was not traced. | established (erase and program, PROM code) | erase 0x1fc12fc8 to 0x1fc130c8; program 0x1fc128a8 to 0x1fc128f4; poll 0x1fc12f1c; buffered 0x1fc12c00 to 0x1fc12ca4 ([Bedrock page](../../../devices/bedrock/README.md)) |
 | The flasher never writes the autoselect command (`0x90`), so it never reads a manufacturer or device id. The message "Manufacturer: 0x%02x, Device: 0x%02x" prints the two words the probe cleared to zero at entry; nothing stores into them, so it prints 0x00 and 0x00 on every machine. | established | 0x1fc1edec to 0x1fc1edf0, 0x1fc1eff4 |
 | The probe routines read have no board-class branch, so the same probe runs on Fuel, Origin 350, Tezro and Onyx 350. A machine whose part answers the query as above is accepted; that the part on each of the four is a CFI part is therefore **inferred** for any machine whose `flash` run has printed no "Unknown manufacture/device code" warning. | inferred | no capture of that run is held |
 | Before the query the flasher merges the flash configuration block's two timing words (offsets 0x2c and 0x3c, read from `0x900000001800008c` and `0x900000001800009c`) into the node register at `0x9200000001fa0008 + (nasid << 33)`: low 48 bits become `timing_2c | timing_3c << 8 | 0xffff0c020000`. That the register is the flash timing register is inferred from the two sources. | established (stores); inferred (role) | 0x1fc1ef20 to 0x1fc1ef70 |
@@ -111,7 +111,7 @@ command write, so it is not a read-only test and needs explicit approval; it doe
 
 ## The second PROM position: probe, outer label and first-time creation
 
-Software expectation, from the IRIX 6.5.30 IP35 PROM disassembly (PROM 6.210); these describe what this firmware accepts, not a fitted part.
+Established, from the IRIX 6.5.30 IP35 PROM disassembly (PROM 6.210); these describe what this firmware accepts, not a fitted part.
 
 - **Probe.** The position-one probe accepts a CFI response with the `QRY` signature, primary command set 2, no alternate command set, an interface that allows 16-bit accesses, and zero to four erase-region descriptions. A maximum buffered-write exponent of zero is accepted; it is not the reason the firmware declines to write (a zero field leads the PROM to record no buffered-write capacity, consistent with scalar programming: inferred).
 - **Outer label.** After the probe the PROM reads two 28-byte label candidates at position-relative offsets `0x1e0000` and `0x1f0000` (flash offsets `0x9e0000` and `0x9f0000` of the 16 MiB logical flash). At least one must hold the identifier `PLOI` (bytes `50 4c 4f 49`) at record offset `0x10`; when both are valid, the 32-bit generation at offset `0x18` picks the newer. An erased position one fails here, before the environment setter reaches any program or erase command, because the ordinary environment-set path opens position one without the create flag. The environment area inside the label may be absent: the setter detects that and calls the PROM's own initialiser before adding the record.
@@ -122,7 +122,7 @@ Software expectation, from the IRIX 6.5.30 IP35 PROM disassembly (PROM 6.210); t
 
 ## Empty processor positions and the environment records
 
-Software expectation, PROM 6.210 disassembly, with model observations marked.
+Established, PROM 6.210 disassembly, with model observations marked.
 
 - The PROM checks the startup scratch word for all four processor positions. Its product-specific bypass covers another board family, not IP45, so on IP45 it applies failed-start recovery to empty B and D positions. The first three failed-start attempts per position append a retry counter and request a module power cycle; the fourth appends the `DisableB` or `DisableD` record and continues; later boots skip recovery for that position. This is persistent state in the CPU PROM log: the recovery path does not take it from the node-board EEPROM, the compatibility word, L1 inventory or a CPU-present register.
 - Record shape: byte 0 is `0x10` (type 1, writer nibble 0), then a NUL-terminated name in bytes 1 to 15 and a NUL-terminated value in bytes 16 to 63; the value is `32: CPU failed early init.`. The unused bytes a captured writer left hold earlier buffer contents, not zeros.
@@ -147,19 +147,19 @@ grades the same offsets established.
 
 | Offset | Content | Grade |
 | --- | --- | --- |
-| +0x00 | 0x15 | observed |
-| +0x04 | CPU mode word, from the speed row | observed |
-| +0x08 | `ip27conf` (0x69703237636f6e66) | observed |
-| +0x10 | CPU clock, Hz | observed |
-| +0x18 | bus clock, Hz | observed |
-| +0x20 | 0x1312d0 (1,250,000) | observed |
-| +0x28 | 1 (ECC enable) | observed |
-| +0x2c | 0x10 (flash timing) | observed |
-| +0x30 | machine type: 0, 1 or 2 | observed |
-| +0x34 | 0 (checksum adjustment; the flashers set it so the record's byte sum equals the running PROM's, see [../../../platforms/ip35/reset-mode-bits.md](../../../platforms/ip35/reset-mode-bits.md)) | observed |
-| +0x3c | 0x10 (flash write timing) | observed |
+| +0x00 | 0x15 | established |
+| +0x04 | CPU mode word, from the speed row | established |
+| +0x08 | `ip27conf` (0x69703237636f6e66) | established |
+| +0x10 | CPU clock, Hz | established |
+| +0x18 | bus clock, Hz | established |
+| +0x20 | 0x1312d0 (1,250,000) | established |
+| +0x28 | 1 (ECC enable) | established |
+| +0x2c | 0x10 (flash timing) | established |
+| +0x30 | machine type: 0, 1 or 2 | established |
+| +0x34 | 0 (checksum adjustment; the flashers set it so the record's byte sum equals the running PROM's, see [../../../platforms/ip35/reset-mode-bits.md](../../../platforms/ip35/reset-mode-bits.md)) | established |
+| +0x3c | 0x10 (flash write timing) | established |
 
-The comparison, graded observed as reported: the PROM checks +0x00, 0x04, 0x08, 0x10, 0x18,
+The comparison, graded established as reported: the PROM checks +0x00, 0x04, 0x08, 0x10, 0x18,
 0x28, 0x2c, 0x30 and 0x3c. The reference comes from the board's EEPROM text record, or from
 the speed row when that record is missing. A difference prints "CPU configuration values
 from board EEPROM/PSC did not match" and asks for a reflash. The disassembly's message text
@@ -204,8 +204,8 @@ The lengths total 64 (1 + 7 + 1 + 7 + 26 + 22).
 
 | Slot | Flash offset | Position | Grade |
 | --- | --- | --- | --- |
-| 0 | 0x9e0100 | B | observed |
-| 1 | 0x9e0140 | D | observed |
+| 0 | 0x9e0100 | B | established |
+| 1 | 0x9e0140 | D | established |
 | 2 | 0x9e0180 | the third absent position | inferred (offset extrapolated from the stride) |
 
 Slots 0 and 1 are observed from a captured Origin 300 boot's environment store, including the

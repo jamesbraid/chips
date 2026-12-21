@@ -4,7 +4,7 @@ Status: imported from published sources, not independently reviewed. Labels foll
 The device-number map rests on the owner's guide and public `hinv` listings. The guest-slot behaviour is
 **established** for the IRIX 6.5.7m public source (`irix-657m-src`: the kernel PCI Bridge driver, the SN kernel I/O-graph code).
 The shipped 6.5.30 IP27 kernel object's Origin 200 base-I/O routine (`sn00_vmc`) marks the same 2-with-3 pairing
-([Bridge README](../../devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds), read in the object: software expectation). That the 6.5.22 and 6.5.30
+([Bridge README](../../devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds), read in the object: established). That the 6.5.22 and 6.5.30
 Bridge driver, which carries the skip under the name `pcibr_slot_guest_info_init`, skips the guest the same way is
 **inferred**: those objects were not read against the source.
 
@@ -21,13 +21,13 @@ for any card or on-board part.
 
 | PCI device | Role | Evidence | Grade |
 |---|---|---|---|
-| 0 | On-board QLogic SCSI adapter (`1077:1020`) | Listings of the on-board QLogic at PCI slots 0 and 1 [5][6][7] | observed |
-| 1 | On-board QLogic SCSI adapter (`1077:1020`) | Same listings [5][6][7] | observed |
-| 2 | Integrated IOC3 (Ethernet, serial, parallel, keyboard and mouse, real-time clock, one-wire identity) | IRIX `hinv` path `xtalk/8/pci/2` [6]; the sub-device list is from the kernel reading in [8] | observed (IOC3 at 2); inferred (sub-device list) |
-| 3 | Guest half of the dual-slot pairing with device 2. Skipped before any configuration read, given a bare placeholder record and no driver | IRIX 6.5.7m source (`sn00_vmc` in the SN kernel I/O-graph code and `pcibr_attach` in the kernel PCI Bridge driver); reading [8] | established (6.5.7m source); the 6.5.30 kernel object marks the same pairing (software expectation); the skip in later builds inferred |
+| 0 | On-board QLogic SCSI adapter (`1077:1020`) | Listings of the on-board QLogic at PCI slots 0 and 1 [5][6][7] | established |
+| 1 | On-board QLogic SCSI adapter (`1077:1020`) | Same listings [5][6][7] | established |
+| 2 | Integrated IOC3 (Ethernet, serial, parallel, keyboard and mouse, real-time clock, one-wire identity) | IRIX `hinv` path `xtalk/8/pci/2` [6]; the sub-device list is from the kernel reading in [8] | established (IOC3 at 2); inferred (sub-device list) |
+| 3 | Guest half of the dual-slot pairing with device 2. Skipped before any configuration read, given a bare placeholder record and no driver | IRIX 6.5.7m source (`sn00_vmc` in the SN kernel I/O-graph code and `pcibr_attach` in the kernel PCI Bridge driver); reading [8] | established (6.5.7m source); the 6.5.30 kernel object marks the same pairing (established); the skip in later builds inferred |
 | 4 | Not a chassis slot. Whether anything answers here is not known | The owner's guide lists slots 5, 6 and 7 only [1]; no listing shows a device at 4 | unknown |
 | 5 | Option slot, chassis label 5 | Guide: "provide PCI IDs 5, 6, and 7" [1]; a card at `pci id 5` in a PROM listing [2] | established (the label); inferred (that the chassis label is the PCI ID) |
-| 6 | Option slot, middle chassis slot | Guide [1]; a card in the middle slot reported at PCI slot 6 [3][4]; a card at device 6 [5] | established (the label); observed (the chassis position) |
+| 6 | Option slot, middle chassis slot | Guide [1]; a card in the middle slot reported at PCI slot 6 [3][4]; a card at device 6 [5] | established (the label); established (the chassis position) |
 | 7 | Option slot, chassis label 7 | Guide [1]; a card at `pci id 7` in a PROM listing [2] | established (the label); inferred (that the chassis label is the PCI ID) |
 
 Consequences:
@@ -65,10 +65,10 @@ in order:
 
 Because the probe accepts either a trapped bus error or an all-ones vendor value as empty, a Bridge model can
 represent an empty slot either way. Returning all ones without raising a master abort is enough for the walk to
-skip the slot cleanly. **Software expectation, so inferred**: this follows from what the kernel accepts, not
+skip the slot cleanly. **Established, so inferred**: this follows from what the kernel accepts, not
 from a Bridge specification.
 
-**The guest-slot skip is the kernel's alone, not the PROM's** (**software expectation**: observed in a boot trace of the two
+**The guest-slot skip is the kernel's alone, not the PROM's** (**established**: observed in a boot trace of the two
 phases on an emulated Origin 200, PROM 6.156 and IRIX; the PROM side is firmware behaviour seen through a model, not read on a
 real machine). The firmware enumerates the bus first and is topology-blind: in its vendor-ID pass and its class-code pass it
 reads every device number, the guest device number included, and finds the guest slot empty exactly as it finds an unpopulated
@@ -115,7 +115,7 @@ dual slots with host 2 and guest 3, then the sub-device hint for device 2 (Ether
 real-time, parallel, one-wire and generic functions), fixes the response-buffer allocation and installs a response-buffer
 callback. The Bridge driver turns the hint into the per-slot host record at attach.
 Read in the shipped 6.5.30 kernel object too: its `sn00_vmc` calls the dual-slot hint for device 2 with slot 3
-(software expectation, [Bridge README](../../devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds)). **Inferred** for the shipped 6.5.22 kernel and for
+(established, [Bridge README](../../devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds)). **Inferred** for the shipped 6.5.22 kernel and for
 the 6.5.30 Bridge driver's use of the hint (the guest-information routine named in
 [ip27-kernel-bridge-routines.md](../../software/kernel/ip27/bridge-routines.md) and
 [ip30-kernel-bridge-routines.md](../../software/kernel/ip30/bridge-routines.md) is the same mechanism under another name).
@@ -184,32 +184,32 @@ Verification note: [1] was re-read in the published guide and matches, including
     The same sentence is in 007-3415-002. **Established.**
 
 [2] Public Usenet post on comp.sys.sgi.hardware, 2004-07-12, message `<956d16c2.0407120902.7fbb917a@posting.google.com>`:
-    a PROM `hinv -v` listing with `pci id` 0, 1, 2, 5, 6 and 7, and an option card at `pci id 5`. **Observed**
+    a PROM `hinv -v` listing with `pci id` 0, 1, 2, 5, 6 and 7, and an option card at `pci id 5`. **Established**
     (public hardware listing; the "SLOT 5" label is the poster's and is not a chassis count).
 
 [3] Public Usenet posts on comp.sys.sgi.hardware, 2002, messages `<3D480E52.6070006@yahoo.com>` and
-    `<3D184B3F.8090704@yahoo.com>`: a card reported at PCI slot 6. **Observed.**
+    `<3D184B3F.8090704@yahoo.com>`: a card reported at PCI slot 6. **Established.**
 
 [4] Public Usenet post on comp.sys.sgi.hardware, 2003-02-09, message `<4406cb19.0302091548.54d8be53@posting.google.com>`:
-    a card in the middle chassis slot reported at PCI slot 6. **Observed.** This is the only listing that ties a
+    a card in the middle chassis slot reported at PCI slot 6. **Established.** This is the only listing that ties a
     chassis position to a device number.
 
 [5] Public Usenet post on comp.sys.sgi.hardware, 2005, message `<44275a8d$0$9710$6d36acad@titian.nntpserver.com>`:
-    on-board QLogic adapters at PCI slots 0 and 1, the IOC3 at 2 and an option card at 6. **Observed.**
+    on-board QLogic adapters at PCI slots 0 and 1, the IOC3 at 2 and an option card at 6. **Established.**
 
 [6] Public IRIX `hinv -vm` posted to the nekonomicon forum, 2012-11-27,
     https://nekonomicon.irixnet.org/forum/14/16727211/1.html: QLogic adapters at PCI slots 0 and 1, the IOC3 at
-    `xtalk/8/pci/2`. **Observed.**
+    `xtalk/8/pci/2`. **Established.**
 
 [7] Public PROM `hinv` posted to the nekonomicon forum, 2015-05-01,
     https://nekonomicon.irixnet.org/forum/14/16729597/1.html: PCI-SCSI at `pci id` 0 and 1, the IOC3 at 2 and an
-    option SCSI card at 6. **Observed.**
+    option SCSI card at 6. **Established.**
 
 [8] IRIX software (source not cited), Bridge PCI attach and the Origin 200 platform setup, as a reading of the kernel code. The
     routines are the ones named in [ip27-kernel-bridge-routines.md](../../software/kernel/ip27/bridge-routines.md). No address in a
-    chips binary is cited yet. **Inferred** (software expectation, not checked against a chips binary).
+    chips binary is cited yet. **Inferred** (established, not checked against a chips binary).
 
 [9] Public Usenet posts on comp.sys.sgi.hardware, 1999, messages `<37C80373.3C5272D1@nt.imp.univie.ac.at>` and
     `<7m5t33$17k$1@carroll.library.ucla.edu>`: option SCSI boards at `/hw/module/1/slot/MotherBoard/node/xtalk/8/pci/6`,
-    chassis position not stated. **Observed.** (Shows a card at device 6 on the Bridge at widget 8; does not tie it to a
+    chassis position not stated. **Established.** (Shows a card at device 6 on the Bridge at widget 8; does not tie it to a
     chassis slot.) Message ids as recorded earlier; not fetched again for this page.

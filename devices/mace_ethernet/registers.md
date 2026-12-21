@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cd32e16df05a7e94c820b4eaa4cf04bad456010c0b59b6419093c02df7537bab -->
+<!-- input sha256 cd42e66e99131fd2a133c09d481e0b5fbc65cc93b3dfa3d445af3e5b61e37e2a -->
 
 # O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 
@@ -10,7 +10,7 @@ The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receiv
 Unit `mace_ethernet`, macro prefix `MACE_ETHERNET`.
 Default source: published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -183,7 +183,7 @@ Random-number seed for the linear-feedback shift register that drives the transm
 
 ### Register `station`
 
-Physical station address, 48 bits. The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (software expectation, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved.
+Physical station address, 48 bits. The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (established, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -246,7 +246,7 @@ Receive status vector. It occupies the first doubleword of the first 256-byte bu
 |---|---|---|---|---|---|
 | 63 | `always_one` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Always one (printed page 81). |
 | 62:48 | `zero_filled` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Always zero (printed page 81). |
-| 47:32 | `partial_checksum` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Partial Internet checksum: an uncomplemented 16-bit end-around-carry sum of the valid packet bytes, from the first byte after the preamble through the CRC (printed pages 80 and 81). Byte pairing is not stated (unknown). The Linux and OpenBSD drivers define the field but do not read it (software expectation, inferred; the Linux status structure and the OpenBSD receive-status mask). |
+| 47:32 | `partial_checksum` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Partial Internet checksum: an uncomplemented 16-bit end-around-carry sum of the valid packet bytes, from the first byte after the preamble through the CRC (printed pages 80 and 81). Byte pairing is not stated (unknown). The Linux and OpenBSD drivers define the field but do not read it (established, inferred; the Linux status structure and the OpenBSD receive-status mask). |
 | 31:27 | `sequence` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 5-bit receive sequence number (printed pages 80 and 81). |
 | 26 | `physical_address_match` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Physical address filter match (printed page 81). |
 | 25 | `multicast_filter_match` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Multicast filter match (printed page 81). |
@@ -259,7 +259,7 @@ Receive status vector. It occupies the first doubleword of the first 256-byte bu
 | 18 | `crc_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | CRC error (printed page 81). |
 | 17 | `dribble_nibble` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Dribble nibble (printed page 81). |
 | 16 | `code_violation` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Receive code violation (printed page 81). |
-| 15:0 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Receive length in bytes (printed page 81). The page does not say whether the four-byte check sequence is counted. The Linux and OpenBSD drivers subtract four bytes from it before passing a packet up, which suggests it includes the check sequence (software expectation, inferred; the Linux and OpenBSD receive paths). |
+| 15:0 | `length` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Receive length in bytes (printed page 81). The page does not say whether the four-byte check sequence is counted. The Linux and OpenBSD drivers subtract four bytes from it before passing a packet up, which suggests it includes the check sequence (established, inferred; the Linux and OpenBSD receive paths). |
 
 ### Word `TX_COMMAND`
 
@@ -272,7 +272,7 @@ Transmit command header, the first doubleword of a transmit ring message. Each m
 | 26 | `pointer2_valid` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Concatenation pointer 2 is valid (printed page 79). |
 | 25 | `pointer1_valid` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Concatenation pointer 1 is valid (printed page 79). |
 | 24 | `completion_interrupt` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 raises the user transmit interrupt after the packet is sent (printed page 79). |
-| 23 | `stop_on_abort` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 asks for transmit DMA to stop on an abort (printed page 79). Page 72 calls every abort fatal, so whether bit 23 changes that is unresolved. The Linux driver never sets it on the ordinary transmit path, and the OpenBSD driver defines it without setting it (software expectation, inferred; the Linux transmit paths and the OpenBSD stop-on-abort mask). |
+| 23 | `stop_on_abort` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 asks for transmit DMA to stop on an abort (printed page 79). Page 72 calls every abort fatal, so whether bit 23 changes that is unresolved. The Linux driver never sets it on the ordinary transmit path, and the OpenBSD driver defines it without setting it (established, inferred; the Linux transmit paths and the OpenBSD stop-on-abort mask). |
 | 22:16 | `inline_start` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Byte offset of the inline data within the message data area. Zero skips the data area and starts from the first pointer. Other valid starts are at least eight (printed page 79). |
 | 15:0 | `length_minus_one` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Length of the packet data in bytes, minus one (printed page 79). |
 

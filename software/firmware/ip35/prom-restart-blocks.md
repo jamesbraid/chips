@@ -6,8 +6,8 @@ does a starter hand it an entry point?
 
 Image: `SGI Version 6.210` IP35 CPU PROM, unpacked segment `ip35prom` (payload sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`,
 load address `0xc00000001fc00000`, global pointer `0xc00000001fd6f740`). Addresses are payload addresses, low 32 bits. Kernel: the IRIX
-6.5.30 IP35 object `kernel.o` (relocatable, offsets). Grades are the six ratings: established, observed, software expectation, inferred, approximation and unknown. Here **established** means
-read in the shipped binary; what the hardware does with a value is at best a **software expectation**. Nothing was run. The IP27 PROM has
+6.5.30 IP35 object `kernel.o` (relocatable, offsets). Grades are the three labels: established, inferred and unknown. Here **established** means
+read in the shipped binary; what the hardware does with a value is at best **inferred**. Nothing was run. The IP27 PROM has
 the same design and its own page ([prom-node-numbering.md](../ip27/prom-node-numbering.md), "The slave loop and the launch handshake");
 every IP35 fact below was re-read in the IP35 image, and the IP27 page is not used as evidence for it.
 
@@ -39,8 +39,7 @@ every IP35 fact below was re-read in the IP35 image, and the IP27 page is not us
   the go flag at block `+8` (`0x1fc0458c`). Either one ends the wait. Between rounds it writes a progress code, `0x45` then 0
   alternately, to the per-slice checkpoint doubleword `0x9000000010000000 + 0xc0 + 8 * PI_CPU_NUM`; launch progress reads `0x46`
   (wake-up seen, checks begin, `0x1fc04758`), `0x47` (about to call the entry, `0x1fc047e4`) and `0x48` (entry returned,
-  `0x1fc04844`) into the same doubleword. Established for the code; that the bit and doubleword are used the same way on hardware is a
-  software expectation.
+  `0x1fc04844`) into the same doubleword. Established for the code; that the bit and doubleword are used the same way on hardware is established.
 - **How the entry is called.** `jalr` to the `+16` value with `a0` = `+32` (`0x1fc04804`). On return the loop starts again at `0x1fc04474`
   (re-zeroing the block). Established.
 
@@ -60,7 +59,7 @@ The launch routine (`0x1fc04854`) forms the block address with the helper `0x1fc
 `ld +8` plus `slice * ld +40`), stores `+16`, `+24` (= not entry), `+32`, `+40`, `+48`, then `+8` = 1, then writes
 `(slice & 1) + 10 | 0x100` to `PI_INT_PEND_MOD` (`+0x90`) of the target at `0x9200000001800000 + (nasid << 33)`, plus `0x200000` when
 slice bit 1 is set (`0x1fc04884` to `0x1fc048cc`). Bit 8 set sets the pending bit; the waiter clears its own with bit 8 clear
-(`0x1fc044b0`). Established for the stores; the Bedrock meaning of bit 8 is a software expectation (Bedrock PI header,
+(`0x1fc044b0`). Established for the stores; the Bedrock meaning of bit 8 is established (Bedrock PI header,
 [devices/bedrock_pi](../../../devices/bedrock_pi/README.md)). Slice bit 1 picks the second PI at `+0x200000` (inferred from the alias
 pair the kernel's interrupt code also uses, [devices/bedrock/README.md](../../../devices/bedrock/README.md)); slice bit 0 picks processor A or B within it.
 

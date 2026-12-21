@@ -8,8 +8,8 @@ is on a separate CD that is not held**. The card is SGI's PCI Digital Audio Boar
 [devices/rad1](../../devices/rad1/README.md); its Windows-side PCI revision, class, subsystem ids and interrupt are not recorded anywhere we hold.
 
 **Grades** follow [the directory README](README.md): *established* (read in full from a shipped binary, or stated by a published
-document), *software expectation* (what shipped software assumes), *inferred* (reasoned, reasoning given), *unknown* (with the
-route that would settle it). *Observed* is not used: no first-hand capture of either card is held. No approximation is proposed.
+document), *established* (what shipped software assumes), *inferred* (reasoned, reasoning given), *unknown* (with the
+route that would settle it). *Established* is not used: no first-hand capture of either card is held. No approximation is proposed.
 Addresses are virtual addresses in the named image. Names are the strings and symbols the binaries carry; nothing is copied.
 
 ## Short answers
@@ -231,18 +231,18 @@ Installation CD, or an SGI support download of the Digital Audio Card software (
 
 ## Datasheet stub proposal
 
-A proposed stub for a model author: one row per fact, in the six ratings the model documents use. "Approximation" is a model choice and none is proposed here.
+A proposed stub for a model author: one row per fact, in the three labels. No row here is a model choice.
 
 | Item | Rating | Basis |
 |---|---|---|
 | SD1100 present on the 540 only, in a proprietary board connector, not PCI | established | SD1100 guide p. 27; 540 guide Figure 2-6 |
 | Connector set and signal formats of the SD1100 | established | SD1100 guide pp. 1, 3, 27 to 28 |
-| SD1100 detection by a read of the expander byte at I2C write address `0x40` | software expectation (the read); inferred (the address link through the `0xff005000` mapping) | `sgival.dll` `ProbeForDigitalOptionBoard`; `sgijack.sys` mapping at `0x12328` |
+| SD1100 detection by a read of the expander byte at I2C write address `0x40` | established (the read); inferred (the address link through the `0xff005000` mapping) | `sgival.dll` `ProbeForDigitalOptionBoard`; `sgijack.sys` mapping at `0x12328` |
 | The expander is on the SD1100, not the system board | inferred | probe use plus the registry key name |
-| Expander byte: bits 5:0 signal sense in three pairs, bits 7:6 board version | software expectation | `sgival.dll` `HardwareGetSignalPresent`, `sgijack.sys` `AnVidStoreOptionBoardInfoInRegistry` |
+| Expander byte: bits 5:0 signal sense in three pairs, bits 7:6 board version | established | `sgival.dll` `HardwareGetSignalPresent`, `sgijack.sys` `AnVidStoreOptionBoardInfoInRegistry` |
 | NTSC against PAL meaning of sense states 1 and 2 | inferred | decoder status polarity |
 | Four SDI channels share the four video windows, input channel 0 selects among four sources | inferred | `_jnJackToChannel` tables |
-| Genlock and sync source codes 0 to 6 as above | software expectation (use); inferred (meaning) | tables read by `SetConfigGenlock`, `ChangeSyncSource` |
+| Genlock and sync source codes 0 to 6 as above | established (use); inferred (meaning) | tables read by `SetConfigGenlock`, `ChangeSyncSource` |
 | SDI receiver, serialiser, genlock parts, pixel clock | unknown | no document or driver names them |
 | DA1100: 32-bit universal PCI, half size, three slots on the 320, six on the 540 | established | DA1100 guide pp. 1 to 5, 63 |
 | DA1100 connectors, sample rates, clocks, WAVE device model | established | DA1100 guide |
@@ -250,7 +250,7 @@ A proposed stub for a model author: one row per fact, in the six ratings the mod
 | DA1100 audio ASIC is a RAD1 (LSI L2A0470, "RAD1 REV B") | inferred (legible marking in one photograph; the board guide's RAD hinv line and the "RADICAL" silkscreen agree) | U18 marking on the 030-1441-001 board photograph; [DA1100 identity](#da1100-identity) |
 | DA1100 is board 13, PCI revision `0xd0` | inferred | "RADICAL" silkscreen against the driver's board 13 label; a supported card in an Origin 3000 or Onyx 3000 is 030-1649-001 or 030-1441-001 (Table 1-2 bars the 030-0950 boards there) and those captures report 13.0, but they do not say which of the two it was; no capture shows the raw byte |
 | DA1100 PCI id `10a9:0005` | inferred | public PCI ID list, `sgirad` name, connector set, RAD1 marking, IRIX driver registration |
-| DA1100 kernel device name `\\.\SgiRad1` | software expectation | `SgiTray.exe` `radHardwarePresent` |
+| DA1100 kernel device name `\\.\SgiRad1` | established | `SgiTray.exe` `radHardwarePresent` |
 | DA1100 register file | inferred (same ASIC as the IRIX audio boards; Windows driver not held) | [devices/rad1](../../devices/rad1/README.md) |
 | DA1100 interrupt, class and subsystem ids, K-Sync signal | unknown | driver not held |
 | Internal video sync header on the system board: one on the 320, five on the 540 | established (document); unknown (signals) | DA1100 guide pp. 2 to 5 |

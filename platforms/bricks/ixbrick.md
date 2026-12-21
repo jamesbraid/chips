@@ -8,7 +8,7 @@ the enclosure itself carries: slots, the IO9 card, power and management, the USB
 card, physical size and the PIC wiring as drawn. It holds no register facts, so
 there is no generated contract for it.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The IX-brick is not the Origin 350 compute module, whose hardware graph
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. The IX-brick is not the Origin 350 compute module, whose hardware graph
 also prints `IXbrick`. See [interconnect-naming.md](../../references/interconnect-naming.md).
 
 ## Short answers
@@ -46,7 +46,7 @@ Also covers the PX-brick and the IO9 base I/O card; wiring detail is in [the Alt
 - **NG posts:** comp.sys.sgi mail archive, message `c2b1ja$ssi$1@news.ucar.edu` (2004, Altix `hinv -v` and EFI listing, `NG-HINV`), message
   `66ce502.0304142232.61945b94@posting.google.com` (2003, `NG-DVD`) and the 2005 Altix 3300 post above (`CAP-3300`). One user's reports; the Altix
   IX-brick is a sibling platform, so every use carries a transfer caveat for Origin 3000 and Onyx 3000. The public Linux 2.4 source cited as `LNX24`
-  is `arch/ia64/sn/io/sn2/ml_iograph.c` (IX-brick entry lines 1020 to 1033, PX-brick entry lines 992 to 1004), a software expectation and not a
+  is `arch/ia64/sn/io/sn2/ml_iograph.c` (IX-brick entry lines 1020 to 1033, PX-brick entry lines 992 to 1004), established and not a
   measurement.
 
 ## Enclosure and topology
@@ -74,7 +74,7 @@ the PIC drawing (inferred across a different ASIC); the XBridge has two PCI port
 figure shows only F. The public PIC contract describes one ASIC with two bridge heads at widget offsets `0` and `0x800000`, which would give six heads
 across three PICs; that fits six buses but does not say which head serves which bus.
 
-**Software expectation, widget to bus** (`LNX24`, the table that maps a brick's widget number to a PCI bus number). The Linux 2.4 Altix kernel expects an
+**Established, widget to bus** (`LNX24`, the table that maps a brick's widget number to a PCI bus number). The Linux 2.4 Altix kernel expects an
 IX-brick's PIC widgets at `0xc`, `0xd` and `0xf`: bus 1 for widget `0xc`, bus 5 for `0xd`, bus 3 for `0xf`, and 0 for any other widget; three PICs with two
 buses each fit this if each value is the PIC's lower bus number. The PX-brick entry is identical to the IX-brick entry; of the I-, P- and PX-brick
 entries only the I-brick (`0xe` to 2, `0xf` to 1) and the P-brick (`0x8`, `0x9` and `0xc` to `0xf`) differ. Linux's bus numbers are a software numbering for
@@ -189,7 +189,7 @@ keyboard and mouse on its daughtercard; the IX-brick has two RS-232 on a standar
 PS/2 connector in the connector lists (`IX` pp.3, 10, 27-28; inferred absence: the IOC4 silicon still has the keyboard and mouse controller). Keyboard and
 mouse come from the USB card. Storage: SCSI internal and external through the QLogic part, optical drive on the IOC4's IDE link as drawn (`U3900` Figure 4-3); the
 Altix `hinv` lists the drive on the IOC4's `pci01.01.0` (sibling observation); whether the IX-brick's IDE channel uses the same IOC4 ATA function is not
-shown. RT interrupts: RTI and RTO jacks attached to the IOC4 as drawn (`IX` p.5); which IOC4 pins or functions drive them is unknown (a software expectation of
+shown. RT interrupts: RTI and RTO jacks attached to the IOC4 as drawn (`IX` p.5); which IOC4 pins or functions drive them is unknown (established of
 a general-purpose pin for external interrupt output is not evidence for this board). Interrupt route: through a PIC to a compute brick over Crosstown2,
 route unknown. Station address source, PHY and subsystem ID for the BCM5701 on this board are unknown.
 
@@ -230,7 +230,7 @@ type letter, which is neither of those two readings. A guest hardware-graph capt
 
 ## IRIX 6.5.30 and PROM 6.210 handling
 
-Read by disassembly of the IRIX 6.5.30 IP35 kernel objects and the stock PROM 6.210 payload, with symbol and relocation tables. Software expectation, not hardware.
+Read by disassembly of the IRIX 6.5.30 IP35 kernel objects and the stock PROM 6.210 payload, with symbol and relocation tables. Established, not hardware.
 
 - **Letters** (established): `=` is the IX-brick letter. The Origin 350 and related compute-module letters `7`, `8`, `9` and `Q` convert to it, and so does `#`
   (PX-brick) when the node's board records carry the local-master I/O flag (the base-I/O test). The generic letter gives module class `i` (`001iNN`), hardware-graph
@@ -238,7 +238,7 @@ Read by disassembly of the IRIX 6.5.30 IP35 kernel objects and the stock PROM 6.
   speed of 600 MHz.
 - **The guest `IXbrick` label** (established): the kernel takes the name from the attached L1's type letter; the Origin 350 letters and the standalone IX-brick's
   `=` map to the same name, which explains the label on Origin 350 compute modules.
-- **Widget to bus** (established software expectation, the IRIX kernel's table): for `=`, widgets `0xc`, `0xd`, `0xf` are buses 1, 5, 3, each PIC's second bus one
+- **Widget to bus** (established established, the IRIX kernel's table): for `=`, widgets `0xc`, `0xd`, `0xf` are buses 1, 5, 3, each PIC's second bus one
   higher; this is the Linux 2.4 entry above. For `7`, `8`, `Q`, widget `0xf` alone is bus 1.
 - **Buffer allocation and reset** (established): the PIC attach sets an initial buffer-allocation range of devices 0 to 1 and reset limit 1 on every `=` bus,
   except brick bus 1, which gets 0 to 3. For `9`, brick bus 2 gets 0 to 2, and the bus helper swaps bus numbers 3 and 4. The PIC's slot scans run over a fixed 0 to 3

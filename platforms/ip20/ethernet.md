@@ -182,7 +182,7 @@ set; the PROM names the others when it drops one: `0x08` as "packet too small", 
 Descriptor completion. The PROM's receive poll treats **bit 31 of descriptor word 0 clear** as "the HPC has finished this descriptor"
 (`0xbfc1163c` to `0xbfc11648`: `srl 31`, branch if zero) and re-arms a descriptor by setting that bit again, exactly as IRIX does. The
 HPC1 page's open point (which flag the hardware clears) gains a third reader that polls bit 31; bit 30, the NetBSD flag, is not used by
-either shipped stack's receive path. **Established** that both shipped stacks poll bit 31 as a software expectation; which bits the HPC clears
+either shipped stack's receive path. **Established** that both shipped stacks poll bit 31 as established; which bits the HPC clears
 stays **inferred** (HPC1 page). A model that clears both bit 31 and bit 30 on a completed receive satisfies IRIX, the PROM and NetBSD.
 
 ## Transmit status bits (established)
@@ -277,7 +277,7 @@ the count, and tests no done flag.** So the interrupt-on-completion bit (w0 bit 
   (`+0x3c` 7 then 4) rebuilds the ring and the count and the same wall arrives 253 descriptors later. The public NetBSD driver agrees that
   the hardware does not tag sent descriptors (`sq_txring_hpc1`: when idle it reclaims up to `+0x10` and restarts at `+0x10`).
   IRIX does not clear bit 30 on a completed transmit.
-- **Register contract the three software stacks rely on** (software expectation; hardware rules are **inferred**):
+- **Register contract the three software stacks rely on** (established; hardware rules are **inferred**):
   - `+0x10` (next descriptor): on fetching a descriptor the HPC loads that descriptor's w2 here. After the chain stops at an end-of-chain
     descriptor X, `+0x10` is X's w2 (the descriptor *after* X, even though it was never posted). NetBSD and PROM 4.0.5D reclaim and restart
     from this value (`0xbfc1156c` to `0xbfc11590`).
@@ -317,7 +317,7 @@ works for IRIX provided `+0x10` and `+0x20` are loaded from the writes it makes 
 ## Receive descriptor lifecycle
 
 Short answers to the four questions raised against the receive ring (5.3 `if_ecintr` and `ec_init`; 6.2 and 6.5 make the same
-tests). **Established** as software expectation; the hardware side is **inferred**.
+tests). **Established** as established; the hardware side is **inferred**.
 
 1. **What the HPC writes back.** IRIX reads only w0 bit 31 ("still armed" while set, `+0xb50` to `+0xb5c`) and the low 13 bits as the
    count remaining (`+0xb88`). Nothing else in w0 or w1 is read after a receive. The driver never writes the receive count
@@ -397,7 +397,7 @@ Checked against `if_ec2.o` (sha256 `b2da4407...6dc9f`) and both PROM images (4.0
 
 Checked and matching the code: the window at `+0x100 + 4n` with word accesses and the byte in bits 7:0; registers 0, 1 and 5 as the only host reads besides the probe; the `+0x3c` sequences (IRIX 7 then 4, PROM 5 then 4, probe 1 then 0) and the `0x80` transmit status read; `0x37` for IRIX and 4.0.5G against `0x10` for 4.0.5D; the gap arithmetic; NVRAM bytes 250 to 255 with the `0x08` first-byte test and the `eaddr_ok` prefixes; the two-lead-byte, no-FCS, one-status-byte layout with counts `0x632` and `0x5ed`; bit 31 as the polled flag.
 
-- The completion-bit statement is a software expectation; the hardware rule stays inferred.
+- The completion-bit statement is established; the hardware rule stays inferred.
 - The gap tunable is stored back clamped.
 - The `+0x3c = 0xc` write and the counter-restart toggle are in the interrupt and register-read lists.
 

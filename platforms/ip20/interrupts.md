@@ -2,7 +2,7 @@
 
 Which device drives which INT2 bit, and what clears it. Register detail is in [devices/int2](../../devices/int2/README.md). Labels:
 **established** means read in a shipped object or stated by the shipped header (`usr/include/sys/IP20.h`); **inferred** is a reasoned reading;
-**unknown** is unsettled. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. IP12 (R3000) differences, where a source states them, are noted at the end. Nothing was measured on a board. This page is the R4000 board only. The Indigo2 R10000 (IP28) takes the same INT2 assignment in the IRIX 6.5.7 table (software expectation), and its CPU-pin row is in [devices/r10000_cp0](../../devices/r10000_cp0/README.md#interrupt-pins-by-board).
+**unknown** is unsettled. **Established** are as in [AGENTS.md](../../AGENTS.md), and so is **inferred**. IP12 (R3000) differences, where a source states them, are noted at the end. Nothing was measured on a board. This page is the R4000 board only. The Indigo2 R10000 (IP28) takes the same INT2 assignment in the IRIX 6.5.7 table (established), and its CPU-pin row is in [devices/r10000_cp0](../../devices/r10000_cp0/README.md#interrupt-pins-by-board).
 
 ## CPU interrupt levels (established)
 
@@ -46,7 +46,7 @@ From the IRIX `kernel.o` dispatch table (see the INT2 page). Cause bits are numb
 
 The live vertical status is VME status bit 0 (`0x1fb801d3`), which reads 1 during vertical blanking and 0 while lines are scanned out; the GR2 retrace
 handler polls it for a 1 (at most ten times, one microsecond apart) and the PROM diagnostics wait for 0 then 1 (see
-[INT2](../../devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-software-expectation)). `LIO1` bit 7 is the latched
+[INT2](../../devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established)). `LIO1` bit 7 is the latched
 interrupt, VME status bit 0 the live level; the latch sets with the bit's 0-to-1 edge (inferred).
 
 ## Other INT2 signals

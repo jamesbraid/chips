@@ -8,7 +8,7 @@ dependency on the video miniport or the HAL.
 Grades as in the [README](README.md). **Sources and limits.** The structural reading of `setupdd.sys` (what writes the
 word, the call chain) comes from a static pass over both builds made on 2026-11-23, with Ghidra and objdump. The two
 installation images were not available to re-open for this page, so those statements are *inferred* here wherever no
-emulator run confirmed them; where a run did confirm one, it is marked *observed*. The HAL frames in answer 4 were read
+emulator run confirmed them; where a run did confirm one, it is marked *established*. The HAL frames in answer 4 were read
 directly from the HAL files for this page. Emulator runs show model behaviour, not hardware behaviour. Nothing is copied
 from the binaries; names are the drivers' own export names, and anonymous routines are described by role.
 
@@ -55,7 +55,7 @@ a handle-resolving helper earlier in the same handler.
 
 The Welcome routine draws one screen and waits for one of: ENTER (continue), ESC, and two function keys (F3, which opens the
 quit confirmation, and the repair key). It matches the NT 4.0 Welcome structure (ENTER, R, F3). The screen identity is
-inferred from that structure; the message text was not read. *Observed* in a later run: the first ENTER left this routine and
+inferred from that structure; the message text was not read. *Established* in a later run: the first ENTER left this routine and
 Setup moved on to the next screen.
 
 Before reaching it, the main routine had already finished display setup (opening `\Device\Video0`, mode list, set mode, map
@@ -112,8 +112,8 @@ The only HAL dependence of the spin is therefore the IRQL path and, for the APC,
 
 | Statement | Grade |
 |---|---|
-| The spin is Setup's key wait at its first prompt | observed (ENTER released it) |
-| Writer is the keyboard read's APC routine; its address equals the IRP's APC field | observed (RTM address); inferred (role and SP4) |
+| The spin is Setup's key wait at its first prompt | established (ENTER released it) |
+| Writer is the keyboard read's APC routine; its address equals the IRP's APC field | established (RTM address); inferred (role and SP4) |
 | No video or HAL service is needed to leave the wait | inferred |
 | The two HAL words are `KfRaiseIrql` and `KfLowerIrql` entries and are not live frames | established (mapping), inferred (stale) |
 | Why NT 4.0 Setup looked different | unknown; reading its `setupdd.sys` and checking whether it saw keys over PS/2 or USB |

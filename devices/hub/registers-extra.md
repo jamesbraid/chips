@@ -1,48 +1,48 @@
 <!-- generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3b5209a0b5dc77c1eaa2342ce737265e507e0bf7de90176752d41c40e4f6dbd1 -->
+<!-- input sha256 32bbddee2ec630ff67c7c84732c7e0d6c1af657e14dae5796703d353f9a96292 -->
 
 # Hub block transfer engine registers and control bits outside the census
 
 Unit `hub_extra`, macro prefix `HUB`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `iio_wid` | 0x400000 | r | 64 |  |  | 0x1c101048 (inferred) | established |  |
-| `iio_wstat` | 0x400008 | r | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (r, indexed) |
-| `iio_wcr` | 0x400020 | r | 64 |  |  | 0x4001 (software expectation) | established | census: 2 sites, 2 routines |
-| `iio_ilapr` | 0x400100 | rw | 64 |  |  | 0xffffffffffffffff (software expectation) | established |  |
-| `iio_ilapo` | 0x400108 | w | 64 |  |  | 0x53474972756c6573 (software expectation) | established |  |
-| `iio_iowa` | 0x400110 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 6 sites, 3 routines |
-| `iio_iiwa` | 0x400118 | r | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 2 routines |
-| `iio_ilcsr` | 0x400128 | rw | 64 |  |  | 0x3fc03ff000a (software expectation) | established | census: 2 sites, 1 routines (rw); census: 6 sites, 4 routines (rw, indexed) |
-| `iio_illr` | 0x400130 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 2 sites, 1 routines (rw); census: 3 sites, 2 routines (rw, indexed) |
-| `iio_iidsr` | 0x400138 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 12 sites, 5 routines |
+| `iio_wstat` | 0x400008 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (r, indexed) |
+| `iio_wcr` | 0x400020 | r | 64 |  |  | 0x4001 (established) | established | census: 2 sites, 2 routines |
+| `iio_ilapr` | 0x400100 | rw | 64 |  |  | 0xffffffffffffffff (established) | established |  |
+| `iio_ilapo` | 0x400108 | w | 64 |  |  | 0x53474972756c6573 (established) | established |  |
+| `iio_iowa` | 0x400110 | rw | 64 |  |  | 0x0 (established) | established | census: 6 sites, 3 routines |
+| `iio_iiwa` | 0x400118 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines |
+| `iio_ilcsr` | 0x400128 | rw | 64 |  |  | 0x3fc03ff000a (established) | established | census: 2 sites, 1 routines (rw); census: 6 sites, 4 routines (rw, indexed) |
+| `iio_illr` | 0x400130 | rw | 64 |  |  | 0x0 (established) | established | census: 2 sites, 1 routines (rw); census: 3 sites, 2 routines (rw, indexed) |
+| `iio_iidsr` | 0x400138 | rw | 64 |  |  | 0x0 (established) | established | census: 12 sites, 5 routines |
 | `iio_igfx_0` | 0x400140 | rw | 64 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `iio_igfx_1` | 0x400148 | rw | 64 |  |  | unknown | inferred |  |
-| `iio_scratch_reg0` | 0x400150 | rw | 64 |  |  | 0x0 (software expectation) | established |  |
-| `iio_scratch_reg1` | 0x400158 | rw | 64 |  |  | 0x0 (software expectation) | established |  |
-| `iio_itte` | 0x400160 | rw | 64 | 7 |  | 0x0 (software expectation) | established |  |
+| `iio_scratch_reg0` | 0x400150 | rw | 64 |  |  | 0x0 (established) | established |  |
+| `iio_scratch_reg1` | 0x400158 | rw | 64 |  |  | 0x0 (established) | established |  |
+| `iio_itte` | 0x400160 | rw | 64 | 7 |  | 0x0 (established) | established |  |
 | `iio_imem` | 0x4001e8 | rw | 64 |  |  | unknown | established | census: 4 sites, 3 routines |
 | `iio_ieclr` | 0x4001f8 | rw | 64 |  |  | unknown | established | census: 2 sites, 1 routines (w); census: 5 sites, 4 routines (rw, indexed) |
 | `iio_iibuserr` | 0x400208 | r | 64 |  |  | unknown | inferred | public Linux SN0 Hub I/O header: IIO_IIBUSERR (offset and name; the header lists it as 0x1400208 in the local I/O window, which is this offset past the 0x1000000 window base) |
-| `iio_ipdr` | 0x400388 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 5 sites, 2 routines |
-| `iio_icdr` | 0x400390 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 3 sites, 1 routines |
-| `iio_ifdr` | 0x400398 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 8 sites, 3 routines |
-| `iio_icmr` | 0x4003a8 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 6 sites, 3 routines |
-| `iio_iccr` | 0x4003b0 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 7 sites, 1 routines |
-| `iio_ibls_0` | 0x410000 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
-| `iio_ibct_0` | 0x410018 | r | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines |
-| `iio_ibna_0` | 0x410020 | rw | 64 |  |  | 0x0 (software expectation) | established |  |
-| `iio_ibia_0` | 0x410028 | rw | 64 |  |  | 0x0 (software expectation) | established |  |
-| `iio_ibls_1` | 0x420000 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 1 sites, 1 routines (r); census: 3 sites, 1 routines (rw, indexed) |
-| `iio_ibct_1` | 0x420018 | rw | 64 |  |  | 0x0 (software expectation) | established | census: 3 sites, 1 routines |
-| `iio_ibia_1` | 0x420028 | rw | 64 |  |  | 0x0 (software expectation) | established |  |
+| `iio_ipdr` | 0x400388 | rw | 64 |  |  | 0x0 (established) | established | census: 5 sites, 2 routines |
+| `iio_icdr` | 0x400390 | rw | 64 |  |  | 0x0 (established) | established | census: 3 sites, 1 routines |
+| `iio_ifdr` | 0x400398 | rw | 64 |  |  | 0x0 (established) | established | census: 8 sites, 3 routines |
+| `iio_icmr` | 0x4003a8 | rw | 64 |  |  | 0x0 (established) | established | census: 6 sites, 3 routines |
+| `iio_iccr` | 0x4003b0 | rw | 64 |  |  | 0x0 (established) | established | census: 7 sites, 1 routines |
+| `iio_ibls_0` | 0x410000 | rw | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
+| `iio_ibct_0` | 0x410018 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `iio_ibna_0` | 0x410020 | rw | 64 |  |  | 0x0 (established) | established |  |
+| `iio_ibia_0` | 0x410028 | rw | 64 |  |  | 0x0 (established) | established |  |
+| `iio_ibls_1` | 0x420000 | rw | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 3 sites, 1 routines (rw, indexed) |
+| `iio_ibct_1` | 0x420018 | rw | 64 |  |  | 0x0 (established) | established | census: 3 sites, 1 routines |
+| `iio_ibia_1` | 0x420028 | rw | 64 |  |  | 0x0 (established) | established |  |
 | `iio_ipcr` | 0x430000 | rw | 64 |  |  | unknown | established | census: 4 sites, 2 routines |
 | `iio_ippr` | 0x430008 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 

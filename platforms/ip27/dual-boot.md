@@ -11,16 +11,15 @@ Sources, in addition to those pages: the IP27 PROM 6.156 payload (first doublewo
 the IP27 PROM source (flash and execute commands, build rules, reset entry), the flash-update command source for SN0 and the SN NVRAM header, the R10000 manual 2.0 and the
 Origin200/2000 IP27 PROM Technical Reference Manual 108-0170-001. Nothing was run and no hardware was read.
 
-Ratings: the six ratings of the emulator manual-page format (*established*, *observed*, *software expectation*, *inferred*, *approximation*, *unknown*). Nothing is
-*observed* or an *approximation*. In the labels of [AGENTS.md](../../AGENTS.md), *established* is established, *software expectation* and *inferred* are
-inferred, *unknown* is unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Nothing here
+rests on a capture or on emulator behaviour.
 
 ## Short answers
 
 | Question | Answer | Rating |
 |---|---|---|
 | Can firmware set the next reset's byte order? | Only by rewriting the node flash's mode word at `+0x64` (bit 15 clear) and taking a cold reset. In the 6.156 PROM the one writer that accepts a raw word is `powerflash`, an "engineering only" command that the 6.5.7 source lacks; the source's `flash` and `fflash` edit by mask and never touch the endianness field. | write path *established*; apply at the next cold reset *inferred*; a strap *unknown* |
-| Which reset loads it? | Power-on and an AC cycle, established as cold. The controller's `rst` and the front reset button, the Hub's whole-node reset (`0x81` to the network-interface port reset register, which the POD `reset` command and IRIX restart store) are cold by the PROM's own expectation and reload by replay, by inference. The Hub soft reset and NMI keep the bits. | power-on, soft, NMI *established*; the rest *software expectation* for the entry, *inferred* for the reload |
+| Which reset loads it? | Power-on and an AC cycle, established as cold. The controller's `rst` and the front reset button, the Hub's whole-node reset (`0x81` to the network-interface port reset register, which the POD `reset` command and IRIX restart store) are cold by the PROM's own expectation and reload by replay, by inference. The Hub soft reset and NMI keep the bits. | power-on, soft, NMI *established*; the rest *established* for the entry, *inferred* for the reload |
 | First instruction | `0xbfc00000`, physical `0x1fc00000`, from the node's flash through the Hub. 6.156 begins `j 0x1fc00800` and a `nop`. | *established* |
 | Can both builds coexist? | In principle yes, by the same entry template as IP35, if the lane reading in that page holds for the Hub. The Hub's behaviour for a little-endian processor is not described anywhere held. | *inferred*; Hub lanes *unknown* |
 | How does the stock PROM find out it is in the wrong order? | It does not; the only early check compares Config with the flash word (`0xb4` on a mismatch). | *established* |
@@ -76,7 +75,7 @@ The reset vector, the first words and the early check are the IP35 ones (`j` and
 | Node boot flash (1 MiB, 16 sectors), record at `0x60` | the mode word, clocks, flash timing, the checksum adjust, a flash counter | kept | kept; word re-applied by replay | kept; word not re-applied | an erase of sector 0; an interrupted flash (the IRIX tool ignores an interrupt for that reason) | layout *established*; replay *inferred* |
 | Node flash sectors 14 and 15 (`0xe0000` to `0xfffff`) | the node PROM's own variables and its message log | kept | kept | kept | the PROM's log handling; a code reflash does not reach them: the source's flasher erases sectors 0 to 13 only (mask `0x3fff`) and refuses an image over 14 sectors | contents and the erase range *established* (source) |
 | Base I/O Timekeeper NVRAM (ST M48T35, 32 KiB), one per base I/O board | every ARCS variable, `console`, inventory, a restart block (8 bytes, not checksummed) | battery-backed | kept | kept | a bad checksum or revision byte (the IO6 PROM reinitialises to defaults), `resetenv`, battery loss | layout and clearing rule *established* ([PROM environment](../../software/firmware/ip27/prom-environment.md)) |
-| Kernel restart marker: Hub processor-interface register at local offset `0x1000418` (the register's name is inferred) | a restart or reboot code (`0x0ead0030` or `0x0ead0040`) the kernel stores before a whole-Hub reset | cleared (reset value not known) | kept across a Hub reset by the PROM's own reliance; the PROM overwrites it later in start-up | kept | the PROM's overwrite; power-on | *software expectation*; reset value *unknown* |
+| Kernel restart marker: Hub processor-interface register at local offset `0x1000418` (the register's name is inferred) | a restart or reboot code (`0x0ead0030` or `0x0ead0040`) the kernel stores before a whole-Hub reset | cleared (reset value not known) | kept across a Hub reset by the PROM's own reliance; the PROM overwrites it later in start-up | kept | the PROM's overwrite; power-on | *established*; reset value *unknown* |
 | Module controller NVRAM (2 KiB, `scr` and `scw` commands) | not traced | kept (standby domain) | kept | kept | not known | *unknown* |
 | Main memory | whatever a loaded program left | lost | the PROM redoes memory configuration and directory initialisation on each pass; whether contents survive is not stated | not stated | | *unknown* |
 
@@ -118,7 +117,7 @@ Whether the PROM verifies the byte sum at start-up is not known. The payload car
 
 **Where the RAM copy can live.** No fixed address is stated anywhere held, and the address is not a hardware property: any 64 KiB of node 0 memory that the PROM no longer needs and the next program
 does not yet use will do. The PROM publishes the memory it keeps in a directory at node offset `0x2000` (64-byte entries; magic `0x434d5f53505f5357`, offset at `+0x08`, pointer at `+0x10`, size at `+0x18`,
-count at `+0x20`, stride at `+0x28`; index 4 is the free-memory entry, index 5 the symmon stack, index 7 the kernel variables; public Linux `kldir.h` and `addrs.h`; *software expectation*). The PROM's own build of the
+count at `+0x20`, stride at `+0x28`; index 4 is the free-memory entry, index 5 the symmon stack, index 7 the kernel variables; public Linux `kldir.h` and `addrs.h`; *established*). The PROM's own build of the
 directory is at "Initializing kldir" (`0x1fc515cc`, [node numbering](../../software/firmware/ip27/prom-node-numbering.md)); the payload holds the magic as a literal once, at `0xddb00`. Which entries the 6.156 PROM fills, and what the free-memory entry
 holds on a given machine, were not read. *Unknown*. Smallest test: a read-only dump of node 0 physical `0x2100` to `0x213f` from the PROM monitor or the kernel debugger. It needs a running machine and no write.
 

@@ -18,9 +18,9 @@ Also called: Hub register windows, PRB and PRTE arrays, routing-table arrays, `M
 
 ## Reset by array
 
-Software expectation: the IRIX 6.5.7 Hub register description table, whose compiled copy is in the IP27 PROM 6.156 image (rules and caveats:
+Established: the IRIX 6.5.7 Hub register description table, whose compiled copy is in the IP27 PROM 6.156 image (rules and caveats:
 [Hub reset expectations](../hub/README.md#reset-expectations)). Each array takes the value of the registers the table lists at its offsets; the
-table marks a register as "see" another register, that register takes the other's fields and therefore its reset values. No value below is a read from a Hub. `registers.toml` grades these resets established in the retools sense (the table states them); as a prose rating they are software expectation, as the linked section explains.
+table marks a register as "see" another register, that register takes the other's fields and therefore its reset values. No value below is a read from a Hub. `registers.toml` grades these resets established in the retools sense (the table states them); as a prose rating they are established, as the linked section explains.
 
 | Array | Table value per entry | Basis in the table |
 |---|---|---|

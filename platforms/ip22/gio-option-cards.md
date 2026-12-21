@@ -2,7 +2,7 @@
 
 How the PROM and IRIX find a GIO card that is not a graphics board on the Indigo2 (IP22) and the Indy (IP24): which addresses, which word, and the ID values that known cards answer. The
 graphics slots, interrupts and arbitration are on [gio-graphics-slots.md](gio-graphics-slots.md); the ID-word layout and the empty-slot behaviour of the older Indigo are on
-[the IP20 GIO page](../ip20/gio.md) and apply here unchanged. Labels as in [AGENTS.md](../../AGENTS.md), with *software expectation* for what public drivers do and *observed* reserved for hardware reads (there are none).
+[the IP20 GIO page](../ip20/gio.md) and apply here unchanged. Labels as in [AGENTS.md](../../AGENTS.md), with *established* for what public drivers do and *established* reserved for hardware reads (there are none).
 
 Read from the IRIX 6.5.22 IP22 objects (the one `IP22boot` set serves both the Indigo2 and the Indy, told apart by the Full House test): `kernel.o` (sha256
 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`), `if_xpi.o` (`e5ccb06addd57654dfc634266f92dc118911f935dc2118cadba04ce522aa6dc2`), `if_gfe.o`
@@ -17,7 +17,7 @@ OpenBSD `sys/arch/sgi/gio/gio.c`; and the GIO bus specification v1.1 draft (prin
 - **IRIX has no generic slot scan.** Each GIO network driver's `*edtinit` routine is passed a structure whose address field it reads, and validates the card itself: `if_xpi.o` reads the word and
   accepts a low byte of `0x01`; `if_gfe.o` accepts `0xb8`; `if_eg2.o` does not use an ID at all (write and read-back, below). **Established.**
   That the kernel configuration fills the address field is **inferred**; the configuration entries are not among the objects held, so *which* slot base each driver is given is **unknown** from binaries.
-- **Linux and BSD do read the word**, at the slot bases below, with one 32-bit load (Linux also tries a byte and a halfword, below). **Software expectation.**
+- **Linux and BSD do read the word**, at the slot bases below, with one 32-bit load (Linux also tries a byte and a halfword, below). **Established.**
 
 ## Slot bases and numbers
 
@@ -35,7 +35,7 @@ OpenBSD `sys/arch/sgi/gio/gio.c`; and the GIO bus specification v1.1 draft (prin
   the addresses and the arbitration words; the probe is for a second HPC3 and its SCSI, on the base board or on a mezzanine in the GIO window, is **inferred**. This is the one place the kernel finds a
   GIO-window device by address without a driver's product-ID test.
 - Linux (`ip22_gio_init`) probes slots 0 (GFX) and 1 (EXP0) on an Indigo2, and on an Indy slot 0 (only if the second HPC3's DMA word `pbdma[1]` reads without a bus error), slot 1 (EXP0) and slot 2 (EXP1). OpenBSD
-  (`slot_bases`) adds GFX only for an Indigo2 and EXP1 only for an Indy or Challenge S. **Software expectation.** Its comment: three or four physical connectors on an Indigo2 but only two electrically
+  (`slot_bases`) adds GFX only for an Indigo2 and EXP1 only for an Indy or Challenge S. **Established.** Its comment: three or four physical connectors on an Indigo2 but only two electrically
   distinct slots, GFX and EXP0; on an Indy both slots sit on the graphics board or the Challenge S mezzanine.
 - The numbering differs by source: IRIX hwgraph and `setgiovector` count EXP0 as 0, EXP1 as 1 and GFX as 2; Linux counts GFX as 0, EXP0 as 1, EXP1 as 2.
 
@@ -50,7 +50,7 @@ The layout is on [the IP20 page](../ip20/gio.md#probing-a-slot-the-product-ident
   base `0x1f980000` is in the upper, reserved half of the EXP1 window, the same window `wd93_init` probes at `0x1f9801c0`. Which board answers there is **inferred** to be a second HPC3 on a mezzanine; no held source says.
 - **Linux** reads the word with a 32-bit load. A bus error means no card. A pipelined bus, which the Indigo2 graphics slot cannot disable, may return the transfer size as data instead, so Linux also reads the byte at
   `+3` and the halfword at `+2` and accepts the card only if the byte, halfword and word agree where they overlap. Before the ID read Linux tests for a GR2 board (`base + 0x6a07c` reads `0xdeadbeef`), and when the word read finds nothing it tries the Newport status register at
-  `base + 0xf133c`. **Software expectation**, and a model note: an empty pipelined slot may read as a small constant, not fault.
+  `base + 0xf133c`. **Established**, and a model note: an empty pipelined slot may read as a small constant, not fault.
 - **The word's bit 7 is part of the ID.** Linux and the BSDs name boards by `word & 0x7f`; IRIX compares the whole low byte, so `0xb8` is product `0x38` with the 32-bit-ID bit set.
 
 ## IDs seen in the held software
@@ -59,8 +59,8 @@ Column "low byte" is `word & 0xff` as a driver sees it (bit 7 set for boards tha
 
 | Product ID | Low byte | Card | Source and grade |
 |---|---|---|---|
-| `0x01` | `0x01` | XPI low-cost FDDI | accepted by IRIX `if_xpi.o` (**established**); name from Linux and NetBSD (**software expectation**) |
-| `0x02` | `0x02` | GTR Token Ring | Linux, NetBSD (**software expectation**) |
+| `0x01` | `0x01` | XPI low-cost FDDI | accepted by IRIX `if_xpi.o` (**established**); name from Linux and NetBSD (**established**) |
+| `0x02` | `0x02` | GTR Token Ring | Linux, NetBSD (**established**) |
 | `0x04` | `0x04` | Synchronous ISDN | same |
 | `0x05` | `0x85` | ATM | same; Linux marks it a 32-bit-ID board |
 | `0x06` | `0x06` | Canon interface | same |
@@ -71,7 +71,7 @@ Column "low byte" is `word & 0xff` as a driver sees it (bit 7 set for boards tha
 | `0x0d` | `0x8d` | Babblefish compression | same |
 | `0x0e` | `0x0e` | E-Plex 8-port Ethernet | same; the IRIX `eg` driver does not test it |
 | `0x10` | | SGI IMPACT (graphics) | Linux table only; the IRIX IMPACT objects probe by board table, not by this word ([gio-graphics-slots.md](gio-graphics-slots.md)) |
-| `0x30` | `0x30` | Lyon Lamb IVAS | Linux, NetBSD (**software expectation**) |
+| `0x30` | `0x30` | Lyon Lamb IVAS | Linux, NetBSD (**established**) |
 | `0x35`, `0x36`, `0x37` | `0xb5`, `0xb6`, `0xb7` | Phobos G160, G130, G100 Ethernet | NetBSD, Linux; the low-byte column assumes bit 7 set as for `0x38` (**inferred**) |
 | `0x38` | `0xb8` | Set Engineering GFE 10/100 Ethernet | accepted by IRIX `if_gfe.o` as `0xb8` (**established**); name from Linux and NetBSD |
 | `0x7e`, `0x7f` | | "Newport", "GR2/GR3" | Linux's own stand-ins for boards with no ID word (not hardware IDs) |

@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 cd32e16df05a7e94c820b4eaa4cf04bad456010c0b59b6419093c02df7537bab */
+/* input sha256 cd42e66e99131fd2a133c09d481e0b5fbc65cc93b3dfa3d445af3e5b61e37e2a */
 /* O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic
  * port */
 #ifndef MACE_ETHERNET_GEN_H
@@ -322,9 +322,9 @@
  * byte is the first byte received from the wire. Bit 0 of the first byte is the
  * first bit on the wire (printed page 77). Reset value is not given (printed
  * page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to
- * 40 and the last octet to bits 7 to 0, the reverse of this map (software
- * expectation, inferred; the Linux and OpenBSD station-address load routines).
- * Which mapping the chip applies is unresolved.
+ * 40 and the last octet to bits 7 to 0, the reverse of this map (established,
+ * inferred; the Linux and OpenBSD station-address load routines). Which mapping
+ * the chip applies is unresolved.
  */
 /* station: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 70 to 81, 173, 175, 179 and 181) */

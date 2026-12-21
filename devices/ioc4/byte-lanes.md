@@ -2,16 +2,16 @@
 
 Question. Which IOC4 registers depend on the byte lane a processor access uses, and how does a little-endian
 processor reach them when the shipped IRIX code on a big-endian processor uses plain offsets? Ratings follow
-[AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). No source here measures a lane on silicon.
+[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). No source here measures a lane on silicon.
 
 ## Short answer
 
 | Part of the BAR | Lane-dependent? | Big-endian host (IRIX, PROM, OpenBSD) | Little-endian host | Rating |
 |---|---|---|---|---|
-| UART blocks `0x380` to `0x39f` (byte registers) | yes | 16550 register `r` of UART `n` at `0x380 + 8n + r`, byte access | the same register at `0x380 + 8n + (r XOR 3)`, byte access | software expectation (layouts); inferred (the rule that fixes the lane) |
-| Byte bus window `0x80000` to `0xfffff` (clock and NVRAM, see [the byte bus page](bytebus-clock.md)) | yes | natural offsets, byte access | offset XOR 3, byte access | software expectation for the big-endian side; the XOR inferred |
-| ATA task file `0x100` to `0x11c` and device control `0x120` | yes, in a different way | each register is the low byte of a 32-bit slot (the data register the low halfword); IRIX loads the whole word and masks | byte access at the slot base `0x100 + 4i` (halfword for the data register), or a 32-bit access | software expectation (Linux accesses); inferred (lane) |
-| Everything else (interrupt, control, GPIO, keyboard and mouse, serial ring, shadow, ATA DMA block, `0x24`) | no | 32-bit access at the plain offset | 32-bit access at the plain offset, value unchanged | software expectation as what both drivers do |
+| UART blocks `0x380` to `0x39f` (byte registers) | yes | 16550 register `r` of UART `n` at `0x380 + 8n + r`, byte access | the same register at `0x380 + 8n + (r XOR 3)`, byte access | established (layouts); inferred (the rule that fixes the lane) |
+| Byte bus window `0x80000` to `0xfffff` (clock and NVRAM, see [the byte bus page](bytebus-clock.md)) | yes | natural offsets, byte access | offset XOR 3, byte access | established for the big-endian side; the XOR inferred |
+| ATA task file `0x100` to `0x11c` and device control `0x120` | yes, in a different way | each register is the low byte of a 32-bit slot (the data register the low halfword); IRIX loads the whole word and masks | byte access at the slot base `0x100 + 4i` (halfword for the data register), or a 32-bit access | established (Linux accesses); inferred (lane) |
+| Everything else (interrupt, control, GPIO, keyboard and mouse, serial ring, shadow, ATA DMA block, `0x24`) | no | 32-bit access at the plain offset | 32-bit access at the plain offset, value unchanged | established as what both drivers do |
 
 One rule covers the three lane-dependent rows. On a little-endian host a byte at address `a` reaches the lane that a
 big-endian host reaches with `a XOR 3`, and a halfword the lane of `a XOR 2` (this is the PIC lane rule in
@@ -21,7 +21,7 @@ SGI's Linux reads it (below). **Inferred**: no source states the rule for the IO
 
 On an Altix (SHub host, little-endian Itanium behind a PIC, base card or enclosure) shipped SGI Linux applies this rule through its register structures with plain loads and stores and no byte swap; see [the PIC page](../pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does) for the grades.
 
-## 16550 registers: SGI's Linux layout against IRIX's (software expectation)
+## 16550 registers: SGI's Linux layout against IRIX's (established)
 
 | 16550 register | IRIX offset in the UART block | SGI Linux field and offset | Relation |
 |---|---|---|---|
@@ -42,12 +42,12 @@ Both layouts put UART `n` at `0x380 + 8n`. The Linux layout is the IRIX one with
   `set_baud_ti` (`sio_ioc4.o` in `sduart.a`, sha256 `e68b526b...` for the archive, `0x83c`) reads line control at `+3`, sets
   its top bit, stores the divisor low byte at `+0` and the high byte at `+1`, and restores line control. The IP35 PROM
   6.210 serial set-up (`0x1fc45624`) does the same: `0x80` to `+3`, the divisor to `+1` and `+0`, then `+3` again, `0` to
-  the enable register at `+1`, 3 to modem control at `+4` and 7 to FIFO control at `+2`. Software expectation (routines read in full).
+  the enable register at `+1`, 3 to modem control at `+4` and 7 to FIFO control at `+2`. Established (routines read in full).
 - Linux side. SGI's Linux v5.3 `drivers/tty/serial/ioc4_serial.c` (`struct ioc4_uartregs`, lines 254 to 274) lists the
   eight bytes in the order line control, interrupt identification or FIFO control, enable or divisor high, receive or
   transmit or divisor low, scratch, modem status, line status, modem control. The 2.4 SN2 header
   `include/asm-ia64/sn/ioc4.h` (lines 572 to 591) has the same order. The driver reaches them with `readb` and `writeb` on the
-  field addresses and no offset arithmetic (`ioc4_serial.c` lines 726 to 730, 851 to 872). Software expectation as what SGI's
+  field addresses and no offset arithmetic (`ioc4_serial.c` lines 726 to 730, 851 to 872). Established as what SGI's
   driver does on a little-endian host; Altix machines shipped with it.
 
 Reading together (**inferred**): the chip's lane assignment is fixed. Register 3 (line control) is on the least
@@ -60,17 +60,17 @@ Cross-check, not a source: an out-of-tree Linux IP35 port branch (2015, commit `
 port offset with 3 and every halfword offset with 2 on that platform (`__swizzle_addr_b`, `__swizzle_addr_w`), which turns
 the Linux offsets back into the IRIX ones. That is the same relation in the other direction. The branch's history
 (commit `088c8133f37f`, "PIO accesses need mangling") shows it was brought up against hardware, but no test log is held,
-so it counts as a software expectation.
+so it counts as established.
 
 ## ATA task file and device control
 
 - IRIX `ide.o` for vendor halfword `0x10a9`: register `i` of the command block is the 32-bit word at `0x100 + 4i`;
   the byte and halfword accessors load the word and mask it, and the store forms write a whole word. The control block
-  is `0x120`. See the [ATA section of the chip page](README.md#ata-controller-software-expectation-offsets-inferred-roles).
-  Software expectation. So on a big-endian host the register value is the low 8 bits of the word (the data register the low 16).
+  is `0x120`. See the [ATA section of the chip page](README.md#ata-controller-established-offsets-inferred-roles).
+  Established. So on a big-endian host the register value is the low 8 bits of the word (the data register the low 16).
 - SGI's Linux uses `i * 4` slots (`sgiioc4_init_hwif_ports`, v5.3 `drivers/ide/sgiioc4.c` lines 92 to 106; 2.4 `drivers/ide/pci/sgiioc4.c`
   line 154) with the IDE core's byte accessors for the task file (`readb` and `writeb`, v5.3 `drivers/ide/ide-io-std.c`
-  lines 32 to 40) and halfword accesses for the data register. On Itanium that is a byte at the slot's own address. Software expectation as what
+  lines 32 to 40) and halfword accesses for the data register. On Itanium that is a byte at the slot's own address. Established as what
   the driver does. Combined with the IRIX word reading, the register is on the least significant lane
   (**inferred**).
 - The interrupt block at `0x0`, the DMA block at `0x140` and the keyboard registers are 32-bit accesses in both

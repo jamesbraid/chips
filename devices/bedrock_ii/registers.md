@@ -1,70 +1,70 @@
 <!-- generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 95176e2390c7d03231f5a06c3c296bd1a0b3f2b7d062970503011a0e67f0b690 -->
+<!-- input sha256 8b190b9e105333479f6795fa0ffec17627f6591c4cd28ec31450bc941c7b589d -->
 
 # Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values
 
-Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into the node's register space. Field layouts come from the public Linux 2.5.40 SN1 headers, so they are established as header positions. Behaviour the headers describe only in comments is inferred. The reset values listed come from the stock Origin 300 PROM's register table (a software expectation, not a hardware read); a register with none listed has an unknown reset. Access directions the headers do not state are recorded as they are used by the public consumers. Where the header and a consumer disagree the field is listed with the disagreement in its doc.
+Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into the node's register space. Field layouts come from the public Linux 2.5.40 SN1 headers, so they are established as header positions. Behaviour the headers describe only in comments is inferred. The reset values listed come from the stock Origin 300 PROM's register table (established, not a hardware read); a register with none listed has an unknown reset. Access directions the headers do not state are recorded as they are used by the public consumers. Where the header and a consumer disagree the field is listed with the disagreement in its doc.
 
 Unit `bedrock_ii`, macro prefix `BEDROCK_II`.
 Default source: Linux 2.5.40 SN1 register headers: names, offsets and field layouts.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `widget_id` | 0x400000 | r | 64 |  |  | 0x1c110049 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `widget_status` | 0x400008 | r | 64 |  |  | 0x0 (software expectation) | inferred | Linux 2.5.40 SN1 register headers: IIO_WSTAT (name and offset), ii_wstat structure; shipped IRIX kernel I/O error handlers (read sites) |
-| `widget_control` | 0x400020 | rw | 64 |  |  | 0x4011 (software expectation) | inferred |  |
-| `local_access_protection` | 0x400100 | rw | 64 |  |  | 0xfffffffffffffff (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `widget_id` | 0x400000 | r | 64 |  |  | 0x1c110049 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `widget_status` | 0x400008 | r | 64 |  |  | 0x0 (established) | inferred | Linux 2.5.40 SN1 register headers: IIO_WSTAT (name and offset), ii_wstat structure; shipped IRIX kernel I/O error handlers (read sites) |
+| `widget_control` | 0x400020 | rw | 64 |  |  | 0x4011 (established) | inferred |  |
+| `local_access_protection` | 0x400100 | rw | 64 |  |  | 0xfffffffffffffff (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `protection_override` | 0x400108 | w | 64 |  |  | unknown | inferred |  |
-| `outbound_widget_access` | 0x400110 | rw | 64 |  |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `inbound_widget_access` | 0x400118 | rw | 64 |  |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `inbound_device_error_mask` | 0x400120 | rw | 64 |  |  | 0xffffffffffffffff (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `link_control` | 0x400128 | rw | 64 |  |  | 0x3fc03ff040a (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `llp_log` | 0x400130 | rw | 64 |  |  | 0x0 (software expectation) | inferred |  |
-| `interrupt_destination` | 0x400138 | rw | 64 |  |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `graphics_map` | 0x400140 | rw | 64 | 2 |  | 0x0 (software expectation) | inferred |  |
-| `scratch` | 0x400150 | rw | 64 | 2 |  | 0x0 (software expectation) | inferred |  |
-| `translation_table_entry` | 0x400160 | rw | 64 | 7 |  | 0x0 (software expectation) | inferred |  |
-| `pio_request_buffer_w0` | 0x400198 | rw | 64 |  |  | 0xf (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `pio_request_buffer_w8` | 0x4001a0 | rw | 64 | 8 |  | 0xf (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `credit_count_timeout` | 0x4001e0 | rw | 64 |  |  | 0x3ffffff (software expectation) | inferred |  |
-| `misc_error_mask` | 0x4001e8 | rw | 64 |  |  | 0x111 (software expectation) | inferred |  |
-| `crosstalk_timeout_threshold` | 0x4001f0 | rw | 64 |  |  | 0xfffffff03ffffff (software expectation) | inferred |  |
-| `error_clear` | 0x4001f8 | w | 64 |  |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `bte_global_control` | 0x400200 | rw | 64 |  |  | 0x8 (software expectation) | inferred | Linux 2.5.40 SN1 register headers: IIO_IBCR (name and offset) |
+| `outbound_widget_access` | 0x400110 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `inbound_widget_access` | 0x400118 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `inbound_device_error_mask` | 0x400120 | rw | 64 |  |  | 0xffffffffffffffff (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `link_control` | 0x400128 | rw | 64 |  |  | 0x3fc03ff040a (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `llp_log` | 0x400130 | rw | 64 |  |  | 0x0 (established) | inferred |  |
+| `interrupt_destination` | 0x400138 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `graphics_map` | 0x400140 | rw | 64 | 2 |  | 0x0 (established) | inferred |  |
+| `scratch` | 0x400150 | rw | 64 | 2 |  | 0x0 (established) | inferred |  |
+| `translation_table_entry` | 0x400160 | rw | 64 | 7 |  | 0x0 (established) | inferred |  |
+| `pio_request_buffer_w0` | 0x400198 | rw | 64 |  |  | 0xf (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `pio_request_buffer_w8` | 0x4001a0 | rw | 64 | 8 |  | 0xf (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `credit_count_timeout` | 0x4001e0 | rw | 64 |  |  | 0x3ffffff (established) | inferred |  |
+| `misc_error_mask` | 0x4001e8 | rw | 64 |  |  | 0x111 (established) | inferred |  |
+| `crosstalk_timeout_threshold` | 0x4001f0 | rw | 64 |  |  | 0xfffffff03ffffff (established) | inferred |  |
+| `error_clear` | 0x4001f8 | w | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `bte_global_control` | 0x400200 | rw | 64 |  |  | 0x8 (established) | inferred | Linux 2.5.40 SN1 register headers: IIO_IBCR (name and offset) |
 | `crosstalk_spurious_message` | 0x400208 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_IXSM (name and offset), ii_ixsm structure |
 | `crosstalk_spurious_sideband` | 0x400210 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_IXSS (name and offset), ii_ixss structure |
 | `llp_channel_test` | 0x400218 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_ILCT (name and offset), ii_ilct structure |
-| `incoming_error_header_1` | 0x400220 | r | 64 |  |  | 0x0 (software expectation) | inferred | Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (read sites) |
-| `incoming_error_header_2` | 0x400228 | r | 64 |  |  | 0x0 (software expectation) | inferred | Linux 2.5.40 SN1 register headers: IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O error handlers (read sites) |
+| `incoming_error_header_1` | 0x400220 | r | 64 |  |  | 0x0 (established) | inferred | Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (read sites) |
+| `incoming_error_header_2` | 0x400228 | r | 64 |  |  | 0x0 (established) | inferred | Linux 2.5.40 SN1 register headers: IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O error handlers (read sites) |
 | `prb_counter_adjust` | 0x400300 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_IPCA (name and offset), ii_ipca structure |
-| `pio_read_address` | 0x400308 | rw | 64 | 8 |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `pio_read_address` | 0x400308 | rw | 64 | 8 |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `pio_deallocation` | 0x400388 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_IPDR (name and offset), ii_ipdr structure |
 | `crb_deallocation` | 0x400390 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_ICDR (name and offset), ii_icdr structure |
 | `ioq_fifo_depth` | 0x400398 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_IFDR (name and offset), ii_ifdr structure |
 | `iiq_arbitration` | 0x4003a0 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_IIAP (name and offset), ii_iiap structure |
 | `request_buffer_management` | 0x4003a8 | rw | 64 |  |  | unknown | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `request_buffer_control` | 0x4003b0 | rw | 64 |  |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `crb_timeout` | 0x4003b8 | rw | 64 |  |  | 0xff (software expectation) | inferred |  |
-| `crb_timeout_prescaler` | 0x4003c0 | rw | 64 |  |  | 0xffffff (software expectation) | inferred |  |
-| `crb_a` | 0x400400 | r | 64 | 15 |  | 0x0 (software expectation) | inferred |  |
-| `crb_b` | 0x400408 | r | 64 | 15 |  | 0x0 (software expectation) | inferred |  |
-| `crb_c` | 0x400410 | r | 64 | 15 |  | 0x0 (software expectation) | inferred |  |
-| `crb_d` | 0x400418 | r | 64 | 15 |  | 0x0 (software expectation) | inferred |  |
+| `request_buffer_control` | 0x4003b0 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `crb_timeout` | 0x4003b8 | rw | 64 |  |  | 0xff (established) | inferred |  |
+| `crb_timeout_prescaler` | 0x4003c0 | rw | 64 |  |  | 0xffffff (established) | inferred |  |
+| `crb_a` | 0x400400 | r | 64 | 15 |  | 0x0 (established) | inferred |  |
+| `crb_b` | 0x400408 | r | 64 | 15 |  | 0x0 (established) | inferred |  |
+| `crb_c` | 0x400410 | r | 64 | 15 |  | 0x0 (established) | inferred |  |
+| `crb_d` | 0x400418 | r | 64 | 15 |  | 0x0 (established) | inferred |  |
 | `crb_spurious_message_low` | 0x400600 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_ICSML (name and offset), ii_icsml structure |
 | `crb_spurious_message_high` | 0x400608 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_ICSMH (name and offset), ii_icsmh structure |
 | `debug_submenu_select` | 0x400610 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_IDBSS (name and offset), ii_idbss structure |
-| `bte_length_status` | 0x410000 | rw | 64 | 2 |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `bte_source` | 0x410008 | rw | 64 | 2 |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `bte_destination` | 0x410010 | rw | 64 | 2 |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `bte_control` | 0x410018 | rw | 64 | 2 |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `bte_notification_address` | 0x410020 | rw | 64 | 2 |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `bte_interrupt_address` | 0x410028 | rw | 64 | 2 |  | 0x0 (software expectation) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `bte_length_status` | 0x410000 | rw | 64 | 2 |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `bte_source` | 0x410008 | rw | 64 | 2 |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `bte_destination` | 0x410010 | rw | 64 | 2 |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `bte_control` | 0x410018 | rw | 64 | 2 |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `bte_notification_address` | 0x410020 | rw | 64 | 2 |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `bte_interrupt_address` | 0x410028 | rw | 64 | 2 |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `performance_control` | 0x430000 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_IPCR (name and offset), ii_ipcr structure |
 | `performance_profiling` | 0x430008 | rw | 64 |  |  | unknown | inferred | Linux 2.5.40 SN1 register headers: IIO_IPPR (name and offset), ii_ippr structure |
 

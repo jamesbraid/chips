@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f1e9968e61c8ed134df04a24cb38c0063b25ab6abb6851c7955aac7abf429227 */
+/* input sha256 8fb669dbc322dc9973db56f2a3e061ff95a012502e02fc11a7a98befbcdc7429 */
 /* TI TSB12LV22 PCI-to-IEEE 1394 OHCI 1.00 link controller (I-brick IO7), the
  * register facts the held sources establish */
 #ifndef TSB12LV22_GEN_H

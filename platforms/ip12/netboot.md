@@ -4,7 +4,7 @@ Which IRIX release carries a kernel for this board, what the 4.0.1 PROM does to 
 [network boot page](../ip20/netboot.md) is the model; the two PROM generations share no code that matters here (a mnemonic-level comparison of the R3000 PROM's
 network code against the 4.0.5D image found about 40 per cent of instructions in common and no run longer than 41 matching instructions), so nothing there carries over without being re-read.
 
-Labels are **established**, **observed**, **software expectation**, **inferred**, **approximation** and **unknown** per [AGENTS.md](../../AGENTS.md). Source: PROM 4.0.1 Rev C (070-8088-xxx, sha256 `00b95651...54c01`; addresses are its own)
+Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Source: PROM 4.0.1 Rev C (070-8088-xxx, sha256 `00b95651...54c01`; addresses are its own)
 read from its disassembly, and the IRIX 5.3 network-install tree and `eoe1` subsystem described in [ip12-binaries.md](../../references/ip12-binaries.md). Nothing was run.
 
 ## Which release has an IP12 kernel

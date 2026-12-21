@@ -10,7 +10,7 @@ The PCI identity of the AIC-7880 and the sizes of its register block, SCB array,
 Unit `aic7880_limits`, macro prefix `AIC7880_LIMIT`.
 Default source: Adaptec AIC-7870 Data Book (sibling, applied to AIC-7880).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Constants
 

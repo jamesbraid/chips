@@ -7,7 +7,7 @@ The PROM has no memory when it starts. It builds a stack out of primary-cache li
 boot state in coprocessor-1 register 0. This page records the bits of that register and the full life of the cache-only phase: when it
 starts, whether it can start again, what happens to the cached data when it ends, and what each processor does.
 
-Ratings follow [AGENTS.md](../../../AGENTS.md). **established** here means read in the public IRIX 6.5.7 tree (the IP27 CPU PROM) and written in
+Labels follow [AGENTS.md](../../../AGENTS.md). **established** here means read in the public IRIX 6.5.7 tree (the IP27 CPU PROM) and written in
 our own words. The shipped PROM 6.156 binary used by [prom-multiprocessor-start.md](prom-multiprocessor-start.md) and
 [prom-node-numbering.md](prom-node-numbering.md) was not re-read for this page. Where those pages record a fact this page repeats
 (poll count 200,000 for the pair check, the 32 KiB window at physical `0x100000`), they agree. Everything else here is
@@ -123,13 +123,13 @@ Yes. The phase is not one-shot. The Dex set-up rebuilds the cache lines, sets bi
 - every entry into POD mode in Dex form, including the restart-to-POD and flash-LED vectors, a panic taken while in the PROM, and an NMI
   whose exception address is in the PROM (that handler skips its cache flush when bit 1 is already set).
 
-Cached POD and uncached POD (`run_cached`, `run_uncached`) clear bits 1 and 18 instead. A kernel-context exception drops to an uncached POD mode and does not set bit 1; a normal firmware call made by the running OS does not run the entry sequence, so it does not set the bit again either. The restart-master vector's register initialisation zeroes the status word before bit 1 is set, so a reboot or return to the monitor always shows a clear-to-set transition. The panic-to-POD path (the exception taken while the faulting instruction is inside the PROM) enters the cache-as-RAM POD mode without that zeroing step, so it sets bit 1 onto whatever was there and shows no edge if the bit was already set; it is a halting debugger state the OS does not return from (software expectation: IRIX 6.5.7 IP27 PROM sources, boot entry, exception vectors and the POD re-entry routine).
+Cached POD and uncached POD (`run_cached`, `run_uncached`) clear bits 1 and 18 instead. A kernel-context exception drops to an uncached POD mode and does not set bit 1; a normal firmware call made by the running OS does not run the entry sequence, so it does not set the bit again either. The restart-master vector's register initialisation zeroes the status word before bit 1 is set, so a reboot or return to the monitor always shows a clear-to-set transition. The panic-to-POD path (the exception taken while the faulting instruction is inside the PROM) enters the cache-as-RAM POD mode without that zeroing step, so it sets bit 1 onto whatever was there and shows no edge if the bit was already set; it is a halting debugger state the OS does not return from (established: IRIX 6.5.7 IP27 PROM sources, boot entry, exception vectors and the POD re-entry routine).
 
 The bit persists in `$f0` until one of these routines changes it, or until the PROM clears it itself before hand-off (next paragraph). A detector that only samples
 the bit as a level cannot tell "still running the original phase" from "re-armed". It needs the edge: a store of zero to the register
 (the re-initialisation) followed by a set of bit 1 with the window being rebuilt. Release: 6.5.7 source (established).
 
-The PROM clears bit 1 itself before handing off, at the later of the boot's two switches to uncached execution, so the bit is clear while the loaded kernel runs and a level test is sound on that path. It stays set past the point where the window stops being the live stack, so the bit gives no tight bound on residency (software expectation: reading of the PROM's exit operands in the IRIX 6.5.7 source; no image address recorded). This supersedes the reading that the bit persists set across the kernel hand-off.
+The PROM clears bit 1 itself before handing off, at the later of the boot's two switches to uncached execution, so the bit is clear while the loaded kernel runs and a level test is sound on that path. It stays set past the point where the window stops being the live stack, so the bit gives no tight bound on residency (established: reading of the PROM's exit operands in the IRIX 6.5.7 source; no image address recorded). This supersedes the reading that the bit persists set across the kernel hand-off.
 
 ### Slaves and parked processors
 

@@ -2,7 +2,7 @@
 
 Real console logs of Challenge and Onyx machines (IP19 R4400, IP21 R8000, IP25 R10000) show the IO4 PROM downloading the CPU's boot PROM and
 printing "Loading and executing R4400 boot prom image". This page answers whether those CPU PROM payloads sit inside the IO4 flash images we
-hold, and how to take them out. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+hold, and how to take them out. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 
 ## Answer
 

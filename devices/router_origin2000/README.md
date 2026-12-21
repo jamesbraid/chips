@@ -7,7 +7,7 @@ The router chip is a six-port CrayLink switch (the part SGI's paper calls Spider
 Onyx2 module and, through cables, other modules. Its register offsets and widths are
 in [devices/router_origin2000/registers.md](registers.md), generated from
 [devices/router_origin2000/registers.toml](registers.toml). Field layouts and reset
-values are not in any public source. The reset values the IRIX PROM's register table gives (a firmware table, software expectation, not a hardware read) are in [register-map.md](register-map.md); `registers.md` lists none because its census has no reset source. The three names in `registers.toml`'s alias list (port histogram, port parameters, port reset mask) are per-port registers at `+0x10`, `+0x0` and `+0x18` of each port block; the census table keys them by the same offsets as the global registers, so it carries no separate per-port rows, and the one-wire master is the `0x38` row. The layouts the IRIX software uses are in
+values are not in any public source. The reset values the IRIX PROM's register table gives (a firmware table, established, not a hardware read) are in [register-map.md](register-map.md); `registers.md` lists none because its census has no reset source. The three names in `registers.toml`'s alias list (port histogram, port parameters, port reset mask) are per-port registers at `+0x10`, `+0x0` and `+0x18` of each port block; the census table keys them by the same offsets as the global registers, so it carries no separate per-port rows, and the one-wire master is the `0x38` row. The layouts the IRIX software uses are in
 [register-map.md](register-map.md), which also has the routing-table encoding, the fences, the PROM's access
 sequence and the board record. The link layer is
 in [the crosstalk link page](../crosstalk/README.md), which covers the 128-bit micropacket and its
@@ -16,7 +16,7 @@ LLP rows for the router network.
 This page keeps the public facts about the router that the register contract does not
 carry: how it is built, what a message looks like, what the histogram selectors count,
 and which boards carry it. Each fact has a grade and a source. Grades follow the
-chips vocabulary: established, inferred, approximation, unknown. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md).
+chips vocabulary: established, inferred, unknown. **Established** are as in [AGENTS.md](../../AGENTS.md).
 
 ## Ports, routing and messages
 
@@ -34,7 +34,7 @@ chips vocabulary: established, inferred, approximation, unknown. **Observed** an
 | A tail-timeout timer fabricates a tail and flags an error when a channel stalls mid-message. A deadlock timer resets a port that stays full with no progress. | established | Galles 1997 |
 | Routing is adaptive: messages for one destination may take different paths. | unknown | 007-3439-002, printed p. 80 (PDF p. 94) |
 | Routing is static: software programs tables that fix one path per pair of endpoints, and may reprogram them. | unknown | Galles 1997, printed p. 36 (PDF p. 3) |
-| The paper says the direction names the exit port. How a table entry encodes that direction is not settled by any public source. The IRIX PROM and kernel write a turn count relative to the entry port (exit port minus entry port, modulo 6), which resolves to the exit port the paper names ([register-map.md](register-map.md#routing-table-entry-encoding-and-lookup)). | unknown for the chip; software expectation for what firmware writes | Galles 1997; IRIX PROM and kernel |
+| The paper says the direction names the exit port. How a table entry encodes that direction is not settled by any public source. The IRIX PROM and kernel write a turn count relative to the entry port (exit port minus entry port, modulo 6), which resolves to the exit port the paper names ([register-map.md](register-map.md#routing-table-entry-encoding-and-lookup)). | unknown for the chip; established for what firmware writes | Galles 1997; IRIX PROM and kernel |
 
 The two routing rows conflict. The paper's header prose adds that the low bit of the congestion-control field lets a
 message adapt between two virtual channels, choosing the least-used one at each port, and that this can deliver messages

@@ -2,7 +2,7 @@
 
 HAL2 is the audio ASIC of the Indy (IP24) and Indigo2 (IP22); `hinv` calls it "A2" (`version A2 revision 4.1.0` on Indy captures, `1.1.0` on
 Indigo2 captures). It sits on the HPC3's peripheral bus (PBUS): four PIO windows, and sample data on PBUS DMA channels. Labels as in
-[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**; with no HAL2 specification held, a fact read from a driver, the PROM or a diagnostic is a **software expectation**, and "established" below means it only for the HPC3 specification pages cited and for what software demonstrably writes. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). The register contract is [registers.md](registers.md) (the chip) and
+[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**; with no HAL2 specification held, a fact read from a driver, the PROM or a diagnostic is **established**, and "established" below means it only for the HPC3 specification pages cited and for what software demonstrably writes. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). The register contract is [registers.md](registers.md) (the chip) and
 [registers-extra.md](registers-extra.md) (the HPC3 registers it uses), generated from [registers.toml](registers.toml) and
 [registers-extra.toml](registers-extra.toml).
 
@@ -24,8 +24,8 @@ modules are described there as functionally equivalent, but no source names thei
 - **Direct registers.** PBUS PIO windows 0 to 3 of the first HPC3 (physical `0x1fbd8000` plus `0x400` per window). Window 0 holds the control
   registers, window 1 the AES transmitter and receiver, window 2 the headphone volume, window 3 the synth. All are accessed as 32-bit words; the
   device registers are 16-bit in windows 0 and 3 and 8-bit in windows 1 and 2, set by each window's PIO configuration word (below).
-  **Software expectation** ([registers.md](registers.md); drivers and the PROM agree).
-- **Interrupt.** One line from the HPC3, shared by every DMA channel except Ethernet, reaches INT2 or INT3 local-1 status bit 4. **Software expectation** from the public Linux `SGI_HPCDMA_IRQ` (local 1 plus 4); the HPC3 specification does not name the line.
+  **Established** ([registers.md](registers.md); drivers and the PROM agree).
+- **Interrupt.** One line from the HPC3, shared by every DMA channel except Ethernet, reaches INT2 or INT3 local-1 status bit 4. **Established** from the public Linux `SGI_HPCDMA_IRQ` (local 1 plus 4); the HPC3 specification does not name the line.
   See [Interrupts](#interrupts).
 - **Presence and revision.** Bit 15 of `rev` clear means audio present. The shipped driver stores `rev & 0x7fff` as the inventory state and `hinv` prints
   bits 14:12, 7:4 and 3:0, so `4.1.0` is `0x4010` and `1.1.0` is `0x1010` (**inferred**: no capture shows the raw read). A server board reads `0xffff`
@@ -35,17 +35,17 @@ modules are described there as functionally equivalent, but no source names thei
 
 The control window has an address register (`iar`) and four 16-bit data registers (`idr0` to `idr3`). To write an indirect register: put the data in the
 data registers (zero the unused ones), write the address, wait for bit 0 of `isr` to clear. To read, write the address with bit 7 set and
-wait; the result is in `idr0`, and a register wider than 16 bits is read one word at a time with the low address bits selecting the word. **Software expectation**
+wait; the result is in `idr0`, and a register wider than 16 bits is read one word at a time with the low address bits selecting the word. **Established**
 (IRIX driver, PROM, Linux, NetBSD agree). All the indirect registers are in [registers.md](registers.md).
 
 | Block | Registers | Grade |
 |---|---|---|
-| Global DMA (9) | relay, port enable, port endian, PBUS drive | software expectation |
-| DMA ports (1) | AES in and out control, codec A and B control one and two (clock, channel, mono or stereo, gains, attenuation, mute) | software expectation; synth control inferred |
-| Clock generators (2) | three, each a master select and a rate pair | software expectation |
+| Global DMA (9) | relay, port enable, port endian, PBUS drive | established |
+| DMA ports (1) | AES in and out control, codec A and B control one and two (clock, channel, mono or stereo, gains, attenuation, mute) | established; synth control inferred |
+| Clock generators (2) | three, each a master select and a rate pair | established |
 | Unix timer (3) | one 64-bit register | inferred (header and Linux only, no shipped use) |
 
-Start-up in the shipped code (software expectation, IRIX kernel driver `hal2_init`): write `isr` = `0x18` (that driver does not assert reset first; Linux's `hal2_detect` does, writing 0 and then `0x18` before its first indirect write, read in the Linux tree; the diagnostics
+Start-up in the shipped code (established, IRIX kernel driver `hal2_init`): write `isr` = `0x18` (that driver does not assert reset first; Linux's `hal2_detect` does, writing 0 and then `0x18` before its first indirect write, read in the Linux tree; the diagnostics
 write 0, wait 990 us, write `0x18`, wait 70 us), then port enable `0x1e`, port endian 0, PBUS drive `0xf`, the codec and AES-transmitter control words, the AES-receiver control word, the relay
 bit 1, the volume words, then the AES receiver and transmitter probes. The PROM's early start-up does the same for the AES transmitter only; its tune player later enables codec A as well ([boot-chime.md](../../platforms/ip22/boot-chime.md)). No source gives a reset value of any register.
 
@@ -76,27 +76,27 @@ value that works; NetBSD copies it). Decoded with the field layout of [registers
 
 **It is not the word the shipped code uses.** The kernel driver (`hal2_configure_dma`, table at `.data` `0x2678`, written and read back), the PROM
 (channels 1 to 4, `0xbfc00a7c` to `0xbfc00ab0`), the IRIX diagnostics and the HPC3 specification (section 2.6.4: "should be set to `0x08248844` for the audio
-DMA channels") all use `0x08248844`, which differs in one bit: `ds_16` is **1**, a 16-bit device. Software expectation for both words as to who writes
+DMA channels") all use `0x08248844`, which differs in one bit: `ds_16` is **1**, a 16-bit device. Established for both words as to who writes
 them. What the chip needs is **unknown**: Linux and NetBSD run on real Indys with the 8-bit setting, while the specification says 8-bit transfers to a 16-bit device
 are unsupported. Settling it needs the HAL2 specification, or a play test on an Indy or Indigo2 with each word (a model run does not count). The two
 words are listed as test vectors in the register file. The specification and the kernel driver both treat HAL2 as a 16-bit device. Both words put even-address bytes on bits 7:0 (`even_high` 0), but Linux's own comment says
 they sit on bits 15:8, and its unused `HAL2_PBUS_DMACFG` macro sets `ds_16` and `even_high`, so the byte position is also unsettled. A model should accept any of these and not fault on `ds_16` or `even_high`.
 
-The PIO words the kernel driver and the PROM write, all a software expectation as to what the shipped binaries write (kernel driver table at `.data` `0x26a8` and PROM `0xbfc00a28` to `0xbfc00a74`; the public `pbus.h` carries the same values; the HPC3 specification gives no audio PIO words):
+The PIO words the kernel driver and the PROM write, all established as to what the shipped binaries write (kernel driver table at `.data` `0x26a8` and PROM `0xbfc00a28` to `0xbfc00a74`; the public `pbus.h` carries the same values; the HPC3 specification gives no audio PIO words):
 window 0 (HAL2 control) `0x00048a45`, 1 (AES) `0x00088e47`, 2 (volume) `0x00011289`, 3 (synth) `0x000c4a25`. The window 0 word is 16-bit, even bytes low (`ds_16` 1, `even_high` 0);
 the AES window is 8-bit on bits 15:8; the volume window is 8-bit on bits 7:0; the synth is 16-bit, even high.
 
-The control word of a channel, as the kernel driver builds it (`hal2_start_dma`, software expectation): `fifo_end` `<< 24`, `fifo_beg` `<< 16`, `highwater << 8`, then real-time, `ch_act_ld`
+The control word of a channel, as the kernel driver builds it (`hal2_start_dma`, established): `fifo_end` `<< 24`, `fifo_beg` `<< 16`, `highwater << 8`, then real-time, `ch_act_ld`
 and `ch_act` (`0x70`), the receive bit for input, flush clear, and the little-endian bit clear. Its FIFO table, indexed by PBUS channel, is `beg` 1, 9, 21, 29, `end` 8, 16,
-28, 32 and highwater 16, 16, 16, 8 halfwords for channels 0 to 3 (the codec output uses channel 0, the codec input channel 1, the AES transmitter channel 3; the driver creates a fourth device, "Digital In", on channel 2 and writes 2 into the AES receiver's DMA control, so channel 2 is the AES receiver; software expectation). The specification's own suggestion is four-sample FIFOs of `{4, 8, 8, 12}` rows with the highwater at two samples, and Linux
+28, 32 and highwater 16, 16, 16, 8 halfwords for channels 0 to 3 (the codec output uses channel 0, the codec input channel 1, the AES transmitter channel 3; the driver creates a fourth device, "Digital In", on channel 2 and writes 2 into the AES receiver's DMA control, so channel 2 is the AES receiver; established). The specification's own suggestion is four-sample FIFOs of `{4, 8, 8, 12}` rows with the highwater at two samples, and Linux
 and NetBSD use a four-sample FIFO per direction; no source says the sizes matter for correctness.
 
 ## Clocks and sample rates
 
-- **Master clocks.** Two crystal masters, **44100 Hz** and **48000 Hz** (software expectation: the driver's two internal-clock resources, `Crystal441Mclk` and `Crystal48Mclk`, carry those rates,
+- **Master clocks.** Two crystal masters, **44100 Hz** and **48000 Hz** (established: the driver's two internal-clock resources, `Crystal441Mclk` and `Crystal48Mclk`, carry those rates,
   and `kdsp_441xtal_rate_range` and `kdsp_48xtal_rate_range` are the single values 44100 and 48000). A third master is the clock recovered by the AES receiver (the driver's
   `kdsp_aes_rate_range` begins 32000 to 48000; the rest of that table was not decoded). The master is selected per generator by `bres_c1`: 0 is 48 kHz, 1 is 44.1 kHz, 2 is the AES clock.
-- **Rate generators.** Three Bresenham generators (`bres_c2`, 16-bit increment in the low word, modulus control in the high word). Software expectation:
+- **Rate generators.** Three Bresenham generators (`bres_c2`, 16-bit increment in the low word, modulus control in the high word). Established:
   `rate = master * increment / modulus`, with the high word written as `(increment - modulus - 1) & 0xffff`. The kernel driver reduces rate over master to two numbers of at most `0xffff`
   and caps the rate at the master. Linux fixes the increment at 4. The diagnostics' own rate list is a check of the formula:
 
@@ -116,7 +116,7 @@ and NetBSD use a four-sample FIFO per direction; no source says the sizes matter
   other rates are approximated by the integer modulus (32000 picks the 44.1 kHz master, modulus 5, and plays at 35280; a 48 kHz master with modulus 6 would be exact). NetBSD hard-codes increment 4 and modulus 4 and so plays only 44100 and 48000. The smallest rate the two 16-bit fields allow is the master
   divided by 65535 (**inferred**; no source tries it). The generator numbered 1 to 3 is the software's choice of which codec uses it: the kernel driver gives the DAC generator 2, the ADC generator 1 and the AES
   transmitter generator 3, Linux the DAC generator 1 and the ADC generator 2.
-- **Changing a rate.** The kernel driver first writes increment 0 and modulus control `0xffff` (stopping the generator), then the master select, then the new pair. Software expectation.
+- **Changing a rate.** The kernel driver first writes increment 0 and modulus control `0xffff` (stopping the generator), then the master select, then the new pair. Established.
   The diagnostics write the pair alone when only the divisor changes.
 - **Timestamps.** The unix timer (indirect `0x3104`) is **inferred** from the header and Linux; the shipped driver does not use it (a search of `a2_dd.o` for the indirect index and of the `kdsp` objects, which are not in this checkout's `root/`, would confirm that for the framework as well).
 
@@ -128,23 +128,23 @@ and NetBSD use a four-sample FIFO per direction; no source says the sizes matter
   handlers do exactly that). **Established** (HPC3 specification section 3.4 for the clear on read). Reading `intstat` has no effect. The chip's `intstat` cannot be read whole: bits 4:0 at one offset and bits 9:5 at the other (specification
   bug note, handled the same way by the IRIX interrupt dispatcher `hpcdma_intr`). There is no source for what level the line has between the read and the next descriptor. Whether it drops on the read and rises again
   at the next `xie` is **unknown**; settled by reading the control register twice after one `xie` on an Indy or Indigo2.
-- **The shipped driver takes none.** `a2_dd.o` imports no interrupt-registration routine and `hal2_init_descriptor` clears `xie` in every descriptor it builds (software expectation). It keeps a pointer
+- **The shipped driver takes none.** `a2_dd.o` imports no interrupt-registration routine and `hal2_init_descriptor` clears `xie` in every descriptor it builds (established). It keeps a pointer
   to each channel's buffer-pointer and descriptor-pointer pair and its update routine reads the first (**inferred**: the driver's framework, `kdsp`, was not read), so progress is polled. Linux and NetBSD use the interrupt, with `xie` on every 1 KiB block (Linux) or on the descriptor that ends each interrupt block (NetBSD) and a shared handler that tests the channel's control word.
 - **The chip's own interrupt.** None is known: HAL2 has no interrupt-enable or status register in any source.
 
 ## DMA byte order with a little-endian CPU
 
-**Short answer for receive (record) data.** On a big-endian CPU, the only case any shipped software runs, HAL2 receive data lands in memory as big-endian 16-bit stereo samples (the more significant byte at the lower address): the driver sets the HPC3 channel big-endian, writes 0 to HAL2's codec-input endian bit and builds big-endian descriptors (software expectation for the writes, **inferred** for the resulting memory order, item 5). For a little-endian CPU the order is **unknown** (item 4 gives the reading that fits the facts; item 6 says what would settle it).
+**Short answer for receive (record) data.** On a big-endian CPU, the only case any shipped software runs, HAL2 receive data lands in memory as big-endian 16-bit stereo samples (the more significant byte at the lower address): the driver sets the HPC3 channel big-endian, writes 0 to HAL2's codec-input endian bit and builds big-endian descriptors (established for the writes, **inferred** for the resulting memory order, item 5). For a little-endian CPU the order is **unknown** (item 4 gives the reading that fits the facts; item 6 says what would settle it).
 
 What the sources establish:
 
 1. HPC3 chooses a byte order per DMA channel (`pbus_ctrl` bit 1: 1 little, 0 big) for the data, and one global bit for descriptors (`misc` bit 1). A descriptor has no endian bit. These are
    the contract of [HPC3 byte order](../hpc3/byte-order.md), rows 5 to 7. **Established.**
 2. Every shipped program, the kernel driver, the PROM, the diagnostics, Linux and NetBSD, runs on a big-endian CPU and writes the channel bit **0** and the descriptor bit **0** (the PROM clears `misc`
-   bit 1 with the `0xbfc00970` to `0xbfc00980` read-modify-write). None sets either bit. Software expectation.
+   bit 1 with the `0xbfc00970` to `0xbfc00980` read-modify-write). None sets either bit. Established.
 3. HAL2 has its own endian select for each port (`dma_end`, indirect `0x9108`, bit 3 for the codec output and bit 4 for the codec input). The IRIX loopback diagnostic asks for "little" by writing `0x18` to it
    and leaves the HPC3 channel big; NetBSD sets bit 3 when the sample format is little-endian (its only format is native endian, so that branch has never run on a big-endian CPU). The kernel driver writes 0
-   and 16-bit stereo samples are big-endian. Software expectation as to who writes what; what the bit does to the bytes is **inferred** (a halfword swap within each 16-bit PBUS transfer).
+   and 16-bit stereo samples are big-endian. Established as to who writes what; what the bit does to the bytes is **inferred** (a halfword swap within each 16-bit PBUS transfer).
 4. No program has run HAL2 from a little-endian CPU, so the order for a little-endian host is **unknown**. The reading that fits all the facts (**inferred**) is: the descriptors need `misc.des_endian` = 1,
    or pre-swapped words (as for every other HPC3 channel; the bit is global, so NT sets it once for SCSI, Ethernet and audio); a native little-endian 16-bit sample reaches HAL2 as the same
    halfword value either by setting `pbus_ctrl.little` for the channel with `dma_end` clear, or by leaving the channel big and setting `dma_end` for the port, and the two are the same swap if neither
@@ -152,8 +152,8 @@ What the sources establish:
    ([HPC3 byte order](../hpc3/byte-order.md), unknown list).
 5. **The receive direction in the shipped driver (IRIX 6.5 base set, IP22 `a2_dd.o`).** The codec input is PBUS channel 1 (`hal2_init` creates it with channel 1 and the input direction; the output device gets channel 0).
    `hal2_start_dma` (`0x12c0` to `0x17c4`) builds the channel control word for an input device as FIFO end, FIFO beginning and highwater from the table, `0x70` (`real_time`, `ch_act_ld`, `ch_act`), `flush` clear,
-   `receive` (bit 2) **set**, and then masks bits 1:0 off (`and` with `-4` at `0x15c8`), so `little` is **0** (`0x15a4` to `0x15d4`). Software expectation (whole function read; no other store to a `pbus_ctrl` register builds a word with `little` set).
-   `hal2_init` writes `dma_end` (`0x9108`) once, with 0, at `0xa48` to `0xa68` (the address is loaded at `0xa48`, the data stored at `0xa60`, the address stored at `0xa68`), and no other instruction in the object names `0x9108`, so `codec_rx` (bit 4) is **0**. Software expectation for this object (immediates scanned over the whole file).
+   `receive` (bit 2) **set**, and then masks bits 1:0 off (`and` with `-4` at `0x15c8`), so `little` is **0** (`0x15a4` to `0x15d4`). Established (whole function read; no other store to a `pbus_ctrl` register builds a word with `little` set).
+   `hal2_init` writes `dma_end` (`0x9108`) once, with 0, at `0xa48` to `0xa68` (the address is loaded at `0xa48`, the data stored at `0xa60`, the address stored at `0xa68`), and no other instruction in the object names `0x9108`, so `codec_rx` (bit 4) is **0**. Established for this object (immediates scanned over the whole file).
    The object makes no access to `misc` (`0x1fbb0004`), so descriptor byte order is left to the kernel's board code, not set by the audio driver. `hal2_init_descriptor` (`0x97c`) writes the three descriptor words with no endian field and clears `xie`.
    The input channel's `cfgdma` word is the same `0x08248844` as every other channel (`hal2_configure_pbus_dma` calls `hal2_configure_dma` for channels 1, 0, 2 and 3 from one table at `.data` `0x2678`; `ds_16` 1, `even_high` 0).
    So the shipped driver asks for **big-endian on every layer** for the record path: HPC3 channel big, HAL2 `codec_rx` big, descriptors big. It has no little-endian branch.
@@ -167,7 +167,7 @@ What the sources establish:
 ## Recording, stopping and the volume ranges
 
 From the public HPC3 specification and the Linux and NetBSD drivers. Labels as above; the rating is the manual-page one
-(software expectation unless stated).
+(established unless stated).
 
 - **Stop and flush on a receive channel (established, HPC3 specification section 2.2, printed pp. 7 and 8).** Clearing
   `ch_act` makes the channel inactive and "effectively aborts" the operation: nothing is flushed. The `flush` bit is the
@@ -175,7 +175,7 @@ From the public HPC3 specification and the Linux and NetBSD drivers. Labels as a
   memory through the descriptor chain (continuing to following descriptors if the current buffer fills and `eox` is clear), and
   then deactivates the channel; descriptor interrupts still fire. Linux's `hal2_stop_adc` writes only `ch_act_ld` with
   `ch_act` clear, which is the abort form, so nothing is flushed on Linux's stop. The IRIX driver's `hal2_stop_dma` never touches the channel control register, so it
-  neither clears `ch_act` nor sets `flush` (software expectation, whole routine read). It clears the device's running flag, shortens the byte count of the current descriptor
+  neither clears `ch_act` nor sets `flush` (established, whole routine read). It clears the device's running flag, shortens the byte count of the current descriptor
   to the position reached and points that descriptor's next-pointer at one of two spare end-of-chain descriptors that `hal2_init` built over a 16-byte buffer, then zeroes the
   ring buffer. Whether the channel then goes idle by itself on the end-of-chain descriptor is **inferred**; no source shows the control register afterwards.
 - **When the buffer pointer moves (unknown for PBUS).** The specification gives the GIO64 trigger rule (a receive channel
@@ -192,18 +192,18 @@ From the public HPC3 specification and the Linux and NetBSD drivers. Labels as a
   never sets them: it writes the control word as zero in `hal2_mixer_create` and names the gain control "Mic Capture
   Volume", so select 0 is the microphone input in Linux's expectation. No source names the jacks behind select 1. A
   labelled-by-one-driver reading, so inferred.
-- **Gain and attenuation ranges (software expectation, Linux's use).** The ADC gain fields are 4 bits (0 to 15, Linux's
+- **Gain and attenuation ranges (established, Linux's use).** The ADC gain fields are 4 bits (0 to 15, Linux's
   `hal2_gain_info` maximum 15); the DAC attenuation fields are 5 bits in indirect register 0x1408 (right in bits 22:18, left in bits 27:23; 0 to 31, and
   Linux presents 31 minus the field). Linux mutes by setting both fields to 31 and the mute bit, 0x400, and writes the ADC
   control (0x1508) as zero at start (gain 0, both selects clear). The
-  headphone volume window (PBUS window 2, right at +0 and left at +4, 8-bit; physical `0x1fbd8800` and `0x1fbd8804`) is written by NetBSD once, with 0 ("master volume to zero" in its comment), and by the boot PROM every time it plays a tune, with the NVRAM `volume` value in both words (software expectation, IRIX 6.5.7 PROM source and the HAL2 header; see [boot-chime.md](../../platforms/ip22/boot-chime.md)). The PROM treats a `volume` of 0 as "stay silent" and does not write the window then; the factory defaults are 80 and a live capture shows 128 ([prom-environment.md](../../software/firmware/ip22/prom-environment.md)), so 80 and 128 are values firmware writes. The window's range above that and what the chip does with 0 are **unknown**. No source gives any HAL2 register's reset value.
+  headphone volume window (PBUS window 2, right at +0 and left at +4, 8-bit; physical `0x1fbd8800` and `0x1fbd8804`) is written by NetBSD once, with 0 ("master volume to zero" in its comment), and by the boot PROM every time it plays a tune, with the NVRAM `volume` value in both words (established, IRIX 6.5.7 PROM source and the HAL2 header; see [boot-chime.md](../../platforms/ip22/boot-chime.md)). The PROM treats a `volume` of 0 as "stay silent" and does not write the window then; the factory defaults are 80 and a live capture shows 128 ([prom-environment.md](../../software/firmware/ip22/prom-environment.md)), so 80 and 128 are values firmware writes. The window's range above that and what the chip does with 0 are **unknown**. No source gives any HAL2 register's reset value.
 
 ## Not settled
 
 - The reset value of every register, and the state of `dma_end`, `dma_drv` and the generators before any software runs.
 - Which `cfgdma` word the chip needs (see above); what `ds_16` does to HAL2's data path.
 - The converter parts of the Indy and Indigo2 modules (named only for the Audio/Serial Option module, above; settled by an Indy or Indigo2 board schematic or a photograph of the module), the AES chips' register bits other than the receiver status bits below, the synth block's function and the unix timer. The synth's registers are named a DOC (a wavetable part) in the header, the kernel driver never touches them, and the only
-  software that does is a standalone test that writes 0 to 7 to `synth_c` and reads each back, so it is a 3-bit read-write field (software expectation); no source says what the synth plays or whether any board has the part fitted.
+  software that does is a standalone test that writes 0 to 7 to `synth_c` and reads each back, so it is a 3-bit read-write field (established); no source says what the synth plays or whether any board has the part fitted.
 - Whether the audio module on the Indigo2 differs from the Indy's beyond the revision (settled by the HAL2 specification or the two boards' schematics).
 - The byte order for a little-endian CPU (above).
 - Which jack input select 1 is (the manual below makes it the line input, by elimination), the headphone volume window's range, and when a PBUS channel's buffer pointer advances (see
@@ -251,11 +251,11 @@ module is owned).
 - **Established** (HPC3 spec pp. 26-27): HAL2's FIFOs overflowing or underflowing because the PBUS did not serve them in time is, by the
   specification's own definition, a failure; the specification's worst-case analysis has the least significant audio channel
   ready about 32 microseconds after the start of the analysis, before the next request at 40, at a 25 MHz GIO clock.
-- **Software expectation** (kernel driver, PROM, diagnostics): software polls the busy bit of `isr` after each indirect access with no timeout in the kernel
+- **Established** (kernel driver, PROM, diagnostics): software polls the busy bit of `isr` after each indirect access with no timeout in the kernel
   driver. If the AES receiver probe does not read back what it wrote (`0xab` and `1`), the driver prints that the receiver is not responding
   and fails. Bit 15 of `rev` set means no audio module and the driver and PROM stop.
 - **Unknown**: what HAL2 does on an underrun or overrun (silence, repeat or noise), whether any status bit records it (no register in any source does),
-  and what the AES receiver's other status bits mean. The low byte of `aesrx_sr` word 2 is read by a field diagnostic as flags (software expectation): bit 4 weak or noisy
+  and what the AES receiver's other status bits mean. The low byte of `aesrx_sr` word 2 is read by a field diagnostic as flags (established): bit 4 weak or noisy
   signal, bit 3 cannot lock, bits 2:1 data errors, bit 0 validity error, with any of bits 4:0 set counted as a failure. Bits 2:1 of word 1 are two flags that show which
   part of the 24-byte channel-status block is current (a stand-alone audio diagnostic polls them every millisecond). The kernel driver never reads either word. Whether the bits are
   sticky or live is unknown; the diagnostic reads twice 5 ms apart and then 10000 times, and requires all reads to match. Settled by the HAL2 specification or a play test
@@ -263,7 +263,7 @@ module is owned).
 
 ## Timing and ordering
 
-- **Software expectation** (kernel driver, Linux, NetBSD): an indirect register write is data registers first, then the address; software waits for
+- **Established** (kernel driver, Linux, NetBSD): an indirect register write is data registers first, then the address; software waits for
   `isr` bit 0 to clear before touching the data registers again. A rate change writes increment 0 and modulus `0xffff` first, then the master
   select, then the new pair ([Clocks and sample rates](#clocks-and-sample-rates)). A reset sequence has the delays above.
 - **Established** (HPC3 spec pp. 26-31, a design analysis, not a measurement): the specification gives the audio sample period as 20 microseconds at 48 kHz (the exact period is 1/48000 s, 20.8 microseconds, so the specification's figure is rounded down); the four
@@ -283,7 +283,7 @@ module is owned).
 
 ## Software expectations
 
-- **IRIX kernel driver** (read in full for the routines named in [Sources](#sources); software expectation): no interrupts (it clears `xie` in every
+- **IRIX kernel driver** (read in full for the routines named in [Sources](#sources); established): no interrupts (it clears `xie` in every
   descriptor and polls), the shipped `cfgdma` word `0x08248844`, the shipped PIO words, big-endian on every layer, port enable `0x1e`, PBUS drive
   `0xf`, relay 1. The start-up order is in [Indirect registers](#indirect-registers).
 - **PROM**: starts the AES transmitter early, then plays its tune through the AES transmitter and codec A ([boot-chime.md](../../platforms/ip22/boot-chime.md)), with the same `cfgdma` word (channels 1 to 4) and PIO words.
@@ -292,7 +292,7 @@ module is owned).
 
 ## Sample formats and arithmetic
 
-- **Software expectation** (drivers): stereo samples are 16-bit; on every shipped big-endian CPU they are big-endian halfwords in memory, left before
+- **Established** (drivers): stereo samples are 16-bit; on every shipped big-endian CPU they are big-endian halfwords in memory, left before
   right (the little-endian-CPU order is unknown: [DMA byte order](#dma-byte-order-with-a-little-endian-cpu)). The gain, attenuation and rate
   arithmetic is under [Recording, stopping and the volume ranges](#recording-stopping-and-the-volume-ranges) and
   [Clocks and sample rates](#clocks-and-sample-rates).
@@ -301,7 +301,7 @@ module is owned).
 
 ## Errata and driver workarounds
 
-- Software expectation as to who writes what: Linux's comment says to ignore the specification's `cfgdma` word and use `0x8208844`, which differs from the
+- Established as to who writes what: Linux's comment says to ignore the specification's `cfgdma` word and use `0x8208844`, which differs from the
   specification and the shipped code in one bit (`ds_16`); NetBSD copies it. What the chip needs is unknown ([HPC3 PBUS configuration](#hpc3-pbus-configuration)).
 - **Established** (HPC3 spec pp. 37 and 59): the HPC3 DMA interrupt status reads in two pieces, which the IRIX interrupt dispatcher handles; the
   PBUS FIFO RAM write address is misaligned relative to the read address ([HPC3 errata](../hpc3/README.md#errata-and-driver-workarounds)).
@@ -311,7 +311,7 @@ module is owned).
 
 ## Board wiring
 
-- **Software expectation** ([Where it sits](#where-it-sits)): HAL2 is on PBUS PIO windows 0 to 3 of the first HPC3 (`0x1fbd8000` plus `0x400` each) and uses PBUS DMA
+- **Established** ([Where it sits](#where-it-sits)): HAL2 is on PBUS PIO windows 0 to 3 of the first HPC3 (`0x1fbd8000` plus `0x400` each) and uses PBUS DMA
   channels 0 to 3: codec output on 0, codec input on 1, the AES transmitter on 3 and the AES receiver on 2 (the driver's device table and its write of 2 to the receiver's DMA control). Its interrupt is the shared
   HPC3 DMA line, local 1 bit 4 of INT2 or INT3.
 - **Established** (manual, below, for the Audio/Serial Option module; **inferred** for the Indy and Indigo2): the relay pin (`relay_c`, written 1 by

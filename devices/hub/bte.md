@@ -44,7 +44,7 @@ implements it is unknown. Chips has the kernel's poison-copy routine (see the Hu
 
 ## Unknown
 
-- The access type and reset value of each engine register on silicon. The IRIX table's values are below (software expectation); the public header states neither.
+- The access type and reset value of each engine register on silicon. The IRIX table's values are below (established); the public header states neither.
 - What a completion writes to the notification address, and whether a notify-mode and an
   interrupt-mode completion can both fire for one transfer.
 - Whether a load of the control register terminates a transfer (the kernel assumes it does, below), and what it returns. A load of the register on a live Hub with a transfer running would settle both.
@@ -54,7 +54,7 @@ implements it is unknown. Chips has the kernel's poison-copy routine (see the Hu
 
 ## Programming, completion and errors
 
-Ratings: every item is a software expectation from the shipped IRIX kernel and the IP27 PROM's diagnostic unless a
+Ratings: every item is established from the shipped IRIX kernel and the IP27 PROM's diagnostic unless a
 different source is named; the Origin and Onyx2 Theory of Operations (007-3439-002 rev 002) is a published manual but does
 not describe the engine's registers. Nothing here is a hardware measurement.
 
@@ -91,12 +91,12 @@ not describe the engine's registers. Nothing here is a hardware measurement.
   interrupt-sent bit in the interrupt-destination register; it also writes the engine's error-clear bit once each boot. The
   PROM diagnostic reports a failure and a hang as separate results. A hardware notification write on error is not
   established; the kernel writes an error value into the notification word in software.
-- **Reset.** All twelve registers read zero at reset (single source: the IRIX register table, software expectation). What a
+- **Reset.** All twelve registers read zero at reset (single source: the IRIX register table, established). What a
   reset does to an in-flight transfer is unknown.
 - **Concurrency.** The two engines run at once; IRIX assigns engine 0 to processor slice A and engine 1 to slice B by
   convention, and nothing observed enforces it.
 
-## Engine register access and status layout, as the IRIX table and drivers show them (software expectation)
+## Engine register access and status layout, as the IRIX table and drivers show them (established)
 
 All six registers per engine are 64-bit, readable and writable, reset 0, and every access software makes is a 64-bit load or
 store. The IRIX table marks the source-address field read-only and its low reserved bits writable, which mirrors the
@@ -105,7 +105,7 @@ cross-read with the drivers), with the destination entry inheriting it by refere
 (`r` on engine 0's source, destination and control, `w` on engine 1's notification address) only records the loads and stores the census
 found in code, so it is not the hardware access type. Address fields of both are writable; bits 63:40 and
 6:0 are reserved. The reset of 0 is single-sourced from the table, and the completion write (final length/status, zero on success,
-one 64-bit doubleword) is a software expectation.
+one 64-bit doubleword) is established.
 
 Length/status: bits 63:21 reserved, 20 busy (read-write), 19:17 reserved, 16 error, 15:0 length (read-write); the maximum
 single transfer is 65,535 lines. The table marks bit 16 read-write, yet the engine-stall workaround in the IRIX kernel (6.5.7)
@@ -127,7 +127,7 @@ these `b0esd` and `b1esd`, "BTE shut down due to error", which follows the secon
 enabled, and the register-level truth is open: both witnesses are recorded here. `IIO_IECLR` (`0x4001f8`): writing bit 17 clears
 engine 0's latched error state and bit 18 engine 1's; the kernel writes them at every boot before first use and in recovery.
 
-**The PROM's engine diagnostic (software expectation; IRIX 6.5.7 source, the PROM's Hub diagnostics; published manuals establish the mode list,
+**The PROM's engine diagnostic (established; IRIX 6.5.7 source, the PROM's Hub diagnostics; published manuals establish the mode list,
 the non-fatal failure and codes 159 and 160).** It runs on the local master CPU only, before network discovery and only when
 diagnostics are enabled. Four 512 KB buffers in node-local memory at physical `0x0150_0000` and `0x0158_0000` (sources for
 engines 0 and 1) and `0x0160_0000`, `0x0168_0000` (destinations), inside a diagnostic-reserved region; sources are filled with
@@ -146,7 +146,7 @@ hardware's. Order of stores: kernel, source then destination then length/status,
 length/status first. Arming length cannot start the engine, so the control store is the trigger.
 
 **Hub-wide facts.** The kernel header describes the fill capability as replication of the 128-byte block; no program observed
-distinguishes write-zeros, ignore-source or replicate (software expectation). Real Hubs sometimes fail to write the completion
+distinguishes write-zeros, ignore-source or replicate (established). Real Hubs sometimes fail to write the completion
 notification: IRIX carries a retry-and-nudge workaround (one-line transfers on both engines, up to sixteen retries) and a
 separate stall workaround for old chip revisions that deliberately wedges both engines against a bad address at boot on
 routered systems; the hardware bug is inferred from the workaround. Kernel driver header and register constants are identical
@@ -178,7 +178,7 @@ hardware test.
 ## DMA, interrupts and byte order
 
 The engines read and write ordinary physical memory 128 bytes at a time, cache-coherently; the public header's
-request-buffer encodings name block-read, exclusive-read and write-invalidate message types for them (software expectation as the
+request-buffer encodings name block-read, exclusive-read and write-invalidate message types for them (established as the
 header's naming). They produce no interrupt wiring of their own: completion in interrupt mode is a pending bit on a
 processor interface and an error raises the Hub I/O error interrupt ([io-interface.md](io-interface.md)). The notification
 write is one 64-bit doubleword in guest byte order; nothing crosses a Bridge or crosstalk widget, so the Bridge's

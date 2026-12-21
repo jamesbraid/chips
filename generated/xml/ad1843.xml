@@ -2,7 +2,7 @@
 <!-- generated from devices/ad1843/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8a01ecb4cfa89ba77c7b1740b0f6a7c802cc477487050ee45cc0bbe70fc36cb6 -->
+<!-- input sha256 cb3ca0708e3e5b8243047cbfe1702470feb5a8f7064e37af1e035ecc85159b50 -->
 <genxml unit="ad1843" prefix="AD1843" title="Analog Devices AD1843 stereo codec: the 29 internal registers" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages.">
   <doc>The AD1843 serial-port codec used by the O2 MACE audio interface. Register numbers are the codec's own, not MACE byte offsets, and are reached through the MACE codec command register (devices/mace_audio/registers.toml, codec_control). Each register is 16 bits. Field masks follow the published register table; bits the table does not define are not listed.</doc>
   <space name="codec_reg" unit="reg"/>
@@ -43,7 +43,7 @@
     <value name="alaw" value="3" grade="established"/>
   </enum>
   <struct name="STATUS_ID" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x0" access="r" space="codec_reg" reset="0xc001">
-    <doc>INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; a public OpenBSD capture of one O2 prints revision 1 for its fitted part (observed, that machine only; no register read is held here) (established, register pages 28-50 and summary page 52).</doc>
+    <doc>INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; a public OpenBSD capture of one O2 prints revision 1 for its fitted part (established, that machine only; no register read is held here) (established, register pages 28-50 and summary page 52).</doc>
     <field name="init" start="15" size="1" type="uint" grade="established"/>
     <field name="pdno" start="14" size="1" type="uint" grade="established"/>
     <field name="id" start="0" size="4" type="uint" grade="established"/>

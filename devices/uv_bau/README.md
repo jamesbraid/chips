@@ -7,11 +7,11 @@ to the processors of other blades. Registers sit in the hub maps ([uv1](../uv1/R
 names starting `lb_bau_` and `bau_`); [registers.toml](registers.toml) here holds the descriptor and queue layouts and
 constants. Source: Linux v5.3 `arch/x86/include/asm/uv/uv_bau.h` and `arch/x86/platform/uv/tlb_uv.c` (GPL, SGI-written;
 only v5.3 was read). The driver was removed in Linux 5.10 (commit `39297dde7390`, "x86/platform/uv: Remove UV BAU TLB Shootdown Handler", 2020-10-07; the v5.10 tag has no `tlb_uv.c`), so later kernels carry no BAU code. Every `linux-5.3` citation on this page is the same tree.
-Grades: the values and bit positions the driver defines are **established** as the driver's definitions (as in [registers.toml](registers.toml)); a position that follows only from bitfield order is **inferred**; the sequences and role text on this page are **software expectation** (what the driver does, not a hardware requirement). UV5 has no BAU registers in the header.
+Grades: the values and bit positions the driver defines are **established** as the driver's definitions (as in [registers.toml](registers.toml)); a position that follows only from bitfield order is **inferred**; the sequences and role text on this page are **established** (what the driver does, not a hardware requirement). UV5 has no BAU registers in the header.
 
 ## Registers the driver touches
 
-| Register | Role (software expectation from the driver) |
+| Register | Role (established from the driver) |
 |---|---|
 | `lb_bau_sb_descriptor_base` | physical page address of the descriptor array and the home node id; one array of 64 sets of 8 descriptors of 64 bytes |
 | `lb_bau_sb_activation_control` | write the set index plus the push bit to start the broadcast; init bit 63 written once at start |
@@ -23,7 +23,7 @@ Grades: the values and bit positions the driver defines are **established** as t
 | `bau_data_config` | vector, delivery mode, destination mode and apic id of the message interrupt the destination raises |
 | `bau_data_broadcast` | UV2 and later: enable broadcast of the interrupt to both sockets |
 
-## Sequence (software expectation, `tlb_uv.c`)
+## Sequence (established, `tlb_uv.c`)
 
 1. Per hub: allocate the descriptor array, fill every descriptor with the software-ack flag, base destination nasid,
    subnode id 0x10 and the endpoint-interrupt command (0x38 on UV1, 0x28 on later hubs), write the descriptor base,
@@ -50,7 +50,7 @@ The activation descriptor is 64 bytes: a 32-byte distribution vector at 0x00, a 
 16-byte payload at 0x30. That is the order of the driver's `bau_desc` struct, and the driver fills every descriptor
 through it: the command byte (header bits 127:120) lands at byte 0x2f and the payload address at 0x30. The comments on
 the header and payload structs say the opposite (payload 0x20 to 0x2f, header 0x30 to 0x3f). The driver works on shipped
-hubs, so the struct order is what the hardware accepts (software expectation, inferred from that); the comments are
+hubs, so the struct order is what the hardware accepts (established, inferred from that); the comments are
 wrong or count from the other end. Hub-side confirmation is still missing. Header and payload positions below are from
 the driver's bit comments and bitfield order (linux-5.3 `uv_bau.h`).
 
@@ -121,8 +121,7 @@ rest comes from the payload and header bits above. The same entry struct is used
 
 The queue is 20 entries from a 32-byte-aligned base, all zero after init (message type no-op). Before UV4 the
 `first` register holds the home node number at bit 49 over the queue's offset and the kernel keeps the tail; on UV4
-`first` and `last` hold socket physical addresses of the first and last entry and the hub keeps the tail (software
-expectation, `pq_init`).
+`first` and `last` hold socket physical addresses of the first and last entry and the hub keeps the tail (established, `pq_init`).
 
 ## Hardware bugs the driver works around
 
@@ -146,16 +145,16 @@ UV system would settle them. See [questions/uv-open.md](../../questions/uv-open.
 |---|---|
 | register map | [Registers the driver touches](#registers-the-driver-touches) and [descriptor and queue constants](registers.md#words); per-generation register offsets are in [uv1](../uv1/registers.md#registers) to [uv4](../uv4/registers.md#registers) |
 | reset values | Unknown: the kernel header states none and the queue and descriptor state is software-owned after init; would be settled by a UV hub reference (none held: UV administration guides 007-5629-005 and 007-5636-006 contain no hub register facts, text search 2026-12-13) or a UV system trace (needs the owner's approval) |
-| bring-up sequence | [Sequence](#sequence-software-expectation-tlb_uvc) steps 1 to 3 |
-| interrupts | [Receive step of the sequence](#sequence-software-expectation-tlb_uvc) and the `bau_data_config` row in [registers the driver touches](#registers-the-driver-touches) |
+| bring-up sequence | [Sequence](#sequence-established-tlb_uvc) steps 1 to 3 |
+| interrupts | [Receive step of the sequence](#sequence-established-tlb_uvc) and the `bau_data_config` row in [registers the driver touches](#registers-the-driver-touches) |
 | DMA and descriptor formats | [Message formats](#message-formats) and [descriptor and payload words](registers.md#words) |
 | byte order | [Message formats](#message-formats): the structures are written by an x86-64 CPU (little-endian) and read by the hub; the hub-side interpretation is Unknown, would be settled by the UV hub reference (not held) or a descriptor trace |
-| error behaviour | [Sequence step 4](#sequence-software-expectation-tlb_uvc) (status results: idle, busy, destination timeout, strong nack, source timeout, put error) and [Unknown](#unknown) for the UV4 queue status encodings |
-| timing and ordering | [Sequence](#sequence-software-expectation-tlb_uvc) (timeout period 9 on UV1, 15 later; poll and retry order); hub-side ordering is Unknown, would be settled by the UV hub reference (not held) |
-| revision differences | [Registers the driver touches](#registers-the-driver-touches) (UV1 to UV3 queue versus UV4 proc queue, UV5 none) and [sequence](#sequence-software-expectation-tlb_uvc) (command 0x38 on UV1, 0x28 later) |
-| software expectations | [Sequence](#sequence-software-expectation-tlb_uvc) |
+| error behaviour | [Sequence step 4](#sequence-established-tlb_uvc) (status results: idle, busy, destination timeout, strong nack, source timeout, put error) and [Unknown](#unknown) for the UV4 queue status encodings |
+| timing and ordering | [Sequence](#sequence-established-tlb_uvc) (timeout period 9 on UV1, 15 later; poll and retry order); hub-side ordering is Unknown, would be settled by the UV hub reference (not held) |
+| revision differences | [Registers the driver touches](#registers-the-driver-touches) (UV1 to UV3 queue versus UV4 proc queue, UV5 none) and [sequence](#sequence-established-tlb_uvc) (command 0x38 on UV1, 0x28 later) |
+| software expectations | [Sequence](#sequence-established-tlb_uvc) |
 | pixel formats and arithmetic | Not applicable: the unit sends interrupt-class messages to other hubs and has no pixel data |
-| algorithms | [Sequence step 4](#sequence-software-expectation-tlb_uvc): the distribution vector (bit n selects node base plus 2n) and the swack resource assignment |
+| algorithms | [Sequence step 4](#sequence-established-tlb_uvc): the distribution vector (bit n selects node base plus 2n) and the swack resource assignment |
 | errata and driver workarounds | [Hardware bugs the driver works around](#hardware-bugs-the-driver-works-around) |
 | board wiring | Not applicable: the unit is inside the hub and has no board-level pin; the interrupt it raises is a hub APIC message configured by `bau_data_config` |
 

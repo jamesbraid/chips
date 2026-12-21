@@ -9,4 +9,4 @@ Offsets and widths are established: a load or store in the cited routine reaches
 
 Unit `vice`, macro prefix `VICE`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.

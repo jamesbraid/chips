@@ -1,7 +1,7 @@
 unit = "hpc3_enet"
 prefix = "HPC3_ENET"
 title = "SGI HPC3 Ethernet DMA channels (Indy)"
-doc = "The receive and transmit DMA channels of the HPC3 peripheral controller, which move frames between main memory and the SEEQ Ethernet controller, with the layouts of the descriptor words they read and write. Offsets are from the start of the HPC3 register window; the HPC3 of the Indy sits at physical 1fb80000. Grades say how each item was derived: established means stated by the HPC3 specification (the Source column); an item whose only source is a driver or the shipped IRIX driver is a software expectation and is graded inferred; inferred means a reasoned reading, with the reasoning in devices/hpc3_enet/README.md. Registers the specification does not list are marked as such."
+doc = "The receive and transmit DMA channels of the HPC3 peripheral controller, which move frames between main memory and the SEEQ Ethernet controller, with the layouts of the descriptor words they read and write. Offsets are from the start of the HPC3 register window; the HPC3 of the Indy sits at physical 1fb80000. Grades say how each item was derived: established means stated by the HPC3 specification (the Source column); an item whose only source is a driver or the shipped IRIX driver is established and is graded inferred; inferred means a reasoned reading, with the reasoning in devices/hpc3_enet/README.md. Registers the specification does not list are marked as such."
 from = "HPC3 Chip Specification, revision 1.4, 22 January 1993"
 public_from = ["HPC3 Chip Specification", "Linux", "NetBSD", "OpenBSD", "IRIX"]
 

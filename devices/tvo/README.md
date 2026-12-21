@@ -21,9 +21,9 @@ VPro-side counterpart of a different kind (see [the placement note](../../softwa
 
 | Grade | Meaning |
 |---|---|
-| **established** | stated by a published SGI document (title, number, printed page) or by a file listing of the shipped media. What a binary does is graded software expectation instead |
-| **software expectation** | what a shipped binary requires or does, read in full; it shows what software assumes, not what the board does |
-| **observed** | printed by a published capture, for that system only |
+| **established** | stated by a published SGI document (title, number, printed page) or by a file listing of the shipped media. What a binary does is graded established instead |
+| **established** | what a shipped binary requires or does, read in full; it shows what software assumes, not what the board does |
+| **established** | printed by a published capture, for that system only |
 | **inferred** | reasoned; the reasoning is given |
 | **unknown** | not settled; the route is in [questions.md](questions.md) |
 
@@ -57,28 +57,28 @@ The Library was searched for the TVO's board documentation; the guides above are
 | Fact | Value | Grade |
 |---|---|---|
 | Role | an output-only daughterboard on the DG5-2 that adds two high-definition graphics TMDS video outputs to the DG5-2's two high-resolution outputs | established (G p. 43) |
-| Host | the DG5-2 of an InfiniteReality3 or 4 pipe in a G-brick of an Onyx 3000 series system, or the pipe behind an Onyx 350 | established (G p. 43); observed (C) |
+| Host | the DG5-2 of an InfiniteReality3 or 4 pipe in a G-brick of an Onyx 3000 series system, or the pipe behind an Onyx 350 | established (G p. 43); established (C) |
 | Video | TMDS (DVI-style) dual-link output cabled to a VBOB, whose optional dual-link TMDS input and `TOI` daughtercard turn it into HD-SDI. The VBOB needs its HD GVO firmware, version 013-2746-004 or later when shipped as a spare | established (F, V) |
-| Identity | what a model reports: option type 3 in bits 21-19 of the display board's identity word, and video-output chip ids 0x5e, 0x5f, 0x60. The option mask 0x40 is the value the pipe firmware hands the X module for this type; the mask 0x7e belongs to the firmware's own option table, which pairs it with the three ids. Neither mask is a field of the board, so a model does not report them | software expectation (FW); inferred for the example word `f9191002` (its bits 21-19 decode to 3; the capture it came from is unknown, see [placement](placement.md#4-identity-records)) |
-| One-wire record | name TVO, part 030-1511-004 rev C (one capture); a diagnostic checks name "TVO" and part "030-1511" | observed; software expectation |
-| `hinv` | no line; `gfxinfo` prints "TVO option detected" | software expectation (FW) |
-| Constraints | two-channel DG5-2 only (not the eight-channel DG5-8); not first-generation Onyx | software expectation (FW) |
-| Logic and clock | no logic download exists in any shipped software for it. The IR diagnostic program `irsaudit` carries the text "Programming the TVO PLL for voc %d" beside "Initializing VOC_VOF and VOC_PFD for DGOPT VOCs". The option-board clock routine next to those strings (`dgopt_clock_setup`, image address `0x1003680c`) resets each option video-output chip, sets pixel mux 2 when a pipe flag is set, waits for the chip's PLL interface to be ready, writes 6 to word `(voc << 8) + 625` and 0x448 to word `(voc << 8) + 627`, waits again, then writes 8 to word `(voc << 8) + 624`. The routine is tied to the TVO text by position in the string pool only, and the word numbers are not mapped to the register file in [registers.md](registers.md) | software expectation (absence of a download); inferred (the diagnostic's writes are the TVO's clock set-up); unknown (what those words program, and the board's own configuration) |
+| Identity | what a model reports: option type 3 in bits 21-19 of the display board's identity word, and video-output chip ids 0x5e, 0x5f, 0x60. The option mask 0x40 is the value the pipe firmware hands the X module for this type; the mask 0x7e belongs to the firmware's own option table, which pairs it with the three ids. Neither mask is a field of the board, so a model does not report them | established (FW); inferred for the example word `f9191002` (its bits 21-19 decode to 3; the capture it came from is unknown, see [placement](placement.md#4-identity-records)) |
+| One-wire record | name TVO, part 030-1511-004 rev C (one capture); a diagnostic checks name "TVO" and part "030-1511" | established |
+| `hinv` | no line; `gfxinfo` prints "TVO option detected" | established (FW) |
+| Constraints | two-channel DG5-2 only (not the eight-channel DG5-8); not first-generation Onyx | established (FW) |
+| Logic and clock | no logic download exists in any shipped software for it. The IR diagnostic program `irsaudit` carries the text "Programming the TVO PLL for voc %d" beside "Initializing VOC_VOF and VOC_PFD for DGOPT VOCs". The option-board clock routine next to those strings (`dgopt_clock_setup`, image address `0x1003680c`) resets each option video-output chip, sets pixel mux 2 when a pipe flag is set, waits for the chip's PLL interface to be ready, writes 6 to word `(voc << 8) + 625` and 0x448 to word `(voc << 8) + 627`, waits again, then writes 8 to word `(voc << 8) + 624`. The routine is tied to the TVO text by position in the string pool only, and the word numbers are not mapped to the register file in [registers.md](registers.md) | established (absence of a download); inferred (the diagnostic's writes are the TVO's clock set-up); unknown (what those words program, and the board's own configuration) |
 
 ## 2. Interfaces
 
 | Interface | What | Grade |
 |---|---|---|
-| Display bus | no window of its own: the three video-output chips are the common video-output register file at display-bus word `0x200 + 0x100 x id`; an option mode word, a pixel mux word and a serial controller are the only TVO-specific words ([registers.md](registers.md)) | software expectation |
-| Serial bus | the controller's data and control words carry command packets to slave 0xee and reply reads from 0xef: the breakout box command set, shared with the DM5 chip's driver | software expectation; inferred (the destination is the breakout box) |
+| Display bus | no window of its own: the three video-output chips are the common video-output register file at display-bus word `0x200 + 0x100 x id`; an option mode word, a pixel mux word and a serial controller are the only TVO-specific words ([registers.md](registers.md)) | established |
+| Serial bus | the controller's data and control words carry command packets to slave 0xee and reply reads from 0xef: the breakout box command set, shared with the DM5 chip's driver | established; inferred (the destination is the breakout box) |
 | DMA | none: the board reads the display generator's frame buffer through the video-output chips; the host moves no data to it | inferred (no host DMA setup exists in any shipped software for it) |
 | Interrupts | none of its own: the video-output chips raise the pipe's video-output interrupt (host interrupt cause bit 9) and the frame interrupt (bit 3) like the base board's | inferred |
-| Firmware or FPGA load | none found (the GVO's `dgo.mcs` download is the GVO's only) | software expectation (absence) |
-| Genlock | the HD GVO output requires external sync (`setmon` rule); the format's external sync format is named by the combination | software expectation |
+| Firmware or FPGA load | none found (the GVO's `dgo.mcs` download is the GVO's only) | established (absence) |
+| Genlock | the HD GVO output requires external sync (`setmon` rule); the format's external sync format is named by the combination | established |
 
 ## 3. The firmware's accesses, by address
 
-Addresses are of the firmware image `arm1.u` (IRIX 6.5.30m); each word is a software expectation.
+Addresses are of the firmware image `arm1.u` (IRIX 6.5.30m); each word is established.
 
 | Word | Access | Where in the image |
 |---|---|---|

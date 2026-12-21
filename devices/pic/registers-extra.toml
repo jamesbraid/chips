@@ -294,7 +294,7 @@ low_addr = { bits = [31, 0], grade = "established" }
 width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u)"
-doc = "Widget control. Fields from the register structure plus the mask definitions in bridge.h for the bits the structure leaves reserved (bus, device and function number, parity enables, no-snoop and relaxed ordering). IRIX attach writes bits 55:48, 31:29 and 21 (README, \"Registers whose use is software expectation by reading the code\" and \"The bits 55:48 write in pic_attach2\")."
+doc = "Widget control. Fields from the register structure plus the mask definitions in bridge.h for the bits the structure leaves reserved (bus, device and function number, parity enables, no-snoop and relaxed ordering). IRIX attach writes bits 55:48, 31:29 and 21 (README, \"Registers whose use is established by reading the code\" and \"The bits 55:48 write in pic_attach2\")."
 [words.CONTROL_REG.fields]
 no_snoop = { bits = [62, 62], grade = "established", from = "SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/bridge.h (PIC_CTRL_ / PIC_ISR_ masks)", doc = "No-snoop control bit (PIC_CTRL_NO_SNOOP). Effect on PCI-X attributes is inferred from the name. IRIX attach clears bits 62:61." }
 relax_order = { bits = [61, 61], grade = "established", from = "SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/bridge.h (PIC_CTRL_ / PIC_ISR_ masks)", doc = "Relaxed-ordering control bit (PIC_CTRL_RELAX_ORDER); effect inferred from the name." }

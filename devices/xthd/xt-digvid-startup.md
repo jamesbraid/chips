@@ -6,10 +6,9 @@ it, open it and get through product start-up. It is not a register manual; every
 and is only referenced here. No physical board was used. This page was filed first under the name "XT-HD" and is about the
 DM2 and DM3 only; the older HD I/O board that carries the marketing code XT-HD is a different board, in the [README of this unit](README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) with two additions that the sibling [DIVO page](../divo/README.md) also uses. **E**
-established: a whole routine, table or document passage was read; this is the "software expectation" grade when the source is a
-shipped binary. **I** inferred. **U** unknown. **O** observed in a guest run on the emulator or on an installed guest disk (a model run shows
-what the guest asks for, never what hardware does; the [README](README.md) uses "observed" only for a real machine's capture, which this page writes as a capture and grades E). **A** approximation: a stand-in a model author must choose; not a hardware fact.
+Labels follow [AGENTS.md](../../AGENTS.md); the codes below are the ones the sibling [DIVO page](../divo/README.md) also uses. **E**
+established: a whole routine, table or document passage was read, including a shipped binary. **I** inferred. **U** unknown. **O** inferred from a guest run on the emulator or on an installed guest disk (a model run shows
+what the guest asks for, never what hardware does; the [README](README.md) uses "observed" only for a real machine's capture, which this page writes as a capture and grades E). **A** inferred: a stand-in a model author must choose; not a hardware fact.
 
 ## 0. The answer in one paragraph
 

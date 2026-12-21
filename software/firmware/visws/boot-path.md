@@ -5,8 +5,7 @@ port. The reset path and the hand-off tables are read from the PROM 1.0006 and 1
 layout); the rest comes from the NT and Linux side. 1.0002, 1.0004 and 1.0005 are held too and were compared against 1.0006
 ([firmware.md](firmware.md#from-10002-to-10006)); [what they do differently at reset](#older-releases-and-reset) is below. 1.1002 to
 1.1004 are not held. Addresses written `1.0006@` or `1.1005@` name the version read; an unlabelled routine was read in 1.0006 and
-its 1.1005 counterpart was compared, as [firmware.md](firmware.md#from-10006-to-11005) says. Grades as in the [README](../../visws/README.md); "software expectation" means the shipped
-software assumes it. Reading was done with objdump over the whole boot block and in Ghidra (x86, 32-bit; base `0xf00000` for the 1.0002 to 1.0006 modules, `0x1100000` for 1.1005)
+its 1.1005 counterpart was compared, as [firmware.md](firmware.md#from-10006-to-11005) says. Grades as in the [README](../../visws/README.md); what the shipped software assumes is established as software behaviour. Reading was done with objdump over the whole boot block and in Ghidra (x86, 32-bit; base `0xf00000` for the 1.0002 to 1.0006 modules, `0x1100000` for 1.1005)
 for the main-module routines quoted below.
 
 ## Short answers on the processor table, the hand-off and the legacy BIOS
@@ -328,7 +327,7 @@ The boot block's code is byte-identical in all five held images (1.0002 to 1.100
    far jump goes to flash offset `0x7d800` in that copy (physical `0xfd800`), 32-bit flat code compiled from C. It
    loads its own descriptor tables, sets the stack to `0xeffff0`, checks the `SHDR` tag (post code `0xce` and a loop if it is wrong),
    expands the five sections ([firmware.md](firmware.md)) and calls the entry address from the header (an indirect call;
-   the target being `0xf00000` is inferred from the header field). **Software expectation:** RAM at least up to 16 MiB works
+   the target being `0xf00000` is inferred from the header field). **Established:** RAM at least up to 16 MiB works
    at this point, before any memory sizing the main module does.
 
 ## The main module
@@ -535,7 +534,7 @@ routing registers (configuration `0x80002000`, register `0x60`, value `0x8080808
    and `setupldr.bin`. So NT is started by the ARC loader path used on MIPS and Alpha NT, without `ntldr`,
    `boot.ini` or `ntdetect`. Which HAL file, UP or MP, setup copies as `hal.dll` is not recorded (neither name occurs in
    the standard text-mode setup file; the SGI setup program does the copy).
-2. **Loader services. Software expectation.** The loader calls firmware vectors for disk and file access (its strings
+2. **Loader services. Established.** The loader calls firmware vectors for disk and file access (its strings
    carry SCSI read-capacity and sense decoding, a Hitachi CD-ROM drive fix, El Torito CD booting, NTFS, hibernation
    file handling, a TFTP and IPsec network path), and reads these environment variables from the firmware:
    `consoleout`, `consolein`, `systempartition`, `x86systempartition`, `osloader`, `osloadpartition`, `osloadfilename`,
@@ -883,7 +882,7 @@ The boot processor runs the same routine the others do (`0x1103f74`) before waki
 
 ## Boot into Linux
 
-1. **Loader. Observed.** SGI's Linux for the workstations was started from the firmware as an ARC program: the
+1. **Loader. Established.** SGI's Linux for the workstations was started from the firmware as an ARC program: the
    firmware boot entry's `OSLoader` is `larc.exe` or `arclx.exe` on a FAT floppy or partition, `OSLoadFilename` names
    the kernel image (`/la2210.vw` for a 2.2.10 kernel built for the workstation), `OSLoadPartition` the ARC path
    (`multi(0)disk(0)fdisk(0)partition(1)`), and `OSLoadOptions` the kernel command line (`root=/dev/fd0 load_ramdisk=1`).

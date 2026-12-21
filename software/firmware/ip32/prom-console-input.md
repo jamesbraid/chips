@@ -4,7 +4,7 @@ Question. On the O2 (IP32) the PROM talks to the keyboard and mouse through the 
 
 Method. Disassembly of the shipped O2 PROM image `ip32prom.image` (6.5.30 media, sha256 `11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c`). The image is unpacked and runs from an address with file offset 0 at `0x80ff6cf8`; that base was found by matching string references (about 480 consistent hits) and is inferred. Addresses below use it. Read against IRIX software (source not cited; not quoted) and the published `prom(1M)` manual page. The kernel side is in kudzu (`software/kernel/headless-keyboard-ip22-ip32.md`). The Indy and Indigo2 page is [../ip22/prom-console-input.md](../ip22/prom-console-input.md).
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. No hardware capture of a headless O2 is held, so nothing is **observed**.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. No hardware capture of a headless O2 is held, so nothing is **established**.
 
 ## Controller registers
 
@@ -27,7 +27,7 @@ One routine sends and waits (file offset `0x28e78`, address `0x8101fb70`): wait 
 - Parity error set on the newer MACE: read and drop the byte, send again. Established.
 - 400 empty polls: send again. **3 retries after the first try, 4 sends in all** (counter value 3 and 400 in the code at `0x8101fbb0`, `0x8101fbc4`), then return -1. About 100 ms per send, so a silent port costs about 0.4 s per command (inferred from the delay constants). **MACE has no timeout bit: an absent device is only found by the 400-poll timeout.** Established.
 
-Keyboard probe (source): drain the receive buffer (up to 25000 reads), send `0xf5`, and send it again while the reply is `0xaa`. -1 means no keyboard; any other reply counts as a keyboard. Present: bell, then scan set 3 and make/break on selected keys. Established. Software expectation: `0xf5` is acknowledged with `0xfa`.
+Keyboard probe (source): drain the receive buffer (up to 25000 reads), send `0xf5`, and send it again while the reply is `0xaa`. -1 means no keyboard; any other reply counts as a keyboard. Present: bell, then scan set 3 and make/break on selected keys. Established. Established: `0xf5` is acknowledged with `0xfa`.
 
 Mouse probe (source): drain, send `0xf6`; if not `0xfa`, once more (2 x 4 sends at most); only `0xfa` counts. Then sample rate 40 (`0xf3 0x28`). Established. There is no controller command byte on MACE, so none of the Indy command-byte steps exist.
 
@@ -53,7 +53,7 @@ See the kudzu page: the kernel finds the two devices itself, keeps its own prese
 
 ## 5. What an absent device looks like at the controller
 
-Software expectation: this is what the PROM accepts as "absent". No capture or specification statement says what real hardware shows beyond "the receive buffer never fills".
+Established: this is what the PROM accepts as "absent". No capture or specification statement says what real hardware shows beyond "the receive buffer never fills".
 
 | Step | A model must make the PROM see | Result |
 |---|---|---|

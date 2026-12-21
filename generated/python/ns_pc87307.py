@@ -1,7 +1,7 @@
 """generated from devices/ns-pc87307/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 4fe53d386a2339aa7616aca630944f2f69b523b3796906b0ac8cf0ed0f175d27
+input sha256 a58a0fc5ac0ffe91a4e721096ac17996e297d83c567ee3bc2cbd2fd8e78d1acd
 National Semiconductor PC87307 Super I/O (marked NS87307) as wired in the Visual Workstation 320 and 540"""
 
 UNIT = 'ns_pc87307'

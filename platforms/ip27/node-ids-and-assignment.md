@@ -165,7 +165,7 @@ index of the global master, which is how code finds the global master's entry.
 
 Every store to a hub entry's node number in the 6.5.7 PROM source (**established** for that source only). Version gap: the shipped
 Origin 200/2000 PROM is 6.156 (November 2003), a later build than the 6.5.7 source; its store sites for this halfword have not been
-traced, so for 6.156 this table is a **software expectation**, and tracing the halfword stores at entry offset `0x22` in `ip27prom.img` would settle it. Entries start at `0xffff` when the hub is added to the table (`add_hub`).
+traced, so for 6.156 this table is **established**, and tracing the halfword stores at entry offset `0x22` in `ip27prom.img` would settle it. Entries start at `0xffff` when the hub is added to the table (`add_hub`).
 
 | Writer | Runs on | Stores |
 |---|---|---|

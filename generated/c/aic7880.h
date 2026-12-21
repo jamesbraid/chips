@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 02df334a282c2335e6fdc43c8a17e233bb596d5171d79815cf97163b4c042070 */
+/* input sha256 4eac2702ae1fe938e38f910161adda16e79eb5bd9e148fe5328abdeb3a0eb3b8 */
 /* Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device
  * registers */
 #ifndef AIC7880_GEN_H

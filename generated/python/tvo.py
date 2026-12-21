@@ -1,11 +1,11 @@
 """generated from devices/tvo/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 2bd8ed33f2f1627fb2dfb907b24d93497bfed3abb355a9cddc0f74abd0014721
+input sha256 3ea05056739b23a7e6d1e29b49f801caa961c198b54c54eef17ad7ca794c7659
 TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words and the serial controller the shipped firmware uses for it"""
 
 UNIT = 'tvo'
-REGISTERS = {'pixel_mux': {'offset': 25344, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 1, 'space': 'dg_bus', 'reset': 'unknown', 'grade': 'software expectation'}, 'option_mode': {'offset': 33792, 'access': 'w', 'width': 32, 'count': 1, 'stride': 1, 'space': 'dg_bus', 'reset': 'unknown', 'grade': 'software expectation'}, 'i2c_data': {'offset': 40960, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 1, 'space': 'dg_bus', 'reset': 'unknown', 'grade': 'software expectation'}, 'i2c_ctl': {'offset': 40961, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 1, 'space': 'dg_bus', 'reset': 'unknown', 'grade': 'software expectation'}}
+REGISTERS = {'pixel_mux': {'offset': 25344, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 1, 'space': 'dg_bus', 'reset': 'unknown', 'grade': 'established'}, 'option_mode': {'offset': 33792, 'access': 'w', 'width': 32, 'count': 1, 'stride': 1, 'space': 'dg_bus', 'reset': 'unknown', 'grade': 'established'}, 'i2c_data': {'offset': 40960, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 1, 'space': 'dg_bus', 'reset': 'unknown', 'grade': 'established'}, 'i2c_ctl': {'offset': 40961, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 1, 'space': 'dg_bus', 'reset': 'unknown', 'grade': 'established'}}
 WORDS = {}
 FIELDS = {'pixel_mux': {'bit6': (6, 6), 'mux': (5, 0)}, 'option_mode': {'board_type': (12, 11)}, 'i2c_data': {}, 'i2c_ctl': {}}
 ENUMS = {}

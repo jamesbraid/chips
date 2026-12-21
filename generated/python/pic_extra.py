@@ -1,7 +1,7 @@
 """generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 0a06cc4b96ea1d952fff94110172c5865ff199e0a5747d096f14b1f155a66e47
+input sha256 b82e872cc23f8a2d87067ead1be3925a120e46ce9898ac9263d125325486baaa
 PIC bits outside the census"""
 
 UNIT = 'pic_extra'

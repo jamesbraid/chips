@@ -5,7 +5,7 @@ SGI option note, or the Linux driver that expects it. The card's place in the PC
 [the base I/O page](altix-350-base-io.md). The IO9, which the same slot takes on the earlier machine, is on
 [the IO9 board page](io9-board.md).
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. A fact about what a public Linux
+Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. A fact about what a public Linux
 driver does is established once its file is read; the same driver is only an inferred reading of the hardware.
 
 Sources:
@@ -151,4 +151,4 @@ Checked against 007-4374-001 (all four pages, Figure 1 viewed as an image), 007-
 - Serial pinout, MDR connector, disks, slot, RT connectors, `ioc4_variant` rules and the line ranges: matching.
 - Ethernet: the option note p.3 states the IO10's RJ-45 interface runs at 10/100/1000 Mbit/s. -002 p.119 and Table 3-3 list the base I/O card's Ethernet port. Figure 1 shows an RJ-45 jack labelled "Ethernet port" on the PCI 1 bracket. The controller part stays unknown.
 - "Only in the lowest base compute module" is the guide's wording for the IO9 (-002 p.114), not the IO10.
-- Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The chip rows follow the SN2 README's ruling that SGI-written Linux `ioc4.c` facts are established.
+- Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. The chip rows follow the SN2 README's ruling that SGI-written Linux `ioc4.c` facts are established.

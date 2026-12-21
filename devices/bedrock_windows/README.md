@@ -11,7 +11,7 @@ Also called: the Bedrock graphics window, `gfx_window`, PI graphics registers as
 The graphics registers are flow-control credits and counters for the graphics pipe that a processor drives; reset values,
 write behaviour and the interrupt are in [Bedrock PI, graphics credits](../bedrock_pi/README.md#graphics-credits). The window
 itself carries no per-entry reset (its reset column is unknown); the entries' values are in [Bedrock PI](../bedrock_pi/registers.md#registers),
-which takes them from the IP35 PROM 6.210 register table, whose entries give system-reset initial values (software expectation as a prose rating; `registers.toml` of the processor interface grades them established in the retools sense, because the table states them; never measured on a chip):
+which takes them from the IP35 PROM 6.210 register table, whose entries give system-reset initial values (established as a prose rating; `registers.toml` of the processor interface grades them established in the retools sense, because the table states them; never measured on a chip):
 
 | Entry (slot A at `0x300`, slot B at `0x328`) | Reset |
 |---|---|

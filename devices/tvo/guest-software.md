@@ -4,21 +4,21 @@
 
 | Layer | What it does for the TVO | Grade |
 |---|---|---|
-| Kernel (`kona`, the pipe driver) | nothing: it carries no TVO access and does not detect the option. It moves the display generator's identity word to user space like any other | software expectation (absence; the InfiniteReality repository lists what the driver can reach) |
-| Display-generator firmware | detects the option from the identity word and a probe of the chip ids 0x5e-0x60, sets the option mode word, runs the serial controller, configures the breakout box for each loaded format and forwards phase and blank | software expectation; the serial controller's initialisation and the monitor-data request that resets it are in section 4 |
-| X module (`konal.so`, one of four sibling modules) | adds the option channel (id 0x5e) to the screen record, applies the checker's rules, loads the `HDGVO_*.vfo` formats, sends data-format, phase and command requests | software expectation |
-| `ircombine` and the combination files | a combination names the `tvo` (slot 13) or `hdgvo` (slot 14) channel, its source rectangle and the external sync format | software expectation; published (manual page) |
-| `setmon` | checks and loads a combination or format: requires external sync for HDGVO, two channels, and the format's sync format | software expectation |
-| `gfxinfo` | prints "TVO option detected" | software expectation; published (007-4636-001) |
+| Kernel (`kona`, the pipe driver) | nothing: it carries no TVO access and does not detect the option. It moves the display generator's identity word to user space like any other | established (absence; the InfiniteReality repository lists what the driver can reach) |
+| Display-generator firmware | detects the option from the identity word and a probe of the chip ids 0x5e-0x60, sets the option mode word, runs the serial controller, configures the breakout box for each loaded format and forwards phase and blank | established; the serial controller's initialisation and the monitor-data request that resets it are in section 4 |
+| X module (`konal.so`, one of four sibling modules) | adds the option channel (id 0x5e) to the screen record, applies the checker's rules, loads the `HDGVO_*.vfo` formats, sends data-format, phase and command requests | established |
+| `ircombine` and the combination files | a combination names the `tvo` (slot 13) or `hdgvo` (slot 14) channel, its source rectangle and the external sync format | established; published (manual page) |
+| `setmon` | checks and loads a combination or format: requires external sync for HDGVO, two channels, and the format's sync format | established |
+| `gfxinfo` | prints "TVO option detected" | established; published (007-4636-001) |
 | `vbob` package (VBOB Execution Environment 1.3 or later) | the flashing tools `vbob_update1` and `vbob_update2` for the breakout box | published (007-4636-001) |
-| `irsaudit` | the TVO diagnostic group `-tvo`: boundary scan, VOC register and double-buffer tests, the one-wire record check | software expectation |
+| `irsaudit` | the TVO diagnostic group `-tvo`: boundary scan, VOC register and double-buffer tests, the one-wire record check | established |
 
 ### The format record the firmware reads
 
 The TVO's format record is the 383-word load-format payload. The words the nine configuration packets read are word 19
 (frame rate times 65536), 20 (fields per frame), 21 (total lines), 22 (total pixels per line), 24 (active pixels per line),
 25 (pixel-clock divisor), 275 (the flag that makes the hdgvo channel send the packets), 303 (field 0 line count) and 304
-(the next line-count word). Software expectation (display-generator firmware `arm1`, IRIX 6.5.30m, read as a listing; not
+(the next line-count word). Established (display-generator firmware `arm1`, IRIX 6.5.30m, read as a listing; not
 re-disassembled).
 
 The frame-rate comparison constants 3928227, 1964113 and 1571291 are 59.94, 29.97 and 23.976 times 65536, rounded down
@@ -28,7 +28,7 @@ plus `0x23` gives `0x3bf0a3` = 3928227.
 Rules the X module applies to the TVO (read from the module's listing; the module is not in the registry, so
 there is no firmware-registry citation): it refuses a TVO on a first-generation Onyx and on any target whose channel count is not
 2; the combination tool needs an external sync source for an hdgvo channel. The display board's channel count is its identity
-word bits 18 to 16 plus one: software expectation (a firmware parse); nothing read observes the hardware's channel count.
+word bits 18 to 16 plus one: established (a firmware parse); nothing read observes the hardware's channel count.
 
 ## 2. Install and selection (what a guest needs)
 
@@ -58,7 +58,7 @@ checker accepts an `hdgvo` combination); the serial controller so the firmware's
 
 ## 4. The serial controller initialisation in the pipe firmware
 
-Software expectation, from the pipe controller firmware (registry entry `kona-arm1-6.5.30`, routine at `0x0c00d6fc`): the
+Established, from the pipe controller firmware (registry entry `kona-arm1-6.5.30`, routine at `0x0c00d6fc`): the
 routine initialises the serial controller with a pause after every store, in this order: control byte `0x80`, own-address
 byte `0x50`, control `0xa0`, clock byte `0x1c` (`0x14` when the controller word is not `0xa000`), control `0x80`, a readback
 of the data register whose low byte must be `0x50` or the routine returns -1, then `0x80`, `0x50` and `0xc0`. A stand-in

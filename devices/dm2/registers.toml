@@ -101,7 +101,7 @@ offset = 0x64
 access = "r"
 width = 32
 grade = "established"
-doc = "XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes. The diagnostic decodes it from its own table (0 is 256K entries, 1 is 32K, 2 is 64K and the accepted value, 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), a software expectation that agrees with the kernel except for code 0; no hardware read shows which code a real XG presents. The type code indexes a three-string table (order established)."
+doc = "XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes. The diagnostic decodes it from its own table (0 is 256K entries, 1 is 32K, 2 is 64K and the accepted value, 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), established that agrees with the kernel except for code 0; no hardware read shows which code a real XG presents. The type code indexes a three-string table (order established)."
 fields = { subsystem = { bits = [2, 0], grade = "established" }, mapram_size_code = { bits = [5, 3], grade = "established" }, mapram_type = { bits = [7, 6], grade = "established", enum = "xg_mapram_type" } }
 
 [registers.xg_error_cause]
@@ -134,8 +134,8 @@ offset = 0x9c
 access = "rw"
 width = 32
 grade = "established"
-doc = "Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established. The accessor stores a pulse value in bits 11:10 and a sample value in bits 3:2, polls bit 1 until it sets (done), waits the requested microseconds and returns bit 0 (the sampled line). That bit protocol is a software expectation, read from the public IRIX accessor and the kernel driver's copy of it; no hardware read exists. The diagnostic stores bits 15:2 as plain storage, which covers the bits the accessor writes and leaves done and data out of its read-back test."
-fields = { pulse = { bits = [11, 10], grade = "software expectation" }, sample = { bits = [3, 2], grade = "software expectation" }, done = { bits = [1, 1], grade = "software expectation" }, data = { bits = [0, 0], grade = "software expectation" } }
+doc = "Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established. The accessor stores a pulse value in bits 11:10 and a sample value in bits 3:2, polls bit 1 until it sets (done), waits the requested microseconds and returns bit 0 (the sampled line). That bit protocol is established, read from the public IRIX accessor and the kernel driver's copy of it; no hardware read exists. The diagnostic stores bits 15:2 as plain storage, which covers the bits the accessor writes and leaves done and data out of its read-back test."
+fields = { pulse = { bits = [11, 10], grade = "established" }, sample = { bits = [3, 2], grade = "established" }, done = { bits = [1, 1], grade = "established" }, data = { bits = [0, 0], grade = "established" } }
 
 [registers.fpga_prog]
 offset = 0x120000

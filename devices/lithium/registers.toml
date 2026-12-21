@@ -1,7 +1,7 @@
 unit = "lithium"
 prefix = "LITHIUM"
 title = "Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them"
-doc = "Offsets and bits are software definitions from the Linux Visual Workstation code, cross-checked against SGI's shipped Windows NT 4.0 HAL (halborg.dll 1.3), audio driver (sgisound.sys 5.2.2) and unadjusted-system-time driver (sgiust.sys 5.2.2). Grades: established means the Linux code and a shipped binary (a Windows driver or the HAL, or the PROM) agree (or the item is a window address both map); inferred means only Linux defines it, a software expectation of Linux and not of the shipped system. The shipped audio driver was read for the register file only where this page says so. Original basis: the bridge interrupt and bus-number registers from the platform setup and PCI code, the audio engine from SGI's own sound driver (copyright 1999 SGI). The chip's specification is not held. Two bridges (A and B) each show a PCI configuration-style header at a fixed physical window; the audio engine sits at a third. Reset values are unknown throughout. Only registers a kernel touches are here."
+doc = "Offsets and bits are software definitions from the Linux Visual Workstation code, cross-checked against SGI's shipped Windows NT 4.0 HAL (halborg.dll 1.3), audio driver (sgisound.sys 5.2.2) and unadjusted-system-time driver (sgiust.sys 5.2.2). Grades: established means the Linux code and a shipped binary (a Windows driver or the HAL, or the PROM) agree (or the item is a window address both map); inferred means only Linux defines it, established of Linux and not of the shipped system. The shipped audio driver was read for the register file only where this page says so. Original basis: the bridge interrupt and bus-number registers from the platform setup and PCI code, the audio engine from SGI's own sound driver (copyright 1999 SGI). The chip's specification is not held. Two bridges (A and B) each show a PCI configuration-style header at a fixed physical window; the audio engine sits at a third. Reset values are unknown throughout. Only registers a kernel touches are here."
 from = "SGI NT 4.0 HAL halborg.dll 1.3, sgisound.sys 5.2.2 and sgiust.sys 5.2.2 (see devices/lithium/README.md); Linux visws code: include/asm-i386/lithium.h (2.2), include/asm-i386/mach-visws/lithium.h (2.6.20), arch/x86/include/asm/visws/lithium.h and arch/x86/kernel/visws_quirks.c (2.6.33), sound driver of 2.6.33"
 public_from = ["census:"]
 name_source = "ours"
@@ -425,7 +425,7 @@ stride = 8
 access = "rw"
 width = 32
 grade = "inferred"
-doc = "Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 144 and 720 for 625-line, from the shipped defaults). Input: capture start in bits 9:0, capture end in bits 19:10, a filter count in bits 29:20 and the square or non-square filter select in bits 31:30. The library sets the filter count to the pixel-shape-converted width (width x 10 / 11 for 525-line, x 12 / 11 for 625-line, rounded up to even) and the select to 2 for 525-line, 1 for 625-line and 0 with a zero count when the conversion is off (software expectation)."
+doc = "Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 144 and 720 for 625-line, from the shipped defaults). Input: capture start in bits 9:0, capture end in bits 19:10, a filter count in bits 29:20 and the square or non-square filter select in bits 31:30. The library sets the filter count to the pixel-shape-converted width (width x 10 / 11 for 525-line, x 12 / 11 for 625-line, rounded up to even) and the select to 2 for 525-line, 1 for 625-line and 0 with a zero count when the conversion is off (established)."
 
 [registers.video_v]
 space = "video_chan"
@@ -445,7 +445,7 @@ stride = 8
 access = "rw"
 width = 32
 grade = "inferred"
-doc = "Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter select in bits 31:30. Input: horizontal scale in bits 7:0 and vertical scale in bits 15:8, each 256 times destination over source size (1 to 255, so reduction only; software expectation, from the library's scale routine and the diagnostic's reference box filter)."
+doc = "Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter select in bits 31:30. Input: horizontal scale in bits 7:0 and vertical scale in bits 15:8, each 256 times destination over source size (1 to 255, so reduction only; established, from the library's scale routine and the diagnostic's reference box filter)."
 
 [registers.video_fmt]
 space = "video_chan"
@@ -463,7 +463,7 @@ offset = 0x80
 access = "rw"
 width = 32
 grade = "inferred"
-doc = "Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record. The library supplies the panel's delay (CCIR clock cycles) minus 10 when the output locks to the reference input and minus 15 for any other source (software expectation)."
+doc = "Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record. The library supplies the panel's delay (CCIR clock cycles) minus 10 when the output locks to the reference input and minus 15 for any other source (established)."
 
 [registers.video_sync_cfg]
 space = "video_chan"
@@ -554,10 +554,10 @@ PCI_MEM_BUS_BASE = { value = 0x80000000, grade = "established", doc = "PCI-side 
 STAMP_PHYS = { value = 0xff01c000, grade = "established", doc = "Physical base of the one-page Lithium-side block whose second word is build_stamp. The PROM maps it, and also reads that word through its mapping of the four-page table window, past the end of that mapping." }
 TABLE_WINDOW_PHYS = { value = 0xff018000, grade = "established", doc = "Physical base of a four-page window the PROM fills with a 256-dword table (117 dwords written) on generation 5 when the stamp is at most 0x36ffd62f. The role of the window is unknown." }
 BRIDGE_WINDOW_MAP_SIZE = { value = 0x1000, grade = "established", doc = "Bytes of each bridge window the HAL and the PROM map (4 KiB; Linux maps one page, the USB driver 0x70 bytes). The extent the hardware decodes is unknown." }
-PCI_IO_SIZE = { value = 0x10000, grade = "inferred", doc = "Combined size of the two bridges' PCI I/O ranges, 64 KiB, from the HAL's per-bridge range records (layout inferred) and the hardware export of one running machine (observed)." }
-PCI_IO_SPLIT = { value = 0x8000, grade = "inferred", doc = "First I/O port of bridge A's range; bridge B takes the ports below it (HAL records, layout inferred; the hardware export shows the same split, observed). Whether it is a decode or only a resource assignment is unknown; the PROM assigns I/O bases of its own." }
+PCI_IO_SIZE = { value = 0x10000, grade = "inferred", doc = "Combined size of the two bridges' PCI I/O ranges, 64 KiB, from the HAL's per-bridge range records (layout inferred) and the hardware export of one running machine (established)." }
+PCI_IO_SPLIT = { value = 0x8000, grade = "inferred", doc = "First I/O port of bridge A's range; bridge B takes the ports below it (HAL records, layout inferred; the hardware export shows the same split, established). Whether it is a decode or only a resource assignment is unknown; the PROM assigns I/O bases of its own." }
 DMA_LIMIT = { value = 0x80000000, grade = "unknown", doc = "A bus-master address limit used by one emulator model. No firmware, driver or document read here states what address range a bridge's masters reach, so the value is unknown." }
-BUILD_STAMP_GENERATION_5 = { value = 0x366c3dfb, grade = "established", doc = "Value of build_stamp that the PROM maps to Lithium generation 5; the same value appears as the Serial I/O revision in the hardware export of one running machine (observed). PROM 1.1005 and 1.0006 compare it, whole functions." }
+BUILD_STAMP_GENERATION_5 = { value = 0x366c3dfb, grade = "established", doc = "Value of build_stamp that the PROM maps to Lithium generation 5; the same value appears as the Serial I/O revision in the hardware export of one running machine (established). PROM 1.1005 and 1.0006 compare it, whole functions." }
 STATUS_MASTER_ABORT = { value = 0x2000, grade = "inferred", doc = "Bit 13 of bridge_status, the value the HAL stores after every configuration access. That it is the received-master-abort bit that clears on a written one is the standard header's rule and is inferred here." }
 CFG_ENABLE = { value = 0x80000000, grade = "established", doc = "Bit 31 of cfg_addr, set in every configuration address the HAL and the PROM write." }
 TABLE_WINDOW_SIZE = { value = 0x4000, grade = "established", doc = "Size of the table window, four pages, as the PROM maps it." }

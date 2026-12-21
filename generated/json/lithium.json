@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "2335a0b16e333935325bcdf194adfd54c08bc78be560b7fbd9ca2d630f293986",
+ "input_sha256": "1194e3dc7d8c6dab3366fb77d40b3321a983d0f26431af9b7112466ea03a3d7a",
  "schema": "defs-flat/1",
  "source": "devices/lithium/registers.toml",
  "profile": "public",

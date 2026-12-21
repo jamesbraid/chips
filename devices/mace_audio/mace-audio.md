@@ -9,7 +9,7 @@ where the sources disagree. Register fields live in
 (codec), [devices/mace_timer/registers.toml](../mace_timer/registers.toml) (audio time stamps) and
 [devices/mace_isa/registers.toml](../mace_isa/registers.toml) (audio interrupt causes).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Emulator runs are
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Emulator runs are
 model behaviour, not hardware evidence.
 
 ## Sources
@@ -61,7 +61,7 @@ model behaviour, not hardware evidence.
   status word register when software is not reprogramming the codec, so the codec keeps
   returning its status word for the interrupt mask to test (established, [mace] 63, table
   28). The reset value reads register 0. The field is seven bits where the AD1843 address is five; what
-  the codec does with a nonzero upper pair is unknown (would be settled by writing such an address to a real O2 and reading the response). The IRIX driver does not leave the field at the status word: after every codec register write it parks the repeating command on a read of codec register 1, the underrun and peak register, which clears on read (software expectation, `write_codec_reg`).
+  the codec does with a nonzero upper pair is unknown (would be settled by writing such an address to a real O2 and reading the response). The IRIX driver does not leave the field at the status word: after every codec register write it parks the repeating command on a read of codec register 1, the underrun and peak register, which clears on read (established, `write_codec_reg`).
 - The response register holds the last 16-bit word the codec returned,
   whichever register was addressed (established, [mace] 63, table 30).
 - The codec-present bit is set while the serial clock runs, so it shows that
@@ -91,7 +91,7 @@ model behaviour, not hardware evidence.
   two latches, bits 24:23 of the control register, are ORed into one level-sensitive cause. Software
   clears a latch by writing zero to its bit (established, [mace] 62, table 27); that
   writing one keeps it follows from the bit being read/write (inferred). The table
-  does not say which button drives which bit. The IRIX volume timer treats bit 24 as volume up (one gain step added) and bit 23 as volume down (software expectation, from reading `a3_do_volume`).
+  does not say which button drives which bit. The IRIX volume timer treats bit 24 as volume up (one gain step added) and bit 23 as volume down (established, from reading `a3_do_volume`).
 - Control register bits 8:2, 15:9 and 22:16 read back the capture write pointer and the two playback read
   pointers, the pointers the engines own (established, [mace] 62, table 27).
 
@@ -125,8 +125,7 @@ model behaviour, not hardware evidence.
   table 33). The Linux driver registers an error handler for each of the three
   channels, named `Capture Overflow` for capture, that disables the channel
   and starts it again, and its start path pulses the channel reset first
-  (`snd_sgio2audio_error_isr`, `snd_sgio2audio_dma_start`; software
-  expectation, [linux]), which agrees with the reset-only recovery.
+  (`snd_sgio2audio_error_isr`, `snd_sgio2audio_dma_start`; established, [linux]), which agrees with the reset-only recovery.
 - Unknown: what makes the capture FIFO overflow. A full ring stops the write
   pointer from advancing ([mace] 66), the codec keeps delivering pairs, and
   the cause then fits an overflow of the internal FIFO behind the stalled
@@ -223,7 +222,7 @@ model behaviour, not hardware evidence.
 
 - Selector 0 is a fixed 48 kHz clock. Selectors 1 to 3 are generators 1 to 3
   (established, [ad1843] register 15, pages 28 to 50).
-- Clock generator per converter in the IRIX driver ([a3], software expectation; every `write_codec_reg` call site of
+- Clock generator per converter in the IRIX driver ([a3], established; every `write_codec_reg` call site of
   the object was listed and only the one in `a3_init_codec`, a call of the inner `do_write_codec_reg` at `0x1094` to `0x1098`, names register 15). That one
   write is `0x0d0a`: DAC1 selects generator 1 (registers 16 to 18), both ADC channels select generator 2 (registers 19 to
   21) and DAC2 selects generator 3 (registers 22 to 24); the data sheet's selector table is on page 37. `a3_start_subsys`
@@ -325,7 +324,7 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 - Headphone enable powers only the stereo headphone driver. Its mute is separate
   from the mono-output mute (established, [ad1843] register 27 and the routing text).
 - Which codec output serves which stream, as the IRIX driver expects it ([a3],
-  software expectation): the `Speaker`/"Speaker/Line Out" port sets DAC1's
+  established): the `Speaker`/"Speaker/Line Out" port sets DAC1's
   analog gain (register 9) and mutes through register 8, bits 6:5, the mono
   and headphone mutes; the "Line Out 2" port is DAC2's gain and mute
   (register 10). The block diagram on [ad1843] page 53 draws the register 9
@@ -338,9 +337,9 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   port source 1, and the camera microphone source 0 (the line pins), only on a
   machine with the video board ([a3]; Linux's capture sources `Line`, `Mic`
   and `Cam Mic` use the same codes). So the O2 line input is on the AUX1
-  pins (software expectation).
+  pins (established).
 - Start-up register writes the IRIX driver makes ([a3], `a3_init_codec`, `0xef4` to `0x1128`, whole body read;
-  software expectation). It resets the codec, copies a 32-halfword default image into its shadow of the
+  established). It resets the codec, copies a 32-halfword default image into its shadow of the
   registers (in the object's `.data`: mixer registers 3 to 7 and the DAC gain registers 9 and 10 muted,
   mono control `0x8868`, ADC-to-DAC mixes muted), waits for the init flag (register 0 bit 15) to clear, then writes,
   in this order: register 26 ORed with `0x595` (format fields set to code 1, serial clock select and ADC transmit lock on),
@@ -353,7 +352,7 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   cleared). So both DACs and the headphone and mono output drivers are live from the first sound; only the mixer
   inputs and the ADC-to-DAC mixes stay muted.
 - Port-to-register map in the driver ([a3], `a3_set_analog_out_if_params` `0x1a28`, `a3_write_output_gain` `0x1320`,
-  software expectation): the first analog output interface writes its gain to register 9 and its mute parameter to register 8
+  established): the first analog output interface writes its gain to register 9 and its mute parameter to register 8
   bits 6:5 together (mono-output mute and headphone mute), leaving the DAC1 gain mute bits alone; the second writes
   register 10 and its mute sets or clears that register's two mute bits (`0x8080`). A gain write keeps the shadow's mute and reserved bits
   (`& 0xc0c0`), puts the left code in bits 13:8 and the right in 5:0, and sends the framework's minimum-gain sentinel as code 63.
@@ -471,28 +470,28 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 
 ## Bring-up sequence
 
-- The spec gives no start-up sequence for the block. What software does is below, each a software expectation.
+- The spec gives no start-up sequence for the block. What software does is below, each established.
 - Reset state: the codec reset bit is 1 (the codec is held in reset) and every ring channel is in reset
   (established, [mace] 62 and 64, tables 27 and 33).
 - IRIX 6.5.30 probe (`a3_probe`, read in full): read the control register and give up when the codec-present bit
   is clear; write 1 to it, wait 1 microsecond, write 0; write `0x10000` (a read request for codec register 0) to the
   command register, flush the write buffer, wait 168 microseconds; read the response register and keep its low four
-  bits as the codec's hardware-inventory value (software expectation, `a3_dd.o`; see
+  bits as the codec's hardware-inventory value (established, `a3_dd.o`; see
   [the kernel audio-driver survey](../../software/kernel/audio-drivers.md#per-driver-notes)).
 - Linux (`sgio2audio.c`, `snd_sgio2audio_create`): check the codec-present bit; pulse the codec reset bit
   (1, 1 microsecond, 0), sleep 1 ms; write the physical ring base into the peripheral ring-base register (see
-  [mace_isa](../mace_isa/registers.md)); then program the codec register by register (software expectation, [linux]).
+  [mace_isa](../mace_isa/registers.md)); then program the codec register by register (established, [linux]).
 - Linux codec register access: write the command word, read the register back to flush the bus, wait 200
-  microseconds, then read the response register for a read (software expectation, [linux]
+  microseconds, then read the response register for a read (established, [linux]
   `read_ad1843_reg`, `write_ad1843_reg`). The spec says the command repeats every frame, so the wait is the
   driver's margin and not a spec figure.
 - Starting a channel (Linux `snd_sgio2audio_dma_start`): set the channel reset bit, wait 10 microseconds, clear it,
-  pre-fill a playback ring, then write DMA enable together with a 50 per cent threshold (software expectation,
+  pre-fill a playback ring, then write DMA enable together with a 50 per cent threshold (established,
   [linux]). Stopping writes zero to the control register, which freezes the channel without resetting it.
 - The ring base must be set before DMA is enabled: the rings are at the base in the peripheral block plus a
   per-channel page (established, [mace] 65 and 66, table 35).
 - The IRIX probe and NetBSD `mavb_attach` read bit 1 before writing the control register and give up when it is
-  clear (software expectation), and the audio driver attaches on real O2s (observed, public dmesg captures
+  clear (established), and the audio driver attaches on real O2s (established, public dmesg captures
   dmesgd-2432 and dmesgd-5290). The spec resets the bit to 0, so the serial clock must already run during the
   power-on reset (inferred). Why is unknown.
 
@@ -505,17 +504,17 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   configuration word, so no audio difference is documented (established for the document, [mace] 57 to 59 and 167).
 - Unknown: whether the audio block of MACE 1.0 differs from 2.0 in behaviour; would be settled by the MACE 1.0
   specification, which is not held, or by a first-revision O2 audio register capture.
-- Codec silicon revision: register 0 resets to revision code 1 in the data sheet (established, [ad1843] 28), and a public OpenBSD boot capture of an O2 prints `AD1843 rev 1` (observed for that machine, [the AD1843 page](../ad1843/README.md)). Whether other units or later steppings differ is unknown (see Open questions).
+- Codec silicon revision: register 0 resets to revision code 1 in the data sheet (established, [ad1843] 28), and a public OpenBSD boot capture of an O2 prints `AD1843 rev 1` (established for that machine, [the AD1843 page](../ad1843/README.md)). Whether other units or later steppings differ is unknown (see Open questions).
 
 ## Software expectations and workarounds
 
 - The IRIX audio driver (`a3_dd.o`) reads the peripheral status register only for the volume bit, never reads the
   capture overflow cause, and masks the level-triggered volume interrupt in the ISA mask to silence it
-  (software expectation; [the MACE page](../mace/README.md#other-sequences-software-expectation)).
+  (established; [the MACE page](../mace/README.md#other-sequences-established)).
 - Workarounds: Linux restarts a channel from its error handler by disabling it, pulsing channel reset and enabling
   it again, and pads each codec access with a 200 microsecond wait. No published errata for the audio block exists
   in the MACE 2.0 specification (no errata section, [mace] 167 lists host-bridge bugs only), so the list of
-  errata is the two driver behaviours above (software expectation).
+  errata is the two driver behaviours above (established).
 
 ## Further codec and controller facts from the O2 audio datasheet
 
@@ -523,7 +522,7 @@ Ratings follow the source: the AD1843 REV.0 data sheet's own statements are esta
 numbers are given where they were recorded; the other items were not re-checked against the data sheet text for this page.
 
 **Controller.** The PROM 4.18 start-up chime routine reads control bit 1 (codec present) before writing the control register and gives up if it is
-clear, like the IRIX 6.5.30 probe and NetBSD `mavb_attach` (software expectation). The PROM programs ring base `0x01100000` and IRIX `0x032d8000`, both
+clear, like the IRIX 6.5.30 probe and NetBSD `mavb_attach` (established). The PROM programs ring base `0x01100000` and IRIX `0x032d8000`, both
 below `0x40000000`; the PROM leaves audio output 1 enabled when the chime ends and IRIX moves the ring base during early boot while audio DMA is
 enabled (inferred from emulator runs of the images, not traced in them, and not hardware evidence). Ring thresholds in control bits 7:5 (MACE p. 64, Table 33, which prints 25, 50 and 75 per cent and no block counts; the block counts are arithmetic on the 128-block ring, inferred):
 capture 1, 2, 3 mean depth at least 32, 64, 96 blocks and playback 1, 2, 3 mean depth below 32, 64, 96 blocks; 4 empty, 5 nonempty, 6 full, 7 not full;
@@ -580,7 +579,7 @@ sample while an enabled ADC-to-DAC mix continues independently.
 samples to a real codec.
 
 **Board.** A 24.576 MHz-marked component sits near the codec on the AV1 (030-0728-004 revision C) and AV2 (030-1223 revision B) boards in retained photographs
-(observed); this establishes population and markings, not the nets or the codec revision register. One ordering disagreement is unresolved: the page records IRIX
+(established); this establishes population and markings, not the nets or the codec revision register. One ordering disagreement is unresolved: the page records IRIX
 waiting for the INIT flag (register 0 bit 15) to clear before writing register 26, while emulator runs of the PROM and IRIX (not hardware) write register 26 about 100
 to 170 us after reset release and replace it 380 to 480 us later. Settled by reading the PROM start-up routine for an INIT poll before its first register 26 write.
 

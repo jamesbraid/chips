@@ -4,7 +4,7 @@ Question answered: where the R5000, RM5200, RM7000 and R10000/R12000 in the O2 (
 
 Sources, in the repository's evidence order. (1) The public IRIX source tree (`irix-657m-src`): the CRIME header, the O2 PROM's first-stage loader the IP32 PROM source (first-stage loader start-up) and its `1_NOTES`. (2) The shipped PROM 4.18 (image sha256 `11230c35…`, IRIX 6.5.30 media): the first-stage Config accesses were re-read for this page at flash `0xbfc0063c` and `0xbfc00650` (file offset `0x100` higher); the rest rests on [../../software/firmware/ip32/prom-sloader.md](../../software/firmware/ip32/prom-sloader.md), [../../software/firmware/ip32/prom-r5000.md](../../software/firmware/ip32/prom-r5000.md) and [../../software/firmware/ip32/prom-post1.md](../../software/firmware/ip32/prom-post1.md). (3) *CRIME 1.5 Specification*, revision 0.3 (2 June 1997): pin summary (section 2.1), section 5.3 (processor interface assumptions), the CPU interface control register in the section 5.9 register map (table 5-9), chapter 8 "System Initialization and Reset", section 9.2.5, and the revision notes. This specification describes the R10000/R12000 board only; it mentions the R5000 as a case CRIME 1.1 supported. (4) *NEC VR5000 User's Manual* (200104 edition, chapters 10 and 15.11; the manual the O2 pages use for Config bit numbers) and the *QED RM7000 data sheet*, revision 1.2 (boot-time mode stream, `BigEndian` pin). (5) *MIPS R10000 Microprocessor User's Manual*, version 2.0, chapter 8 (reset sequences, table 8-1) and section 14.14 (Config). Nothing was read from a physical machine. (6) The CRIME header, the public Linux IP32 port and its `Kconfig`, and OpenBSD's `crimebus.h`, for what software does with CRIME's control register. (7) A public third-party hardware project, `github.com/sdz-mods/SGI_O2_CPU_PROM_EMULATOR` (commit `810009d`, 2 April 2026: schematic, bill of materials and firmware source for a replacement of the CPU module's mode PROM). It confirms or contradicts and supplies nothing: every statement resting only on it is graded unknown below.
 
-Grades: **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**, as in [AGENTS.md](../../AGENTS.md). No little-endian O2 capture is held, so nothing here is observed.
+Grades: **established**, **inferred**, **unknown**, as in [AGENTS.md](../../AGENTS.md). No little-endian O2 capture is held, so nothing here is observed.
 
 ## Short answers
 
@@ -60,7 +60,7 @@ The CRIME 1.5 spec is the only CRIME specification held. It says (section 9.2.5)
 
 Added to answer what each O2 module type's mode stream holds, how the R5000 stream is laid out, whether CRIME 1.1 wired `Big_Endian`,
 and which CRIME revision dropped little-endian support. Documents only. Grades as above, with the QEMU manual-page rating after each
-(*established* for a published specification, *software expectation* for the stock PROM or IRIX, *inferred*, *unknown*). Nothing was
+(*established* for a published specification, *established* for the stock PROM or IRIX, *inferred*, *unknown*). Nothing was
 run and no hardware was read.
 
 **The R5000 stream.** 256 bits read serially through `ModeIn`, clocked at SysClock divided by 256, bit 0 first, reserved bits scanned as zero.

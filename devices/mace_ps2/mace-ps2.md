@@ -6,7 +6,7 @@ offsets, widths and bit meanings live in `devices/mace_ps2/registers.toml`; this
 covers what the specification says in prose, the interrupt levels, and the
 open questions.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 Sources:
 
@@ -96,13 +96,13 @@ hardware evidence.
 
 ## Send and reply sequence in the IRIX and NetBSD drivers
 
-Software expectation, not hardware contract. Two independent drivers send a byte the same way, and the IRIX one also shows
+Established, not hardware contract. Two independent drivers send a byte the same way, and the IRIX one also shows
 how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard and mouse object
 `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o` (`outb` `0x1154`, `pckm_sendok` `0x13d0`, `_pckm_pollcmd` `0x11e4`, `pckm_intr` `0xef4`,
 `pckm_flushinp` `0x1430`, `pckm_enable_interrupt` `0x1710`), read from the disassembly; **[netbsd]** `sys/arch/sgimips/mace/macekbc.c`
 (`macekbc_send_devcmd`, `macekbc_intr`, `macekbc_poll_data1`), NetBSD `07004b2a9dac`.
 
-- Send (software expectation, from both drivers' code): read Control and save it, wait for the port to be idle, write Control `0`, wait 100 us,
+- Send (established, from both drivers' code): read Control and save it, wait for the port to be idle, write Control `0`, wait 100 us,
   write the byte to the Transmit Buffer, then write Control back as the saved low byte ORed with `0x12` (bit 1 transmit enable and bit 4 clock enable). In IRIX all of
   that is `outb` (`0x1154`): the Control write of `0`, the 100 us delay (`0x1198`) and the write-back (`a2 | 0x12 | saved`, with `a2` zero at its only caller,
   `_pckm_pollcmd` at `0x1230`). The idle wait is the separate helper `pckm_sendok` (`0x13d0`), which `outb` calls between the save and the Control write: it
@@ -112,15 +112,15 @@ how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard 
   device polls the clock at 100 us intervals. NetBSD's comment calls the Control write of `0` "disable TX/RX, inhibit clock", so bit 4
   clear is the inhibit and the device starts clocking once it is set again; this is the sequence a PS/2 host uses to request a send
   (inferred: the specification's procedure sections are placeholders).
-- Reply (software expectation, from the IRIX code): after a command the driver polls Status for bit 4 (receive buffer full) up to 400 times at 250 us
+- Reply (established, from the IRIX code): after a command the driver polls Status for bit 4 (receive buffer full) up to 400 times at 250 us
   intervals, then reads the Receive Buffer. A reply of `0xfe` (resend), or no reply in 400 polls, makes it send the command again, at most two more times. A reply of `0xff` is
   ignored and polling goes on. When a global `mace_rev` is non-zero and resends remain, a set Status bit 6 on the reply
   makes it discard the byte (one more read of the Receive Buffer) and resend. The `mace_rev` is the revision flag questioned in
   [questions/mace-register-conflicts.md](../../questions/mace-register-conflicts.md); on revision 0 the driver instead uses the
   buffer value shifted right by one with bit 7 taken from Status bit 6. The driver's comment says why: a first-revision part takes the
   line-control bit as the start bit of the next character, so the real start bit is read as data bit 0, the top data bit is lost and,
-  when it was 1, shows as the parity flag (software expectation, public IRIX source).
-- Receive-full clears on the read (software expectation): the IRIX interrupt handler loops on Status bit 4, reading the Receive Buffer
+  when it was 1, shows as the parity flag (established, public IRIX source).
+- Receive-full clears on the read (established): the IRIX interrupt handler loops on Status bit 4, reading the Receive Buffer
   each time, and `pckm_flushinp` drains stale input the same way (up to 25 000 reads); both would never end if the read did not
   clear the bit. NetBSD's interrupt handler reads once per interrupt.
 - Errors: the IRIX interrupt handler tests Status bits 7:6 (`& 0xc0`) before each read, counts them (`pckm_parity`) and, by
@@ -187,7 +187,7 @@ disagrees with table 70. Read in full, it answers several questions the tables l
   reading the lines, would settle it).
 - Register order: the source numbers the registers transmit 0, receive 1, status 2, control 3, while table 70, the
   Linux structure and the IRIX and NetBSD drivers put control at `0x10` and status at `0x18`. The table and the
-  drivers win (established for the table, software expectation for the drivers); the source's numbering is a
+  drivers win (established for the table, established for the drivers); the source's numbering is a
   conflict in the document, not a second layout.
 
 ## Data format and byte order
@@ -202,13 +202,13 @@ disagrees with table 70. Read in full, it answers several questions the tables l
 
 The specification gives no start-up sequence (its procedure sections are placeholders, [mace] 142). Software does:
 
-- Linux `maceps2_open` (software expectation): write control with the clock-inhibit-after-transmit and reset bits
+- Linux `maceps2_open` (established): write control with the clock-inhibit-after-transmit and reset bits
   (`0x21`), wait 100 microseconds, then write control with receive clock enable, transmit enable and receive
   interrupt enable (`0x1a`). It never sets the transmit interrupt enable.
-- IRIX `pckm_attach` and `pckm_enable_interrupt` (software expectation): read the peripheral controller's ring-base
+- IRIX `pckm_attach` and `pckm_enable_interrupt` (established): read the peripheral controller's ring-base
   register to set a revision flag (see Revision differences), set the receive
   interrupt enable (bit 3) on both ports and add the keyboard and mouse request bits to the MACE ISA interrupt mask.
-- NetBSD `macekbc` follows the send sequence above and waits for transmit-buffer-empty (software expectation).
+- NetBSD `macekbc` follows the send sequence above and waits for transmit-buffer-empty (established).
 
 ## DMA
 
@@ -223,8 +223,8 @@ programmed I/O.
   clear; the design source stores it and rewrites both flags at the next frame (inferred for the chip, see
   [Design source in the specification](#design-source-in-the-specification)).
 - IRIX counts the flags in its interrupt path and either reinitialises both ports or prints a message, and never
-  clears them itself (software expectation, see the send and reply section above). Linux ignores both flags and hands
-  every received byte up (software expectation, `maceps2.c`).
+  clears them itself (established, see the send and reply section above). Linux ignores both flags and hands
+  every received byte up (established, `maceps2.c`).
 - Writes while the transmit buffer is busy are not defined by the specification or its design source (see Unknown).
 
 ## Revision differences
@@ -233,9 +233,9 @@ programmed I/O.
   (established for the document, [mace] 139 to 142).
 - IRIX tests bit 4 of the peripheral ring-base register at attach and calls the result a MACE revision. With the flag
   set, a set status bit 6 on a reply byte makes it discard the byte and resend. With the flag clear, it rebuilds the
-  receive byte from the buffer shifted right by one and status bit 6 as bit 7 (software expectation; see
+  receive byte from the buffer shifted right by one and status bit 6 as bit 7 (established; see
   [the MACE page](../mace/README.md#what-identifies-the-chip-and-its-revision) for the open question about that bit).
-- The driver's comment (software expectation) is the only account of what differs: a first-revision part mis-frames the
+- The driver's comment (established) is the only account of what differs: a first-revision part mis-frames the
   receive byte as above. Which MACE revisions take each path, and whether the part really behaves so, is unknown; would be
   settled by a PS/2 register capture from a first-revision O2 or a MACE 1.0 specification (not held). Linux and NetBSD
   read status only for receive-full and transmit-empty and take no revision path.
@@ -245,20 +245,20 @@ programmed I/O.
 - The auxiliary device polls the clock at 100 microsecond intervals, so a clock-enable change needs at least that
   settling time (established, [mace] 141). Software uses 100 microseconds after the control write of zero (see send
   sequence), polls status every 2 to 10 microseconds for idle (IRIX, NetBSD) or 50 microseconds (Linux), and every
-  250 microseconds for a reply (IRIX) (software expectation).
+  250 microseconds for a reply (IRIX) (established).
 - The clock period and bit timing are not published (see Unknown).
 
 ## Errata and driver workarounds
 
 - The specification has no PS/2 bug list; its only bug list covers the PCI host bridge of revision 0 ([mace] 167).
 - IRIX's revision-flag branch (Revision differences) is the one revision-dependent workaround. Linux and NetBSD add none
-  (software expectation).
+  (established).
 
 ## Board wiring
 
 - The keyboard bank is at `0x1f320000` and the mouse bank at `0x1f320020`; the interrupt requests are ISA status bits
   9 and 11, which join CRIME slot 5 (established, [mace] 125, 179 and 181). Linux binds them to its keyboard and mouse
-  interrupt numbers (software expectation).
+  interrupt numbers (established).
 - Both external connectors are 6-pin mini-DIN with the same pinout: pin 1 data, pin 3 ground, pin 4 +5 V power, pin 5
   clock, pins 2 and 6 reserved (established, SGI *O2 Workstation Hardware Reference Guide*, 007-3275-002, 1996,
   appendix A, table A-4, printed page 184). The data and clock are the open-collector lines of the port.
@@ -290,7 +290,7 @@ programmed I/O.
   keyboard attached, leave the receive buffer full (type a key, do not read), then
   type a second key, read the buffer and Status twice, and write the Transmit
   Buffer twice in a row with a status read between; record what each read returns.
-  Receive-full clearing on the read is a software expectation above.
+  Receive-full clearing on the read is established above.
 - What happens when reset is asserted during a frame in flight. Smallest test: hold a key so the device is
   mid-frame, write control `0x20`, then `0x10`, and read status, control and the receive buffer, with the
   lines on a logic analyser.

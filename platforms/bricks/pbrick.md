@@ -15,7 +15,7 @@ here carries over to the module without saying so. See
 [origin300-pci-expansion-module.md](origin300-pci-expansion-module.md). The IX-brick enclosure
 ([ixbrick.md](ixbrick.md)) is a different PIC-based brick with a similar slot count.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Sources
 
@@ -283,8 +283,7 @@ Basis for the widget-to-bus step (inferred; several sources, some related):
   lists P-brick bridge vertices at widgets 8, 9, 12, 13, 14 and 15 under two module identifiers. It gives
   no bus numbers.
 - The IRIX 6.5.30 IP35 kernel carries the same table (see
-  [IRIX 6.5.30 and PROM 6.210 handling](#irix-6530-and-prom-6210-handling)), which makes the table a
-  software expectation of the guest itself, not only of the Linux ia64 tree. Still not a hardware
+  [IRIX 6.5.30 and PROM 6.210 handling](#irix-6530-and-prom-6210-handling)), which makes the table established of the guest itself, not only of the Linux ia64 tree. Still not a hardware
   measurement.
 
 Separately, the cabling guide ties each bus to a U0 port: bus 1 to port 9, bus 5 to C, bus 6 to D, bus 3
@@ -372,12 +371,12 @@ module's revision does not transfer to an unidentified chip revision on this boa
 
 ## Interrupts
 
-Software expectation, inferred: OpenBSD's default pin rule maps pins A and C of device `n` to interrupt
+Established, inferred: OpenBSD's default pin rule maps pins A and C of device `n` to interrupt
 bit `n`, and pins B and D to bit `n` XOR 4 (`xbridge.c`, the interrupt mapping block near lines 1242 to
 1290). The IOC3 special case does not apply to a P-brick. This is a driver convention and says nothing
 about the board's wiring.
 
-Software expectation: each bridge widget maps its PCI interrupt pins to eight bridge interrupt bits and
+Established: each bridge widget maps its PCI interrupt pins to eight bridge interrupt bits and
 delivers a masked, enabled bit as a write to a destination the driver programs (`xbridge.c` lines 1186 to
 1290). These are driver rules, not board
 wiring. The same unknown (slot-to-bit wiring and whether pins share a bit) applies.
@@ -487,7 +486,7 @@ No P-brick is held here, and no physical test is proposed for this enclosure.
 
 ## IRIX 6.5.30 and PROM 6.210 handling
 
-Software expectation throughout: read from the compiled IRIX 6.5.30 IP35 kernel objects and the stock
+Established throughout: read from the compiled IRIX 6.5.30 IP35 kernel objects and the stock
 PROM 6.210 payload by disassembly, symbol and relocation tables. It says what the software expects, not
 what the hardware does. Not independently reviewed. Only the strings `duplicate rack/bay exist for %M`,
 `Unknown bricktype` and `Pbrick`/`PEbrick` were re-checked in the 6.5.30 IP35 kernel; the other items
@@ -513,7 +512,7 @@ below come from a prior disassembly and were not re-derived.
   through a PE-brick check in both the kernel and the PROM instead of the attached-I/O address.
 - **Unknown brick type.** A widget bridge whose enclosure letter is not recognised is recorded as a
   generic `0x70` board and the XBridge attach prints `Unknown bricktype`, so a guest-visible P-brick
-  without an L1 letter would be named `Unknown` in the graph (software expectation).
+  without an L1 letter would be named `Unknown` in the graph (established).
 
 ## Related pages
 

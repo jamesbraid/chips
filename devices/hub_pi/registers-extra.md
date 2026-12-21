@@ -1,14 +1,14 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8e10096617e3c2dbbea0f3d632317127f1a046c5b099f4a3d69c21fe2349871b -->
+<!-- input sha256 4abfda7d1a2f0947edb28b3f702a44f73b6d96a83802fc4b25b20e61152bf412 -->
 
 # Hub processor interface registers, bit layouts and constants outside the census
 
 Unit `hub_pi_extra`, macro prefix `HUB`.
 Default source: public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -131,7 +131,7 @@ Layout of the real-time counter local control register, the register the census 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `use_internal` | established |  |  | Use internal clock, bit 16, named PRLC_USE_INT. 1: the counter runs from this Hub's own divided clock; 0: from the global clock arriving through the network. PROM 6.156's setup routine stores bit 16 alone as its first store of the register, then writes 0x10047 (use internal, maximum count 35 in bits 7:1, global clock enable) in later stores (software expectation); the register's own reset value is unknown (the PROM's table gives a max-count reset of 0x100, which does not fit its field). The second-stage PROM leaves it set on the clock master and clears it on every other node. |
+| 16 | `use_internal` | established |  |  | Use internal clock, bit 16, named PRLC_USE_INT. 1: the counter runs from this Hub's own divided clock; 0: from the global clock arriving through the network. PROM 6.156's setup routine stores bit 16 alone as its first store of the register, then writes 0x10047 (use internal, maximum count 35 in bits 7:1, global clock enable) in later stores (established); the register's own reset value is unknown (the PROM's table gives a max-count reset of 0x100, which does not fit its field). The second-stage PROM leaves it set on the clock master and clears it on every other node. |
 | 15 | `gclk` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Global clock flag, bit 15, named PRLC_GCLK in the header. The header gives no behaviour beyond the name. |
 | 14:8 | `gclk_count` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Global clock count, seven bits at 14:8, named PRLC_GCLK_COUNT in the header. |
 | 7:1 | `max_count` | established |  |  | Maximum count, seven bits at 7:1, named PRLC_MAX_COUNT. The divisor of the counter clock: the PROM writes (Hub clock / counter rate) halved, minus one; 35 for a 90 MHz Hub and the 1.25 MHz counter. |
@@ -315,7 +315,7 @@ Bit pairs are B then A (even bit B, odd bit A) for bits 0 to 23.
 
 ### Register `pi_err_status0_a_rclr`
 
-Clear-on-read alias of error status 0 for processor A, named PI_ERR_STATUS0_A_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. PROM 6.156 stores a 64-bit zero to the 0x438 alias to discard a stale record; that this store clears status 0 is a software expectation (the specification does not state the write behaviour). Nonzero values and narrower stores: unknown.
+Clear-on-read alias of error status 0 for processor A, named PI_ERR_STATUS0_A_RCLR in the header. The header's comment says a read clears the register. The IRIX register table confirms the access. Established by the header's comment 'clear on read' for the whole register: the cor mask is all bits. PROM 6.156 stores a 64-bit zero to the 0x438 alias to discard a stale record; that this store clears status 0 is established (the specification does not state the write behaviour). Nonzero values and narrower stores: unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

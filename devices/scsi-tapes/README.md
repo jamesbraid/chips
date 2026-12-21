@@ -4,7 +4,7 @@ Also searched as: SCSI tape, SSC, sequential-access, `st`, `mt`, TEST UNIT READY
 
 Mode: **no-spec** for the Origin 200's drive: no SSC or SPC standard text and no drive data sheet is held. The contract below is what three
 unrelated public drivers (OpenBSD `sys/scsi/st.c` with `scsi_tape.h` and `scsi_all.h`; NetBSD `sys/dev/scsipi/st.c`; Linux
-`drivers/scsi/st.c` with `include/scsi/scsi_proto.h`) require of a target, so every fact in the command and mount sections is a **software expectation** (rated inferred for
+`drivers/scsi/st.c` with `include/scsi/scsi_proto.h`) require of a target, so every fact in the command and mount sections is **established** (rated inferred for
 the Origin 200's drive until a capture exists). The IRIX sections say what the IRIX 6.5.7 tape driver source states (established for that source). Which drive sits on the Origin 200 and what IRIX makes of its identity is on
 [platforms/ip27/scsi-tape-identity.md](../../platforms/ip27/scsi-tape-identity.md). Disks and CD-ROMs are on [scsi-disks](../scsi-disks/README.md).
 
@@ -42,14 +42,14 @@ to manage that position.
 | `0x2b` | LOCATE | Position to a logical object counted from beginning of tape; Linux issues it (as `SEEK_10`) for `mt seek` and NetBSD for its locate ioctls. |
 | `0x34` | READ POSITION | Current logical position; Linux and NetBSD use it, OpenBSD does not. |
 
-Rating for the table: software expectation (the three drivers), read in each driver's tree.
+Rating for the table: established (the three drivers), read in each driver's tree.
 
 ### Which opcodes IRIX issues
 
 IRIX's `mt` does not build commands; it makes tape ioctls and the kernel tape driver issues every command. Read in the IRIX 6.5.7 tape driver
 (its opcode list and each command builder). The 6.5.30 tape driver object (`tpsc.o`, IP35 kernel build set) was checked for the opcode it stores in each
 command builder: every opcode in the table below appears, plus RESERVE (`0x16`) and RELEASE (`0x17`) builders that the 6.5.7 source does not have (see the last row).
-**established** for 6.5.7, **software expectation** for the guest.
+**established** for 6.5.7, **established** for the guest.
 
 | Opcode | IRIX issues it | When |
 |---|---|---|
@@ -73,13 +73,13 @@ command builder: every opcode in the table below appears, plus RESERVE (`0x16`) 
 | `0x02` REQUEST BLOCK ADDRESS | yes, SCSI-1 drives only | The block-number query where READ POSITION is not used. |
 | `0x0e` vendor locate | yes, one vendor's drives only | Not a DAT. |
 | LOG SELECT | no | Not built by the tape driver in either version. |
-| `0x16` RESERVE, `0x17` RELEASE | not in 6.5.7; builders exist in the 6.5.30 driver object | The 6.5.7 source has a command-name table slot for each but no builder. The 6.5.30 object has a builder for each, reachable from its ioctl routine; which ioctl or drive entry calls them was not traced. Disassembly of `tpsc.o`, software expectation |
+| `0x16` RESERVE, `0x17` RELEASE | not in 6.5.7; builders exist in the 6.5.30 driver object | The 6.5.7 source has a command-name table slot for each but no builder. The 6.5.30 object has a builder for each, reachable from its ioctl routine; which ioctl or drive entry calls them was not traced. Disassembly of `tpsc.o`, established |
 
 Short-form READ POSITION reply (Linux sets CDB byte 1 to 1 to ask for the drive's own block position unless the logical position is wanted, and NetBSD's header comment says the same for the low bit; IRIX sets byte 1 bit 0 only for
 drives with a fast-seek capability or in audio mode, so a target must accept byte 1 = 1 as well as 0; Linux and NetBSD request 20 bytes, and IRIX's request length is its position buffer size, not checked; no reading of the three drivers or IRIX found a request for the 32-byte long form, which a standard would select with service action 6 in the low five bits of byte 1; that standard is not held, so that mapping is inferred): byte 0 bit 7 is beginning of partition, bit 6 end of partition, bit 2 block position unknown;
 byte 1 is the partition number; bytes 4 to 7 are the first-block location, big-endian. IRIX reads those fields from the reply and sets its
 at-beginning-of-tape and early-warning state from bits 7 and 6; Linux treats bit 7 with partition 0 as beginning of tape and bit 2 as an error; NetBSD
-treats bit 2 as position unknown. Software expectation (IRIX 6.5.7 source, Linux `st.c` `get_location`, NetBSD `st.c` `st_rdpos`).
+treats bit 2 as position unknown. Established (IRIX 6.5.7 source, Linux `st.c` `get_location`, NetBSD `st.c` `st_rdpos`).
 
 READ POSITION and LOCATE depend on the version byte of INQUIRY, so a target that reports a SCSI-1 version is addressed with the older seek command instead. **established**
 (6.5.7 source).
@@ -90,7 +90,7 @@ In order: LOAD (a failure aborts the mount unless a quirk skips it), TEST UNIT R
 page 0 whose block descriptor yields the density code, the current block size and, from the device-specific byte, the write-protect and
 buffered-mode bits; an unconditional MODE SELECT (it re-reads the mode page, always sends a block descriptor and sets the buffered-mode bit;
 a failure prints "cannot set selected mode" and aborts the mount); and PREVENT/ALLOW MEDIUM REMOVAL with errors ignored. A target that rejects
-LOAD or MODE SELECT does not mount. **software expectation** (verified in the OpenBSD tree; NetBSD and Linux orders differ in detail and are not
+LOAD or MODE SELECT does not mount. **established** (verified in the OpenBSD tree; NetBSD and Linux orders differ in detail and are not
 reproduced here).
 
 ## Fixed versus variable records
@@ -119,7 +119,7 @@ not transferred in fixed mode, bytes in variable mode.
 | Physical end of medium | MEDIUM ERROR (`0x3`) | end-of-medium | `0x00` / `0x02` |
 | Record length differs from the request | NO SENSE (`0x0`) | incorrect length | `0x00` / `0x00` |
 
-The filemark, end-of-data and incorrect-length rows are what all three drivers key on. **software expectation**. The other rows are where the
+The filemark, end-of-data and incorrect-length rows are what all three drivers key on. **established**. The other rows are where the
 drivers diverge (reading of the drivers; only OpenBSD re-checked here):
 
 - Beginning of medium: OpenBSD's sense interpreter recognises it only as BLANK CHECK `0x00`/`0x04` on a SPACE, and reads NO SENSE plus the

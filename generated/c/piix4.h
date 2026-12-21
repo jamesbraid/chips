@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1a640797a25c4ef1118388941c94a6ff6398fc908751db95d4a6a9d64facb147 */
+/* input sha256 fb7b51cb3ae885e9626036ca0d95fd200ef2c55c3849c615052f9eb832dff3b9 */
 /* Intel 82371AB PIIX4 (PCI-to-ISA bridge, IDE, USB, power management and SMBus)
  * as wired in the Visual Workstation 320 and 540 */
 #ifndef PIIX4_GEN_H
@@ -232,13 +232,13 @@
 /*
  * X-bus chip select. The PROM writes the byte 0xf4: that sets the extended
  * BIOS, lower BIOS, BIOSCS# write enable, coprocessor error and mouse functions
- * and clears bits 1 and 0, the external keyboard and RTC chip selects (a
- * software expectation). Clearing them while the Super I/O keyboard controller
- * decodes its own ports is consistent with the board using the Super I/O's
- * keyboard controller (inferred). Bit 9 and bit 7 forward the flash regions
- * 0xfff00000 to 0xfff7ffff and 0xfff80000 to 0xfffdffff to the BIOS chip
- * select; the top 64 KiB is always decoded. Which chip select the flash sits on
- * is not stated by any source.
+ * and clears bits 1 and 0, the external keyboard and RTC chip selects
+ * (established). Clearing them while the Super I/O keyboard controller decodes
+ * its own ports is consistent with the board using the Super I/O's keyboard
+ * controller (inferred). Bit 9 and bit 7 forward the flash regions 0xfff00000
+ * to 0xfff7ffff and 0xfff80000 to 0xfffdffff to the BIOS chip select; the top
+ * 64 KiB is always decoded. Which chip select the flash sits on is not stated
+ * by any source.
  */
 /* f0_xbcs: rw16, space piix4_f0, reset 0x3; Intel 82371AB datasheet 290562-001
  * (April 1997) p.57-58 */

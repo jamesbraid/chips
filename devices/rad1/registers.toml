@@ -322,7 +322,7 @@ access = "rw"
 width = 32
 grade = "established"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x9b8-0x9c0; rad_start_dma"
-doc = "ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the driver's conditional move leaves the value register as 0x20000000 (loaded just before for 0x58), so 0x20000000 is written there (software expectation, three driver builds agree). The shadow word is written whole; the driver clears the enable at subsystem start."
+doc = "ADAT output channel control. Start value 0x60000000 on modes 7 and 12; on mode 13 the driver's conditional move leaves the value register as 0x20000000 (loaded just before for 0x58), so 0x20000000 is written there (established, three driver builds agree). The shadow word is written whole; the driver clears the enable at subsystem start."
 
 [registers.adat_out_ctrl.fields]
 enable = { bits = [0, 0], grade = "established", doc = "Channel DMA enable" }

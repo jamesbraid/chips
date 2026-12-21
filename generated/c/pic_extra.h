@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0a06cc4b96ea1d952fff94110172c5865ff199e0a5747d096f14b1f155a66e47 */
+/* input sha256 b82e872cc23f8a2d87067ead1be3925a120e46ce9898ac9263d125325486baaa */
 /* PIC bits outside the census */
 #ifndef PIC_GEN_H
 #define PIC_GEN_H
@@ -494,8 +494,8 @@
  * Widget control. Fields from the register structure plus the mask definitions
  * in bridge.h for the bits the structure leaves reserved (bus, device and
  * function number, parity enables, no-snoop and relaxed ordering). IRIX attach
- * writes bits 55:48, 31:29 and 21 (README, "Registers whose use is software
- * expectation by reading the code" and "The bits 55:48 write in pic_attach2").
+ * writes bits 55:48, 31:29 and 21 (README, "Registers whose use is established
+ * by reading the code" and "The bits 55:48 write in pic_attach2").
  */
 /* word CONTROL_REG: 64 bits */
 #define PIC_CONTROL_REG_WIDTH                        64 /* established */

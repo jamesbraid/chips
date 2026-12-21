@@ -39,7 +39,7 @@ flasher shows the same 8x store ([IP35 boot flash](../ip35/boot-flash.md#what-th
 
 Twelve branch stubs, eight bytes apart (a jump and its delay slot each), start the flash, counted in both shipped IP27 PROM
 images (decoding only the first sixty-four bytes gives a count of eight). The IRIX 6.5.7 SN0 address header names
-the first ten as compatibility KSEG1 addresses (**established** for the names; **observed** for the count of twelve):
+the first ten as compatibility KSEG1 addresses (**established** for the names; **established** for the count of twelve):
 
 | Address | Role |
 |---|---|

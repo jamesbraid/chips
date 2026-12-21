@@ -10,7 +10,7 @@ licence or key material is covered.
 
 ## 1. The software set
 
-Three inst products carry the stack; all are needed (software expectation, install manifests):
+Three inst products carry the stack; all are needed (established, install manifests):
 
 | Product | Carries |
 |---|---|
@@ -36,7 +36,7 @@ SGI"):
 
 ## 2. Probe and attach
 
-Everything in this table is in `xtdigvid_attach` and `xtdigvid_init_board` of K35 (software expectation). "Free" means the value is
+Everything in this table is in `xtdigvid_attach` and `xtdigvid_init_board` of K35 (established). "Free" means the value is
 used or printed but no branch depends on it.
 
 | Step | Access | Required | If not |
@@ -68,7 +68,7 @@ a store-only map RAM. The GIF, the FPGAs and the box are needed only when a libr
 `hinv` shows `controller 0, unit 0, version 0x0` after `ioconfig`; the `version 0x0` is the inventory state word set to 0 at the
 add (**inferred**), not the widget revision.
 
-Driver ioctl numbers the library uses, `0x686476nn` (software expectation): `01` read word, `02` write word (range-checked below
+Driver ioctl numbers the library uses, `0x686476nn` (established): `01` read word, `02` write word (range-checked below
 `0xc00000`, multiple of 4), `03` DMA, `04` raster, `05` get event, `06` set event mask, `07` flush events, `09` set `dm_index`,
 `0b` board reset, `0e` kernel byte-write to the GIF port, `0f` get NIC text, `14` VBOB send, `16` pipe ownership, `19` store a
 jack-control block, `1f` get custom-format definitions.

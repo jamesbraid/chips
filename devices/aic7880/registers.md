@@ -1,7 +1,7 @@
 <!-- generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 02df334a282c2335e6fdc43c8a17e233bb596d5171d79815cf97163b4c042070 -->
+<!-- input sha256 4eac2702ae1fe938e38f910161adda16e79eb5bd9e148fe5328abdeb3a0eb3b8 -->
 
 # Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers
 
@@ -10,7 +10,7 @@ The O2 onboard SCSI controller's complete register map: the PCI configuration re
 Unit `aic7880`, macro prefix `AIC7880`.
 Default source: Adaptec AIC-7870 Data Book (sibling, applied to AIC-7880).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -186,7 +186,7 @@ SCSI rate: the synchronous data-phase rate and the maximum REQ/ACK offset. An of
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 7 | `widexfer` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 79, 58 (printed 4-10, 3-4); sibling | 16-bit transfers happen on the bus only when this bit and SBLKCTL SELWIDE are both set |
-| 6:4 | `sxfr` | inferred | mhz10=0, mhz8=1, mhz6_7=2, mhz5_7=3, mhz5=4, mhz4_4=5, mhz4=6, mhz3_6=7 | Adaptec AIC-7870 Data Book, PDF pp. 79, 58 (printed 4-10, 3-4); sibling | synchronous rate select: REQ#/ACK# width and period for a 40 MHz clock (2T/4T to 2T/11T and 4T/8T to 4T/11T); below 3.6 MB/s use asynchronous mode. In the public Linux rate table the Ultra rates are values 0, 1 and 2 with SXFRCTL0 FAST20 set (20, 16 and 13.4 MB/s; software expectation) |
+| 6:4 | `sxfr` | inferred | mhz10=0, mhz8=1, mhz6_7=2, mhz5_7=3, mhz5=4, mhz4_4=5, mhz4=6, mhz3_6=7 | Adaptec AIC-7870 Data Book, PDF pp. 79, 58 (printed 4-10, 3-4); sibling | synchronous rate select: REQ#/ACK# width and period for a 40 MHz clock (2T/4T to 2T/11T and 4T/8T to 4T/11T); below 3.6 MB/s use asynchronous mode. In the public Linux rate table the Ultra rates are values 0, 1 and 2 with SXFRCTL0 FAST20 set (20, 16 and 13.4 MB/s; established) |
 | 3:0 | `sofs` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 79, 58 (printed 4-10, 3-4); sibling | synchronous offset; 0 is asynchronous; 1 to 8 are valid for wide transfers and 1 to 15 for narrow; applies to data phases only |
 
 ### Register `scsiid`

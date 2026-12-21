@@ -10,7 +10,7 @@ Constants only. The BCM5701's register map is Broadcom's programmer's guide (57X
 Unit `bcm5701`, macro prefix `BCM5701`.
 Default source: Broadcom BCM57XX Host Programmer Interface Specification 57XX-PG105-R (2008-01-29); IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3; OpenBSD bge.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Constants
 

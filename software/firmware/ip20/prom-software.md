@@ -6,7 +6,7 @@ This page records what the shipped IP20 PROM image `SGI Version 4.0.5D Rev A IP2
 image alone, as MIPS code loaded at virtual `0xbfc00000` (image offset = address minus `0xbfc00000`). Addresses below are image addresses in
 that window; the `0x9fc` and `0xbfc` windows are the same bytes.
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Disassembly is from the MIPS objdump in the toolchain container, over the whole image; the decompiler was not used. Register
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Disassembly is from the MIPS objdump in the toolchain container, over the whole image; the decompiler was not used. Register
 names for the memory controller (MC) come from the public Linux `arch/mips/include/asm/sgi/mc.h` (v5.3), the names for the first peripheral
 controller (HPC1) from the public NetBSD `sys/arch/sgimips/hpc/hpcreg.h`. The ARC component and memory-type numbers follow the public ARC
 specification and the same NetBSD tree. Cross-references that only name a binary address were each confirmed by finding the `lui` plus
@@ -81,7 +81,7 @@ a 32-bit register at **MC `+0x30`** (bit `0x1` PRE, `0x2` chip select, `0x4` clo
 - The value stored is `0x10000`, CPUCTRL0 bit 16, the warm restart of the R4000 (MC specification section 5.1, `WR_ST`; NetBSD `IMC_CPUCTRL0_WRST`). It is not the
   little-endian select (`0x40000`, bit 18) or the R4000 warm reset (`0x80000`, bit 19). Inferred: it restarts the CPU so that the mode stream is re-read from the
   EEPROM word just written. XOR mask `0x8400` changes bits 15 and 10: the firmware source defines `0x8000` as the little-endian select and `0x0400` as the big-endian select
-  ([byte-order.md](../byte-order.md), [the Indigo2 reset page](../../../platforms/ip22/reset-byte-order.md)), so the XOR swaps the two; established, *software expectation*.
+  ([byte-order.md](../byte-order.md), [the Indigo2 reset page](../../../platforms/ip22/reset-byte-order.md)), so the XOR swaps the two; established, *established*.
 - **Code that executes correctly when fetched little-endian.** The path from `0xbfc003c0` to `0xbfc003fc` contains no load or store at
   all, and `0xbfc01320` to `0xbfc01548` use only word loads and stores to the MC plus the single HPC byte pair above; the 32-bit instruction
   words are unaffected by the CPU's byte order because the R4000 fetches instructions a word at a time. So the test, the flip and the

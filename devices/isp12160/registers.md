@@ -1,7 +1,7 @@
 <!-- generated from devices/isp12160/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 77368501a92aa1e0a4d6c28cfe729c34ba66e5a7fe561dd4f2210af739291496 -->
+<!-- input sha256 2fb2e82a3b5d0e16e8a9229792591273e1043d0c73d8f29b2d032b65cfa93952 -->
 
 # QLogic ISP12160 dual-channel Ultra3 SCSI host adapter (PCI 1077:1216), host registers, mailbox protocol and queue entry formats
 
@@ -10,7 +10,7 @@ The two-channel QLogic SCSI host adapter on the Origin 300 IO-8 board and the Or
 Unit `isp12160`, macro prefix `ISP12160`.
 Default source: QLogic ISP12160A data sheet (1999); QLogic QLA12160 hardware installation guide (2001); IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; IRIX 6.5 Octane SCSI driver object; Linux qla1280, NetBSD isp and OpenBSD qlw drivers (pins in references/documents/INDEX.md); stock PROM 6.210 SCSI diagnostic.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -169,7 +169,7 @@ Data DMA channel 1 control, bank 3 only. IRIX writes 0xe during reset.
 | `CMD_SEGMENTS_OFFSET` | 0x20 | established | IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object | First data segment of the 32-bit form (address, length, 8 bytes each); in the 64-bit form the first segment starts at 0x28 (low address, high address, length, 12 bytes each) after eight reserved bytes. |
 | `CMD_SEGMENT_COUNT_OFFSET` | 0x12 | established | IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object | 16-bit total data segment count of the command, over all its entries. |
 | `CMD_TIMEOUT_OFFSET` | 0x10 | established | IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object | 16-bit timeout in seconds; OpenBSD rounds a non-zero request up to one second. |
-| `CONTROLLER_PROGRAM_WORDS` | 0x361d | inferred | IRIX 6.5 Bedrock-class controller object: the separate ISP12160 controller program it carries is 27,706 bytes, and the program's image header word at index 3 is this value | Length in 16-bit words of the controller program the IRIX 6.5 Bedrock-class object downloads to this part, read from zero-based image word 3. The value is the length of one shipped program. It is a software expectation, not a chip fact, and says nothing about the RAM the chip has. |
+| `CONTROLLER_PROGRAM_WORDS` | 0x361d | inferred | IRIX 6.5 Bedrock-class controller object: the separate ISP12160 controller program it carries is 27,706 bytes, and the program's image header word at index 3 is this value | Length in 16-bit words of the controller program the IRIX 6.5 Bedrock-class object downloads to this part, read from zero-based image word 3. The value is the length of one shipped program. It is established, not a chip fact, and says nothing about the RAM the chip has. |
 | `CONT_SEGMENTS_OFFSET` | 0x4 | established | IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object | First segment of a continuation entry in the 64-bit form (the 32-bit form has four reserved bytes first, so its first segment starts at 8). |
 | `DRIVER_SELECTION_TIMEOUT_DEFAULT` | 0xfa | inferred | IRIX 6.5 Octane SCSI driver object: per-bus record defaults for device 0x1216 | Selection timeout the Octane driver stores in its per-bus record and then programs with the selection-timeout command. It is the driver's own default, not a chip default. |
 | `ENTRY_HANDLE_OFFSET` | 0x4 | established | IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object | 32-bit command handle, returned unchanged in the status entry. |

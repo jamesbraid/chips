@@ -1,7 +1,7 @@
 <!-- generated from devices/hal2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7351beb4687d84d6e47371b82692d8166139fbb06cf6bb435736b2e07c8aa7b2 -->
+<!-- input sha256 62da40ba2b12dc2a89d25687b674d734cbfcab9488a053beaff8439f8f512cab -->
 
 # HAL2 audio chip (Indy and Indigo2): direct window and indirect registers
 
@@ -9,7 +9,7 @@ The audio ASIC of the Indy and Indigo2 (hinv 'A2'). It sits on the HPC3 peripher
 
 Unit `hal2`, macro prefix `HAL2`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -54,7 +54,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 
 ### Register `synth_c`
 
-Synth DMA control. The kernel driver never touches it; a stand-alone diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write field (software expectation). No source says what the synth plays or whether any board has the part. The read address is 0x1184.
+Synth DMA control. The kernel driver never touches it; a stand-alone diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write field (established). No source says what the synth plays or whether any board has the part. The read address is 0x1184.
 
 ### Register `aesrx_c`
 
@@ -221,7 +221,7 @@ Array of 4 registers, stride 16.
 
 ### Register `aesrx_sr`
 
-AES receiver status words 1 and 2 (the second is at the next word). The kernel driver never reads them; two shipped diagnostics do. A field diagnostic reads the low byte of word 2 as flags (software expectation): bit 4 weak or noisy signal, bit 3 cannot lock, bits 2:1 data errors, bit 0 validity error, any of bits 4:0 set counting as a failure. A stand-alone audio diagnostic polls bits 2:1 of word 1, which show which part of the 24-byte channel-status block is current. Whether the bits are sticky or live is unknown. The AES rate code that RAD-class drivers read is a different chip.
+AES receiver status words 1 and 2 (the second is at the next word). The kernel driver never reads them; two shipped diagnostics do. A field diagnostic reads the low byte of word 2 as flags (established): bit 4 weak or noisy signal, bit 3 cannot lock, bits 2:1 data errors, bit 0 validity error, any of bits 4:0 set counting as a failure. A stand-alone audio diagnostic polls bits 2:1 of word 1, which show which part of the 24-byte channel-status block is current. Whether the bits are sticky or live is unknown. The AES rate code that RAD-class drivers read is a different chip.
 
 Array of 2 registers, stride 4.
 

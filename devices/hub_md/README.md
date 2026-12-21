@@ -19,8 +19,8 @@ Mapped uncached accesses, the region-present register and the memory configurati
 The field layouts, bank-size codes and default constants come from the public Linux SN0 Hub
 memory and directory header (Linux v7.2-rc7). The header
 gives names, masks and shifts. It gives no access types and no reset values. The header's default constants are graded
-inferred. Resets in `registers-extra.toml` come from the IRIX register table (software expectation, not a hardware read; see
-[Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated)); the hardware
+inferred. Resets in `registers-extra.toml` come from the IRIX register table (established, not a hardware read; see
+[Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-established-unless-stated)); the hardware
 reset of every register is unknown.
 
 - **Memory configuration.** Eight three-bit bank size codes at bits 23:0, a four-bit reply
@@ -33,7 +33,7 @@ reset of every register is unknown.
   module (both established; that the select permutes which DIMM serves a bank window is inferred). IRIX source treats
   the field as 0 or 2 only and, when it is non-zero, swaps each bank pair of the register's size codes to recover the
   physical module order; the PROM uses the swap to make bank 1 the base of memory when bank 0 is absent or disabled
-  (software expectation). See
+  (established). See
   [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
 - **Bank size codes.** Code 0 is empty. Codes 1 to 10 are 8 MB, 16 MB, 32 MB, 64 MB, 128 MB, 256
   MB, 512 MB, 1 GB, 2 GB and 4 GB. The bank size in bytes is 4 MB shifted left by the code. The
@@ -80,7 +80,7 @@ reset of every register is unknown.
 - **DIMM initialisation.** Both registers have a four-bit select at 35:32 and a twelve-bit mode field
   at 11:0.
 - **DIMM initialisation sweep.** The IP27 PROM writes each of the two registers sixteen times, with the select running 0
-  to 15 and the mode field a constant `0x029` (software expectation, PROM disassembly, as the datasheet recorded it). The
+  to 15 and the mode field a constant `0x029` (established, PROM disassembly, as the datasheet recorded it). The
   fields are write-only.
 
 ## One-wire control (`MD_MLAN_CTL`, microlan, NIC)
@@ -88,7 +88,7 @@ reset of every register is unknown.
 Also searched as: MicroLAN, NIC register, DS2505, DS1982, node-board identity bus, `0x2000a8`.
 
 The register at `0x2000a8` drives one Dallas 1-Wire line, one bit slot per write. The IRIX kernel and the PROM use
-the same access routine (software expectation: IRIX source, which defines the routine in full, and the kernel's one-wire accessor at `0x6a4d0`):
+the same access routine (established: IRIX source, which defines the routine in full, and the kernel's one-wire accessor at `0x6a4d0`):
 
 - **Access.** Doubleword loads and stores only. The word it builds uses 34 bits (33:0); nothing above bit 33 is
   used. Software writes the control word, then **polls the same register until bit 1 is set, with no timeout**, then
@@ -99,10 +99,10 @@ the same access routine (software expectation: IRIX source, which defines the ro
   writing them. That a write starts a new slot and clears done is inferred: without it the poll after the second
   slot would end at once on the first slot's done flag. Whether a guest store to bits 1:0 sticks is not tested by any
   software, so it is unknown.
-- **Fields written** (software expectation, IRIX source): bits 33:27 and 26:20 are the two seven-bit phase values, both set to
+- **Fields written** (established, IRIX source): bits 33:27 and 26:20 are the two seven-bit phase values, both set to
   `(hub clock in MHz / 2) - 1`, which makes one tick of the pulse and sample fields one microsecond; bits 19:10 are
   the pulse length in those ticks and bits 9:2 the sample time. The IRIX register table resets the phase fields to `0x31` in
-  each (software expectation, a 100 MHz hub clock; the completion-bit conflict is under
+  each (established, a 100 MHz hub clock; the completion-bit conflict is under
   [One-wire records](#one-wire-records-seen-on-real-machines-and-what-is-unsettled)).
 - **Slot recipes the software uses** (pulse, sample, recovery delay in microseconds): reset and presence
   detect 520, 65, 500 (data bit reads 0 when a part answers); write 1: 6, 110, 0; write 0: 80, 30, 0; read bit:
@@ -111,7 +111,7 @@ the same access routine (software expectation: IRIX source, which defines the ro
   `0x09` (DS1982) the two 32-byte manufacturing pages A and B through the memory-read command `0xf0`, with
   CRC-16 on each page; the DS2505's redirection map is read with the status command `0xaa` at address `0x0100`:
   eight groups of eight bytes each followed by two CRC bytes, so status addresses `0x100` to `0x13f` and **nothing
-  above `0x13f`** (software expectation, IRIX source; the PROM's own copy of the routine is the same). Memory pages are read
+  above `0x13f`** (established, IRIX source; the PROM's own copy of the routine is the same). Memory pages are read
   at page number times 32 after following the redirection map.
 - **Who uses the data.** The PROM and kernel format it into a text record (part, name, serial, revision, group,
   capability, variety, and the 48-bit laser id of the part); the PROM's node-board read fails the node's NIC if the
@@ -128,7 +128,7 @@ Also searched as: flash controller, flash PROM command register, strided flash w
 The Hub has **no separate flash controller register block**. The boot flash is memory-mapped through the Hub, and the
 only Hub registers that touch it are the timing fields in `MD_MEMORY_CONFIG` (write timing at 48:44, cycle timing at
 53:49) and the flash-ready bit 4 of `MD_SLOTID_USTAT`. Everything else is plain loads and stores to the flash window
-(software expectation, IRIX source of the flash programmer, which handles Am29F080 and Am29LV800 parts):
+(established, IRIX source of the flash programmer, which handles Am29F080 and Am29LV800 parts):
 
 - **Reads** may only be word or doubleword loads; the Hub turns them into four- and eight-byte flash reads. Bytes
   are contiguous, so byte *n* of the chip is at window offset *n* and software extracts it from the word.
@@ -144,7 +144,7 @@ only Hub registers that touch it are the timing fields in `MD_MEMORY_CONFIG` (wr
 
 Also searched as: node slot id, slot bits, hub slot, third node of an Origin 2000, parking a node's processor.
 
-Software reads only the low byte; the slot field is not the node number (that is `NI_STATUS_REV_ID`, see [node numbers](../../platforms/ip27/node-ids-and-assignment.md)) and does not name the module. The decode depends on the board's machine type word (SN0 or SN00, `mach_type` in the flash configuration block, see [node configuration](../../platforms/ip27/node-configuration.md)). Software expectation, IRIX source (`hub_slotbits_to_slot`, `get_my_slotid`, `get_node_slotid`).
+Software reads only the low byte; the slot field is not the node number (that is `NI_STATUS_REV_ID`, see [node numbers](../../platforms/ip27/node-ids-and-assignment.md)) and does not name the module. The decode depends on the board's machine type word (SN0 or SN00, `mach_type` in the flash configuration block, see [node configuration](../../platforms/ip27/node-configuration.md)). Established, IRIX source (`hub_slotbits_to_slot`, `get_my_slotid`, `get_node_slotid`).
 
 SN0 boards (Origin 2000, Onyx2) decode bits 2:0:
 
@@ -180,15 +180,14 @@ Ratings: software expectations from IRIX source, shipped binaries and public Lin
 - **Console choice depends on the junk-bus UART's presence test.** The firmware's console-selection routine treats this port as
   the highest-priority console and moves on only when its presence test fails, so a model that lets the test pass by
   accident (returning the last value written, or a general fallback over the range) silently redirects the console.
-  Software expectation.
+  Established.
 - **Indicator registers.** The one-register-per-processor indicator writes carry the firmware's progress and failure codes (one
   byte codes: progress `0x00` to `0x60` in boot order, failures `0x81` to `0xb5`) as a single 64-bit store with no
   read-modify-write; the firmware's character-wait routine reuses the register to flash a pattern against the base `0x80`.
   OpenBSD and Linux write the same address for unrelated purposes (initialising on-board devices, enabling an ethernet
-  transceiver), so a value seen there is not necessarily a fault. Software expectation; the register is write-only.
+  transceiver), so a value seen there is not necessarily a fault. Established; the register is write-only.
   On an SN00 board (Origin 200) the same writes go to the first and fifth registers of the second block instead, `0x220080`
-  for the first processor and `0x2200a0` for the second, a spacing of `0x20` per processor against `8` on SN0 (software
-  expectation, IRIX source: the kernel and PROM indicator routines test the board type and pick the address).
+  for the first processor and `0x2200a0` for the second, a spacing of `0x20` per processor against `8` on SN0 (established, IRIX source: the kernel and PROM indicator routines test the board type and pick the address).
 - **Flash ready.** Software that polls the flash-ready bit of `MD_SLOTID_USTAT` before a flash access waits forever if it
   reads clear (inferred); the IRIX flash programmer does not use the bit (see [Boot flash access](#boot-flash-access)).
 - **Interrupts and errors.** Memory and directory single-bit errors, the error latches and the interrupt levels they use are
@@ -211,7 +210,7 @@ Ratings: software expectations from IRIX source, shipped binaries and public Lin
 - Board wiring: slot, flash and I2C bits are in [Slot identity](#slot-identity-md_slotid_ustat-0x220048-what-it-holds-for-each-node-of-a-module)
   and the one-wire bus in [One-wire control](#one-wire-control-md_mlan_ctl-microlan-nic).
 
-## Firmware evidence for the memory and directory unit (software expectation unless stated)
+## Firmware evidence for the memory and directory unit (established unless stated)
 
 Everything here is read from IRIX 6.5.7 firmware source and the PROM 6.156 image, so it says what software
 expects, not what silicon does. Nobody has read these registers on a machine.
@@ -221,7 +220,7 @@ hwreg reader, which ORs each declared field reset into zero) gives `0x001e_7fbc_
 every bank code 7, reply guarantee `0xf`, directory-format and ignore-ECC bits both 1, bits 31:30 clear, DIMM select
 0, flash write timing 7, flash cycle timing 15, second timing pair 15 (bits 38:34) and 31 (bits 43:39); 54 bits are
 defined and the rest read zero. The composite default constant in the IRIX memory header evaluates to the same value
-but is the same lineage. The header calls its own constant a value software writes, so the table value is software expectation, not an observed
+but is the same lineage. The header calls its own constant a value software writes, so the table value is established, not an observed
 reset, and the register's reset is graded inferred in [registers-extra.md](registers-extra.md) (the other registers' table resets are graded established in the
 retools sense, because the table states them).
 
@@ -240,7 +239,7 @@ DIMMs, so there is no separate directory population.
 **Origin 200 memory population (established, Origin 200 Owner's Guide 007-3708-002 ch. 1; PROM manual).** Eight
 sockets in four banks of two modules. Modules go in matched pairs, one pair per bank; bank 0 (the outermost pair)
 must be populated; banks 1 to 3 are optional and may differ in size; bank 3 is the innermost. The board has no banks
-4 to 7 although the chip has eight descriptors. Observed (firmware report, not a descriptor read): a 1 GB Origin 200
+4 to 7 although the chip has eight descriptors. Established (firmware report, not a descriptor read): a 1 GB Origin 200
 printed four banks of 256, 512, 128 and 128 MB in index order (PROM `hinv -v` capture posted 2012-06-17 and a
 `hinv -vm` capture posted 2012-11-27); a held 225 MHz Origin 200 reports 2048 MB as four 512 MB banks. Origin 2000 and
 Onyx2 node boards show 512 MB banks on the same Hub (eight 512 MB banks per node on Onyx2 captures; 128 and 256 MB
@@ -251,14 +250,14 @@ each a matched pair of DIMMs. 16-Mb parts give 64 or 128 MB banks (up to 1 GB a 
 (up to 4 GB a node). Directory memory shares the DIMMs, or, above 32 processors, sits in a separate directory DIMM per
 bank. Sizes mix freely if each bank is a matched pair.
 
-**256 MB banks are gated by clock, not board type (software expectation, PROM 6.156 disassembly).** The PROM does
+**256 MB banks are gated by clock, not board type (established, PROM 6.156 disassembly).** The PROM does
 not refuse 256 MB banks by board type. It disables a 256 MB bank only when the node's processor clock is 180 or 195
 MHz: the clock is read in hertz from the flash configuration block (offset 0x10, through the remote boot window),
 divided by 1e6 and compared. The warning is printed at three sites: the early per-node test (`0x1fc5a2fc` to
 `0x1fc5a3f0`), the later all-memory test (`0x1fc4ccbc` to `0x1fc4cd30`) and a third bank check (`0x1fc4692c` to
 `0x1fc46a28`). The PROM needs working memory in bank 0 or 1 (bank 1 may be promoted) and ends with "No useable RAM
 installed" only if neither survives. A held 270 MHz Origin 200 reports 256 MB banks 0 and 1 enabled on both nodes
-(observed, PROM `hinv -v` capture 2012-06-17); a forum report says 256 MB banks needed 250 MHz or faster nodes
+(established, PROM `hinv -v` capture 2012-06-17); a forum report says 256 MB banks needed 250 MHz or faster nodes
 (secondhand). This contradicts the statements elsewhere that the IP27 PROM always refuses 256 MB banks; the page
 [platforms/ip27/klconfig-memory-banks.md](../../platforms/ip27/klconfig-memory-banks.md) and the "refusal path not
 traced" note in [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md)
@@ -290,7 +289,7 @@ unknown: the page says elsewhere that an SN00 board wires address lines 4 to 15 
 [boot-flash.md](../../software/firmware/ip27/boot-flash.md) says which boards need it is not stated. Would be settled by a
 programmer trace or a flash read on a board of each revision.
 
-**Refresh, protection and other register resets (software expectation, the IRIX Hub description table).** Refresh control
+**Refresh, protection and other register resets (established, the IRIX Hub description table).** Refresh control
 (`0x200020`) is read-write in the table, reset `0x400` (threshold 11:0, counter 23:12 zero, enable bit 63 clear), so
 refresh is off with the threshold programmed; the register file records it read-write.
 I/O access protection (`0x200000`) and hub-special access protection (`0x200010`) reset to all ones (permissive). The
@@ -301,10 +300,10 @@ Indicator registers (`0x220050`, `0x220058`) are write-only, 8-bit, reset 0; the
 in the table (the register file records it read-write) and PROM 6.156 also uses it as retained lock storage: at `0xc00000001fc54710` to `0xc00000001fc54730` it
 compares the real-time counter with a deadline (an unsigned `deadline < current count` test, so equality permits one more
 lock test and the next sample normally exceeds the deadline; only an interval that straddles the 52-bit real-time counter
-wrap turns that ordering into a wrap-length wait; software expectation, PROM 6.156 disassembly) and loops while counter 0
+wrap turns that ordering into a wrap-length wait; established, PROM 6.156 disassembly) and loops while counter 0
 bit 15 is set (IRIX 6.5.7 Hub support source
 selects counter 0 as the lock word; that source builds PROM 6.49, so identical control flow is not established). The IRIX
-table also has a companion directory table of twelve registers whose fields all reset to zero: six premium-format directory entry halves (A, B and C, each high and low), four standard-format halves (A and C, each high and low) and the premium and standard protection words. They describe the directory entry layout in memory (the contents of directory storage), not registers in the Hub's address space, so no reset applies to hardware (software expectation, IRIX source).
+table also has a companion directory table of twelve registers whose fields all reset to zero: six premium-format directory entry halves (A, B and C, each high and low), four standard-format halves (A and C, each high and low) and the premium and standard protection words. They describe the directory entry layout in memory (the contents of directory storage), not registers in the Hub's address space, so no reset applies to hardware (established, IRIX source).
 
 **One-wire completion bit.** The register is at least 34 bits wide (upper phase field 33:27), so a model that truncates to
 32 bits turns phase value 44 into 12. The public header's reset constant (both phase fields non-zero, completion clear)
@@ -325,10 +324,10 @@ raw 0 and 1 are invalid and raw 2 and 3 identify a different node class (establi
 `hubmd.h`). With zero-based slot `s`, the I2C bus-arbitration code is `2*s + cpu` where cpu is bit 0 of the read-only
 processor-interface register at Hub-local offset `0x20` (A reads 0, B reads 1): grant signal bytes `0xe0`/`0xe1` and
 `0xe8`/`0xe9` for slot 1, `0xe2`/`0xe3` and `0xea`/`0xeb` for slot 2, `0xe4`/`0xe5` and `0xec`/`0xed` for slot 3,
-`0xe6`/`0xe7` and `0xee`/`0xef` for slot 4 (software expectation). The register's status bits 3 to 7 are independent, so a
+`0xe6`/`0xe7` and `0xee`/`0xef` for slot 4 (established). The register's status bits 3 to 7 are independent, so a
 model must not hard-code `0x14` to `0x17`.
 
-**The block at `0x220000` is a PCF8584 I2C controller on a shipped machine (software expectation).** IRIX names the
+**The block at `0x220000` is a PCF8584 I2C controller on a shipped machine (established).** IRIX names the
 address `KL_I2C_REG`; the PROM library's I2C code drives the Hub's PCF8584 through `0x220000` (data, 8-bit; the control register
 selects own address, clock divider or interrupt vector) and `0x220008` (control/status). The UART header calls the same
 eight registers "not actually a UART", a simulator debugging port compiled only into simulator PROM builds. The PROM
@@ -340,7 +339,7 @@ clear. A controller reporting ready and bus free reads `0x81` (the register layo
 repeatedly looking for a change; the arbitration routine's outer loop exits when bus-not-busy is set and the data byte is
 not a grant value; its inner loop exits only on a grant byte a real system controller writes.
 
-**Junk UART at `0x2200c0` (software expectation; the 64-bit register spacing is from IRIX source, the byte lane is inferred).** Block 2
+**Junk UART at `0x2200c0` (established; the 64-bit register spacing is from IRIX source, the byte lane is inferred).** Block 2
 (`0x2200c0` to `0x2200f8`) is an NS16550-compatible UART in standard register order, one per eight bytes. Reference clock
 12 MHz and 9600 baud, so firmware writes divisor 78 (12e6/9600/16 = 78.125 truncated). Polled; the driver has no interrupt
 handler. Presence test: write `0x55` to the scratch register (`0x2200f8`), write 0 to the interrupt-enable register
@@ -348,10 +347,10 @@ handler. Presence test: write `0x55` to the scratch register (`0x2200f8`), write
 matched. Accesses are 64-bit (the PROM's UART code declares its registers 64-bit aligned for the junk bus, IRIX source) and the byte is the last of the eight in big-endian order (inferred from the big-endian layout of a byte-wide register; no held source states the lane, and runs on an emulator do not count as evidence). With no port fitted the read
 returns 0 and the routine reports absent; the success path was never executed. The production 6.5-base PROM image
 contains no `hubuart` or `junkuart` string and does contain `ioc3` 29 times, with `-DIOC3_UART` and no `-DSABLE` in its
-embedded flags (observed, string search); this is compatible with the Junk console record the page reads from the same
+embedded flags (established, string search); this is compatible with the Junk console record the page reads from the same
 image because names and table data are different things.
 
-**Progress and failure codes (software expectation, IRIX 6.5.7 source, PROM LED code table).** Progress runs `0x00` to `0x60` in boot
+**Progress and failure codes (established, IRIX 6.5.7 source, PROM LED code table).** Progress runs `0x00` to `0x60` in boot
 order (`0x00` reset, `0x08` Hub local registers, `0x1b` junk UART probe, `0x22` POD prompt, `0x2a` boot stack, `0x3a` flash
 init, `0x4a`/`0x4b` memory and directory setup, `0x4e` to `0x51` config graph, widget and entry writes, `0x57` to `0x59`
 error-register save, clear and enable, `0x5c` interrupt test, `0x5e` to `0x60` reset and I2C reset); `0x55` is reserved.
@@ -382,7 +381,7 @@ has nowhere to attach a bring-up serial device. The guide calls the rear connect
 and pinout, and a command set in which anything not escaped with Ctrl+T is relayed to a selected processor. The callout
 figure was read as a rendered image.
 
-**Absent-bank probe details (software expectation, IRIX 6.5.7 `mdir.c`).** An entry's back-door address is the physical
+**Absent-bank probe details (established, IRIX 6.5.7 `mdir.c`).** An entry's back-door address is the physical
 address shifted right by 2, masked, plus the window base, so bank `b`'s entries sit at `[b x 128 MiB, (b+1) x 128 MiB)` in
 the 1 GiB window. The probe's two writes go to different addresses; only the first is read back. For an absent bank the low
 16 bits must not read back as the repeated `0x55` pattern; zero and all ones both qualify and the real value is
@@ -391,14 +390,14 @@ exceptions from reaching memory holes". The two size-checking twins differ only 
 64 MB past the base); a populated bank must match the narrow mask and fail the wide one. Detail of the formula is in
 [prom-memory-sizing.md](../../software/firmware/ip27/prom-memory-sizing.md).
 
-The second timing pair (the header's `UCTLR`, named `UCTRLR` in the IRIX register table) is probably the cycle and write timing of the junk-bus microcontroller block at `0x220000`, as the first pair times the boot flash on the same bus (inferred from the name and from the block being named uController/UART in the same table; no source says it). The PROM stores 10 (`0xa`) in the write field, bits 38:34, in the same read-modify-write that sets the flash timings (software expectation: IRIX PROM source at two sites; PROM 6.156 at `0x1fc59024` to `0x1fc5905c`, where the pool mask at `0x1fcddd90` clears bits 53:44, 38:34 and 29 and `5 << 35` is ored in; only that site was located in the image). Reset is 15 for that field and 31 for the cycle field, which the PROM never writes, and no IRIX kernel path writes either. Which accesses it times is unknown; a Hub specification or bus timing measurement would settle it. Unknown: whether the two errata SGI's firmware guards (a
+The second timing pair (the header's `UCTLR`, named `UCTRLR` in the IRIX register table) is probably the cycle and write timing of the junk-bus microcontroller block at `0x220000`, as the first pair times the boot flash on the same bus (inferred from the name and from the block being named uController/UART in the same table; no source says it). The PROM stores 10 (`0xa`) in the write field, bits 38:34, in the same read-modify-write that sets the flash timings (established: IRIX PROM source at two sites; PROM 6.156 at `0x1fc59024` to `0x1fc5905c`, where the pool mask at `0x1fcddd90` clears bits 53:44, 38:34 and 29 and `5 << 35` is ored in; only that site was located in the image). Reset is 15 for that field and 31 for the cycle field, which the PROM never writes, and no IRIX kernel path writes either. Which accesses it times is unknown; a Hub specification or bus timing measurement would settle it. Unknown: whether the two errata SGI's firmware guards (a
 migration workaround and an error-status workaround, both naming this unit) change the unit's behaviour; the names are
 known, the behaviour was not read. Would be settled by the unit's specification or a hardware measurement.
 
 ## One-wire records seen on real machines, and what is unsettled
 
 **Completion-bit reset (conflict, unsettled).** Three positions exist and none is a measurement: the IRIX 6.5.7 source's Hub
-register description table says the completion bit resets set (its done field reads 1 and each phase field `0x31`, giving `0x18b100002`; software expectation for the register, inferred for silicon); the public header's reset-defaults
+register description table says the completion bit resets set (its done field reads 1 and each phase field `0x31`, giving `0x18b100002`; established for the register, inferred for silicon); the public header's reset-defaults
 constant sets only both phase fields to `0x31` and leaves completion clear, with no mainline consumer; the Bridge specification's
 equivalent bit resets clear. The Bridge one-wire master's low 20 bits match this register field for field (received level 0,
 completion 1, sample offset 9:2, pulse 19:10), and the Hub register is that design plus the two phase fields (inferred); the vendor
@@ -408,11 +407,11 @@ controller only for this platform (the Octane configuration declares it on both 
 in the cache reports a family code the pinned OpenBSD driver does not match (unknown; would be settled by that log's full text and the
 driver's table).
 
-**Serial parse (software expectation).** The firmware searches the manufacturing string for the first module-name substring and the
+**Serial parse (established).** The firmware searches the manufacturing string for the first module-name substring and the
 first serial-field label, copies bytes up to the next delimiter and encodes them into a serial-number structure (order-sensitive
 substring logic). The parse sits behind a machine-variant test and is skipped on the real Origin 200 variant.
 
-**Origin 200 records (observed, third-party captures).** A real Origin 200 `hinv -vm` prints the node record `PIMM_2XT5_1MB`, barcode
+**Origin 200 records (established, third-party captures).** A real Origin 200 `hinv -vm` prints the node record `PIMM_2XT5_1MB`, barcode
 DWK722, part 013-1896-001, revision D at `/hw/module/1/slot/MotherBoard/node`, and the IP29 board barcode DWT421, part 030-1025-002,
 revision J at `.../xtalk/8` (Ebbes dissertation appendix B.2.1, printed p. 93). Other records: `PIMM_1XT5_2MB` part 013-2285-002
 revision A, barcode DRA421 (Schmidt `hinv -mvv`, comp.sys.sgi.hardware, 17 Jan 2003); single-processor 180 MHz 1 MB `PIMM_1XT5_1MB`
@@ -423,11 +422,11 @@ record is known for the 180 MHz 2 MB two-processor or the 270 MHz R12000 4 MB mo
 
 **Group, capability and variety.** These print `ff`, `ffffffff` and `ff` on every real record seen: PIMM, IP29, IP31, base I/O, MIO, KONA,
 Octane and the power supplies (captures by Schmidt, Onyx2, 18 Oct 2003; Pigot, 3 Jun 2003; Eberini, Octane, 1 Feb 2003; an Origin 2400
-`hinv -mvv`, 8 Nov 2007) (observed). IRIX 6.5.30's formatter prints group from page B byte 10, capability from bytes 11 to 14 and variety
-from byte 15 (record bytes 42 to 47) as hex, so those bytes are `0xff` on real parts (software expectation). Whether record bytes 30 and 31
+`hinv -mvv`, 8 Nov 2007) (established). IRIX 6.5.30's formatter prints group from page B byte 10, capability from bytes 11 to 14 and variety
+from byte 15 (record bytes 42 to 47) as hex, so those bytes are `0xff` on real parts (established). Whether record bytes 30 and 31
 and 62 and 63 are the complemented CRC-16 as in the Bridge record is inferred from IRIX reading both through one routine; not observed.
 
-**Origin 2000 records (observed / inferred).** An Onyx2 deskside `hinv -mvvv` (IRIXNet forum, 21 Jun 2024) prints part 030-0733-003, name
+**Origin 2000 records (established / inferred).** An Onyx2 deskside `hinv -mvvv` (IRIXNet forum, 21 Jun 2024) prints part 030-0733-003, name
 IP27, serial DAM254, revision G, group ff, capability ffffffff, variety ff, two 195 MHz R10000 4 MB. The SGI PROM manual names the IP27
 node card 030-0733; the parts catalogue HMM-408-B p. 27 lists 013-1346-002 and 013-1347-002 for one and two processors at 180 MHz 1 MB;
 the one-wire record is expected to carry 030-0733-003 (inferred; no 180 MHz IP27 record is seen). On IP27 the family-`0x0b` Hub record is
@@ -437,7 +436,7 @@ record per module at `slot/n1`; midplane records are `4P1GS_MPLN` 013-1839-001 r
 midplane part fits which module are unsettled. IRIX 6.5.7 PROM source shows the node-local Hub bus may enumerate both a family-`0x0b`
 node or PIMM manufacturing part and a family-`0x09` module-identity part; the PROM Technical Reference says an identity chip exists on each
 board type including the node card, holding a 48-bit laser-burned identifier, with pages carrying board type, revision, barcode serial and
-board-specific data (software expectation; the manual covers two machines and the passage names the larger one). An empty bus is open-drain
+board-specific data (established; the manual covers two machines and the passage names the larger one). An empty bus is open-drain
 with a pull-up, idle high, so every sampled bit reads 1 and completion still signals; the firmware has a nothing-present path (inferred
 from 1-Wire convention).
 
@@ -448,14 +447,14 @@ continuity measurement. Also unknown: the pulse width and sample offset a real p
 
 ## Further facts from the memory and directory datasheet
 
-Software expectation from IRIX 6.5.7 firmware source and the public Linux header unless stated.
+Established from IRIX 6.5.7 firmware source and the public Linux header unless stated.
 
 - **Three one-wire masters on a base Origin 200.** This Hub's `MD_MLAN_CTL`, the Bridge's one-wire master and the I/O controller's MicroLAN are all present, and the GIGAchannel variant keeps all three. The Crossbow's NIC register exists but its MicroLAN controller is nonfunctional. The buses have different responders: the I/O controller's supplies the Ethernet address, the Bridge's the IP29 board identity, and this Hub's a DS2505-compatible record describing the PIMM (population, part number, revision, barcode serial). A reading from one bus does not identify another bus's responder. Which package holds this responder is unknown (see below).
 - **Bit 30 of the memory configuration.** The public header names it `MMC_ARB_MLSS`, an arbitration bit, and the IRIX register table lists it as a read-write field `ARB_MLSS` resetting clear. The public IRIX 6.5.7 source never sets or tests it: the only mentions are the definition and that table entry (established as a search of that tree). The PROM 6.156 image holds no 64-bit constant with only bit 30 set or only bit 30 clear (checked in the payload, so no mask for it is loaded from the constant pool; shifts built in code were not searched). Its meaning is unknown, and no shipped software of ours depends on it; a Hub specification, or a hardware test that sets it and measures memory arbitration, would settle it.
 - **Block layout at `0x220000`.** Two eight-register blocks sit at `0x220000` to `0x220038` and `0x220080` to `0x2200f8`, each named "uController/UART" in the IRIX register table. On SN00 the first and fifth registers of the second block, `0x220080` and `0x2200a0`, are also the per-processor indicators (see Indicator registers above); the other SN0 indicator registers at `0x220050` and `0x220058` are not used there. The public Linux header names sixteen offsets of the second range `MD_UREG1_0` to `MD_UREG1_15` at an eight-byte stride; the junk-bus serial port takes the upper eight, and the stride belongs to the junk bus rather than to the 16550 (an NS16550's registers are a byte wide). The port takes no interrupt (nothing drives or reads one; the driver has no handler).
 - **Console-selection order.** The firmware's selection routine takes an ordered list of candidates from its caller and stops at the first whose presence test answers. Three different lists are passed at three call sites. The bring-up serial port heads all of them. After it the lists disagree: one tries the I/O controller's UART before the module system controller, another reverses the two, and the earliest names no I/O controller because it runs before I/O is up; a network fallback is last wherever it appears. The PROM reference documentation gives the I/O-controller-first order as normal. SGI's published Origin2000 and Onyx2 hardware quick-reference booklet documents an operator command `junk` ("Use the junk bus UART"), and a public reproduction of the POD progress-code table names code `0x1b` "Probe for Junk UART". The production PROM image has no `hubuart` or `junkuart` string and `ioc3` 29 times, and its embedded build flags carry `-DIOC3_UART` and no `-DSABLE` (checked as an exact flag; a case-insensitive substring match for `sable` gives 43 hits, all `disable` and kin).
 - **I/O PROM.** The base I/O board's separate PROM is reached by half-word cycles with the offset strided by two and the upper byte unused. It is a different device and path from the Hub boot flash; the strided-by-eight mapping must not be applied to it.
-- **Per-node memory on later boards.** Held inventories with 512 MB banks are IP31 node boards on this same Hub, not IP27 boards, so they show what the Hub decodes and nothing about a 512 MB bank on an IP27 board (observed, third-party captures):
+- **Per-node memory on later boards.** Held inventories with 512 MB banks are IP31 node boards on this same Hub, not IP27 boards, so they show what the Hub decodes and nothing about a 512 MB bank on an IP27 board (established, third-party captures):
 
 | Capture | Board and product | Banks per node |
 |---|---|---|
@@ -476,7 +475,7 @@ Software expectation from IRIX 6.5.7 firmware source and the public Linux header
 
 ### Progress and failure code tables
 
-Software expectation, IRIX 6.5.7 source, PROM LED code table, meanings in our own words. Progress codes run `0x00` to `0x60` in boot order; failure codes run `0x81` to `0xb5` and are unordered. `0x55` and `0xaa` are marked in the source as patterns to avoid; `0x94` is named unused and carries a comment describing a request to re-enter the PROM monitor through an NMI.
+Established, IRIX 6.5.7 source, PROM LED code table, meanings in our own words. Progress codes run `0x00` to `0x60` in boot order; failure codes run `0x81` to `0xb5` and are unordered. `0x55` and `0xaa` are marked in the source as patterns to avoid; `0x94` is named unused and carries a comment describing a request to re-enter the PROM monitor through an NMI.
 
 Progress:
 
@@ -572,7 +571,7 @@ The four pairs `0x4e`/`0xa1`, `0x4f`/`0x9d`, `0x50`/`0x9e` and `0x51`/`0x9f` are
 | Section | Answer |
 |---|---|
 | register map | [registers-extra.md](registers-extra.md#registers) and [the Hub register reference](../hub/registers.md) |
-| reset values | Software expectation only. The memory configuration resets to `0x001e_7fbc_3fff_ffff` in the IRIX register table, and the table's other values are in [the Hub register reference](../hub/registers.md) (see [Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated)); no value is read from hardware, and the header states none. Unknown for silicon: settled by a Hub specification or a read of each register before firmware writes it ([What stays open](#what-stays-open)) |
+| reset values | Established only. The memory configuration resets to `0x001e_7fbc_3fff_ffff` in the IRIX register table, and the table's other values are in [the Hub register reference](../hub/registers.md) (see [Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-established-unless-stated)); no value is read from hardware, and the header states none. Unknown for silicon: settled by a Hub specification or a read of each register before firmware writes it ([What stays open](#what-stays-open)) |
 | bring-up sequence | [memory-sizing-and-init.md](memory-sizing-and-init.md) |
 | interrupts | [Behaviour notes](#behaviour-notes) |
 | DMA and descriptor formats | [Byte order, DMA, revisions, errata and wiring](#byte-order-dma-revisions-errata-and-wiring) |
@@ -615,7 +614,7 @@ Also searched as: Hub NIC, number-in-a-can, microlan, node-board identity part, 
 On a base Origin 200 (IP29 board) three ASICs each carry a one-wire master: this Hub's, the [Bridge](../bridge/README.md)'s and the [IOC3](../ioc3/README.md)'s MicroLAN engine (inferred, from the board's component list and each part's own register page). They serve different responders: IOC3 supplies the Ethernet address, Bridge the board identity, and the Hub reaches the DS2505-compatible memory that records the PIMM's population, part number, revision and barcode serial (the roles are software expectations from the PROM and IRIX readers described below). Crossbow's NIC register exists, but no source shows its MicroLAN controller doing anything (unknown).
 
 The Hub's line carries a Dallas manufacturing-data memory of **family code `0x0b`, the DS2505** (16 Kb add-only memory), not a MAC-address part and not a
-DS2502 (`0x09`). Software expectation, read in full from the public IRIX 6.5.7m source: the PROM's Hub NIC read (`hub_nic_get`) runs the generic search-ROM walk on this register, then
+DS2502 (`0x09`). Established, read in full from the public IRIX 6.5.7m source: the PROM's Hub NIC read (`hub_nic_get`) runs the generic search-ROM walk on this register, then
 reads the part's manufacturing record, and its verbose output is "Found family 0x0b Mfg. Board data". The shared reader (`nic_mfg_next`) accepts exactly
 families `0x0b` (DS2505) and `0x09` (the DS1982 module-identity part), reads the redirection map with command `0xaa`
 (eight bytes plus CRC-16 per read, 64 map entries, an entry of `0xff` meaning "this page is not redirected"), then pages 0 and 1 with command `0xf0` (32 bytes plus
@@ -632,7 +631,7 @@ in a can" found no vendor board-level document naming it. Unknown; would be sett
 The following were not imported from the reviewed datasheet at its first import: they rest on vendor kernel and PROM
 source text that was not allowed then, a published manual whose copy was not available to check, or behaviour that is
 not evidence from hardware. The public IRIX source tree is an allowed basis now (read, written in our own words, rated
-software expectation), and the IP27 PROM 6.156 disassembly is held; the items below say where each has since been written
+established), and the IP27 PROM 6.156 disassembly is held; the items below say where each has since been written
 up, and the rest stay unwritten.
 
 - The bank population of the Origin 200 board, its DIMM pairs and the mandatory bank 0: now written under "Firmware evidence" (Origin 200 memory population).

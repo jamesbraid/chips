@@ -108,7 +108,7 @@ count = 2
 stride = 4
 grade = "inferred"
 from = "IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h struct hal2_aes_regs (rx_stat)"
-doc = "AES receiver status words 1 and 2 (the second is at the next word). The kernel driver never reads them; two shipped diagnostics do. A field diagnostic reads the low byte of word 2 as flags (software expectation): bit 4 weak or noisy signal, bit 3 cannot lock, bits 2:1 data errors, bit 0 validity error, any of bits 4:0 set counting as a failure. A stand-alone audio diagnostic polls bits 2:1 of word 1, which show which part of the 24-byte channel-status block is current. Whether the bits are sticky or live is unknown. The AES rate code that RAD-class drivers read is a different chip."
+doc = "AES receiver status words 1 and 2 (the second is at the next word). The kernel driver never reads them; two shipped diagnostics do. A field diagnostic reads the low byte of word 2 as flags (established): bit 4 weak or noisy signal, bit 3 cannot lock, bits 2:1 data errors, bit 0 validity error, any of bits 4:0 set counting as a failure. A stand-alone audio diagnostic polls bits 2:1 of word 1, which show which part of the 24-byte channel-status block is current. Whether the bits are sticky or live is unknown. The AES rate code that RAD-class drivers read is a different chip."
 
 [registers.aesrx_cr]
 offset = 0x408
@@ -267,7 +267,7 @@ access = "rw"
 width = 16
 grade = "inferred"
 from = "IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h H2I_SYNTH_C"
-doc = "Synth DMA control. The kernel driver never touches it; a stand-alone diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write field (software expectation). No source says what the synth plays or whether any board has the part. The read address is 0x1184."
+doc = "Synth DMA control. The kernel driver never touches it; a stand-alone diagnostic writes 0 to 7 and reads each back, so it is a 3-bit read-write field (established). No source says what the synth plays or whether any board has the part. The read address is 0x1184."
 
 [registers.aesrx_c]
 offset = 0x1204

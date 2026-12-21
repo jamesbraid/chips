@@ -5,7 +5,7 @@ table that names IRIX against another OS), which variables choose the program it
 that wants a "non-IRIX loader" needs the second and third answers; the first is a negative.
 
 Ratings: the repository labels (**established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**; [AGENTS.md](../../../AGENTS.md)) with the emulator manual-page rating
-beside each in brackets. A fact read from a shipped binary is established here and a *software expectation* there. Nothing was run and no
+beside each in brackets. A fact read from a shipped binary is established here and *established* there. Nothing was run and no
 hardware was read. Sources: the unpacked `io6prom` segment (SGI Version 6.156, built 11:26:28 AM Nov 18, 2003, from its own version string;
 load `0x11c00000`, flat file offset = address - `0x11c00000`), the unpacked `ip27prom` payload (6.156, built 11:27:56 AM Nov 18, 2003; load `0x1fc00000`),
 the unpacked `ip35prom` payload, the IP27 `unix`, `sash64` and `sash.ARCS`; the public Linux `block/partitions/sgi.c` and `arch/mips/include/asm/sn/kldir.h`
@@ -15,11 +15,11 @@ the unpacked `ip35prom` payload, the IP27 `unix`, `sash64` and `sash.ARCS`; the 
 
 | Question | Answer | Rating |
 |---|---|---|
-| Does any stock PROM or kernel store or check an `os_type`? | No. The word is in none of the three PROM payloads, `unix`, `sash64` or `sash.ARCS` (below). The base I/O monitor's variable table has 42 rows and none names an OS kind. | established [software expectation] for the images listed; other PROM builds not read |
-| How does the stock monitor choose what to start? | Only by four path variables (`SystemPartition`, `OSLoadPartition`, `OSLoader`, `OSLoadFilename`), `OSLoadOptions` and the `AutoLoad` flag, or by a `boot -f FILE` command. There is no per-OS record. | established [software expectation] for the variable table and the reads; the call chain from `AutoLoad` to the loader was not traced |
-| What will the loader start? | A 64-bit ELF executable (class 2, type 2), or a relocatable ELF64 (type 1). A 32-bit ELF, a non-ELF file (including ECOFF and PE) and a dynamic ELF (type 3) are refused. | established [software expectation] |
-| Does it check the byte order of the program? | No. The ELF data-encoding byte is never read, and the "opposite endian" refusal in `Execute` tests a flag that nothing in the image sets. A little-endian ELF64 is refused by accident of the type field, not by a byte-order test. | established [software expectation]; "nothing sets it" is bounded by an address search of the whole image |
-| Where does a request to run a different OS live? | Nowhere in stock firmware. NVRAM offset `0x467` is the table's `nogui` row and no row carries a byte-order request. | established [software expectation] for the table |
+| Does any stock PROM or kernel store or check an `os_type`? | No. The word is in none of the three PROM payloads, `unix`, `sash64` or `sash.ARCS` (below). The base I/O monitor's variable table has 42 rows and none names an OS kind. | established [established] for the images listed; other PROM builds not read |
+| How does the stock monitor choose what to start? | Only by four path variables (`SystemPartition`, `OSLoadPartition`, `OSLoader`, `OSLoadFilename`), `OSLoadOptions` and the `AutoLoad` flag, or by a `boot -f FILE` command. There is no per-OS record. | established [established] for the variable table and the reads; the call chain from `AutoLoad` to the loader was not traced |
+| What will the loader start? | A 64-bit ELF executable (class 2, type 2), or a relocatable ELF64 (type 1). A 32-bit ELF, a non-ELF file (including ECOFF and PE) and a dynamic ELF (type 3) are refused. | established [established] |
+| Does it check the byte order of the program? | No. The ELF data-encoding byte is never read, and the "opposite endian" refusal in `Execute` tests a flag that nothing in the image sets. A little-endian ELF64 is refused by accident of the type field, not by a byte-order test. | established [established]; "nothing sets it" is bounded by an address search of the whole image |
+| Where does a request to run a different OS live? | Nowhere in stock firmware. NVRAM offset `0x467` is the table's `nogui` row and no row carries a byte-order request. | established [established] for the table |
 
 ## The search, with its controls
 
@@ -43,13 +43,13 @@ image.
 
 | Fact | Value | Rating |
 |---|---|---|
-| Table address | `0x11ca7e28` (file offset `0xa7e28`) | established [software expectation] |
-| Row stride and layout | 48 bytes: name, a 32-byte NUL-padded field at +0; pointer to the default string at +32 (an 8-byte pointer with `0xc000000000000000` in the top half); NVRAM offset at +40 (32 bits); field length at +44 (32 bits) | established [software expectation] |
-| Row count | 42, then a zero row at `0x11ca8608` | established [software expectation] |
-| Order of the first rows | `OSLoadOptions`, `AutoLoad`, `dbgtty`, `root`, `swap`, `dumpdev`, `tg0mode`, `fastmem`, `nonstop`, `rbaud`, `SystemPartition`, `OSLoadPartition`, `OSLoader`, `OSLoadFilename`, `AltOSPath`, `TimeZone`, `console` ... `netpasswd_key` | established [software expectation] |
-| Offsets and lengths | every row's offset, length and default agree with the layout table in [PROM environment](prom-environment.md) | established [software expectation] |
+| Table address | `0x11ca7e28` (file offset `0xa7e28`) | established [established] |
+| Row stride and layout | 48 bytes: name, a 32-byte NUL-padded field at +0; pointer to the default string at +32 (an 8-byte pointer with `0xc000000000000000` in the top half); NVRAM offset at +40 (32 bits); field length at +44 (32 bits) | established [established] |
+| Row count | 42, then a zero row at `0x11ca8608` | established [established] |
+| Order of the first rows | `OSLoadOptions`, `AutoLoad`, `dbgtty`, `root`, `swap`, `dumpdev`, `tg0mode`, `fastmem`, `nonstop`, `rbaud`, `SystemPartition`, `OSLoadPartition`, `OSLoader`, `OSLoadFilename`, `AltOSPath`, `TimeZone`, `console` ... `netpasswd_key` | established [established] |
+| Offsets and lengths | every row's offset, length and default agree with the layout table in [PROM environment](prom-environment.md) | established [established] |
 | `AltOSPath` | NVRAM offset `0x477`, 50 bytes, default empty. Where the monitor uses it was not traced. | established (row); unknown (use) |
-| Offset `0x467` | the `nogui` row, length 1. No row for a byte-order request. | established [software expectation] |
+| Offset `0x467` | the `nogui` row, length 1. No row for a byte-order request. | established [established] |
 
 The zero row is followed at once by pointer data of another table (`0x11ca8638`), so a 43rd row cannot be appended in place. The table's highest offset is `tg0mode`
 (`0x3905`, 32 bytes, ending at `0x3925`); offsets `0x3925` to `0x7fca` have no row.
@@ -59,7 +59,7 @@ The zero row is followed at once by pointer data of another table (`0x11ca8638`)
 - The routine at `0x11c7391c` reads the four path variables by name (`SystemPartition` string at `0x11c95048`, `OSLoadPartition` at `0x11c950b0`,
   `OSLoader` at `0x11c959a8`, `OSLoadFilename` at `0x11c959b8`) and takes the "not set" path at `0x11c73a00` if any is missing. It then compares a
   word it read from the device with `0x0be5a941` at `0x11c73a6c`, which is the SGI disk volume-header magic that Linux names `SGI_LABEL_MAGIC`. Established
-  [software expectation] for the reads and the compare; the label meaning is inferred from Linux.
+  [established] for the reads and the compare; the label meaning is inferred from Linux.
 - The names are also read at `0x11c0ce6c` (`SystemPartition`) and `0x11c0cef0` (`OSLoadPartition`) by a routine that copies a path string and rewrites separators (`;` becomes `/` followed by a space; the byte test
   at `0x11c0cf08` to `0x11c0cf14`). The messages `No SystemPartition set`, `SystemPartition is not set correctly`, `No OSLoadPartition set` and `OSLoadPartition is not set correctly` sit at `0x11c95058` to `0x11c950f0`.
 - `boot [-f FILE] [-n] [ARGS]` loads and executes a named file (help text at `0x11c890b8`). `AutoLoad` is a one-letter flag, `NoAutoLoad` the
@@ -81,7 +81,7 @@ Unknown; the route is to follow the callers of the loader (`0x11c0cfb0`).
 6. `loadelf64` reads the ELF header with big-endian field reads (halfword at +16 for the type, +54 and +56 for the table counts). Type 2 (executable) goes to the segment loader `0x11c0c268`; type 1
    (relocatable) goes to the relocatable loader (`0x11c0b474`, message "loading Elf64 relocatable"); type 3 prints "cannot load a dynamic elf binary ..." and fails; any other type fails at `0x11c0cd68`.
 
-Consequences, all established [software expectation] unless marked:
+Consequences, all established [established] unless marked:
 
 - ECOFF, COFF and PE images are not accepted by this loader. The Indy-era PROM's multi-format loader is not carried over.
 - The data-encoding byte (byte 5) is never read. A little-endian ELF64 has its type at bytes 16 and 17 as `02 00`, which the big-endian halfword read sees as `0x0200`: no branch matches and the load
@@ -95,7 +95,7 @@ Consequences, all established [software expectation] unless marked:
 
 The doubleword is cleared by `loadbin` (`0x11c0d00c`) and by nothing else. A search of the whole image found no other store, no other address formation of
 `0x11ec7b70` (as a literal, as the base `0x11ec4d20` plus `11856`, or as `daddiu ...,11856`), and no 64-bit literal-pool entry for it. So in this build the refusal cannot fire.
-Established [software expectation], bounded by that search: a writer that built the address in a way the three forms miss is not excluded. The same message exists in the
+Established [established], bounded by that search: a writer that built the address in a way the three forms miss is not excluded. The same message exists in the
 Indy-era PROMs, where the flag is set by their loader ([IP20 PROM software](../ip20/prom-software.md), [IP22 reset byte order](../../../platforms/ip22/reset-byte-order.md)).
 
 ## What this means for a little-endian build

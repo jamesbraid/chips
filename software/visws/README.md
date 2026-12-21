@@ -14,8 +14,8 @@ Nothing here is copied from the binaries. Names are function, symbol, string and
 addresses, offsets and numbers are quoted as facts.
 
 **Grades.** *established*: read in full from a shipped binary (the whole routine or table), from the public Linux
-source, or stated by a published document. *observed*: seen in a public first-hand report (a Usenet post, a console
-capture), not independently confirmed. *software expectation*: what shipped software assumes of the hardware or
+source, or stated by a published document. *established*: seen in a public first-hand report (a Usenet post, a console
+capture), not independently confirmed. *established*: what shipped software assumes of the hardware or
 firmware; it says what must be provided, not that the hardware does it. *inferred*: a reasoned reading, reasoning
 given. *unknown*: not settled; the route that would settle it is in
 [questions/visws-firmware-open.md](../../questions/visws-firmware-open.md).

@@ -9,7 +9,7 @@ Constants for the NEC VR12000A variant of the R12000 as its user's manual descri
 
 Unit `r12000a_variant`, macro prefix `R12KA`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Constants
 

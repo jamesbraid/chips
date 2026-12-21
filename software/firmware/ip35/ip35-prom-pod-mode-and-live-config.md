@@ -85,7 +85,7 @@ with the prompt `POD SysCt Cac>`. 0x10d is 0x100 (override disables) + 0x8 (glob
 diagnostics); the printed levels agree with the table. After POD the owner clears the word with `debug 0x0` and uses
 POD `reset`.
 
-### What the other switch bits do after boot (software expectation from the 6.210 image, not re-read; the bit tests above were re-read)
+### What the other switch bits do after boot (established from the 6.210 image, not re-read; the bit tests above were re-read)
 
 - Diagnostic level. Boot builds the level from two switch bits as (`0x0001` << 1) OR `0x0002`: neither gives Normal (0), `0x0002`
   alone Heavy (1), `0x0001` alone None (2), both Manufacturing (3). The PROM prints "*** Diag level set to %s (%d)" for any
@@ -112,7 +112,7 @@ POD `reset`.
 
 #### PROM 6.210 code sites for the switch bits and commands
 
-Software expectation, from disassembly of the 6.210 image, unless the row says otherwise.
+Established, from disassembly of the 6.210 image, unless the row says otherwise.
 
 | Address | What is there |
 | --- | --- |

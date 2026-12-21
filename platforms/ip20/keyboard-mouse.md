@@ -4,12 +4,12 @@ What the Indigo's serial keyboard and serial mouse put on the wire and what the 
 sources show it. How the two devices reach the host (the Z85C30 channels, baud rate generator, 600 baud 8O1 and 4800 baud 8N1 line
 formats, port numbers, interrupts) is on [the serial page](serial.md) and is not repeated here; the chip is on [its own page](../../devices/z85c30/README.md).
 
-Labels are **established**, **observed**, **software expectation**, **inferred**, **approximation** and **unknown** per [AGENTS.md](../../AGENTS.md). Each fact also carries a source tag so a QEMU
+Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Each fact also carries a source tag so a QEMU
 manual page knows what it may cite:
 
 - **[public]**: a published document (the reference pages as shipped with IRIX, vendor manuals) or a NetBSD or OpenBSD source file
   (name and revision). May be cited from a QEMU manual page.
-- **[binary]**: read from a shipped object, file or PROM image. Can only be cited as a software expectation.
+- **[binary]**: read from a shipped object, file or PROM image. Can only be cited as established.
 - **[source]**: read in the IRIX source tree. Fine in this repository, but **[source] facts must not be cited from QEMU manual
   pages**; a fact that rests only on [source] says so. Where a fact has a [binary] or [public] basis too, that tag is the one to cite.
 

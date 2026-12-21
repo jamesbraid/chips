@@ -1,14 +1,14 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4b4b507619bdf082045cdc767ef8ff5760e952279f8a5aab7fdc0085d86c637e -->
+<!-- input sha256 838aad01b3c08f7f95a918fb1e51053ba72217ac54911d242085182fdd077149 -->
 
 # Hub memory and directory register layouts and constants outside the census
 
 Unit `hub_md_extra`, macro prefix `HUB`.
 Default source: public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants).
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -223,7 +223,7 @@ Layout of the outgoing queue size register.
 
 ### Register `md_mlan_ctl`
 
-Layout of the one-wire (Microlan) control register. The reset value is the IRIX table's and is software expectation at most: whether the completion bit resets set is unsettled (the public header's reset constant clears it and sets both phase fields to 0x31, with no consumer; the Bridge spec's equivalent bit also points to clear), so the reset is graded inferred.
+Layout of the one-wire (Microlan) control register. The reset value is the IRIX table's and is established at most: whether the completion bit resets set is unsettled (the public header's reset constant clears it and sets both phase fields to 0x31, with no consumer; the Bridge spec's equivalent bit also points to clear), so the reset is graded inferred.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -231,7 +231,7 @@ Layout of the one-wire (Microlan) control register. The reset value is the IRIX 
 | 26:20 | `phi0` | inferred |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Seven-bit field named MLAN_PHI0. The header's mask for it is 0x7f shifted by 27, the same place as PHI1, which contradicts its shift constant of 20. The position 26:20 is taken from the shift constant and is inferred. What the field shapes is not stated by the header or by any held source, so its timing meaning is unknown. |
 | 19:10 | `pulse` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Ten-bit pulse field at 19:10 (mask 0x3ff shifted 10). The header gives no time unit, so the real pulse width is unknown. |
 | 9:2 | `sample` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Eight-bit sample field at 9:2 (mask 0xff shifted 2). The header gives no time unit or reference point, so the real sample offset is unknown. |
-| 1 | `done` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Done bit, bit 1, named MLAN_DONE in the header. The header's reset constant sets only the two phase fields, but the IRIX register reset table gives the whole register's reset as 0x18b100002, so done is set at reset by that table. Whether silicon resets it set is unsettled (software expectation; see the completion-bit conflict on the Hub memory and directory page). |
+| 1 | `done` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Done bit, bit 1, named MLAN_DONE in the header. The header's reset constant sets only the two phase fields, but the IRIX register reset table gives the whole register's reset as 0x18b100002, so done is set at reset by that table. Whether silicon resets it set is unsettled (established; see the completion-bit conflict on the Hub memory and directory page). |
 | 0 | `rd_data` | established |  | public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*) | Read-data bit, bit 0, named MLAN_RD_DATA in the header. |
 
 ### Register `md_perf_sel`

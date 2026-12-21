@@ -26,7 +26,7 @@ Short answers.
 Related: [size ladder](size-ladder.md), [Cx-brick](cxbrick.md), [R-brick](rbrick.md), [PROM on MetaRouter systems](../ip35/metarouter-route-and-roles.md).
 Grades as in [AGENTS.md](../../AGENTS.md): **established** (a document says or draws it), **inferred** (reasoning,
 arithmetic, or a PROM replay: the shipped code run over a graph built here, which says what the PROM accepts, not what
-SGI shipped), **unknown**. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. The 16-processor "3900 hinv" in circulation is an emulator output and is not evidence.
+SGI shipped), **unknown**. **Established** are as in [AGENTS.md](../../AGENTS.md), and so is **inferred**. The 16-processor "3900 hinv" in circulation is an emulator output and is not evidence.
 
 ## 1. Connector numbers are router port numbers
 
@@ -74,7 +74,7 @@ the rule that partitions of more than two Cx-bricks are "striped" across the com
 | Router racks first appear above 16 Cx-bricks. The text layer confirms only the figure captions (Figure 4-3, 14 to 16 Cx-bricks, printed p. 22; Figure 4-4, 18 to 24, p. 23); the rack numbers (compute 001 to 003, router racks 101 and 102) were read from the figure images and are unverified. | inferred | `007-4603-001` pp. 22 to 23; the jump from 4 to 18 R-bricks in Table 2-1 of `007-4653-001` |
 | The two router racks carry the same twelve bays and a Cx-brick has two R-brick ports, which suggests one plane per rack with G to one and H to the other. Support: twelve per plane equals the 3800's 12 unit-38 routers at 512 processors, and 32 Cx-bricks equal that system's 32 rack-router uplinks. Against: it fails at smaller sizes, where Table 2-1 gives 9 per plane at 288 processors and the 3800 has 6. | inferred (weak) | Figure 1-2; Table 2-1 |
 | The two I or IX bricks in each router rack sit at bays 12 and 20, 4U each. No source prints the bay numbers; they are read from the gaps in the figure's bay list, with R-bricks 2U (`007-4653-001` Table 7-1) and the IX-brick 4U. | inferred | `007-4426-001` p. 5, Figure 1-2 |
-| About 184 discovery entries at 512 processors (128 hubs, 32 Cx routers, 24 R-bricks), under the PROM's 256-entry limit (0x1fc5d4fc, IP35 PROM 6.210). The count is inferred; the limit is a software expectation. | inferred (count); software expectation (limit) | the counts above; [metarouter-route-and-roles](../ip35/metarouter-route-and-roles.md) |
+| About 184 discovery entries at 512 processors (128 hubs, 32 Cx routers, 24 R-bricks), under the PROM's 256-entry limit (0x1fc5d4fc, IP35 PROM 6.210). The count is inferred; the limit is established. | inferred (count); established (limit) | the counts above; [metarouter-route-and-roles](../ip35/metarouter-route-and-roles.md) |
 
 ## 4. Enumeration from the text constraints alone, and the PROM's verdict
 

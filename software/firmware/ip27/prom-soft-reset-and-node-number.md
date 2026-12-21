@@ -8,7 +8,7 @@ Questions answered: how the stock PROM takes a soft reset and what it reads to t
 reset register resets; and whether the node number survives a reset. This extends
 [../../../platforms/ip27/power-and-reset-domains.md](../../../platforms/ip27/power-and-reset-domains.md) and [prom-node-numbering.md](prom-node-numbering.md).
 
-Ratings follow [AGENTS.md](../../../AGENTS.md). **established** means read in the public IRIX 6.5.7 tree (PROM and kernel) and written in our
+Labels follow [AGENTS.md](../../../AGENTS.md). **established** means read in the public IRIX 6.5.7 tree (PROM and kernel) and written in our
 own words; the 6.156 and 6.11 binaries were read for the section on what runs after the `0xa6` store only. Nothing was run on hardware.
 
 ## Short answers

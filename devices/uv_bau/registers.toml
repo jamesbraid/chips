@@ -1,7 +1,7 @@
 unit = "uv_bau"
 prefix = "UV_BAU"
 title = "UV broadcast assist unit (BAU): descriptor, payload queue and constants"
-doc = "The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is software expectation."
+doc = "The BAU registers are in the per-generation hub units (names containing BAU). This unit holds what the registers point at: the 64-byte activation descriptor and the destination payload queue entry, plus the constants the TLB shootdown driver uses. Positions come from the driver's bitfield structs, packed least-significant first in 32-bit units. Role text paraphrases the driver and is established."
 from = "Linux v5.3 SGI UV broadcast assist unit header and TLB shootdown driver (GPL)"
 public_from = ["Linux v5.3 SGI UV"]
 

@@ -10,7 +10,7 @@ Offsets and widths are established: a load or store in the cited routine reaches
 Unit `xbow`, macro prefix `XBOW`.
 Default source: census: loads and stores in the shipped binaries; names from the Crossbow ASIC Specification revision 12.0 register name (Hwreg column), applied by the census join after the offsets were read from the code.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

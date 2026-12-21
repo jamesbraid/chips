@@ -3,7 +3,7 @@
 The IRIX 5.3 kernel prints `ec0: machine has bad ethernet address: 00:00:00:00:00:00` when the address it was given is not an SGI one. This page follows the address from the integral Ethernet
 driver back to the PROM and the serial EEPROM, and says what it takes for a model to supply one.
 
-Labels are **established**, **observed**, **software expectation**, **inferred**, **approximation** and **unknown** per [AGENTS.md](../../AGENTS.md). Tag **[binary]**: PROM 4.0.1 Rev C (070-8088-003, sha256 `00b95651...54c01`; addresses are its own, Rev D and
+Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tag **[binary]**: PROM 4.0.1 Rev C (070-8088-003, sha256 `00b95651...54c01`; addresses are its own, Rev D and
 070-8086-002 checked for the entry points) and the IRIX 5.3 IP12 objects `kernel.o` (`.text` offsets, identified in [ip12-binaries.md](../../references/ip12-binaries.md)) and `if_ec2.o`. The shipped header
 `IP12nvram.h` names the EEPROM layout. Nothing was run or measured on a board. No IRIX source was read.
 

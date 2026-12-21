@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ad69f740c8ebfd5807ccef455d11a1a29a8d8285ed72ff91c160dd425b4f74a4 */
+/* input sha256 2bc1461a502a4a962012bac6acbf48d2e96f2151eef2f65ad2a10e445293edd5 */
 /* WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000
  * and R4000 boards) */
 #ifndef WD33C93_GEN_H
@@ -88,7 +88,7 @@
  * and as many data-port writes as the CDB has bytes, using the auto-increment
  * (IRIX stops at 12, rounding a 13+ byte count down). After a Reset with own ID
  * bit 5 set (the driver's 0xa8), index 3 reads back the chip revision instead
- * of zero: 9 on the A and 12 or 13 on the B (observed through hinv captures;
+ * of zero: 9 on the A and 12 or 13 on the B (established through hinv captures;
  * IRIX takes 11 or more as a B). See the README. A qtest can discriminate:
  * auto-increment, and cdb1 reading the configured revision after a Reset with
  * own ID 0xa8 (zero if bit 5 was clear).

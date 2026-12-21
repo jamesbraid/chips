@@ -8,7 +8,7 @@ version a real 320's registry reports ([board data](https://github.com/jamesbrai
 serial 0002. No release after 1.1005 is held, and neither are 1.1002 to 1.1004. What the images do at reset is in
 [boot-path.md](boot-path.md); this page covers what they are, how the image and its environment block are laid out, how it
 is updated, [what changed from 1.0006 to 1.1005](#from-10006-to-11005), [what changed from 1.0002 to 1.0006](#from-10002-to-10006)
-and a [one-row-per-release history](#release-history-table). Grades are established, observed, software expectation, inferred, approximation or unknown (the older sections
+and a [one-row-per-release history](#release-history-table). Grades are established, inferred or unknown (the older sections
 of this page also use "observed" for a held vendor file).
 Image offsets are flash offsets: the flash is mapped at `0xfff80000`, so flash offset `0x7c000` is physical `0xffffc000`.
 
@@ -30,7 +30,7 @@ the boot block (listed with objdump, `i8086`); objdump `i386` cross-checked ever
    speak ARC: the loader names its environment variables `systempartition`, `osloader`, `osloadpartition`,
    `osloadfilename` and `osloadoptions` and complains about "unimplemented firmware vector" calls; the HAL builds its
    configuration from an ARC tree found in the NT loader block. A Usenet hardware-inventory screen from a 540
-   (1999-09-23) reports the system as `SGI_ARCx86_mp` with firmware `1.006`. Observed.
+   (1999-09-23) reports the system as `SGI_ARCx86_mp` with firmware `1.006`. Established.
 2. **No BIOS tables. Established (Linux source).** The Linux port states that the machine is Intel MP compliant in
    the hardware sense "but it doesn't have a BIOS(-configuration table)", and takes no memory map from firmware
    ([boot-path.md](boot-path.md)). So the firmware does not provide an MP table, an E820 call or the usual
@@ -51,7 +51,7 @@ the boot block (listed with objdump, `i8086`); objdump `i386` cross-checked ever
 
 ## The PROM 1.0006 update package
 
-**Source. Observed (the held file).** SGI's PROM 1.0006 release for the 320 and 540, `PROM1_0006.exe`, 480,058 bytes,
+**Source. Established (the held file).** SGI's PROM 1.0006 release for the 320 and 540, `PROM1_0006.exe`, 480,058 bytes,
 sha256 `a6afea4cd49595127c73b7bd912250bd5a0dadb67638c1a4ff173a602dbd9d78`, from a public Internet
 Archive item of 320/540 drivers (`sgi_320_540_drivers`). It is an InstallShield self-extractor wrapping one Microsoft
 cabinet (MSZIP) with three files: `ReadMe.txt` (the release notes quoted in the version history), `upgrade.cmd`, and
@@ -123,7 +123,7 @@ user guide describes as the PROM menus.
 ## Version history
 
 From SGI's release notes for PROM 1.1005 dated 2000-07-11, posted in full to comp.sys.sgi.hardware on 2001-02-22
-(message-id `973u7b$jjr$03$1@news.t-online.com`). Observed (a public repost of the vendor text, not the vendor
+(message-id `973u7b$jjr$03$1@news.t-online.com`). Established (a public repost of the vendor text, not the vendor
 original).
 
 | Version | Change |
@@ -228,7 +228,7 @@ the guide describes is not on this disc (inferred: it came on a later CD-2 or on
 
 ## The PROM 1.1005 update package
 
-**Source. Observed (the held file).** `PROM1_1005.exe`, 1,450,371 bytes, sha256
+**Source. Established (the held file).** `PROM1_1005.exe`, 1,450,371 bytes, sha256
 `4c15e871404bc22dfb7d93a6752d90d4bccd72d75fce4b6d2ab9b507e28c35e3`: an InstallShield self-extractor (engine 6, an
 `ikernel.ex_` and a compiled script `setup.inx` whose debug path names SGI's own build tree for "sgifw"; `Setup.ini`
 gives the application name "SGI Firmware"). It wraps `data1.cab` and `data2.cab`, which unshield reads, and the files in

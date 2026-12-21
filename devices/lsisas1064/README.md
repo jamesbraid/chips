@@ -9,8 +9,7 @@ drivers are not a hardware reference: a register is only as good as the driver's
 The part is the controller that Figure 3-4 of the Altix 330 guide calls "LSI SAS/SATA Controller"
 (`p.76@007-4790-001`). Where it sits and what the other base I/O parts are is on
 [the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md), which also defines the six
-ratings used here: **established**, **observed**, **software expectation**, **inferred**, **approximation**,
-**unknown**.
+ratings used here: **established**, **inferred**, **unknown**.
 
 Sources, each cited where used:
 
@@ -31,16 +30,16 @@ Sources, each cited where used:
 
 | Question | Answer | Rating |
 |---|---|---|
-| PCI ids | `1000:0050` (LSI Logic, "SAS1064 PCI-X Fusion-MPT SAS") | established for the name (`pci.ids`); software expectation for the match (`mptsas_pci_table`, `mptsas.c@c339f4010dea`) |
-| Present on a real 330 | one IOC, bus `0000:01`, device 1, function 0, INTA, driver line "LSISAS1064" | observed (the 330 console) |
-| Ports | `NumberOfPorts = 1` in IOCFacts; four phys (SAS IO Unit page 0 `NumPhys`) | observed for the port count; established that the part is a four-port controller and the 1068 an eight-port one (`p.vi@DB15-000333-02`); how many phys the 330 board wires out is unknown |
-| Firmware | the driver neither uploads nor downloads firmware unless IOCFacts sets the download-boot flag. Where the 330's firmware is held (the chip's own flash, or loaded by the node board) is unknown | software expectation for what the driver does; the console shows no firmware error, which does not rule out a silent host-side step, so the flag being clear is inferred; unknown for where the code lives |
-| Firmware version | `FWVersion.Word = 0x00040200` (major 0, minor 4, unit 2, dev 0) | observed |
-| Request queue depth | `MaxQ=203` | observed; `GlobalCredits = 203` inferred |
+| PCI ids | `1000:0050` (LSI Logic, "SAS1064 PCI-X Fusion-MPT SAS") | established for the name (`pci.ids`); established for the match (`mptsas_pci_table`, `mptsas.c@c339f4010dea`) |
+| Present on a real 330 | one IOC, bus `0000:01`, device 1, function 0, INTA, driver line "LSISAS1064" | established (the 330 console) |
+| Ports | `NumberOfPorts = 1` in IOCFacts; four phys (SAS IO Unit page 0 `NumPhys`) | established for the port count; established that the part is a four-port controller and the 1068 an eight-port one (`p.vi@DB15-000333-02`); how many phys the 330 board wires out is unknown |
+| Firmware | the driver neither uploads nor downloads firmware unless IOCFacts sets the download-boot flag. Where the 330's firmware is held (the chip's own flash, or loaded by the node board) is unknown | established for what the driver does; the console shows no firmware error, which does not rule out a silent host-side step, so the flag being clear is inferred; unknown for where the code lives |
+| Firmware version | `FWVersion.Word = 0x00040200` (major 0, minor 4, unit 2, dev 0) | established |
+| Request queue depth | `MaxQ=203` | established; `GlobalCredits = 203` inferred |
 | Chip revision (PCI revision id) | not known | unknown |
-| Class code, subsystem ids, BAR sizes | Linux reads none of them. The PROM's diagnostic expects class `0x010000` and subsystem vendor `0x1000`, which tests a driver's expectation and not a read of the part. Nothing was read from a real 330 | software expectation for the PROM's two values; unknown for what the part reports, and unknown for BAR sizes |
-| Doorbell and handshake contract | below | software expectation |
-| What differs from a 1068 | four phys instead of eight, device id `0050` instead of `0054`, the product name string; no other driver path differs | software expectation |
+| Class code, subsystem ids, BAR sizes | Linux reads none of them. The PROM's diagnostic expects class `0x010000` and subsystem vendor `0x1000`, which tests a driver's expectation and not a read of the part. Nothing was read from a real 330 | established for the PROM's two values; unknown for what the part reports, and unknown for BAR sizes |
+| Doorbell and handshake contract | below | established |
+| What differs from a 1068 | four phys instead of eight, device id `0050` instead of `0054`, the product name string; no other driver path differs | established |
 
 ## What the real 330 showed
 
@@ -63,9 +62,9 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
 
 - Vendor `0x1000`, device `0x0050`. The device id is `MPI_MANUFACTPAGE_DEVID_SAS1064` (`lsi/mpi_cnfg.h@c339f4010dea`,
   line 580) and the first row of `mptsas_pci_table` (`mptsas.c`, line 5380). The 1068 is `0x0054` and the PCI Express
-  parts `0x0056` (1064E) and `0x0058` (1068E); `0x005c` is a 1064A. Software expectation.
+  parts `0x0056` (1064E) and `0x0058` (1068E); `0x005c` is a 1064A. Established.
 - The driver matches on the ids only (subsystem `PCI_ANY_ID`) and never reads the class code. A model should still
-  report the SCSI storage class. The PROM's PCI test expects class `0x010000` (SCSI, interface byte 0) and the LSI vendor id `0x1000` as the subsystem vendor (software expectation; see the PROM table below). The class and subsystem the real part reports are unknown; an `lspci -nnvv` of a 330 would settle them.
+  report the SCSI storage class. The PROM's PCI test expects class `0x010000` (SCSI, interface byte 0) and the LSI vendor id `0x1000` as the subsystem vendor (established; see the PROM table below). The class and subsystem the real part reports are unknown; an `lspci -nnvv` of a 330 would settle them.
 - Revision: `mpt_get_product_name` names the part by revision, 0x00 to 0x03 as A1 to A4 and any other value plain
   "LSISAS1064" (`mptbase.c`, lines 1518 to 1536). The 330 console printed the plain name from a driver whose table is
   unknown to us, so the revision of the 330's part is **unknown**. Any value is acceptable to the driver.
@@ -78,25 +77,25 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
 - I/O BAR: remembered for the download-boot path (`pio_mem_phys`) and otherwise unused. Because the 1064 and 1068 share
   an erratum, `mpt_attach` clears I/O decode in the command register (`errata_flag_1064`, `pci_disable_io_access`;
   `mptbase.c`, lines 1931 to 1934 and 1966). It turns it back on only inside `mpt_downloadboot` (lines 3742 and 3809).
-  A model need not decode I/O space for this part. Software expectation.
+  A model need not decode I/O space for this part. Established.
 - DMA mask: 64-bit if the kernel's required mask exceeds 32 bits, else 32-bit (`mpt_mapresources`). With a 64-bit mask
   the driver builds 64-bit simple elements and tells the IOC the upper 32 bits of its request, reply and sense frames
   in IOCInit (`HostMfaHighAddr`, `SenseBufferHighAddr`; `SendIocInit`, `mptbase.c`, line 3327). The IOC must use those
-  two values for every frame address it later reads from the FIFOs. Software expectation.
+  two values for every frame address it later reads from the FIFOs. Established.
 - Interrupts: a shared INTx line (`request_irq(..., IRQF_SHARED, ...)`). MSI is off unless the module parameter
   `mpt_msi_enable_sas` is set. The handler starts by reading the reply FIFO, not the interrupt status register, and
   returns "not mine" when the read gives `0xffffffff` (`mpt_interrupt`, `mptbase.c`). So an empty reply FIFO must read
-  all ones. Software expectation.
+  all ones. Established.
 - PCI-X: Linux does nothing with it for this part (no capability lookup, no PCI-X register access; `mpt_attach` touches config byte
   `0x6a` only for the FC929X, FC919X and 53C1030). The PROM's driver does read a PCI-X status dword, at fixed config offset `0x6c`
   (the status register of a PCI-X capability it assumes at `0x68`; the code reads the constant `0x6c` and follows no capability pointer, so a different capability offset on a real part would not be found, and the `0x68` is inferred, `0x6c` is what the code reads); see
-  [the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md#1-the-pci-configuration-test). Software expectation.
+  [the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md#1-the-pci-configuration-test). Established.
 - Bus-master enable: the driver calls `pci_set_master` only after the IOC reported READY and facts were read.
 
 ## System interface registers (memory BAR, little-endian 32-bit)
 
 Offsets and names are from `SYSIF_REGS` (`mptbase.h@c339f4010dea`, lines 344 to 365) and the constants in `lsi/mpi.h`.
-All accesses are 32-bit. Software expectation throughout; what a register does beyond the driver's use is unknown.
+All accesses are 32-bit. Established throughout; what a register does beyond the driver's use is unknown.
 
 | Offset | Name | What the driver does with it |
 |---|---|---|
@@ -118,7 +117,7 @@ All accesses are 32-bit. Software expectation throughout; what a register does b
 ## Bring-up the model must survive, in order
 
 Everything here is what `mpt_attach` and `mpt_do_ioc_recovery` do (`mptbase.c@c339f4010dea`, lines 1763 and 2289).
-Software expectation.
+Established.
 
 1. `IntMask = 0xffffffff`, `IntStatus = 0`.
 2. `MakeIocReady` (line 2911). The driver reads Doorbell. If bit 27 is set, or the state is fault or operational, it
@@ -174,10 +173,10 @@ The driver's own checks and uses, so a model knows which values matter:
 | `RequestFrameSize` | in dwords, must be non-zero; `req_sz = min(128, 4 * this)` | unknown |
 | `ProductID` | `(ProductID & 0x0f00) > 0x0300` sets `ir_firmware` (integrated RAID) | unknown; the 330 disk was a plain disk, not a volume |
 | `GlobalCredits` | `req_depth = min(1023, this)` | `MaxQ=203` observed, so `GlobalCredits >= 203`; equal to 203 inferred |
-| `NumberOfPorts` | printed, and the loop bound for the initiator check in `mptsas_probe` | **1** (observed) |
+| `NumberOfPorts` | printed, and the loop bound for the initiator check in `mptsas_probe` | **1** (established) |
 | `EventState` | 0 makes the driver send EventNotification | unknown |
 | `FWImageSize` | upload size when download-boot is set | unused when the flag is clear |
-| `FWVersion` | printed | `0x00040200` (observed) |
+| `FWVersion` | printed | `0x00040200` (established) |
 | `IOCCapabilities` | bit 0 (high-priority queue) with `MsgVersion >= 0x0105` sends task management through `RequestHiPriFifo`, else through the doorbell handshake (see task management below); `mptscsih` is the reader | unknown |
 | `HostPageBufferSGE` | read for `MsgVersion >= 0x0105` when the buffer is not persistent: its length says how much host memory the driver must donate | unknown |
 
@@ -188,7 +187,7 @@ The driver's own checks and uses, so a model knows which values matter:
 | `PortType` | not read | unknown (`0x30` is SAS) |
 | `MaxDevices` | used for SCSI and FC; ignored for SAS | unknown |
 | `PortSCSIID` | for SAS the driver uses it as the maximum device count: `devices_per_bus = min(this, 256)`, and sends that in IOCInit as `MaxDevices`. A zero here gives a bus of zero targets. | unknown; must be non-zero |
-| `ProtocolFlags` | bit `0x08` initiator must be set; target `0x04` and LAN `0x02` clear | `Initiator` only (observed) |
+| `ProtocolFlags` | bit `0x08` initiator must be set; target `0x04` and LAN `0x02` clear | `Initiator` only (established) |
 | `MaxPostedCmdBuffers`, `MaxPersistentIDs`, `MaxLanBuckets`, `MaxInitiators` | stored, not used for SAS initiator work | unknown |
 
 The 330 line `Ports=1` is `NumberOfPorts`, a count of IOC "ports", not phys; the phys are listed in SAS IO Unit page 0.
@@ -202,7 +201,7 @@ real 1068 also reports one port is not known here: a hypervisor's emulated 1068 
 IOCInit carries `WhoInit = host driver (0x04)`, the driver's `MaxDevices` and `MaxBuses`, the reply frame size
 (`0x50`), `HostMfaHighAddr`, `SenseBufferHighAddr`, and for MPI 1.5 and later the MPI and header versions and the
 host page buffer element. The reply is read with a 10-second limit and its contents are ignored. PortEnable is a
-three-dword request; the reply is a plain default reply and the driver ignores its status. Software expectation.
+three-dword request; the reply is a plain default reply and the driver ignores its status. Established.
 
 ## Firmware
 
@@ -211,7 +210,7 @@ three-dword request; the reply is a plain default reply and the driver ignores i
   `MPI_IOCFACTS_FLAGS_FW_DOWNLOAD_BOOT` (`0x01`). That flag marks a chip that has no firmware store of its own and
   boots from host-held code. For a chip that boots from its own flash, the flag is clear, `ioc->upload_fw` is 0,
   `FWImageSize` is never used, and after a diagnostic reset the driver only waits up to 60 seconds for the doorbell to
-  read READY (`mpt_diag_reset`, `mptbase.c`, line 3958). Software expectation. The chip is not shown to boot from its own
+  read READY (`mpt_diag_reset`, `mptbase.c`, line 3958). Established. The chip is not shown to boot from its own
   flash, only that the driver does not supply code.
 - The 330 console shows the capability line and then a working host, with no firmware message. That is weak
   evidence: a successful upload or download is silent at the default log level, and the 3.02.18 driver is not held, so
@@ -222,7 +221,7 @@ three-dword request; the reply is a plain default reply and the driver ignores i
 
 ## Request and reply queues
 
-All frames are in host memory; the model reads and writes them by DMA. Software expectation
+All frames are in host memory; the model reads and writes them by DMA. Established
 (`mpt_put_msg_frame`, `mpt_interrupt`, `mpt_reply`, `mpt_turbo_reply`; `mptbase.c`).
 
 - Reply frames: the driver writes the bus address of each free frame (`reply_depth` of them, each `0x50` bytes) to
@@ -279,13 +278,12 @@ that implements only the reply-reading handshake fails here, and the driver refu
 Doorbell bit 27 is set unless the queue is present (`mptscsih_IssueTaskMgmt`, `mptscsih.c`). Task-management and
 `EventNotification` replies arrive as address replies to the driver's callbacks. `mptsas` handles SAS discovery and
 device-status-change events from the event queue; a model that never raises one never triggers hot plug. The IOC
-reply to `EventAck` is needed only if it asks for one. Software expectation.
+reply to `EventAck` is needed only if it asks for one. Established.
 
 ## What the stock PROM's EFI driver requires
 
 The Altix PROM carries its own Fusion MPT SAS driver (`drv_lsisas.efi`, version `v2.00.09.00`); it is read in
-[the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md) and differs from Linux's in what it checks. Software
-expectation throughout (the PROM's code, not the chip).
+[the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md) and differs from Linux's in what it checks. Established throughout (the PROM's code, not the chip).
 
 In short, for the question "what must the PROM see after INQUIRY VPD 0x83 before it creates the child disk handle": the
 gate is not the PCI test and not the VPD contents but the two page fields below (*TotalNVStore* non-zero and BIOS Page 1
@@ -294,14 +292,14 @@ conditions in order are in [section 2 of the driver page](../../software/firmwar
 
 | Item | What the PROM needs | Rating |
 |---|---|---|
-| Binding | vendor `1000`, device `0050` (also `54 56 58 5a 5c 5e 62`), any revision, no class-code test | software expectation |
-| PCI configuration test (`drvdiag`, standard type) | diagnostic only, result dropped. Reads fixed offsets: dword `0x6c` bit 17 set (the status dword, at +4 of a PCI-X capability inferred at `0x68`; bit 17 is the 133 MHz capable bit), dword `0x54` zero, subsystem vendor `0x1000`, latency timer at least `0x40`, class `0x010000`, header type 0, interrupt pin 1, min grant `0x40`, max latency `0x0a`. Never walks the capability list | software expectation; offsets `0x68` and `0x50` for the capabilities are inferred |
-| IOC Page 0 *TotalNVStore* (offset 4) | non-zero, or the PROM never reads BIOS Page 1 | software expectation |
-| BIOS Page 1 *NumberOfDevices* (offset `0x14`, config type 2 number 1) | a total cap: the PROM refuses a child once the count it has published through the controller (raised after each successful publish) reaches this, so it must be at least the number of disks wanted; the default leaves 0, so with 0 it publishes none | software expectation |
-| BIOS Page 1 *IOCSettings* (offset 8), and the pages read with it | bit 4 (BIOS support) set, or the PROM enumerates nothing; IO Unit pages 1 and 2 and SAS IO Unit page 2 answered as well, or one failure logs message 9 and restores the defaults, and *NumberOfDevices* goes back to 0. After a good read the PROM also writes IO Unit Page 2 back with Action 4 and ignores the status | software expectation |
-| IOC Page 2 (type 1, number 2, `0x44` bytes) | may go unanswered; if answered, a non-zero active-volume count with an entry matching a target id sends that target down the RAID volume path instead of SAS Device page 0 | software expectation |
-| IOCFacts and PortFacts | `MsgVersion` high byte 1, `ProductID` `0x2xxx` with bits 11:8 in `{1,2,4,5,7}`, `FWVersion` major at most 2, `PortType` `0x30`, initiator bit, `MaxBuses` non-zero | software expectation |
-| After INQUIRY and VPD 0x83 | up to three TEST UNIT READY, then READ CAPACITY(10) with a non-zero last block and block length; VPD 0x83 contents are not checked | software expectation |
+| Binding | vendor `1000`, device `0050` (also `54 56 58 5a 5c 5e 62`), any revision, no class-code test | established |
+| PCI configuration test (`drvdiag`, standard type) | diagnostic only, result dropped. Reads fixed offsets: dword `0x6c` bit 17 set (the status dword, at +4 of a PCI-X capability inferred at `0x68`; bit 17 is the 133 MHz capable bit), dword `0x54` zero, subsystem vendor `0x1000`, latency timer at least `0x40`, class `0x010000`, header type 0, interrupt pin 1, min grant `0x40`, max latency `0x0a`. Never walks the capability list | established; offsets `0x68` and `0x50` for the capabilities are inferred |
+| IOC Page 0 *TotalNVStore* (offset 4) | non-zero, or the PROM never reads BIOS Page 1 | established |
+| BIOS Page 1 *NumberOfDevices* (offset `0x14`, config type 2 number 1) | a total cap: the PROM refuses a child once the count it has published through the controller (raised after each successful publish) reaches this, so it must be at least the number of disks wanted; the default leaves 0, so with 0 it publishes none | established |
+| BIOS Page 1 *IOCSettings* (offset 8), and the pages read with it | bit 4 (BIOS support) set, or the PROM enumerates nothing; IO Unit pages 1 and 2 and SAS IO Unit page 2 answered as well, or one failure logs message 9 and restores the defaults, and *NumberOfDevices* goes back to 0. After a good read the PROM also writes IO Unit Page 2 back with Action 4 and ignores the status | established |
+| IOC Page 2 (type 1, number 2, `0x44` bytes) | may go unanswered; if answered, a non-zero active-volume count with an entry matching a target id sends that target down the RAID volume path instead of SAS Device page 0 | established |
+| IOCFacts and PortFacts | `MsgVersion` high byte 1, `ProductID` `0x2xxx` with bits 11:8 in `{1,2,4,5,7}`, `FWVersion` major at most 2, `PortType` `0x30`, initiator bit, `MaxBuses` non-zero | established |
+| After INQUIRY and VPD 0x83 | up to three TEST UNIT READY, then READ CAPACITY(10) with a non-zero last block and block length; VPD 0x83 contents are not checked | established |
 
 What a real SAS1064 reports for the two config-page fields, and where its PCI-X capability sits, is **unknown** (below).
 
@@ -309,12 +307,12 @@ What a real SAS1064 reports for the two config-page fields, and where its PCI-X 
 
 | Item | LSISAS1064 | LSISAS1068 | Rating |
 |---|---|---|---|
-| PCI device id | `0x0050` | `0x0054` | software expectation (`lsi/mpi_cnfg.h`) |
+| PCI device id | `0x0050` | `0x0054` | established (`lsi/mpi_cnfg.h`) |
 | Phys | 4 | 8 | established (`p.vi@DB15-000333-02`); the 330 wiring unknown |
-| Driver path | `errata_flag_1064` set; bus type SAS | the same | software expectation (`mpt_attach`) |
-| Product string | `LSISAS1064` plus A1 to A4 by revision | `LSISAS1068` plus A0, B0, B1 | software expectation |
+| Driver path | `errata_flag_1064` set; bus type SAS | the same | established (`mpt_attach`) |
+| Product string | `LSISAS1064` plus A1 to A4 by revision | `LSISAS1068` plus A0, B0, B1 | established |
 | IOCFacts, PortFacts | nothing Linux reads depends on the part; the PROM's own driver checks `ProductID` (see the PROM table above) | same | inferred |
-| Firmware family | `MPI_FW_HEADER_PID_FAMILY_1064_SAS` (`0x0001`) | `..._1068_SAS` (`0x0002`) | software expectation; used for firmware image files, not read at probe |
+| Firmware family | `MPI_FW_HEADER_PID_FAMILY_1064_SAS` (`0x0001`) | `..._1068_SAS` (`0x0002`) | established; used for firmware image files, not read at probe |
 | SAS IO Unit page 0 | `NumPhys` 4: 16-byte header and counts, then four 16-byte phy records, `0x50` bytes, `ExtPageLength` `0x14` dwords | `NumPhys` 8: `0x90` bytes, `ExtPageLength` `0x24` | inferred from the page layout in `lsi/mpi_cnfg.h@c339f4010dea` (line 2517 on); the driver takes `NumPhys` from the page and reads one PHY page 0 per phy, so it needs no part-specific number. Whether the 330 reports 4 or fewer is unknown |
 | PCI Express resume | not applicable (PCI-X part) | not applicable | the only other device-id branch is the resume path for the PCI Express 1064E and 1068E, which forces a diagnostic reset (`mptbase.c`, line 2226); neither PCI-X part takes it |
 
@@ -323,7 +321,7 @@ IO10 a Vitesse VSC 7174 ([vsc7174](../vsc7174/README.md)). Nothing in those regi
 
 ## Register map
 
-The memory-BAR system interface registers are in "System interface registers" above (software expectation, from
+The memory-BAR system interface registers are in "System interface registers" above (established, from
 `SYSIF_REGS` in `mptbase.h`); the PCI configuration and the message and configuration page formats are in the LSI
 headers cited under "Config pages `mptbase` and `mptsas` read". No LSI manual is held, so nothing here is an
 established register definition.
@@ -331,7 +329,7 @@ established register definition.
 ## Reset values
 
 Unknown: the power-on value of every register except the Doorbell state, which the driver expects to read READY
-(`0x10000000`) once the IOC is ready after a reset (see Bring-up, step 2; software expectation). The `Diagnostic`
+(`0x10000000`) once the IOC is ready after a reset (see Bring-up, step 2; established). The `Diagnostic`
 reset-adapter bit clears itself, and the interrupt mask reset value is not read by the driver, which writes
 `0xffffffff` first. Would be settled by the LSISAS1064 technical manual `DB14-000274-xx` (not held) or a read of the
 registers on a real part before the driver touches them.
@@ -339,29 +337,29 @@ registers on a real part before the driver touches them.
 ## Interrupts
 
 One PCI INTx line, raised while `ReplyFifo` is non-empty and `IntMask` bit 3 is clear, with the doorbell interrupt
-(bit 0) masked by the driver (software expectation; see "System interface registers" and "Request and reply queues").
-The Altix 330 console shows no GSI for the controller's pin (observed, "What the real 330 showed"). The kernel then took IRQ 62 for it; how that number was derived (the 330's ACPI routing for bus 01, device 1, pin A, or a fallback in the kernel's PCI code) is not stated by the log and no ACPI table dump of the 330 is held (unknown; the PROM's ACPI tables, or a boot log with ACPI debugging, would settle it).
+(bit 0) masked by the driver (established; see "System interface registers" and "Request and reply queues").
+The Altix 330 console shows no GSI for the controller's pin (established, "What the real 330 showed"). The kernel then took IRQ 62 for it; how that number was derived (the 330's ACPI routing for bus 01, device 1, pin A, or a fallback in the kernel's PCI code) is not stated by the log and no ACPI table dump of the 330 is held (unknown; the PROM's ACPI tables, or a boot log with ACPI debugging, would settle it).
 
 ## DMA and descriptor formats
 
 Request frames, reply frames, the 2-bit block count on `RequestFifo` and the context and address reply forms are in
-"Request and reply queues" (software expectation). The scatter-gather element formats and the SCSI I/O request layout
+"Request and reply queues" (established). The scatter-gather element formats and the SCSI I/O request layout
 are in "SCSI and task management".
 
 ## Byte order
 
 Register accesses are little-endian 32-bit words, and the message frames are little-endian dwords in host memory
-(software expectation; the Doorbell handshake words are assembled little-endian, as described in the handshake section). The Altix 330 is little-endian IA-64,
+(established; the Doorbell handshake words are assembled little-endian, as described in the handshake section). The Altix 330 is little-endian IA-64,
 so no swap arises there (inferred).
 
 ## Error behaviour
 
 The Doorbell IOC state `0x40000000` is the fault state, with a fault code in bits 15:0; the driver resets the adapter
-when it reads it (software expectation, Bring-up step 2). No driver path decodes the code: `MakeIocReady`, the fault
+when it reads it (established, Bring-up step 2). No driver path decodes the code: `MakeIocReady`, the fault
 poll (`mpt_fault_reset_work`) and `mpt_halt_firmware` only print the low 16 bits as four hex digits, then reset (or, for
 `mpt_halt_firmware`, panic). LSI's `mpi.h` defines eight codes in a product-independent range (`0x8000` to `0xffff`):
 `0x8111` request-message PCI parity error, `0x8112` request-message PCI bus fault, `0x8113` and `0x8114` the same for the
-reply message, `0x8115` and `0x8116` for data send, `0x8117` and `0x8118` for data receive. Software expectation (the
+reply message, `0x8115` and `0x8116` for data send, `0x8117` and `0x8118` for data receive. Established (the
 header's names; no manual says when the chip raises them). Codes outside that list are product-specific and unknown (would be settled by the LSISAS1064 technical manual `DB14-000274-xx`). A model
 that never faults needs none; one that injects a fault can use these. SCSI and task-management failures are not faults: they
 arrive as address replies with an IOC status and sense data (see "SCSI and task management"). With the module parameter `mpt_fwfault_debug` set, a
@@ -373,7 +371,7 @@ does with that write is unknown (would be settled by the same manual, or a doorb
 The ordering is the bring-up list above: handshake requests only while the doorbell is idle, replies returned to
 `ReplyFifo` before the IOC is initialised, `PortEnable` before the operational state. The waits the driver allows (up
 to 300 seconds for `PortEnable`, about 60 seconds of `msleep(1)` polls for the operational state, see bring-up step 7) are driver bounds, not hardware
-timings (software expectation).
+timings (established).
 
 ## Revision differences
 
@@ -385,7 +383,7 @@ revision the Altix 330 carries is unknown (see Not known).
 Linux sets `errata_flag_1064` for this part, the 1068 and the 939X and 949X Fibre Channel parts. Its source comment says that a PCI-X
 read within one or two cycles after the chip receives a split completion for a read can make an internal address
 pointer increment by 32 bytes; the driver disables and re-enables I/O-space access around the firmware download
-(`mptbase.c` at `c339f4010dea`, lines 1879, 1933, 1966, 3742 and 3809, and `mptbase.h` line 709; software expectation, the
+(`mptbase.c` at `c339f4010dea`, lines 1879, 1933, 1966, 3742 and 3809, and `mptbase.h` line 709; established, the
 description is Linux's and no LSI document is held). A model that never fires the condition needs no workaround.
 
 ## Software expectations

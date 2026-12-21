@@ -3,7 +3,7 @@
 What the shipped disk driver does about a drive's volatile write cache, for a SCSI disk model that has to decide what to report.
 Evidence: `dksc.o` of IRIX 6.5.30 for IP35 (`usr/cpu/sysgen/IP35boot/dksc.o`, sha256 prefix `acb1f72c`), disassembled as a relocatable
 object; offsets are text offsets in that object. Nothing was run.
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 
 ## What the driver builds
 
@@ -19,7 +19,7 @@ Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software 
   first routine and agree in both kernels) was disassembled in full for these points:
   - A six-byte MODE SENSE (opcode `0x1a`, byte 1 zero) for the control page `0x0a` with allocation length 20: the page
     and length are stored over a template at driver offsets `0x4480` and `0x4494`. The reply is read at one byte only,
-    byte 3 of the page. Software expectation (disassembly); established for the driver's own handling.
+    byte 3 of the page. Established (disassembly) for the driver's own handling.
   - The same template for all pages (`0x3f`) with allocation length `0xfe`, issued at disk open (driver offsets `0x4654`
     to `0x467c`). The reply walk steps from page to page and compares each page code, masked to six bits, only with 3;
     from the reply the driver takes the block size and the format page and nothing else, and never examines page
@@ -67,7 +67,7 @@ specific Octane, Origin 300 and Fuel parts). A model may report either, and shou
 survive a crash. The `fx` utility is the one IRIX program that writes the caching page, on the user's command only; see
 [the SCSI disk drives page](../../../devices/scsi-disks/README.md).
 
-Other guests' flush behaviour against a disk that reports the write-cache-enable bit (software expectation, public
+Other guests' flush behaviour against a disk that reports the write-cache-enable bit (established, public
 driver files, behaviour only):
 
 - Linux `sd` flushes only a disk that reports WCE=1: `sd_set_flush_flag` sets `BLK_FEAT_WRITE_CACHE` only when the

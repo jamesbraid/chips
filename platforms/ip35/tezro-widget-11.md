@@ -63,7 +63,7 @@ xtalk/11 and xtalk/15.
 7. **Which board the PROM names for widget 11. Established that it names a PIC; the board name is unknown.** The PROM
    prints "Found PIC at 0x920000000b000000" for widget 11 (item 3), so as a bridge it is a PIC (part `0xd102` or `0xd112`,
    manufacturer `0x24`). Published inventories print the same interface-board name at widgets 11 and 15, so the board
-   record is per-widget but carries one board name (observed in captures; the tower's interface board with two PICs, see
+   record is per-widget but carries one board name (established in captures; the tower's interface board with two PICs, see
    [tezro-widgets.md](tezro-widgets.md)). Which register or klconfig field the inventory printer reads to get that name
    is not read: unknown. A read of the board-name field in the node's configuration record, or a verbose PROM transcript
    that prints it for widget 11 alone, would settle it.

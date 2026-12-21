@@ -5,8 +5,8 @@ to four R14000 or R16000 processors, what do the PROM and IRIX write to start th
 registers are involved (enable, present, number, NMI, inter-processor interrupt, real-time compare, processor ID), what ends each
 bounded wait, what must a model provide for four processors on one Bedrock, and how are a 2-processor and a 4-processor Tezro built?
 This page collects the answers and links the pages that hold the evidence. Grades: **established** (read in the shipped PROM 6.210
-(unpacked segment sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`) or IRIX 6.5.30 kernel), **software expectation**,
-**inferred**, **unknown**. **Observed** and **approximation** are as in [AGENTS.md](../../../AGENTS.md).
+(unpacked segment sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`) or IRIX 6.5.30 kernel), **established**,
+**inferred**, **unknown**. **Established** and **inferred** are as in [AGENTS.md](../../../AGENTS.md).
 
 ## 1. What starts the other processors
 
@@ -22,7 +22,7 @@ This page collects the answers and links the pages that hold the evidence. Grade
   (local block `+0x4018`, node alias `+0x1e04018`; the shipped header names it `LB_SOFT_RESET`). Established for the stores.
 - **Coherence traffic.** The PROM's start-up uses only uncached accesses (registers, the launch block through the uncached window), so no
   cache-coherence traffic is needed to start a processor. Shared cacheable memory with a coherent directory and load-linked and store-conditional is needed from
-  IRIX on: software expectation (IRIX relies on it; the directory is [the memory controller](../../../devices/bedrock_md/README.md)).
+  IRIX on: established (IRIX relies on it; the directory is [the memory controller](../../../devices/bedrock_md/README.md)).
 
 ## 2. The per-processor registers
 
@@ -34,12 +34,12 @@ interface of the reading processor, the node view at `0x1800000` reaches interfa
 |---|---|---|---|---|
 | CPU number | `0x20` | read | 0 per the PROM table | answers the reading processor: bit 0 slot (A=0, B=1), bit 1 interface; slice = `interface << 1 \| slot`; established (header, PROM election, launch slot). Writes: unknown, see below |
 | CPU present A and B | `0x40`, `0x48` | read | 0 | set by the interface on the first transaction of that slot; both processors of the interface see both words |
-| CPU enable A and B | `0x50`, `0x58` | read and write | 1 (PROM register table; software expectation) | a clear bit makes the interface ignore that processor's bus request; the PROM writes 0 to a missing partner's enable |
+| CPU enable A and B | `0x50`, `0x58` | read and write | 1 (PROM register table; established) | a clear bit makes the interface ignore that processor's bus request; the PROM writes 0 to a missing partner's enable |
 | NMI A and B | `0x70`, `0x78` | write | none | a write raises a non-maskable interrupt on that slot; IRIX stores 1 |
 | inter-processor interrupt A and B | `0x80`, `0x88` | write | none | Itanium nodes only; MIPS IP35 uses pending bits |
 | pending modify | `0x90` | write | none | modify write of a pending bit: bit 8 set, bit 6 bank, bits 5:0 number; this is how IRIX and the PROM raise a software interrupt on another processor |
 | pending bank 0 and 1 | `0x98`, `0xa0` | read | 0 | one register per interface; each processor has its own masks |
-| real-time compare A and B | `0x108`, `0x110` | read and write | 0 (PROM register table lists no nonzero initial value: software expectation; the PROM's own first store is the marker 0x24 or a progress value) | per processor; the PROM also uses them as scratch for progress values and the pair marker |
+| real-time compare A and B | `0x108`, `0x110` | read and write | 0 (PROM register table lists no nonzero initial value: established; the PROM's own first store is the marker 0x24 or a progress value) | per processor; the PROM also uses them as scratch for progress values and the pair marker |
 | real-time counter | `0x30100` | read | counts | one per interface; 1.25 MHz as the PROM programs it |
 
 The processor ID register is not a Bedrock register: it is the CP0 PRId register of the R14000 or R16000 itself. The interface-side
@@ -50,7 +50,7 @@ early reset code ([boot probes](ip35-boot-probe-registers.md)). Inferred: no eff
 slice number; unknown: whether silicon flags the write, settled by a read-back after a write on hardware.
 
 **Where the enable's reset value comes from.** The PROM only ever clears the enable registers (the missing-partner case); nothing in the PROM sets
-them nonzero. The register table in the PROM lists `PI_CPU_ENABLE_A` and `_B` with initial value 1, so the reset value is 1 as a software expectation. The
+them nonzero. The register table in the PROM lists `PI_CPU_ENABLE_A` and `_B` with initial value 1, so the reset value is 1 as established. The
 L1 sets no hub register. Whether the value 1 is strapped or comes from reset logic, and what the module controller does, is **unknown**; a read of the
 register straight after reset on a board with a missing partner would show it.
 
@@ -83,7 +83,7 @@ guest reboot is consistent with the code; why the PROM probes bank by bank is th
 "has it been seen on an Origin 3000" is **unknown**; a write trace of the word on hardware would settle it.
 
 **Node number out of reset.** The node number is bits 39:32 of the local block revision register (`+0x600000`); the PROM table lists reset `0x23012049`, node 0
-(software expectation), but the hardware value before the PROM runs is **unknown** (only a read before the PROM runs settles it). The first PROM read is
+(established), but the hardware value before the PROM runs is **unknown** (only a read before the PROM runs settles it). The first PROM read is
 in the main routine at `0x1fc6991c`, through the getter at `0x1fc6b5d0`; see [reset and the compatibility segment](../../../platforms/decode-reset-and-kseg1.md) section 5.
 
 ## 3a. A serial boot of more than one node

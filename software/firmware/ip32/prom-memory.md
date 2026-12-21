@@ -180,13 +180,13 @@ populated and paired DIMMs of equal capacity, and says R10000 memory follows the
 
 **What the probe needs from a matched but empty bank.** A bus error during the probe hangs the PROM: its exception
 vector parks in a loop or jumps through a register holding 128, and nothing reads the memory-error registers
-(software expectation). So a matched control must never produce the unmatched-address error in the probe. A matched
+(established). So a matched control must never produce the unmatched-address error in the probe. A matched
 empty bank has to complete the loads and stores and return data that matches neither the 32 MiB nor the 128 MiB
 read-back; what real hardware returns is unknown. The probe compares all 64 data bits, so a bank with one DIMM of a pair
 or a stuck data bit reads as absent (inferred). The sizing messages go to an empty print function in PROMs 4.8 and 4.18,
-so no console shows them (software expectation).
+so no console shows them (established).
 
-**What the 6.5.30 kernel reads afterwards (software expectation).** The three code sites that build the bank-control
+**What the 6.5.30 kernel reads afterwards (established).** The three code sites that build the bank-control
 address (memory sizing, the last-page computation and the address-to-bank locator) all load it with 64-bit loads; no
 store was found (inferred for any site that builds the address another way). Bank size is 128 MiB when bit 8 is set, else
 32 MiB; no valid bit exists. Sizing adds bank 0, then each of banks 1 to 7 whose full register differs from bank 0's, which
@@ -233,7 +233,7 @@ EISA-backplane system class and says nothing about O2 sockets.
 
 - *O2 Workstation Hardware Reference Guide*, 007-3275-003, printed pages 28 to 31 (pages 30 and 31 are PDF 46 and 47): the O2 has four DIMM socket pairs. DIMMs within a pair must have equal capacity. Slots 1 and 2 must be populated. High-density DIMMs go in the lowest sockets, and new DIMMs go in the lowest free pair. An R10000 workstation uses the same installation rules as an R5000 one. Established for the document.
 - The CRIME 1.5 specification (revision 0.3, PDF pages 135 and 136) describes a 128 MiB external bank built from a DIMM pair with 4M x 16 SDRAM parts. SGI's *Remanufactured O2 Visual Workstation Product Guide* 1065 (January 1999), PDF pages 4 and 12, gives the product memory range as 64 MB to 1 GB.
-- The four socket pairs do not imply four CRIME bank registers. CRIME has eight logical 128 MiB banks, and reading them as the front and back sides of four DIMM pairs is an inference. Which socket feeds which bank register is **unknown**; a bank-register dump from a machine with a known, asymmetric DIMM fit would settle it. CRIME bank-control bit 8 selects 16 versus 64 Mbit SDRAM geometry, which public Linux reads as 32 versus 128 MiB spans (software expectation).
+- The four socket pairs do not imply four CRIME bank registers. CRIME has eight logical 128 MiB banks, and reading them as the front and back sides of four DIMM pairs is an inference. Which socket feeds which bank register is **unknown**; a bank-register dump from a machine with a known, asymmetric DIMM fit would settle it. CRIME bank-control bit 8 selects 16 versus 64 Mbit SDRAM geometry, which public Linux reads as 32 versus 128 MiB spans (established).
 
 ## Not read
 

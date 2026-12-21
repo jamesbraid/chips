@@ -43,7 +43,7 @@ rather than from the image. Whether our HAL must do the same is for [hal-require
 
 Sources: the NT 4.0 pair and its symbol files are on Silicon Graphics Recovery CD-1 v1.1 (ISO SHA-256 `041f74f9…e0a40`; `I386/` and
 `SUPPORT/DEBUG/I386/SYMBOLS/SGI/DLL/`); the same bytes are in the Library cache. The four Windows 2000 builds are in the Library cache
-under the visws driver set; RTM and SP4 are also on a third-party "5 in 1" Windows 2000 SP4 compilation (release `Windows.2000.SP4.5in1.READ.NFO-XiSO`, sha256 `a5fc6e869ace1059b85dc91cf6d4ea5511670030a96302472e2d3426e9ba7d20`), not a Microsoft-issued disc (RTM by SHA-256 only in the cache). The Windows XP build 2223 image is `I386\HALBORG.DLL` of that build's retail x86 disc (Internet Archive item `windows-xp-build-2223`); it has no symbol file. It is a software expectation for that pre-release, not for shipped XP. The HAL of each
+under the visws driver set; RTM and SP4 are also on a third-party "5 in 1" Windows 2000 SP4 compilation (release `Windows.2000.SP4.5in1.READ.NFO-XiSO`, sha256 `a5fc6e869ace1059b85dc91cf6d4ea5511670030a96302472e2d3426e9ba7d20`), not a Microsoft-issued disc (RTM by SHA-256 only in the cache). The Windows XP build 2223 image is `I386\HALBORG.DLL` of that build's retail x86 disc (Internet Archive item `windows-xp-build-2223`); it has no symbol file. It is established for that pre-release, not for shipped XP. The HAL of each
 Windows 2000 build carries its own version resource (above) and no symbol file.
 
 ## Per-build counts

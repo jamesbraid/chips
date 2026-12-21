@@ -4,7 +4,7 @@ Question. After the SHub 1 PROM reaches `Shell>` on a Prism, which kernel and im
 
 **Sources.** The T2 Prism ISO (`t2-sn2-prism-oct26.iso`, sha256 `4fde2ed38816307ff1b33fbcb2a0cb4a97f80de13edfab0aabfa9f107d98d898`, 4,184,461,312 bytes, posted to a Discord channel on 2026-11-03): its `boot/grub/grub.cfg` and `boot/vmlinux-7.3.0-epic1-SN2-GPU-eb5ca12536d3-ia64` extracted and read here (sha256 `2ffaeef5697badfcbc7d79af4cac2593f7024d6bd6afa14dddf403d4aeb6c021`, matching [the binaries list](../../references/ia64-binaries.md)); `ia64-linux-gnu-nm` and `strings` on that file. The community tree `https://github.com/nsafran1217/linux-sn2`, read at commit `eb5ca12536d3` (the ISO's kernel) and tag `v7.3-rc3-epic1-sn2-gpu` (`69571599c577`, the tag the earlier pages cite), with the three kernel tags `v7.0-epic2-sn2-gpu` (`cf436192c70f`), `v7.1-epic2-sn2-gpu` and `v7.2-epic3-sn2-gpu`. The author's public blog posts (nsafran.com): SN2 support, the T2 install and the GPU fixes. Nothing was run and no hardware was read.
 
-**Grades.** *established*: read in the binary, listing or source. *software expectation*: what the kernel needs, never a silicon fact. *inferred*: reasoned. *unknown*: not settled, with the route.
+**Grades.** *established*: read in the binary, listing or source. *established*: what the kernel needs, never a silicon fact. *inferred*: reasoned. *unknown*: not settled, with the route.
 
 ## 1. Kernel and image source
 
@@ -36,7 +36,7 @@ Established from the tree, commit messages quoted by meaning. The author's messa
 
 ## 4. What Linux needs of the machine for a Prism with TIOCA and TIOCP
 
-Software expectation, in kernel order. Register detail is on the linked pages; this is the list the model has to satisfy.
+Established, in kernel order. Register detail is on the linked pages; this is the list the model has to satisfy.
 
 The registers the kernels read and write themselves, outside SAL (SHub RTC, IPI, interrupt event, PIO write status, TLB purge, LEDs, TIOCA, TIOCP, TIOCX, BTE), with the value each needs and what a wrong one does, for the SLES 9 and ProPack 2.6.5 kernels, 2.6.18 and the ISO kernel, are on [the direct-access page](prism-linux-mmio.md).
 

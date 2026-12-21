@@ -9,7 +9,7 @@ and mailbox contract is in [devices/isp1040/README.md](README.md) and
 
 Two kinds of statement are mixed here and kept apart:
 
-- **Established (software expectation)**: what the shipped driver does, read from the IRIX 6.5.7 driver
+- **Established (established)**: what the shipped driver does, read from the IRIX 6.5.7 driver
   source and checked against the relocatable `ql` kernel objects of IRIX 6.5.30 and the 6.5 base
   release, which differ from the source in a few places that are named below.
 - **Inferred** or **unknown**: what a real ISP1040 does. No hardware capture of a completion for an

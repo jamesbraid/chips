@@ -20,7 +20,7 @@ comment shows what its author believed; neither is a reset or a bit meaning.
   other argument (`devices/mace/README.md`, "Other established sequences"). The standalone PROM's LED-on routine sets both
   bits and then clears the requested ones, its LED-off routine sets them, and the PROM debug-card diagnostics also set a bit to
   turn that LED off. The kernel's stated rule (it never lights red alone and never turns the LED off) holds only if clear means
-  lit. That supports active low (software expectation, [the page](../devices/mace_isa/README.md)), against the NetBSD header
+  lit. That supports active low (established, [the page](../devices/mace_isa/README.md)), against the NetBSD header
   comments and the register comment in the IRIX header, which say 1 lights it. The unit follows the specification. Which
   colour each bit drives is unknown. Route: a photograph or description of an O2 front panel LED state in a known boot phase.
 - **Compare timers are numbered 1 to 3 in the register table and 0 to 2 in the interrupt status.** The register table,

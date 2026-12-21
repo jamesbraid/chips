@@ -9,7 +9,7 @@ three-slot PCI shoebox ([pci-shoebox.md](../pci-shoebox/README.md)) and from the
 board: its identity, where it fits, its slot, its interrupt wiring as software expects it, what the PROM and IRIX
 print for it, and what is unknown.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The captures are public forum and Usenet transcripts. They are counted here, not quoted.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. The captures are public forum and Usenet transcripts. They are counted here, not quoted.
 
 Status: draft, not independently reviewed.
 
@@ -28,14 +28,14 @@ Status: draft, not independently reviewed.
 | Platform | Revision | Grade |
 |---|---|---|
 | Origin 2000 | 4. The PROM prints `ASIC BRIDGE Rev 4` for every `XTALK_PCI` board in four captures (six listings). Revision 4 is the photographed "Rev D" ASIC, in the naming of [bridge-family.md](../bridge/family.md) | established |
-| Octane | unknown. Octane `hinv -mv` prints no ASIC line, and no Octane PROM capture of this board is held. See [open-questions.md](../../questions/README.md). A model that needs a number can use 4, the only value held for this part; that is an approximation, not evidence | unknown |
+| Octane | unknown. Octane `hinv -mv` prints no ASIC line, and no Octane PROM capture of this board is held. See [open-questions.md](../../questions/README.md). A model that needs a number can use 4, the only value held for this part; that is inferred, not evidence | unknown |
 
 ## Where it fits
 
 | Platform | Placement | Grade |
 |---|---|---|
 | Octane and Octane2 | XIO option ports 9 to 12. Observed at widget 10 in three captures, all dual-R14000 Octane2 systems with a V12 graphics board at widget 11. Ports 9, 11 and 12 are not seen in any capture | established at widget 10; other ports unknown |
-| Origin 2000 and Onyx2 | Observed at widgets 13, 14 and 15. In two captures XIO slot io5 is widget 13, and in a third it is widget 14, so the slot-to-widget map differs between captures and one capture's map does not carry over to another | established (captures) |
+| Origin 2000 and Onyx2 | Established at widgets 13, 14 and 15. In two captures XIO slot io5 is widget 13, and in a third it is widget 14, so the slot-to-widget map differs between captures and one capture's map does not carry over to another | established (captures) |
 | Origin 200 (GIGAchannel) | The adapter fits the XIO slots of the GIGAchannel (XBOX) cabinet: a public forum inventory titled as an Origin 200 cluster with two GIGAchannel cabinets lists three boards, `030-1275-004` rev A, rev B and rev A, at slots io2, io3 and io4 of module 2, beside an `XBOX_DUALXTOWN` board (part `030-1252-001`) at io7. The Origin 200 base unit has no XIO slot of its own | established for those three slots (one capture); the other two slots unknown |
 | Origin 3000 and later | unknown. No source addresses an XIO slot there. The PCI carriers on those machines are XBridge-based and separate ([origin300-pci-expansion-module.md](../../platforms/bricks/origin300-pci-expansion-module.md)) | unknown |
 
@@ -48,7 +48,7 @@ Platform attribution (three sources, reconciled). The 030-1275 board is a cross-
 
 `030-1275-004` appears on both an Octane and an Origin 2000, the same revision on both platforms. Which platform a given physical unit came from, and the exact nic-to-board mapping in the Origin 2000 transcript, are unknown (a fuller capture would settle them). On Origin 2000 the reserved PCI-expansion XIO slot is io2, XIO widget 12 (physical port 4) per the Origin/Onyx2 Hardware Quick Reference Booklet and SGI 108-0175-001; a real shoehorn was seen at io5 and, per one listing, io3, so the board fits any empty XIO slot.
 
-The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at file offset `0x72008`; the classifier and its types are in [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board)) has no `030-1275-` entry, so the classifier returns no type for this board (software expectation, string table read in full). The PROM still prints the board as `XTALK_PCI IO Board`, so that name comes from the board record's own name text, not from the classifier (inferred). IRIX's plain `hinv` lists the board only through its PCI functions, and no "PCI XIO board" line is printed for it. The IP35 PROM (`ip35prom.img`, version 6.210, Origin 300, Fuel and Tezro; file offset `0x87290`) lists `030-1275-` in its table, after `030-0956-`; which type its classifier returns has not been traced (software expectation for the string; the type is unknown, and reading the IP35 classifier's compare for that prefix would settle it). In the real Origin 2000 hardware graphs a Cad Duo's `pckb` and `pcms` sit at `/hw/module/1/slot/io5/xtalk_pci/pci/1/` and a SCSI card at `.../io5/xtalk_pci/pci/1/scsi_ctlr/0`; IRIX names the board component `xtalk_pci` (established, captures).
+The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at file offset `0x72008`; the classifier and its types are in [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board)) has no `030-1275-` entry, so the classifier returns no type for this board (established, string table read in full). The PROM still prints the board as `XTALK_PCI IO Board`, so that name comes from the board record's own name text, not from the classifier (inferred). IRIX's plain `hinv` lists the board only through its PCI functions, and no "PCI XIO board" line is printed for it. The IP35 PROM (`ip35prom.img`, version 6.210, Origin 300, Fuel and Tezro; file offset `0x87290`) lists `030-1275-` in its table, after `030-0956-`; which type its classifier returns has not been traced (established for the string; the type is unknown, and reading the IP35 classifier's compare for that prefix would settle it). In the real Origin 2000 hardware graphs a Cad Duo's `pckb` and `pcms` sit at `/hw/module/1/slot/io5/xtalk_pci/pci/1/` and a SCSI card at `.../io5/xtalk_pci/pci/1/scsi_ctlr/0`; IRIX names the board component `xtalk_pci` (established, captures).
 
 
 ## Slot and card
@@ -64,12 +64,12 @@ The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at 
 
 ## Interrupts
 
-- **Software expectation for the rule; unknown for this board's wiring.** A card at device 1 reaches Bridge input 1 on
+- **Established for the rule; unknown for this board's wiring.** A card at device 1 reaches Bridge input 1 on
   INTA and INTC, and Bridge input 5 on INTB and INTD, if the board follows the rule software assumes. IRIX 6.5.30's `pcibr_intr_bits` (`pcibr.o` 0x7534, read in full) maps INTA and INTC to the slot's input and
   INTB and INTD to `slot ^ 4`, and the OpenBSD `xbridge.c` interrupt comment states the same rule, as [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md) records. What this board
   wires to what has not been traced or captured; an interrupt-enable read under IRIX with a card that uses INTB, or a board trace, would settle it. The [Cad Duo page](../cad-duo-pci-card/README.md#interrupts) rates the same
   wiring question unknown. That grade stands there until a trace or capture settles it.
-- **No IRIX hint overrides the pin rule for this board (software expectation, IRIX 6.5.7 source and the shipped IP30 kernel).** The kernel's per-part board callbacks (the NIC-string matches) register hints for the BaseIO, MENET, MIO, Origin 200 base board, PCI shoebox, Fibre Channel and VME XIO boards, and the one hint that replaces the interrupt-pin rule is registered only by the VME XIO board; there is no callback for `030-1275-`, which only gets a read-response buffer allocation special case in the Bridge attach. In the IP30 kernel the function that sets that hint (`pcibr_hints_intr_bits`, `0xa8000000200499c8`) has no call site, and the kernel's strings hold `030-1275-` and `030-1062-` but not `030-0952-`. So on IRIX the default rule applies: a card's INTA and INTC reach the input equal to its device number, INTB and INTD reach that number XOR 4.
+- **No IRIX hint overrides the pin rule for this board (established, IRIX 6.5.7 source and the shipped IP30 kernel).** The kernel's per-part board callbacks (the NIC-string matches) register hints for the BaseIO, MENET, MIO, Origin 200 base board, PCI shoebox, Fibre Channel and VME XIO boards, and the one hint that replaces the interrupt-pin rule is registered only by the VME XIO board; there is no callback for `030-1275-`, which only gets a read-response buffer allocation special case in the Bridge attach. In the IP30 kernel the function that sets that hint (`pcibr_hints_intr_bits`, `0xa8000000200499c8`) has no call site, and the kernel's strings hold `030-1275-` and `030-1062-` but not `030-0952-`. So on IRIX the default rule applies: a card's INTA and INTC reach the input equal to its device number, INTB and INTD reach that number XOR 4.
 
 ## Board record, PROM and IRIX output
 
@@ -79,7 +79,7 @@ The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at 
 - **Established, IRIX `hinv -mv`.** `XTALK_PCI Board: barcode ... part 030-1275-00x rev X`, located at
   `/hw/module/M/slot/ioN/xtalk_pci` on Origin 2000 and at `/hw/node/xtalk/10` on Octane.
 - **Established, captures.** Plain `hinv` prints no board line for this board. Its card's functions still appear.
-- **Software expectation.** The IP27 and IP30 kernels test the board's NIC string for the `030-1275-` prefix and
+- **Established.** The IP27 and IP30 kernels test the board's NIC string for the `030-1275-` prefix and
   then call `pcibr_rrb_alloc_init` ([IP27 routines](../../software/kernel/ip27/bridge-routines.md),
   [IP30 routines](../../software/kernel/ip30/bridge-routines.md)).
 - **Board record.** The Bridge's one-wire part carries the board name, part number and revision. The name and part

@@ -1,7 +1,7 @@
 <!-- generated from devices/dm2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 58809a3fe2e83051ce8f84040fa248e73a22b43ce7e665398badedb6dfe01b4b -->
+<!-- input sha256 5938d0cf5a235acdd6c0e1e7b6fbf7245bec108f0227950246449393a39eac33 -->
 
 # DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 
@@ -10,7 +10,7 @@ Register and word contract of the DM2 board's 16 MiB widget window, as the shipp
 Unit `dm2`, macro prefix `DM2`.
 Default source: shipped kernel driver and media library readings.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 
@@ -184,7 +184,7 @@ XG interrupt vectors. In the common widget block this slot is an error command w
 
 ### Register `xg_config`
 
-XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes. The diagnostic decodes it from its own table (0 is 256K entries, 1 is 32K, 2 is 64K and the accepted value, 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), a software expectation that agrees with the kernel except for code 0; no hardware read shows which code a real XG presents. The type code indexes a three-string table (order established).
+XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1. The map-RAM size code is printed by the kernel as the code times 32 kilobytes. The diagnostic decodes it from its own table (0 is 256K entries, 1 is 32K, 2 is 64K and the accepted value, 3 is 96K, 4 is 128K, 6 is 192K, 5 and 7 invalid), established that agrees with the kernel except for code 0; no hardware read shows which code a real XG presents. The type code indexes a three-string table (order established).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -252,14 +252,14 @@ Offending map-RAM entry address, read after a map-RAM parity or invalid error an
 
 ### Register `xg_nic`
 
-Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established. The accessor stores a pulse value in bits 11:10 and a sample value in bits 3:2, polls bit 1 until it sets (done), waits the requested microseconds and returns bit 0 (the sampled line). That bit protocol is a software expectation, read from the public IRIX accessor and the kernel driver's copy of it; no hardware read exists. The diagnostic stores bits 15:2 as plain storage, which covers the bits the accessor writes and leaves done and data out of its read-back test.
+Board identity one-wire register, read through the shared one-wire accessor. The offset and accessor are established. The accessor stores a pulse value in bits 11:10 and a sample value in bits 3:2, polls bit 1 until it sets (done), waits the requested microseconds and returns bit 0 (the sampled line). That bit protocol is established, read from the public IRIX accessor and the kernel driver's copy of it; no hardware read exists. The diagnostic stores bits 15:2 as plain storage, which covers the bits the accessor writes and leaves done and data out of its read-back test.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11:10 | `pulse` | software expectation |  | shipped kernel driver and media library readings |  |
-| 3:2 | `sample` | software expectation |  | shipped kernel driver and media library readings |  |
-| 1 | `done` | software expectation |  | shipped kernel driver and media library readings |  |
-| 0 | `data` | software expectation |  | shipped kernel driver and media library readings |  |
+| 11:10 | `pulse` | established |  | shipped kernel driver and media library readings |  |
+| 3:2 | `sample` | established |  | shipped kernel driver and media library readings |  |
+| 1 | `done` | established |  | shipped kernel driver and media library readings |  |
+| 0 | `data` | established |  | shipped kernel driver and media library readings |  |
 
 ### Register `fpga_prog`
 

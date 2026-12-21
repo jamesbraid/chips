@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2335a0b16e333935325bcdf194adfd54c08bc78be560b7fbd9ca2d630f293986 */
+/* input sha256 1194e3dc7d8c6dab3366fb77d40b3321a983d0f26431af9b7112466ea03a3d7a */
 /* Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge
  * window and the audio engine, as SGI's Linux platform code names them */
 #ifndef LITHIUM_GEN_H
@@ -634,8 +634,8 @@
  * square or non-square filter select in bits 31:30. The library sets the filter
  * count to the pixel-shape-converted width (width x 10 / 11 for 525-line, x 12
  * / 11 for 625-line, rounded up to even) and the select to 2 for 525-line, 1
- * for 625-line and 0 with a zero count when the conversion is off (software
- * expectation).
+ * for 625-line and 0 with a zero count when the conversion is off
+ * (established).
  */
 /* video_h: rw32, space video_chan, reset unknown */
 #define LITHIUM_VIDEO_H_OFFSET                       0x40u /* inferred */
@@ -659,8 +659,8 @@
  * bits 19:10, horizontal size in bits 29:20, square or non-square filter select
  * in bits 31:30. Input: horizontal scale in bits 7:0 and vertical scale in bits
  * 15:8, each 256 times destination over source size (1 to 255, so reduction
- * only; software expectation, from the library's scale routine and the
- * diagnostic's reference box filter).
+ * only; established, from the library's scale routine and the diagnostic's
+ * reference box filter).
  */
 /* video_win: rw32, space video_chan, reset unknown */
 #define LITHIUM_VIDEO_WIN_OFFSET                     0x60u /* inferred */
@@ -688,8 +688,7 @@
  * Genlock delay of an output channel; the driver writes it from the
  * genlock-delay request and from the output control record. The library
  * supplies the panel's delay (CCIR clock cycles) minus 10 when the output locks
- * to the reference input and minus 15 for any other source (software
- * expectation).
+ * to the reference input and minus 15 for any other source (established).
  */
 /* video_genlock_delay: rw32, space video_chan, reset unknown */
 #define LITHIUM_VIDEO_GENLOCK_DELAY_OFFSET           0x80u /* inferred */

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8e10096617e3c2dbbea0f3d632317127f1a046c5b099f4a3d69c21fe2349871b */
+/* input sha256 4abfda7d1a2f0947edb28b3f702a44f73b6d96a83802fc4b25b20e61152bf412 */
 /* Hub processor interface registers, bit layouts and constants outside the
  * census */
 #ifndef HUB_GEN_H
@@ -551,9 +551,9 @@
  * the register. The IRIX register table confirms the access. Established by the
  * header's comment 'clear on read' for the whole register: the cor mask is all
  * bits. PROM 6.156 stores a 64-bit zero to the 0x438 alias to discard a stale
- * record; that this store clears status 0 is a software expectation (the
- * specification does not state the write behaviour). Nonzero values and
- * narrower stores: unknown.
+ * record; that this store clears status 0 is established (the specification
+ * does not state the write behaviour). Nonzero values and narrower stores:
+ * unknown.
  */
 /* pi_err_status0_a_rclr: r64, reset unknown */
 #define HUB_PI_ERR_STATUS0_A_RCLR_OFFSET             0x438u /* established */

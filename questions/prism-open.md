@@ -23,8 +23,8 @@ what the chip does is inferred. The full reading is in [platforms/sn2/prism.md](
   - Count per XG2N: unknown. The kernel has no per-module count: each PROM-reported PCI bus whose ASIC type is TIOCA gets one TIOCA instance (established), so the count is whatever the PROM writes.
     The part and manufacturer macros are not compared anywhere in the files read. The 4.14.83 boot of the 2019 post is on the non-ACPI path, which makes one provider per bus SAL reports; its log shows six host bridges
     (0001 to 0006) without printing their ASIC types (`v4.14.83:arch/ia64/sn/kernel/io_init.c:298-307`, `io_common.c:295-310`). Route: a booted Prism's bus list, `/proc/sgi_sn/sn_topology`, `lspci -t` and the kernel's TIOCA lines, or the PROM's bus records.
-  - AGP binding (software expectation, from the patch text of `patches.rtgfx/sgi-agp`): one AGP bridge per TIOCA instance, bound to the last VGA-class AGP device on that instance's device list.
-    The 2.6.5 and 2.6.16 `sgi-agp.c` bind to the last device on the list whatever its class. The disc's `sgi-agp.ko` imports `tioca_list`, `tioca_gart_found` and `tioca_fastwrite_enable` (observed with `nm -u`).
+  - AGP binding (established, from the patch text of `patches.rtgfx/sgi-agp`): one AGP bridge per TIOCA instance, bound to the last VGA-class AGP device on that instance's device list.
+    The 2.6.5 and 2.6.16 `sgi-agp.c` bind to the last device on the list whatever its class. The disc's `sgi-agp.ko` imports `tioca_list`, `tioca_gart_found` and `tioca_fastwrite_enable` (established with `nm -u`).
     The eight bring-up register writes, the aperture word (`0x80200007` at 16 KiB pages) and the flush rules are on [the Prism platform page](../platforms/sn2/prism.md#tioca-kernel-expectations-265-7308).
   - `gfxtopology` reads one `pcibus` line per pipe and prints the brick and closest CPU brick for each pipe (script text, established), which does not give a count. The dual TIO riser, the AGP-5 and AGP-6 wiring and any bridge
     on the deskside PCI-X buses are not described anywhere on the disc. The vizserver release notes say an SGC PCI-X card takes the first output of a pipe on Onyx4 and Prism (established).
@@ -45,7 +45,7 @@ what the chip does is inferred. The full reading is in [platforms/sn2/prism.md](
   a secondary function. Route to settle: `lspci -nn` on a Prism, or a boot log that prints `1002:` IDs.
   The ProPack 4SP4 disc's `fglrx_drv.o` (8.12.1) has a chip table of `name (family device-ID)` rows: `FireGL X2-256/X2-256t (R350 4E4B)`, `FireGL X3-256 (R420 4A4D)`, `FireGL X1 (R300 4E47)`, plus V-series and T2 rows.
   The table has no `X2PRO` string (same in the SP2 and SP3 builds), so the X2PRO-256 chip rests on the guide sample. The X3-256 to `4A4D` pairing is established in the driver; that the Prism X3 board carries that device is inferred.
-  Reading the second field as the PCI device ID is a software expectation. The public `pci.ids` agrees for `4A4D` and `4E4B`, but that list is external. Route: `lspci -nn` on a Prism, to read the board's own ID.
+  Reading the second field as the PCI device ID is established. The public `pci.ids` agrees for `4A4D` and `4E4B`, but that list is external. Route: `lspci -nn` on a Prism, to read the board's own ID.
   Driver and bridge, established from the modules: `sgi-agp.ko` (`CONFIG_AGP_SGI_TIOCA=m`) sits under `agpgart.ko`, and `fglrx.ko` depends on `agpgart` and `usbcore`. `fglrx.ko` has no PCI alias table, so the X server picks the board.
   Its strings `Provider is TIOCA = %d`, `firegl_snia_is_tioca` and `firegl_snia_closest_node` show that the driver asks which provider a pipe sits behind and where the closest node is (established from strings; the logic is not read).
 - **PROM and SAL.** The scan of the snprom builds 4.20 to 10.54 is in
@@ -56,7 +56,7 @@ what the chip does is inferred. The full reading is in [platforms/sn2/prism.md](
   revision 4.06 or later (`v5.3:arch/ia64/sn/pci/tioca_provider.c`; the same check in the 2.6.5 and 2.6.16 trees, which have no SHub test). Whether the Prism PROM emits a PCDP VGA entry for the
   AGP card, and whether graphics boards carry an option ROM, is unknown. Route: PROM image or the disk's `/usr/cpu/firmware`;
   boot capture of the EFI shell. The 2019 logs (kernels 3.8.13 and 4.14.83) print `PCDP: v3 at 0x31efead110`, the address of the
-  EFI `HCDP=` entry, so the firmware passes a PCDP v3 table (observed, as posted). The dump does not show its entries,
+  EFI `HCDP=` entry, so the firmware passes a PCDP v3 table (established, as posted). The dump does not show its entries,
   so whether one describes the graphics adapter is unknown.
   Partly answered by reading the 5.04 EFI and SAL_B ([the VGA page](../software/firmware/snprom/efi-vga.md)): the EFI adds one 41-byte
   VGA device record for each PCI function of class `0x030000` that carries its VGA mini-port protocol and appears in `ConOutDev`

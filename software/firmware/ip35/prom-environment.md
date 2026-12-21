@@ -1,7 +1,7 @@
 # IP35 PROM environment: the base I/O NVRAM and the CPU PROM log in node flash
 
 Question answered: on a Fuel, a Tezro or Origin 350, or an Origin 3200 or Onyx 3000, where do the PROMs keep their environment variables, how is each
-store protected, and what bytes does `setenv console d` leave behind. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The sibling page for the Origin 200, 2000 and Onyx2 is [../ip27/prom-environment.md](../ip27/prom-environment.md); the NVRAM layout and
+store protected, and what bytes does `setenv console d` leave behind. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. The sibling page for the Origin 200, 2000 and Onyx2 is [../ip27/prom-environment.md](../ip27/prom-environment.md); the NVRAM layout and
 checksum here are the same design, with the differences listed below.
 
 ## Evidence
@@ -18,7 +18,7 @@ checksum here are the same design, with the differences listed below.
   hold every table row except `ConsolePath`, `oldConsolePath` and `dbgname`, including the neighbouring-memory bytes described under "How `setenv`
   writes", exactly as the code predicts. Nothing was read
   from a real machine.
-- 6.210 was read in full for this page. 6.211 (patch 7208, outer segment sha256 `25f60c7f...`) was compared routine by routine (2026-12-18): the monitor's checksum, writer, validity, setter, defaults, `resetenv`, `setenv`, base-lookup, product-test, mirror and inventory routines, the CPU PROM's flash-log routines from `0x1fc12e70` to `0x1fc14d9c`, and all 48 rows of the variable table (name, offset, length and default string) have the same instruction shapes and values. Only data addresses move (the monitor's data by `0x10` to `0x28`, code by `0x8` to `0x18`). Software expectation; the comparison is mechanical and nothing was run.
+- 6.210 was read in full for this page. 6.211 (patch 7208, outer segment sha256 `25f60c7f...`) was compared routine by routine (2026-12-18): the monitor's checksum, writer, validity, setter, defaults, `resetenv`, `setenv`, base-lookup, product-test, mirror and inventory routines, the CPU PROM's flash-log routines from `0x1fc12e70` to `0x1fc14d9c`, and all 48 rows of the variable table (name, offset, length and default string) have the same instruction shapes and values. Only data addresses move (the monitor's data by `0x10` to `0x28`, code by `0x8` to `0x18`). Established; the comparison is mechanical and nothing was run.
 
 ## Which store holds `console`
 

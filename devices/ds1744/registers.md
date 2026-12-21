@@ -10,7 +10,7 @@ The 32 KiB battery-backed SRAM with a clock in its top eight bytes. The register
 Unit `ds1744`, macro prefix `DS1744`.
 Default source: Analog Devices/Maxim DS1744 nonvolatile timekeeping SRAM datasheet, document 19-5502, revision 6/13.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

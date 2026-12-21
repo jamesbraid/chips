@@ -10,7 +10,7 @@ first: SGI's HAL (`halborg.dll`), the SGI drivers, and the system firmware (PROM
 ([software/visws](../../software/visws/README.md), [NT drivers](../../software/visws/nt-drivers.md)). The public Linux
 platform code is a second, later source. **No manual or chip specification is held**
 ([what was read and what is missing](../../references/visws-sources.md)). Grades follow [the repository rules](../../AGENTS.md)
-with one addition for this machine: a fact that only Linux states is a *software expectation of Linux*, graded
+with one addition for this machine: a fact that only Linux states is *established of Linux*, graded
 `inferred`, not `established`, because Linux ran on the machine only as an unsupported port written after the fact. A
 fact is `established` here when a shipped binary, a published SGI document or the firmware agrees. Posts are `inferred`
 at best. The older pages in this directory still say "established" for Linux's behaviour; read that word as "what
@@ -27,7 +27,7 @@ the shipped Windows software. The rows are the first count; the paragraph after 
 | Linux and a shipped binary agree | 26 | 26 | Stay `established`; the page names the binary. |
 | Number agrees, name is Linux's only | 6 | 0 | The four video interrupt entries 16 to 19 (the SGI video capture driver uses levels 16 to 19, and only Linux says which are in and out) and the two graphics-engine entries 24 and 25 (the graphics miniport connects handlers to both; only Linux names them). Stay `established` for the number. |
 | Shipped binary differs or measures instead | 2 | 0 | The core clock rate (the HAL measures it) and the first IDE entry (the HAL uses 1, 4 or 5 by board generation). Linux's value re-rated `inferred`. |
-| Only Linux states it | 3 | 36 | Re-rated `inferred`, a software expectation of Linux: 30 `established` items became `inferred` on the Lithium page (six were already `inferred`) and two on the Cobalt page (one was already). |
+| Only Linux states it | 3 | 36 | Re-rated `inferred`, established of Linux: 30 `established` items became `inferred` on the Lithium page (six were already `inferred`) and two on the Cobalt page (one was already). |
 
 Later readings of the HAL and the audio driver changed the counts. Twelve Lithium items moved from "only Linux" to "Linux and a shipped binary agree" and are `established` again (the audio DMA pointer, size, enable, format, mode and direction fields, the link-failure bit, and the four time-stamp and counter registers); three items have only a shipped binary behind them (two Cobalt control-register fields, bits 0 and 1 of the CPU control word, and the count of audio DMA channel sets). So the Lithium column is now 38 / 0 / 0 / 24 and the Cobalt column 26 / 6 / 2 / 3 with two new binary-only items. Entries 24 and 25 are in the "number agrees" row, because the graphics miniport uses both.
 

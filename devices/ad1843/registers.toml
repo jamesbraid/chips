@@ -74,7 +74,7 @@ grade = "established"
 reset = 0xc001
 reset_from = "AD1843 REV.0 (1996) page 28"
 doc = """
-INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; a public OpenBSD capture of one O2 prints revision 1 for its fitted part (observed, that machine only; no register read is held here) (established, register pages 28-50 and summary page 52)."""
+INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; a public OpenBSD capture of one O2 prints revision 1 for its fitted part (established, that machine only; no register read is held here) (established, register pages 28-50 and summary page 52)."""
 
 [registers.status_id.fields]
 init = { bits = [15, 15], grade = "established", doc = "INIT. Blocks control writes while it is set." }

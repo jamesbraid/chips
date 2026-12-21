@@ -5,7 +5,7 @@ standard card of the Origin 350 (a different product, with its own board). Chip 
 topology and interrupt routing that do not transfer are marked as such. The card's slot and the PROM's scan are on
 [the base I/O page](altix-350-base-io.md). The later IO10 is on [the IO10 board page](io10-board.md).
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. A fact about what a public Linux
+Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. A fact about what a public Linux
 driver does is established once its file is read; the same driver is only an inferred reading of the hardware. A capture
 of the Origin 350 sibling is established for that machine and inferred for the Altix.
 

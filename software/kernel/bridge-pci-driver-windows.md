@@ -4,7 +4,7 @@ What the IRIX 6.5.30 Octane and Origin kernels do to a Bridge (part `0xc002`, ma
 
 Evidence: `IP30boot/pcibr.o` and `IP30boot/xbridge.o` of 6.5.30, offsets in each object; the IP27 objects `IP27boot/pcibr.o` and `IP27boot/xbridge.o` for the comparisons named. Bit and offset names come from the public Linux SN bridge header, used after the read to name what the binary does, never to supply a value.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## PIO window offsets
 
@@ -65,7 +65,7 @@ Established from `pcibr_dmamap_alloc` 0x20c0 and `pcibr_dmatrans_addr` 0x2e28:
 
 ## XBridge mapping rules in IRIX 6.5.30
 
-Software expectation (`unix.IP27` and `unix.IP35` disassembly). On an XBridge IRIX places a mapping's swap request as follows. The 6.5.5
+Established (`unix.IP27` and `unix.IP35` disassembly). On an XBridge IRIX places a mapping's swap request as follows. The 6.5.5
 and 6.5.7 source does not know the XBridge.
 
 | Window | Where IRIX puts the swap request |

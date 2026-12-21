@@ -11,7 +11,7 @@ payloads of the 2.1 IO4 flash container `7019deae…` described in [everest-prom
 
 The hashes were recomputed on the copies read. Each payload was disassembled flat at its load address (file offset = address minus load
 address) with the MIPS objdump from the toolchain container, big-endian, `mips:4000` for IP19 and `mips:isa64` for the other two; Ghidra was
-not used. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Where this page says an address is "referenced", the `lui`/`ori`/`addiu` pair, or the data word, was found in the
+not used. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Where this page says an address is "referenced", the `lui`/`ori`/`addiu` pair, or the data word, was found in the
 listing. A scan for pairs does not rule out addresses built some other way.
 
 Not used as sources: Linux and NetBSD (neither has Everest support, so there are no headers to cite), the Challenge owner's guides and

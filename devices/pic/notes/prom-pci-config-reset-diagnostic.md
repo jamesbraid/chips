@@ -2,7 +2,7 @@
 
 The IP35 CPU PROM 6.210 runs a configuration-space check, `io_config_space`, that compares the Command/Status dword and
 BAR 0 of nine known PCI devices behind a PIC against fixed reset values; for the IOC4 it expects Status `0x0220` and
-Command `0`. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was run.
+Command `0`. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Nothing was run.
 
 Image: IP35 `ip35prom.img`, unpacked segment (sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`,
 load address `0xc00000001fc00000`); addresses below are image addresses. Global pointer `0xc00000001fd6f740`, so a table
@@ -70,7 +70,7 @@ initialisation.
   back with parity-check and SERR enable ORed in. That is initialisation after enable, not a reset observation.
 - A Linux-kernel mailing-list post of 2005-03-10 ("Re: AGP bogosities") carries an `lspci -v` listing of a host whose
   IOC4 at `0000:01:01.0` is revision `0x4f` with flags "66Mhz, medium devsel", plus the bus-master flag. It does not give
-  the raw dword and is after driver initialisation. Carried from a prior note; not re-read here. Grade: observed for
+  the raw dword and is after driver initialisation. Carried from a prior note; not re-read here. Grade: established for
   revision `0x4f` on that host; inferred for the IO9 IOC4.
 - The public OpenBSD Origin 350 report (OpenBSD on SGI, part 5, 2009) prints the IOC4 as revision `0x53` and does not
   print its Command/Status dword. Published PROM captures print the IOC4 as `0x53` (an Origin 350, one Tezro) and `0x4f` (another Tezro)

@@ -9,7 +9,7 @@ The single-chip Fibre Channel host adapter of the Origin 3000 I-brick (PCI 1077:
 
 Unit `isp2200`, macro prefix `ISP2200`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

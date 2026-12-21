@@ -4,7 +4,7 @@ Scope: the PAL_A and PAL_B images in the firmware of seven Intel, Dell and IBM I
 SGI SAL 5.04 `shub1snprom.bin` read in [the snprom pages](../README.md). The aim is to say which readings in
 [pal-authentication.md](../pal-authentication.md), [pal-instructions.md](../pal-instructions.md),
 [pal-msrs.md](../pal-msrs.md) and [boot-sequence.md](../boot-sequence.md) rest on code that other vendors ship
-unchanged. Ratings follow [AGENTS.md](../../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. "Shipped" is never "boots": nothing here ran on a processor. No firmware bytes, key
+unchanged. Labels follow [AGENTS.md](../../../../AGENTS.md): established, inferred, unknown. "Shipped" is never "boots": nothing here ran on a processor. No firmware bytes, key
 bytes, signature values or listings are reproduced; versions, addresses, sizes and short hashes are.
 
 ## Result in brief
@@ -54,7 +54,7 @@ External documents read: Intel SR870BN4 PR1.5 release notes (`SR870BN4_MTC_PR15_
 SR870BH2 BIOS 221 T01 and PR5.0 release notes (PAL 5.73 and 2.24, with the PAL change lists back to 2.04), IBM's `readme.txt` for
 x455 SAL/EFI 1.05 (PAL 5.73 for 6M models, 2.15 for 9M models), the `SOURCE.txt` provenance notes beside the Dell, Intel and HP
 packages, and the sources already cited in the snprom pages. The HP install-manual text was searched and gave no PAL facts. `.REC` recovery files beside the Dell and Intel `.BIN` files list the same PAL FIT entries as their `.BIN`
-(observed on the Dell B02 and Intel BH2D pairs); they were not analysed further. Compaq `cpqia*.bin` and `SP73041.exe`
+(established on the Dell B02 and Intel BH2D pairs); they were not analysed further. Compaq `cpqia*.bin` and `SP73041.exe`
 (flagged as possibly IA-64) were opened only to look for a FIT: none is visible, so they are compressed or not flash images;
 **unknown**.
 

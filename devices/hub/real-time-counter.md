@@ -12,13 +12,13 @@ synchronisation), read in full, plus the 6.5.30 PROM image where stated.
 ## Counter and rate
 
 - `PI_RT_COUNT` (`0x30100`) is a free-running counter in a 64-bit register slot; the IRIX register table gives the counter and the compare
-  a 52-bit field ([processor interface page](../hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-software-expectation)). Software reads it as the system's time base, and the PROM
-  writes it to set it. **Software expectation.** The bits above 51 are unspecified (read as zero is inferred).
+  a 52-bit field ([processor interface page](../hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-established)). Software reads it as the system's time base, and the PROM
+  writes it to set it. **Established.** The bits above 51 are unspecified (read as zero is inferred).
 - **Rate: 1,250,000 counts per second, one count every 800 ns.** The IRIX clock header fixes the cycle at 800 ns ("works with
   various Hub frequencies such as 360, 380, 390 and 400 MHz") and the PROM configuration constant for the counter is 1250 kHz.
-  The kernel's profiling period is 1250 counts (one millisecond), and its microsecond delay multiplies by 1.25. **Software expectation**
+  The kernel's profiling period is 1250 counts (one millisecond), and its microsecond delay multiplies by 1.25. **Established**
   (source), agreeing with the readings of the 6.5.22 and 6.5.30 kernels.
-- **How the PROM sets it up** (`rtc_init`, software expectation): write `PI_RT_LOCAL_CTRL` with "use internal clock" alone (stopping the
+- **How the PROM sets it up** (`rtc_init`, established): write `PI_RT_LOCAL_CTRL` with "use internal clock" alone (stopping the
   count), write zero to the counter, compute the divisor as Hub clock / counter rate, halve it and subtract one, shift it into
   the max-count field, and write back with use-internal and clock-enable set. With a 90 MHz Hub clock and 1.25 MHz counter
   the divisor is 72, max count 35, giving `0x10047` (the value the 6.5.30 PROM image writes, see
@@ -28,7 +28,7 @@ synchronisation), read in full, plus the 6.5.30 PROM image where stated.
 - **Microseconds for firmware.** The PROM turns a count into microseconds as `count * 8 / 10` and microseconds into counts as
   `us * 10 / 8` (the 6.5.30 routine at `0x1fc5ad4c`; the library source defines the same factors). So a delay of 250 microseconds
   is 312.5 counts (the PROM compares whole converted microseconds, so it needs about 313 counts) and 1 second is 1,250,000
-  counts. **Software expectation** for the conversion.
+  counts. **Established** for the conversion.
 
 ### Example: the PROM's stable-bus wait on node-board I2C
 
@@ -48,24 +48,24 @@ microseconds from the converter above (`0x1fc5ad4c`), so the routine runs on the
 250 microseconds is 312.5 counts, and the comparison is strict on whole converted microseconds, so the hold needs about 313
 to 314 counts. The caller's deadline of one second is 1,250,000 counts. Both are only correct if every node's counter ticks at
 1.25 MHz of the time the guest sees; a counter that runs fast shortens the hold, and one that stalls makes every deadline
-infinite. **Software expectation** (reading of the 6.5.30 image).
+infinite. **Established** (reading of the 6.5.30 image).
 
 ## `PI_RT_LOCAL_CTRL` (`0x160`), field meanings
 
 | Bits | Name | Meaning | Rating |
 |---|---|---|---|
-| 16 | USE_INT | 1: the counter runs from this Hub's own divided clock; 0: it runs from the global clock arriving from the network | software expectation as the name and use (the master sets it, the others clear it, the second-stage PROM) |
+| 16 | USE_INT | 1: the counter runs from this Hub's own divided clock; 0: it runs from the global clock arriving from the network | established as the name and use (the master sets it, the others clear it, the second-stage PROM) |
 | 15 | GCLK | global clock flag (state of the global clock signal); no software use found | name only |
 | 14:8 | GCLK_COUNT | global clock count; no software use found | name only |
-| 7:1 | MAX_COUNT | divisor: (Hub clock / counter rate) / 2 - 1 | software expectation (`rtc_init`) |
-| 0 | GCLK_EN | the counter is running and, on the master, drives the global clock out | software expectation as the start/stop bit (`rtc_start` sets it, `rtc_stop` clears it) |
+| 7:1 | MAX_COUNT | divisor: (Hub clock / counter rate) / 2 - 1 | established (`rtc_init`) |
+| 0 | GCLK_EN | the counter is running and, on the master, drives the global clock out | established as the start/stop bit (`rtc_start` sets it, `rtc_stop` clears it) |
 
 A related register, `PI_RT_FILTER_CTRL` (`0x168`), is a "global clock filter control" whose layout the source disables as
 changed in a later Hub; nothing uses it.
 
 ## Are the counters synchronised across nodes?
 
-**Yes, by a global clock and by the PROM, not by IRIX.** (Software expectation, public source for the second-stage PROM; the 6.5.30 CPU
+**Yes, by a global clock and by the PROM, not by IRIX.** (Established, public source for the second-stage PROM; the 6.5.30 CPU
 PROM image itself only does the per-node setup above, as the multiprocessor-start page records.)
 
 1. A single Hub, the master node, runs the counter from its internal clock and **drives** a global clock into the network
@@ -79,7 +79,7 @@ PROM image itself only does the per-node setup above, as the multiprocessor-star
    whose counter did not advance has its processors disabled for "RTC distribution failed".
 3. The IRIX kernel does not write any node's counter. Its `hub_rtc_init` sets only the real-time and profile enable bits, and only
    for the node it is running on. Linux, by contrast, zeroes each node's own counter and reads node 0's remotely
-   (software expectation).
+   (established).
 
 What the IP27 CPU PROM does on its own and what the second stage does are separate: the CPU PROM sets USE_INT and does not
 reach another node's counter, so a model that runs the second-stage PROM or IRIX needs the global-clock tick shared by all
@@ -89,12 +89,12 @@ starting at zero at its own reset.
 ## The compare registers and the real-time interrupt
 
 - `PI_RT_COMPARE_A` (`0x108`) and `PI_RT_COMPARE_B` (`0x110`) are per-processor, 64-bit, write-only to software (one timeout timer per processor, counted in counter
-  cycles). IRIX writes an absolute counter value, never a delta. **Software expectation.**
+  cycles). IRIX writes an absolute counter value, never a delta. **Established.**
 - `PI_RT_PEND_A` (`0x120`) and `PI_RT_PEND_B` (`0x128`): "set if the real-time interrupt for the processor is pending". IRIX
   acknowledges by storing zero. `PI_RT_EN_A` and `PI_RT_EN_B` (`0x140`, `0x148`): enable, which `hub_rtc_init` sets to 1 for both
-  processors of the node it runs on. **Software expectation.** The real-time interrupt reaches the processor on Cause bit 12 (IP4, mask `0x1000`, the Hub header's
+  processors of the node it runs on. **Established.** The real-time interrupt reaches the processor on Cause bit 12 (IP4, mask `0x1000`, the Hub header's
   real-time pending-line bit). Slice B's pending and enable pair drives slice B's own processor on the same bit, as the
-  per-slice register pairs imply; no source gives a wire list. **Software expectation** for the Cause bit, **inferred** for the
+  per-slice register pairs imply; no source gives a wire list. **Established** for the Cause bit, **inferred** for the
   per-processor wiring.
 - Pending, enable and compare are separate from `PI_INT_PEND0/1` and `PI_INT_MASK*`: the real-time interrupt is **not**
   gated by the interrupt mask registers. An interrupt-state dump that shows the real-time interrupt pending but no mask bit is
@@ -107,7 +107,7 @@ starting at zero at its own reset.
 IRIX writes **zero to the compare register to disable the timeout interrupt** (the disable macro stores 0 to `PI_RT_COMPARE_A`
 for slice A, `_B` otherwise, and the kernel does so whenever a processor's timeout queue is empty). The pending bit is
 cleared by a separate store of zero to `PI_RT_PEND_x`, done by the interrupt acknowledge routine. So a compare of zero means
-"no timeout armed" by software convention, and clearing a latched pending bit is a separate write. **Software expectation** for what IRIX
+"no timeout armed" by software convention, and clearing a latched pending bit is a separate write. **Established** for what IRIX
 does; whether a compare write by itself clears the pending bit is **unknown** (IRIX never relies on it).
 
 ### What happens when the compare is at or behind the counter

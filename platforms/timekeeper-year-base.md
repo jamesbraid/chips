@@ -2,7 +2,7 @@
 
 Which year does a two-digit year of 0 mean on the Indigo2 and Indy (IP22), the Indigo2 Impact R10000 (IP28), Origin 200 and 2000 (IP27), Origin 300 and 3000 and Fuel (IP35, IP34), Octane (IP30) and O2 (IP32), and where do the PROM and IRIX disagree? This page only collects the answers; each row links the page that read the code and holds the evidence and its grade.
 
-Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../AGENTS.md): established, inferred, unknown.
 
 | Platform | Chip | IRIX | PROM | Page |
 |---|---|---|---|---|

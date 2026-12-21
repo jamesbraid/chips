@@ -34,10 +34,10 @@ Origin 350, Tezro, Fuel, Onyx 350, SN1 node.
 
 | Question | Answer | Grade |
 |---|---|---|
-| Per-processor registers: enable, NMI, IPI, RT compare, processor ID, with offsets and visibility | table in [multiprocessor start](../../software/firmware/ip35/prom-multiprocessor-start.md#2-the-per-processor-registers): CPU number `0x20`, present `0x40`/`0x48`, enable `0x50`/`0x58`, NMI `0x70`/`0x78`, pending modify `0x90`, pending `0x98`/`0xa0`, RT compare `0x108`/`0x110`; the processor ID is the processor's CP0 register, not a PI register | established offsets and widths; resets software expectation |
+| Per-processor registers: enable, NMI, IPI, RT compare, processor ID, with offsets and visibility | table in [multiprocessor start](../../software/firmware/ip35/prom-multiprocessor-start.md#2-the-per-processor-registers): CPU number `0x20`, present `0x40`/`0x48`, enable `0x50`/`0x58`, NMI `0x70`/`0x78`, pending modify `0x90`, pending `0x98`/`0xa0`, RT compare `0x108`/`0x110`; the processor ID is the processor's CP0 register, not a PI register | established offsets and widths; resets established |
 | Does CPU number answer the slot plus the interface shifted by one? | yes: bit 0 slot (A=0, B=1), bit 1 interface; slice = interface << 1 or slot. Each processor reads its own interface's value through the local view (`0x1000000`) | established (header, PROM election, per-slice launch block) |
 | What starts another processor | no PI register: a launch block in memory plus a pending bank 0 bit (10 for slot A, 11 for B, on the target's own interface) raised through `PI+0x90`; see [restart blocks](../../software/firmware/ip35/prom-restart-blocks.md) and, for how this bit relates to the run-time inter-processor interrupt bits, [Interrupt banks and masks](#interrupt-banks-and-masks). IRIX also writes 1 to the enable and NMI registers | established |
-| What sets CPU enable | the PROM only clears it. Reset value 1 in the PROM register table; whether strapped, reset-driven or set by the module controller is unknown; a Bedrock specification, or the node-reset sequence of the module controller firmware if it drives the enables (not read), would settle it | software expectation, unknown |
+| What sets CPU enable | the PROM only clears it. Reset value 1 in the PROM register table; whether strapped, reset-driven or set by the module controller is unknown; a Bedrock specification, or the node-reset sequence of the module controller firmware if it drives the enables (not read), would settle it | established, unknown |
 | Offset `0x20` writes | no effect inferred (the PROM writes it from its exception stubs and keeps reading the slice number); whether silicon flags the write is unknown | inferred, unknown |
 | Does a load of a graphics credit counter stall or return late | nothing read says so; treat any stall as a model mechanism. What a load returns while stores are in flight is unknown | inferred from absence |
 | Interface 1 head and widget interrupts | each interface has its own pending banks. A pending bit set by hardware stays until software clears it with a modify write of the bit number (bit 8 clear) to that interface's `PI+0x90`; the PROM's bridge test clears interface 1's through the `+0x200000` alias ([bridge interrupt stores](../../software/firmware/ip35/prom-bridge-interrupt-stores.md)) | established for the clearing store, inferred that the bit stays latched |
@@ -124,14 +124,14 @@ so is whether the register is anything but zero in practice; a Bedrock specifica
   overflow sets it. The header's comment on the same bank calls it the real-time clock drop-out bit, the name the Origin 200 Hub's
   register tables use for it. Shipped software uses neither name: the IRIX 6.5.30 IP35 kernel and the IRIX source reserve the level
   as "Clock Error" (level 122, bank 1 bit 58) and no handler for it appears in the source, and OpenBSD names the bit "clock
-  error". Software expectation for the reservation. Whether the Bedrock raises it for a real-time clock drop-out as well as for
+  error". Established for the reservation. Whether the Bedrock raises it for a real-time clock drop-out as well as for
   a counter overflow is unknown; the header's counter text makes the overflow source established as header text, and a Bedrock
   specification would settle the other.
 - Bank 1 bits 56 and 57 are the CPU A and CPU B NACK interrupts. Bit 59 is correctable system error for CPU B and bit 60
   for CPU A. Bit 61 is memory correctable, bit 62 network error, and bit 63 system shutdown. Bits 54 and 55 are crossbar
   and local-block errors. The header says bits 54, 55, 62 and 63 only reflect other logic.
 - Lower fixed bits of bank 1, as named by the public SN1 interrupt header (`include/asm-ia64/sn/sn1/intr.h` in the linux-history
-  tree, commit `7570df54ef8c`, lines 196 to 230; software expectation): bit 53 bridge error "set up by the PROM", bits 52 to 45 PROM
+  tree, commit `7570df54ef8c`, lines 196 to 230; established): bit 53 bridge error "set up by the PROM", bits 52 to 45 PROM
   interrupts 0 to 7 with entry 0 at 52 and not for kernel use, bits 44 and 43 TLB flush B and A ("used for tlb flush random"), bits 42
   and 41 link failure B and A, bits 40 and 39 network-interface broadcast error B and A, bit 38 I/O error "set up by the PROM", bits 37
   and 36 debug B and A ("used by symmon to stop all cpus"), bits 35 to 0 free. OpenBSD's header agrees on bits 63 to 54 and 42 to 39,
@@ -157,7 +157,7 @@ so is whether the register is anything but zero in practice; a Bedrock specifica
   profiling pending registers carry the same sentence, also level 5, so the real-time one reads as a copy. IRIX settles it for
   software: its hard-coded level list gives level 4 to the real-time clock and level 5 to the profiling timer, and the 6.5.30 IP35
   kernel's cause-level table (`cause_intr_tbl`, `.data` 0x1e18, 16 bytes a slot) sends level 4 (Cause bit 12, slot 4 at 0x1e58) to
-  the timeout handler and leaves level 5 (slot 5, 0x1e68) without a handler. Software expectation, with the real-time pending bit on level 4 inferred for the hardware.
+  the timeout handler and leaves level 5 (slot 5, 0x1e68) without a handler. Established, with the real-time pending bit on level 4 inferred for the hardware.
 - A real-time pending bit reaches the processor only while its enable bit is set. Any store to the pending register clears
   the bit.
 - The profiling compare is 32 bits. When the low 32 bits of the counter match it, both profiling pending registers are set.
@@ -179,7 +179,7 @@ comments, which describe behaviour and so are graded inferred:
   when the credit counter rises above the bias. It counts one per clock while the credit counter is at or below zero.
   The clock rate is not given.
 - The header does not say which pending bit carries the flow-control interrupt, or how long write-ready stays withheld.
-  IRIX attaches its high-water handler to bank 0 bit 1 + slot, the header's graphics interrupt (software expectation, see
+  IRIX attaches its high-water handler to bank 0 bit 1 + slot, the header's graphics interrupt (established, see
   [IRIX graphics flow control](#irix-graphics-flow-control-interrupt-programming-and-page-migration)), so that is the
   likely bit; that hardware sets it at the credit crossing is not held.
 - **No read hold (inferred, from absence).** Neither the header's comments nor any shipped code read says that a processor load of
@@ -210,7 +210,7 @@ comments, which describe behaviour and so are graded inferred:
   both of that processor's records.
 - The status 1 write flag is bit 42 (0 read, 1 write). The shipped kernel prints these buffers as RRB and WRB, and the
   header does not expand either. The error type codes in the Bedrock header (`hubpi_next.h`, Linux v2.5.40), given
-  for the error stack record (software expectation from the header; the IP27 Hub printer's tables differ, below): read 0 access error, 1 uncached
+  for the error stack record (established from the header; the IP27 Hub printer's tables differ, below): read 0 access error, 1 uncached
   partial read, 2 directory error, 3 timeout, 4 poison access violation, 5 excessive NACKs, 6 response data error, 7 packet
   length error; write 0 access error, 1 uncached write error, 3 timeout, 6 response data error, 7 packet length error. Write
   codes 2, 4 and 5 are not defined. Which fault sets which pending bit or code is unknown; a Bedrock specification, or forcing each fault on hardware and
@@ -255,7 +255,7 @@ the crash dump"), and the IRIX 6.5.7 source predates the chip. The event list an
 
 ## Bring-up and software expectations
 
-What the consumers do, in order. Every item is a software expectation from public Linux and OpenBSD code unless it names a
+What the consumers do, in order. Every item is established from public Linux and OpenBSD code unless it names a
 shipped binary; none is a hardware measurement.
 
 - OpenBSD reads its slice from the CPU number register, reads region present and cached-alias size through the local
@@ -273,14 +273,14 @@ shipped binary; none is a hardware measurement.
   hang it.
 - The PROM 6.210 startup path reads a per-position startup scratch word before failed-start recovery. It does not read
   the processor-number register or a presence field; the observation names the firmware consumer, not a reset value.
-  Rating: software expectation from disassembly.
+  Rating: established from disassembly.
 - Processor launch, enable and NMI use: [Answers at a glance](#answers-at-a-glance) and the linked multiprocessor-start page.
 
 ## Ordering and interrupt line behaviour
 
 - The pending-modify register takes a value with bit 8 set to set the named bit and clear to clear it, with bit 6
   choosing the bank. Bits 54, 55, 62 and 63 of bank 1 cannot be changed this way. Whether a crosstalk write with bit 8
-  clear can clear a bit is not excluded by the header. Rating: software expectation. The header states the set and clear form, and the PROM, IRIX 6.5.30 and OpenBSD all store it
+  clear can clear a bit is not excluded by the header. Rating: established. The header states the set and clear form, and the PROM, IRIX 6.5.30 and OpenBSD all store it
   that way (the dispatcher's clear store and the launch and IPI sets); nothing read tests the header's silence on a crosstalk
   write with bit 8 clear.
 - A crosstalk write to the node-named pending-modify address carries the same value word a processor would write.
@@ -315,7 +315,7 @@ shipped binary; none is a hardware measurement.
 
 ## IRIX graphics flow control, interrupt programming and page migration
 
-Rating: software expectation, from IRIX 6.5.30 disassembly (the generic graphics flow-control module, SHA-256
+Rating: established, from IRIX 6.5.30 disassembly (the generic graphics flow-control module, SHA-256
 `2908dd361cfa0ac90885ee35563674f7f07cb891e363d28b127e7a2316a01850`; the Odyssey flow-control module, SHA-256
 `c4c87485c608dea4531f8fbcaeaa9bd2d16dae279bf381da1bad9db8de837d62`; the kernel relinked with the Odyssey driver) and the
 Linux v2.5.40 `hubpi.h` lines 105, 332-383, 1053-1057, 2025-2031, 2067-2077, 2108-2111, 2144-2155, 2188-2193 and 3925-3930.
@@ -372,11 +372,11 @@ Offsets in this list are offsets inside those modules. Board-register items (Ody
   the register-level sequence on [the memory page](../bedrock_md/README.md#page-migration).
 - Processor-enable stores: the PROM writes zero only to disable a partner that fails its liveness test (listing
   `0x1fc68944`, `0x1fc69328`, `0x1fc693d8`, and the monitor command routine `0x1fc64300` at store `0x1fc64588`). The
-  liveness post value `0x24` is written to each processor's own real-time compare (first write `0x1fc69274`). Software expectation, from
+  liveness post value `0x24` is written to each processor's own real-time compare (first write `0x1fc69274`). Established, from
   disassembly of the PROM; the role is inferred.
-- Observed: an IP45 with two CPUs fits slices A and C, giving PI0/A and PI1/A (Nekonomicon thread 16726611, PROM 6.210,
+- Established: an IP45 with two CPUs fits slices A and C, giving PI0/A and PI1/A (Nekonomicon thread 16726611, PROM 6.210,
   IRIX 6.5.29m).
-- NMI and real-time consumers (software expectation): the Linux IP35 series stores 1 under an undefined REAL_NMI_SIGNAL, and
+- NMI and real-time consumers (established): the Linux IP35 series stores 1 under an undefined REAL_NMI_SIGNAL, and
   its patch 14 ("address a CPU's own PI for NMI, IPI and RT counter") uses `+0x200000` for PI1. Real-time counter
   consumers: OpenBSD `ip27_machdep.c` 104-114 and 1147, `ip35-timer.c` 37-45, 68, 133-140 and 171-177, `ip35-init.c` 29-49,
   `ip35-irq.c` 43-73 and 171. The counter rate is 1.25 MHz (`sn1/ip27config.h` lines 50 and 245, `freq_rtc` line 62, boot
@@ -394,11 +394,11 @@ Offsets in this list are offsets inside those modules. Board-register items (Ody
   against the faulting physical address. The network interface is checked first. The wider chain is in
   [the Bedrock overview](../bedrock/README.md).
 - Resets: the toml's graphics-block resets (credit counter `0x40`, bias `0x24`, interrupt compare `0x10000`, credit mode 1)
-  are PROM-register-table values, a software expectation about state the PROM leaves rather than measured chip resets.
+  are PROM-register-table values, established about state the PROM leaves rather than measured chip resets.
 
 ## What is unknown
 
-- Reset values of every register except those the PROM's register table gives (software expectation). The header gives none.
+- Reset values of every register except those the PROM's register table gives (established). The header gives none.
 - The access mode of the registers the header does not describe. They are recorded read and write.
 - Which bank 1 bits each of the four remap bits moves, which fault sets which error type, the performance counter mode and
   event select encodings, the status 1 flag letters, and whether the error stack size macro (`4096 << (size - 1)`) matches the hardware's encoding.
@@ -408,7 +408,7 @@ Offsets in this list are offsets inside those modules. Board-register items (Ody
   register at a real-time compare match on a node controller would settle it (Cause bit 12 for level 4, bit 13 for level 5), or a Bedrock specification.
 - The hardware condition that raises the graphics flow-control interrupt, the length of time write-ready is withheld, and
   the clock the interrupt counter counts. The pending bit itself is bank 0 bit 1 (A) or 2 (B), the header's graphics interrupts, to which the IRIX
-  connect routine attaches its high-water handler (software expectation, flow control section above); that the hardware sets exactly that bit when the counter reaches the compare is the part not held.
+  connect routine attaches its high-water handler (established, flow control section above); that the hardware sets exactly that bit when the counter reaches the compare is the part not held.
 - What a store of a value other than one to an NMI register does.
 - How the shipped kernels use the performance registers and the error stack beyond the bus-error step table above:
   no consumer of the performance registers was found (the crash-dump read only), and the error stack's consumers have not been

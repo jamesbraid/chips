@@ -12,7 +12,7 @@ needs that word or no audio node ([minimal model](audio.md#minimal-model-irix-at
 **Basis.** The tags are **[source]** (the public IRIX source tree: the standalone diagnostics under the standalone diagnostic source (IP20 DSP tests), the
 PROM source under the IP20 PROM source, the kernel header `sys/IP20.h` and the shipped header `hdsp_kern.h`), **[lod]** (the
 shipped microcode, read with a DSP56300-family decoder and the DSP56001 manual) and **[PROM]** (the shipped PROM table). A fact read from
-a program is a **software expectation**: it shows what the program needs the hardware to do, and nothing was measured on a board. No HPC1 or HAL1
+a program is **established**: it shows what the program needs the hardware to do, and nothing was measured on a board. No HPC1 or HAL1
 document is held. Where a short immediate is shown, the decoder's `move #$08,x1` means X1 receives `$080000` (see the
 [ring page](audio-rings.md)).
 
@@ -21,7 +21,7 @@ document is held. Where a short immediate is shown, the decoder's `move #$08,x1`
 Offsets are the DSP's Y-space addresses; the host offset is `0x180 + 4 * (address - $ffe0)`. A DSP access to this block is an external I/O
 access and takes the four wait states the programs configure (below).
 
-| DSP address | Host | Software expectation | Grade |
+| DSP address | Host | Established | Grade |
 |---|---|---|---|
 | `y:$ffe0` | `+0x180` | transfer count in **DSP words**. The microcode never exceeds 1024 (a 4 KB page of 32-bit locations); the diagnostics use 48. The shipped headers call it 16 bits wide. | established for the unit; width 16 **[source]** |
 | `y:$ffe1` | `+0x184` | bits 15:0 of the memory-side **byte** address. The microcode writes a 24-bit accumulator here, whose bits 23:16 are generally not zero, so bits above 15 must be ignored. | established **[lod]**; the width is **[source]** |
@@ -44,7 +44,7 @@ polarity is **1 enables**, bit 1 (the DSP wrote the handshake word) and bit 2 (t
 **Established [source] [6.5 indigo_dd] [5.3 hdsp]**. `+0x1a0` host status:
 the 5.3 `hdsp.o` clears bit 1 with a store of all ones but bit 1 (the 6.5 driver uses a read-modify-write), which sets bits 0 and 2 if the register held a plain value; the
 driver would then see its handshake-read interrupt at once and storm. Write-zero-to-clear is therefore required for 5.3 to work: **inferred**
-(software expectation, one reading each).
+(established, one reading each).
 
 ### Worked example of one transfer
 
@@ -150,8 +150,7 @@ What the sources show for each, read in full for the microcode and the drivers; 
   engineers for the details, with nothing else in the file; the kernel header calls the register the "DMA ballistics register (16 bit)". The fields are **unknown**. What would settle it: the HPC1 specification or the bug record. A model stores
   16 bits and lets them change nothing; the only checkable behaviour is that a write of `$4100` reads back `$4100`.
 - **Miscellaneous bits 1 and 2 (`+0x1b0`).** The header names them "force /IRQA with polarity below" and "polarity of IRQA (1 = high)" and gives no more. No program ever sets either: the stores by the PROM, both host drivers, the diagnostics and
-  the microcode are 1, 8, 9 and `$48`, and every microcode ring descriptor holds `$08` (control rings) or `$48` (sample rings) in its miscellaneous word. So the force-IRQA path is unexercised. Meaning is the header's (software
-  expectation, one source) and behaviour is **unknown**; nothing depends on it. A model may implement the header (bit 1 asserts the DSP's IRQA input at the level bit 2 gives) or ignore both bits; a qtest can only discriminate the
+  the microcode are 1, 8, 9 and `$48`, and every microcode ring descriptor holds `$08` (control rings) or `$48` (sample rings) in its miscellaneous word. So the force-IRQA path is unexercised. Meaning is the header's (established, one source) and behaviour is **unknown**; nothing depends on it. A model may implement the header (bit 1 asserts the DSP's IRQA input at the level bit 2 gives) or ignore both bits; a qtest can only discriminate the
   stored value.
 - **HAL1 interrupt enable bit 4** is covered with the HAL1 interrupt notes above: never set by any program, meaning unknown.
 
@@ -222,7 +221,7 @@ The SSI delivers one 24-bit word per channel, left then right (above), so the wo
   measurement of what the board does). No shipped software states a fallback. Against a fixed fallback: the shipped header has a rate value for "AES receiver PLL not yet locked" and another for "locked but rate not read yet", so the receiver
   is a PLL whose unlocked state software knows about; the microcode itself selects source 3 (`$0d`, bit 7 clear) only while following a live digital input, and branches on the source-3 case when it examines its stored transmit control word (p:$d514 to $d56e).
   The only difference between the PROM's `$8d` and the microcode's `$0d` is bit 7; that bit might be what lets the source run without a lock, but nothing states it (a hypothesis, **unknown**). A model should use 48 kHz for source 3 when no
-  digital input exists, as an **approximation** that matches the tune. What would settle it: a recording of a real Indigo's power-on chime (the pitch of the C-major chord, or the length of the tune, 1.745 s against 1.900 s, tells 48 kHz from 44.1 kHz), the gate array's
+  digital input exists, as **inferred** that matches the tune. What would settle it: a recording of a real Indigo's power-on chime (the pitch of the C-major chord, or the length of the tune, 1.745 s against 1.900 s, tells 48 kHz from 44.1 kHz), the gate array's
   documentation, or the data sheet of the digital receiver part (not named in any held software).
 - **Bit 7 of `tx_ctl`.** Set in every value the PROM program and the diagnostic store (`$8d`, `$80`, `$81` or'd with the shifted rate); never set by the production microcode, which builds the register word as `(rate & $7e) | 1`
   (re-read at p:$eefa to $ef0b and p:$ef23 to $ef34, where the rate is masked with `$7e` and merged with `$6a00` and the shadow's go bit, and the `$0d` follow case at p:$ed99). Two more register 10 writes, at p:$ee09 and p:$ee7b, OR `$6a00` into the stored word `y:$d63a`, which is `y:$d63d` masked only with `$fffffe` (p:$ede3 to $edec). What fills `y:$d63d` was not traced; whether bit 7 can reach register 10 on that path is open, though `HDSP_RATE_*` values stop at `$7e`. The two programs that set it comment it as "no diag mode" (PROM source; the diagnostic's `$80` is "don't use diag mode, 48 clock, nogo"), which sits oddly

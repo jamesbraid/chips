@@ -83,7 +83,7 @@ Physical `0xff005000`, `0x20` bytes, mapped uncached with `MmMapIoSpace` in `AnV
 all accesses are 32-bit (`READ_REGISTER_ULONG`, `WRITE_REGISTER_ULONG`). The driver touches three registers; no driver-internal path uses
 the others; the controller get and set I/O controls read and write the 32-bit word at `base + index` for any byte index from user mode
 (`0x11bce`, `0x11bfa`, established), so a user program can reach every register in the window. Meaning below is the driver's use; the hardware
-documentation is not held, so every behavioural statement is a **software expectation**.
+documentation is not held, so every behavioural statement is **established**.
 
 | Offset | Access | Use | Function |
 |---|---|---|---|

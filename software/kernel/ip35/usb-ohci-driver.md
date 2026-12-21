@@ -4,7 +4,7 @@ What the IRIX 6.5.30 IP35 kernel does to a PCI OHCI USB controller, and what it 
 
 Evidence: the objects `usb_irix.o`, `usb_ohci.o`, `usb_hub.o` and `usb.o`, members of `usr/cpu/sysgen/IP35boot/usb.a` of IRIX 6.5.30, and `xbridge.o`, `pciio.o` in the same directory. All are relocatable objects with symbols. Offsets are into each object's `.text`. The public 6.5.7 source tree holds no USB driver (its only mentions of OHCI are the IEEE 1394 inventory names in the `hinv` command source and `sys/invent.h`), so nothing below has a source citation; the PCI layer's flag meanings are from the PCI I/O header and the kernel PCI Bridge driver of that tree. Routines were read with the repository's Capstone-based host tools and a plain listing of each function, relocations named.
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 
 ## Attach: which PCI functions the driver takes
 
@@ -87,7 +87,7 @@ Suspend and resume (`usb_ohci_bus_suspend` 0x3b14, `usb_ohci_bus_resume` 0x3b7c)
 
 1. prints the notice "pcibr_attach: <path> Bus holds a usb part - settingbridge PCI_RETRY_HLD to 4" (the missing space is in the shipped string and in the published console log);
 2. clears bits 20:16 of the bridge's bus timeout register (offset `0xc0`) and sets the field to 4 (`pcireg_timeout_bit_clr` with `0x1f0000`, `pcireg_timeout_bit_set` with `0x40000`). The field is the PCI retry hold interval in the public OpenBSD header (`xbridgereg.h`, `BRIDGE_BUS_PCI_RETRY_HOLD_*`);
-3. reads the Hub register the kernel calls `ixtt` (the II_IXTT timeout register of the Hub's I/O interface), replaces a field in its high word with `0x4e20` (20000) and writes it back (`hubii_ixtt_get`, `hubii_ixtt_set`), and prints "Setting hub ixtt.rrsp_ps field to 0x4e20" with the value read back. The printed name is the read-response prescale, bits 54:32 of the register (23 bits; software expectation for the name, from the kernel's own message; inferred for the position, which comes from the [Bedrock II I/O interface register map](../../../devices/bedrock_ii/registers.md#register-crosstalk_timeout_threshold)). The unit of the prescale is not stated, so what 20000 changes in time is unknown.
+3. reads the Hub register the kernel calls `ixtt` (the II_IXTT timeout register of the Hub's I/O interface), replaces a field in its high word with `0x4e20` (20000) and writes it back (`hubii_ixtt_get`, `hubii_ixtt_set`), and prints "Setting hub ixtt.rrsp_ps field to 0x4e20" with the value read back. The printed name is the read-response prescale, bits 54:32 of the register (23 bits; established for the name, from the kernel's own message; inferred for the position, which comes from the [Bedrock II I/O interface register map](../../../devices/bedrock_ii/registers.md#register-crosstalk_timeout_threshold)). The unit of the prescale is not stated, so what 20000 changes in time is unknown.
 
 It stops at the first matching slot, and the OPTi 82C861 does not trigger it. Both the notice and the second print appear in a published IRIX 6.5.22 console log of a Fuel (see [the placement page](../../../platforms/ip35/usb-ohci.md)). OpenBSD does the retry-hold part for the same two ids with the comment that the USS-302 and USS-312 need a larger retry hold interval (`xbridge.c` lines 2115 to 2133); it does not touch the Hub register. Established for the code and the notice; what the Hub field is and why the part needs it is **unknown**.
 

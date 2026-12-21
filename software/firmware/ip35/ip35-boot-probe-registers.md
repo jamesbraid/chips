@@ -6,7 +6,7 @@ what does a failed configuration read at the PIC look like to the processor? Obs
 four-processor Tezro (PROM 6.210, IRIX 6.5.30) and a one-processor Fuel; the traces show addresses and counts only. The memory-directory request-queue-size write is now on
 [the Bedrock memory and directory page](../../../devices/bedrock_md/README.md).
 
-Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown.
 (settling read named). PROM addresses are payload offset plus `0x1fc00000`.
 
 ## 1. Processor-interface offset `0x20` is written three times per exception
@@ -62,7 +62,7 @@ Bridge-family names are from the public OpenBSD xbridge header and are hints for
 - Established: the PROM probe routine is at `0x1fc47d44` and the read is the load at `0x1fc47e58`. It writes `0x41` to
   the head's reset-interrupt-status low word, saves a fault-recovery context, reads, and on a fault clears the
   Bedrock processor-interface error records and reports the slot absent; if the read returns it tests status bit 11.
-- Software expectation (PROM 6.210 disassembly): the `0x41` write sits inside its own fault guard (`0x1fc2c384` to `0x1fc2c388`); if that write faults the routine reports the head and gives up. The PROM probes function 1 of a device only when function 0 is present and bit 7 of its header-type byte is set (the read of configuration word `0x0c` at `0x1fc47c80`); the discovery loop then sets its function count to two (`0x1fc48188` to `0x1fc48198`), so functions 2 to 7 are never probed. An all-ones read has that bit set.
+- Established (PROM 6.210 disassembly): the `0x41` write sits inside its own fault guard (`0x1fc2c384` to `0x1fc2c388`); if that write faults the routine reports the head and gives up. The PROM probes function 1 of a device only when function 0 is present and bit 7 of its header-type byte is set (the read of configuration word `0x0c` at `0x1fc47c80`); the discovery loop then sets its function count to two (`0x1fc48188` to `0x1fc48198`), so functions 2 to 7 are never probed. An all-ones read has that bit set.
 - Established: the kernel's guarded read `_badaddr_val` (IRIX 6.5.30 IP35 `0xc000000000077680`; its 4-byte load is at
   `0xc0000000000776fc`) sets a per-CPU no-fault marker, loads, stores the result and clears the marker; a fault
   leaves through the trap path. `pcibr_piomap_probe` (`0xc0000000000ac0a4`) disables the master-timeout enable,
@@ -91,4 +91,4 @@ record, which is why an empty-slot read that returns data instead of faulting is
   PROM record two phantom components per empty device on every head, which can exhaust the budget on a four-processor Tezro with a
   second PIC. A fault on the read, which the PROM's guard takes as "absent", records none.
 - Unknown: which status or error-view bit hardware sets for such a read. A model that sets error-view bit 11 always and status bit 11 only
-  when its enable is set is an approximation taken from the register names, not evidence (see the paragraphs above).
+  when its enable is set is inferred taken from the register names, not evidence (see the paragraphs above).

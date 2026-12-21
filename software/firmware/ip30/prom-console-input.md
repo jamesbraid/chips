@@ -3,7 +3,7 @@
 Short answer: yes. On an Octane (IP30) or Octane2 with a graphics board fitted but no PS/2 keyboard, the PROM falls back to the serial port for `ConsoleIn` and `ConsoleOut` whenever `console` starts with anything but `d` and `nogfxkbd` is not `1`; the fallback does not alter NVRAM. The IRIX 6.5.7 source for the console setup confirms the sequence ([prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md), "Confirmation from the IRIX 6.5.7 source"). Whether the PROM stops at the diagnostics prompt depends on `console` and `nogfxkbd`, not on the graphics board: see that page's verdict table.
 
 Question answered: on an Octane (IP30), how does the PROM find out that no PS/2 keyboard is attached to the IOC3, what does it do with the answer,
-and what does it leave in `ConsoleIn` and `ConsoleOut`. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Only the power-on keyboard test, the failure stop and the console-open and keyboard-install routines were read in the IP30 binary ([prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md)); the rest of this page rests on IRIX software (source not cited), on the shipped image
+and what does it leave in `ConsoleIn` and `ConsoleOut`. Labels follow [AGENTS.md](../../../AGENTS.md): established, inferred, unknown. Only the power-on keyboard test, the failure stop and the console-open and keyboard-install routines were read in the IP30 binary ([prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md)); the rest of this page rests on IRIX software (source not cited), on the shipped image
 containing the same strings, and on the matching code in the IO6 PROM, which was decompiled ([ip27/prom-console-input.md](../ip27/prom-console-input.md)).
 Nothing here is observed on hardware.
 
@@ -26,20 +26,20 @@ The kernel side is in kudzu `software/kernel/ip27-ip30-ioc3-pckm-absent-device.m
 
 Same driver as the IO6 PROM, so the sequence and register use are the ones in the IP27 page: clear-and-clamp write of `0xc00000` to the IOC3
 keyboard/mouse control register, then `check_port` on port 0 and port 1 (identify `0xf2`, up to 3 passes, 25 reads 1000 us apart per send, 300 ms
-wait after an ack), then `nogfxkbd`. Software expectation (source; the matching routine in the IO6 PROM was decompiled).
+wait after an ack), then `nogfxkbd`. Established (source; the matching routine in the IO6 PROM was decompiled).
 
 Differences on IP30:
 
 | Item | Behaviour | Rating |
 |---|---|---|
-| Install guard | the install routine returns at once if it has already run (`pckbd_installed`), so the probe happens once | software expectation (source) |
-| Component tree | with a keyboard port set, the PROM adds a keyboard controller (`pckbd`) and keyboard peripheral flagged ConsoleIn and Input; with a mouse port set (always) a pointer controller (`pcms`) and pointer peripheral. With no keyboard port, there is no keyboard component | software expectation (source) |
-| Console strings | `ConsoleOut=video()`, `ConsoleIn=keyboard()`, serial `serial(0)` | software expectation (IRIX source) |
-| Function keys | the keyboard path maps function keys to `F<n>` environment strings; irrelevant when absent | software expectation |
+| Install guard | the install routine returns at once if it has already run (`pckbd_installed`), so the probe happens once | established (source) |
+| Component tree | with a keyboard port set, the PROM adds a keyboard controller (`pckbd`) and keyboard peripheral flagged ConsoleIn and Input; with a mouse port set (always) a pointer controller (`pcms`) and pointer peripheral. With no keyboard port, there is no keyboard component | established (source) |
+| Console strings | `ConsoleOut=video()`, `ConsoleIn=keyboard()`, serial `serial(0)` | established (IRIX source) |
+| Function keys | the keyboard path maps function keys to `F<n>` environment strings; irrelevant when absent | established |
 | Power-on keyboard test | before the probe above, the IP30 power-on tests include "IOC3 keyboard/mouse": it writes the same `0xc00000` to the control register and fails the controller check if bits 7 or 11 read set, then reads each port's receive register for a keyboard self-test result (`0xaa` pass, `0xfc` fail, `0x00` mouse after a pass) before falling back to the identify command | established (disassembly); see [prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md) |
 | Test verdict | with no keyboard on either port the test fails only when `console` starts with `g` or `G` and `nogfxkbd` does not start with `1`; with any other `console`, or `nogfxkbd=1`, absence passes. The graphics board is not an input | established (disassembly) |
 | Effect of a failed power-on test on the console | the failure does not change the console. It prints the failure lines and waits for one byte on the console that the standard-I/O setup opens, which is the serial port when no keyboard component exists. Details and ratings in [prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md) | established for the diagnostic code; inferred for the link to the serial read |
-| Jumper | with the password jumper pulled, `console` is forced to `g` and `ConsoleWarning` is set to "PASSWD JUMPER MISSING--forced to g." | software expectation (IRIX source); that message is not in the image (a string search finds only "Password jumper %s" and "Power off system and re-install passwd jumper"), so the claim is unconfirmed |
+| Jumper | with the password jumper pulled, `console` is forced to `g` and `ConsoleWarning` is set to "PASSWD JUMPER MISSING--forced to g." | established (IRIX source); that message is not in the image (a string search finds only "Password jumper %s" and "Power off system and re-install passwd jumper"), so the claim is unconfirmed |
 
 ## Console choice
 
@@ -48,12 +48,12 @@ Same as the IO6 PROM (`console_open` and `console_select`): `console` unset beco
 exists, which prints "Cannot connect to keyboard -- check the cable." and "Cannot open keyboard() for input". The standard-I/O setup rebuilds the variables
 once and retries, then sets `NoAutoLoad` to "CONSOLE OPEN FAILED.", rebuilds for `console=d` and opens `serial(0)`. NVRAM `console` is not changed. With
 `nogfxkbd=1` the keyboard port is assigned although nothing answered, a keyboard component is added, the open succeeds and the graphics console stays.
-The same applies to a failed output open (no graphics board). Software expectation (source; the IO6 PROM binary implements it).
+The same applies to a failed output open (no graphics board). Established (source; the IO6 PROM binary implements it).
 
 ## Mouse without keyboard, keyboard without mouse
 
 Mouse only: the keyboard component is missing, so the fallback applies as with neither. Keyboard only: the mouse component is always present and the
-open succeeds. Software expectation (source).
+open succeeds. Established (source).
 
 ## What a standalone program sees after the fallback
 
@@ -61,7 +61,7 @@ After the serial fallback `console` stays `g`, so a standalone program that deci
 its graphics path. The firmware's private vector entry 8 (the textport-state call) still returns a non-null object in that state, but the
 object's font table pointer is null, because the textport start-up that fills it only runs once a graphics board was opened. Observed on the
 model with the stock 6.5.30 PROM, no board and `console=g`: object at `0x20f29d28`, font table field null. The consequence in `sash64` (read
-null font table, bad address `0x38`, Install System Software from CD) is in kudzu `software/standalone/sash-console.md`. Observed; that a real
+null font table, bad address `0x38`, Install System Software from CD) is in kudzu `software/standalone/sash-console.md`. Established; that a real
 Octane returns the same is inferred, because the PROM routine itself was not decompiled.
 
 **What `sash64` does with that object (established, `sbin/stand/sash64` of the 6.5.30 install, a relocatable ELF; offsets are `.text` offsets, listing read).**

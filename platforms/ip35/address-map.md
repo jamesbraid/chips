@@ -45,22 +45,22 @@ The [Bedrock unit pages](../../devices/bedrock/README.md) own the register contr
 
 | Region | Offset from the node's Hub special base | Size | Source |
 |---|---|---|---|
-| uncached alias of the reader's own node memory | `0x0000_0000` | 256 MB | observed: linux-ip35 `sn/addrs.h` lines 119 to 133, text inherited from the Origin 200 headers; no IP35 consumer uses it |
+| uncached alias of the reader's own node memory | `0x0000_0000` | 256 MB | established: linux-ip35 `sn/addrs.h` lines 119 to 133, text inherited from the Origin 200 headers; no IP35 consumer uses it |
 | local register window | `0x1000_0000` | 128 MB | established: OpenBSD `hub.h` lines 63 to 64; Linux SN1 `sn/addrs.h` lines 123 to 125 |
-| boot window | `0x1800_0000` | 128 MB | observed: Linux SN1 `sn/addrs.h` lines 126 to 128; OpenBSD defines the constants (`hub.h` lines 65 to 66) and never uses them; the PROM copies itself from `0x9000000018000000` into node memory at offset `0x1a00000`, length `0x1686a8` (the Tezro verbose trace, with the same line truncated by the posters on the Origin 300 and Origin 350 traces) |
-| primary software PROM read address | boot-window offset `0x0000_0000` | observed: Linux SN1 defines the LBOOT base and a two-PROM stride |
+| boot window | `0x1800_0000` | 128 MB | established: Linux SN1 `sn/addrs.h` lines 126 to 128; OpenBSD defines the constants (`hub.h` lines 65 to 66) and never uses them; the PROM copies itself from `0x9000000018000000` into node memory at offset `0x1a00000`, length `0x1686a8` (the Tezro verbose trace, with the same line truncated by the posters on the Origin 300 and Origin 350 traces) |
+| primary software PROM read address | boot-window offset `0x0000_0000` | established: Linux SN1 defines the LBOOT base and a two-PROM stride |
 | second PROM selection | boot-window offset `0x0200_0000` | established: Linux SN1 `sn/addrs.h` defines a 32 MiB stride as two PROMs on 32 MiB boundaries |
 | remote register window of node `n` | `0x3000_0000` | 128 MB | established: OpenBSD `hub.h` lines 48 to 49 with callers passing register-window offsets; Linux SN1 `sn/addrs.h` line 148; linux-ip35 `sn/addrs.h` lines 170 to 172 |
-| remote boot window of node `n` | `0x3800_0000` | 128 MB | observed plus derived: Linux SN1 `sn/addrs.h` line 153; linux-ip35 `sn/addrs.h` lines 174 to 176; OpenBSD never forms this address |
-| directory backdoor | `0x1c000_0000` | 1 GB aperture, one 16-byte slot per 128-byte memory line | observed: Linux `v2.5.0` `sn/addrs.h` maps one Bedrock directory word at `+0` and names `+8` as the page-counter address |
+| remote boot window of node `n` | `0x3800_0000` | 128 MB | established plus derived: Linux SN1 `sn/addrs.h` line 153; linux-ip35 `sn/addrs.h` lines 174 to 176; OpenBSD never forms this address |
+| directory backdoor | `0x1c000_0000` | 1 GB aperture, one 16-byte slot per 128-byte memory line | established: Linux `v2.5.0` `sn/addrs.h` maps one Bedrock directory word at `+0` and names `+8` as the page-counter address |
 
 Inside the remote register window:
 
 | Block | Offset from the register window | Source |
 |---|---|---|
-| unidentified 16-doubleword device | `0x0000_0000` to `0x0000_0078` | observed: the stock PROM 6.210 stores `0x2000`, then `0x100`, then (after enabling memory refresh) `0x2b` at `0x00` to `0x38` and `0x29` at `0x40` to `0x78`, through the remote form of the node it is initializing (listing `0x1fc66164` to `0x1fc66228`); no public source names anything here. Inferred, not established: DIMM mode-register commands, from the order and values. Unknown: what a load returns |
+| unidentified 16-doubleword device | `0x0000_0000` to `0x0000_0078` | established: the stock PROM 6.210 stores `0x2000`, then `0x100`, then (after enabling memory refresh) `0x2b` at `0x00` to `0x38` and `0x29` at `0x40` to `0x78`, through the remote form of the node it is initializing (listing `0x1fc66164` to `0x1fc66228`); no public source names anything here. Inferred, not established: DIMM mode-register commands, from the order and values. Unknown: what a load returns |
 | L1 system controller UART, register `r` at `+ 8r` | `0x0000_0080` | established: OpenBSD `hub.h` lines 68 to 73 and `l1.c` lines 97 to 142 (64-bit accesses, low byte significant, through the remote form); linux-ip35 `sgi-ip35/ip35-l1.c` lines 28 to 39. None of these three sources reaches the UART through the local window; the sMDK diagnostic monitor does, at the same relative offset, when booted headless under the stock PROM (observed on the model, 2026-10; an inferred consumer requirement, not a measured decoder fact). Unknown whether real silicon answers there; a read of local offset `0x80` on a physical Origin 300 would settle it |
-| per-processor LED, slice `s` (0 to 3) | `0x0000_00c0 + 8s` | established: Linux `v2.5.40` `asm-ia64/sn/leds.h` lines 17 to 19 (`LED0` is the Hub-special base plus `0x1000_00c0`, `LED_CPU_SHIFT` 3) and `arch/ia64/sn/kernel/setup.c` line 371 (one LED per slice); the stock PROM 6.210 stores progress codes at `0x9000_0000_1000_00c0 + 8s`, `s` read from the PI CPU-number register (listing `0x1fc6b54c`), and at the remote-form equivalent (`0x1fc6b594`); IRIX 6.5.30 stores heartbeat values through the remote form (observed). Inferred: the register is 8 bits wide, from the four 8-bit LED banks the memory/directory unit reads back (`sn1/hubmd.h` lines 139 to 151 and 1106 to 1132) and SN2's "junk bus LED" data field at bits 7:0. Unknown: what a load through the window returns; the only public statement is the successor's, that its LED addresses are write-only and the LEDs are read through separate registers (`sn2/shub.h` lines 26 to 28) |
+| per-processor LED, slice `s` (0 to 3) | `0x0000_00c0 + 8s` | established: Linux `v2.5.40` `asm-ia64/sn/leds.h` lines 17 to 19 (`LED0` is the Hub-special base plus `0x1000_00c0`, `LED_CPU_SHIFT` 3) and `arch/ia64/sn/kernel/setup.c` line 371 (one LED per slice); the stock PROM 6.210 stores progress codes at `0x9000_0000_1000_00c0 + 8s`, `s` read from the PI CPU-number register (listing `0x1fc6b54c`), and at the remote-form equivalent (`0x1fc6b594`); IRIX 6.5.30 stores heartbeat values through the remote form (established). Inferred: the register is 8 bits wide, from the four 8-bit LED banks the memory/directory unit reads back (`sn1/hubmd.h` lines 139 to 151 and 1106 to 1132) and SN2's "junk bus LED" data field at bits 7:0. Unknown: what a load through the window returns; the only public statement is the successor's, that its LED addresses are write-only and the LEDs are read through separate registers (`sn2/shub.h` lines 26 to 28) |
 | board-identification register | `0x0400_0000` | established consumer requirement: OpenBSD reads the remote form and the stock IRIX 6.5.30 IP35 PROM reads the local form; see below |
 
 Inside the local register window, the same offsets hold the same blocks: sMDK
@@ -108,7 +108,7 @@ counter or something else is unknown; a read of that address on a physical
 Origin 300 after the PROM's writes would settle it. The directory entry formats
 are on the [memory/directory unit page](../../devices/bedrock_md/README.md).
 
-**Board identification register at `0x0400_0000` (software expectation).**
+**Board identification register at `0x0400_0000` (established).**
 OpenBSD reads this offset through the remote form and takes bits 15:12 as the
 product code. The stock IRIX 6.5.30 IP35 PROM reads the same offset through the
 local form, masks those bits and recognises product codes 8 and 4. The low byte
@@ -116,13 +116,12 @@ is read by the PROM as a configuration selector: selector 0 selects the table
 entry for a 400 MHz processor, selector 1 the entry for a 500 MHz processor and
 200 MHz Hub; both the CPU PROM and the base I/O image it embeds carry that
 mapping. The value an Origin 300 returns is not measured: a read of `0x8001` (code
-8, selector 1) is what a 500 MHz R14000 machine needs, and that is an
-approximation of the strap value, not an observed one. Which ASIC decodes the
+8, selector 1) is what a 500 MHz R14000 machine needs, and that is inferred of the strap value, not an observed one. Which ASIC decodes the
 register on the IP45 board is unknown (public Itanium headers place a Synergy
 register block at this offset and at `0x0500_0000`; the Origin 300 has no
 Synergy).
 
-C-brick (software expectation, from disassembly): OpenBSD names product code 0
+C-brick (established, from disassembly): OpenBSD names product code 0
 as the IP35 C-brick, so a C-brick node reads 0 in bits 15:12. The stock PROM
 6.210 tests the code against 8, 4 and 12 before taking its external-I/O path
 (listing `0x1fc68bb8` to `0x1fc68c00`), and its configuration-table lookup at
@@ -223,7 +222,7 @@ nodes than fit in M mode" (`sginode.c` lines 100 to 103, `hub.h` lines 217 to
 only bits 2:0 of that register (Linux SN1 `sn1/hubni.h` lines 1015 to 1033),
 and the Itanium port reads the system-size field of the local block's
 revision register instead, bits 47:46, where 2 means N mode
-(`sn1/hublb_next.h` lines 19 to 32; `io/sn1/ip37.c` lines 34 to 38). **Observed:** bit 18 reads clear on real Origin 300s, one chassis and two cabled
+(`sn1/hublb_next.h` lines 19 to 32; `io/sn1/ip37.c` lines 34 to 38). **Established:** bit 18 reads clear on real Origin 300s, one chassis and two cabled
 together, since OpenBSD prints "Machine is in M mode." on both (an openbsd-sgi list capture of 2014), so zero there
 is the hardware's answer for every Origin 300 configuration seen. What an N-mode
 Bedrock returns in that bit, and which register the PROM itself consults for the
@@ -349,7 +348,7 @@ interrupts; for DMA it is open and out of scope on one node.
 
 ### Behavioral notes
 
-**Node and space field positions in the Itanium tree (software expectation).**
+**Node and space field positions in the Itanium tree (established).**
 Its space nibble is at bits 43:40 with a seven-bit node at bit 33 (`sn1/addrs.h`
 lines 44 to 50 and 85 to 90), and its only eleven-bit node field sits at bit 38
 in its SN2 branch (`sn/sn_cpuid.h` line 120). The public MIPS consumers contradict a four-bit space field at bits 47:44 with

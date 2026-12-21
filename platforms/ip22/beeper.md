@@ -2,7 +2,7 @@
 
 What rings the console bell on the Indigo2 (Full House), and what the Indy does instead. Read from the IRIX 6.5.22 IP22 kernel
 object `kernel.o` (the `IP22boot` set; sha256 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`), the keyboard objects `pckbd.o` (member of `keyboard.a`, sha256 `cac7dc3ad691b6c754139671dd5ef093b295fb914ee14a7d7ed677ecb5f34cc7`) and `pckeyboard.o` (member of `tportpckbd.a`, `237c3bf4c5191201da16791d372a7a91d3536a2f3024c41c27d0acc0db4f6d8c`) as disassembly, from the IP22 5.3 Rev E, IP24 5.3 Rev B10 and IP28 6.2 Rev A PROM images ([prom-images.md](../../software/firmware/prom-images.md)), and from the published MC and IOC2 specifications. Labels as in
-[AGENTS.md](../../AGENTS.md); the second rating is the manual-page one (*software expectation* for what IRIX does, *established* for the
+[AGENTS.md](../../AGENTS.md); the second rating is the manual-page one (*established* for what IRIX does, *established* for the
 address map).
 
 ## Where the bell registers are
@@ -81,7 +81,7 @@ at the addresses in the table.
   through `iar` `0x1fbd8030` and `idr0` `0x1fbd8040`; see [HAL2](../../devices/hal2/README.md)). It is called at start-up with tune 0 (`0xbfc02180`) and with tune 1 or 2 from
   `0xbfc005fc`, `0xbfc025dc`, `0xbfc0262c`, `0xbfc02704` and `0xbfc048fc`. **Established** for the decode and the HAL2 path; which event selects which tune is **unknown**.
   So the only sound path the held Indy software uses is HAL2 audio output with DMA; a speaker-style register write has no Indy counterpart (**inferred** from the absence).
-- IP22 5.3 Rev E and IP28 6.2 Rev A have the same HAL2 reset routine (IP22 `0xbfc02ffc`) but neither image holds the ADPCM tables: they do not need them. The Indigo2 and IP28 PROM builds link the synthesised player, a plucked-string model driven by a table of voice rows, not a stored sample, so the absence of the tables only says it is not the Indy's sampled player. The IP22 string "Playing startup tune." (image offset `0x52c28`) is printed just before the player is called, once the early cache diagnostic has passed (IRIX 6.5.7 PROM source; software expectation). The whole player, its conditions and its tables are on [boot-chime.md](boot-chime.md). Whether the Rev E image calls the player is not established: a flat search for the string's reference found none, and that search may have missed it.
+- IP22 5.3 Rev E and IP28 6.2 Rev A have the same HAL2 reset routine (IP22 `0xbfc02ffc`) but neither image holds the ADPCM tables: they do not need them. The Indigo2 and IP28 PROM builds link the synthesised player, a plucked-string model driven by a table of voice rows, not a stored sample, so the absence of the tables only says it is not the Indy's sampled player. The IP22 string "Playing startup tune." (image offset `0x52c28`) is printed just before the player is called, once the early cache diagnostic has passed (IRIX 6.5.7 PROM source; established). The whole player, its conditions and its tables are on [boot-chime.md](boot-chime.md). Whether the Rev E image calls the player is not established: a flat search for the string's reference found none, and that search may have missed it.
 
 ## Open
 

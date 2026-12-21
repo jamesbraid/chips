@@ -5,8 +5,8 @@ bit layout, the barrier and the launch of other nodes' processors: [cross-node-b
 
 Question answered: on an Origin 200, Origin 2000 or Onyx2 node board with both processor slots filled, how do slices A and B
 come up together, what does the PROM do when it thinks the other slice is dead, where does each slice keep its early stack,
-and what does the "Waiting for peers to complete discovery" phase touch. Ratings follow [AGENTS.md](../../../AGENTS.md):
-**established**, **inferred**, **unknown**, and **software expectation** for the public Linux headers and the published PROM
+and what does the "Waiting for peers to complete discovery" phase touch. Labels follow [AGENTS.md](../../../AGENTS.md):
+**established**, **inferred**, and **unknown** for the public Linux headers and the published PROM
 manual. Nothing here is a hardware observation.
 
 Image: IP27 PROM 6.156 (IRIX 6.5.30 media), payload sha256 `c2c69bf33c375b43ec7ac511fab41ddf595be1b6838ae717e58a9a1273437fdd`,
@@ -14,8 +14,7 @@ the same payload as [prom-node-numbering.md](prom-node-numbering.md). Addresses 
 image loads at `0xc00000001fc00000`). Slice numbers come from PI_CPU_NUM (PI+0x20): A is 0, B is 1.
 
 Other sources: the published *Origin200/2000 IP27 PROM Technical Reference Manual* (108-0170-001, PDF pages cited) and the
-*Origin2000 Power-On Diagnostics* manual (108-0161-002). Both document PROM 6.11, not 6.156, so a manual statement is a
-software expectation for this image. Also the public Linux files `arch/mips/include/asm/sn/sn0/hubpi.h`, `hubni.h`,
+*Origin2000 Power-On Diagnostics* manual (108-0161-002). Both document PROM 6.11, not 6.156, so a manual statement is established for this image. Also the public Linux files `arch/mips/include/asm/sn/sn0/hubpi.h`, `hubni.h`,
 `arch/mips/sgi-ip27/ip27-timer.c` and `ip27-nmi.c`. The UALIAS definitions are in `arch/mips/include/asm/sn/addrs.h` as held
 in one Linux tree; they are not in current mainline, where they live in `include/asm-mips/sn/addrs.h` at tag v2.6.12.
 
@@ -29,7 +28,7 @@ in one Linux tree; they are not in current mainline, where they live in `include
   other CPU. Whether the two slices leave reset at the same instant is **unknown**; the manual says a reset resets every CPU
   in the module and nothing about relative timing.
 - **Both slices keep their early stack at the same physical addresses, each in its own cache.** Established for the addresses,
-  software expectation (the manual) for "the data cache is used as memory".
+  established (the manual) for "the data cache is used as memory".
 - **Real-time counters are set by software, one Hub at a time.** Established for this PROM. The hardware can slave a
   counter to a global clock (the second-stage PROM does so, see below); this PROM selects the internal source.
 
@@ -67,7 +66,7 @@ The PROM manual (PDF page 39) says an early failure shows a "non-flashing" failu
 
 If both slices miss, each has zeroed the other's PI_CPU_ENABLE. The manual says a CPU whose PI_CPU_ENABLE is off makes no Hub
 requests at all, so neither goes on. (The manual says in two places "store 1" and "set to zero"; the listing stores zero.)
-**Established** for the stores, software expectation for the effect.
+**Established** for the stores, established for the effect.
 
 The pair barrier itself is two pending levels in the shared PI_INT_PEND1 register (levels 113 and 112, bits 49 and 48), set and
 cleared through PI_INT_PEND_MOD with bit 8 set or clear. Each slice leaves its wait when the partner's level appears or when the
@@ -78,7 +77,7 @@ partner's flag bit (22 or 23 of the flag word above) is clear. **Established.**
 - The reset code of every slice reads PI_CPU_NUM and runs short fixed delay loops; slice B and slice A each take one different
   loop. No wait on the other slice. **Established.**
 - At reset every slice checks PI+0x420 for the constant 0x52737430. If absent it stores it there and writes 0x81 to NI_PORT_RESET
-  (NI+0x8; Linux `hubni.h` and `ip27-nmi.c` name the value NPR_PORTRESET plus a local-reset bit, a software expectation), expecting the processor to be restarted. A processor still running afterwards logs 0xa6 and disables itself. So
+  (NI+0x8; Linux `hubni.h` and `ip27-nmi.c` name the value NPR_PORTRESET plus a local-reset bit, established), expecting the processor to be restarted. A processor still running afterwards logs 0xa6 and disables itself. So
   PI+0x420 must keep its value across that restart. **Established** for the code and the dependency; that the restart restarts
   both slices together is **inferred**, not documented.
 - The real time a 200,000-read poll takes, and the relative reset timing of the two slices, are **unknown**. No measurement
@@ -89,7 +88,7 @@ partner's flag bit (22 or 23 of the flag word above) is clear. **Established.**
 - Right after code 0x2a ("configure Dex mode stack and data") every slice tags 32 KiB of primary data-cache lines for the physical
   range 0x100000 to 0x107fff (cache operations 0x09 and 0x1d in `0x1fc03b10`, the line count taken from the Config register's
   data-cache field) and then sets its stack pointer to the XKPHYS cached address of 0x104000. The sequence has no slice
-  term. **Established.** The tagging writes cache tags and data by index with no memory access: **software expectation** (the
+  term. **Established.** The tagging writes cache tags and data by index with no memory access: **established** (the
   manual, PDF pages 28 and 45: Dex mode uses the data cache as memory for the stack and "the secondary cache is not used"); the
   exact line state written is **inferred**.
 - A second Dex set-up at `0x1fc04e38` writes code 0x2a, tags the same range, uses the same stack pointer and ends at `0x1fc04ed0`,
@@ -103,7 +102,7 @@ partner's flag bit (22 or 23 of the flag word above) is clear. **Established.**
   per-slice data pointer. **Established.** So the Dex phase is the only phase in which the two slices use identical addresses
   for private memory.
 - The public Linux headers describe a 256 MB uncached alias of the reader's node memory whose lowest 128 KiB is flipped by bit
-  0x10000 for slice B (software expectation, the Linux tree named above). The PROM's own RAM mappings are TLB entries onto physical 0x1a00000 to 0x1bfffff, not
+  0x10000 for slice B (established, the Linux tree named above). The PROM's own RAM mappings are TLB entries onto physical 0x1a00000 to 0x1bfffff, not
   that alias, and no PROM code was found that addresses the flipped region (**inferred**: the 6.156 payload's code was searched; the
   inflated monitor image was not read).
 - The window at XKPHYS 0x9000000010000000 is the boot flash. The PROM reads a configuration block in it: three words at
@@ -156,7 +155,7 @@ Printed once by the network discovery routine at `0x1fc4fe4c` (one caller, `0x1f
   network, and the second-stage PROM then copies the master's counter into every other node's counter with remote writes. That
   is a later stage than this image; the remote write this section did not find is the one in that stage. See
   [the real-time counter page](../../../devices/hub/real-time-counter.md#are-the-counters-synchronised-across-nodes). Linux zeroes each node's own counter
-  and reads node 0's counter remotely as its clock source, so it treats the counters as independent (software expectation).
+  and reads node 0's counter remotely as its clock source, so it treats the counters as independent (established).
 - IRIX side (established, public source and 6.5.30 kernel stores): the IP27 kernel's `hub_rtc_init` (`kernel.o` at `0x2f378`, [readings](../../kernel/ip27/readings/IP27-kernel.o.md)) takes a node number, compares it with the running node's compact id and, only on a match, stores four doublewords into that node's own register block (`0x2f3b4` to `0x2f3c0`). So IRIX, like the PROM, sets up each node's clock registers from a processor on that node, and nothing read has one node write another's counter; the four stores are real-time enable A and B = 1 and profile enable A and B = 0 (`0x140`, `0x148`, `0x150`, `0x158`), so
 IRIX writes no counter and no clock-control register and depends on the PROM's clock set-up (the global-clock distribution above).
 

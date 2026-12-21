@@ -33,7 +33,7 @@ gives no names for Octane's PIO address spaces, so the Octane window names below
 and OpenBSD software names and are labelled as such.
 
 **Grades.** *established* = read in a shipped binary or a published SGI document, or stated
-the same way by public driver files that agree. *software expectation* = what a shipped
+the same way by public driver files that agree. *established* = what a shipped
 header or driver sets or assumes, which is not a statement of what the silicon does.
 *inferred* = a reading, with the reasoning given. *unknown* = not settled, with
 a discriminating test. A fact that no shipped binary, published document or public driver

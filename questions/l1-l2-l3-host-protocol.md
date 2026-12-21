@@ -6,7 +6,7 @@ and [devices/l3/README.md](../devices/l3/README.md).
 1. **Where the UART sits on SHub 2.** *[route: missing source]* The SHub 1 PROM reaches it at junk-bus offset
    `0x7_fed4_0000`. The Linux headers name only the SHub 2 LED registers (`0xf000_0000`). Next: a SHub 2 PROM
    (`shub2snprom`, held by no archive here) or the SHub 2 junk-bus map in an SGI manual.
-2. **Hardware FIFO depth of the junk-bus UART.** *[route: hardware residue]* Settled as software expectation: the SHub 1
+2. **Hardware FIFO depth of the junk-bus UART.** *[route: hardware residue]* Settled as established: the SHub 1
    PROM enables the FIFO (FCR `0xc7`) and writes 16-byte bursts, and Linux sets `SN_SAL_UART_FIFO_DEPTH` to 16
    ([UART page](../software/firmware/snprom/l1-requests.md#node-console-uart-part-and-link-read-2026-11-17-nothing-run)). Open: the part's own depth,
    since the part is unnamed. Next: the board marking, or a read of the UART's identification registers.
@@ -21,7 +21,7 @@ and [devices/l3/README.md](../devices/l3/README.md).
    the task-3 texts `version`, `p <partition> rst` and `p <partition> pwr d` to `0x1ffff003`, and a ColdFire `O` L1 with no L2
    answers a routing error (status 8). What remains is user space's use of the kernel's controller pipe and the C-brick (`5`)
    L1's handling of the same word. See sysco `software/firmware/l2/altix-l2-model.md`.
-6. **L2 console baud.** *[route: hardware residue]* Settled as software expectation: the second stage and the daemon use
+6. **L2 console baud.** *[route: hardware residue]* Settled as established: the second stage and the daemon use
    38,400 (the board block's `0x9600` is that rate in hexadecimal digits; [L2 page](../devices/l2/README.md#hardware-and-firmware-as-shipped-quoted-from-sysco)),
    against 115 kbaud in the Altix 3000 guide. Open: the first stage's own rate (its divisor computes to zero) and whether
    the hardware runs 115 kbaud. Next: a capture from a real L2 console.

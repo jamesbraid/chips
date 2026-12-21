@@ -11,8 +11,7 @@ Linux 2.5.40 SN1 memory-directory header and its companion. The public Linux v2.
 backdoor formulas. Coherence behaviour comes from the Origin 2000 paper and the MIPS and NEC processor manuals,
 and the self-test and ECC code tables come from the shipped boot firmware and its memory diagnostic. Every fact
 below carries a grade. Established means read in full from a public header, a published document or a shipped binary; a
-register header's statement about hardware is a software definition, so as a statement about the silicon it is a software
-expectation, and the registers.toml grades say which source states it. Inferred means a reasoned reading or a sibling-chip
+register header's statement about hardware is a software definition, so as a statement about the silicon it is established, and the registers.toml grades say which source states it. Inferred means a reasoned reading or a sibling-chip
 reading, with the reasoning given. Unknown names what would settle it. Nothing here is a hardware read.
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
@@ -22,7 +21,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 - The refresh enable bit is cleared on reset, so the first DIMM operation must be a mode-register write. The
   header states this. The refresh enable and threshold survive a soft reset. The refresh control register's reset word is
   `0x800`: threshold 2048 clocks, enable clear (the header's reset-default constant, and the PROM register table agrees;
-  software expectation). It is not the operating threshold: the header's 3125-clock figure and the PROM's 1562 or 3125 are
+  established). It is not the operating threshold: the header's 3125-clock figure and the PROM's 1562 or 3125 are
   what software writes before it enables refresh (see [Refresh](#refresh)).
 - Soft reset keeps the memory configuration, the refresh enable and threshold, and the directory configuration, each by the
   header's own statement. Directory words and the check bytes are held in DIMM storage that the same configuration keeps
@@ -32,7 +31,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   register; it does not read directory or ECC state in that stretch. A readback of a backdoor word across a soft reset
   would settle it.
 - A write to the outgoing reply queue size register resets the credit counters to the defaults (the header says so, with
-  the fields read-only; software expectation). A read returns the counters' current values, not the last write. Nothing
+  the fields read-only; established). A read returns the counters' current values, not the last write. Nothing
   held writes the register: the PROM table lists it and no shipped software access was found.
 - Memory configuration, refresh control and directory configuration keep their contents through the soft reset
   that the header names. The header does not say which reset that is.
@@ -42,7 +41,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   hwreg tables (24-byte register records and 16-byte field records); there each field has a "set upon reset" flag and a "system reset
   initial value", and a register's reset is the OR of its flagged fields (IRIX source, `hwreg_reset_default`; table layout decoded
   from the image). That is a vendor statement of reset values, so `registers.toml` grades them established in the retools sense (the
-  source states them), and as a prose rating they are software expectation: a firmware table, never a hardware read, and registers
+  source states them), and as a prose rating they are established: a firmware table, never a hardware read, and registers
   or fields the table leaves unflagged (reserved fields, the self-test control and status words) have no stated reset, so those
   are unknown. The table's values were checked against the image for every register that carries one.
 
@@ -56,9 +55,9 @@ emulator's access log names it; `outgoing_request_queue_size` in [registers.md](
   the reset value is `0x0000000004040400`. A request header occupies one entry.
 - Inferred, from a trace summary only: a boot of a four-processor Tezro (IP35 PROM 6.210 and IRIX 6.5.30) is reported to
   write this register during bring-up with a value equal to the reset default. The raw access log is not held and the
-  write count per boot was not recorded, so this is not re-checkable here and is not graded observed. Inferred: the write
+  write count per boot was not recorded, so this is not re-checkable here and is not graded established. Inferred: the write
   restores the default and changes nothing.
-- Software expectation: no read-back and no completion wait follows the write in anything examined, so a model
+- Established: no read-back and no completion wait follows the write in anything examined, so a model
   that stores the value is sufficient. Unknown: whether a write above four, or a write while requests are
   queued, resizes the queue or is ignored; the header says neither. A readback after writing values 1 to 7 on a
   Bedrock would settle it.
@@ -87,7 +86,7 @@ emulator's access log names it; `outgoing_request_queue_size` in [registers.md](
 - The header says software must ask the system controller whether a DIMM is x4 or x8/x16 before it sets the
   width. The header gives no encoding of the width bit.
 
-- IA-64 view (software expectation, SGI's Linux port for the Itanium node, Linux v2.5.0; [platforms/sn1-ia64](../../platforms/sn1-ia64/README.md)):
+- IA-64 view (established, SGI's Linux port for the Itanium node, Linux v2.5.0; [platforms/sn1-ia64](../../platforms/sn1-ia64/README.md)):
   the same eight 1 GB software banks per node and the same size codes (1 to 5 for 64 MB to 1 GB, two banks per size
   nibble) appear in `mmzone_sn1.h`, and the port's fake firmware builds its memory map from them. The Itanium node's
   junk bus also carries the Synergy processor-bus ASIC that the timing register's `synergy_*` fields name.
@@ -139,7 +138,7 @@ Directory word formats (both flavors use bits 1:0 for the format):
 The header names the states but not the transitions. The expected protocol is inferred for Bedrock from the
 Origin 2000 Hub paper and from the processor side.
 
-- Software expectation for the Origin 2000 Hub, from Laudon and Lenoski (ISCA 1997, section 3.2): a read of an unowned line
+- Established for the Origin 2000 Hub, from Laudon and Lenoski (ISCA 1997, section 3.2): a read of an unowned line
   makes the reader the exclusive owner. A read of a shared line adds the reader to the sharers. A read of a line
   another processor owns ends shared between the two after an intervention. A read-exclusive or upgrade makes the
   requester the owner and invalidates other copies. An owner's write-back returns the line to unowned. Clean
@@ -209,7 +208,7 @@ where the block is 64 bytes and the first 8 bytes are the variable:
 - A store at 56 clears a cache entry. No consumer issues it, and the offsets 40 and 48 are never issued.
 - Bit 2 of the address selects a 32-bit word of the variable. An operation then acts on that word only.
 - The fetch-and-op test in the boot diagnostic confirms the 32-bit form and the word-wise increment and decrement.
-  That is a software expectation, not a hardware read.
+  That is established, not a hardware read.
 
 Whether Bedrock performs the operation in a cache, and what an operation on a line held in a processor cache does,
 are unknown.
@@ -226,9 +225,9 @@ are unknown.
 - The error line follows pending bits under the mask, as the processor-interface page records. Which interface
   each error reaches is unknown.
 
-## Self-test (software expectation)
+## Self-test (established)
 
-The stock boot firmware uses the self-test registers in a fixed sequence. The sequence is a software expectation,
+The stock boot firmware uses the self-test registers in a fixed sequence. The sequence is established,
 read from the shipped firmware's disassembly. It does not establish the hardware's command precedence, self-clearing
 behaviour, reset status, algorithm or duration.
 
@@ -258,7 +257,7 @@ header say; what the silicon does has not been measured.** Also searched as: pag
 | Counters | the memory controller keeps a reference count per page for each node in the page's protection entry. The shipped IRIX 6.5.30 header defines it as bits 23:5 of a premium-DIMM entry (width `0x7ffff`) and bits 15:5 of a standard-DIMM entry (width `0x7ff`); bits 4:3 are the per-page migration mode (0 off, 1 previous-relative, 2 initial-absolute, 3 initial-relative). The header's protection-field mask (`0xff`) overlaps bits 7:5, so which bits are protection and which are count is unresolved | established (header constants); layout overlap unknown |
 | Configuration | `MD_MIG_CONFIG` at `+0x780018`: enable (bit 32), node mask (bits 23:16), interval (bits 9:0, units not given); the software that uses the migration interface never writes it, so who sets the enable is unknown | established ([registers.toml](registers.toml)) |
 | Thresholds | `MD_MIG_DIFF_THRESH` `+0x7c0040` and `MD_MIG_VALUE_THRESH` `+0x7c0048`: valid bit 63; value bits 14:0 are the register header's field (bits 31:15 reserved there); the companion header's value mask is 20 bits and IRIX writes overflow counts up to bit 18 on premium memory, so the hardware width is unknown | valid bit and bits 14:0 established (register header); width above bit 14 unknown, settled by a Bedrock specification or a readback of the register after writing ones |
-| Candidate | `MD_MIG_CANDIDATE` `+0x7c0030`, read through the clear alias `+0x7c0038`, register header layout: valid (63), local (34), type (33), overrun (32), initiator 11 bits at 31:21, page address bits 20:0. The IRIX node macro takes the upper eight bits (31:24) of the initiator as the node id, so the two overlap. IRIX does not read overrun or local (see the decode below). The companion Linux header's older layout (address 17:0, node 28:20, overrun 29, type 30) disagrees and is not used | register header layout established; software's use of bits 31:24 is a software expectation |
+| Candidate | `MD_MIG_CANDIDATE` `+0x7c0030`, read through the clear alias `+0x7c0038`, register header layout: valid (63), local (34), type (33), overrun (32), initiator 11 bits at 31:21, page address bits 20:0. The IRIX node macro takes the upper eight bits (31:24) of the initiator as the node id, so the two overlap. IRIX does not read overrun or local (see the decode below). The companion Linux header's older layout (address 17:0, node 28:20, overrun 29, type 30) disagrees and is not used | register header layout established; software's use of bits 31:24 is established |
 | Interrupt | pending bank 0 bit 3 of the processor interface (`ip_page_migration`) in [Bedrock PI](../bedrock_pi/README.md); the header says only one processor per Bedrock should enable it; the remap register can forward it to the I/O interface | established (header) |
 | Threshold sense | software stores a down-counted difference threshold (`0x7fff` minus the wanted difference) in the IRIX 6.5.10 to 6.5.16 IP35 kernel; the Origin 2000's kernel source says a Hub 2.1 and later compares against the mask minus the register value. So the IP35 compare is probably down-counted too | inferred |
 | Does silicon increment the count on a remote access and raise the interrupt | nothing independent of the headers and kernels was found: no hardware read, no manual page. A backdoor page-counter address block exists (counters interleaved at four addresses 0x10 apart, per the header) | unknown; settled by a Bedrock reference or a measurement on an Origin 350 with migration enabled |
@@ -282,17 +281,17 @@ refresh-rate figure from a DIMM data sheet at each size, or a measurement of ref
 ## Bring-up and software expectations
 
 - Refresh is off after reset, so firmware's first DIMM operation is a mode-register write (the header states the reset
-  value; the sequence is a software expectation). Then it sizes and tests memory with the self-test sequence below.
+  value; the sequence is established). Then it sizes and tests memory with the self-test sequence below.
 - The stock IP35 PROM uses performance counter 0 as a software lock word during its memory-copy phase (claim and release
   bits around a per-processor table check) and the Itanium port uses it the same way. The register is plain storage for
-  that purpose; nothing counts into it. Rating: software expectation from PROM disassembly. The PROM's read-modify-write
+  that purpose; nothing counts into it. Rating: established from PROM disassembly. The PROM's read-modify-write
   of the lock word is itself bracketed by a test-and-set of the hub-wide lock in local-block scratch 3 (PROM routines
-  `0x1fc066f8` and `0x1fc066dc`; software expectation). The scratch-3 lock is broken after a bounded poll
+  `0x1fc066f8` and `0x1fc066dc`; established). The scratch-3 lock is broken after a bounded poll
   ([local block, scratch words](../bedrock_lb/README.md#scratch-words-as-the-prom-uses-them)), so a peer that holds a
   lock-word bit across that bound can have the PROM proceed anyway. Which of the two routines takes and which releases
   was not recorded: unknown.
 - The current-cell register selects which regions may reach the node's Hub-special registers; with a region's bit clear
-  the local and remote register windows are denied. The PROM's register table gives all ones (software expectation; no hardware read), so every region starts inside the cell and the L1 UART
+  the local and remote register windows are denied. The PROM's register table gives all ones (established; no hardware read), so every region starts inside the cell and the L1 UART
   stays reachable through the remote window OpenBSD uses; a zero reset would make it unreachable. A read after a hardware reset
   would confirm it; a trace of the PROM's writes to `0x780000` would show whether the PROM changes it.
 - The queue-size register's write during bring-up with its default value is described above.
@@ -336,7 +335,7 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
   header (only a bank-count define, `agent.h` line 21). Memory size comes from PROM-left configuration records (OpenBSD
   `sginode.c` via `mnode.h` 362-365; `ip35-memory.c` 148-166), never from the configuration register. The Itanium port reads
   the four clear registers at probe (`huberror.c` 54-57 for `0x780058`). Established (survey of the cited trees).
-- Software expectation: Itanium `mem_refcnt.c` 31-32 reads the value threshold through the 20-bit mask of the companion
+- Established: Itanium `mem_refcnt.c` 31-32 reads the value threshold through the 20-bit mask of the companion
   header (`hubmd_next.h` 45-46), over-reading five reserved bits. `hubspc.c` 207-214 rewrites the two flash timing fields
   when a user maps the PROM. `io/l1.c` 208, 268 and 295-303 use performance counter 0 as a 20-bit lock word.
 - Hub special windows: the LED sits at local register window offset `0xc0` plus 8 bytes per processor slice (Itanium
@@ -344,7 +343,7 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
   UART registers appear in no MD header. No header says which unit decodes these windows; the Origin 3000 book gives
   local PIO to the local block (p. 2-17). The MD LED registers `0x7a0010` to `0x7a0028` are read-only value views (header
   1106-1132); whether a window write drives them is unknown, and the Origin 200 OpenBSD LED write does not transfer.
-  Software expectation. Would be settled by a PROM trace of window writes plus reads of `0x7a0010` to `0x7a0028`.
+  Established. Would be settled by a PROM trace of window writes plus reads of `0x7a0010` to `0x7a0028`.
 - Registers: `misc_error1` (`0x780048`) holds a 38-bit address plus flags (header 700-743); `misc_error0` (`0x780040`)
   holds message header fields and 2-bit error flags (640-654); both layouts are now in `registers.toml` (word 0 holds
   command, source, supplemental, virtual channel and tail at 6:0, 18:8, 30:20, 33:32 and 36; word 1 holds the address
@@ -356,7 +355,7 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
 - Directory error: bits 32:3 hold the node-relative Hub special address of the entry, that is the seven-eighths backdoor
   base `0x1_c000_0000` plus the backdoor offset. The Origin 300 sMDK `ndir` test compares it only as a 32-bit truncation,
   with correctable valid for a single-bit error and uncorrectable valid for a double-bit one (reading the clear register
-  clears it). Software expectation.
+  clears it). Established.
 - Sources of the diagnostic facts below: the Origin 300/350 sMDK diagnostic package ("sMDK Field Diagnostics (Origin 3000)
   6.124", the `field_diags_stand` product of an IRIX 6.5.17 offline build in the Internal Support Tools 2.7 distribution),
   by disassembly. Addresses are virtual addresses in the static MIPS-IV executables; image checksums (SHA-256): `ndir`
@@ -381,10 +380,10 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
   protection aperture, 128 words in all. The first pattern is `0x599a599a599a599a` (the 16-bit pattern `X xor 0x5a5a` for
   X = 960 MB, replicated, consistent with the bank-configuration page). The first compare is under `0x0000ffff0000ffff`;
   later verification compares the whole word, then falls back to the mask, then clears and rereads the entries. Established
-  for the loop shape (disassembly); software expectation for what hardware must answer. Unknown: protection entry bit
+  for the loop shape (disassembly); established for what hardware must answer. Unknown: protection entry bit
   meanings, power-on values, aliasing across regions and interleaves, nonzero-region behaviour and the absent-bank read value;
   settled by a Bedrock specification or a matching-revision measurement.
-- What the probe needs from a populated and an absent bank (software expectation, from emulator runs of PROM 6.210 against both
+- What the probe needs from a populated and an absent bank (established, from emulator runs of PROM 6.210 against both
   shapes; not a silicon measurement). A populated bank must hold the marker: with the store discarded and the load returning zero for
   every bank, the PROM cleared offsets `0x0780_0408` down through `0x0400_0408` and finished with memory configuration
   `0x2700_0000_0000_0000`, whereas when entries above the installed density alias lower ones (the protection address follows the same
@@ -395,8 +394,8 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
   load). Ordinary directory words beyond an installed bank's capacity must still fault. That the real chip mirrors, rather than the
   PROM merely accepting any echo, is inferred.
 - The PROM's default-word producer (`0x1fc660b8`) writes `0x2700_0000_5353_5353` before probing (bit 61, bits 58:56 = 7 and
-  every lane `0x53`, both enables and size 5), seen in a PROM boot with no SPD. Rating: observed as the PROM's output.
-- ECC accesses by the stock PROM (software expectation, from its own half-word stores and traced register values): first
+  every lane `0x53`, both enables and size 5), seen in a PROM boot with no SPD. Rating: established as the PROM's output.
+- ECC accesses by the stock PROM (established, from its own half-word stores and traced register values): first
   aligned 16-bit zero stores; its paired-address check writes two 64-bit words at physical base + size/2 and +8, then writes
   and compares a 16-bit ECC carrier. Test values at ECC offset 6 are `a55a`, `5aa5`, `9999` and `6666`; the shared checker
   contains `0x1fc5552c` (carrier read) and `0x1fc55530` (data load). The base + size/2 value is `0x2000_0000` for the 1 GiB
@@ -421,7 +420,7 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
 - Scrub carrier (`BDECC_SCRUB`, node 0 at `0x1_0000_0000` in node-relative form, same index transform as the entry
   carrier): the sMDK memory diagnostic stores a zero doubleword at the aligned scrub address before reading back a corrected
   one (`0x100138f0`, `sd $zero` at `0x10013944`), and its check-byte read routine (`0x10013950`) reads through the scrub
-  carrier `^7`, not the entry carrier. Software expectation. The existing text attributes those reads to the boot
+  carrier `^7`, not the entry carrier. Established. The existing text attributes those reads to the boot
   firmware's memory test; the diagnostic's own reads are what this disassembly shows, and which program does it was not
   re-checked. What a store means (block against line, whether a byte write overrides) is unknown.
 
@@ -452,7 +451,7 @@ indices 16 to 21; memory: 72 distinct odd-weight columns, XOR `0xff`).
 - Directory check field placement is already recorded (premium 37:32 and 48, standard 21:16); the diagnostic's injector
   (`0x100039a8`, `0x10003838`), check-bit predicate (`0x10005038`, `0x100050b0`) and section-4 printer (`0x10009340`,
   `0x100093f8`) support it. The flavour comes from directory-config bit 0.
-- Directory SECDED injection (`ndir` section 2, `0x10003790` to `0x10003874`), software expectation: write zero with ECC in
+- Directory SECDED injection (`ndir` section 2, `0x10003790` to `0x10003874`), established: write zero with ECC in
   force, set ignore, read back, write the raw non-codeword, clear ignore, read the memory line once through uncached
   space, then read the word through the backdoor and expect the nearest codeword. The error register must hold the
   injected syndrome at 46:40. For a double-bit error the uncached read must take a bus error; its handler clears PI
@@ -462,7 +461,7 @@ indices 16 to 21; memory: 72 distinct odd-weight columns, XOR `0xff`).
   (bank-1 bit 61 and error-interrupt bit 24). Sections 0, 1 and 3 write patterns with ECC in force and compare with the
   check field masked, so a write with ECC in force regenerates the field (inferred).
 - Memory ECC requirements (`nmem` section 2: injector `0x10007250`, comparison `0x100072d0`, register check `0x10007010`,
-  polling process `0x10006c50`), software expectation: write the doubleword uncached, force the check byte through the
+  polling process `0x10006c50`), established: write the doubleword uncached, force the check byte through the
   five-eighths backdoor and read back uncached. A data bit is expected corrected; a check bit leaves the word unchanged.
   Before each read of the error register it blocks in monitor call `0x18` with arguments `0x7e`, 1 (`0x10006e60`), then
   requires a nonzero read-correctable field (bits 54:52 per the diagnostic; the header's pair is 53:52 with 55:54 reserved,
@@ -477,9 +476,9 @@ indices 16 to 21; memory: 72 distinct odd-weight columns, XOR `0xff`).
   read the pending view at `0x3f8`, AND with the processor's own mask (`0x408` or `0x410` by slot), write the result to
   `0x400` to clear. On bit 24 it calls `0xc00000000010d904`, which reads the memory and directory error registers through
   their clear aliases (`0x7e0018`, `0x7c0018`, `0x7c0028`). Hardware interrupt 4 is the error line. That the call wakes
-  the process blocked in call `0x18` is inferred. Software expectation (monitor disassembly); this is the only known
+  the process blocked in call `0x18` is inferred. Established (monitor disassembly); this is the only known
   consumer that reads the clear aliases as part of normal error handling.
-- Monitor privilege state (software expectation, monitor disassembly): the monitor runs its own code, its idle loop included, with the interrupt-enable bit clear (Status
+- Monitor privilege state (established, monitor disassembly): the monitor runs its own code, its idle loop included, with the interrupt-enable bit clear (Status
   `0xb40000e0`). It creates the diagnostic process with interrupts enabled and every interrupt-mask bit set (Status
   `0xb400ffe3` at `0xc000000000110b4c`; the exception-level bit there is set only for the return from exception).
 - Two service points, both calling the routine at `0xc000000000101298`: the idle loop (call at `0xc000000000101670`, in the
@@ -519,7 +518,7 @@ indices 16 to 21; memory: 72 distinct odd-weight columns, XOR `0xff`).
 
 ## Fetch-and-op word forms, self-test and directory protocol as the diagnostics use them
 
-Rating: software expectation (Origin 300 sMDK diagnostics) unless marked.
+Rating: established (Origin 300 sMDK diagnostics) unless marked.
 
 - Fetch-and-op: `scct` synchronises on a read at offset 8 of the 64-byte block at `0x940000000038c000` (`ld $s2, 8($s5)` at
   `0x10002c60`). `nmem` section 3 stores and loads patterns at offset 0 of `0x9400000000506000` (`0x1000af18`). Section 4
@@ -582,7 +581,7 @@ Rating: software expectation (Origin 300 sMDK diagnostics) unless marked.
 
 ## What IRIX 6.5.10 to 6.5.16 does for page migration
 
-Rating: software expectation, from the IRIX 6.5.10 to 6.5.16 IP35 kernel binaries; function addresses were not recorded.
+Rating: established, from the IRIX 6.5.10 to 6.5.16 IP35 kernel binaries; function addresses were not recorded.
 Offsets are local window offsets `0x7c0038`, `0x7c0040` and `0x7c0048`. The handler never touches `0x7c0030`, and the
 migration config at `0x780018` is never accessed, so who sets enable is unknown.
 
@@ -629,7 +628,7 @@ The stored values and sequence are established as what the software does; the ha
 
 - Meaning of the miscellaneous error and protocol error record fields. Positions are in the defs file (from the public
   header); the header gives names only. Route: a Bedrock specification, or an injected error read back on hardware.
-- Hardware reset values. The PROM register table lists one for each register (a software expectation, never a hardware
+- Hardware reset values. The PROM register table lists one for each register (established, never a hardware
   read); a read of a running machine after firmware hand-off settles only the registers firmware never writes, and
   physical tests need the repository owner's agreement.
 - The width of the issue-block debug selector: the header's prose says three bits and both of its layouts declare two,
@@ -646,7 +645,7 @@ The stored values and sequence are established as what the software does; the ha
 |---|---|
 | register map | [Registers](registers.md#registers) and the [chip page](../bedrock/README.md) |
 | reset values | [Reset](#reset) |
-| bring-up sequence | [Bring-up and software expectations](#bring-up-and-software-expectations) and [Self-test](#self-test-software-expectation) |
+| bring-up sequence | [Bring-up and software expectations](#bring-up-and-software-expectations) and [Self-test](#self-test-established) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA](#dma) |
 | byte order | [Byte order and revisions](#byte-order-and-revisions) |

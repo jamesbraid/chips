@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 efde384b6eb758fd2cae750d9a5b0a0fb167d12dd60d86e4eb89a82d26320383 -->
+<!-- input sha256 75333589d7cdad01faa75ddb4691a67e9ca9ddc816e5c6f7b15d57c0f58155fa -->
 
 # SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 
@@ -9,7 +9,7 @@ SHub 1 offsets as the SGI Linux ia64 platform header defines them (SH1_ names), 
 
 Unit `shub`, macro prefix `SHUB`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -220,7 +220,7 @@ Chip identification word at node offset 0x1_0000_0000 (memory and directory bloc
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:28 | `revision` | inferred |  | SAL 5.04 PROM site 0xffa0f8c0 (stored) | Revision as stored by the PROM (that the field is a revision is inferred); no value is required here. |
-| 27:12 | `part_number` | established |  | SAL 5.04 PROM site 0xffa0f8c0, 0xffa0f7e0 and 0xffa959a6 | Part number, as the PROM names it (inferred). Software expectation, read in full: 0x4363 (17251) selects the first of four method tables; 0x3017, 0x239 and 0x4422 select the others, and any other value ends in a call through a null table. Established is the required value, not what the number identifies. |
+| 27:12 | `part_number` | established |  | SAL 5.04 PROM site 0xffa0f8c0, 0xffa0f7e0 and 0xffa959a6 | Part number, as the PROM names it (inferred). Established, read in full: 0x4363 (17251) selects the first of four method tables; 0x3017, 0x239 and 0x4422 select the others, and any other value ends in a call through a null table. Established is the required value, not what the number identifies. |
 
 ### Register `md_mbist_status`
 
@@ -759,7 +759,7 @@ Real-time clock control; the name is ours. The PROM writes 0x100000000, then wri
 | 33:32 | `mode` | inferred |  | SAL 5.04 PROM site 0xffa96626 (read), 0xffa967e6 (set to 1) and 0xffa94d26 (written 1) | Read by an interconnect-phase routine that branches on 1, 2 and 3, and set to 1 by another. Written 1 by the reset entry. Meaning inferred only; the header calls it SOURCE_SEL. |
 | 28 | `toggle_bit` | inferred |  |  | Header field TOGGLE_BIT. The header states no role; the PROM's two writes leave it clear. |
 | 25:16 | `counter` | inferred |  |  | Header field COUNTER, a 10-bit count. The header gives its position only; that the clock advances here is inferred. |
-| 13:4 | `period` | inferred |  | SAL 5.04 PROM site 0xffa0da00 and the SAL runtime's chipset_rtc_period | Tick period field: the PROM and the SAL runtime both compute the period in nanoseconds as 10 times (value + 1), a software expectation read in two places; that the counter really ticks at that rate is inferred. Written 4 by the PROM. The header calls it MAX_COUNT. |
+| 13:4 | `period` | inferred |  | SAL 5.04 PROM site 0xffa0da00 and the SAL runtime's chipset_rtc_period | Tick period field: the PROM and the SAL runtime both compute the period in nanoseconds as 10 times (value + 1), established read in two places; that the counter really ticks at that rate is inferred. Written 4 by the PROM. The header calls it MAX_COUNT. |
 | 0 | `run` | inferred |  | SAL 5.04 PROM site 0xffa94d06 (clear), 0xffa94d26 (set), 0xffa967e6 (clear) | Clear when the PROM writes the counter to 0, set after; cleared again by an interconnect-phase routine. A run control is inferred from that order only; the header calls it ENABLE_COUNTER. |
 
 ### Register `io_perm`

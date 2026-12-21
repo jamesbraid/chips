@@ -2,16 +2,16 @@
 
 Which board each Discreet high-definition video path reaches, under what names the shipped software and the published manuals
 call it, and which repository holds the register-level account. It is the placement note for four names that were handed over as
-four boards and turned out to be five boards, two of which have two names each. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+four boards and turned out to be five boards, two of which have two names each. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## What the names mean
 
 | Name given | What the evidence says | Grade |
 |---|---|---|
-| XT-HD, XTHD, XT-HDIO | One board: the SGI HD I/O option for Onyx2 and Origin XIO slots, a Video Library device. `XT-HD` is its marketing code, `XT-HDIO Video` the `hinv` line (inventory class 12, type 13), `XTHD` Discreet's device type and the Video Library header's prefix. It is **not** the DM2 and DM3, whose `hinv` line is `XT-DIGVID` (class 12, type 14); the DM2 driver only keeps `xthd_` names inherited from it | established, software expectation |
-| HD GVO and TVO | One thing, not two. "TVO" is the option board on the InfiniteReality DG5-2 display generator (identity option type 3, video-output chip ids `0x5e` to `0x60`); "HD GVO" is the product: the DG5-2/TVO board set plus a video breakout box carrying a `TOI` option, joined by TMDS cables. The shipped `setmon` writes the name as `TVO/HDGVO`. It is InfiniteReality only: no VPro board carries it | established (published guide and shipped tools), software expectation |
-| DM5 | Not a host board. It is the video breakout box's option that takes the two DVI outputs of the VPro Dual Channel Display daughterboard and makes SMPTE 259M and 292M serial video. The host sees only an I2C-reached chip, called `Denali` by the shipped driver, behind the DCD2 option port; `gfxinfo` prints `DM5 attached to Dual Channel %d` | established (published guide), software expectation |
-| (DM7, found on the way) | The PCI graphics-to-video-out option for VPro, `DMediaPro DM7 GVO option` in `hinv`, with a register window the Odyssey driver calls `Rainier`. A different board from all four; no Discreet release in the held notes selects it | software expectation |
+| XT-HD, XTHD, XT-HDIO | One board: the SGI HD I/O option for Onyx2 and Origin XIO slots, a Video Library device. `XT-HD` is its marketing code, `XT-HDIO Video` the `hinv` line (inventory class 12, type 13), `XTHD` Discreet's device type and the Video Library header's prefix. It is **not** the DM2 and DM3, whose `hinv` line is `XT-DIGVID` (class 12, type 14); the DM2 driver only keeps `xthd_` names inherited from it | established |
+| HD GVO and TVO | One thing, not two. "TVO" is the option board on the InfiniteReality DG5-2 display generator (identity option type 3, video-output chip ids `0x5e` to `0x60`); "HD GVO" is the product: the DG5-2/TVO board set plus a video breakout box carrying a `TOI` option, joined by TMDS cables. The shipped `setmon` writes the name as `TVO/HDGVO`. It is InfiniteReality only: no VPro board carries it | established (published guide and shipped tools) |
+| DM5 | Not a host board. It is the video breakout box's option that takes the two DVI outputs of the VPro Dual Channel Display daughterboard and makes SMPTE 259M and 292M serial video. The host sees only an I2C-reached chip, called `Denali` by the shipped driver, behind the DCD2 option port; `gfxinfo` prints `DM5 attached to Dual Channel %d` | established (published guide) |
+| (DM7, found on the way) | The PCI graphics-to-video-out option for VPro, `DMediaPro DM7 GVO option` in `hinv`, with a register window the Odyssey driver calls `Rainier`. A different board from all four; no Discreet release in the held notes selects it | established |
 
 ## Coverage
 

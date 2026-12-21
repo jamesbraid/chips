@@ -9,7 +9,7 @@ The Indigo's time-of-day chip, reached through the first peripheral controller a
 
 Unit `dp8573a`, macro prefix `DP8573A`.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Address spaces
 

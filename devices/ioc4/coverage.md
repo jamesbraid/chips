@@ -2,7 +2,7 @@
 
 What the shipped software and the public drivers settle about the IOC4, and what stays open. Register tables and the
 per-routine readings are on [the chip page](README.md); this page grades the coverage questions that were
-open. Labels follow [AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
+open. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md).
 
 Sources: IRIX 6.5.30 IP35 objects `ioc4.o`, `sio_ioc4.o` (a member of `sduart.a`) and `ide.o`, read in full where a
 routine is cited. A shipped development header of the IRIX 6.5.30 media (`usr/include/sys/PCI`) was read for the role of
@@ -30,7 +30,7 @@ Test that would settle it: on a revision below 79 and one at or above, read `0x2
 ### The ATA DMA block `0x140 + 4n` (roles now a software expectation from a public driver; a header and the code agree)
 
 The chip page graded these roles inferred from what the IRIX routines write. The Linux IDE driver names every word, and the
-IRIX accesses match it word for word. Roles, all **software expectation** (public driver file, with the IRIX access pattern in
+IRIX accesses match it word for word. Roles, all **established** (public driver file, with the IRIX access pattern in
 `xide_pktDMA_start` `0x2d30` and `xide_pktDMA_complete` `0x30ac` as independent agreement):
 
 | index | offset | role | what IRIX does |
@@ -49,20 +49,20 @@ writes ones there to show the previous data DMA is finished, because register re
 flag area, and the IRIX code that clears 128 bytes before arming is the same pattern. What IRIX does after the transfer
 with that area is read in the interrupt service (below).
 
-**IRIX waits on the end-of-transfer area: software expectation** (`xide_intr`, `IP35boot/ide.o` 0x18b0, the loop at 0x19b0 to 0x1ab4,
+**IRIX waits on the end-of-transfer area: established** (`xide_intr`, `IP35boot/ide.o` 0x18b0, the loop at 0x19b0 to 0x1ab4,
 read in full). For a controller whose PCI device id (record +0x11c) is `0x100a`, vendor (+0x11e) `0x10a9` and whose
 halfword at +0x120 is at least `0x2d` (45; the halfword's source was not traced, inferred to be the revision), `xide_intr`
 scans the 128 bytes for a byte that is greater than zero as a signed value. If none is found it calls `delay(3)` and
 rescans, up to 30 passes, printing a debug line on failure; after the scan it clears the 128 bytes again with `bzero`. This
 matches the Linux driver's wait for the engine to write ones there. The unit of the `delay` argument was not read.
 
-**List layout: software expectation** (`xide_maplist` 0x5e3c, `xide_getmap` 0x4fc4, same object). For this controller each entry is
+**List layout: established** (`xide_maplist` 0x5e3c, `xide_getmap` 0x4fc4, same object). For this controller each entry is
 16 bytes: a 64-bit bus address, then a 64-bit word whose low bits are the byte count, both stored with 64-bit stores in the
 CPU's big-endian order, so no software byte swap. The builder walks the address list and appends one entry per element; for a
 request whose word at +0xa8 (before the elements) or +0xa4 (after them) is positive it adds an extra entry whose address is
 the controller record's word at +0x160 and whose count is that request word (`xide_getmap` 0x568c and 0x56e4).
 
-**What the two request words hold: software expectation** (`xide_fix_mode_cmd_xmt`, `IP35boot/ide.o` 0x7510, read from the arithmetic at 0x7950 to
+**What the two request words hold: established** (`xide_fix_mode_cmd_xmt`, `IP35boot/ide.o` 0x7510, read from the arithmetic at 0x7950 to
 0x7a3c and 0x7cb0 to 0x7cc4; the shipped debug text says the path serves a CDROM or DVDROM). On the arm that prints "READ/WRITE 10 cmd received" (the
 opcode test that selects it was not read), when the device block is larger than the sector the host counts in (block size at +0x50, sector size
 at +0x5c of one record, block over sector `fp`), the routine rewrites the command's logical block address and count into device blocks: the new address is the
@@ -78,7 +78,7 @@ reconciled here. Route: follow the entry stores in `xide_getmap` from 0x5350 to 
 last entry (`xide_getmap` 0x54ac to 0x54c8), which is the Linux end-of-list bit. The count word carries no other flag in this
 code.
 
-### DMA control register `0x15c`, bits (software expectation, public driver and code agree)
+### DMA control register `0x15c`, bits (established, public driver and code agree)
 
 | bit | role | IRIX access |
 |---:|---|---|
@@ -90,10 +90,10 @@ code.
 
 The IRIX bit meanings follow from the tests the code makes, read in full; the names come from the Linux driver and the
 header, which agree with each other. Per-bit grade, from the IP35 `ide.o` (sha256
-`1e61f46697355749673539c0b4a90a3112f7f87d95c5b47d99e45e0ab74baa8c`), `xide_pktDMA_start` disassembled in full on the branch for this part: bit 1 (stop) is software expectation:
+`1e61f46697355749673539c0b4a90a3112f7f87d95c5b47d99e45e0ab74baa8c`), `xide_pktDMA_start` disassembled in full on the branch for this part: bit 1 (stop) is established:
 the routine stores the value 2 through the index 7 accessor at two places on that branch (when bit 3 reads set, and when bit 4 reads set), each followed by index 7
 reads that poll bit 1 clear at most 100 times; `xide_pktDMA_complete` stores 2 and reads index 7 (that routine was not disassembled again). Bit 0 (start) is
-software expectation: the branch ends with a single store to index 7 of the value 1 ORed with 4 or 0, the 4 chosen when bit 0 of the halfword at offset 18 of the record at request +144 is set. The names are
+established: the branch ends with a single store to index 7 of the value 1 ORed with 4 or 0, the 4 chosen when bit 0 of the halfword at offset 18 of the record at request +144 is set. The names are
 inferred from the public driver (`generated/c/ioc4_extra.h` carries them). The direction convention (what IRIX's flag means for a read or a write) rests on
 the Linux driver's comments and was not independently derived from the IRIX request structure: **inferred**.
 
@@ -101,10 +101,10 @@ the Linux driver's comments and was not independently derived from the IRIX requ
 
 - Other-interrupt bits: 0 ATA interrupt pass-through, 1 ATA DMA error, 2 to 5 serial port 0 to 3 DMA error, 6 keyboard and
   mouse, 23 real-time output pulse, 24 to 31 generic pins (Linux's field widths give the layout; IRIX's `ioc4_eiattach`
-  writes the real-time and generic-pin bits and `xide_intr_clear` tests bits 1:0): **software expectation** for the bits IRIX
-  tests, **software expectation as a driver's statement** for the rest.
+  writes the real-time and generic-pin bits and `xide_intr_clear` tests bits 1:0): **established** for the bits IRIX
+  tests, **established as a driver's statement** for the rest.
 - Error address low word, bits 4:1 name the requester: serial ports 0 to 3 are values 0 to 7 (even is the transmit side,
-  odd the receive side), the ATA controller is 8. **Software expectation as a driver's statement.** IRIX's serial error handler
+  odd the receive side), the ATA controller is 8. **Established as a driver's statement.** IRIX's serial error handler
   reads the port from bits 4:2 and RX or TX from bit 1 (chip page), the same split as the driver's four-bit field.
   **A disagreement the chip page did not have:** `xide_intr_clear` (`ide.o` `0x1634`) tests the masked word
   `(low & 0x1e) == 8` for its "ATA Error" line. Linux's table gives ATA as 8 in the four-bit field, which masks to `0x10`,
@@ -113,9 +113,9 @@ the Linux driver's comments and was not independently derived from the IRIX requ
   word.
 - Serial control `0x20`: Linux's fields are bits 3:0 byte-bus strobe width, bits 6:4 current PCI requester, bit 7 no
   serial request pending, bit 8 no ATA request pending, bit 9 the ATA request won. IRIX's attach stores `0xf` (the widest
-  strobe, **inferred** from the field's width) and `hardware_init` polls bit 7. **Software expectation** for the polled bit.
+  strobe, **inferred** from the field's width) and `hardware_init` polls bit 7. **Established** for the polled bit.
 
-### Serial transceiver select (software expectation)
+### Serial transceiver select (established)
 
 `ioc4_set_proto` (`sio_ioc4.o` `0x33c4`, read in full) writes 0 or 1 to a general-purpose pin register whose index is a
 byte kept in the port's record. The Linux serial driver writes 0 for RS-232 and 1 for RS-422 to pins 4, 5, 6 and 7 for
@@ -124,7 +124,7 @@ IRIX per-port byte is the byte at +0x24 of the port's configuration record (`ioc
 port +0x68, shifted left 2 and added to the register base plus 0x40). The records are the four 0x28-byte elements at the start of the
 `.data` of `sio_ioc4.o` (the attach routine stores the address of `.data` in the first port's +0x68 at 0xe20 and the object compares record pointers with
 `.data`, `.data`+0x28 and `.data`+0x50). Extracted from the object's `.data` bytes (IP35 6.5.30): the pin byte is **4, 5, 6 and 7** for
-elements 0 to 3 (software expectation as data; that element n belongs to port n is inferred from the stride), the same pins the Linux driver uses.
+elements 0 to 3 (established as data; that element n belongs to port n is inferred from the stride), the same pins the Linux driver uses.
 
 ### The byte bus, the 8-bit window (public driver only)
 

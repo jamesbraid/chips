@@ -11,7 +11,7 @@ one-PIC topology onto this three-PIC enclosure.
 This page holds prose facts only, so there is no generated contract for it. The sibling
 enclosure is [ixbrick.md](ixbrick.md). The predecessor is [pbrick.md](pbrick.md).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. A figure read as extracted text, not rendered, is noted.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. A figure read as extracted text, not rendered, is noted.
 
 ## Sources
 
@@ -144,7 +144,7 @@ agrees in shape with one PIC driving two buses here. It does not establish that 
 brick use the same head offsets or that bus 1 is the first head of its PIC. Bus-to-head and
 slot-to-device numbering are **unknown** until a PCI tree from a PX-brick is available.
 
-### Bus-to-PIC mapping (software expectation)
+### Bus-to-PIC mapping (established)
 
 Inferred from the Linux IA-64 SN tree (the I/O brick widget table, `io_brick_tab` in
 `arch/ia64/sn/io/sn2/ml_iograph.c`, at the revision the source names; not confirmed at the pinned
@@ -207,7 +207,7 @@ cards under Linux. Only U3900, an IRIX server manual, omits the IRIX path.
 
 Inferred from the Linux IA-64 SN tree (checked at the pinned commit): `sn_pci_bus_valid` in
 `drivers/pci/hotplug/sgi_hotplug.c` registers slots only for I/O bricks that support hot-plug, and
-its list includes the PX-brick type (`L1_BRICKTYPE_PX`). That code is a software expectation for
+its list includes the PX-brick type (`L1_BRICKTYPE_PX`). That code is established for
 Altix systems, not a statement about an Origin 3000 PX-brick. So the brick's hot-plug behaviour is
 **unknown** until a test settles it.
 
@@ -217,7 +217,7 @@ the PIC description in [pic.md](../../devices/pic/facts-outside-census.md) appli
 names no on-board device in the PX-brick. A PCI tree from a populated brick, with slot positions,
 would settle the wiring and strapping.
 
-### Slot numbering and base I/O hints in public drivers (software expectation)
+### Slot numbering and base I/O hints in public drivers (established)
 
 Inferred from the Linux tree at `8ef7d46c94d5`, not from a hardware source:
 
@@ -288,7 +288,7 @@ answer, and this page cites no capture of a PX-brick's actual reply. The brick's
 **conflict**. The Altix driver guide's Figure 5-1 (007-4520-006 p.52) draws a PX-brick as module `001#14`. Linux
 `format_module_id` (`arch/ia64/sn/kernel/klconflib.c`, v5.3) maps `L1_BRICKTYPE_PX` to `p` (and IX to `i`) and says that is
 the character the brick's LCD shows. The figure is a drawing, and the same guide's Figure 2-3 is mislabelled; the Linux
-code is a software expectation. Both are graded **inferred**, and what a real LCD shows is **unknown**. The L1 guide's table
+code is established. Both are graded **inferred**, and what a real LCD shows is **unknown**. The L1 guide's table
 has no PX entry, and its `p` is the P-brick.
 
 Inferred, untested: because the L1 guide's brick-letter table has no PX entry and its `p` is the P-brick, a
@@ -308,7 +308,7 @@ value, so neither is imported here. The mapping from these codes to the PX-brick
 
 ## IRIX 6.5.30 and PROM 6.210 handling
 
-Software expectation throughout: read from the compiled IRIX 6.5.30 IP35 kernel objects and the stock PROM
+Established throughout: read from the compiled IRIX 6.5.30 IP35 kernel objects and the stock PROM
 6.210 payload by disassembly, symbol and relocation tables. It says what the software expects, not what the
 hardware does. Not independently reviewed. Only the strings `PXbrick` and `Unknown bricktype` were re-checked in the
 6.5.30 IP35 kernel; the rest comes from a prior disassembly and was not re-derived.

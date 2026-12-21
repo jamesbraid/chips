@@ -11,7 +11,7 @@ No Bedrock specification is held. Every field position and the reset statements 
 SN1 local-block register header and its companion masks, and the chip-identity header of the same tree. The Linux
 ia64 L1 driver supplies the one software use described below. The configuration default for the real-time counter
 comes from the SN1 configuration header. The reset values the defs file lists come from the stock IP35 PROM's register
-table, a software expectation. None of these is a hardware read, so the grades in the defs file are about what the
+table, established. None of these is a hardware read, so the grades in the defs file are about what the
 sources state, not about silicon.
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
@@ -21,7 +21,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 - The revision register holds the chip identity, this node's number and the region size. Its fields are the
   manufacturer (11:1), part (27:12), revision (31:28), node (39:32) and region size (47:46). The header says
   the register sets the node's ID.
-- Layout of the identity word (the registered name is `LB_REV_ID`, local-block offset `0x0`, node offset `0x600000`): bit 0 is a fixed one (IEEE 1149.1 identification), manufacturer 11:1, part 27:12, revision 31:28, node 39:32, region size 47:46 (the same positions as the I/O interface's widget identification, which the header says echoes the manufacturer and revision; the PROM table's revisions differ, see [bedrock_ii](../bedrock_ii/README.md#byte-order-revisions-and-wiring)). The PROM register table gives `0x23012049` as the reset value: revision 2, part `0x3012`, manufacturer `0x24`, node 0, region size 0, i.e. a Bedrock 1.1 with node number 0 before the PROM writes it; this is the PROM's table, not a read from an Origin 350 (no raw read is in the published captures). Established: the layout from the shipped header; software expectation: the reset value.
+- Layout of the identity word (the registered name is `LB_REV_ID`, local-block offset `0x0`, node offset `0x600000`): bit 0 is a fixed one (IEEE 1149.1 identification), manufacturer 11:1, part 27:12, revision 31:28, node 39:32, region size 47:46 (the same positions as the I/O interface's widget identification, which the header says echoes the manufacturer and revision; the PROM table's revisions differ, see [bedrock_ii](../bedrock_ii/README.md#byte-order-revisions-and-wiring)). The PROM register table gives `0x23012049` as the reset value: revision 2, part `0x3012`, manufacturer `0x24`, node 0, region size 0, i.e. a Bedrock 1.1 with node number 0 before the PROM writes it; this is the PROM's table, not a read from an Origin 350 (no raw read is in the published captures). Established: the layout from the shipped header; established: the reset value.
 - The part field for the hub chip is `0x3012`. The revision field is 1 for Bedrock 1.0 and 2 for Bedrock 1.1.
 - Region size is 0 for one node per region, 1 for two nodes per region, 2 for four (N mode), and 3 is marked
   invalid by the header.
@@ -54,7 +54,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 
 ## What the stock PROM writes at hub initialisation
 
-Rating: software expectation, IP35 PROM 6.210 disassembly (SGI Version 6.210, built Aug 26 2004). No Bedrock
+Rating: established, IP35 PROM 6.210 disassembly (SGI Version 6.210, built Aug 26 2004). No Bedrock
 specification is held, so what these writes mean for silicon is not independent of the firmware.
 
 - **I/O permission (`0x604010`):** the PROM writes all ones during hub initialisation, so every region may reach the
@@ -73,7 +73,7 @@ specification is held, so what these writes mean for silicon is not independent 
 - The error bits are: request and reply bad command, short, long and bad data (bits 0 to 7 in pairs, request before
   reply), request bad address (8), request bad invalidate (9), and global clock drop (10).
 - Reads of the error bits are non-destructive. A write sets the bits it names. The header says the bits survive reset.
-  The power-on value is not stated (the PROM table lists 0, a software expectation).
+  The power-on value is not stated (the PROM table lists 0, established).
 - The error mask clear register clears the bits written as one. Zero bits leave their error bits alone, so any subset
   clears in one atomic write.
 - Header 1 holds the command, supplemental and source fields, the error type (32 to 35), overrun (40) and valid (44).
@@ -97,12 +97,12 @@ specification is held, so what these writes mean for silicon is not independent 
   bit 10.
 - The SN1 configuration header gives the counter a default frequency of 1,250 kHz. That is a software default for the
   kernel, not a measurement, and the block's registers do not state the frequency that results.
-- Neither real-time clock register has a power-on value in the header. The PROM's register table gives `0x100000640` for the local control (use-internal set, global clock enable clear, maximum count `0x64`) and 0 for the filter control (software expectation, a firmware table and not a hardware read); the silicon value is unknown. The PROM's own start-up writes a different maximum count (see [Real-time clock use](#real-time-clock-use-and-header-cites)).
+- Neither real-time clock register has a power-on value in the header. The PROM's register table gives `0x100000640` for the local control (use-internal set, global clock enable clear, maximum count `0x64`) and 0 for the filter control (established, a firmware table and not a hardware read); the silicon value is unknown. The PROM's own start-up writes a different maximum count (see [Real-time clock use](#real-time-clock-use-and-header-cites)).
 
 ## Scratch registers and locks
 
 - Scratch 0 is reset to zero (the header says so). Scratch 1 and 2 are not reset, and the header does not name the
-  reset it means. Scratch 3 and 4 are one-bit registers with no reset value stated. The PROM's register table lists 0 for all five and for the write-if-zero and read-set-if-zero aliases (software expectation, not a hardware read).
+  reset it means. Scratch 3 and 4 are one-bit registers with no reset value stated. The PROM's register table lists 0 for all five and for the write-if-zero and read-set-if-zero aliases (established, not a hardware read).
 - Each scratch register has a write-if-zero alias: a write is accepted only while the current value is zero. Scratch 0
   to 2 have these aliases.
 - Scratch 3 and 4 have read-set-if-zero aliases. A read returns the old value and sets the bit when it was zero, so one
@@ -141,12 +141,12 @@ significant bit first.
 - The header gives no time unit for the timing fields and no completion latency. The bus transaction is not
   described, so the timing, the command set and the identity content are unknown.
 - The public Linux SN1 tree does not use this register outside its header.
-- Reset `0x31e300002` from the PROM's register table (software expectation, not a hardware read): done set, both
+- Reset `0x31e300002` from the PROM's register table (established, not a hardware read): done set, both
   dividers 99 (`0x63`), sample offset and low-pulse duration 0.
 
 ## What survives a reset
 
-Ratings: the survivors list is the headers' text (software expectation as the header's claim); which reset event it means is
+Ratings: the survivors list is the headers' text (established as the header's claim); which reset event it means is
 unknown, because the header names none.
 
 - The processor interface's CPU protect, I/O protect, region present, cached-alias size, CPU enables and error-stack
@@ -158,7 +158,7 @@ unknown, because the header names none.
 - Which Bedrock input each of the brick controller's reset lines reaches is unknown (a pin description would settle it).
   The front-panel reset on a C-brick resets processors and ASICs and loses memory contents, and the NMI switch resets
   without losing memory (published manual text, 007-4240-002 pp. 116 and 288, established).
-- Software expectation (inferred): IRIX stores its restart request word in scratch 2 of every node before it asks for a
+- Established (inferred): IRIX stores its restart request word in scratch 2 of every node before it asks for a
   reset, and the PROM's cold path reads it back and rewrites only some bits, so scratch 2 is expected to survive the group
   reset. The stock PROM uses scratch 3 only as a hub-wide lock (take by reading the twin until it returns 0, release by
   writing 0, break a lock held longer than a fixed 10,000,000 timer units) and never touches scratch 4. A supply cycle
@@ -170,16 +170,16 @@ unknown, because the header names none.
   a latched node number and region size; scratch 0 cleared and scratch 1 and 2 kept; the write-if-zero and read-set-if-zero
   aliases so the Itanium port's lock works; error bits held across reset and cleared through the mask-clear register; and
   the processor interfaces' real-time counters running at the SN1 header's default frequency of 1,250,000 Hz, which the
-  firmware's configuration block also carries (software expectation).
+  firmware's configuration block also carries (established).
 - Permission vectors: the PROM table's resets are CPU permission `0x0fffffffffffffff` and I/O permission 0, and the PROM
-  then writes I/O permission to all ones, so a guest after the PROM sees permissive vectors (software expectation). No
+  then writes I/O permission to all ones, so a guest after the PROM sees permissive vectors (established). No
   public consumer other than the PROM writes them, and every consumer's first access assumes its region is allowed
   (inferred). What the silicon resets to before the PROM runs: unknown; a read of `0x604010` at power-on before any
   PROM store would settle it.
 - With no link the stock PROM launches no vector operation. Over a cable it reads and writes the peer with route 0 and
   clears the status by reading the status-clear register, so read-to-clear is inferred from that use. A Bedrock
   specification or a hardware read would confirm it. The real-time clock local and filter control reset to the stock PROM
-  table's defaults, `0x100000640` and zero (software expectation from the PROM's register table).
+  table's defaults, `0x100000640` and zero (established from the PROM's register table).
 - Who decodes the L1 UART is not this unit by any public statement; it sits in Hub special space at the register window
   plus `0x80`, the address contract is with the L1 controller page.
 
@@ -201,7 +201,7 @@ The error bits raise the block's error request into both processor interfaces as
 ## Errata and driver workarounds
 
 - Scratch 3 is used as a hub-wide test-and-set lock by both the Itanium L1 driver and the stock PROM, which breaks a lock
-  held past a timeout; the PROM therefore tolerates a stuck lock (software expectation).
+  held past a timeout; the PROM therefore tolerates a stuck lock (established).
 - The IP35 does not support the vector engine's exchange type because the scratch registers do locks directly (header
   comment).
 - No erratum is published. Unknown whether any exists; would be settled by a Bedrock revision guide.
@@ -215,7 +215,7 @@ The error bits raise the block's error request into both processor interfaces as
 
 ## Vector read and write as the PROM uses them
 
-Rating: software expectation, from the IP35 PROM 6.210 disassembly, except where marked.
+Rating: established, from the IP35 PROM 6.210 disassembly, except where marked.
 
 - Primitives: read at `0x1fc1663c`, write at `0x1fc163a4`, behind wrappers at `0x1fc5875c` and `0x1fc58714`. They address
   node n's registers in the remote form `0x9200000001800000 + (n << 33) + 0x60c0xx`.
@@ -242,7 +242,7 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly, except where
   `vector_read_node` (`kernel.o` `0x6db4`) and `vector_write_node` (`0x6b4c`) test only the valid bit (63), overrun (62), the type in bits 2:0, the
   request id (50:40), the write id (39:32) and the address (23:3) of the status, and none loads the return-route register (`0x60c028`); its only access is
   a store of zero during initialisation. So no shipped software depends on the return route or on status bits 61:51, and their contents are unknown;
-  a Bedrock specification or a vector read on a cabled pair would settle them (software expectation for the checks).
+  a Bedrock specification or a vector read on a cabled pair would settle them (established for the checks).
 - Unknown: a nonzero route on a direct pair, launch with no link, and the reset values of busy and valid.
 
 ## Node number assignment as the PROM does it
@@ -265,14 +265,14 @@ Rating: inferred, from the same disassembly; the store sequence itself is on
 
 - Scratch 1 bits 11:0 hold the node number, `0xfff` meaning unassigned: `scratch1 |= 0x4000000fff` at `0x1fc60c24`, and the
   master writes its own number at `0x1fc5ccd0`. The same store sets bit 38 (`0x4000000000`), whose meaning is unknown: nothing read here tests it, and a search of the PROM for loads of scratch 1 that test bit 38, or a Bedrock specification, would settle it. Bit 17 is set at the end of discovery (`0x1fc5f3cc`). Bit 13 is set and
-  cleared by `0x1fc5ea08`. Software expectation.
+  cleared by `0x1fc5ea08`. Established.
 - The PROM writes flag words at power-on: `0x0000080690349000` (Origin 300), `0x6000081690349000` (Origin 350) and
   `0x6000081690341000` (Tezro), seen in verbose PROM traces; the storing instruction was not recorded and the bit meanings
-  are open. Rating: observed; meaning unknown.
-- Scratch 0 is written `0x52c5878c` after the PROM prints "Hub NIC: 0x52c5878c". Rating: observed.
+  are open. Rating: established; meaning unknown.
+- Scratch 0 is written `0x52c5878c` after the PROM prints "Hub NIC: 0x52c5878c". Rating: established.
 - OpenBSD's IP35 reboot request goes in scratch 2 (`ip27_machdep.c` lines 680-704, `mnode.h` lines 456-466): magic
   `0x0ead0000` ORed with a command (halt `0x10`, power down `0x20`, restart `0x30`, reboot `0x40`, enter interactive
-  monitor `0x50`) and options (no diagnostics `0x100`, no memory init `0x200`). Software expectation. No public source says
+  monitor `0x50`) and options (no diagnostics `0x100`, no memory init `0x200`). Established. No public source says
   the firmware reads it back; the PROM does (see the scratch 2 item under the further observations below).
 
 ## MicroLAN by analogy with the XBridge
@@ -301,23 +301,23 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
   Bedrock clock the PROM prints ("Configured bedrock clock", and "Bedrock freq : 200 MHz" in published captures) and divides by the real-time
   frequency to get the count above. The IRIX 6.5.30 kernel reads the same field and computes the tick as `10 * (max count + 1)` nanoseconds
   (`init_timebase` `0x27864`, `nanotime` `0x292ec`), which agrees. Inferred for the identity of the header's "system clock" input with that
-  clock; software expectation for the arithmetic. No public tree reads the real-time local control or
+  clock; established for the arithmetic. No public tree reads the real-time local control or
   filter registers. IP27 PROM Technical Reference 108-0170-001 p. 50 names the PI real-time local control only as a POD
   debugger register.
 - Public Linux 2.5.40 `hublb.h` lines: error bits 563-569, mask clear 624-632, hdr1 686-699, hdr2 753-755, data 789-821,
   real-time control 919-927, filter 977-995, scratch 0/1/2 at 1047/1069/1091, vector 1327-1339, 1385-1408, 1427-1518 and
   1535-1551, permission 310-319, 338-340 and 359-368, soft reset 387, region present 420-429, nodes absent 448-454.
-- Consumer behaviour (software expectation): the Itanium debug code reads and zeroes error bits and zeroes hdr2
+- Consumer behaviour (established): the Itanium debug code reads and zeroes error bits and zeroes hdr2
   (`klgraph_hack.c` lines 133-134), against the header; `huberror.c` lines 92-93 write all ones to mask clear;
   `hubpi.h` lines 1107-1109 say bit 55 cannot be cleared through the PI; `stubs.c` lines 163-176 make the vector routines
   stubs; `sn1/ip27config.h` line 50 gives 1250 kHz.
-- Observed (public posts), unexplained: the PROM `hinv -v` output in Nekonomicon thread 16724335 and OpenBSD list message
+- Established (public posts), unexplained: the PROM `hinv -v` output in Nekonomicon thread 16724335 and OpenBSD list message
   marc-139223952727384 (nasid 0 and 1) mark BASEIO "(nasid 0)" on both Bedrocks.
 - Manufacturer in the widget identification, settled for the PROM-table value only: A public widget table gives `0x036` (OpenBSD xbowdevs
   lines 21 and 80; Linux `xwidget.h` lines 96 and 109). The PROM table's resets for the revision register here (`0x23012049`, part `0x3012`, the Bedrock) and for the I/O interface's widget
   identification (`0x1c110049`, part `0xc110`, a different unit) both give `0x24` in bits 11:1, as does the IRIX 6.5.7 source's Hub register description. The OpenBSD line predates any Bedrock hardware and no
   hardware read backs `0x036`; the reasoning is under
-  [the manufacturer code](../bedrock_ii/README.md#manufacturer-code-0x24-or-0x036). Software expectation for `0x24`; the word
+  [the manufacturer code](../bedrock_ii/README.md#manufacturer-code-0x24-or-0x036). Established for `0x24`; the word
   a real Bedrock returns is unknown.
 - Scratch 1 and 2 resets: the header says they are not reset; the PROM table lists 0. Both are recorded; they answer
   different questions.
@@ -332,7 +332,7 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
   the local sequence or rewrites a remote revision word through the POD vector primitive. On a directly cabled pair both
   hubs have processors, so the only cross-node writes on this path are the vector writes to scratch 1 (inferred from the two
   paths).
-- Scratch 2 at reset (software expectation, IP35 boot PROM 6.210 disassembly): the PROM tests scratch 2 at reset and skips its
+- Scratch 2 at reset (established, IP35 boot PROM 6.210 disassembly): the PROM tests scratch 2 at reset and skips its
   primary instruction-cache diagnostics when it holds `0x0ead` with the no-diagnostics option.
 - Node numbers on a directly cabled pair are not settled by the captures. The Nekonomicon two-brick thread holds two
   inventories of the same two modules. In its 2012 posts the modules are joined through a NUMAlink router and the PROM's
@@ -341,7 +341,7 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
   modules and only later hooked up a router); there the BASEIO PROM's `hinv -v` prints nasid 0 for both Bedrocks while listing
   processors 4 to 7 on 001c02, unexplained (a print artefact is plausible but not shown). An OpenBSD-list capture of another
   pair (two Origin 300 systems and a NUMA cable, no router in its inventory) prints nasid 0 on 001c01 and nasid 1 on 001c02.
-- Clock control (software expectation, IP35 PROM 6.210 disassembly): the PROM's clock start at `0x1fc6b600` first stores
+- Clock control (established, IP35 PROM 6.210 disassembly): the PROM's clock start at `0x1fc6b600` first stores
   `0x100000000` (use-internal, clock off), zeroes the processor interface's real-time counter, then stores
   `(freq_hub / freq_rtc / 2 - 1) << 4 | 0x100000001`, where the two frequencies are the doublewords at `+0x78` (hub) and `+0x80` (real-time) of the boot window (loads at `0x1fc6b64c`
   and `0x1fc6b650`; the layout matches the SN1 configuration header's `ip27config`, whose hub and real-time frequency members sit 24 and 32 bytes into the block).

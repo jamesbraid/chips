@@ -16,7 +16,7 @@ ports, MSR and MTRR instructions, and Cobalt bank registers at `0xc6000048` and 
 ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md)). Before any of that the self-test module runs from flash: it needs RAM that answers write and read-back at
 `bank * 128 MiB + 64 MiB` in 16 MiB steps for the banks that exist, a timer pair at `0xc6000008`/`0xc6000010`, CMOS at ports `0x70`-`0x73`,
 COM1, the display ID `0x666` at `0xd0000014`, and Lithium identification `0x100210a9` at `0xfc000000` and `0xfd000000`
-([../firmware/visws/firmware.md](../firmware/visws/firmware.md#the-self-test-module)). The flash is 512 KiB mapped at `0xfff80000` (software expectation: the HAL maps and programs it), accessed as a 16-bit
+([../firmware/visws/firmware.md](../firmware/visws/firmware.md#the-self-test-module)). The flash is 512 KiB mapped at `0xfff80000` (established: the HAL maps and programs it), accessed as a 16-bit
 AMD-command-set flash with the usual two-cycle unlock; the ARC environment lives in its top 8 KiB sector, which the
 operating system rewrites, so the device needs a persistent, erasable model. The firmware would additionally need the
 chips the HAL expects (PIIX4, NS87307, CMOS RTC, 8259 pair, floppy, IDE and SCSI), a keyboard (a USB or PS/2

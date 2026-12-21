@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "c17ccc7ccc6cf1ef47a7bd99c82d7b3e9888790808ced4ad3360f2be770c8e38",
+ "input_sha256": "9aa4c5162c0075084dc11975c90f789f1dde328407f69a8884cf9cb451091dbf",
  "schema": "defs-flat/1",
  "source": "devices/r10000_identity/registers.toml",
  "profile": "public",
@@ -57,7 +57,7 @@
    "name": "IMP_R12000",
    "value": 14,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "Linux 6.6 MIPS processor identity definitions"
   },
   {
@@ -66,7 +66,7 @@
    "name": "IMP_R14000",
    "value": 15,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "Linux 6.6 MIPS processor identity definitions"
   },
   {
@@ -118,7 +118,7 @@
    "name": "R16000_REV_MAJOR_MIN",
    "value": 3,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "Linux 6.6 MIPS CPU probe"
   },
   {
@@ -127,7 +127,7 @@
    "name": "R16000_TLB_ENTRIES",
    "value": 64,
    "count": 1,
-   "grade": "software expectation"
+   "grade": "established"
   },
   {
    "unit": "r10000_identity",
@@ -153,7 +153,7 @@
    "name": "SCACHE_WAYS",
    "value": 2,
    "count": 1,
-   "grade": "software expectation",
+   "grade": "established",
    "from": "Linux 6.6 MIPS R4K cache setup"
   }
  ]

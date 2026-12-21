@@ -11,7 +11,7 @@ fields, because that file is generated from the binaries alone.
 Labels follow [AGENTS.md](../../AGENTS.md). **Established** here means read in the public IRIX 6.5.7 source (the installed
 IOC3 header and the Ethernet driver), which names the IOC3 specification revision 4.4 as its basis; where the shipped 6.5.30
 object was also read it is said. That specification is not held, so a hardware condition the driver only names stays
-**inferred** or **unknown**. A driver is a software expectation, not a measurement of the chip.
+**inferred** or **unknown**. A driver is established, not a measurement of the chip.
 
 ## Transmit descriptor (established)
 
@@ -71,7 +71,7 @@ checksum from it and marks the frame verified only when its reconstruction folds
 error 0, framing 1, code 2, invalid preamble 3, length low three bits 14:12 and high ten bits 25:16 (length is the high field shifted left three, ORed with the low), multicast 26, broadcast 27, long event 28, bad packet
 29, good packet 30, carrier 31. On the transmit side the consume index carries an engine-idle bit in bit 31 that OpenBSD masks off before dividing the byte offset by the descriptor size. With MAC control bit 2 (pad
 enable) set the engine extends any frame it assembles shorter than 60 bytes to 60 with zeros and reports the padded length; two of the three drivers pad in software and leave the bit inert, while the third sets it
-and never pads in software (software expectation).
+and never pads in software (established).
 
 Overflow of the receive ring or buffer RAM raises `rx_oflo` or `rx_buf_oflo`; the exact condition is **inferred** from the names.
 
@@ -102,7 +102,7 @@ Field tables: `EMCR_FORMAT`, `EISR_FORMAT`. Notes the tables cannot carry:
 - **`ETCDC` and `EBIR` while the MAC is stopped.** IRIX 6.5.30's register diagnostic resets MAC control, polls for arbiter idle,
   writes control zero and only then tests these two offsets, with aligned 32-bit writes, one comparison read and a restore
   of the saved value on both return paths. No read between the write and the comparison consumes the counter, and the
-  instruction windows read show no separate MAC test-enable step (software expectation). The Linux header (`db2ddb871435`,
+  instruction windows read show no separate MAC test-enable step (established). The Linux header (`db2ddb871435`,
   `arch/mips/include/asm/sn/ioc3.h`) puts the four MAC enables at MAC control bits 13 to 16 (transmit DMA, transmit, receive
   DMA, receive) and reset at bit 31; its `ETCDC` fields cover all 32 bits and its four `EBIR` fields cover bits 4:0, 12:8,
   22:14 and 31:23, a union of `0xffffdf1f`. Neither that mask nor the diagnostic's readback shows that silicon stores a write.
