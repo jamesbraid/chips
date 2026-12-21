@@ -1,0 +1,17 @@
+{
+"assets":[],
+"identity":{"byte_order":"big","catalog":{"board":"ip35","kind":"shipped","name":"prom/ip35prom-6.144.img","part":"","rev":"","sha256":"105e5749107563bec8350d2bd33b447cfe32ffc96a6082f2c2f15d4a8278f002","size":1405736,"version":"6.144"},"container":"promgen64","family":"ip35","file":"ip35prom-6.144.img","sha256":"105e5749107563bec8350d2bd33b447cfe32ffc96a6082f2c2f15d4a8278f002","size":1405736,"transforms":[]},
+"kind":"prom",
+"schema":"sgi-prom",
+"segments":[
+{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"none","entry":"0xc00000001fc00000","file":"segments/ip35prom.bin","flags":"0x10","format":"flat","id":null,"length":"0x156328","load":"0xc00000001fc00000","name":"ip35prom","offset":"0x1000","parent":null,"regions":[],"sha256":"0c5ebd1008c8c7b22fa886f6f454c02c38e5a1545a170d43375e46f069ba6d12","stored_length":"0x156328"}
+],
+"strings":[
+{"address":{"address":"0xc00000001fc7a0e8","offset":"0x7a0e8","segment":"ip35prom"},"grade":"established","kind":"banner","text":"SGI Version 6.144  built 02:55:55 PM Apr  9, 2003"}
+],
+"tables":[
+{"address":{"address":"0xc00000001fd2e090","offset":"0x12e090","segment":"ip35prom"},"count":11,"entries":[{"id":396,"index":0,"name":"initlog","reserved":0,"usage":"Init. PROM log:      initlog [n:NODE]"},{"id":398,"index":1,"name":"clearlog","reserved":0,"usage":"Clear PROM log:      clearlog [n:NODE]"},{"id":397,"index":2,"name":"initalllogs","reserved":0,"usage":"Init. all PROM logs in system: initalllogs"},{"id":399,"index":3,"name":"clearalllogs","reserved":0,"usage":"Clear all PROM logs in system: clearalllogs"},{"id":400,"index":4,"name":"setenv","reserved":0,"usage":"Set variable:        setenv [n:NODE] KEY [\"STRING\"]"},{"id":401,"index":5,"name":"unsetenv","reserved":0,"usage":"Remove variable:     unsetenv [n:NODE] KEY"},{"id":402,"index":6,"name":"printenv","reserved":0,"usage":"Print variables:     printenv [n:NODE] [KEY]"},{"id":403,"index":7,"name":"log","reserved":0,"usage":"Tail log entries:    log [n:NODE] [TAIL_CNT [HEAD_CNT]]"},{"id":313,"index":8,"name":"powercycle","reserved":0,"usage":"power cycle CBrick"},{"id":314,"index":9,"name":"pllwarinit","reserved":0,"usage":"initialize PLL WAR variables"},{"id":315,"index":10,"name":"pllwarstat","reserved":0,"usage":"obtain PLL WAR statistics"}],"grade":"established","layout":"monitor.command_name_id_usage64","method":"record array of layout monitor.command_name_id_usage64, anchored on pointers to known names","name":"monitor.commands","stride":24,"terminated":true}
+],
+"tool":{"name":"promkit","revision":""},
+"version":1
+}

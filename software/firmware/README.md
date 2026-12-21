@@ -23,3 +23,15 @@ One directory per PROM family: what each PROM does from reset to the boot loader
 - [prom-environment-compared.md](prom-environment-compared.md): PROM environment stores compared: where each family keeps `console`, how it writes, and what is unknown
 - [prom-images.md](prom-images.md): SGI MIPS PROM images we hold
 - [source-coverage.md](source-coverage.md): Which SGI PROMs have IRIX source, and how the held images match it
+
+## Generated output
+
+Each family directory with a `generated/` directory holds the PROM toolkit's output for the published images of that family: `<image>.prom.json` (segment table with load addresses and checks, decoded tables, strings) and `<image>.code.json` (routine and table names recovered from the IRIX 6.5.7 PROM source). [generated-index.json](generated-index.json) lists every image with its family, sha256, version, the steps that ran and the toolkit commit, and records images skipped (no family directory here, or an unpublished image not supplied). The files carry no segment bytes, assets, timestamps, paths or source file names, and are the same bytes on every run of the same toolkit commit on the same inputs. They are generated; do not edit them. The fonts, icons and sounds `promkit assets` extracts are SGI artwork and are not committed.
+
+Regenerate from the repository root, with `SOURCE_DIR` the IRIX 6.5.7 PROM source directory (read only) and `--refresh` to pick up new catalogue rows. The command needs only the Python standard library and a network for the published images:
+
+```sh
+python3 retools/tools/prom/promkit publish --target . --source SOURCE_DIR [--refresh] [--images DIR] [--held DIR] [--board BOARD]
+```
+
+`--images` and `--held` name directories of local copies matched by sha256, `--board` limits a run to a catalogue board and keeps the other index entries. It takes about fifteen minutes for all 170 images.

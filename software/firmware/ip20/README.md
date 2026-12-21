@@ -2,6 +2,8 @@
 
 The PROM pages for this family. Which held PROM images have IRIX source, and how they match it, is in [source-coverage.md](../source-coverage.md). Every family: [software/firmware](../README.md).
 
+Decoded output for every published IP20 and IP12 (Indigo) image (segment table, decoded tables, strings, routine names): [generated/](generated/); how it is regenerated is in [the firmware README](../README.md#generated-output).
+
 ## Pages
 
 - [prom-software.md](prom-software.md): Indigo R4000 (IP20) PROM 4.0.5D Rev A: what its own software does

@@ -1,0 +1,17 @@
+{
+"assets":[],
+"identity":{"byte_order":"big","catalog":{"board":"ip27","kind":"shipped","name":"prom/ip27prom-5.3.img","part":"","rev":"","sha256":"b0221d5e7d0f9bea6d497c954a60549d186296128994a55894fd2dfa3d796ac4","size":897448,"version":"5.3"},"container":"promgen64","family":"ip27","file":"ip27prom-5.3.img","sha256":"b0221d5e7d0f9bea6d497c954a60549d186296128994a55894fd2dfa3d796ac4","size":897448,"transforms":[]},
+"kind":"prom",
+"schema":"sgi-prom",
+"segments":[
+{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"none","entry":"0xc00000001fc00000","file":"segments/ip27prom.bin","flags":"0x10","format":"flat","id":null,"length":"0xda1a3","load":"0xc00000001fc00000","name":"ip27prom","offset":"0x1000","parent":null,"regions":[],"sha256":"8c795900091dc0153461ac68843d56b6714afa4e693af627c35bf014ef3f14c3","stored_length":"0xda1a3"}
+],
+"strings":[
+{"address":{"address":"0xc00000001fccd9d0","offset":"0xcd9d0","segment":"ip27prom"},"grade":"established","kind":"banner","text":"SGI Version 5.3  built 01:03:45 PM Dec 15, 1996"}
+],
+"tables":[
+{"address":{"address":"0xc00000001fc697b8","offset":"0x697b8","segment":"ip27prom"},"count":9,"entries":[{"id":378,"index":0,"name":"initlog","reserved":0,"usage":"Init. PROM log:    initlog [n:NODE]"},{"id":379,"index":1,"name":"initalllogs","reserved":0,"usage":"Init. all PROM logs in the system"},{"id":380,"index":2,"name":"setenv","reserved":0,"usage":"Set variable:      setenv [n:NODE] KEY [\"STRING\"]"},{"id":381,"index":3,"name":"unsetenv","reserved":0,"usage":"Remove variable:   unsetenv [n:NODE] KEY"},{"id":382,"index":4,"name":"printenv","reserved":0,"usage":"Print variables:   printenv [n:NODE] [KEY]"},{"id":383,"index":5,"name":"log","reserved":0,"usage":"Show log entries:  log [n:NODE] [SKIP [COUNT]]"},{"id":384,"index":6,"name":"rlog","reserved":0,"usage":"Show log reverse:  rlog [n:NODE] [SKIP [COUNT]]"},{"id":416,"index":7,"name":"fru","reserved":0,"usage":"Usage:fru [1(local analysis) | 2(all node analysis)]"},{"id":385,"index":8,"name":"setpart","reserved":0,"usage":"Set partition     setpart RTR_LIST"}],"grade":"established","layout":"monitor.command_name_id_usage64","method":"record array of layout monitor.command_name_id_usage64, anchored on pointers to known names","name":"monitor.commands","stride":24,"terminated":true}
+],
+"tool":{"name":"promkit","revision":""},
+"version":1
+}

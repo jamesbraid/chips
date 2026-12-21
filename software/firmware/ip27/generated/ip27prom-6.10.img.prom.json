@@ -1,0 +1,17 @@
+{
+"assets":[],
+"identity":{"byte_order":"big","catalog":{"board":"ip27","kind":"shipped","name":"prom/ip27prom-6.10.img","part":"","rev":"","sha256":"640810e2f7cec3fd75f21cbcb3c7fe6e5768196413382df2b5271c95f874b006","size":895760,"version":"6.10"},"container":"promgen64","family":"ip27","file":"ip27prom-6.10.img","sha256":"640810e2f7cec3fd75f21cbcb3c7fe6e5768196413382df2b5271c95f874b006","size":895760,"transforms":[]},
+"kind":"prom",
+"schema":"sgi-prom",
+"segments":[
+{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"none","entry":"0xc00000001fc00000","file":"segments/ip27prom.bin","flags":"0x10","format":"flat","id":null,"length":"0xd9b10","load":"0xc00000001fc00000","name":"ip27prom","offset":"0x1000","parent":null,"regions":[],"sha256":"99a17378369fb919a7365b002624738099e4c99e732f967305f1e4b44ad8c47e","stored_length":"0xd9b10"}
+],
+"strings":[
+{"address":{"address":"0xc00000001fccd010","offset":"0xcd010","segment":"ip27prom"},"grade":"established","kind":"banner","text":"SGI Version 6.10  built 06:36:48 PM Feb 19, 1998"}
+],
+"tables":[
+{"address":{"address":"0xc00000001fc64d88","offset":"0x64d88","segment":"ip27prom"},"count":9,"entries":[{"id":386,"index":0,"name":"initlog","reserved":0,"usage":"Init. PROM log:      initlog [n:NODE]"},{"id":388,"index":1,"name":"clearlog","reserved":0,"usage":"Clear PROM log:      clearlog [n:NODE]"},{"id":387,"index":2,"name":"initalllogs","reserved":0,"usage":"Init. all PROM logs in system: initalllogs"},{"id":389,"index":3,"name":"clearalllogs","reserved":0,"usage":"Clear all PROM logs in system: clearalllogs"},{"id":390,"index":4,"name":"setenv","reserved":0,"usage":"Set variable:        setenv [n:NODE] KEY [\"STRING\"]"},{"id":391,"index":5,"name":"unsetenv","reserved":0,"usage":"Remove variable:     unsetenv [n:NODE] KEY"},{"id":392,"index":6,"name":"printenv","reserved":0,"usage":"Print variables:     printenv [n:NODE] [KEY]"},{"id":393,"index":7,"name":"log","reserved":0,"usage":"Tail log entries:    log [n:NODE] [TAIL_CNT [HEAD_CNT]]"},{"id":394,"index":8,"name":"setpart","reserved":0,"usage":"Set partition:       setpart RTR_LIST"}],"grade":"established","layout":"monitor.command_name_id_usage64","method":"record array of layout monitor.command_name_id_usage64, anchored on pointers to known names","name":"monitor.commands","stride":24,"terminated":true}
+],
+"tool":{"name":"promkit","revision":""},
+"version":1
+}

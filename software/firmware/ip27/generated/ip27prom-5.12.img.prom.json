@@ -1,0 +1,17 @@
+{
+"assets":[],
+"identity":{"byte_order":"big","catalog":{"board":"ip27","kind":"shipped","name":"prom/ip27prom-5.12.img","part":"","rev":"","sha256":"09bef970c23a2a7d28f011563c6122be7aa18ec8b65544f556759e6a03d84cb5","size":875216,"version":"5.12"},"container":"promgen64","family":"ip27","file":"ip27prom-5.12.img","sha256":"09bef970c23a2a7d28f011563c6122be7aa18ec8b65544f556759e6a03d84cb5","size":875216,"transforms":[]},
+"kind":"prom",
+"schema":"sgi-prom",
+"segments":[
+{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"none","entry":"0xc00000001fc00000","file":"segments/ip27prom.bin","flags":"0x10","format":"flat","id":null,"length":"0xd4acb","load":"0xc00000001fc00000","name":"ip27prom","offset":"0x1000","parent":null,"regions":[],"sha256":"872b81eb5f1dd207a3b52f1d525c949da8a74550a1a7dce9f91d0fdaa6ebea68","stored_length":"0xd4acb"}
+],
+"strings":[
+{"address":{"address":"0xc00000001fcc88b8","offset":"0xc88b8","segment":"ip27prom"},"grade":"established","kind":"banner","text":"SGI Version 5.12  built 07:49:52 PM Jan 29, 1997"}
+],
+"tables":[
+{"address":{"address":"0xc00000001fc666e8","offset":"0x666e8","segment":"ip27prom"},"count":8,"entries":[{"id":379,"index":0,"name":"initlog","reserved":0,"usage":"Init. PROM log:      initlog [n:NODE]"},{"id":380,"index":1,"name":"initalllogs","reserved":0,"usage":"Init. all PROM logs in system: initalllogs"},{"id":381,"index":2,"name":"setenv","reserved":0,"usage":"Set variable:        setenv [n:NODE] KEY [\"STRING\"]"},{"id":382,"index":3,"name":"unsetenv","reserved":0,"usage":"Remove variable:     unsetenv [n:NODE] KEY"},{"id":383,"index":4,"name":"printenv","reserved":0,"usage":"Print variables:     printenv [n:NODE] [KEY]"},{"id":384,"index":5,"name":"log","reserved":0,"usage":"Show log entries:    log [n:NODE] [SKIP [COUNT]]"},{"id":385,"index":6,"name":"rlog","reserved":0,"usage":"Show log reverse:    rlog [n:NODE] [SKIP [COUNT]]"},{"id":386,"index":7,"name":"setpart","reserved":0,"usage":"Set partition:       setpart RTR_LIST"}],"grade":"established","layout":"monitor.command_name_id_usage64","method":"record array of layout monitor.command_name_id_usage64, anchored on pointers to known names","name":"monitor.commands","stride":24,"terminated":true}
+],
+"tool":{"name":"promkit","revision":""},
+"version":1
+}

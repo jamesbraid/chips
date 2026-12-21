@@ -2,6 +2,8 @@
 
 The PROM pages for this family. Which held PROM images have IRIX source, and how they match it, is in [source-coverage.md](../source-coverage.md). Every family: [software/firmware](../README.md).
 
+Decoded output for every published IO4 image (segment table, decoded tables, strings, routine names): [generated/](generated/); how it is regenerated is in [the firmware README](../README.md#generated-output).
+
 ## Pages
 
 - [cpu-prom-payloads.md](cpu-prom-payloads.md): CPU PROM payloads inside the Challenge and Onyx IO4 flash images
