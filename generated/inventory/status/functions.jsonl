@@ -790,7 +790,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":2108,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2109,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":2110,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":2111,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2111,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2112,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":2113,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2114,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -19452,7 +19452,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":104930,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":104931,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":104932,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":104933,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104933,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104934,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":104935,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104936,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -25818,7 +25818,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":130769,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":130770,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":130771,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":130772,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130772,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130773,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":130774,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130775,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -29513,7 +29513,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":145313,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145314,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":145315,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":145316,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145316,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145317,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":145318,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145319,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -33005,7 +33005,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":159271,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":159272,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":159273,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":159274,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159274,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159275,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":159276,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":159277,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -36746,7 +36746,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":175169,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":175170,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":175171,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":175172,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175172,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175173,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":175174,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":175175,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -42130,7 +42130,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":193604,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":193605,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":193606,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":193607,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193607,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193608,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":193609,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":193610,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -54130,7 +54130,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":252907,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":252908,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":252909,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":252910,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252910,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252911,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":252912,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252913,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -59638,7 +59638,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":273605,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273606,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":273607,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"devices/hub/README.md#pi-error-interrupt-pending-0x400-mask-0x408-0x410","grade":"named-only","row":273608,"section":"PI error interrupt pending (`0x400`), mask (`0x408`, `0x410`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273608,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273609,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":273610,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273611,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -62241,7 +62241,7 @@
 {"doc":"software/firmware/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":297973,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"software/firmware/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":297974,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"software/firmware/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":297975,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#161-status-register-fields-the-driver-consumes-beyond-the-low-bits-of-section-14","grade":"named-only","row":297978,"section":"16.1 Status register fields the driver consumes (beyond the low bits of section 14)","state":"To do"}
+{"doc":"devices/hub/README.md#ii-io-interface","grade":"named-only","row":297978,"section":"II: I/O interface","state":"To do"}
 {"doc":"platforms/bricks/origin3900-cabling.md#7-the-cable-table-script","grade":"named-only","row":297980,"section":"7. The cable table script","state":"To do"}
 {"doc":"software/firmware/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":297981,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":297996,"section":"7. The VBOB link (DM2)","state":"To do"}

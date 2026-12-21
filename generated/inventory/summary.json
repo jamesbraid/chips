@@ -424,7 +424,7 @@
       "templated": 74,
       "to_do": 615,
       "understood_distinct": 308,
-      "understood_with_open": 88
+      "understood_with_open": 87
     },
     {
       "done": 0,
@@ -4789,7 +4789,7 @@
       "templated": 0,
       "to_do": 0,
       "understood_distinct": 13,
-      "understood_with_open": 1
+      "understood_with_open": 0
     },
     {
       "done": 0,
@@ -67818,7 +67818,7 @@
       "templated": 3915,
       "to_do": 18015,
       "understood_distinct": 1255,
-      "understood_with_open": 215
+      "understood_with_open": 213
     },
     {
       "done": 982,
@@ -67840,7 +67840,7 @@
       "templated": 1498,
       "to_do": 10368,
       "understood_distinct": 973,
-      "understood_with_open": 183
+      "understood_with_open": 181
     },
     {
       "done": 83,
