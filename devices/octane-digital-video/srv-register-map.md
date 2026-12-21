@@ -475,7 +475,7 @@ defaults for CC indirect 1 and 3 become `0x11`, 36 becomes `0x22`, 10 becomes 8,
 
 CC indirect defaults (register=value, register numbers in hex except the last range): `00=00 01=09 02=01 03=09 04=00 08=00 09=8f 0a=04 0b=00 0c=e9 0d=00 0e=82 10=00
 11=00 12=10 13=00 14=00 15=00 16=00 18=00 19=00 1a=10 1b=00 1c=00 1d=00 1e=00 20=0a 21=00 22=1e 23=04 24=01 25=00 26=a0
-27=00 28=00 29=0a 2a=00 2b=0a 2c=00 2d..32=00 33=80 34=80 35=80 36=00 37=40 38=40 39=00 3a=00 3b=05 40..50=00`. The final range cannot be hex (register 0x40 is above CC indirect 59, the highest the bit table names) and as decimal it overlaps the entries before it, so it is a notation the extraction did not resolve; the entries before it number 54, not the 66 that README 10.4 cites. U; settled by re-reading the default table in `_srv_init_CC`. Note
+27=00 28=00 29=0a 2a=00 2b=0a 2c=00 2d..32=00 33=80 34=80 35=80 36=00 37=40 38=40 39=00 3a=00 3b=05 40..50=00`. The other ranges are hex, so `40..50` is most likely hex too, registers 64 to 80: the CC bounds check is 0 to 80 (README 2.2) and 0x40 is above CC indirect 59, the highest the bit table names, which is why no bit id covers it. That makes 54 single entries plus 17, 71 in all, not the 66 that README 10.4 cites. I; settled by re-reading the default table length in `_srv_init_CC` (`srv.a` is not held). Note
 register `0x26` (38) = `0xa0`: field-interrupt enable bits 7 and 5 are set at reset.
 
 **Step 9, `_srv_init_AB`**: AB direct 6 written `10`, `21`, `42`, `83` in turn; AB direct 5 = `(rec+260 != 1) | (rec+261 == 0 ? 0x20 : 0)`
@@ -736,7 +736,7 @@ Byte offset in the slot window = `c * 0x1000 + (byte offset in the channel)`, *c
 | 32 | field parity | `_srv_vgi1_sw_rate`, `srv_dma_do_mscust` |
 | 47:33 | field counter, 15 bits | `srv_dma_do_mscust` |
 
-Event-sequence rules (README 16.2): per request `0x21`, `0x01`, then a separate `0x08`. Error recovery writes intenab `0x11` and status `0x2f0b` to both channels, after trig `2` then `0`.
+Event-sequence rules (README 16.2): per two-vertical (frame) request `0x21`, `0x01`, then a separate `0x08`; a one-field request has `0x21` then a separate `0x08`. Error recovery writes intenab `0x11` and status `0x2f0b` to both channels, after trig `2` then `0`.
 
 ## 7. CSC block table and coefficient load, and the VGI1 timing constants (README 17)
 
@@ -766,12 +766,12 @@ HQ4 table DMA writes: graphics `0x11028` = `0x02000000`, `0x60018` = control, `0
 
 ## 9. VGI1 capture (README 19)
 
-Setup request (72 bytes, ioctl `0x29`): +0 flags (bit 0 set = playback, clear = capture), +4 channel, +8 setup word (64-bit), +24 capture mode 0 to 4, +28 stride (16-bit), +32/+36 rate fraction, +48 hstart, +50 hwidth, +52 field0 first line, +54 field0 lines, +56 field1 first line, +58 field1 lines.
+Setup request (72 bytes, ioctl `0x29`): +0 flags (bit 0 set = playback; clear is not shown to mean capture, README 19.1), +4 channel, +8 setup word (64-bit), +24 capture mode 0 to 4, +28 stride (16-bit), +32/+36 rate fraction, +48 hstart, +50 hwidth, +52 field0 first line, +54 field0 lines, +56 field1 first line, +58 field1 lines.
 
 | Register | Encoding |
 |---|---|
 | setup `+0x1000`/`+0x2000` | driver ORs bits 43:32 = `0xfff` and bit 44; bits 4:0 pixel-format code; bits 23:16 `0x80` or `0x20` from `mgv`; remaining bits undecoded |
-| intenab `+0x10` / status clear | playback `0x2f0b` (intenab `0x2f1b`); capture `0x211` |
+| intenab `+0x10` / status clear | bit 0 set: `0x2f0b` (intenab `0x2f1b`; seen in the playback and Input Clip traces); clear: `0x211` (no trace) |
 | hparam `+0x20` | bits 10:0 start in clocks, bits 26:16 width in clocks (2 clocks per pixel) |
 | vparam `+0x30` | 9-bit fields at 8:0, 24:16, 40:32, 56:48: f0 first line, f0 lines, f1 first line, f1 lines |
 | stride `+0x40` | 16-bit, width x bytes per pixel |
