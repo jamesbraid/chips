@@ -89,7 +89,7 @@ What is held (each remaining gap is a question in questions/README.md):
 - PROMs for IP12, all in `firmware/`: `ip12prom.070-8088-xxx.bin` (4.0.1 Rev C, Indigo) and its byte-swapped
   `.u56` dump; `ip12prom.070-8088-002.u56` (4.0.1 Rev D, the swapped dump of the 070-8088-002 file) and
   `ip12prom.070-8088-002.bin`, the same image swapped back; `ip12prom.070-8086-002.bin` (4.0.1 Rev C, 4D/35 file).
-  The `.bin` files are the usable images; see [prom-images](prom-images.md) for their checksums.
+  The `.bin` files are the usable images; see [prom-images](../software/firmware/prom-images.md) for their checksums.
 
 ## How the tree is filled
 

@@ -2,7 +2,7 @@
 
 The physical address space of the Indigo R4000 board as the MC chip decodes it, with each region's contents and grade, then the
 order in which the PROM 4.0.5D programs the MC. The MC registers themselves are in [devices/mc](../../devices/mc/README.md); what
-else the PROM does is on [the PROM software page](prom-software.md). The interrupt controller whose six lines the MC forwards to the CPU is [INT2](../../devices/int2/README.md); which
+else the PROM does is on [the PROM software page](../../software/firmware/ip20/prom-software.md). The interrupt controller whose six lines the MC forwards to the CPU is [INT2](../../devices/int2/README.md); which
 device drives which bit is [the interrupt routing table](interrupts.md).
 
 Grades follow [AGENTS.md](../../AGENTS.md): **established** (public IRIX source tree, shipped IRIX header, or the MC specification, and
@@ -18,7 +18,7 @@ address, for any address below `0x20000000`. Memory from `0x20000000` up cannot 
 
 | Physical range | Size | Contents | Grade, source |
 |---|---|---|---|
-| `0x00000000`–`0x0007ffff` | 512 KiB | Alias of the first 512 KiB of main memory at `0x08000000`, for the CPU exception vectors at physical 0 and 0x80. | **established**, map and IRIX (the header says memory from 0 to 512K is aliased at 0 and at 128 MiB). The PROM relies on it (exception stubs at `0x80000000`, `0xbfc08b28`; ARC block at `0xa0001000`; see [PROM page](prom-software.md#memory-sizing-and-where-ram-sits-established-unless-marked)). Whether the alias reaches beyond 512 KiB (NT wants RAM to 6 MiB): **unknown**. |
+| `0x00000000`–`0x0007ffff` | 512 KiB | Alias of the first 512 KiB of main memory at `0x08000000`, for the CPU exception vectors at physical 0 and 0x80. | **established**, map and IRIX (the header says memory from 0 to 512K is aliased at 0 and at 128 MiB). The PROM relies on it (exception stubs at `0x80000000`, `0xbfc08b28`; ARC block at `0xa0001000`; see [PROM page](../../software/firmware/ip20/prom-software.md#memory-sizing-and-where-ram-sits-established-unless-marked)). Whether the alias reaches beyond 512 KiB (NT wants RAM to 6 MiB): **unknown**. |
 | `0x00080000`–`0x07ffffff` | ~128 MiB | EISA I/O space and EISA memory in the MC's map. The Indigo has no EISA bus. | map: **established** for the chip; for this board **unknown** (what an access returns with no EISA chips present: a bus error or a GIO timeout). Route: a read of a real board, or the MC specification's EISA section. |
 | `0x08000000`–`0x17ffffff` | 256 MiB | **Main memory, low window.** Banks are programmed here first, largest first, from `0x08000000`. | **established**: `mc.h` (`SEG0_BASE` and size), PROM placement code `0xbfc00f64`. |
 | `0x18000000`–`0x1effffff` | 112 MiB | Reserved: bus error on read, bus-error interrupt on write. | map **established**. A write that runs past the low window raises the GIO error at `0x18000000` (a Usenet report of a 384 MiB board under PROM 4.0.5D shows `GioErrorAddr: 18000000` and `EPC: BFC02F60`, inside the PROM's address test at `0xbfc02f30`, which runs before the memory-clear fill), `inferred` for the cause. |
@@ -30,7 +30,7 @@ address, for any address below `0x20000000`. Memory from `0x20000000` up cannot 
 | `0x1fb80000`–`0x1fbfffff` | 512 KiB | **Primary HPC1 and everything behind its PBUS.** Offsets used by IRIX and the PROM: `+0x088`–`+0x098` SCSI DMA, `+0x0a8`–`+0x0b4` parallel DMA, `+0x0c0` endian byte, `+0x121`/`+0x122` and `+0x125`/`+0x126` WD33C93 address and data, `+0x135`/`+0x136` parallel status, `+0x180`–`+0x1b4` DSP interface, `+0x1bc`/`+0x1bf` serial EEPROM and LED byte, `+0x1c0`–`+0x1e3` interrupt status, mask and port-config bytes (INT2), `+0x1f0` the 8254 timer, `+0xd00`–`+0xd3f` four serial-controller register blocks (the fourth also carries the headphone gain DACs), `+0xe00` the DP8573 clock. | **established** for each name and offset (`sys/IP20.h`, PROM listing); internals belong to the HPC1, INT2 and peripheral pages. The MC treats the whole `0x1fb80000`–`0x1fffffff` span as the first HPC (spec 5.9), so the PROM below is read through the HPC1's bus. |
 | `0x1fbd0000` | one word | Board revision; the PROM and kernel read it as `(~word & 0x7000) >> 12`. IRIX calls the region "modem SRAM memory space". | **established** (`sys/IP20.h`, `0xbfc07c38`, `board_rev`). |
 | `0x1fbe0000` | 32 K words | DSP memory (32 K words of 24 bits), reached through the HPC1. | **established** (`sys/IP20.h`). |
-| `0x1fc00000`–`0x1fffffff` | 4 MiB | **Boot PROM**, seen at `0xbfc00000`. The Indigo PROM is 512 KiB (`0xbfc00000`–`0xbfc7ffff`); what the rest of the window shows: **unknown**. The first word is `j 0xbfc003c0`. Writes bus-error or are ignored depending on `cpuctrl0.prom_wr_en`. | window **established** (map, `R_VEC`); image from [prom-images.md](../../references/prom-images.md). |
+| `0x1fc00000`–`0x1fffffff` | 4 MiB | **Boot PROM**, seen at `0xbfc00000`. The Indigo PROM is 512 KiB (`0xbfc00000`–`0xbfc7ffff`); what the rest of the window shows: **unknown**. The first word is `j 0xbfc003c0`. Writes bus-error or are ignored depending on `cpuctrl0.prom_wr_en`. | window **established** (map, `R_VEC`); image from [prom-images.md](../../software/firmware/prom-images.md). |
 | `0x20000000`–`0x2fffffff` | 256 MiB | **Main memory, high window.** Banks continue here after `0x18000000` is skipped; IRIX caps this window at 128 MiB on the Indigo (384 MiB total). Reachable only through mapped addresses. | **established**: `mc.h` (`SEG1_BASE`, 128 MiB), PROM placement. |
 | `0x30000000`–`0x7fffffff` | 1.25 GiB | Reserved. | map **established**. |
 | `0x80000000`–`0xffffffff` | 2 GiB | EISA memory in the MC's map; no bus on this board. | map; board **unknown**, as for the low EISA range. |
@@ -52,13 +52,13 @@ If two valid banks overlap, or an address maps to no valid bank, the access bus-
 
 Read from the Indigo PROM 4.0.5D Rev A (`070-8116-004`, listing addresses). The 4.0.5G image (`070-8116-005`) is **not on the host
 used for this reading**, so no 4.0.5G address below was re-checked; the earlier whole-image comparison on the
-[PROM page](prom-software.md#405g-differences) reports that the reset routine, the sizing and placement code are the same instruction for instruction and only the
+[PROM page](../../software/firmware/ip20/prom-software.md#405g-differences) reports that the reset routine, the sizing and placement code are the same instruction for instruction and only the
 memory-clear tail and one new CPUCTRL0 helper differ. Where this page says "4.0.5G" it is that comparison's statement, not a new read.
 Every value below is confirmed against the public source of the later PROM (the IP20 PROM source: start-up code and memory-configuration code), which
 differs in the items listed afterwards.
 
 1. **Reset** `0xbfc003c0`: Status, Cause, PageMask, Watch cleared; Config written `3`; the Config.BE test and the flip
-   routine (`0xbfc01320`, only when the CPU came up little-endian) are on the [PROM page](prom-software.md#reset-path-and-the-configbe-test-established).
+   routine (`0xbfc01320`, only when the CPU came up little-endian) are on the [PROM page](../../software/firmware/ip20/prom-software.md#reset-path-and-the-configbe-test-established).
 2. **Clear error status** `0xbfc00424`, `0xbfc0042c`: `cpu_err_stat` and `gio_err_stat` stores of zero. Followed by a read of `cpuctrl0`, which the PROM does after nearly every MC store.
 3. **CPU control 0** `0xbfc0048c`: whole-register store, `0x3c002014 | (hwm << 20)`: refresh enabled with a four-count burst field (eight lines),
    interrupts enabled, no parity reporting, watchdog off, graphics held in reset, big-endian, `back2` and `r4k_chk_par_n` set, bus-rate field 3. `hwm` = cache line bytes / 8 + 4.
@@ -90,7 +90,7 @@ differs in the items listed afterwards.
 
 The helper's message prints "Big Endian" right after clearing bit `0x40000` of `cpuctrl0`. That agrees with the IRIX header and the MC
 specification, where bit 18 is the little-endian select and bit 19 the warm reset (the Linux header names bit 17 `LENDIAN` and bit 18 a
-memory-destroying warm reset, which ranks below them). The [PROM page](prom-software.md) uses the Linux names in its reset-path and flip-routine
+memory-destroying warm reset, which ranks below them). The [PROM page](../../software/firmware/ip20/prom-software.md) uses the Linux names in its reset-path and flip-routine
 sections; see [the MC open list](../../devices/mc/README.md#open).
 
 ## Open

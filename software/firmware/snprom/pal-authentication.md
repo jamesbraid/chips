@@ -165,7 +165,7 @@ No held document describes the service. Evidence that it checks the same signatu
 2. The signature tail exists on every Madison PAL image held (33 copies, all verifying), and Intel's 7.46 is the one image with no
    `br.ia` of the msr[1225] kind (the PAL_A 7.46 code uses none of 212, 1225 or 1640 to 1643,
    [pal-msrs.md](pal-msrs.md)). The Montecito images are not signed with the Madison DSA key; whether they carry some other
-   signature is unknown ([cross-vendor review](../pal/cross-vendor.md)).
+   signature is unknown ([cross-vendor review](pal/cross-vendor.md)).
 3. US 6,571,335 describes a processor verifying a DSA/SHA-1 signature on PAL code at reset from a key held on-chip.
 
 Evidence against treating it as proven: nothing shows the microcode uses the same coverage, the same key or the lead

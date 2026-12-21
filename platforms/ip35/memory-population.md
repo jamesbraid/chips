@@ -11,8 +11,8 @@ Image addresses are for the CPU PROM segment `ip35prom` of SGI Version 6.210 (lo
 segment sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`) and for the BaseIO monitor ELF the
 same container carries (gzip stream at container offset 0x8cbb0, linked at 0xc000000013000000, unpacked sha256
 `f903b3ce33b86c286f168ba43395f36a0073c24b1d4e703adce240f683b8c2d7`). The write sequence of the bank configuration word
-is in [prom-md-config.md](prom-md-config.md); the word's fields and the probe are in
-[ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md).
+is in [../../software/firmware/ip35/prom-md-config.md](../../software/firmware/ip35/prom-md-config.md); the word's fields and the probe are in
+[../../software/firmware/ip35/ip35-prom-memory-bank-config.md](../../software/firmware/ip35/ip35-prom-memory-bank-config.md).
 
 ## Short answer (Origin 300 and Origin 350, one pair fitted)
 

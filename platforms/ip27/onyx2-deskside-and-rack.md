@@ -102,7 +102,7 @@ Recognition is by slot code (software expectation). These routines test for slot
 - `hub_slot_to_widget` (PROM `0x1fc450f4`, table `0x1fcd1ea8`) maps `n1` to widget A and `n2` to widget 9.
 - `hub_slot_to_crossbow` (PROM `0x1fc2702c`) always answers Crossbow 0.
 - `slot_to_widget` (PROM `0x1fc06790`, table `0x1fcd1f88`) maps `io` slots; its deskside path skips the bounds check.
-- PROM `0x1fc470a0` changes the partner-node probe for this class (see [PROM routing tables](prom-routing-tables.md)).
+- PROM `0x1fc470a0` changes the partner-node probe for this class (see [PROM routing tables](../../software/firmware/ip27/prom-routing-tables.md)).
 
 ## The pipe
 

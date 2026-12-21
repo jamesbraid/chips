@@ -33,7 +33,7 @@ repository. Route: a price list, an upgrade bulletin or a `hinv` naming the part
 question stays open.
 
 **Software expectation, 500 MHz.** The IP35 PROM 6.210 speed table
-([the table](../ip35/ip35-prom-cpu-config-table.md)) has two 500 MHz rows, with Config words `0x549ca985` (8 MiB secondary
+([the table](../../software/firmware/ip35/ip35-prom-cpu-config-table.md)) has two 500 MHz rows, with Config words `0x549ca985` (8 MiB secondary
 cache, row 3) and `0x549aa985` (2 MiB, rows 7 and 9). The board-register class code that selects each is in that table: low
 nibble 1 or 6 for the 8 MiB row, `0x8000` code 1 or 2 and `0x4000` code 4 or 6 for the 2 MiB rows. Which of them a 500 MHz
 C-brick PIMM presents, and the `hinv` text a C-brick with that part prints, are **unknown**: no capture of a C-brick with 500 MHz
@@ -186,7 +186,7 @@ Established as published description (`007-4240-002` pp. 115-116, 118, 121-125, 
 - Unknown: L1 firmware and controller revision on the fitted boards, identity records, L2 presence, console selection,
   inter-brick management route, power sequence, reset domains, NMI vector and interrupt mask/acknowledge behaviour. The reply that
   names an attached I/O brick is not mapped to the guide's letters (the five letters the PROM classifies are local board types, see
-  [the PROM brick class page](../ip35/ip35-prom-l1-brick-class.md)). A matching L1 identity and console capture plus a controller
+  [the PROM brick class page](../../software/firmware/ip35/ip35-prom-l1-brick-class.md)). A matching L1 identity and console capture plus a controller
   protocol or revision A service specification would settle the management path.
 
 ### Node reset: sources, reach and register survival
@@ -277,7 +277,7 @@ only other product on this path, and the kernel names a nonzero-class board `IP5
 
 ### PROM configuration table, C-brick class
 
-The 29-row table and its selector are on the [IP35 CPU config table page](../ip35/ip35-prom-cpu-config-table.md). For board-identification
+The 29-row table and its selector are on the [IP35 CPU config table page](../../software/firmware/ip35/ip35-prom-cpu-config-table.md). For board-identification
 product code 0 (the C-brick class): the selector uses the low nibble directly, or bits 7:4 when the low nibble is `0xf`
 (`0x1fc1f3d0` to `0x1fc1f418`); nibbles 9, 11, 12, 13 and 15 find no row. Nibble to row: 0 row 2, 1 row 3, 2 row 4, 3 row 8,
 4 row 10, 5 row 11, 6 row 3, 7 row 15, 8 row 5, 10 row 15, 14 row 1. Every row gives a 200 MHz Hub. Rows for product code 8 (Origin
@@ -311,7 +311,7 @@ Established by disassembly and trace of PROM 6.210 and the IRIX 6.5.30 IP35 kern
 - The type table is `crikxdpn%#012345` so `c` is index 0; before lookup `4 A 6 7 8 9 Q 0` fold to `C`, `% # E` to `P` and `= V` to
   `I`. Both binaries are identical; this differs from Linux `v2.5.40` and `v2.6.0`.
 - Product codes 8, 4 and 12 skip the local type query; every other code, 0 included, asks the local L1 (`0x0003`). The PROM's
-  classifier returns 0 without asking only when Bedrock local-block scratch 1 bit 61 is set and bit 62 is clear; no PROM store that was read sets those bits, so on a cold boot it asks (see [the L1 brick-class page](../ip35/ip35-prom-l1-brick-class.md)).
+  classifier returns 0 without asking only when Bedrock local-block scratch 1 bit 61 is set and bit 62 is clear; no PROM store that was read sets those bits, so on a cold boot it asks (see [the L1 brick-class page](../../software/firmware/ip35/ip35-prom-l1-brick-class.md)).
 - The kernel names the node `module/<id>/node` from the PROM's board-record module field and adds the alias
   `module/<id>/slab/<n>/node` from the L1's rack and slot and the `0x000e` answer; for a C-brick `<n>` is 0 by the L1 contract's
   answer (inferred).
@@ -338,7 +338,7 @@ Established by disassembly and trace of PROM 6.210 and the IRIX 6.5.30 IP35 kern
 
 | Fact | Grade | Evidence and limit |
 |---|---|---|
-| The stock PROM selects a 500 MHz, 8 MiB configuration (row 3, word `0x549ca985`, 200 MHz Hub, machine-type byte 0) for a class-0 board when the board-identification low nibble is 1 or 6. Nothing separates nibble 1 from 6; why the table holds both is unknown. | established (table bytes) | [config table](../ip35/ip35-prom-cpu-config-table.md) |
+| The stock PROM selects a 500 MHz, 8 MiB configuration (row 3, word `0x549ca985`, 200 MHz Hub, machine-type byte 0) for a class-0 board when the board-identification low nibble is 1 or 6. Nothing separates nibble 1 from 6; why the table holds both is unknown. | established (table bytes) | [config table](../../software/firmware/ip35/ip35-prom-cpu-config-table.md) |
 | A C-brick with 500 MHz R14000 processors and 8 MiB per processor was sold. | established | `108-0266-001` p. 28; L3 Controller 1.7 update guide `007-4364-007` p. 7 adds L1 support for R14Ka 500 MHz PIMM `030-1799-001` and mixing it with R14K 500 MHz PIMM `030-1520-002` in one C-brick |
 | A real Origin 3400 ran 24 processors as 500 MHz R14000 beside eight 400 MHz R12000, all with 8 MiB secondary cache. | observed as an owner statement | owner's page "SGI Origin 3400 - Hardware Collection" (bukosek.si, fetched 2026-11-02, no page date): eight C-bricks, two R-bricks, one I-brick, 32 processors; the owner's `hinv` summary prints `Processor 0` to `23: 500 MHZ IP35` with R14000 revision 1.4 and FPU R14010 revision 1.4, and `Processor 24` to `31: 400 MHZ IP35` with R12000 revision 3.5. No board lines: no PIMM part, module name, `Tap` or cache-speed line |
 | 500 MHz parts print processor and FPU revision 1.4 on a C-brick. | observed for that one machine | same record. Across the held `hinv` store, the 500 MHz R14000 prints 1.4 on Origin 2000-family boards (42 processor lines in four records), 2.3 on the 500 MHz Fuel and 2.4 on the 500 MHz Origin 300 (both with 2 MB; a 600 MHz Fuel prints 2.4), and 600 MHz C-brick PIMMs print 2.3 and 2.4: revision follows the part, not the clock |
@@ -410,7 +410,7 @@ every held 500 and 600 MHz IP35 listing except two Fuel and Origin 300 records t
 
 What the PROM does with Config0 (software behaviour, established by disassembly of PROM 6.210): at reset entry it writes the flash word to
 Config0, reads it back and compares the low 16 bits and then bits 24:16, rejecting on mismatch (measured with the 400 MHz word on a 500 MHz machine), so the
-readback must equal the selected row's low half (`0xa985` for 500 MHz, `0xab85` for 600 MHz) and its bits 24:16, which put the clock-divisor fields inside the compare ([the PROM configuration table](../ip35/ip35-prom-cpu-config-table.md)). Elsewhere four small
+readback must equal the selected row's low half (`0xa985` for 500 MHz, `0xab85` for 600 MHz) and its bits 24:16, which put the clock-divisor fields inside the compare ([the PROM configuration table](../../software/firmware/ip35/ip35-prom-cpu-config-table.md)). Elsewhere four small
 routines and one table entry read Config0: three extract the secondary-cache size SS (512 KiB shifted left by SS), the primary-cache
 size IC and a third undecoded field; the fourth extracts the endianness bit BE; none isolates SysClkDiv or SCClkDiv. Printed speeds come
 from the flash configuration block (CPU Hz at block offset `0x10`, Hub Hz at `0x18`); where the cache speed print comes from is U. The PROM

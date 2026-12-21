@@ -215,7 +215,7 @@ A model that never raises INTR is consistent with every shipped reader. A qtest 
 
 ## IP12 and 4.0.5G
 
-- **IP12.** The IP12 PROM 070-8086-002 (filed as the 4D/35 image in [references/prom-images.md](../../references/prom-images.md); whether it also served the R3000 Indigo is unknown) (4.0.1 Rev C, sha256 `5fdc6b65...`) contains the same access routine pair (clock routine at `0xbfc0b80c`, read path clearing the five
+- **IP12.** The IP12 PROM 070-8086-002 (filed as the 4D/35 image in [software/firmware/prom-images.md](../../software/firmware/prom-images.md); whether it also served the R3000 Indigo is unknown) (4.0.1 Rev C, sha256 `5fdc6b65...`) contains the same access routine pair (clock routine at `0xbfc0b80c`, read path clearing the five
   time save bytes as the IP20 routine does) and the same RAM test (the `0xe57` byte at `0xbfc02c8c`), so the window, stride and register use are the same. The IP12 PROM routine is read in full in the last bullet of this list. NetBSD uses the same window and lane for both boards.
 - **IP12 kernel (software expectation, 2026-11-23 review).** The IRIX 5.3 IP12 kernel's clock routine (`_clock_func`, `kernel.o 0x4e14`, read in full) reaches the chip with 32-bit word loads and stores (`lw`/`sw`) at `0x1fb80e00 + 4n`, the same width the IP20 PROM and kernel use
   (see "Software mixes access widths" above). Read data is truncated to the low byte (`sb` of each word, `andi 0xff` on the status return) and written values are byte values widened to words. Register 0 is changed with a word read-modify-write (`|= 0x40`), so the upper

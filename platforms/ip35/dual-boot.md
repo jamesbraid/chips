@@ -4,8 +4,8 @@ Question answered: on the IP35 family node boards (Origin 300 and 350, Fuel, Tez
 reset, can one PROM image carry both a big-endian build (for IRIX) and a little-endian build (for Windows NT) and start the one that matches the
 processor, and what survives a reset that a boot selector could use. This page adds only what the neighbouring pages do not say, and links them for
 the evidence: [reset mode bits](reset-mode-bits.md) (the flash mode word at `+0x64`, `setmodebits`, the raw entry, the `0xb4` check, the byte sum and
-the `+0x34` adjust), [IP27 power and reset domains](../ip27/power-and-reset-domains.md) (the reset-kind table and `0x81`), [boot flash](boot-flash.md),
-[PROM environment](prom-environment.md) and [byte order in shipped firmware](../../software/firmware/byte-order.md). The Origin 200/2000 node board
+the `+0x34` adjust), [IP27 power and reset domains](../ip27/power-and-reset-domains.md) (the reset-kind table and `0x81`), [boot flash](../../software/firmware/ip35/boot-flash.md),
+[PROM environment](../../software/firmware/ip35/prom-environment.md) and [byte order in shipped firmware](../../software/firmware/byte-order.md). The Origin 200/2000 node board
 (IP27) has its own page, [IP27 dual boot](../ip27/dual-boot.md); the lane analysis in section 2 applies to both and is written once, here.
 
 Sources, in addition to those pages: the IP35 PROM 6.210 and 6.211 payloads (the first doublewords and the record at `0x60`, read for this page),
@@ -50,8 +50,8 @@ The sequence the stock code supports, from [reset mode bits](reset-mode-bits.md#
 | The Bedrock replays the flash word at a cold reset. | *inferred*; a strap *unknown* | reset mode bits, "Who loads the mode word at reset" |
 | Software can write Config bit 15. | *unknown* (no shipped code tries; R12000, R14000 and R16000 manuals not held) | reset mode bits |
 | The mode word is readable as `Config` after the restart and the early check accepts it. | *inferred* (under replay) | reset mode bits |
-| Programming a bit from 1 to 0 needs no erase, and the reverse needs an erase of the sector holding `+0x60`. | *inferred* (standard flash behaviour; the part and its command set are *unknown*, [boot flash](boot-flash.md)) | boot flash |
-| After the little-endian word is in place the node EEPROM's reference word still says big-endian; the PROM prints "CPU configuration values from board EEPROM/PSC did not match" after diagnostics and asks for a reflash. Whether that is fatal for boot is not read. | notice *established*; effect *unknown* | reset mode bits, [IP35 CPU configuration table](ip35-prom-cpu-config-table.md) |
+| Programming a bit from 1 to 0 needs no erase, and the reverse needs an erase of the sector holding `+0x60`. | *inferred* (standard flash behaviour; the part and its command set are *unknown*, [boot flash](../../software/firmware/ip35/boot-flash.md)) | boot flash |
+| After the little-endian word is in place the node EEPROM's reference word still says big-endian; the PROM prints "CPU configuration values from board EEPROM/PSC did not match" after diagnostics and asks for a reflash. Whether that is fatal for boot is not read. | notice *established*; effect *unknown* | reset mode bits, [IP35 CPU configuration table](../../software/firmware/ip35/ip35-prom-cpu-config-table.md) |
 
 ## 2. One image, two builds
 
@@ -119,7 +119,7 @@ SGI ran these machines little-endian").
 |---|---|---|---|---|---|---|
 | Boot flash, first part, record at `0x60` | the mode word, the clocks, the checksum adjust | kept | kept; word re-applied by replay | kept; word not re-applied | an erase of its sector; an interrupted flash leaves the node unable to boot (IRIX `flash` source for IP27; IP35 by inference) | layout *established*; the warning *established* for IP27; replay *inferred* |
 | Boot flash, second part, blocks 30 and 31 (offset `0x9e0100` on) | the CPU PROM's own variables: `DisableA` to `DisableD`, `ConsoleDevice`, `LastModule`, and others as 64-byte records | kept | kept | kept | a reflash of those blocks, or the PROM's own clearing; a code-area reflash is not stated to touch it | contents *established*; survival of a code reflash *inferred* |
-| Base I/O NVRAM (Fuel: IOC3 at +`0x80000`; Tezro and Origin 350: IOC4 on the IO9; I-brick: IOC3) | every ARCS variable, `console`, inventory | battery-backed, kept while the battery lasts | kept | kept | a bad checksum or revision byte (the monitor reinitialises to defaults); `resetenv`; battery loss | layout *established*; part *inferred* ([PROM environment](prom-environment.md)) |
+| Base I/O NVRAM (Fuel: IOC3 at +`0x80000`; Tezro and Origin 350: IOC4 on the IO9; I-brick: IOC3) | every ARCS variable, `console`, inventory | battery-backed, kept while the battery lasts | kept | kept | a bad checksum or revision byte (the monitor reinitialises to defaults); `resetenv`; battery loss | layout *established*; part *inferred* ([PROM environment](../../software/firmware/ip35/prom-environment.md)) |
 | L1 controller | enable and disable of processors, the brick's own settings | runs from standby power while the module is switched on at the rear | kept | kept | not read | what the L1 stores for the host *unknown*; standby power *established* for the Origin 300 module (guide) |
 | Node EEPROM text record | `HubModeBits`, `CpuCfg0Reg` to `CpuCfg3Reg`, clocks | kept | kept | kept | not written by any software read | contents *established*; whether the host can write it *unknown* |
 | Main memory | whatever a loaded program left | lost | the PROM redoes memory configuration on every cold pass; whether contents survive is not stated | not stated | | *unknown* |

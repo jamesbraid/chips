@@ -71,7 +71,7 @@ faces and the error command word are answered in [routing-and-diagnostics.md](ro
   (external flash window).
 - **Console record's configuration base.** On IP27 the console record in the configuration block stores the type 0
   configuration alias of the console IOC3's slot (`0x20000 + 0x1000 * device` in the widget window), not its device window:
-  [prom-console-input.md](../../platforms/ip27/prom-console-input.md#the-console-record-in-the-configuration-block-uart-config-and-memory-bases).
+  [prom-console-input.md](../../software/firmware/ip27/prom-console-input.md#the-console-record-in-the-configuration-block-uart-config-and-memory-bases).
 
 ## Register inventory
 

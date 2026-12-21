@@ -25,7 +25,7 @@ The IA64 PIC probe writes bit 0 of `0x110`, the Bridge group strobe, together wi
 
 Inferred: a configuration cycle that no device claims ends in a PCI master timeout, and the processor sees a bus error. Nothing public states this for the PIC, and no capture of an empty slot exists.
 
-Unknown: what the PIC returns to a configuration read that does not fault. All ones is the PCI convention for a master abort, but no PIC source states it; the all-ones the IRIX Tezro-class drivers see comes from a guarded read that substitutes `0xffffffff` on a fault ([what OpenBSD does with a PIC](#what-openbsd-does-with-a-pic-software-expectation)), so it does not show what the chip returns. A model that returns all ones is making a selection, not following a fact. Test: a configuration read of an empty device with the processor-side fault guard disabled, on an Origin 350 or Tezro, under a physical-test proposal. The Tezro's observed failing reads are in [platforms/ip35/ip35-boot-probe-registers.md](../../platforms/ip35/ip35-boot-probe-registers.md).
+Unknown: what the PIC returns to a configuration read that does not fault. All ones is the PCI convention for a master abort, but no PIC source states it; the all-ones the IRIX Tezro-class drivers see comes from a guarded read that substitutes `0xffffffff` on a fault ([what OpenBSD does with a PIC](#what-openbsd-does-with-a-pic-software-expectation)), so it does not show what the chip returns. A model that returns all ones is making a selection, not following a fact. Test: a configuration read of an empty device with the processor-side fault guard disabled, on an Origin 350 or Tezro, under a physical-test proposal. The Tezro's observed failing reads are in [software/firmware/ip35/ip35-boot-probe-registers.md](../../software/firmware/ip35/ip35-boot-probe-registers.md).
 
 How the stock IP35 PROM 6.210 probes one 32-bit configuration read (inferred, from the shipped image):
 
@@ -552,7 +552,7 @@ An IO9 bus therefore runs conventional PCI, so the 32-bit direct window exists t
 | IRIX 6.5.30 `pcibr_directmap_init` (`pcibr.o` `0x1080`) | widget = the master widget id the attach stored, offset = `(nasid << 33) >> 31` = `nasid << 2`, bit 17 clear: `hub_widget_id << 20` for node 0. The bit-17 branch needs the node layer to return exactly `0x20000000`; `hub_dmatrans_addr` (`kernel.o` `0x277c`) returns its third argument unchanged, which is `nasid << 33`, so bit 17 is never set (inferred from the call, since a different caller is not excluded). Written with a 64-bit read-modify-write through the field setters | established for the code |
 | SN2 PROM (reference) | writes 0, then bits 23:20 = the hub's `II_WCR` widget id | `0xffab0d6c`, `0xffab0d9c` | established |
 
-The hub widget id that fills bits 23:20 is a property of the node, not of the PIC: observed 0xa on a Tezro and 0xb on an Onyx 350 graphics blade (see [prom-host-xio-port.md](../../platforms/ip35/prom-host-xio-port.md)); a plain Origin 350's is unread (inferred 0xb). So node 0's direct-map word is `0x00a00000` on a Tezro and `0x00b00000` on an Onyx 350. The window it serves is PCI `0x8000_0000` to `0xffff_ffff` mapped to the first 2 GiB of that node's memory: crosstalk address `(offset << 31) + (PCI address - 0x8000_0000)`, target the widget field. The two firmware paths and IRIX agree for node 0, so a model needs the widget field and nothing more.
+The hub widget id that fills bits 23:20 is a property of the node, not of the PIC: observed 0xa on a Tezro and 0xb on an Onyx 350 graphics blade (see [prom-host-xio-port.md](../../software/firmware/ip35/prom-host-xio-port.md)); a plain Origin 350's is unread (inferred 0xb). So node 0's direct-map word is `0x00a00000` on a Tezro and `0x00b00000` on an Onyx 350. The window it serves is PCI `0x8000_0000` to `0xffff_ffff` mapped to the first 2 GiB of that node's memory: crosstalk address `(offset << 31) + (PCI address - 0x8000_0000)`, target the widget field. The two firmware paths and IRIX agree for node 0, so a model needs the widget field and nothing more.
 
 **64-bit direct address attributes, as IRIX builds them (`pcibr.o` `0x2228`, plus the `0x3330` and `0x3494` steps of `pcibr_dmatrans_addr`; read in full).** Same bits as the table at the start of the Direct64 section; the new content is the whole set that the three IO9 drivers produce for target widget `W`, and the meaning of each bit.
 
@@ -677,7 +677,7 @@ from `0x1fc4ccb4` to `0x1fc4cd64` and `0x1fc4ce1c` to `0x1fc4cf0c`. Global point
   plus `0x90`). The single post-store read at `0x1fc4cec0` reads `H + 0x200098` instead of `H + 0x98` (movn at
   `0x1fc4cebc`), and its value is unused on the path read. The poll loop at `0x1fc4ce1c` always reads `H + 0x98`.
 - The hub's widget number `w = *(0x9200000001c00020 + (N << 33)) & 0xf` (`0x1fc4cd1c`, `0x1fc4cd34`), the same local
-  widget-control register as in [prom-host-xio-port.md](../../platforms/ip35/prom-host-xio-port.md).
+  widget-control register as in [prom-host-xio-port.md](../../software/firmware/ip35/prom-host-xio-port.md).
 
 **Interrupt destination it programs (established as stores, inferred as a Bridge-format destination).** Before enabling
 anything the routine stores `+0x34` = `(w << 16) | (N << 7) | 0x8000` and `+0x3c` = `0x01800090` (both 32-bit, `0x1fc4cd4c`,

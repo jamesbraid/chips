@@ -4,12 +4,12 @@
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#answers-first","grade":"named-only","row":4,"section":"Answers first","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":5,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"platforms/ip22/prom-software.md#boot-flow-menu-and-commands","grade":"named-only","row":6,"section":"Boot flow, menu and commands","state":"To do"}
+{"doc":"software/firmware/ip22/prom-software.md#boot-flow-menu-and-commands","grade":"named-only","row":6,"section":"Boot flow, menu and commands","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":7,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":8,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":9,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":10,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"platforms/ip27/prom-node-numbering.md#what-was-read","grade":"named-only","row":11,"section":"What was read","state":"To do"}
+{"doc":"software/firmware/ip27/prom-node-numbering.md#what-was-read","grade":"named-only","row":11,"section":"What was read","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":12,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
 {"doc":"platforms/ip35/metarouter-route-and-roles.md#what-was-read-and-run","grade":"named-only","row":13,"section":"What was read and run","state":"To do"}
 {"doc":"devices/ioc3/README.md#short-answers","grade":"named-only","row":14,"section":"Short answers","state":"To do"}
@@ -832,18 +832,18 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3316,"section":"IP35 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3317,"section":"IP35 build","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3318,"section":"How the tree is filled","state":"To do"}
-{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#the-image-and-where-code-and-strings-sit","grade":"understood","row":3356,"section":"The image and where code and strings sit","state":"Done"}
+{"doc":"software/firmware/ip30/prom-keyboard-diagnostic.md#the-image-and-where-code-and-strings-sit","grade":"understood","row":3356,"section":"The image and where code and strings sit","state":"Done"}
 {"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":3357,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3358,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3359,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3360,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3361,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3362,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3358,"section":"Held images not in the table above","state":"To do"}
+{"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3359,"section":"Held images not in the table above","state":"To do"}
+{"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3360,"section":"Held images not in the table above","state":"To do"}
+{"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3361,"section":"Held images not in the table above","state":"To do"}
+{"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3362,"section":"Held images not in the table above","state":"To do"}
 {"doc":"devices/r10000_tlb/README.md#sources-and-grades","grade":"named-only","row":3363,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#sources","grade":"named-only","row":3364,"section":"Sources","state":"To do"}
 {"doc":"devices/mace/README.md#calendar-clock-established-sequences-inferred-chip","grade":"named-only","row":3365,"section":"Calendar clock (established sequences, inferred chip)","state":"To do"}
 {"doc":"devices/mace/README.md#ip32-prom-image-layout-established-usrcpufirmwareip32promimage-of-irix-6530-431872-bytes","grade":"named-only","row":3366,"section":"IP32 PROM image layout (established, `usr/cpu/firmware/ip32prom.image` of IRIX 6.5.30, 431872 bytes)","state":"To do"}
-{"doc":"platforms/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3367,"section":"Where the PROM writes Config","state":"Done"}
+{"doc":"software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3367,"section":"Where the PROM writes Config","state":"Done"}
 {"doc":"devices/l2/README.md#behaviour-checklist","grade":"understood","row":3368,"section":"Behaviour checklist","state":"Done"}
 {"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3369,"section":"Unknowns and the test that settles each","state":"To do"}
 {"doc":"devices/bedrock/README.md#what-the-prom-adds-to-the-census","grade":"named-only","row":3370,"section":"What the PROM adds to the census","state":"To do"}

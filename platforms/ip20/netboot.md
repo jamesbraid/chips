@@ -2,7 +2,7 @@
 
 What the 4.0.5D and 4.0.5G PROMs do to fetch a file over Ethernet: which boot strings reach the network code, the BOOTP request they
 send and what they accept back, the TFTP client, ARP, and where `netaddr` and the Ethernet address come from. The chip and HPC1 side is
-on [the Ethernet page](ethernet.md); the images and the rest of their software are on [the PROM page](prom-software.md).
+on [the Ethernet page](ethernet.md); the images and the rest of their software are on [the PROM page](../../software/firmware/ip20/prom-software.md).
 
 Images: 4.0.5D `SGI Version 4.0.5D Rev A IP20, Aug 19, 1992`, part 070-8116-004, sha256 `e6e1f1ed90d5979ef5829f823c2a4ff65ea24c3273a2b065a8b71abeba97f82f`;
 4.0.5G `SGI Version 4.0.5G Rev B IP20, Nov 10, 1992`, part 070-8116-005, sha256 `ae35c0971b594c9f028f79e2fd97bf45fbf170697b334d2ca8a4f46349d939bd`.

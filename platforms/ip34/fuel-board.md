@@ -1,6 +1,6 @@
 # Fuel (IP34) board: evidence, population, option slots and L1 identity
 
-What published manuals, public captures and public driver sources establish about the Fuel system board (IP34, IP35 architecture): its population, the PCI slots and their device numbers, the L1 identity it reports, the interrupt indices software sees, and the PROM's configuration lookup. Register behaviour of the Bedrock, XBridge, IOC3, L1 and processors is on their own pages; this page owns the Fuel's population and wiring. Related: [Fuel PROM class paths](prom-fuel-class-paths.md), [Fuel timekeeper](system-timekeeper.md), [IOC3 masks](ioc3-masks-and-driver-expectations.md).
+What published manuals, public captures and public driver sources establish about the Fuel system board (IP34, IP35 architecture): its population, the PCI slots and their device numbers, the L1 identity it reports, the interrupt indices software sees, and the PROM's configuration lookup. Register behaviour of the Bedrock, XBridge, IOC3, L1 and processors is on their own pages; this page owns the Fuel's population and wiring. Related: [Fuel PROM class paths](../../software/firmware/ip35/prom-fuel-class-paths.md), [Fuel timekeeper](system-timekeeper.md), [IOC3 masks](ioc3-masks-and-driver-expectations.md).
 
 ## Evidence
 

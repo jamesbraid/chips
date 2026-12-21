@@ -454,7 +454,7 @@ base = 0x1fb80000
 unit = "none"
 kind = "registers"
 grade = "established"
-from = ["devices/hal2/registers-extra.toml", "platforms/ip22/prom-environment.md#review-ip22-prom-environment-f3d2d71"]
+from = ["devices/hal2/registers-extra.toml", "software/firmware/ip22/prom-environment.md#review-ip22-prom-environment-f3d2d71"]
 
 [[region]]
 platform = "ip22"
@@ -463,7 +463,7 @@ base = 0x1fbd9800
 unit = "none"
 kind = "registers"
 grade = "established"
-from = "platforms/ip22/prom-environment.md#review-ip22-prom-environment-f3d2d71"
+from = "software/firmware/ip22/prom-environment.md#review-ip22-prom-environment-f3d2d71"
 
 [[region]]
 platform = "ip22"
@@ -484,7 +484,7 @@ length = 0x400000
 unit = "none"
 kind = "rom"
 grade = "established"
-from = "platforms/ip32/prom-rom.md#decode-established-crime-p-3-4-mace-p-133"
+from = "software/firmware/ip32/prom-rom.md#decode-established-crime-p-3-4-mace-p-133"
 
 # ---- SHub 2 (Altix, SN2): `base` is a register offset in the node-local space, as the SHub 2 pages write it ----
 # Offsets are the PROM name table's 32-bit values. A chip access adds the window base, local or the node's global one.

@@ -1,7 +1,7 @@
 # Crimson (IP17) PROM 4.0.3: what the reading left open
 
 Question. What did the reading of the Crimson PROM leave unsettled? The settled parts are on
-[the PROM software page](../platforms/ip17/prom-software.md); the byte-order survey is
+[the PROM software page](../software/firmware/ip17/prom-software.md); the byte-order survey is
 [byte-order.md](../software/firmware/byte-order.md).
 
 Status: **unknown** for everything below. Where a route is named it is the shortest one known.
@@ -15,7 +15,7 @@ Status: **unknown** for everything below. Where a route is named it is the short
   Would settle it: an observation from any Crimson. The project has none and has not proposed a test.
 - **How the hardware samples the `e2` bit.** The PROM only writes and prints the bit at `0xbfe00000` byte 0, bit 2. That it reaches the
   CPU's byte-order strap at the next reset is inferred, by the same bit and sense in the Everest IP19's mode-stream EAROM
-  ([platforms/ip17/prom-software.md](../platforms/ip17/prom-software.md#the-byte-at-0xbd800007-the-0xbfe00000-byte-and-e2endian)). Would settle it: an observation from any Crimson. The project has none and has not proposed a test.
+  ([software/firmware/ip17/prom-software.md](../software/firmware/ip17/prom-software.md#the-byte-at-0xbd800007-the-0xbfe00000-byte-and-e2endian)). Would settle it: an observation from any Crimson. The project has none and has not proposed a test.
 - **The part behind `0xbfe00000`.** Byte 0 is written without any ready check; byte `0x80` holds `0xba` on machines with a 4 MB
   secondary cache (inferred from the code, not from a manual). Whether the store is a non-volatile part, and what else lives at other
   offsets, is not read.

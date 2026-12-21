@@ -4,7 +4,7 @@ What an operating system can read from an EISA slot on the Indigo2 (Full House),
 The short answer: **only the four-byte product ID at `0xzC80` is read, by the kernel, and it is printed only when the kernel's `showconfig` flag is set; nothing else per slot is read by anything held.**
 Read from the IRIX 6.5.22 IP22 object `eisa.o` (a member of `io.a` in the `IP22boot` set, `io.a` sha256
 `022f8bdbc0627cf7c2896969dbbaa8bc42d9b5ec5bcc145995a8e2a02ca8effc`) and `kernel.o` (sha256 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`), the three PROM images in
-[prom-images.md](../../references/prom-images.md) (IP22 5.3 Rev E, IP24 5.3 Rev B10, IP28 6.2 Rev A), the public Linux `arch/mips/sgi-ip22/ip22-eisa.c` and the
+[prom-images.md](../../software/firmware/prom-images.md) (IP22 5.3 Rev E, IP24 5.3 Rev B10, IP28 6.2 Rev A), the public Linux `arch/mips/sgi-ip22/ip22-eisa.c` and the
 OpenBSD `sys/arch/sgi/sgi/eisa_machdep.c`, and the published MC specification (revision 1.15). Labels as in [AGENTS.md](../../AGENTS.md). Nothing here was measured on hardware.
 
 ## Where the slots are

@@ -39,4 +39,4 @@ Nothing was run. The text of the console output itself is an ordinary kernel pri
 | Does the PROM put error text on the display? | Yes, through `0x1fc68ad8`, 12 characters per request; which messages on which boards is unknown | established (mechanism), unknown (messages) |
 | Where else does the stop text go? | The console, by the ordinary kernel print path | inferred (not traced) |
 
-Which chimera type a given product reports is on the [brick class page](ip35-prom-l1-brick-class.md) and the controller side of the type letter in the sysco repository.
+Which chimera type a given product reports is on the [brick class page](../../software/firmware/ip35/ip35-prom-l1-brick-class.md) and the controller side of the type letter in the sysco repository.

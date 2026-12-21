@@ -20,7 +20,7 @@ follow.
 
 | Item | Kind | Library id or path | sha256 | Notes |
 |---|---|---|---|---|
-| Indigo PROM, 070-8088-xxx | PROM image | local copy only | `00b9565112db09e5d5d8a9592152bdf5bd9207dcc1986dc807e0d3b802754c01` | 262144 bytes; version not recorded ([prom-images](prom-images.md)) |
+| Indigo PROM, 070-8088-xxx | PROM image | local copy only | `00b9565112db09e5d5d8a9592152bdf5bd9207dcc1986dc807e0d3b802754c01` | 262144 bytes; version not recorded ([prom-images](../software/firmware/prom-images.md)) |
 | 4D/35 PROM, 070-8086-002 | PROM image | local copy only | `5fdc6b65cf60b2003b7df20cd85a6c90175fe10da68afa9fcaaf7b0a89ef6659` | 4.0.1 Rev C, 14 Feb 1992; 524288 bytes; no boot capture |
 | IRIS Indigo Workstation Owner's Guide, 007-9065-050 | owner's guide | techpubs mirror copy | not recorded | Resolved. Covers the Indigo workstation; which CPU variants it covers was not checked |
 | Indigo R3000 photographs | photos (21) | Library photo set | per file, in cache manifest | Exterior, interior, card cage and power supply |
@@ -42,7 +42,7 @@ follow.
 
 | Item | Kind | Library id or path | sha256 | Notes |
 |---|---|---|---|---|
-| Crimson PROM, 070-081x-005 | PROM image | local copy only | `46217a1c9a73f3e5eaec7eb955945ba4f5634c329e50063a7a08ddfa77d4ba33` | 4.0.3 Rev, 30 Apr 1992; 524288 bytes; boot capture held ([prom-images](prom-images.md)) |
+| Crimson PROM, 070-081x-005 | PROM image | local copy only | `46217a1c9a73f3e5eaec7eb955945ba4f5634c329e50063a7a08ddfa77d4ba33` | 4.0.3 Rev, 30 Apr 1992; 524288 bytes; boot capture held ([prom-images](../software/firmware/prom-images.md)) |
 | IRIS Crimson Graphics Upgrade Installation Instructions, 108-7035-020 | field document | Library cache copy | cache manifest | Crimson graphics upgrade |
 | IRIS POWER Series R4400-150 Upgrade Installation Instructions, 108-0105-001 | field document | Library cache copy | cache manifest | Inferred to be for a POWER Series board, which may be Crimson. The title does not name the board; not verified |
 | Crimson photographs | photos (19) | Library photo set | per file, in cache manifest | Exterior, interior and card cage, including the Elan card cage. Example: `crimson-1300-front.jpg`, sha `e12a707097d81cf3bf5b84c0210fe5d1ffc2f40c98a01ed23f8866507b559318` |
@@ -165,7 +165,7 @@ found. Searches for those names returned only restricted hits, which were not op
 ## Existing chips pages
 
 No chips page covers the Indigo R3000 or R4000, Crimson, Challenge, Onyx, Everest, MC, HPC1, IO4, EBus or the graphics
-named above. [prom-images.md](prom-images.md) lists PROM images for IP12, IP17 and IP20 only. The nearest pages are the
+named above. [../software/firmware/prom-images.md](../software/firmware/prom-images.md) lists PROM images for IP12, IP17 and IP20 only. The nearest pages are the
 Indy and Indigo2 PROM notes in `platforms/ip22/`, which are outside this scope. `devices/ioc4/` covers the IOC4 chip of
 the IP35 class. It is not the Challenge IO4 board.
 

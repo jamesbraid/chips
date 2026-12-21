@@ -3,7 +3,7 @@
 Mode: **spec-backed**. The memory and bus controller gate array of the R4000 SGI workstations. It joins the R4000 SysAD bus, the
 main-memory SIMMs, the GIO bus (and, on machines that have one, EISA), and holds the CPU control, watchdog, refresh, arbitration,
 error-reporting, semaphore and graphics-DMA registers. Registers: [registers.md](registers.md). The machine this page is written for
-is the Indigo R4000 board ([address map](../../platforms/ip20/address-map.md), [PROM reading](../../platforms/ip20/prom-software.md));
+is the Indigo R4000 board ([address map](../../platforms/ip20/address-map.md), [PROM reading](../../software/firmware/ip20/prom-software.md));
 the Indy and Indigo2 carry the same chip, so differences are stated per item.
 
 Also searched as: MC, memory controller, SGI MC chip, IP20 MC, Indy MC, `SYSID`, `CPUCTRL0`, `MEMCFG0`, `MEMCFG1`, `GIO64_ARB`, VDMA, virtual DMA engine, `gio_err_stat`, `cpu_err_stat`.
@@ -94,7 +94,7 @@ segment-1 comment), the PROM and kernel switch to 16 MiB memory units at 5 and a
 for the code. Revisions 2 and 4: `unknown`, no source names them and no log shows them.
 
 What reads the register (static scan for loads of `0xbfa0001c`, so a read through another base register would be missed; IRIX 6.5 base set `IP22boot`
-`kernel.o` sha256 `633902b9…`, `vino.o` `f7b71675…`; PROMs listed in [prom-images.md](../../references/prom-images.md)):
+`kernel.o` sha256 `633902b9…`, `vino.o` `f7b71675…`; PROMs listed in [prom-images.md](../../software/firmware/prom-images.md)):
 
 - IP22 5.3 Rev E: `0xbfc01a08` to `0xbfc01a20` keeps `SYSID & 0xf` and selects the 4 MiB or 16 MiB memory unit at 5; `0xbfc0b1f0` to `0xbfc0b200` stores `& 0xf` in the library's revision variable; `0xbfc02378` is the rev A stop above. IP24 5.3 Rev B10: `0xbfc01b08` to `0xbfc01b20` and `0xbfc0ab60`. No PROM code tests bit 4. `software expectation`.
 - Kernel `mlreset` (`kernel.o` `.text+0x40ac` to `+0x40c0`): `& 0xf` into `mc_rev_level`. Later code warns for 16 Mbit SIMMs below 3 and uses 16 MiB memory units at 5 and above (the IP22 kernel board code). `software expectation`.
@@ -137,9 +137,9 @@ Neither the stock PROM nor the kernel depends on the answer: the PROM's store cl
 
 ## What the Indigo PROM writes to the MC (4.0.5D)
 
-From the image `070-8116-004` (4.0.5D Rev A, 19 Aug 1992); sha256 `e6e1f1ed…` as in [prom-images.md](../../references/prom-images.md).
+From the image `070-8116-004` (4.0.5D Rev A, 19 Aug 1992); sha256 `e6e1f1ed…` as in [prom-images.md](../../software/firmware/prom-images.md).
 Addresses are PROM addresses; every value is read from the listing. The values match the later PROM's public source
-(the IP20 PROM source: start-up code and memory-configuration code), which is organised differently in places. Details of the little-endian flip are on the [PROM page](../../platforms/ip20/prom-software.md#the-flip-routine-and-what-runs-little-endian-software expectation-unless-marked).
+(the IP20 PROM source: start-up code and memory-configuration code), which is organised differently in places. Details of the little-endian flip are on the [PROM page](../../software/firmware/ip20/prom-software.md#the-flip-routine-and-what-runs-little-endian-software expectation-unless-marked).
 
 | Address | Access | What |
 |---|---|---|
@@ -191,7 +191,7 @@ fields: `get_mem_conf`, `bank_addrlo`, `banksz`, `szmem` in the Indigo kernel (t
   when it reaches unit `0x60` (`0x18000000`) it jumps to unit `0x80` (`0x20000000`). A bank needs a base that is a multiple of its size.
   So the MC's two memory windows are `0x08000000`–`0x17ffffff` and `0x20000000`–`0x2fffffff`; the header says the board holds at most 384 MiB, so the
   second window is at most 128 MiB on the Indigo. The specification also maps the first 512 KiB of memory a second time at physical zero (section 4, page 22, **established**; what that alias shows when no bank covers `0x08000000` is **unknown**, settled by a read at physical zero on a board with that bank empty).
-- **The two Indigo PROMs differ here (`software expectation` for both: 4.0.5D and 4.0.5G disassembled in the graphics DMA review below; the 4.0.5G differences are also in the [PROM comparison](../../platforms/ip20/prom-software.md#405g-differences)).**
+- **The two Indigo PROMs differ here (`software expectation` for both: 4.0.5D and 4.0.5G disassembled in the graphics DMA review below; the 4.0.5G differences are also in the [PROM comparison](../../software/firmware/ip20/prom-software.md#405g-differences)).**
   After sizing, the PROM clears memory with the MC's DMA engine in fill mode: `dma_ctl` ← 0 (no translation), `dma_cause` ← 0,
   `dma_memadr` ← `0x08000000`, `dma_mode` ← `0x5a` (long burst, incrementing, fill, graphics-to-host), `dma_count` ← `0x10000`, `dma_stride` ←
   `0x10000` (zoom 1, stride 0), `dma_size` ← `(total << 1) | 0x8000` (lines of 32 KiB, `total / 32 KiB` of them), `dma_gio_adrs` ← 0
@@ -534,7 +534,7 @@ Other workarounds in shipped software, all on this page: the kernel's revision-0
 
 The Indigo2's per-slot `gio64_arb` bits for graphics boards, the IMPACT probe's additions and the slot map are on [the Indigo2 GIO graphics slots page](../../platforms/ip22/gio-graphics-slots.md).
 
-The Indy and Indigo2 PROM's order of MC writes from reset to usable RAM, the bank-sizing algorithm for the rev 3 chip and a worked example are on [the Indy memory bring-up page](../../platforms/ip22/prom-memory-bringup.md).
+The Indy and Indigo2 PROM's order of MC writes from reset to usable RAM, the bank-sizing algorithm for the rev 3 chip and a worked example are on [the Indy memory bring-up page](../../software/firmware/ip22/prom-memory-bringup.md).
 
 The same chip family, but the board around it differs. Software expectation unless marked; sources are the public Indigo and Indigo2 PROM
 start-up sources (the IP20 PROM source (start-up code), the IP22 PROM source (start-up code)) and kernels (the IP20 and IP22 kernel board code), and the

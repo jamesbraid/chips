@@ -109,7 +109,7 @@ What the table establishes:
 when no node-EEPROM configuration record is found, has 29 rows of
 configuration word, CPU clock and Hub clock, selected by a board-
 identification word (IP35 PROM processor configuration,
-[C-brick table decode](../ip35/ip35-prom-cpu-config-table.md)). The rows
+[C-brick table decode](../../software/firmware/ip35/ip35-prom-cpu-config-table.md)). The rows
 carry no board name or part number (E). The rows at the R16000 clocks, decoded
 with the field layout in [IP59 section 6.5](ip59.md#65-the-1-ghz-configuration-word-that-prints-speed-333-tap-0x15)
 (E, table bytes of the held payload):
@@ -136,7 +136,7 @@ Row 16 (`0x549dad85`, 700 MHz, 16 MB) is reached by no selector. No row is
 1 GHz (E; also in [IP59 section 6.2](ip59.md#62-prom-6210-held-payload)).
 "Code" is the high nibble of the board-identification word (0, or 4 for
 the `0x4000` class, which adds `0x20` to the low nibble); "machine-type
-byte" is the byte the [C-brick page](../ip35/ip35-prom-cpu-config-table.md)
+byte" is the byte the [C-brick page](../../software/firmware/ip35/ip35-prom-cpu-config-table.md)
 reads as the compared machine class.
 
 How the printed tuples match the rows (E for the comparison, I for what it

@@ -6,7 +6,7 @@ chips are SGI's and its Linux platform code is public. This page is the overview
 the details are in the sub-pages.
 
 Status: the primary target is the Windows NT 4.0 and Windows 2000 system SGI shipped, so the shipped software ranks
-first: SGI's HAL (`halborg.dll`), the SGI drivers, and the system firmware (PROM 1.0002 to 1.1005, see [firmware.md](../../software/visws/firmware.md) for which are held), all read in Ghidra
+first: SGI's HAL (`halborg.dll`), the SGI drivers, and the system firmware (PROM 1.0002 to 1.1005, see [firmware.md](../../software/firmware/visws/firmware.md) for which are held), all read in Ghidra
 ([software/visws](../../software/visws/README.md), [NT drivers](../../software/visws/nt-drivers.md)). The public Linux
 platform code is a second, later source. **No manual or chip specification is held**
 ([what was read and what is missing](../../references/visws-sources.md)). Grades follow [the repository rules](../../AGENTS.md)
@@ -50,7 +50,7 @@ Platform facts, by what supports them:
 | Which bridge is bus 0 | inferred only | the firmware numbers bridge B first (counter starts at -1, so B is bus 0, A gets the next number); the HAL numbers B's window first too | established (firmware, `1.0006@0xf1f6f0`) |
 | Processor table at `0x1e00` | reads it | HAL reads it too; written by the firmware side | established |
 | PIIX4 and NS87307 set-up, soft power, reboot | partly | the boot block sets the chips up (power-management base `0xf80`, GPIO `0xfc0`, NS87307 power management `0xfc8`); the HAL reads the NS87307 bases back, steers six legacy interrupts through the NS87307, and does soft power and reboot, but never sets the PIIX4 power-management base | established (HAL, firmware) |
-| Memory controller and graphics memory split | none | HAL reads error and ECC registers only; the firmware's self-test probes the RAM and writes the sixteen bank registers, and `gfxmem_alloc` carves the graphics memory from `cogfxmem` ([boot-path.md](../../software/visws/boot-path.md#memory-controller-and-graphics-memory)) | firmware part established; the bank register bits inferred |
+| Memory controller and graphics memory split | none | HAL reads error and ECC registers only; the firmware's self-test probes the RAM and writes the sixteen bank registers, and `gfxmem_alloc` carves the graphics memory from `cogfxmem` ([boot-path.md](../../software/firmware/visws/boot-path.md#memory-controller-and-graphics-memory)) | firmware part established; the bank register bits inferred |
 | Contents of the PCI interrupt line register | not stated | the HAL writes a first-use ordinal, 1 to 16, and its bus handler maps the ordinal back to the Cobalt entry | established (HAL) |
 | System-side address of each bridge's PCI memory window | none | bus `0x80000000` to `0x83ffffff` at `0xf4000000` (bridge B) and `0xf0000000` (bridge A) | established (HAL translation routine and initial data) |
 | Cobalt APIC id at start-up | sets the enable bit only | the HAL and the firmware both write 4 into bits 27:24 when they read zero; reset value unknown | established that both write it; reset value unknown |

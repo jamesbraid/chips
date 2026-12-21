@@ -2,7 +2,7 @@
 
 The Indigo2 (IP22) and Indy (IP24) take an R4000 or R4400, an R4600 or R4700, or an R5000. Each processor reports a primary or secondary
 cache error through CP0 register 27, CacheErr, and the layouts differ. Labels as in [AGENTS.md](../../AGENTS.md); the second rating is the
-manual-page one. The stock PROM's own handling is in [the PROM page](prom-software.md#cache-error-vector-exception-report-and-prom-writes-ip22-53-rev-e).
+manual-page one. The stock PROM's own handling is in [the PROM page](../../software/firmware/ip22/prom-software.md#cache-error-vector-exception-report-and-prom-writes-ip22-53-rev-e).
 
 ## Where the exception goes
 

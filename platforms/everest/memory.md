@@ -3,7 +3,7 @@
 The MC3 board's configuration registers, the bank size, base and interleave encoding, and the way the CPU PROM places RAM from
 physical 0. Sources: the shipped `sys/EVEREST/mc3.h` and `evconfig.h` (identical to the 6.5.7 source copies), the CPU PROM source
 (the IP19 PROM source (MC3 configuration and the board designers' memory notes) and the IP25 copy), the kernel's MC3 code and the IO4 monitor
-([prom-software.md](prom-software.md)). The register reference `docs/memory.txt` is the board designers' own table. Labels follow
+([../../software/firmware/io4/prom-software.md](../../software/firmware/io4/prom-software.md)). The register reference `docs/memory.txt` is the board designers' own table. Labels follow
 [AGENTS.md](../../AGENTS.md); **established** means the source or shipped header states it. No MC3 data sheet or board manual is held.
 
 ## Answers first

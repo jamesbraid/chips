@@ -339,7 +339,7 @@ Bedrock nodes share one L1. It differs from the C-brick, whose L1 sits on its si
 from the Origin 350, where one IP53 board is the whole module. The module ids the IP35 PROM puts in
 its node board records are a different thing: it forms one per node board, with consecutive bay
 numbers, and its duplicate-position check compares them per node board (see
-[the PROM module-id page](../ip35/prom-module-ids.md)).
+[the PROM module-id page](../../software/firmware/ip35/prom-module-ids.md)).
 
 **Established** (`007-4653-001` pp. 21, 134, 144). A Cx-brick name carries the type letter `c`, the
 same letter as a C-brick. The example `001c07` is a Cx-brick in rack 001, slot 07. The slot is the
@@ -366,7 +366,7 @@ or the module-and-slot path. Route: a Cx-brick inventory with the `slab` paths.
   the IP35 PROM forms one module id per node board: bays *b* to *b* + 3 for node positions 0 to 3, and *b* for the router,
   letter `r`. Its duplicate rack-and-bay check compares only the 16-bit module id (rack, bay, type packed) of the type
   `0x11` board record of each NASID, so four bays count as four ids and a Cx-brick whose bays overlap another brick's is
-  refused ([module-id page](../ip35/prom-module-ids.md)). Established for the PROM; the controller's own numbering is the
+  refused ([module-id page](../../software/firmware/ip35/prom-module-ids.md)). Established for the PROM; the controller's own numbering is the
   inferred item below.
 - **KLCONFIG board type.** Every IP35 node board record the PROM builds, IP53 and IP59 alike, gets board type `0x11` (class
   CPU `0x10` plus type 1) at record offset 5; the same constant is the SN0 node board type in the IRIX source headers
@@ -374,7 +374,7 @@ or the module-and-slot path. Route: a Cx-brick inventory with the `slab` paths.
   IP59 name.
 - **IP59 against IP53.** In the six-row node-board name table (names `IP53_4CPU`, `IP53_2CPU`, `IP53_1CPU`, then
   `IP59_*`, socket masks `0x0f`, `0x05`, `0x01`) the IP59 rows differ from the IP53 rows only by the name string
-  ([the name-table question](../../platforms/ip35/ip35-prom-cpu-config-table.md)). The users of the table were not traced.
+  ([the name-table question](../../software/firmware/ip35/ip35-prom-cpu-config-table.md)). The users of the table were not traced.
 - **Does anything tie IP59 to a Cx-brick?** The Cx-brick addendum and the kernel's fallback name for an unreadable board
   EEPROM both say `IP53`, never `IP59`. The only thing found that does tie them is the IRIX `topology` script, which reads
   the node board names `IP53` and `IP59` alike and calls a node whose only board is one of those, with no interface board,
@@ -428,7 +428,7 @@ internal router).
 `L1_BRICKTYPE_TWISTER` as `0x36` (letter `6`) with the comment "IP53 & ROUTER".
 
 **Established** (IP35 PROM 6.210 and 6.211, read in full; see
-[the PROM module-id page](../ip35/prom-module-ids.md)). When the controller answers the type letter
+[the PROM module-id page](../../software/firmware/ip35/prom-module-ids.md)). When the controller answers the type letter
 `6`, the PROM also sends request `0x000e`, adds the low two bits of the answer's magnitude to the bay, with the answer's sign reapplied, turns
 an answer of 4 into the letter `R` and folds `6` to `c`.
 
@@ -452,7 +452,7 @@ be named `IP35`, not `IP53`.
 **Established** (IP35 PROM 6.210, in the brick-class question page). The letter `6` is not one of
 the five letters `7`, `8`, `9`, `0` and `Q`. Those set a nonzero board class in the PROM's
 classifier, so IP53 boards that answer `6` take the IP35 path. The classifier table is in
-[the IP35 PROM brick-class question](../ip35/ip35-prom-l1-brick-class.md).
+[the IP35 PROM brick-class question](../../software/firmware/ip35/ip35-prom-l1-brick-class.md).
 
 **Inferred** (controller side from the sysco repository, marked unverified there; the PROM's sum
 is established). The controller answers positions 0 to 3 for the four node boards and 4 for the
@@ -471,7 +471,7 @@ Software expectation, from running PROM 6.210 against a modelled brick (the PROM
   identically for all four boards, every node found only itself and the router ("Found 2 objects (1 hubs, 1 routers)"); once the serials
   differed it stopped with "Modules with duplicate rack/bay positions detected". A real Cx-brick therefore has to present a distinct
   serial and slot per node board to this PROM (or a different PROM runs on it), consistent with the PROM forming one module id per node
-  board (see [the PROM module-id page](../ip35/prom-module-ids.md)).
+  board (see [the PROM module-id page](../../software/firmware/ip35/prom-module-ids.md)).
 - The PROM reads the router's identity through the router's L1 window (a UART window); without anything behind it the PROM reports
   `cache_router_nic: timed out locking`.
 - Slot numbering inside a brick: the only lead is the 2004 syslog's processors `1.9.c` and `1.17.a`. Slots 9 and 17 are not the slots the guides give Cx-bricks (7, 11, 15), which would fit nodes taking slot numbers inside their brick, but one line from an unknown layout does not show it. Unknown.

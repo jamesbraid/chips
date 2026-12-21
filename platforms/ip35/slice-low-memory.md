@@ -128,7 +128,7 @@ protection of the two alias pages; [runtime-address-decode-changes.md](../../dev
   first 0x200 bytes of node 0's vectors into each other node's memory once per node, by one processor, and then sets that node's alias
   size to 8 KiB. Both processors of every Origin 2000 node then fetch their vectors through the cached alias; that slots A and B read
   the same memory there is **inferred** (Linux does not say the slots are not flipped). This is the only held evidence that the cached alias is not flipped, and it is for the Hub.
-- **IA-64 SN1.** The Itanium-based SN1 port writes size 0 to `PI_CALIAS_SIZE` ([sn1-ia64/fake-prom.md](../sn1-ia64/fake-prom.md)); it uses
+- **IA-64 SN1.** The Itanium-based SN1 port writes size 0 to `PI_CALIAS_SIZE` ([sn1-ia64/fake-prom.md](../../software/firmware/sn1-ia64/fake-prom.md)); it uses
   neither the cached alias nor the processor-dependent low memory.
 - The patents held (Bedrock family) and the Origin 3000 system architecture document have no word on either alias.
 
@@ -171,7 +171,7 @@ reached through the same segment in the same special space.
   (0x1fc6ad08 to 0x1fc6ad10), four 32 KiB stacks ending at the top of its 2 MiB window; it takes the slice from the whole
   doubleword of `PI_CPU_NUM` (routine 0x1fc6b530). Its "switching stack into UALIAS" step (message at 0x1fc70a38, printed at 0x1fc6acd8)
   and the mapping it calls UALIAS (RAM at physical 0x01a00000 with attribute 0) need only the fixed uncached alias of the reader's
-  node, not `PI_CALIAS_SIZE`: that resolves the open item in [IP27 node numbering](../ip27/prom-node-numbering.md) that no alias
+  node, not `PI_CALIAS_SIZE`: that resolves the open item in [IP27 node numbering](../../software/firmware/ip27/prom-node-numbering.md) that no alias
   register explains the PROM's node-0-numbered uncached RAM (**inferred**: the same fixed decode). The PROM contains no load or store through the
   compatibility segment ([decode-reset-and-kseg1.md](../decode-reset-and-kseg1.md)), so it never writes the vectors itself.
 - Had `mlreset(0)` never run, the PROM's 1 (4 KiB) would stay, and the vector area would still fit: everything `_hook_exceptions`

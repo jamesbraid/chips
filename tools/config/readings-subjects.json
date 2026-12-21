@@ -11,11 +11,13 @@
   {"match": "/rad_dd\\.o$", "dir": "devices/rad1"},
   {"match": "/(l1_command|l1|elsc)\\.o$|sio_l1\\.o", "dir": "devices/l1"},
   {"match": "/nic\\.o$", "dir": "devices/ds2502"},
+  {"match": "^IP35/.*/eeprom\\.o$", "dir": "software/firmware/ip35"},
   {"match": "/eeprom\\.o$", "dir": "devices/bedrock"},
   {"match": "/ecplp\\.o$", "dir": "devices/ecplp"},
   {"match": "/pic\\.o$", "dir": "devices/pic"},
   {"match": "/heart\\.o$", "dir": "devices/heart"},
   {"match": "/sn0drv\\.o$", "dir": "devices/hub"},
+  {"match": "^sbin/stand/symmon\\.IP32$", "dir": "software/firmware/ip32"},
   {"match": "^sbin/stand/", "dir": "software/firmware"}
  ]
 }

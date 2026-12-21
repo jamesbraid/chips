@@ -140,7 +140,7 @@ Full detail and addresses are in [hal-hot-path.md](../../software/visws/hal-hot-
   word `0x8ff`, high word one bit per processor id, `1 << processor number` of the processor that sets it (the bootstrap
   processor), then delivery mode NMI added. The local APICs use the flat model with logical id `1 << processor number`
   (destination format register `0xf0000000`). The PROM sets the boot processor's local APIC id to 0 and numbers the other processors from a counter, so
-  the bootstrap processor is id 0 ([local APIC state](../../software/visws/prom-console-path.md#local-apic-state-left-behind), PROM `1.1005`; software expectation). Whether the processor table the firmware leaves at `0x1e02` lists id 0 first is not shown.
+  the bootstrap processor is id 0 ([local APIC state](../../software/firmware/visws/prom-console-path.md#local-apic-state-left-behind), PROM `1.1005`; software expectation). Whether the processor table the firmware leaves at `0x1e02` lists id 0 first is not shown.
 - **Acknowledge.** None: the HAL writes nothing to the controller on delivery or at the end of an interrupt (the local APIC
   EOI only), unlike Linux 2.6, which masks the entry first and rewrites it at the end.
 - **Line 22.** The HAL's vector for entry 22 (Linux's audio line) is `0xb2` in all three tables. The NT audio driver connects
@@ -187,7 +187,7 @@ No Linux code programs the memory controller: the memory size is handed over by 
 status or refresh setting. Facts about the memory itself, from users' posts only (inferred): 100 MHz SDRAM, 256 bits wide
 plus ECC, in banks of six non-standard DIMMs; the 320 had two banks of 128, 256 or 512 MB (1 GB maximum), the 540 had
 four banks (2 GB maximum), the first bank always populated. Nothing says how the controller decodes banks, interleaves
-or reports ECC errors. The shipped NT HAL does touch the block, but only the ECC enable bit (register `+0x00`), the error status, address and syndrome (`+0x18`, `+0x28`, `+0x30`) and the clear-by-zero of the status ([nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs), software expectation); it reads no bank register, and the firmware writes the bank registers ([boot-path.md](../../software/visws/boot-path.md#memory-controller-and-graphics-memory)). Bank decoding and the register reset values stay unknown. **What would settle it:** the Cobalt specification, or a read of a real machine.
+or reports ECC errors. The shipped NT HAL does touch the block, but only the ECC enable bit (register `+0x00`), the error status, address and syndrome (`+0x18`, `+0x28`, `+0x30`) and the clear-by-zero of the status ([nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs), software expectation); it reads no bank register, and the firmware writes the bank registers ([boot-path.md](../../software/firmware/visws/boot-path.md#memory-controller-and-graphics-memory)). Bank decoding and the register reset values stay unknown. **What would settle it:** the Cobalt specification, or a read of a real machine.
 
 The frame buffer is the top 8 MB of memory that the kernel reserves from its own memory map; see the platform page.
 
@@ -228,7 +228,7 @@ with each register before and after it first writes it.
   copy recorded in CMOS is never acted on in the code read, so the claim that bits 31:8 are zero and bits 7:4 are `0xa` is
   **inferred** only, from the self-test's choice of that expression and the `Cobalt:a4` text a real machine reports. The
   self-test's "Cobalt-I/O Bus" row does return that expression as its result, so a revision outside `0xa0` to `0xaf` marks the
-  row a soft failure and the main module waits for Esc ([PROM console path](../../software/visws/prom-console-path.md); software
+  row a soft failure and the main module waits for Esc ([PROM console path](../../software/firmware/visws/prom-console-path.md); software
   expectation). The low nibble is not constrained: `0xa4` is not excluded. The NT graphics miniport also reads the revision and refuses the part when the
   low nibble is 0 or 8, and names the rest "A0" to "AF" by that nibble ([graphics overview](https://github.com/jamesbraid/cobalt/blob/main/devices/cobalt-graphics/README.md#physical-map-graphics-related-windows-only);
   inferred): the two reduced revisions are the ones without graphics, and any other low nibble is a full part. What would settle

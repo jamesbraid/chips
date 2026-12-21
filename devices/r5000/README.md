@@ -65,7 +65,7 @@ The other TLB-related registers (manual printed pp. 119-125 and 140-141), establ
 - Context BadVPN2 holds bits 31:13 of the failing address, loaded by hardware on a TLB refill, invalid or modified exception. PTEBase is software's.
 - BadVAddr is loaded by TLB refill, TLB invalid, TLB modified and address error exceptions, not by a bus error.
 - EntryLo C field (Table 6-6, printed p. 123): 0 cacheable non-coherent write-through, no write allocate; 1 the same with write allocate; 2 uncached; 3 cacheable non-coherent; 4 to 7 reserved.
-- The manual has no Watch register pair: its CP0 register figure (Figure 6-7, printed p. 118) lacks registers 18 and 19 and the text never mentions Watch. Inferred from that absence, so whether the part implements them is unknown. The O2 PROM writes zero to both and never reads them on an R5000 (see [the PROM page](../../platforms/ip32/prom-r5000.md#watch-registers-on-the-r5000-route)).
+- The manual has no Watch register pair: its CP0 register figure (Figure 6-7, printed p. 118) lacks registers 18 and 19 and the text never mentions Watch. Inferred from that absence, so whether the part implements them is unknown. The O2 PROM writes zero to both and never reads them on an R5000 (see [the PROM page](../../software/firmware/ip32/prom-r5000.md#watch-registers-on-the-r5000-route)).
 
 ## Reset entries
 
@@ -265,7 +265,7 @@ Parity-mode detail (EM bit 14 requiring one on this part) is under [Config](#con
 ## Software expectations
 
 - **IRIX kernel (6.5.7 source, read for this page; software expectation).** The kernel treats implementation `0x23` as the R5000 line, and sizes the secondary cache from Config as 512 KiB shifted left by SS when SC is clear, no secondary cache when SC is set. It carries two R5000 workarounds. One emulates the long-integer to floating-point conversions in software through the reserved-instruction trap, and runs only when PRId shows implementation `0x23` and major revision 1, so it matches the IDT item 11 revision split. The other is a user TLB-refill handler that executes a TLB probe before writing the entry and falls back to the general exception path when the probe finds a match, so a handler that would otherwise write a duplicate entry does not. The kernel's generic start-up enables that handler for `0x23` unconditionally. The probe matches the mechanism of the IDT item 4 workaround (probe in the refill handler, treat a hit as an invalid exception); the source builds that handler under a flag named for a BadVAddr work-around and never names the IDT erratum, and the IDT sheet does not mention BadVAddr, so that it is the item 4 fix remains an inference.
-- **O2 PROM:** see [the PROM's use of Config](../../platforms/ip32/prom-r5000.md#where-the-prom-writes-config). It forces K0 to 3, clears SE before cache work, and treats Count as half the pipeline clock.
+- **O2 PROM:** see [the PROM's use of Config](../../software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config). It forces K0 to 3, clears SE before cache work, and treats Count as half the pipeline clock.
 - **Public drivers (software expectation):** Linux and OpenBSD read the Config fields at the positions in the table above, size the primary caches as 4 KiB shifted left by IC and DC, and the secondary as 512 KiB shifted left by SS (`arch/mips/mm/c-r4k.c`, `sc-r5k.c`; `cache_r5k.c`).
 
 ## Behaviour checklist
@@ -274,7 +274,7 @@ Parity-mode detail (EM bit 14 requiring one on this part) is under [Config](#con
 |---|---|
 | register map | [Config](#config), [Status](#status), [Joint TLB](#joint-tlb), [LLAddr](#lladdr), [FCR31 and the FPU](#fcr31-and-the-fpu) and the constants in [devices/r5000_cp0/registers.md](../r5000_cp0/registers.md) |
 | reset values | [Reset entries](#reset-entries). The Config K0 and SE reset values and unset Status bits are undefined in the manual |
-| bring-up sequence | [Reset signals and sequence](#reset-signals-and-sequence) and [Boot-mode stream](#boot-mode-stream); the O2 PROM side is [the PROM's use of Config](../../platforms/ip32/prom-r5000.md#where-the-prom-writes-config) |
+| bring-up sequence | [Reset signals and sequence](#reset-signals-and-sequence) and [Boot-mode stream](#boot-mode-stream); the O2 PROM side is [the PROM's use of Config](../../software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config) |
 | interrupts | [Interrupts and the Interrupt register](#interrupts-and-the-interrupt-register) |
 | DMA and descriptor formats | Not applicable: the processor has no DMA engine and no descriptors. Its only inbound path is the external write to the Interrupt register, under Interrupts |
 | byte order | [Byte order](#byte-order) |

@@ -4,7 +4,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
-| [sal/](sal/README.md) | SN2 SAL calls: what the Altix kernel asks of firmware | Every firmware service the Linux ia64 SN2 (Altix and Prism) kernel calls, with function number, arguments, results... |
+| [firmware/](firmware/README.md) | Firmware: PROM pages by family | One directory per PROM family: what each PROM does from reset to the boot loader, read from the shipped images. |
 | [visws/](visws/README.md) | Visual Workstation 320 and 540: firmware and NT support software | What the SGI Visual Workstation 320 and 540 (Linux name `visws`; x86, Pentium II or III, Cobalt and Lithium chipset)... |
 
 ## boot
@@ -12,14 +12,6 @@
 | Page | Title | Summary |
 |---|---|---|
 | [elilo-ia64.md](boot/elilo-ia64.md) | ELILO on IA-64: what the boot loader hands the Linux kernel | How ELILO, the EFI boot loader of the SLES 9 and ProPack era Altix, loads a Linux/ia64 kernel, what it builds for it... |
-
-## firmware
-
-| Page | Title | Summary |
-|---|---|---|
-| [byte-order.md](firmware/byte-order.md) | Byte order in shipped SGI MIPS firmware and tools: what exists and what does not | Does any shipped SGI PROM or IRIX tool support a little-endian MIPS machine, and what can change a machine's byte order? |
-| [everest-prom-payloads.md](firmware/everest-prom-payloads.md) | CPU PROM payloads inside the Challenge and Onyx IO4 flash images | Real console logs of Challenge and Onyx machines (IP19 R4400, IP21 R8000, IP25 R10000) show the IO4 PROM downloading... |
-| [source-coverage.md](firmware/source-coverage.md) | Which SGI PROMs have IRIX source, and how the held images match it | For each PROM, board firmware, controller and option-card image we hold: whether the public IRIX 6.5.7 source tree... |
 
 ## kernel
 

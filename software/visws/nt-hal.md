@@ -114,7 +114,7 @@ to 17, video in 18 to 19, Lithium audio 22, two graphics-engine entries 24 and 2
    treats legacy IRQs 1 to 15 as virtual. The IDE channels (IRQs 14 and 15) bypass the 8259 and have their own Cobalt
    entries.
 3. **ISA-to-vector route tables. Established for content, inferred for meaning.** One 16-entry table of three bytes per
-   ISA IRQ is selected from the board generation (HAL "SYS TYPE" and "BOARD REV", see [boot-path.md](boot-path.md)):
+   ISA IRQ is selected from the board generation (HAL "SYS TYPE" and "BOARD REV", see [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md)):
    vector, a second number that is the Cobalt entry used when the 8259 flag is clear (it is ignored for an 8259 row), and a flag byte
    (bit 0: delivered through the 8259; bit 2: also needs the NS87307 interrupt steering, `HalpEnable307Int`, which is given the ISA
    IRQ number, not the second byte; bit 1, set on IRQs 14 and 15 in the middle, newest and 540 revision 0 tables but not in the oldest, `no8259` (flag byte 0) or `ide8259` (flag byte 1) tables, is returned by `HalpGetIntrDataByVector`;
@@ -179,7 +179,7 @@ special-cycle (stop grant) value through port `0xcfc`.
 ## Multiprocessor start-up
 
 1. `HalpInitMP` allocates, below 1 MiB, space for the real-mode stub; `HalpGetProcessorInfo` reads the count and table
-   at physical `0x1e00` ([boot-path.md](boot-path.md); the HAL maps physical page `0x1000` and reads at `+0xe00`: a 16-bit count, then
+   at physical `0x1e00` ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md); the HAL maps physical page `0x1000` and reads at `+0xe00`: a 16-bit count, then
    20-byte entries in the layout of an MP-specification processor entry, type 0, local APIC id, version, flags with bit 0 enabled and
    bit 1 bootstrap; the first entry's version byte decides whether startup IPIs and the APIC error vector are used; established); `HalStartNextProcessor` copies the stub and a copy of the
    processor context, builds a page-table image with the low memory identity-mapped (`HalpBuildTiledCR3`), writes the
@@ -205,7 +205,7 @@ special-cycle (stop grant) value through port `0xcfc`.
 ## NVRAM, flash and the SGI callbacks
 
 `HalpInitFlash` maps the flash at `0xfff80000` and `HalpInitEnvironmentVariables` loads the environment block described
-in [firmware.md](firmware.md); `HalGetEnvironmentVariable` and `HalSetEnvironmentVariable` read and write it
+in [../firmware/visws/firmware.md](../firmware/visws/firmware.md); `HalGetEnvironmentVariable` and `HalSetEnvironmentVariable` read and write it
 (`HalSetEnvironmentVariable` special-cases `passwd_key`; the reason was not read). The callback table
 (`sgixCallbackRegister`, `sgixExecuteCallback`) lets SGI's drivers hook fatal and corrected memory-error events. The callback interface is described under "The SGI-specific HAL interface" below; its consumers are in
 [devices/cobalt-graphics](../../devices/cobalt-graphics/) and the SGI driver set.
@@ -299,9 +299,9 @@ Against the open list in [questions/visws-open.md](../../questions/visws-open.md
   clears in the NMI path, and a mask bit; the HAL masks nothing before end of interrupt for the clock. Reset state and
   the id field remain unknown.
 - **Board type.** The HAL does not probe hardware for it: the firmware's ARC tree carries the model and board
-  revision bytes ([boot-path.md](boot-path.md)), so the 540 probe slip in Linux has no counterpart there.
+  revision bytes ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md)), so the 540 probe slip in Linux has no counterpart there.
 - **Processor table producer.** The table at `0x1e00` is read by the HAL as well, so it is the firmware's output, not something
-  a Linux boot loader invents; the firmware writes it from every running processor ([boot-path.md](boot-path.md)).
+  a Linux boot loader invents; the firmware writes it from every running processor ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md)).
 - **Memory controller.** The NT HAL does program and read the Cobalt memory block at `0xc6000000` (table above), but only
   ECC enable and error status; bank decoding and the frame-buffer placement are still unread. The graphics split reaches the HAL only as memory descriptors, see [Memory banks and the graphics split](#memory-banks-and-the-graphics-split); the HAL never decodes banks.
 - **Bus numbering.** The HAL addresses bridge B's window first (index 0 at `0xfd000000`) and bridge A second, matching
@@ -417,7 +417,7 @@ pages; an aligned bank is also remapped through KSEG0). The graphics miniport re
   same at `0x8001858f`, `0x800189da` and `0x8001e911`. The timer cap (`and 0x7fffffff`, compare `0x989680`, `0x80013650`) is a mask, not an
   `0x80000000` operand.
   The placement is the firmware's: the PROM carves the type-`0x16` pieces in 32 MiB steps from
-  `0x2000000`, not at the top of RAM ([boot-path.md](boot-path.md#memory-controller-and-graphics-memory)); Linux's top-of-RAM frame
+  `0x2000000`, not at the top of RAM ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#memory-controller-and-graphics-memory)); Linux's top-of-RAM frame
   buffer is Linux's own. The "N MB Graphics, M MB NT" line is a sum over the descriptors (above). With 128 MiB of RAM the PROM's
   built-in pair is 4 MiB and 8 MiB, so a 36 MiB figure comes from `cogfxmem` or from whatever descriptors the firmware stand-in supplies.
   The HAL's own mapping uses three things:
@@ -435,7 +435,7 @@ pages; an aligned bank is also remapped through KSEG0). The graphics miniport re
     therefore physical `0x2000000`; an `0x8xxxxxxx` address that comes from the HAL or the kernel is a virtual address, not a bus address.
     The loader uses the same convention (physical OR `0x80000000`, for example for its own heap in `arcldr.exe`).
   The boot frame buffer's base is therefore whatever the first type-`0x16` descriptor says: `0x2000000` under PROM 1.1005, whose
-  first 4 MiB piece starts at the first 32 MiB step ([boot-path.md](boot-path.md#memory-controller-and-graphics-memory)). A base such
+  first 4 MiB piece starts at the first 32 MiB step ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#memory-controller-and-graphics-memory)). A base such
   as `0x1c00000` appears as no constant in either HAL, the loader, the miniport or the display driver, so it is a value of the
   descriptor list in front of the HAL, not of the HAL (inferred; what settles it is the list the stand-in firmware hands over, or the
   `GraphicsMemory` registry value the HAL then writes). The same list feeds the miniport's bank list, which is why the miniport and the
@@ -448,7 +448,7 @@ pages; an aligned bank is also remapped through KSEG0). The graphics miniport re
   (`"total,b0,b1,..."`). A restart applies it: the firmware turns the variable into the special-memory descriptors the HAL
   reads (the install guide 007-3703-003 says a restart prompt appears and that the largest value offered is the installed
   memory minus 64 MB that NT reserves). What the PROM does with the string is the firmware side of
-  [firmware.md](firmware.md) (the variable name `cogfxmem` is in the PROM image); not re-read here.
+  [../firmware/visws/firmware.md](../firmware/visws/firmware.md) (the variable name `cogfxmem` is in the PROM image); not re-read here.
 - **Bank decode registers. Unknown.** The HAL touches no Cobalt register that carries a bank address or size; the only
   memory-controller registers it uses are the ones above (ECC enable, error status, address and syndrome). The sixteen
   bank registers the firmware sizes memory from (`firmware.md`) are not used by any Windows code read.
@@ -600,7 +600,7 @@ tables (no symbols). Two newer 1999 NT 4.0 HAL builds are compared in the follow
 
 ## What the PROM 1.1005 trace says about the HAL's open points
 
-From the [ARC services and tree section](boot-path.md#arc-firmware-services-tree-and-descriptors-at-byte-level-11005) (PROM 1.1005,
+From the [ARC services and tree section](../firmware/visws/boot-path.md#arc-firmware-services-tree-and-descriptors-at-byte-level-11005) (PROM 1.1005,
 every access read in the listing). The PROM is a second reader of the same registers, not a specification: where it does not touch
 a register the point stays open.
 

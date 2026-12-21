@@ -4,7 +4,7 @@ Linux does not probe the IRU. It asks the PROM, through SGI-specific firmware ca
 bridges and routers, and it reads a per-node configuration graph the PROM built. This page records that interface as far
 as SGI's Linux platform code defines it, so a machine model knows what the PROM must answer. It holds no register facts;
 the chassis and blades are on [altix-4700-iru.md](altix-4700-iru.md), the node address map on
-[address-map.md](address-map.md) and the call list on [the SAL page](../../software/sal/README.md).
+[address-map.md](address-map.md) and the call list on [the SAL page](../../software/firmware/snprom/sal/README.md).
 
 The other direction, the PROM's own discovery of nodes and routers before Linux runs, is in [SHub 2 router discovery](../../devices/shub/shub2-router-discovery.md): the minimum ordered answers for a one-node and an N-node first discovery are in its section 8a, and the halt branch at `0xff4b7c66` (reached only with route 0 and a matching node id, or through a silent system-controller request) is in section 8b.
 

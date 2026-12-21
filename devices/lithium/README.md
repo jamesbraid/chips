@@ -22,7 +22,7 @@ platform is in [platforms/visws](../../platforms/visws/README.md).
   the 320 needs 3.3 V or universal cards. Which slots hang off which bridge is unknown.
   The windows above are those of the Visual Workstation 320 as the held PROM and kernel code use them; the 540's window assignments are
   not independently held (inferred to match). No Lithium register has an established reset value.
-- **Memory and I/O windows (software expectation, NT HAL initial data and PROM; [boot-path.md](../../software/visws/boot-path.md#pci-bus-numbering-and-windows),
+- **Memory and I/O windows (software expectation, NT HAL initial data and PROM; [boot-path.md](../../software/firmware/visws/boot-path.md#pci-bus-numbering-and-windows),
   [nt-hal.md](../../software/visws/nt-hal.md#pci-numbering-and-resource-assignment)).** Each bridge passes 64 MiB of PCI memory,
   bus addresses `0x80000000` to `0x83ffffff` on both buses, from the CPU addresses `0xf4000000` (bridge B) and `0xf0000000` (bridge A).
   I/O cycles are by x86 port number: bridge B takes ports `0x0000` to `0x7fff` and bridge A `0x8000` to `0xffff` (HAL ranges; the PROM's
@@ -32,7 +32,7 @@ platform is in [platforms/visws](../../platforms/visws/README.md).
   channels, at a third window, `0xff001000`, driven by SGI's own sound driver. The audio interrupt is Cobalt line 22.
 - **Other windows in the same region are not audio (unknown).** The PROM's boot code on Lithium generation 5 copies a table into
   a 4-page window at `0xff018000` (gated on the stamp at `0xff01c004`), and the region also has windows at `0xff004000` and
-  `0xff01c000`; see [boot-path.md](../../software/visws/boot-path.md). Neither the NT audio driver (all three builds) nor the
+  `0xff01c000`; see [boot-path.md](../../software/firmware/visws/boot-path.md). Neither the NT audio driver (all three builds) nor the
   Linux driver touches these windows ([audio.md](audio.md)), so what they are is unknown. The table is a 256-dword block from the PROM's data module in which 117 dwords are
   written (the others hold a filler value the copy skips); the copy is the only access to the window recorded, and no read of it back was traced (software expectation).
   Unpacking the 1.1005 data module and decoding those dwords, or a specification, would settle it.
@@ -199,7 +199,7 @@ The chip sits behind x86 processors, so its words are little-endian as the CPU s
 
 ## Revision differences
 
-Several generations are visible in shipped code, software expectation: the PROM maps bridge B's revision byte and the build-stamp word at `0xff01c004` to a Lithium generation, 1 when the byte is zero, 2 to 5 for four stamp values and 6 above the last, and treats generation 5 (`0x366c3dfb`) specially (the `0xff018000` table window and the `0x4100` host-control store; see [boot-path.md](../../software/visws/boot-path.md#older-releases-and-reset)); the HAL carries one interrupt vector table for each of three board generations, with the same value for line 22 in all three ([audio.md](audio.md#4-interrupts)); and the bridge revision byte at window `+0x08` decides where the bus number lives (zero: top byte of `+0x40`; above zero: `+0x44`). The registers' differences between generations beyond these are unknown; a Lithium specification or a PROM for generations 1 to 4 would settle it.
+Several generations are visible in shipped code, software expectation: the PROM maps bridge B's revision byte and the build-stamp word at `0xff01c004` to a Lithium generation, 1 when the byte is zero, 2 to 5 for four stamp values and 6 above the last, and treats generation 5 (`0x366c3dfb`) specially (the `0xff018000` table window and the `0x4100` host-control store; see [boot-path.md](../../software/firmware/visws/boot-path.md#older-releases-and-reset)); the HAL carries one interrupt vector table for each of three board generations, with the same value for line 22 in all three ([audio.md](audio.md#4-interrupts)); and the bridge revision byte at window `+0x08` decides where the bus number lives (zero: top byte of `+0x40`; above zero: `+0x44`). The registers' differences between generations beyond these are unknown; a Lithium specification or a PROM for generations 1 to 4 would settle it.
 
 ## Interrupts from PCI devices (software expectation, with a caveat)
 

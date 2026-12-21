@@ -16,7 +16,7 @@ Also searched as: 070-8086-002, 070-8088, 4D/35 PROM, "LG1/GR2, Feb 14 1992", "G
 - **Is 070-8086-002 the 4D/35 workstation PROM or an Indigo PROM, and should both be catalogued as board IP12?** It is the 4D/30 and 4D/35 workstation PROM (its checksum
   `0x049af412` is the one on the Personal IRIS assemblies, see [board-revisions.md](board-revisions.md)); the Indigo PROMs are the 070-8088 images. Both run on the same
   board family, IP12, which tells the products apart by bit 15 of the word at `0x1fbd0000` (below). Catalogue both as board IP12, as products "4D/35" and "Indigo"
-  (as [references/prom-images.md](../../references/prom-images.md) does). Established for the identity, from the checksum and the image text.
+  (as [software/firmware/prom-images.md](../../software/firmware/prom-images.md) does). Established for the identity, from the checksum and the image text.
 - **Does any held image carry the build "LG1/GR2, Feb 14 1992"?** No. The only held image dated Feb 14 1992 is 070-8086-002, whose banner reads "GR1/GR2/LG1, Feb 14, 1992";
   the "LG1/GR2" banners held are the 070-8088 images (Rev C Jul 9 1992, Rev D Mar 24 1992). The Feb 14 text with "LG1/GR2" appears only in a 2004 Usenet post (details in the images paragraph below).
 - **On Rev C, does the LG1 board scan run before or after the interrupt diagnostic?** Before. The power-on diagnostics run the graphics diagnostic (its head 1 then head 0 probe,
@@ -273,7 +273,7 @@ The network boot and install path is on [the netboot page](netboot.md), the audi
 
 Images held: 070-8088-xxx (4.0.1 Rev C, Jul 9 1992, 256 KiB, the usable file is the `.bin`; its `.u56` twin is the same data with every byte pair swapped), 070-8088-002 (4.0.1 Rev D, Mar 24 1992, only a swapped `.u56` is held; swap
 it to read it), 070-8086-002 (4.0.1 Rev C, Feb 14 1992, a 512 KiB file of which the first 256 KiB is code). The reset vector is `0xbfc00000: j 0xbfc00200`. Their PIC1 behaviour is the sequence on the
-[PIC1 page](../../devices/pic1/README.md#bring-up-as-the-prom-does-it-binary). Hashes are in [references/prom-images.md](../../references/prom-images.md). The PROM has an EEPROM environment, a boot menu and serial and graphics consoles; none was read here.
+[PIC1 page](../../devices/pic1/README.md#bring-up-as-the-prom-does-it-binary). Hashes are in [software/firmware/prom-images.md](../../software/firmware/prom-images.md). The PROM has an EEPROM environment, a boot menu and serial and graphics consoles; none was read here.
 
 Search for the Feb 14 1992 build, 2026-11-27: the only image with that date is 070-8086-002 (sha256 `5fdc6b65...`), whose banner reads `GR1/GR2/LG1, Feb 14, 1992`. The string `LG1/GR2, Feb 14, 1992` appears in a 2004 Usenet post quoting a Rev C Indigo's `version` output (message-id `408cb5bd$0$270$4d4ebb8e@read.news.de.uu.net`), not in any held file. No IP12 image is in the firmware assets, and the Library search found no IP12 image. The `.u56` twins were checked with a byte swap: `070-8088-xxx.u56` swaps to the `.bin` exactly, and `070-8088-002.u56` swaps to a Rev D banner (sha256 `3d1abc6a...`), which the mirror's version note files as 070-0800-002.
 
@@ -335,6 +335,6 @@ Checked against the code and the PROM images, and matching:
 - CPU interrupt numbering: the dispatch records are at `.data+0x70`. The 8254 counter attribution rests on the INT2 acknowledge bits that the two clock routines write.
 - Address map: the PIC1 offset `0x80008` is the three-way mask register, not graphics DMA. The other PIC1 offsets match the header. The HPC1 offsets, the HPC1 `+0xc0` store (`0xbfc0022c`, in the delay slot of the first probe branch) and the INT2 offsets match the code. The register-level checks are on the [PIC1 page](../../devices/pic1/README.md).
 - Real-time clock: the IP12 kernel uses 32-bit word accesses at `+4n`, the same width IP20 software uses, so this is not a difference (the dp8573a page says so). Cycle counter: matching.
-- PROM images: banners and hashes match Rev C (Jul 9 1992), Rev D (Mar 24 1992) and 070-8086-002 (Feb 14 1992). The Rev D banner date is earlier than Rev C's, and the mirror's version note names that file 070-0800-002. Both are recorded in `references/prom-images.md`.
+- PROM images: banners and hashes match Rev C (Jul 9 1992), Rev D (Mar 24 1992) and 070-8086-002 (Feb 14 1992). The Rev D banner date is earlier than Rev C's, and the mirror's version note names that file 070-0800-002. Both are recorded in `software/firmware/prom-images.md`.
 
 Not yet checked: the SCSI flush check beyond `wd93dma_flush`; the Ethernet and serial rows; the PROM's `+0xd0b` writes; the `GE` and `VR` names in the PROM tables; NVRAM access counts; and the schematic part table beyond sheets 6 and 8.

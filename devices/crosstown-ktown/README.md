@@ -205,7 +205,7 @@ transcription and nothing in it is graded above inferred without a second source
   Nothing in `kona.a` reads the Ktown slot back by that displacement, other than one save-and-restore around the board-structure ioctl (see the unknowns table).
   `gfxinit` (which `gfxinfo` is a link to, 6.5.30 `usr/gfx`) carries a bare `KT` string at `0x27d18`, in a run of pipe board labels (`RM0`..`RM3`, `TM0`..`TM3`, `BP`, `DG`, `DGOPT`).
   **Software expectation** that the label exists and that its `kona_info` routine only prints the Ktown record under it (disassembly; see the unknowns table). No code that steers behaviour from the record was found.
-- **Software expectation** (IP35 PROM, [Kona widget discovery](../../platforms/ip35/prom-kona-widget-discovery.md)): the PROM reads the pipe's identity text through the widget's one-wire port at `+0x98`, where the kernel uses `+0x9c`. That both offsets reach one chain is **inferred**; a read of both on a real pipe settles it.
+- **Software expectation** (IP35 PROM, [Kona widget discovery](../../software/firmware/ip35/prom-kona-widget-discovery.md)): the PROM reads the pipe's identity text through the widget's one-wire port at `+0x98`, where the kernel uses `+0x9c`. That both offsets reach one chain is **inferred**; a read of both on a real pipe settles it.
 - **Established** (`hinv`, `configmon`, `icrash`, 6.5.30): the `KTOWN` string is in `configmon`
   (`0xa3c80`) and `icrash` (`0x1cf8d8`) and in the `kona` archive (`0x52230`), but not in `hinv`.
   `hinv` holds only the lower-case `xbox_dualxtown` name and a generic board line format (name, barcode,

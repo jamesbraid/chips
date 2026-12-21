@@ -156,7 +156,7 @@ takes from the kernel header; here they are PROM data. (Established; the entry l
    `0xff423610`, was not decoded), reached from `0xff569520` and `0xff551a80`.
 5. `0xff551a80` is called from the I/O dispatcher `0xff542e20` (the switch on `id - 0x02000051`): from the case for `0x55`
    (`SN_SAL_IOIF_GET_HUBDEV_INFO`) at `0xff543a7c` and from the case for `0x5b` at `0xff54315c`, and from `0xff544afc` and `0xff544bac` (not traced). The
-   `0x55` call is the one [the SAL runtime page](../../software/sal/sn2-runtime.md) describes for the SHub 1 image as the deferred hub and bus initialisation
+   `0x55` call is the one [the SAL runtime page](../../software/firmware/snprom/sal/sn2-runtime.md) describes for the SHub 1 image as the deferred hub and bus initialisation
    that runs before the node record is copied out; that `0xff551a80` is that routine is inferred from the shared caller.
 
 So a TIOCE is found by the generic widget scan that the first I/O information call of the kernel starts (inferred from the callers above), not by the TIO

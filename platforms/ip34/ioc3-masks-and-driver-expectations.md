@@ -16,7 +16,7 @@ IOC3 is on [the chip page](../../devices/ioc3/README.md).
 - **The class source.** `ioc3_attach` (`ioc3.o` `0x38c`) loads the 64-bit board word through the first doubleword of its literal
   pool, `0x9000000034000000`, plus the node number shifted left 33 (the node is bits 39:33 of a saved address, **inferred** to be the chip's window address,
   `0x588` to `0x59c`), and masks bits 15:12 (`0x5a4` to `0x5a8`). The pool's second doubleword is `0x9000000014000000`, used
-  for the local-node tests below. Both are the words of [the board-word page](../ip35/ip35-board-word-and-config-block.md).
+  for the local-node tests below. Both are the words of [the board-word page](../../software/firmware/ip35/ip35-board-word-and-config-block.md).
 - **The three masks** (each stored with `ioc3_subdev_enables`):
 
   | Class (bits 15:12 of the word) | Mask | Bits set | Read at |
@@ -58,7 +58,7 @@ IOC3 is on [the chip page](../../devices/ioc3/README.md).
   attributes the difference to the Fuel having one processor module while the others have two. That reasoning is not
   evidence. A Fuel guide page pairs sockets 0 and 2 and requires the first pair (printed pages 31 and 60; not re-read here). So the OpenBSD address maps the Fuel's DIMM indices 0 and 2 to components 4 and 6.
   Whether the shipped PROM asks for the same components was not traced: the record fetch is described on
-  [the memory bring-up page](../ip35/prom-memory-bringup.md) without the component numbers.
+  [the memory bring-up page](../../software/firmware/ip35/prom-memory-bringup.md) without the component numbers.
 - OpenBSD's L1 display routine returns "not supported" for the Fuel (`l1.c`, `l1_display`); the controller side of the display
   request is in [the L1 page](../../devices/l1/fuel-l1-brick-type.md) only for the type letter.
 

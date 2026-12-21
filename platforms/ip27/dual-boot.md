@@ -4,8 +4,8 @@ Question answered: on the Origin 200, Origin 2000 and Onyx2 node board (IP27, Hu
 image carry both a big-endian build (for IRIX) and a little-endian build (for Windows NT), and what survives a reset that a boot selector could use.
 The IP27 and IP35 boards share the record, the processor and the question, so the evidence is written once, in [IP35 dual boot](../ip35/dual-boot.md)
 (the lane reading, the entry template, the flash-rewrite consequences). This page gives the IP27 specifics and links the rest: [reset mode
-bits](../ip35/reset-mode-bits.md), [power and reset domains](power-and-reset-domains.md) (the reset-kind table and `0x81`), [PROM environment](prom-environment.md),
-[node numbering](prom-node-numbering.md) and [byte order in shipped firmware](../../software/firmware/byte-order.md).
+bits](../ip35/reset-mode-bits.md), [power and reset domains](power-and-reset-domains.md) (the reset-kind table and `0x81`), [PROM environment](../../software/firmware/ip27/prom-environment.md),
+[node numbering](../../software/firmware/ip27/prom-node-numbering.md) and [byte order in shipped firmware](../../software/firmware/byte-order.md).
 
 Sources, in addition to those pages: the IP27 PROM 6.156 payload (first doubleword and the record at `0x60`, read for this page), the public IRIX 6.5.7
 the IP27 PROM source (flash and execute commands, build rules, reset entry), the flash-update command source for SN0 and the SN NVRAM header, the R10000 manual 2.0 and the
@@ -75,7 +75,7 @@ The reset vector, the first words and the early check are the IP35 ones (`j` and
 |---|---|---|---|---|---|---|
 | Node boot flash (1 MiB, 16 sectors), record at `0x60` | the mode word, clocks, flash timing, the checksum adjust, a flash counter | kept | kept; word re-applied by replay | kept; word not re-applied | an erase of sector 0; an interrupted flash (the IRIX tool ignores an interrupt for that reason) | layout *established*; replay *inferred* |
 | Node flash sectors 14 and 15 (`0xe0000` to `0xfffff`) | the node PROM's own variables and its message log | kept | kept | kept | the PROM's log handling; a code reflash does not reach them: the source's flasher erases sectors 0 to 13 only (mask `0x3fff`) and refuses an image over 14 sectors | contents and the erase range *established* (source) |
-| Base I/O Timekeeper NVRAM (ST M48T35, 32 KiB), one per base I/O board | every ARCS variable, `console`, inventory, a restart block (8 bytes, not checksummed) | battery-backed | kept | kept | a bad checksum or revision byte (the IO6 PROM reinitialises to defaults), `resetenv`, battery loss | layout and clearing rule *established* ([PROM environment](prom-environment.md)) |
+| Base I/O Timekeeper NVRAM (ST M48T35, 32 KiB), one per base I/O board | every ARCS variable, `console`, inventory, a restart block (8 bytes, not checksummed) | battery-backed | kept | kept | a bad checksum or revision byte (the IO6 PROM reinitialises to defaults), `resetenv`, battery loss | layout and clearing rule *established* ([PROM environment](../../software/firmware/ip27/prom-environment.md)) |
 | Kernel restart marker: Hub processor-interface register at local offset `0x1000418` (the register's name is inferred) | a restart or reboot code (`0x0ead0030` or `0x0ead0040`) the kernel stores before a whole-Hub reset | cleared (reset value not known) | kept across a Hub reset by the PROM's own reliance; the PROM overwrites it later in start-up | kept | the PROM's overwrite; power-on | *software expectation*; reset value *unknown* |
 | Module controller NVRAM (2 KiB, `scr` and `scw` commands) | not traced | kept (standby domain) | kept | kept | not known | *unknown* |
 | Main memory | whatever a loaded program left | lost | the PROM redoes memory configuration and directory initialisation on each pass; whether contents survive is not stated | not stated | | *unknown* |
@@ -119,7 +119,7 @@ Whether the PROM verifies the byte sum at start-up is not known. The payload car
 **Where the RAM copy can live.** No fixed address is stated anywhere held, and the address is not a hardware property: any 64 KiB of node 0 memory that the PROM no longer needs and the next program
 does not yet use will do. The PROM publishes the memory it keeps in a directory at node offset `0x2000` (64-byte entries; magic `0x434d5f53505f5357`, offset at `+0x08`, pointer at `+0x10`, size at `+0x18`,
 count at `+0x20`, stride at `+0x28`; index 4 is the free-memory entry, index 5 the symmon stack, index 7 the kernel variables; public Linux `kldir.h` and `addrs.h`; *software expectation*). The PROM's own build of the
-directory is at "Initializing kldir" (`0x1fc515cc`, [node numbering](prom-node-numbering.md)); the payload holds the magic as a literal once, at `0xddb00`. Which entries the 6.156 PROM fills, and what the free-memory entry
+directory is at "Initializing kldir" (`0x1fc515cc`, [node numbering](../../software/firmware/ip27/prom-node-numbering.md)); the payload holds the magic as a literal once, at `0xddb00`. Which entries the 6.156 PROM fills, and what the free-memory entry
 holds on a given machine, were not read. *Unknown*. Smallest test: a read-only dump of node 0 physical `0x2100` to `0x213f` from the PROM monitor or the kernel debugger. It needs a running machine and no write.
 
 **Lane a little-endian processor sees on real flash.** *Unknown*, no read-only test exists: the read has to come from a little-endian processor, and that needs a flash write (the mode word) with a recovery plan.
@@ -139,7 +139,7 @@ holds on a given machine, were not read. *Unknown*. Smallest test: a read-only d
 | Whether Config bit 15 can be written by software on R10000 and R12000 | the NEC VR10000 and VR12000 manuals (held) for a write mask; otherwise a write test | the manual: no |
 | Flash part, command set and the sector holding the record | the part's data sheet from a board; the PROM's flasher routine | no |
 | What the 6.156 `powerflash` command does beyond the raw prompt (grammar action not decoded) | read the command grammar tables | no |
-| Whether IRIX or the PROM reads the NVRAM endian byte on these boards | the IO6 PROM's variable table has no row for it (offset `0x467` is `nogui`, [boot loader](prom-boot-loader.md)); the IRIX nvram code is not read (no reader found by name search) | no |
+| Whether IRIX or the PROM reads the NVRAM endian byte on these boards | the IO6 PROM's variable table has no row for it (offset `0x467` is `nogui`, [boot loader](../../software/firmware/ip27/prom-boot-loader.md)); the IRIX nvram code is not read (no reader found by name search) | no |
 | The R12000 board's source of the mode word (table row or flash record) | read `ip31_get_config` against the flash record path | no |
 | Reset value and writability of the kernel-restart marker register | the Hub specification, or the PROM's first read on a cold path | no for the PROM read; yes for the reset value |
 | Whether the module controller's NVRAM can hold a request byte | its command handlers (not read) | no |

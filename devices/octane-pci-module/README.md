@@ -21,11 +21,11 @@ means a reading of one. **Unknown** means no source here settles it.
   bottom, half-size slot is PCI ID #3. The guide says the physical and software designations are the same.
   **Established**: 007-3547-001, printed page 13 and Figure 1-10.
 - **Slot to configuration device.** That slot N is wired to Bridge configuration device N is **inferred** (the numbering is supported, the wiring is not confirmed). The PROM reads device n's configuration space at widget offset `0x20000 + 0x1000 * n` for
-  n = 0 to 7 ([prom-pci-assignment](../../platforms/ip30/prom-pci-assignment.md)); the guide's "PCI ID #N" is a software designation, and that it names Bridge device N is not stated.
+  n = 0 to 7 ([prom-pci-assignment](../../software/firmware/ip30/prom-pci-assignment.md)); the guide's "PCI ID #N" is a software designation, and that it names Bridge device N is not stated.
   No source here states the IDSEL wiring. What would settle it: a configuration read at Crossbow port 13 that
   returns a card's vendor and device identity from a known slot, or a published board document that ties the
   slot labels to IDSEL lines.
-  Routes tried and closed: the PROM's slot walk visits all eight device numbers, so it does not show which are wired ([prom-pci-assignment](../../platforms/ip30/prom-pci-assignment.md)); the
+  Routes tried and closed: the PROM's slot walk visits all eight device numbers, so it does not show which are wired ([prom-pci-assignment](../../software/firmware/ip30/prom-pci-assignment.md)); the
   PROM's widget probe never reads the module's window unless the Crossbow link is alive ([xio-slots](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)).
   Open question entry: [questions/README.md](../../questions/README.md) "Octane PCI module and HEART".
 

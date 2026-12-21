@@ -1,7 +1,7 @@
 # O2 PROM software: what the first reading left open
 
 Question. What do the parts of the O2 PROM (revisions 4.8 and 4.18) that the first reading skipped do? The settled
-parts are on [the PROM software page](../platforms/ip32/prom-software.md).
+parts are on [the PROM software page](../software/firmware/ip32/prom-software.md).
 
 Status: **unknown** for everything below. Route: read the named routine in the held 6.5.30 PROM image.
 
@@ -13,17 +13,17 @@ Status: **unknown** for everything below. Route: read the named routine in the h
 - **Unused second copy.** Whether the the IP32 board code copy of the root, CPU and cache builders (`0x81023664`, `0x810236bc`) is
   ever executed.
 - **Menu flags.** What `0x81007010` programs. (Flag bit 0 greys a menu button, bit 1 gates the entry on `0x81025b00`,
-  bit 2 hides it from the text menu; see [prom-assets.md](../platforms/ip32/prom-assets.md). What `0x81025b00` tests is
+  bit 2 hides it from the text menu; see [prom-assets.md](../software/firmware/ip32/prom-assets.md). What `0x81025b00` tests is
   still open.)
-- **4.18 raw flash dump.** `references/prom-images.md` records a raw 512 KiB dump of 4.18 with sha256 `a60e19b6…`; it is
+- **4.18 raw flash dump.** `software/firmware/prom-images.md` records a raw 512 KiB dump of 4.18 with sha256 `a60e19b6…`; it is
   not in the firmware directory this reading used. The shipped 4.18 image is `11230c35…`. Route: compare the dump with
   the shipped image segment by segment (the environment segment and any stored state may differ).
   Partly answered: in the first 0x9200 bytes (flash) the dump differs from the shipped image only in 120 bytes inside
   `0x4040`..`0x43ff`; the memory-sizing code is identical. The firmware segment was not compared.
-- **Segment-level 4.8 versus 4.18 diff.** Done for `sloader` ([prom-sloader.md](../platforms/ip32/prom-sloader.md)) and `post1`
-  ([prom-post1.md](../platforms/ip32/prom-post1.md)). Not done for `firmware` and `version`; the default environment table and segment sizes were compared earlier.
+- **Segment-level 4.8 versus 4.18 diff.** Done for `sloader` ([prom-sloader.md](../software/firmware/ip32/prom-sloader.md)) and `post1`
+  ([prom-post1.md](../software/firmware/ip32/prom-post1.md)). Not done for `firmware` and `version`; the default environment table and segment sizes were compared earlier.
 
-Assets (see [the assets page](../platforms/ip32/prom-assets.md)). Route for each: read the named routine in 4.18, or a
+Assets (see [the assets page](../software/firmware/ip32/prom-assets.md)). Route for each: read the named routine in 4.18, or a
 capture of the stock PROM on hardware, as a last resort.
 
 - **Logo binding.** Where the PROM stores the run-length logo's data pointer and its 494 by 237 size in the root-window
@@ -52,7 +52,7 @@ capture of the stock PROM on hardware, as a last resort.
 - **Bit 0 of the logo flag word.** `0x8107215c` bit 0 also means no big logo (readers mask `0x10001`); what sets it is not found.
 - **Sound seed.** The first LCG seed is stale stack (`0x81000e48`); whether the noise is meant to vary is open.
 
-Memory sizing (see [the memory page](../platforms/ip32/prom-memory.md)).
+Memory sizing (see [the memory page](../software/firmware/ip32/prom-memory.md)).
 
 - **Real response of an empty bank.** Whether a bank-control match with no DIMMs returns zero, noise or a bus error on
   the CPU is not shown by any firmware; the probe only needs a value that differs from its patterns. Route: a

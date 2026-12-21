@@ -22,7 +22,7 @@ synchronisation), read in full, plus the 6.5.30 PROM image where stated.
   count), write zero to the counter, compute the divisor as Hub clock / counter rate, halve it and subtract one, shift it into
   the max-count field, and write back with use-internal and clock-enable set. With a 90 MHz Hub clock and 1.25 MHz counter
   the divisor is 72, max count 35, giving `0x10047` (the value the 6.5.30 PROM image writes, see
-  [multiprocessor start](../../platforms/ip27/prom-multiprocessor-start.md#real-time-counters-across-nodes)). Every node's own
+  [multiprocessor start](../../software/firmware/ip27/prom-multiprocessor-start.md#real-time-counters-across-nodes)). Every node's own
   PROM does this at its own reset, so every node's counter runs at the same rate from its own Hub clock; the node-1
   counter advances at the node-0 rate to the extent the two Hub clocks are equal.
 - **Microseconds for firmware.** The PROM turns a count into microseconds as `count * 8 / 10` and microseconds into counts as

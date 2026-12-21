@@ -318,7 +318,7 @@ the stub functions the master files define for a kernel built without the driver
 ## What would settle the rest
 
 - Datapath and instruction semantics, the user library and the chain generator: a copy of the library or of any chain image, the programming guide, the ASIC specification, or captured chains. A physical capture would need an agreed proposal; none is planned.
-- Which PROM first used board type 0x82: an IP27 PROM image from 1999 to 2002 (the guide names PROM 6.25). The only IP27 PROM held is 6.156 of November 2003 ([PROM images](../../references/prom-images.md)). The 6.5.7 source's `klconfig.h` defines no I/O class 2 (classes stop at the pseudo-graphics class), so the renumbering came with the Origin 3000 (IP35) releases; no held file narrows it further.
+- Which PROM first used board type 0x82: an IP27 PROM image from 1999 to 2002 (the guide names PROM 6.25). The only IP27 PROM held is 6.156 of November 2003 ([PROM images](../../software/firmware/prom-images.md)). The 6.5.7 source's `klconfig.h` defines no I/O class 2 (classes stop at the pseudo-graphics class), so the renumbering came with the Origin 3000 (IP35) releases; no held file narrows it further.
 - What `hinv` printed on a real machine: a published listing from a machine with the board (none is held).
 - The customer and shipment questions: SGI price lists and order catalogues of 1999 to 2002, and the developer newsletter page above.
 

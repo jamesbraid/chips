@@ -572,7 +572,7 @@ is the same AIC-1160, revision 1 or 2, as on the public card whose BARs were mea
 `0x200000`, BAR 1 memory `0x200000`, BAR 3 I/O `0x204000`, ROM `0x210000`; port 1 the same plus `0x200000` (BAR 0 `0x400000`,
 BAR 3 `0x404000`, ROM `0x410000`); each command word gets 7. BAR 3 is left unassigned only if BAR 1 reads back zero (the walk
 stops at the first absent BAR). Whether the XIO board's BAR 1 is present is unknown: the driver clears BARs 1 and 2 itself, which fits either. A config-space dump of a real XT-FC-2P before the kernel runs would
-settle it. The full routine is in [the PROM assignment page](../../platforms/ip30/prom-pci-assignment.md).
+settle it. The full routine is in [the PROM assignment page](../../software/firmware/ip30/prom-pci-assignment.md).
 
 ### The same board on an Octane (IP30, IRIX 6.5.21)
 
@@ -647,7 +647,7 @@ A debugger run of the 6.5.21 kernel stopped at the allocator showed the on-board
 
 #### What the IP30 PROM does with a PCI card on an XIO Bridge
 
-[The PROM's PCI assignment pass](../../platforms/ip30/prom-pci-assignment.md) has the branch-by-branch read. From the 6.5.30 IP30 PROM (SHA-256 `ee4722ca…`, routine at 0x1fc53218, started from the bridge set-up at
+[The PROM's PCI assignment pass](../../software/firmware/ip30/prom-pci-assignment.md) has the branch-by-branch read. From the 6.5.30 IP30 PROM (SHA-256 `ee4722ca…`, routine at 0x1fc53218, started from the bridge set-up at
 0x1fc52a38) and the 6.5-base PROM (SHA-256 `73bf1087…`, same routine at 0x1fc54560 to 0x1fc54a20). It runs for
 every XBridge widget, and for a Bridge widget whose status bit 0x20 (PCI mode) is set, whether or not the
 widget is the boot path (E). For each slot with a non-zero ID word it clears the command word, walks BARs at

@@ -8,7 +8,7 @@ address from a firmware variable, and two sources tie a one-wire identity part t
 physical O2 carries, and what it holds, is not settled. The part's full memory map, command opcodes, CRC rules and timing are in `devices/ds2502/registers.toml`, and the
 generated reference is `devices/ds2502/registers.md` and `generated/qemu/ds2502.h`. The MACE register bits that drive and sample
 its line (`nic_deassert` and `nic_data` in the miscellaneous control register at `0x310008`) are in [the MACE ISA register reference](../mace_isa/registers.md) and on [the MACE chip page](../mace/README.md). The firmware's use of the part is
-in [the PROM environment page](../../platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established). This
+in [the PROM environment page](../../software/firmware/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established). This
 page holds what those units do not.
 
 Each fact carries one label. **Established** means the manufacturer datasheet or the MACE specification states it, as
@@ -204,7 +204,7 @@ that carries it is in [the Bridge page](../bridge/routing-and-diagnostics.md#one
 **Model observation, not hardware.** On the project's emulator, the stock IRIX 6.5.30 O2 PROM and kernel took the Ethernet address, interface address and host identifier from data bytes 0 to 5
 of the responder, reversed, in nine boots; the adapter's own address differed from the chip's in six of them, and the MACE station register always held the chip's address. This is what the software expects of a fitted
 part; it does not identify the part on a physical O2 or its contents.
-The IRIX one-wire text reader walks every part on the bus. It builds a board record only from family `0x0b` parts, and also from family `0x09` parts everywhere except on the IP30 build, which skips them. It reads the first two pages with the manufacturing-page command above, and appends one text record per part. Software expectation (IRIX 6.5.7); the Octane's three-part IOC3 bus is on [the IP30 PROM environment page](../../platforms/ip30/prom-environment.md#one-wire-board-records-the-power-on-test-expects).
+The IRIX one-wire text reader walks every part on the bus. It builds a board record only from family `0x0b` parts, and also from family `0x09` parts everywhere except on the IP30 build, which skips them. It reads the first two pages with the manufacturing-page command above, and appends one text record per part. Software expectation (IRIX 6.5.7); the Octane's three-part IOC3 bus is on [the IP30 PROM environment page](../../software/firmware/ip30/prom-environment.md#one-wire-board-records-the-power-on-test-expects).
 
 ## What the stock O2 PROM does to the NIC line (weak, emulator observation)
 

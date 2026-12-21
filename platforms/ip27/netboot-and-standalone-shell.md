@@ -2,8 +2,8 @@
 
 Also called: sash, sash64, standalone shell, `bootp()`, `bootp()host:file`, BOOTP, TFTP, `netaddr`, `srvaddr`, `gateaddr`, `dlserver`,
 `dlgate`, `OSLoader`, `OSLoadOptions`, `netinsthost`, `netinstfile`, miniroot, `mrboot`. Applies to the Origin 200, Origin 2000 and Onyx2
-(IP27 PROM). The loader that starts `sash` is on [prom-boot-loader.md](prom-boot-loader.md); the variables are on
-[prom-environment.md](prom-environment.md). The older-machine equivalent is [netboot on the Indy](../ip20/netboot.md).
+(IP27 PROM). The loader that starts `sash` is on [../../software/firmware/ip27/prom-boot-loader.md](../../software/firmware/ip27/prom-boot-loader.md); the variables are on
+[../../software/firmware/ip27/prom-environment.md](../../software/firmware/ip27/prom-environment.md). The older-machine equivalent is [netboot on the Indy](../ip20/netboot.md).
 
 Ratings follow [AGENTS.md](../../AGENTS.md). **established** means read in the public IRIX 6.5.7 tree (PROM libraries and `sash`) and
 written in our own words. The 6.156 PROM binary was not re-read for this page.
@@ -73,7 +73,7 @@ Reaching the `sash:` prompt needs only a console. Booting the kernel needs a dev
 ## Progress code 0x5c
 
 0x5c is `PLED_TEST_INTS`, posted by the early `main` before the Hub interrupt diagnostic. It follows the error-register stash codes
-0x57 to 0x59 and precedes the memory bank test; see [prom-boot-status-and-cache-as-ram.md](prom-boot-status-and-cache-as-ram.md). Whether a
+0x57 to 0x59 and precedes the memory bank test; see [../../software/firmware/ip27/prom-boot-status-and-cache-as-ram.md](../../software/firmware/ip27/prom-boot-status-and-cache-as-ram.md). Whether a
 given run reaches it depends on the run, not on the PROM source.
 
 ## Unknown

@@ -87,7 +87,7 @@ No L1, L2 or L3 controller firmware package for the SN2 bricks has been found un
 the controller firmware shipped with IRIX include SN2 brick routines, so that firmware may cover some SN2 bricks.
 
 The SN1 IA-64 prototype never shipped a PROM. The only firmware its Linux tree carries is SGI's simulator fake PROM
-from the Linux 2.5 tree ([platforms/sn1-ia64/fake-prom.md](../platforms/sn1-ia64/fake-prom.md)).
+from the Linux 2.5 tree ([software/firmware/sn1-ia64/fake-prom.md](../software/firmware/sn1-ia64/fake-prom.md)).
 
 ## Manuals
 

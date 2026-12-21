@@ -27,8 +27,8 @@ manual for these parts is held, so register facts beyond what the binaries do re
 | Page | What it said about SCSI before this one |
 |---|---|
 | [README](README.md) | One table row: SCSI is a PCI option card (inferred), and a Linux note that is not confirmed here (see [open items](#open-items)) |
-| [boot-path.md](../../software/visws/boot-path.md#boot-devices-and-drivers-11005) | PROM 1.1005 registers a `ql1080` driver for `1077:1080` only; register use "not traced"; the ARC names `scsi(2)disk(0)...` |
-| [firmware.md](../../software/visws/firmware.md) | Release-note facts: QLogic adapter limit raised 4 to 8 (1.0004), QLogic 2100 Fibre Channel card (1.0005), `scsi()` replacing `multi()` (1.1002), ql1240 messages gone (1.1003) |
+| [boot-path.md](../../software/firmware/visws/boot-path.md#boot-devices-and-drivers-11005) | PROM 1.1005 registers a `ql1080` driver for `1077:1080` only; register use "not traced"; the ARC names `scsi(2)disk(0)...` |
+| [firmware.md](../../software/firmware/visws/firmware.md) | Release-note facts: QLogic adapter limit raised 4 to 8 (1.0004), QLogic 2100 Fibre Channel card (1.0005), `scsi()` replacing `multi()` (1.1002), ql1240 messages gone (1.1003) |
 | [nt-hal.md](../../software/visws/nt-hal.md) | The PROM binds only an ISP1080, "a PCI card in an option slot" (inferred) |
 | [devices/isp1040](../../devices/isp1040/README.md), [devices/isp12160](../../devices/isp12160/README.md) | Register contracts for two other QLogic parts. Neither is the ISP1080 or ISP1240 |
 
@@ -110,7 +110,7 @@ The firmware's boot entries for SCSI use `scsi(2)disk(0)rdisk(0)partition(1)` an
 unknown.
 
 The SCSI part is **not** touched by the Lithium special case in the PCI scan: that case (a per-device Lithium word altered
-when a QLogic `1077:2100` Fibre Channel function is seen, [prom-console-path.md](../../software/visws/prom-console-path.md))
+when a QLogic `1077:2100` Fibre Channel function is seen, [prom-console-path.md](../../software/firmware/visws/prom-console-path.md))
 names only device `0x2100`. So a SCSI card needs no bridge-window tweak (established that none is made for it).
 
 PROM 1.0002 carries the text "ISP1040" and a "MAILBOX REGISTER TEST" string in its uncompressed part. Only the strings were
@@ -180,7 +180,7 @@ carry QLogic card instructions that were not read in full here.
 
 - The PROM does not need an option ROM for this part. It has its own driver; it clears the card's ROM enable bit.
 - The PCI scan notes any expansion ROM it finds and runs the legacy-BIOS (real-mode) task only if one is found or the
-  `DosBoot` variable begins with `y` ([boot-path.md](../../software/visws/boot-path.md#legacy-bios-and-the-acpi-tables), established).
+  `DosBoot` variable begins with `y` ([boot-path.md](../../software/firmware/visws/boot-path.md#legacy-bios-and-the-acpi-tables), established).
   A retail ISP1080 card ships with an x86 ROM, so a real card could make the PROM run the V86 task. Whether SGI's cards or
   the 540's on-board part had that ROM enabled is unknown. For an emulated card the safe choice is **no ROM**, which keeps the
   V86 task out of the boot.

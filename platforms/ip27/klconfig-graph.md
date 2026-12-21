@@ -1,6 +1,6 @@
 # IP27 configuration graph (KLCONFIG): header, console descriptor, board and component records, and what each guest reads
 
-The 48 KB configuration graph that the Origin 200 (IP27 software platform) firmware leaves at node offset `0x4000`: its header, the inline console descriptor, the board and component record layouts, and what OpenBSD, Linux and IRIX read from each. Related: [firmware hand-off structures](firmware-handoff-structures.md) for the directory that points at it, [KLCONFIG memory banks](klconfig-memory-banks.md), [KLCONFIG diagnostic values](klconfig-diagnostic-values.md), [node numbering](node-ids-and-assignment.md), and for the IP35 and IP27 board lists the [SN2 KLCONFIG page](../sn2/klconfig.md).
+The 48 KB configuration graph that the Origin 200 (IP27 software platform) firmware leaves at node offset `0x4000`: its header, the inline console descriptor, the board and component record layouts, and what OpenBSD, Linux and IRIX read from each. Related: [firmware hand-off structures](../../software/firmware/ip27/firmware-handoff-structures.md) for the directory that points at it, [KLCONFIG memory banks](klconfig-memory-banks.md), [KLCONFIG diagnostic values](klconfig-diagnostic-values.md), [node numbering](node-ids-and-assignment.md), and for the IP35 and IP27 board lists the [SN2 KLCONFIG page](../sn2/klconfig.md).
 
 Ratings follow the six prose ratings (established, observed, software expectation, inferred, approximation, unknown). Consumer behavior comes from OpenBSD (the sgi branch at commit `2df91d80c1`, the 7.9 `GENERIC-IP27` kernel), mainline Linux and the IRIX 6.5.7 and 6.5.30 kernels, and is a software expectation: it shows what each guest reads, not what hardware does.
 
@@ -484,7 +484,7 @@ OpenBSD (software expectation, from the sgi branch at `2df91d80c1`) touches the 
 2. **Print the firmware-identification line**, "ARCS64 Firmware", through the write routine on handle 1.
 3. **Identify the machine.** It calls the system-identifier routine, then asks for the root component's child. That call returns null, and the guest then checks the signature of the hardware directory's configuration-graph entry and concludes it is on this machine family.
 4. **Cache the shutdown routines.** It reads the halt, power-down, restart, reboot and interactive-mode entries out of the call vector as raw pointers.
-5. **Walk the memory descriptors** (see [firmware hand-off structures](firmware-handoff-structures.md)).
+5. **Walk the memory descriptors** (see [firmware hand-off structures](../../software/firmware/ip27/firmware-handoff-structures.md)).
 6. **Read the environment**: console output, graphics, keyboard, ethernet address, console baud rate and load options, then the load partition a little later. A missing variable is tolerated: the guest checks for null and falls back, and the baud rate defaults to 9600 if the value is outside 50 to 115200.
 7. **Print the machine-identification line**, "Found SGI-IP27, setting up."
 8. **Read the boot-flash configuration block** and print the product name, "Origin 200".

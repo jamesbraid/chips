@@ -1,7 +1,7 @@
 # IP22 beeper: a PC-style speaker on the Indigo2's EISA I/O space
 
 What rings the console bell on the Indigo2 (Full House), and what the Indy does instead. Read from the IRIX 6.5.22 IP22 kernel
-object `kernel.o` (the `IP22boot` set; sha256 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`), the keyboard objects `pckbd.o` (member of `keyboard.a`, sha256 `cac7dc3ad691b6c754139671dd5ef093b295fb914ee14a7d7ed677ecb5f34cc7`) and `pckeyboard.o` (member of `tportpckbd.a`, `237c3bf4c5191201da16791d372a7a91d3536a2f3024c41c27d0acc0db4f6d8c`) as disassembly, from the IP22 5.3 Rev E, IP24 5.3 Rev B10 and IP28 6.2 Rev A PROM images ([prom-images.md](../../references/prom-images.md)), and from the published MC and IOC2 specifications. Labels as in
+object `kernel.o` (the `IP22boot` set; sha256 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`), the keyboard objects `pckbd.o` (member of `keyboard.a`, sha256 `cac7dc3ad691b6c754139671dd5ef093b295fb914ee14a7d7ed677ecb5f34cc7`) and `pckeyboard.o` (member of `tportpckbd.a`, `237c3bf4c5191201da16791d372a7a91d3536a2f3024c41c27d0acc0db4f6d8c`) as disassembly, from the IP22 5.3 Rev E, IP24 5.3 Rev B10 and IP28 6.2 Rev A PROM images ([prom-images.md](../../software/firmware/prom-images.md)), and from the published MC and IOC2 specifications. Labels as in
 [AGENTS.md](../../AGENTS.md); the second rating is the manual-page one (*software expectation* for what IRIX does, *established* for the
 address map).
 

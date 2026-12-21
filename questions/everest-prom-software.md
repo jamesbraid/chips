@@ -1,10 +1,10 @@
 # Everest IO4 PROM monitor 4.21 and the CPU boards: what the reading left open
 
 Question. What did the reading of the three 4.21 monitor builds (IP19, IP21, IP25), the CPU PROM source and the shipped headers leave
-unsettled? The settled parts are on [the Everest PROM software page](../platforms/everest/prom-software.md),
+unsettled? The settled parts are on [the Everest PROM software page](../software/firmware/io4/prom-software.md),
 [the CPU board page](../platforms/everest/cpu-board.md), [the address map](../platforms/everest/address-map.md),
 [the memory page](../platforms/everest/memory.md) and [the IO4 page](../platforms/everest/io4.md); the container is described in
-[everest-prom-payloads.md](../software/firmware/everest-prom-payloads.md).
+[everest-prom-payloads.md](../software/firmware/io4/cpu-prom-payloads.md).
 
 Status: **unknown** for everything below. The CPU boards' own reset PROMs are not held as shipped images; the answers on the CPU board page rest
 on the 6.5.7 source, so each entry that depends on a real board's PROM says so.

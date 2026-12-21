@@ -247,7 +247,7 @@ reset-loop guard in battery RAM ("Battery RAM use"). The year details are in "Th
 **Software expectation** (IRIX 6.5.7 board code and IP22 PROM assembly): user RAM byte 0 bit 0 is the "clock date invalid" flag the kernel sets on
 a lost battery or a file-system time ahead of the clock and clears on a successful write; user RAM byte 2 is the PROM's "reset in progress" flag
 that stops the R4400 workaround reset from looping. The 6.5.7 source agrees with the PROM reading: its header names byte 0 bit 0 the invalid flag, byte 1 the IP26 secondary-cache size record and byte 2 a "resetting the system" marker, so the 5.3 PROM and the 6.5.7 source use the bytes the same way (software expectation). On boards without the 93CS56 EEPROM the PROM environment also lives in the battery RAM (the DS1386 path on the
-[IP22 PROM environment page](../../platforms/ip22/prom-environment.md)).
+[IP22 PROM environment page](../../software/firmware/ip22/prom-environment.md)).
 
 ## Revisions and board variants
 

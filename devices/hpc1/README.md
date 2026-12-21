@@ -463,7 +463,7 @@ the high byte XOR the low byte; XOR it into the accumulator and rotate the 8-bit
 byte 0. **Software expectation** (`kernel.o+0x5788` and PROM `0xbfc2a6d0`, identical). The PROM tests it twice before it declares the store invalid
 and re-initialises from the defaults (string "NVRAM checksum is incorrect: reinitializing the NVRAM.").
 
-Open point: the R4000 start-up flip routine (see the [Indigo PROM page](../../platforms/ip20/prom-software.md)) reads word 0, XORs `0x8400` into
+Open point: the R4000 start-up flip routine (see the [Indigo PROM page](../../software/firmware/ip20/prom-software.md)) reads word 0, XORs `0x8400` into
 it and writes it back through the MC's EEPROM register. Word 0's high byte is this layout's checksum byte, which the checksum itself does not
 include, so after a flip the stored byte no longer equals the computed one and the PROM's next check would report the NVRAM invalid. Whether
 the PROM or IRIX rewrites it: nothing in the flip path does, and the next boot's validity gate (above, `0xbfc2b044`) finds the byte wrong and runs the reinitialisation, whose variable writes recompute the checksum and store it over the whole high byte of word 0 (**inferred** from the validity gate and the initialiser read above; no boot was traced). So a flipped store always costs one "NVRAM checksum is incorrect" reinitialisation, and afterwards bits 15 and 10 of word 0 hold checksum bits, not mode bits (**inferred**; how the MC still gets a sane mode from them is the open contradiction below, **unknown**). The code

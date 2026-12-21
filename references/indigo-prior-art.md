@@ -86,7 +86,7 @@ code):
 There is no GR2 (Express, Elan, XS) model in MAME and no HPC-attached audio model. The `gr2` repository's notes list MAME as
 a source, but the files above are what exists. Trust: medium. It is an independent model written from running software and
 from the PROM; it confirms or contradicts, it does not establish a register fact. The IP12 and IP20 PROM sets also show that
-MAME holds a 4.0.5G Rev B IP20 PROM that [prom-images.md](prom-images.md) does not list.
+MAME holds a 4.0.5G Rev B IP20 PROM that [../software/firmware/prom-images.md](../software/firmware/prom-images.md) does not list.
 
 ### The sibling QEMU branch
 
@@ -160,7 +160,7 @@ bitsavers SGI directory, was refused with HTTP 403 from the fetch tool, so its i
 
 ## 5. PROM, firmware and microcode held
 
-From `assets/prom-catalog.toml` (sha256 and sizes also in [prom-images.md](prom-images.md)):
+From `assets/prom-catalog.toml` (sha256 and sizes also in [../software/firmware/prom-images.md](../software/firmware/prom-images.md)):
 
 | Board | Part | Banner | Size |
 |---|---|---|---|

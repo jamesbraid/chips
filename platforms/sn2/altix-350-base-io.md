@@ -7,7 +7,7 @@ PCI devices each card carries, how the cards sit behind the PIC on the riser, wh
 held PROM say about the riser's identity record, which console the PROM expects, and how a device interrupt reaches the
 SHub. It holds no register layouts: the IOC4 is on [the IOC4 page](../../devices/ioc4/README.md), the PIC on
 [the PIC page](../../devices/pic/README.md), and the SAL calls the kernel makes on
-[the SN2 SAL page](../../software/sal/README.md). The module as a whole is on [the Altix 350 page](altix-350.md).
+[the SN2 SAL page](../../software/firmware/snprom/sal/README.md). The module as a whole is on [the Altix 350 page](altix-350.md).
 
 Sources, each cited where used: SGI, *SGI Altix 350 System User's Guide*, `007-4660-001` (2004, "-001") and
 `007-4660-002` ("-002"), printed pages; SGI, *Important Note: SGI IO10 PCI Option for Altix 350*, `007-4374-001`.

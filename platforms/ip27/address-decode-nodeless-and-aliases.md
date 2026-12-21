@@ -17,7 +17,7 @@ Questions answered here:
 5. What makes the node controller answer the reset fetch at 0x1fc00000 with boot flash, and can a node-number or
    memory-configuration write change that? Can a ckseg1 reference reach a widget or the Hub registers?
 
-Companion pages: [PROM node numbering](prom-node-numbering.md), [the Change-Node-ID step](prom-change-node-id.md),
+Companion pages: [PROM node numbering](../../software/firmware/ip27/prom-node-numbering.md), [the Change-Node-ID step](../../software/firmware/ip27/prom-change-node-id.md),
 [reset fetch and ckseg1 (PROM reading)](../decode-reset-and-kseg1.md), [region present and the memory configuration
 word](../decode-mapped-uncached-and-region.md), [Hub register page](../../devices/hub/README.md).
 
@@ -125,7 +125,7 @@ IAlias (8 MB of widget 1). No Hub specification states any other node-less decod
   for every reader, except Cac offsets under the Calias size. A second node's processor that wants its own low memory
   without knowing its node number uses **Ualias**, which is Hub-special space (attribute 0), not a memory space. This
   matters for the PROM: its code, data and stack during the node-number change are reached through a TLB entry of attribute 0
-  that maps physical 0x01a00000, so they land in Ualias and are per node by construction ([Change-Node-ID](prom-change-node-id.md)).
+  that maps physical 0x01a00000, so they land in Ualias and are per node by construction ([Change-Node-ID](../../software/firmware/ip27/prom-change-node-id.md)).
   Its node-less Uncac and Cac pointers (system-controller and UART structures, the cached RAM mapping) are valid on every
   node only while every Hub's node number is still 0, and are re-based when the number changes.
   **Established** (manual, PROM source).
@@ -161,7 +161,7 @@ Yes for the Hub's own register window, and software behaves as if yes for memory
   diagnostics" (p29). **Established.**
 - **Memory**: the PROM runs on every node, before node numbers are written, with node-field-0 forms for its working memory
   (cached RAM mapping called "node 0 cached RAM"), and re-bases to node-qualified forms only after writing the number
-  ([Change-Node-ID](prom-change-node-id.md)). That works only if each Hub treats its own unprogrammed number as the node 0
+  ([Change-Node-ID](../../software/firmware/ip27/prom-change-node-id.md)). That works only if each Hub treats its own unprogrammed number as the node 0
   of those addresses, so at reset both hubs of a two-node machine treat node 0 as local. The kernel agrees: it always sets
   node 0's region-present bit because a Calias access is seen by the Hub as a node 0 address. The directory entries are all
   marked owned by node 0 until the number changes, so the PROM re-initialises them afterwards when its new number is not 0. **Inferred** (software expectation) that the compare is address node bits
@@ -190,11 +190,11 @@ Yes for the Hub's own register window, and software behaves as if yes for memory
   number. An access whose field matches two Hubs goes where the programmed routes lead and that Hub claims it. The
   normal path never reaches this because the assignment is barrier-synchronised (each node's local master writes its
   own number with the routing tables already programmed, bracketed by inter-node barriers, so all nodes switch
-  together; **software expectation**, [Change-Node-ID](prom-change-node-id.md)). A decode that rejects a duplicated
+  together; **software expectation**, [Change-Node-ID](../../software/firmware/ip27/prom-change-node-id.md)). A decode that rejects a duplicated
   number would strand a node that renumbers late: its route to the reset number 0 vanishes while neighbours still hold
   it.
 - **Routing of a non-local access is table-driven and two-stage** (**software expectation**: the PROM programs
-  `NI_LOCAL_TABLE(target)` for each target before any node switches number; [routing tables](prom-routing-tables.md)). The
+  `NI_LOCAL_TABLE(target)` for each target before any node switches number; [routing tables](../../software/firmware/ip27/prom-routing-tables.md)). The
   issuing Hub looks the target node up in its routing table and sends the request out over the CrayLink; the
   receiving Hub claims it against its own programmed number. An unrouted target has nowhere to go.
 
@@ -277,7 +277,7 @@ The Hub manual and the kernel's own use point to attribute 0 for ckseg1, not att
 - The flash wraps. "The Hub does not decode the LBoot or RBoot space for address errors, so the FPROM can be accessed in any
   window that is mod 0 of the FPROM size" (manual p19), and the FPROM is 1 MB, so offset 0x0fc00000 reads the same bytes
   as offset 0. This settles the old question whether the top of the window is remapped or wraps (**established** for the
-  Hub, manual; the Bedrock boot space is a separate question, [IP35 boot flash](../ip35/boot-flash.md)).
+  Hub, manual; the Bedrock boot space is a separate question, [IP35 boot flash](../../software/firmware/ip35/boot-flash.md)).
 - **Compatibility KSEG1 reaches only HSpec offsets below 512 MB**, that is Ualias (0 to 256 MB) and LBoot (256 to
   512 MB). A ckseg1 data reference cannot reach a widget (I/O space is attribute 1) or the Hub register file (widget 1).
   The 0x08200000 test the PROM page proposed would land in Ualias, local low memory. IRIX uses ckseg1 for: the exception

@@ -8,7 +8,7 @@ The shape is the same family as the Origin 3000's Bedrock node (a NASID in the h
 
 ## What software is told, and what it assumes
 
-The kernel does not hard-code the node number field. It asks firmware once per CPU (SAL call `SN_SAL_GET_SN_INFO`, see [../../software/sal/README.md](../../software/sal/README.md)) and keeps the answer in a small per-CPU record:
+The kernel does not hard-code the node number field. It asks firmware once per CPU (SAL call `SN_SAL_GET_SN_INFO`, see [../../software/firmware/snprom/sal/README.md](../../software/firmware/snprom/sal/README.md)) and keeps the answer in a small per-CPU record:
 
 | Field | From | Meaning |
 |---|---|---|

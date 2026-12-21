@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 433e26a5c2849c00cf8dce744e6491842bfdda86904fb1fea053a557b7b7d125 -->
+<!-- input sha256 295675cf53d96e46cf80232b078b63154f208a872296ff3a6d0ebe33121db66e -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 

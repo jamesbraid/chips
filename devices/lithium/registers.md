@@ -1,7 +1,7 @@
 <!-- generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8555be4d518fa8f66546c66c1db9b1bf27d461c78c4193d106bdf1252c585867 -->
+<!-- input sha256 2335a0b16e333935325bcdf194adfd54c08bc78be560b7fbd9ca2d630f293986 -->
 
 # Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 
@@ -80,7 +80,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 
 ### Register `host_ctl`
 
-Audio link controller. The driver resets the codec link by writing reset, waiting a microsecond, then writing link_enable alone, and never reads the register after that in the code read. PROM 1.0004 to 1.1005 also store link enable plus bit 8 here, as a 32-bit write on Lithium generation 5 (software/visws/boot-path.md). Linux and the PROM access the register as 32 bits, the NT driver as 16. The three low bits are named by the driver but never tested. The codec's INIT flag clears 400 to 800 microseconds after its RESET pin is released (data sheet, pages 28 and 52), so the timer starts at the write that clears reset, not at link_enable (inferred: reset is taken to be the pin; both drivers clear reset and enable the link back to back, so no software tells the two apart).
+Audio link controller. The driver resets the codec link by writing reset, waiting a microsecond, then writing link_enable alone, and never reads the register after that in the code read. PROM 1.0004 to 1.1005 also store link enable plus bit 8 here, as a 32-bit write on Lithium generation 5 (software/firmware/visws/boot-path.md). Linux and the PROM access the register as 32 bits, the NT driver as 16. The three low bits are named by the driver but never tested. The codec's INIT flag clears 400 to 800 microseconds after its RESET pin is released (data sheet, pages 28 and 52), so the timer starts at the write that clears reset, not at link_enable (inferred: reset is taken to be the pin; both drivers clear reset and enable the link back to back, so no software tells the two apart).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -311,7 +311,7 @@ Configuration data. Accessed as a byte, halfword or word; the lane is picked by 
 
 ### Register `build_stamp`
 
-Word at physical 0xff01c004, in a one-page Lithium-side block that no driver touches. The PROM reads it (no HAL or driver read was found) and compares it with four values that decode as Unix times of 30 July, 10 September, 2 November and 7 December 1998 (0x35c0194c, 0x35f7357f, 0x363e4470, 0x366c3dfb) to pick the Cobalt I/O generation 2 to 5; a larger value gives 6, any other value gives -2, and bridge B's revision byte of zero gives 1 before the word is read. PROM 1.1005 also copies a table into the table window (constant TABLE_WINDOW_PHYS) unless the word is above 0x36ffd62f; that gate was read in 1.1005 only. The firmware prints it as the Serial I/O revision. A build stamp is a reading from the values, so the meaning is inferred; the reads are established (PROM 1.1005 and 1.0006, whole functions; see software/visws/boot-path.md). The block's other words are unknown, and so are its reset and write behaviour.
+Word at physical 0xff01c004, in a one-page Lithium-side block that no driver touches. The PROM reads it (no HAL or driver read was found) and compares it with four values that decode as Unix times of 30 July, 10 September, 2 November and 7 December 1998 (0x35c0194c, 0x35f7357f, 0x363e4470, 0x366c3dfb) to pick the Cobalt I/O generation 2 to 5; a larger value gives 6, any other value gives -2, and bridge B's revision byte of zero gives 1 before the word is read. PROM 1.1005 also copies a table into the table window (constant TABLE_WINDOW_PHYS) unless the word is above 0x36ffd62f; that gate was read in 1.1005 only. The firmware prints it as the Serial I/O revision. A build stamp is a reading from the values, so the meaning is inferred; the reads are established (PROM 1.1005 and 1.0006, whole functions; see software/firmware/visws/boot-path.md). The block's other words are unknown, and so are its reset and write behaviour.
 
 ### Register `video_ctl`
 

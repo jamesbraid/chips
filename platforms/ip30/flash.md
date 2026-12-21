@@ -91,7 +91,7 @@ comment saying a damaged flash may have to be recovered from the second address.
 
 ## What the PROM does to the flash (PROM 4.17, `IP30prom.bin`; program addresses; read in full unless noted)
 
-The PDS layout and append rules are on [the PROM environment page](prom-environment.md#flash-pds-variables). This section is the bus-level sequence under them.
+The PDS layout and append rules are on [the PROM environment page](../../software/firmware/ip30/prom-environment.md#flash-pds-variables). This section is the bus-level sequence under them.
 The first-stage copy of the same code sits near `0x9fc0eedc`; the main-stage addresses are given.
 
 - **The part is identified by the Sharp LH28F800SU's identifier pair (established; part inferred).** The probe (`0x9fc61938`) sends `0x9090` (read identifier) through the command routine and

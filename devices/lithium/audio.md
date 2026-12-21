@@ -218,7 +218,7 @@ Ordering that matters (software expectation unless marked):
 The minimum set for `sgisound.sys` to initialise and play (all of this is software expectation from the code except where marked):
 
 - Host control: accept the `0x8000`, `0`, `0x4000` sequence, and the 32-bit `0x4100` that PROM 1.1005 stores on Lithium generation 5
-  ([boot-path.md](../../software/visws/boot-path.md#older-releases-and-reset)): bit 14 is link enable as the NT driver uses it, bit 8 is unknown; bit 2 reads 0 before and after. Linux's `li_init` (2.4 branch and 2.6.33) reads no host-control bit after
+  ([boot-path.md](../../software/firmware/visws/boot-path.md#older-releases-and-reset)): bit 14 is link enable as the NT driver uses it, bit 8 is unknown; bit 2 reads 0 before and after. Linux's `li_init` (2.4 branch and 2.6.33) reads no host-control bit after
   link enable, so no ready bit is needed for it; bits 1:0 are only named (`LI_HC_LINK_CODEC`, `LI_HC_LINK_READY`).
 - Codec port: command word busy bit that is 0 (or clears at once), 16-bit write and read of data and command; register 0 reads
   `0xc001` for a short time after the reset release (timer note in section 2), then bit 15 clears (within 2 ms: the driver reads at 0, 1 and 2 ms; Linux reads once, so hold the transfer busy until INIT clears if Linux is to load), then after the clear of PDNI in register 28

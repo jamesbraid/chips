@@ -14,8 +14,8 @@ Questions answered, for the Origin 2000/Onyx2 node controller (Hub, IP27) and th
 
 Grades are the repository's three: **E** established (the code path or table was read in the named bytes, or a published
 page states it; address or page given), **I** inferred (a reasoned reading, reasoning given), **U** unknown (route to
-settle it given). Companion pages: [IP27 node numbering](ip27/prom-node-numbering.md),
-[IP35 reset window](../questions/ip35-reset-window.md), [IP35 boot flash](ip35/boot-flash.md),
+settle it given). Companion pages: [IP27 node numbering](../software/firmware/ip27/prom-node-numbering.md),
+[IP35 reset window](../questions/ip35-reset-window.md), [IP35 boot flash](../software/firmware/ip35/boot-flash.md),
 [write timing](../devices/hub/config-write-timing.md) and
 [run-time decode changes](../devices/hub/runtime-address-decode-changes.md). Register pages:
 [Hub](../devices/hub/README.md), [Bedrock](../devices/bedrock/README.md),
@@ -37,7 +37,7 @@ in other address spaces. Where this page says the rule is unknown, or infers att
 | IRIX 6.5.22 and 6.5.30 `unix.IP27` | sha256 `40e3f6246b58aa9b0856cf36cd868355c0c3cbc5e00bb7fc886b52ca4622dc0f` and `567474674eaa83d36431e70f079a35819d0bc3ce1d4b4a2758b8e891b5acc463` (rehashed) |
 | IRIX 6.5.22 and 6.5.30 `unix.IP35` | sha256 `87563dbc0cbc35c590348f9ec12863884fc857f6ae3a991b803aa2a71dca791c` and `412a1aae553a348376bc30cacbaf65044de1745d30222f02ec5f88297dcb1dfa` (rehashed) |
 | MIPS R10000 Microprocessor User's Manual, version 2.0 (October 10, 1996) | section 6.23 "Support for Uncached Attribute"; chapter 16 on xkphys, the compatibility spaces and the Cold Reset exception |
-| US 6,751,698 B1 (Bedrock) | boot flash reached through the LBOOT and RBOOT spaces; read in [IP35 boot flash](ip35/boot-flash.md) |
+| US 6,751,698 B1 (Bedrock) | boot flash reached through the LBOOT and RBOOT spaces; read in [IP35 boot flash](../software/firmware/ip35/boot-flash.md) |
 
 Not read: PROM 6.211 (patch 7208), which is not in the held sources, and the base-media IP27 PROM 6.11 (`firmware/ip27prom-6.11.img`,
 sha256 `2247a76e51d9dff359315974b25c6ba9daabdc8745caadf7756836a23072fdfe`, held but not read for this page), so nothing below is
@@ -69,11 +69,11 @@ kernels, 32-bit words 0xbfc00000 to 0xbfcfffff.
 - Neither PROM's reset path stores to anything that behaves like a boot-window enable. The stores before the TLB is
   set up go to the progress words (PI offset 0x108 plus 8 per processor), local-block scratch words, the network port
   reset and the cached-alias size ([IP35 reset window](../questions/ip35-reset-window.md), "Registers written in the
-  reset path"; IP27 table in [node numbering](ip27/prom-node-numbering.md)). **E** for the stores, **I** that none is a
+  reset path"; IP27 table in [node numbering](../software/firmware/ip27/prom-node-numbering.md)). **E** for the stores, **I** that none is a
   window control (no register is named by anything held).
 - Which part of the address space answers is therefore a fixed address-range decode, **I**. The range is the boot
   window of the node controller's special space: on IP35 physical 0x1fc00000 is offset 0x07c00000 into the 128 MB local
-  boot space at 0x18000000 to 0x1fffffff (the public header values in [IP35 boot flash](ip35/boot-flash.md), **E** as the
+  boot space at 0x18000000 to 0x1fffffff (the public header values in [IP35 boot flash](../software/firmware/ip35/boot-flash.md), **E** as the
   header's statement; the PROM reads its own image from 0x9000000018000000, **E** in the reset-window page); on IP27 the
   PROM's copy source is 0x9000000010000000 (local) and 0x9000000030000000 plus the node number shifted left 32 (remote),
   from [IP35 reset window](../questions/ip35-reset-window.md) (contrast section; not re-read here), so 0x1fc00000 is
@@ -133,7 +133,7 @@ bytes.
     0x1fc520dc), busy loop, local barrier, global barrier (0x1fc521c4), then the ASID 4 mapping that carries the new
     number (call at 0x1fc5220c, setter 0x1fc05a98). The processors that finish main then `jalr` to the reset-vector
     slot 0xbfc00010 (`lui` at 0x1fc52998, `ori` at 0x1fc5299c, `jalr` at 0x1fc529a0) and run the slave loop from flash. **E** for the sequence (re-read here for the
-    call sites; the full account is in [node numbering](ip27/prom-node-numbering.md)).
+    call sites; the full account is in [node numbering](../software/firmware/ip27/prom-node-numbering.md)).
   - IP35 6.210: the node-number routine 0x1fc5c328 is called at 0x1fc61254; the helper that installs the node-qualified
     cached mapping, whose first act is a hop to KSEG1, is called at 0x1fc613ec, after the write; "Local %s entering slave
     loop" is followed by `jalr` to 0xbfc00010 at 0x1fc61af4. **E** for the call sites, **I** for their order relative
@@ -144,7 +144,7 @@ bytes.
     otherwise. Why they keep working (compatibility and node-bits-zero references always mean the local node, or flash
     is outside node numbering) is **U**. The cached-alias size the IP27 PROM sets (4 KB, store at 0x1fc01140) is far
     smaller than the 2 MB PROM-RAM window, so it does not explain the uncached node-zero reference ([node
-    numbering](ip27/prom-node-numbering.md)).
+    numbering](../software/firmware/ip27/prom-node-numbering.md)).
 - Memory configuration (IP35). The memory initialisation call is 0x1fc6a8a0, the copy is 0x1fc6a990 and the jump to the
   uncached RAM copy is 0x1fc6a9e4; each helper that writes a TLB entry runs its privileged instructions from the KSEG1
   alias of its own flash address (hops at 0x1fc05d0c, 0x1fc05d88, 0x1fc05e04), so flash is fetched through ckseg1 after
@@ -152,10 +152,10 @@ bytes.
   boards." record (code 0x2f), but no site found raises it, and the string at 0x1fc51924, which could be taken for its test, is a router-port
   error text ([IP35 reset window](../questions/ip35-reset-window.md)); so nothing here bounds bank 0 at 512 MB, and whether
   it covers 0x1fc00000 is **U** (it depends on the bank size). Whether memory over the flash range stops flash answering a
-  ckseg1 fetch is **U**: the bound above does not settle it. The [IP35 memory-config page](ip35/prom-md-config.md) has the write sequence; the word is
+  ckseg1 fetch is **U**: the bound above does not settle it. The [IP35 memory-config page](../software/firmware/ip35/prom-md-config.md) has the write sequence; the word is
   written with the node's other processors parked in a rendezvous (**E** there).
 - IP27 has the same shape: the slave loop re-creates the ASID 1 flash mapping after memory is configured and runs from it
-  uncached (**E**, 0x1fc01c0c to 0x1fc04884 per [node numbering](ip27/prom-node-numbering.md)).
+  uncached (**E**, 0x1fc01c0c to 0x1fc04884 per [node numbering](../software/firmware/ip27/prom-node-numbering.md)).
 - No kernel store to a node number, region-present, cached-alias or memory-configuration register after `mlreset`
   ([run-time decode changes](../devices/hub/runtime-address-decode-changes.md), **E** for resolved store sites), so nothing under IRIX changes
   the answer at run time.
@@ -174,7 +174,7 @@ kernel). **E** for each classification below (the listing was read at every site
 | TLB-helper hop: `lui 0xa000; or $13,$13,$1; jr $13` | 6.156: 0x1fc05808, 0x1fc05858, 0x1fc0589c, 0x1fc05930, 0x1fc059bc, 0x1fc05a38, 0x1fc05ab4; 6.210: 0x1fc05b48, 0x1fc05b98, 0x1fc05bdc, 0x1fc05c70, 0x1fc05cfc, 0x1fc05d78, 0x1fc05df4 | each routine that writes or reads the TLB jumps to the ckseg1 alias of its own flash address first, so the mapping it is changing cannot be the one it fetches from; the return value is the address masked and re-or'd into the mapped window | E |
 | Return-address alias | 6.156 0x1fc05b44 (`or $2,$2,$1`); 6.210 0x1fc05e84 | helper returns its argument with 0xa0000000 or'd in when the current ASID is 1, the "running from the flash window" state | E |
 | Exception-entry alias | 6.156 0x1fc02544; 6.210 0x1fc01d24 | the exception path ors 0xa0000000 into an address inside the flash window and keeps it in a floating-point register; the same path then reads the node number from `NI_STATUS_REV_ID` (9 bits at 6.156 0x1fc02560; 8 bits at 6.210 0x1fc01d40) to address its save area | E for the code, I for the purpose |
-| Calls through the jump table at the top of the image: `jalr` to 0xbfc00010 and 0xbfc00038 | 6.156: 0x1fc2af3c, 0x1fc52998 (slot 0x10), 0x1fc188b0 (slot 0x38), each the `lui` that starts the `lui`/`ori`/`jalr` sequence; 6.210: 0x1fc30398, 0x1fc61af4 (slot 0x10), 0x1fc1a9c8 (slot 0x38) | re-entry into the slave loop and the launch call; slot roles from [node numbering](ip27/prom-node-numbering.md) | E |
+| Calls through the jump table at the top of the image: `jalr` to 0xbfc00010 and 0xbfc00038 | 6.156: 0x1fc2af3c, 0x1fc52998 (slot 0x10), 0x1fc188b0 (slot 0x38), each the `lui` that starts the `lui`/`ori`/`jalr` sequence; 6.210: 0x1fc30398, 0x1fc61af4 (slot 0x10), 0x1fc1a9c8 (slot 0x38) | re-entry into the slave loop and the launch call; slot roles from [node numbering](../software/firmware/ip27/prom-node-numbering.md) | E |
 | Comparisons against 0xbfc00000 and 0xbfd00000 | 6.156: 0x1fc00bdc, 0x1fc0279c, 0x1fc06128, 0x1fc0612c, 0x1fc312bc; 6.210: 0x1fc00600, 0x1fc01f78, 0x1fc063e0, 0x1fc063e4, 0x1fc3b36c | tests whether ErrorEPC, EPC or a pointer lies in the flash window | E for the sites, I for the purpose |
 
 No load or store through a kseg1 base exists in either PROM, and neither PROM image holds a 64-bit word in
@@ -238,7 +238,7 @@ built `lui 0x9200`, `dsll`, `ori 0x100`, `dsll`; **E** in the PROM, not re-scann
   is negative or equals a second read of the field (0x1fc33514) it uses the local boot window at 0x900000001a000000
   (LBOOT plus 0x2000000), otherwise 0x900000003a000000 plus the node number shifted left 33. The argument is the field
   just read, so the local window is always taken at this call. **E** for the code; **I** that the region is the
-  second flash position (32 MB stride in [IP35 boot flash](ip35/boot-flash.md)), since the "DisableIO" lookup that uses it was not
+  second flash position (32 MB stride in [IP35 boot flash](../software/firmware/ip35/boot-flash.md)), since the "DisableIO" lookup that uses it was not
   read to its end. The node number in this path is not tested for zero, and no store to the register precedes it.
 - The first store to the field: the hub initialisation routine 0x1fc676c8 stores zero to the whole word at 0x1fc67718
   (`sd $0,0($11)` with the address 0x9200000001600000), called from main at 0x1fc69e78 after the getter has been called at
@@ -270,4 +270,4 @@ retools/tools/re-run sh -c 'mips64-linux-gnuabi64-objdump -D -b binary -m mips:i
 ```
 
 For the kernels use `objdump -d` on the linked images. The kseg1 scan is the `lui` immediate filter described above; the
-getter at 0x1fc6b5d0 and the string pool base are located as in [IP35 PROM memory configuration](ip35/prom-md-config.md).
+getter at 0x1fc6b5d0 and the string pool base are located as in [IP35 PROM memory configuration](../software/firmware/ip35/prom-md-config.md).

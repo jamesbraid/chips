@@ -171,7 +171,7 @@ That is slot = 2 - bit 7. The header also reads bits 7:4 on a PIMM as a power-su
 
 So an SN0 node's field counts down from 7 for slot 1, and nodes 2, 3 and so on of a rack are told apart by module number from the
 system controller, not by this register: every module's slot 1 reads 7. Bits 7 to 3 are not the slot on SN0: they are the core clock test, core clock, network sync, flash-ready
-and I2C interrupt bits (see the register reference). The register is read-only to software. The PROM's park and wake-up paths do not read this register ([node numbering](../../platforms/ip27/prom-node-numbering.md)), so no parking rule keyed to it exists in held software: a model can leave a third node's processor parked by the same mechanism as the second's. Unknown: whether any hardware beyond slot decoding reads it.
+and I2C interrupt bits (see the register reference). The register is read-only to software. The PROM's park and wake-up paths do not read this register ([node numbering](../../software/firmware/ip27/prom-node-numbering.md)), so no parking rule keyed to it exists in held software: a model can leave a third node's processor parked by the same mechanism as the second's. Unknown: whether any hardware beyond slot decoding reads it.
 
 ## Behaviour notes
 
@@ -287,7 +287,7 @@ the IRIX flash-PROM programming code for the SN0 Hub). The base I/O board's sepa
 strided by 2. The programmer retries the probe with the address and data lines permuted. Whether that permutation is a
 defective early board revision only, as the Origin 200 datasheet asserts, is not backed by any capture and stays
 unknown: the page says elsewhere that an SN00 board wires address lines 4 to 15 and the data lines in reverse, and
-[boot-flash.md](../../platforms/ip27/boot-flash.md) says which boards need it is not stated. Would be settled by a
+[boot-flash.md](../../software/firmware/ip27/boot-flash.md) says which boards need it is not stated. Would be settled by a
 programmer trace or a flash read on a board of each revision.
 
 **Refresh, protection and other register resets (software expectation, the IRIX Hub description table).** Refresh control
@@ -389,7 +389,7 @@ the 1 GiB window. The probe's two writes go to different addresses; only the fir
 indeterminate (floating data lines). The sizing path has no fault guard; it widens the decoder first "to prevent address
 exceptions from reaching memory holes". The two size-checking twins differ only in the second probe address (32 MB versus
 64 MB past the base); a populated bank must match the narrow mask and fail the wide one. Detail of the formula is in
-[prom-memory-sizing.md](../../platforms/ip27/prom-memory-sizing.md).
+[prom-memory-sizing.md](../../software/firmware/ip27/prom-memory-sizing.md).
 
 The second timing pair (the header's `UCTLR`, named `UCTRLR` in the IRIX register table) is probably the cycle and write timing of the junk-bus microcontroller block at `0x220000`, as the first pair times the boot flash on the same bus (inferred from the name and from the block being named uController/UART in the same table; no source says it). The PROM stores 10 (`0xa`) in the write field, bits 38:34, in the same read-modify-write that sets the flash timings (software expectation: IRIX PROM source at two sites; PROM 6.156 at `0x1fc59024` to `0x1fc5905c`, where the pool mask at `0x1fcddd90` clears bits 53:44, 38:34 and 29 and `5 << 35` is ored in; only that site was located in the image). Reset is 15 for that field and 31 for the cycle field, which the PROM never writes, and no IRIX kernel path writes either. Which accesses it times is unknown; a Hub specification or bus timing measurement would settle it. Unknown: whether the two errata SGI's firmware guards (a
 migration workaround and an error-status workaround, both naming this unit) change the unit's behaviour; the names are
@@ -603,7 +603,7 @@ Checklist: complete
 - What the chip does for a normal memory access beyond a bank's populated size or inside an empty bank window
   once the PROM has set the final bank sizes (the PROM's own probe of absent banks is settled in
   [memory-sizing-and-init.md](memory-sizing-and-init.md); the probe as the PROM 6.156 binary performs it is in
-  [platforms/ip27/prom-memory-sizing.md](../../platforms/ip27/prom-memory-sizing.md)). Would be settled by a load and store past a
+  [software/firmware/ip27/prom-memory-sizing.md](../../software/firmware/ip27/prom-memory-sizing.md)). Would be settled by a load and store past a
   small bank's populated size, and into an empty bank's window, on a machine after firmware sizing.
 - The meaning of the candidate initiator and node fields, which overlap in the header.
 - Whether the header's default constants match a hardware reset. They describe what software writes.
@@ -640,7 +640,7 @@ up, and the rest stay unwritten.
   IRIX source in [memory-sizing-and-init.md](memory-sizing-and-init.md); the PROM's bank-pair exchange, its stores
   that set bits 28 and 29, and its flash-timing store are in
   [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md); the PROM 6.156's
-  size probe is in [platforms/ip27/prom-memory-sizing.md](../../platforms/ip27/prom-memory-sizing.md).
+  size probe is in [software/firmware/ip27/prom-memory-sizing.md](../../software/firmware/ip27/prom-memory-sizing.md).
 - The read-miss, write and invalidation sequences of the directory protocol: now written under "Firmware evidence" (Coherence sequences).
 - The boot flash address decode and its uncached and cached views. The access rules are under "Boot flash access".
 - The PIMM record behind the one-wire bus. The parts on the bus are DS2505 and DS1982 style identity memories (family

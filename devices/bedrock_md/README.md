@@ -275,7 +275,7 @@ prints these are not a clock-rate disagreement: 3125 clocks is 64 ms over 4096 r
 Inferred: they belong to DRAM parts with 4096 and 8192 refreshes per window. Refresh progression is not a property the header
 describes beyond the threshold and the enable bit.
 The stock PROM writes `7810 * clock / 1e9` (7.81 us, 1562 at 200 MHz) with bit 63, and doubles it to 15.62 us (3125 at 200 MHz)
-for smaller DIMMs (see [memory bring-up](../../platforms/ip35/prom-memory-bringup.md)), so both the book's roughly 8 us
+for smaller DIMMs (see [memory bring-up](../../software/firmware/ip35/prom-memory-bringup.md)), so both the book's roughly 8 us
 figure and the header's 3125-clock figure appear in firmware. Which DIMMs need which is inferred from that choice; a
 refresh-rate figure from a DIMM data sheet at each size, or a measurement of refresh traffic, would settle it.
 
@@ -540,7 +540,7 @@ Rating: software expectation (Origin 300 sMDK diagnostics) unless marked.
     Inferred; no public source states a 32-bit encoding. Unknown what a 32-bit AND or OR does to the other word (inferred
     unchanged).
 - Self-test (PROM 6.210, caller `0x1fc309cc`, deadline 625,000 in the PROM's scaled-time domain; see
-  [memory bring-up](../../platforms/ip35/prom-memory-bringup.md)): the MIPS addresses on node 0 are control
+  [memory bring-up](../../software/firmware/ip35/prom-memory-bringup.md)): the MIPS addresses on node 0 are control
   `0x9200_0000_01fa_0030`, data `0x...01fa_0038`, error address `0x...01fa_0040` and status `0x...01fa_0048`. The helper reads
   the local-block real-time control at `0x9200_0000_0160_4200` and the PI real-time counter at `0x9200_0000_0103_0100` and
   computes `counter * ((((control & 0x3ff0) >> 3) + 2)) / 200`; at 1.25 MHz and 200 MHz that is 625 ms (inferred). After

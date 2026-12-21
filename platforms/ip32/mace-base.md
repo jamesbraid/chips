@@ -373,7 +373,7 @@ resetting the PCI bus.
   to have no separate response (inferred; [mace] 125 to 126 names none).
 
 - Software expectation: Linux registers a DS1685-compatible RTC at this address with a register step of `0x100`, BCD mode and an interrupt (`arch/mips/sgi-ip32/ip32-platform.c:95-131`, Linux `db2ddb871435`). That matches the 256-byte register stride above and shows the frontend's shape; it says nothing about the clock's RAM contents or power-on calendar value. OpenBSD's slice count and part name are under "Driver evidence" below.
-- The contents of battery-backed RAM and the power-on calendar value are unknown. What the first-stage PROM writes there (bytes `0x37` to `0x3f`, with `0x3b` to `0x3e` always zero) is on [the first-stage page](prom-sloader.md).
+- The contents of battery-backed RAM and the power-on calendar value are unknown. What the first-stage PROM writes there (bytes `0x37` to `0x3f`, with `0x3b` to `0x3e` always zero) is on [the first-stage page](../../software/firmware/ip32/prom-sloader.md).
   Register meanings belong to the clock's own contract, which this repository
   does not yet hold.
 

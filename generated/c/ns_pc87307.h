@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 fdc452855d3492175a63ce3946a9d26e06e456dfb5396f49a49e4e0a4620bb82 */
+/* input sha256 4fe53d386a2339aa7616aca630944f2f69b523b3796906b0ac8cf0ed0f175d27 */
 /* National Semiconductor PC87307 Super I/O (marked NS87307) as wired in the
  * Visual Workstation 320 and 540 */
 #ifndef PC87307_GEN_H

@@ -15,7 +15,7 @@ facts but no source states it. **Unknown** means it is not settled, with the rou
 
 ## Sources
 
-- **IP35 PROM 6.210**, the build listed in [ip35-prom-md-config.md](prom-md-config.md), SHA-256 of the
+- **IP35 PROM 6.210**, the build listed in [ip35-prom-md-config.md](../../software/firmware/ip35/prom-md-config.md), SHA-256 of the
   unpacked segment `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`. Read by disassembly.
   The routines were found by their console text and by the string-pool base the PROM sets at reset.
   Addresses below are 6.210 image addresses (`0x1fc00000` plus the segment offset); strings resolve through the
@@ -39,7 +39,7 @@ The facts below come from the binary reading, the published guide and, where mar
 |---|---|
 | The four Cx-brick boards take consecutive NASIDs in the order board 1, 2, 0, 3 | [Cx-brick node numbering](../bricks/cxbrick.md#module-identity-and-node-names) |
 | Module and slab names come from the L1's rack, slot and `0x000e` answers, not from the NASID | [Cx-brick, brick type letter 6](../bricks/cxbrick.md#brick-type-letter-6-in-the-prom-and-kernel) |
-| Module ids come from the L1's rack, bay, type letter and position answers, one per node board, not from the NASID; the duplicate-position check compares them | [IP35 PROM module ids](prom-module-ids.md) |
+| Module ids come from the L1's rack, bay, type letter and position answers, one per node board, not from the NASID; the duplicate-position check compares them | [IP35 PROM module ids](../../software/firmware/ip35/prom-module-ids.md) |
 | The Bedrock region-size field (bits 47:46) and its coarse value | [Bedrock local block](../../devices/bedrock_lb/README.md#identity-and-node-number), `devices/bedrock_lb/registers.toml` |
 | Hub and Bedrock node-number writes, and the ordering of those writes | [Hub and Bedrock node-number write timing](../../devices/hub/config-write-timing.md) |
 

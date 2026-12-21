@@ -2,7 +2,7 @@
 
 Question. The L1 stores a router type (`0xf` ordinary, `0xe` meta, `0xc` repeater) and the IP35 PROM decodes bits 23:20 of router register `0x50` into the same three classes. What carries the value from one to the other, and are the register bits role flags or position bits?
 
-What is settled is on [the role-flags page](../platforms/ip35/prom-router-role-flags.md): the decode, the class precedence and the L1 report text. The R-brick page already records that the L1's reset release writes the nibble to the router-control expander ([R-brick page](../platforms/bricks/rbrick.md)); an earlier search of the L1 listing found no other hardware write of it (not re-read here).
+What is settled is on [the role-flags page](../software/firmware/ip35/prom-router-role-flags.md): the decode, the class precedence and the L1 report text. The R-brick page already records that the L1's reset release writes the nibble to the router-control expander ([R-brick page](../platforms/bricks/rbrick.md)); an earlier search of the L1 listing found no other hardware write of it (not re-read here).
 
 Open parts:
 

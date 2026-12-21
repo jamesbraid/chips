@@ -192,7 +192,7 @@ Boot-PROM reads return bits, not bytes, so one image runs under either order.
 - **IRIX** (software expectation): sets `des_endian` itself from a byte-order test, always clears it in the PROM; configures PBUS window 6 as
   16 bits wide; combines the two halves of the DMA interrupt status; its audio driver writes the PBUS DMA word `0x08248844` ([hal2](../hal2/README.md#hpc3-pbus-configuration)).
 - **Linux, NetBSD, OpenBSD**: the Ethernet and audio use are on [hpc3_enet](../hpc3_enet/README.md) and [hal2](../hal2/README.md).
-- **PROM**: the HPC3 and PBUS set-up and the self-tests are in [prom-software](../../platforms/ip22/prom-software.md) (routine addresses only).
+- **PROM**: the HPC3 and PBUS set-up and the self-tests are in [prom-software](../../software/firmware/ip22/prom-software.md) (routine addresses only).
 
 ## Pixel formats and arithmetic, and algorithms
 

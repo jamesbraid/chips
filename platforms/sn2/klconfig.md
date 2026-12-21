@@ -34,7 +34,7 @@ below were then read in the disassembly of each routine named; where a routine w
   type 6 runtime-data range of the memory map. Route for the exact value: trace the allocator (`0xffac13f0`, `0xffac3290`) on a booted node, or a captured `GET_KLCONFIG_ADDR` result.
   That the SAL call returns exactly `block + 0x10000` is **established**: the handler at `0xffb19c20` (`sal_02000005`) returns
   status 0 and, in r9 (`v0`, the only word Linux uses), the word at offset `+0x20` of the node's block A plus `0x10000`; a node
-  with no memory gets status -2 and r9 0 (`software/sal/sn2-runtime.md` reads the same routine). The link routine `0xffaa5450`
+  with no memory gets status -2 and r9 0 (`software/firmware/snprom/sal/sn2-runtime.md` reads the same routine). The link routine `0xffaa5450`
   stores the first board at block `+0x10014`, which is header `+20`.
 - **Offsets inside the structures (established).** Every link (`brd_next_any`, `brd_compts[]`, `ch_board_info`, `errinfo`) is a
   32-bit value holding the **node-local physical address** of the target (the low 32 bits with the NASID bits and bit 63
@@ -261,7 +261,7 @@ and TIO test, so this does not affect boot.
 
 The IO10 itself leaves no component: no IOC4, VSC 7174 or Ethernet record exists on this image, so the base I/O card is invisible
 in KLCONFIG apart from the bridge records. Its PCI devices are discovered by the I/O interface set-up behind SAL calls `0x55` to `0x58`
-([SAL runtime](../../software/sal/sn2-runtime.md#the-structures-behind-0x55-to-0x58)), which works from the PROM's own bus and device objects (whether it also reads KLCONFIG was not checked).
+([SAL runtime](../../software/firmware/snprom/sal/sn2-runtime.md#the-structures-behind-0x55-to-0x58)), which works from the PROM's own bus and device objects (whether it also reads KLCONFIG was not checked).
 Sources, per field: NASID, SHub part and revision from the SHub registers; module, slab, slot, CPU enables, EEPROM text and brick type letter from the L1; bank sizes from SPD through the L1; nothing from PIC or TIO probing except the widget id words and the PIC identification word that select the builders.
 
 ### Values by source

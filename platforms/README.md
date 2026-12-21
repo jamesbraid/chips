@@ -6,7 +6,6 @@
 |---|---|---|
 | [decode-mapped-uncached-and-region.md](decode-mapped-uncached-and-region.md) | Mapped uncached accesses, the region-present register and the memory configuration word: what the manuals, the PROMs and IRIX show about address decode | Questions answered, for the Origin 2000/Onyx2 node controller (Hub, IP27) and the Origin 300/3000 node controller... |
 | [decode-reset-and-kseg1.md](decode-reset-and-kseg1.md) | Reset fetch, the compatibility segment and the Bedrock node number: what the PROMs and IRIX show about address decode | Questions answered, for the Origin 2000/Onyx2 node controller (Hub, IP27) and the Origin 300/3000 node controller... |
-| [prom-environment-compared.md](prom-environment-compared.md) | PROM environment stores compared: where each family keeps `console`, how it writes, and what is unknown | Question. |
 | [timekeeper-year-base.md](timekeeper-year-base.md) | Timekeeper two-digit year base on each SGI platform | Which year does a two-digit year of 0 mean on the Indigo2 and Indy (IP22), the Indigo2 Impact R10000 (IP28), Origin... |
 | [ip12/](ip12/README.md) | R3000 Indigo (IP12): what differs from the R4000 Indigo | The first-generation Indigo CPU board, an R3000A with an R3010 FPU and external caches. |
 | [ip20/](ip20/README.md) | Indigo R4000 (IP20) | The R4000 Indigo workstation: the processor board, its memory, its slots and the pages that describe them. |
@@ -47,13 +46,6 @@
 | [cpu-board.md](everest/cpu-board.md) | Everest CPU boards (IP19, IP21, IP25): the reset PROM, byte order and starting the other processors | What runs on an Everest CPU board before the IO4 monitor, where each board keeps its byte order, and how the other... |
 | [io4.md](everest/io4.md) | Everest IO4: the IA and ID configuration registers, DMA map RAM, EPC, SCSI parts, the flash and the FCI | What software can see of the Challenge and Onyx IO4 board: the IA/ID ASIC configuration registers at the slot block... |
 | [memory.md](everest/memory.md) | Everest MC3 memory boards: registers, bank encoding and how RAM is placed at 0 | The MC3 board's configuration registers, the bank size, base and interleave encoding, and the way the CPU PROM... |
-| [prom-software.md](everest/prom-software.md) | Everest IO4 PROM monitor 4.21 (IP19, IP21, IP25): what its own software does | This page records what the three CPU builds of the "IO4 PROM Monitor", version `SGI Version 4.21 Rev A`, build of... |
-
-## ip17
-
-| Page | Title | Summary |
-|---|---|---|
-| [prom-software.md](ip17/prom-software.md) | Crimson (IP17) PROM 4.0.3: what its own software does | This page records what the shipped Crimson PROM `SGI Version 4.0.3 Rev IP17, Apr 30, 1992` does: part `070-081x-005`... |
 
 ## ip22
 
@@ -67,10 +59,6 @@
 | [gio-graphics-slots.md](ip22/gio-graphics-slots.md) | Indigo2 (IP22, IP28) GIO graphics slots: address window, interrupts, arbitration | What the host side of the Indigo2 does differently for a graphics board in the second GIO slot than for one in the... |
 | [gio-option-cards.md](ip22/gio-option-cards.md) | Indigo2 and Indy (IP22, IP24) GIO option cards: slot bases, the product-ID word and who reads it | How the PROM and IRIX find a GIO card that is not a graphics board on the Indigo2 (IP22) and the Indy (IP24): which... |
 | [graphics-reset-and-retrace-latch.md](ip22/graphics-reset-and-retrace-latch.md) | Indy and Indigo2 graphics: the MC graphics reset and the retrace latch | What a driver has to touch outside the graphics board itself to reset a GIO graphics board and to acknowledge its... |
-| [prom-console-input.md](ip22/prom-console-input.md) | Indy, Indigo2 and Power Indigo2 PROM: what it does when no PS/2 keyboard or mouse answers | Question. |
-| [prom-environment.md](ip22/prom-environment.md) | Indigo2 (IP22) PROM environment store | The PROM keeps its environment (`setenv`, `printenv`, the variables that boot reads) in a 93CS56 serial EEPROM on... |
-| [prom-memory-bringup.md](ip22/prom-memory-bringup.md) | Indy (IP24) PROM 5.3 Rev B10: memory-controller bring-up from reset to usable RAM | Question answered: in what order does the Indy boot PROM write the MC and what does it do to find, size, place and... |
-| [prom-software.md](ip22/prom-software.md) | Indigo2 (IP22) PROM 5.3 Rev E: what its own software does | This page records what the shipped IP22 PROM image `SGI Version 5.3 Rev E IP22 Jan 29, 1996 (BE)` does: part... |
 | [reset-byte-order.md](ip22/reset-byte-order.md) | Indy and Indigo2: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R4000, R4400 and R4600 in the Indy (IP24) and Indigo2 (IP22) get their byte order and... |
 
 ## ip27
@@ -78,10 +66,7 @@
 | Page | Title | Summary |
 |---|---|---|
 | [address-decode-nodeless-and-aliases.md](ip27/address-decode-nodeless-and-aliases.md) | IP27 Hub address decode: node-less addresses, the local aliases, nonexistent nodes and the reset fetch | Origin 200, Origin 2000 and Onyx2 node controller (Hub, SN0, IP27, IP29 board class). |
-| [boot-flash.md](ip27/boot-flash.md) | IP27 boot flash: how the Hub presents the flash, command addresses, and whether anyone runs from the remote window | Origin 200, Origin 2000, Onyx2 node board (IP27, Hub). |
-| [cross-node-boot-checks.md](ip27/cross-node-boot-checks.md) | IP27 PROM across nodes: advertisement word, discovery, barrier, number distribution and launch | Also searched as: NI_SCRATCH_REG1, `ADVERT_*`, advertisement, mailbox, check-in, barrier word, barrier warning... |
 | [dual-boot.md](ip27/dual-boot.md) | Origin 200 and 2000: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the Origin 200, Origin 2000 and Onyx2 node board (IP27, Hub), can firmware choose the byte... |
-| [firmware-handoff-structures.md](ip27/firmware-handoff-structures.md) | IP27 firmware hand-off structures: low-memory map, parameter block, call vectors, hardware directory, global data area, launch blocks and memory descriptors | What the Origin 200 (IP27 software platform) firmware leaves in each node's memory for the operating system, and the... |
 | [graphics-pipe-in-the-kernel.md](ip27/graphics-pipe-in-the-kernel.md) | IP27 kernel: what is specific to a graphics pipe, and what an Onyx2 changes | Question answered: for a driver writer who targets an InfiniteReality pipe on an Onyx2 and has read the Origin 2000... |
 | [klconfig-diagnostic-values.md](ip27/klconfig-diagnostic-values.md) | KLCONFIG diagnostic values (`diagval`) on a Hub component | Also searched as: diagval, `brd_diagval`, `klinfo` diagnostic value, KLDIAG codes, "ALL DIAGS PASSED", `0x9b`, 155... |
 | [klconfig-graph.md](ip27/klconfig-graph.md) | IP27 configuration graph (KLCONFIG): header, console descriptor, board and component records, and what each guest reads | The 48 KB configuration graph that the Origin 200 (IP27 software platform) firmware leaves at node offset `0x4000`... |
@@ -92,19 +77,6 @@
 | [onyx2-deskside-and-rack.md](ip27/onyx2-deskside-and-rack.md) | Onyx2: two Hubs on one Crossbow, the UST control port, widget-map selection and the pipe | Onyx2 is Origin 2000 silicon (IP27 node boards, Hub, Crossbow, Router) with a graphics BaseIO and InfiniteReality... |
 | [pci-discovery.md](ip27/pci-discovery.md) | PCI discovery and the Origin 200 device-number map | Status: imported from published sources, not independently reviewed. |
 | [power-and-reset-domains.md](ip27/power-and-reset-domains.md) | SN0 power domains and reset reach | Status: draft. |
-| [prom-boot-loader.md](ip27/prom-boot-loader.md) | IP27 base I/O PROM: how it picks, loads and refuses a program, and why it has no os_type | Question answered: on an Origin 200, Origin 2000 or Onyx2, does the stock PROM carry an operating-system type (an... |
-| [prom-boot-status-and-cache-as-ram.md](ip27/prom-boot-status-and-cache-as-ram.md) | IP27 PROM boot-status register (FPR0) and the cache-as-RAM phase | Also called: boot status register, BSR, FPR0, floating-point register 0, `$f0`, dirty-exclusive mode, DEX, Dex mode... |
-| [prom-change-node-id.md](ip27/prom-change-node-id.md) | IP27 PROM Change-Node-ID: what is re-based, what protects the window, and what still uses low addresses | Origin 200 / Origin 2000 (Hub, IP27 board) boot PROM, the step that prints "Changing node ID to N". |
-| [prom-console-input.md](ip27/prom-console-input.md) | IP27 PROMs: keyboard detection and the console choice with no keyboard | Question answered: on an Origin 200, Origin 2000 or Onyx2, which PROM probes the PS/2 keyboard and mouse on the base... |
-| [prom-console-selection.md](ip27/prom-console-selection.md) | IP27 CPU PROM: which serial console it picks, and what the node LEDs show while it waits for a key | Also searched as: console selection, `pod_console`, device list "jien", junk UART, ELSC (MSC) UART, IOC3 UART... |
-| [prom-environment.md](ip27/prom-environment.md) | IP27 PROM environment: the base I/O Timekeeper NVRAM and the node flash log | Also searched as: PROM log, `ip27log`, `LastModule`, `Origin200Module`, module id storage, `initlog`, inventory... |
-| [prom-memory-sizing.md](ip27/prom-memory-sizing.md) | IP27 PROM: how it sizes memory through the Hub back door (progress code 0x4b) | Also searched as: Hub memory-bank back door, `mdir_config`, bank probe, absent-bank classification, premium or... |
-| [prom-module-controller-and-stored-state.md](ip27/prom-module-controller-and-stored-state.md) | IP27 PROM 6.156 on a one-processor Origin 200: what it asks the module controller, and what stored state it needs | Question. |
-| [prom-multiprocessor-start.md](ip27/prom-multiprocessor-start.md) | IP27 PROM multiprocessor start-up: the pair liveness check, the early stack and the peer wait | Also searched as: peer wait, check-in, discovery deadline, advertisement bits 22/51/53, handshake word at 0x1a20000. |
-| [prom-node-numbering.md](ip27/prom-node-numbering.md) | IP27 PROM node numbering: the order of the Hub writes, and what the other processors do meanwhile | Also searched as: PROM copy to RAM, who copies the PROM, slave CPU spin, `net_node_set` BFS, Change Node ID... |
-| [prom-pod-monitor.md](ip27/prom-pod-monitor.md) | IP27 CPU PROM: the POD monitor prompt, its commands and how to switch its console | Also searched as: POD, POD mode, `pod_loop`, power-on diagnostics monitor, POD prompt, "Press ENTER to continue."... |
-| [prom-routing-tables.md](ip27/prom-routing-tables.md) | IP27 PROM 6.156: node numbers, routing tables and reaching nodes beyond the partner | Question answered: on an Origin 2000 or Onyx2 with more than two nodes, how does the boot PROM number the nodes and... |
-| [prom-soft-reset-and-node-number.md](ip27/prom-soft-reset-and-node-number.md) | IP27 PROM: soft reset, kernel restart options, port reset scope and node-number survival | Also called: soft reset, warm reset, `SR`, restart vector, `bevSr`, `PROMOP_REG`, `PROMOP_SKIP_DIAGS`... |
 | [scsi-tape-identity.md](ip27/scsi-tape-identity.md) | Origin 200: the ARCHIVE Python tape drive and what IRIX does with each product string | Question answered: is the tape product string `Python 25601` (ARCHIVE Python DDS-1, a 4 mm DAT) a real Origin 200... |
 
 ## ip30
@@ -113,13 +85,6 @@
 |---|---|---|
 | [dual-processor.md](ip30/dual-processor.md) | IP30 dual-processor Octane: start-up, HEART and module facts | How a two-processor Octane (IP30 with two R10000 or R12000 parts) starts its second processor, what the HEART... |
 | [flash.md](ip30/flash.md) | IP30 boot flash | The IP30 boot PROM sits in flash that the Bridge chip drives. |
-| [prom-arcs-tree.md](ip30/prom-arcs-tree.md) | IP30 PROM: the ARCS component tree and its identifier strings | Question answered: which class, type, flags and identifier string does the Octane (IP30) 6.5.30 PROM give each node... |
-| [prom-boot-tune.md](ip30/prom-boot-tune.md) | IP30 PROM 6.5 Rev 4.17: the boot tune and the one read that checks it | What the Octane PROM does to the RAD audio chip at power-on, in what order, and why a single read of one register... |
-| [prom-console-input.md](ip30/prom-console-input.md) | IP30 PROM: keyboard detection and the console choice with no keyboard | Short answer: yes. |
-| [prom-environment.md](ip30/prom-environment.md) | IP30 PROM environment: the DS1687 NVRAM and the flash PDS | Question answered: where does the Octane (IP30) PROM keep its environment variables, how is the store protected, and... |
-| [prom-keyboard-diagnostic.md](ip30/prom-keyboard-diagnostic.md) | IP30 PROM: the "IOC3 keyboard/mouse" power-on test and the "Diagnostics failed" stop | Also answers: does the Octane (IP30, Octane2) PROM fall back to the serial console when no PS/2 keyboard is present... |
-| [prom-pci-assignment.md](ip30/prom-pci-assignment.md) | IP30 PROM: how it assigns PCI addresses to a card behind a Bridge or XBridge | Question answered: when the Octane (IP30) PROM finds a PCI card on a Bridge or XBridge widget, which of the card's... |
-| [prom-scsi-scan.md](ip30/prom-scsi-scan.md) | IP30 PROM and IRIX kernel: which SCSI target IDs are probed at boot, and the empty-bus diagnostic | Every statement comes from disassembly of shipped binaries and is a software expectation of that binary, not a... |
 | [reset-byte-order.md](ip30/reset-byte-order.md) | Octane: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R10000, R12000 and R14000 in the Octane (IP30) get their byte order and mode bits at... |
 | [system-board.md](ip30/system-board.md) | Octane (IP30) system board: bus topology, onboard PCI map, interrupt routes, console path and processor address map | Ratings follow AGENTS.md: established, observed, software expectation, inferred, approximation, unknown; "software... |
 | [xio-slots.md](ip30/xio-slots.md) | IP30 and Octane2: XIO slot letters and Crossbow widget numbers | Question answered: on an Octane (IP30) and an Octane2, which Crossbow widget number does each XIO slot (A, B, C, D)... |
@@ -134,23 +99,6 @@
 | [mace-base.md](ip32/mace-base.md) | O2 MACE base: PCI bridge, interrupt routing, serial and RTC frontends | This page covers the parts of the O2 MACE I/O ASIC that the register sources in `devices/mace_pci/registers.toml`... |
 | [media-modules.md](ip32/media-modules.md) | O2 media modules: product configurations, camera connector, video routing and published frontend parts | What the published O2 manuals say about the media assemblies (Analog Audio, the Analog Video Option with the O2Cam... |
 | [power-off-and-wake.md](ip32/power-off-and-wake.md) | O2 software power-off and the wake alarm | Question answered: (1) what supplies the mode-PROM pad 8 on the O2 CPU module, and whether that supply stays up... |
-| [prom-assets.md](ip32/prom-assets.md) | O2 PROM visual and audio assets: palette, gradient, fonts, icons, logo, tunes and menu layout | The O2 (IP32) PROM draws its graphical menus and plays its start-up sound from data inside the `firmware` segment. |
-| [prom-console-input.md](ip32/prom-console-input.md) | O2 PROM 6.5.30: what it does when no PS/2 keyboard or mouse answers | Question. |
-| [prom-environment.md](ip32/prom-environment.md) | O2 PROM environment: the flash "env" segment, its checksums and how setenv writes it | The O2 PROM keeps its environment variables (`console`, `netaddr`, `OSLoadPartition` and so on) in one segment of... |
-| [prom-firmware-arcs.md](ip32/prom-firmware-arcs.md) | O2 PROM `firmware` segment: ARCS entry points, path names, device names, the component tree and the restart block | What the 4.18 `firmware` segment does behind the ARCS firmware vector: the I/O entries and the table of open files... |
-| [prom-firmware-console.md](ip32/prom-firmware-console.md) | O2 PROM `firmware` segment: the MACE 16550 console driver, console open, power-on message, autoboot check and menu output | What the 4.18 `firmware` segment does to drive the two serial ports, choose and open the console, print the power-on... |
-| [prom-firmware-env.md](ip32/prom-firmware-env.md) | O2 PROM `firmware` segment: environment store code, flash segment finder, ID chip, CPU clock and power-request poll | What the 4.18 `firmware` segment does to find, read and write the `env` flash segment, how it reads the board's... |
-| [prom-firmware-gbe.md](ip32/prom-firmware-gbe.md) | O2 PROM `firmware` segment: GBE display bring-up, the display operations table and the uncached tile pool | What the 4.18 `firmware` segment does to bring up the O2's display back end (GBE) and the CRIME rendering engine at... |
-| [prom-firmware-keyboard.md](ip32/prom-firmware-keyboard.md) | O2 PROM `firmware` segment: the PS/2 keyboard and mouse driver, probes, tree nodes and layout table | What the 4.18 `firmware` segment does to talk to the two MACE PS/2 ports: the transmit and retry rule, the keyboard... |
-| [prom-firmware-memory.md](ip32/prom-firmware-memory.md) | O2 PROM `firmware` segment: memory size, ARCS memory descriptors, the memory clear, the parameter block and vectors, panic and shared helpers | What the 4.18 `firmware` segment does to size memory from the CRIME bank registers, build and edit the ARCS memory... |
-| [prom-firmware-start.md](ip32/prom-firmware-start.md) | O2 PROM `firmware` segment: entry, main sequence, CPU and cache set-up, exception stubs | What the 4.18 `firmware` segment does from its first instruction until it reaches the start-reason dispatch: the... |
-| [prom-firmware-video-i2c.md](ip32/prom-firmware-video-i2c.md) | O2 PROM `firmware` segment: the monitor and flat-panel i2c buses on GBE, and the A/V timing set-up on the MACE i2c controller | What the 4.18 `firmware` segment does on two separate i2c paths. |
-| [prom-memory.md](ip32/prom-memory.md) | O2 PROM memory sizing: how the first stage probes, orders and programs the CRIME banks | The O2 (IP32) PROM sizes RAM in its first stage, before any DRAM is trusted. |
-| [prom-post1.md](ip32/prom-post1.md) | O2 PROM `post1` segment: what it does, in order | `post1` is the second segment of the O2 (IP32) system PROM. |
-| [prom-r5000.md](ip32/prom-r5000.md) | O2 PROM and the R5000: which Config bits the firmware reads, writes and assumes | The O2 (IP32) system PROM reads the R5000's cache-size and secondary-cache Config fields, writes only K0 and SE, and... |
-| [prom-rom.md](ip32/prom-rom.md) | O2 system ROM: decode, flash aliasing and reset fetch | This page covers the O2's system ROM window as CRIME and MACE expose it, the external flash that MACE drives, and... |
-| [prom-sloader.md](ip32/prom-sloader.md) | O2 PROM first-stage loader (`sloader`): reset sequence, re-entry, segment finder and serial recovery loader | This page records what the first segment of the O2 (IP32) system PROM does, in the order it does it, read from the... |
-| [prom-software.md](ip32/prom-software.md) | O2 PROM software: layout, environment, console, ARCS tables, configuration tree, boot menu | This page records what the O2 (IP32) system PROM's own code does, read from the shipped flash images with a MIPS... |
 | [r10000-module.md](ip32/r10000-module.md) | O2 R10000 module: product evidence, reset inputs and the cache-block question | The O2's R10000SC processor module, assembly `030-1247-001`: what the public catalogues say about it, which reset... |
 | [r5000-module.md](ip32/r5000-module.md) | O2 R5000-200 module: product evidence, identity words, Config inputs and what the stock software does | The O2 offering with one 200 MHz R5000 and a 1 MiB secondary cache: the public evidence for it, the observed... |
 | [rear-serial-ports.md](ip32/rear-serial-ports.md) | O2 rear serial ports: connector, signals, levels and how software drives them | Question answered: which signals reach the O2's two rear serial connectors, at what levels, which MACE UART is "port... |
@@ -162,7 +110,6 @@
 |---|---|---|
 | [fuel-board.md](ip34/fuel-board.md) | Fuel (IP34) board: evidence, population, option slots and L1 identity | What published manuals, public captures and public driver sources establish about the Fuel system board (IP34, IP35... |
 | [ioc3-masks-and-driver-expectations.md](ip34/ioc3-masks-and-driver-expectations.md) | Fuel (IP34): which IOC3 functions IRIX enables for class 0x4000, and what OpenBSD assumes about the same board | The IRIX 6.5.30 IP35 IOC3 driver picks the enabled-function mask from the node's board class, and class `0x4000`... |
-| [prom-fuel-class-paths.md](ip34/prom-fuel-class-paths.md) | Fuel (IP34) in the IP35 PROM 6.210: which image, the PS/2 diagnostic and the base I/O type letter | The IP35 PROM that ships for the Fuel (board class `0x4000`) takes its own branch in the PS/2 keyboard and mouse... |
 | [system-timekeeper.md](ip34/system-timekeeper.md) | IP34 (Fuel) system Timekeeper | The Fuel is reported to have a second battery-backed clock and calendar, apart from the Dallas DS1742W that public... |
 
 ## ip35
@@ -170,20 +117,9 @@
 | Page | Title | Summary |
 |---|---|---|
 | [address-map.md](ip35/address-map.md) | IP35 physical address map: spaces, Hub register and special windows, reset window and low memory | The physical address space of the Origin 300 (board IP45) and, where the sources agree, the other Bedrock machines... |
-| [boot-flash.md](ip35/boot-flash.md) | IP35 boot flash: the address windows and the two PROM positions | The IP35 node controller (Bedrock) drives a boot flash that holds the CPU PROM code and the system configuration and... |
 | [dual-boot.md](ip35/dual-boot.md) | IP35 family: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the IP35 family node boards (Origin 300 and 350, Fuel, Tezro), can firmware choose the byte... |
 | [graphics-widget-attach.md](ip35/graphics-widget-attach.md) | IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350 | Question. |
 | [ioc3-ethernet-address-source.md](ip35/ioc3-ethernet-address-source.md) | IP35 IOC3 Ethernet address: which source IRIX 6.5.30 uses and the IO8 board-record layout | On the Origin 300 and the Fuel the IOC3's Ethernet address does not come from the IOC3. |
-| [ip34-prom-node-identity-and-module-number.md](ip35/ip34-prom-node-identity-and-module-number.md) | IP35 PROM 6.210: the node identity fallback, the LastModule lookup and the CPU count (read for the Fuel) | Three start-up paths of the shared IP35 PROM that decide what a single-node machine such as the Fuel prints and... |
-| [ip35-board-word-and-config-block.md](ip35/ip35-board-word-and-config-block.md) | IP35 PROM: the board-identification word, the processor configuration table and the flash configuration block | Question. |
-| [ip35-boot-probe-registers.md](ip35/ip35-boot-probe-registers.md) | IP35 boot: four register accesses that read like noise | Question. |
-| [ip35-prom-cpu-config-table.md](ip35/ip35-prom-cpu-config-table.md) | IP35 PROM: the processor speed table, what feeds it, and what it cannot describe | Question. |
-| [ip35-prom-l1-brick-class.md](ip35/ip35-prom-l1-brick-class.md) | IP35 PROM: what it does with the system controller's brick type, and which board names it knows | Question. |
-| [ip35-prom-memory-bank-config.md](ip35/ip35-prom-memory-bank-config.md) | IP35 PROM: how the memory-controller bank configuration word is read, written and sized | Question. |
-| [ip35-prom-mp-presence-poll.md](ip35/ip35-prom-mp-presence-poll.md) | IP35 PROM: how the processors publish presence and what ends their waits | Question. |
-| [ip35-prom-pod-mode-and-live-config.md](ip35/ip35-prom-pod-mode-and-live-config.md) | IP35 PROM: entering POD mode, and what its configuration report shows for the processor | Question. |
-| [ip35-prom-poll-timing.md](ip35/ip35-prom-poll-timing.md) | IP35 PROM: how long the start-up polls and waits really take, how the real-time counter is set, and what the barrier's skew margin is | Question. |
-| [ip35-prom-reset-barrier.md](ip35/ip35-prom-reset-barrier.md) | IP35 PROM: the reset barrier, boot-master election, progress registers and interrupt-line self test | Question. |
 | [memory-population.md](ip35/memory-population.md) | IP35 node board: which DIMM pair is populated, and what the PROM and the kernel do when pair 0 is empty | Question. |
 | [metarouter-route-and-roles.md](ip35/metarouter-route-and-roles.md) | IP35 PROM on MetaRouter systems: route calculation, role values and size limits | Question. nasid-numbering.md and the router number walk stop at the numbers. |
 | [nasid-numbering.md](ip35/nasid-numbering.md) | Origin 3000 NASID numbering | This page covers how the IP35 (Bedrock) PROM numbers the hubs of a Bedrock system (their NASIDs), what it does with... |
@@ -192,29 +128,6 @@
 | [partitioning.md](ip35/partitioning.md) | Origin 3000 partitioning: how the PROM and IRIX define, check and fence a partition | Partitioning splits one Origin 3000-family system into several hosts, each running its own PROM and IRIX image... |
 | [pic-alias-big-window.md](ip35/pic-alias-big-window.md) | IP35 kernel: how a Bedrock processor reaches a PIC's memory aliases at 0x4000_0000 and 0xc000_0000 | Question. |
 | [pic-option-connector-map.md](ip35/pic-option-connector-map.md) | IP53 machines: which PIC head and which PCI device number each option connector uses | Question. |
-| [prom-baseio-io9-init.md](ip35/prom-baseio-io9-init.md) | IP35 PROM and the base I/O: how the board record is built, how the BaseIO monitor finds its devices, and its Ethernet and SCSI start-up checks | The CPU PROM builds a linked list of board records in each node's KLCONFIG area, and the BaseIO monitor inside the... |
-| [prom-boot-waits-and-reply-parser.md](ip35/prom-boot-waits-and-reply-parser.md) | IP35 PROM 6.210: the waits behind the stall, the L1 reply parser and the UART inputs | Question. |
-| [prom-bridge-interrupt-stores.md](ip35/prom-bridge-interrupt-stores.md) | IP35 PROM 6.210: every store to a bridge's interrupt registers, its Device registers and PCI configuration offset 0x3c | Question. |
-| [prom-console-and-progress-codes.md](ip35/prom-console-and-progress-codes.md) | IP35 PROM 6.210: progress codes, the console selection routine and the node-to-node console words | Question. |
-| [prom-console-input.md](ip35/prom-console-input.md) | IP35 PROM 6.210: what the boot PROM does when no PS/2 keyboard or mouse answers | Question. |
-| [prom-cpu-config-validator.md](ip35/prom-cpu-config-validator.md) | IP35 BaseIO monitor: how it validates each node's CPU configuration record | After the CPU PROM has started the machine, the BaseIO monitor inside the IP35 PROM image builds an expected 80-byte... |
-| [prom-environment.md](ip35/prom-environment.md) | IP35 PROM environment: the base I/O NVRAM and the CPU PROM log in node flash | Question answered: on a Fuel, a Tezro or Origin 350, or an Origin 3200 or Onyx 3000, where do the PROMs keep their... |
-| [prom-global-barrier-sites.md](ip35/prom-global-barrier-sites.md) | IP35 PROM: the global barrier routine and the places the boot calls it | The master's boot calls one barrier routine, `0x1fc5ea08`, ten times with a source line number as its argument; this... |
-| [prom-host-xio-port.md](ip35/prom-host-xio-port.md) | IP35 PROM 6.210: how the node's own crossbar (XIO) port is chosen | Question. |
-| [prom-io-link-rate-check.md](ip35/prom-io-link-rate-check.md) | IP35 PROM: the I/O link rate check ("Found link to I/O module ... set to 400Mhz. Expected 600Mhz") | During hub I/O initialisation the CPU PROM asks the system controller (L1) for the link speed to the node's I/O... |
-| [prom-kona-widget-discovery.md](ip35/prom-kona-widget-discovery.md) | IP35 PROM 6.210: how a graphics widget on a node's crossbar becomes a KLCONFIG graphics board | Question. |
-| [prom-l1-link-and-delay-loop.md](ip35/prom-l1-link-and-delay-loop.md) | IP35 PROM 6.210: the delay loop at 0x1fc6b834 and the node side of the L1 link | Question. |
-| [prom-l1-request-timeouts.md](ip35/prom-l1-request-timeouts.md) | IP35 PROM 6.210: what the boot PROM does when the system controller does not answer | Question. |
-| [prom-lead-test-and-shared-uart.md](ip35/prom-lead-test-and-shared-uart.md) | IP35 PROM 6.210: the lead-processor test and the node's shared L1 UART | Question. |
-| [prom-md-config.md](ip35/prom-md-config.md) | IP35 PROM: every write to the memory controller's bank configuration during boot | Question. |
-| [prom-memory-bringup.md](ip35/prom-memory-bringup.md) | IP35 PROM 6.210: the order of everything written to the memory controller before bank 0 is used, with the waits | Question. |
-| [prom-module-ids.md](ip35/prom-module-ids.md) | IP35 PROM: how module ids are formed, and what the duplicate rack/bay check compares | Question. |
-| [prom-multiprocessor-start.md](ip35/prom-multiprocessor-start.md) | IP35 multiprocessor start: who starts the other processors, the per-processor registers, the waits and the Tezro topology | Question. |
-| [prom-partition-fences-and-reset.md](ip35/prom-partition-fences-and-reset.md) | IP35 PROM 6.210: the router flag word, the partition fence step, and what a reset leaves behind | How the Origin 3000-family PROM marks routers it has already seen, which hubs it lets a network reset reach, what a... |
-| [prom-rack-bay-consistency.md](ip35/prom-rack-bay-consistency.md) | IP35 PROM: what "L1 provides an inconsistent rack and bay location" compares, and when it runs | This page reads the PROM routine that prints the message `peer_iobrick_type_get: L1 provides an inconsistent rack... |
-| [prom-restart-blocks.md](ip35/prom-restart-blocks.md) | IP35 PROM 6.210: the per-processor launch blocks the PROM leaves for the OS | Question answered: before IRIX starts the other processors of an Origin 300, Tezro or Onyx 350 (IP35 board, Bedrock... |
-| [prom-router-role-flags.md](ip35/prom-router-role-flags.md) | IP35 PROM: how the router role bits are stored, read back and printed, and what the L1 `router` command reports | This page records where the Origin 3000 PROM keeps a router's repeater and MetaRouter flags after discovery, which... |
-| [prom-tod-clock.md](ip35/prom-tod-clock.md) | IP35 PROM 6.210: reading the time-of-day clock | Scope. |
 | [reset-mode-bits.md](ip35/reset-mode-bits.md) | Reset mode bits on IP27 and IP35: what sets the processor's byte order, and whether firmware can change it | This page answers four questions about the Origin 200/2000 node board (IP27, Hub) and the Origin 300/3000, Onyx 300... |
 | [slice-low-memory.md](ip35/slice-low-memory.md) | IP35 processor slices: how each slice sees low node memory (exception vectors, cache-error area, cached alias) | Question. |
 | [tezro-io-topology.md](ip35/tezro-io-topology.md) | Tezro: the widget population, per-head PCI devices, the second PROM build, and the graphics board's identity | Question. |

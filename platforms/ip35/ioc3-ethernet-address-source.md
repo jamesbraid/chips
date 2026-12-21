@@ -17,7 +17,7 @@ Also searched as: OUI check, MAC prefix, "bad ethernet address", "non-sgi ethern
   prints "ef0: bad ethernet address %s" and fails the open. Established for the 6.5.7 source; the same string is present in the shipped IO6 image and in the IP30 image
   (the compare in those binaries was not re-read, so for them it is a software expectation).
 - **IP35 and IP53 base I/O monitor, BCM5701 (`tg`) driver:** compares all three bytes with `08:00:69` and refuses the interface with "Base I/O interface has a
-  non-sgi ethernet address" ([prom-baseio-io9-init.md](prom-baseio-io9-init.md)). The IOC3 `ef` string is also present in that image; its compare was not read (unknown).
+  non-sgi ethernet address" ([../../software/firmware/ip35/prom-baseio-io9-init.md](../../software/firmware/ip35/prom-baseio-io9-init.md)). The IOC3 `ef` string is also present in that image; its compare was not read (unknown).
 - **IRIX kernels:** the IOC3 Ethernet driver (`ef`) checks nothing beyond the NIC's own CRC-8 and CRC-16, which the NIC read (`nic_get_eaddr`) verifies, in the kernel and
   in the PROM library alike. The three-byte test (`08:00:69` or Cabletron `00:00:1d`) is in the older SEEQ-based driver of the IP12, IP20 and IP22 boards
   ([ip20 Ethernet](../ip20/ethernet.md)). Searched for OUI constants in the whole 6.5.7 tree (positive control: it finds that test and the PROM's `0x08` compare).
@@ -42,7 +42,7 @@ reads its own address (the kudzu repository's IP35 `tg` driver page).
 On the Origin 300 and the Fuel the one-wire part of the IOC3 is therefore not read by IRIX on the normal path. Whether an IO8 or a Fuel
 IO carries a one-wire part is **unknown**: no shipped software depends on it. Routes tried: the IRIX route selection above (one-wire only for a path
 without `Ibrick`), the PROM (`nic_get_eaddr` and `nic_eaddr` exist in the PROM only as the Ethernet NIC test messages near `0x1fc88dc0`; the boot path does not read an
-address, and the BaseIO monitor only checks the 08:00:69 prefix, see [the BaseIO page](prom-baseio-io9-init.md)), and the L1 firmware, which
+address, and the BaseIO monitor only checks the 08:00:69 prefix, see [the BaseIO page](../../software/firmware/ip35/prom-baseio-io9-init.md)), and the L1 firmware, which
 holds the address in an I2C EEPROM on both machines (section 2 and section 3), so a one-wire part is not needed to produce it.
 
 ## 2. What `ibrick_mac_addr_get` reads (`eeprom.o` 0x1444)

@@ -33,7 +33,7 @@ node's own widget 0). Every step below is **software expectation**:
    `0x69` at record offset 5, copies the name text (at most 31 characters) into the record, and adds a component of
    structure type 31 (calls at `0x1fc4ae94` to `0x1fc4af38`). Any other value prints `Note: Found gfx widget with unknown subsystem` and builds nothing.
 
-The PROM page [prom-kona-widget-discovery](../../platforms/ip35/prom-kona-widget-discovery.md) reads the same
+The PROM page [prom-kona-widget-discovery](../../software/firmware/ip35/prom-kona-widget-discovery.md) reads the same
 handler for the graphics side and records that the value-1 branch was **inferred** to be the video board. This
 page confirms it from the driver: the shipped kernel driver refuses to attach unless `+0x64` bits 2:0 equal 1
 (README section 2). The diagnostic program of the same software set also prints `XG CONFIG REG subsystem is NOT 1`
@@ -78,7 +78,7 @@ of {graphics board, DM3} per module.
 - **Inferred.** Widget numbers equal crossbar port numbers; the Tezro's port 13 is the PIC's port D, the second XIO
   slot. The board is therefore a direct widget on the crossbar: no PCI bridge, no PCI device, no PCI interrupt
   line. The widget's interrupts reach the Bedrock by the XG's own interrupt-destination words, not a PCI INTx.
-- **Hub widget number.** One verbose PROM trace of a Tezro prints `HUB attached as widget 0xa` ([prom-host-xio-port](../../platforms/ip35/prom-host-xio-port.md),
+- **Hub widget number.** One verbose PROM trace of a Tezro prints `HUB attached as widget 0xa` ([prom-host-xio-port](../../software/firmware/ip35/prom-host-xio-port.md),
   observed). The driver stores the interrupt target widget in bits 25:22 of the widget control word.
 - **Rackmount.** The DM3 guide says the board "can be installed and used with the SGI Onyx 350 dual-head graphics system and the
   Silicon Graphics Tezro visual (deskside and rackmountable) workstations" (G3 p. xiii; the Important Information box on the same
@@ -96,7 +96,7 @@ of {graphics board, DM3} per module.
 - **Inferred.** As for the Tezro, a direct widget on the PIC crossbar (port 12), no bridge. The PIC in this module
   presents two bridge heads at widget 15 ([pic-xio-attachment-and-identity](../../platforms/ip53/pic-xio-attachment-and-identity.md)).
 - **Hub widget number.** Unknown for a stock Onyx 350 module; inferred 0xb (the PROM anticipates 10 or 11 and a
-  graphics widget sits at 10 on the Onyx 350 / Onyx 4 captures; see [prom-host-xio-port](../../platforms/ip35/prom-host-xio-port.md) section 4).
+  graphics widget sits at 10 on the Onyx 350 / Onyx 4 captures; see [prom-host-xio-port](../../software/firmware/ip35/prom-host-xio-port.md) section 4).
 - **Software difference on this host.** For a node whose chimera type (README section 2) is 1 or 2, the interrupt
   service takes the UST from the host clock instead of from the board (see [video-paths.md](video-paths.md)
   section 8). Which of the two an Onyx 350 module with a DM3 reports is **unknown** (`'7'` gives 1, `'8'` gives 2; both take the host-derived UST).

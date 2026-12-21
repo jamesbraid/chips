@@ -90,7 +90,7 @@ xpc, L1, L2 or system-controller package name appears on the four SGI discs by n
 
 Nothing held. The only SN1 firmware is SGI's simulator fake PROM, which the Linux 2.5 tree builds from source; no SN1
 binary was found in the chips root or our holdings. See [sn1-ia64-sources](sn1-ia64-sources.md) and
-[platforms/sn1-ia64/fake-prom.md](../platforms/sn1-ia64/fake-prom.md).
+[software/firmware/sn1-ia64/fake-prom.md](../software/firmware/sn1-ia64/fake-prom.md).
 
 ## Boot path coverage
 

@@ -47,7 +47,7 @@ pending bits arrive as vectors 64 to 191 by the formula, but `bit_pos_to_irq` cl
 Remote writes are not one store. `__remote_synergy_out` writes four 64-bit stores to consecutive 8-byte addresses starting at
 `reg << 2`, carrying `value >> 48`, `value >> 32`, `value >> 16` and `value` in that order (unmasked, so the upper words hold more than 16 bits; that the chip takes the low 16 of each is inferred from the patent statement below), then issues `mf.a`. A remote read loads one 64-bit word
 at `reg` with no shift. A local write is one 64-bit store followed by `mf.a`. The split matches the Bedrock patent's statement
-that junk-bus devices take 64-bit reads and 16-bit writes ([platforms/ip35/boot-flash.md](../ip35/boot-flash.md)), which is an inference for
+that junk-bus devices take 64-bit reads and 16-bit writes ([software/firmware/ip35/boot-flash.md](../../software/firmware/ip35/boot-flash.md)), which is an inference for
 Synergy: the patent names the flash. Whether the remote read and write offsets really differ by a factor of four, or the
 code has a defect on one side, is not stated.
 
@@ -107,7 +107,7 @@ Everything else: the layout of `GBL_PERF_A/B` and the L4 control beyond the way 
 control, the interface to the Bedrock PI (processor-bus command encodings), the interrupt priority and inter-processor
 interrupt path through Synergy, and the meaning of the A and B performance event selectors. The open entry is in
 [questions/sn1-ia64-synergy-registers.md](../../questions/sn1-ia64-synergy-registers.md). What the fake PROM and the kernel touch in Synergy is in
-[fake-prom.md](fake-prom.md).
+[../../software/firmware/sn1-ia64/fake-prom.md](../../software/firmware/sn1-ia64/fake-prom.md).
 
 ## Checked against the Linux 2.5 Synergy code
 
@@ -115,7 +115,7 @@ Sources read from the Linux history tree at commit 381ab1f5 (v2.5.0): `arch/ia64
 
 Checked and matching: every offset in the table (`0x2a0` to `0x2d8` mask pairs named VEC_MASK3A..0B, perf registers `0xab0` to `0xaf8`) against `synergy.h`; `SSPEC_BASE 0xe0000000000`; the remote window arithmetic (`HSPEC_BASE`, `NODE_OFFSET` at `<<33`, `+0x30000000`, Synergy 0 and 1 at `0x04000000` and `0x05000000`); the four-store remote write and one-load remote read; the "which fsb?" comments; `FSB_CONFIG` at `0x450` written as `(nasid<<16)|(syn<<9)` after eight all-ones stores at `0x2a0..0x2d8` (comment "Set the NASID in the FSB_CONFIG register"); base `0x80000e0000000000`; the LID layout (id 31:24, eid bit 17 Synergy, bit 16 slot) and `cpu_physical_id_to_synergy` in `sn_cpuid.h`. The page grades the field meanings of `0x450` inferred and every other bit unknown, which matches the evidence.
 
-Kernel defect, not fixed in this tree: `irq_to_bit_pos` subtracts a further 64 for vectors above 127, so a handler for a high vector clears a different pending bit than the one that raised it. The interrupt-end path in [fake-prom.md](fake-prom.md) describes the clear without this.
+Kernel defect, not fixed in this tree: `irq_to_bit_pos` subtracts a further 64 for vectors above 127, so a handler for a high vector clears a different pending bit than the one that raised it. The interrupt-end path in [../../software/firmware/sn1-ia64/fake-prom.md](../../software/firmware/sn1-ia64/fake-prom.md) describes the clear without this.
 
 Not yet checked: the simulator control file (`runsim`) beyond the `synergy_cache_type` line quoted; the Bedrock patent statement and the comp.arch post.
 

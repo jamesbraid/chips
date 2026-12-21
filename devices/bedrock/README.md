@@ -11,10 +11,10 @@ node; the crossbar; memory and directory; the NUMAlink 3 network interface; the 
 and has no register content; established for those statements). Evidence: the IP35 kernel object `kernel.o` and the IP35 boot-directory objects named below,
 IRIX 6.5.30. The IP35 CPU PROM image is in the census since the 2026-11-10 rerun (see "What the PROM adds" below).
 Census: [census/](census/census.md).
-Start-up of several processors by the IP35 PROM (presence bits, rendezvous waits, memory configuration): [platforms/ip35/ip35-prom-mp-presence-poll.md](../../platforms/ip35/ip35-prom-mp-presence-poll.md).
-The memory-controller configuration word (bank decode, bank select, size probe) as the PROM and kernel use it: [platforms/ip35/ip35-prom-memory-bank-config.md](../../platforms/ip35/ip35-prom-memory-bank-config.md). The reset barrier on local-block scratch 1, the boot-master election, the progress registers and the PROM's check that pending bits reach the processor's interrupt lines: [platforms/ip35/ip35-prom-reset-barrier.md](../../platforms/ip35/ip35-prom-reset-barrier.md).
-What the PROM's waits and polls cost in time, how it programs the real-time counter's rate from two flash configuration words, and what the reset barrier's skew margin is: [platforms/ip35/ip35-prom-poll-timing.md](../../platforms/ip35/ip35-prom-poll-timing.md). The BCM5701 on the IO9, from transmit doorbell to receive completion: [the BCM5701 page](../bcm5701/README.md#doorbell-to-completion-latency).
-The board-identification register at `+0x4000000`, the PROM's processor table and flash configuration block, and the network-interface port status bits the PROM and kernel read: [platforms/ip35/ip35-board-word-and-config-block.md](../../platforms/ip35/ip35-board-word-and-config-block.md).
+Start-up of several processors by the IP35 PROM (presence bits, rendezvous waits, memory configuration): [software/firmware/ip35/ip35-prom-mp-presence-poll.md](../../software/firmware/ip35/ip35-prom-mp-presence-poll.md).
+The memory-controller configuration word (bank decode, bank select, size probe) as the PROM and kernel use it: [software/firmware/ip35/ip35-prom-memory-bank-config.md](../../software/firmware/ip35/ip35-prom-memory-bank-config.md). The reset barrier on local-block scratch 1, the boot-master election, the progress registers and the PROM's check that pending bits reach the processor's interrupt lines: [software/firmware/ip35/ip35-prom-reset-barrier.md](../../software/firmware/ip35/ip35-prom-reset-barrier.md).
+What the PROM's waits and polls cost in time, how it programs the real-time counter's rate from two flash configuration words, and what the reset barrier's skew margin is: [software/firmware/ip35/ip35-prom-poll-timing.md](../../software/firmware/ip35/ip35-prom-poll-timing.md). The BCM5701 on the IO9, from transmit doorbell to receive completion: [the BCM5701 page](../bcm5701/README.md#doorbell-to-completion-latency).
+The board-identification register at `+0x4000000`, the PROM's processor table and flash configuration block, and the network-interface port status bits the PROM and kernel read: [software/firmware/ip35/ip35-board-word-and-config-block.md](../../software/firmware/ip35/ip35-board-word-and-config-block.md).
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
 
@@ -58,7 +58,7 @@ read in full:
 space of the header (+0x30000000): a register at offset 0xc0 to 0xd8 of the node's registers, reached through the remote
 alias (software expectation from the header; the register's role is not read).
 
-**The boot flash behind the boot space.** The details and sources are in [platforms/ip35/boot-flash.md](../../platforms/ip35/boot-flash.md); the
+**The boot flash behind the boot space.** The details and sources are in [software/firmware/ip35/boot-flash.md](../../software/firmware/ip35/boot-flash.md); the
 facts a model needs are these.
 - Parts: a 16 MB logical flash made of two 8 MB parts, reached through the local and remote boot spaces (US patent 6,751,698 B1;
   established). The header's second PROM position on a 32 MB boundary agrees (software expectation). Which part sits at

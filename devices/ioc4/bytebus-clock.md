@@ -40,7 +40,7 @@ it for an IOC4, so neither need the HAL.
   v5.3, SN2 Linux) defines the constants and never uses them: no SGI Linux code reads the IOC4's clock or NVRAM, and the Altix PROM's
   `early_ioc4_nvram_init` touches neither (see [the Altix PROM section](README.md#what-the-altix-prom-does-to-the-ioc4)).
   Software expectation as absence in the files read.
-- Part. The PROM's variable area, checksummed from `+0x0e` to `+0x7fd0` ([PROM environment](../../platforms/ip35/prom-environment.md)),
+- Part. The PROM's variable area, checksummed from `+0x0e` to `+0x7fd0` ([PROM environment](../../software/firmware/ip35/prom-environment.md)),
   needs a 32 KiB array. The clock sits in its top eight bytes. The [DS1744 page](../ds1744/README.md) has that family's map. OpenBSD's
   comment (`dsrtc.c` lines 196 to 197) calls the IOC4's part "a DS1747 or compatible (a Mostek MK48T35 clone)" and prints "DS1742W",
   the label it saw on a Fuel (comment at lines 125 to 133); neither is a reading of an IO9. The 2015 Linux port's commit
@@ -62,7 +62,7 @@ it for an IOC4, so neither need the HAL.
 - The probe, in the kernel (`0x2a628`) and the PROM monitor (`0xc000000013040510`): write 0 to byte `0xb`, `0xff` to byte 6, `0x80` to byte
   `0xb`, read byte 6; `0xff` selects layout 1, anything else layout 2. The probe writes. Software expectation (both read in full).
   Bytes 0 to `0x0d` of the part are outside the PROM's checksummed area, so the probe does not disturb the variables
-  ([PROM clock page](../../platforms/ip35/prom-tod-clock.md) has the PROM's full reading).
+  ([PROM clock page](../../software/firmware/ip35/prom-tod-clock.md) has the PROM's full reading).
 - What it says about an IO9: a part with RAM at byte 6 answers `0xff`, so the PROM's probe lands on layout 1 for any
   M48T35-family part. The kernel never asks for an IOC4. That the IO9's part is layout 1 is therefore software expectation as what
   IRIX assumes and inferred as hardware fact.

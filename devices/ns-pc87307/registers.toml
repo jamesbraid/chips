@@ -1653,7 +1653,7 @@ doc = "Watchdog status. Bit 0 is the watchdog output (1 inactive). Section 9.1.2
 wdo = { bits = [0, 0], grade = "established", doc = "Watchdog output value, 0 active." }
 
 [constants]
-CFG_INDEX_PORT = { value = 0x2e, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/visws/boot-path.md", doc = "Configuration index port, PnP motherboard mode (software expectation: the PROM and Linux write it directly)." }
-CFG_DATA_PORT = { value = 0x2f, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/visws/boot-path.md", doc = "Configuration data port." }
-GPIO_BASE = { value = 0xfc0, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/visws/boot-path.md", doc = "Base the PROM and Linux program for logical device 7 (software expectation)." }
-PM_BASE = { value = 0xfc8, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/visws/boot-path.md", doc = "Base the PROM and Linux program for logical device 8 (software expectation)." }
+CFG_INDEX_PORT = { value = 0x2e, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md", doc = "Configuration index port, PnP motherboard mode (software expectation: the PROM and Linux write it directly)." }
+CFG_DATA_PORT = { value = 0x2f, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md", doc = "Configuration data port." }
+GPIO_BASE = { value = 0xfc0, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md", doc = "Base the PROM and Linux program for logical device 7 (software expectation)." }
+PM_BASE = { value = 0xfc8, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md", doc = "Base the PROM and Linux program for logical device 8 (software expectation)." }

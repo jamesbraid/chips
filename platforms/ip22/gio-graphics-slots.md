@@ -8,7 +8,7 @@ Labels follow [AGENTS.md](../../AGENTS.md). Nothing here was measured on hardwar
 
 - Public IRIX 6.5.7 source, by path, in my own words: the IP22 board header, the HPC3 header, `sys/mc.h`, the GIO I/O header; the IP22 and IP28 kernel board code (`setgiovector`, `setgioconfig`, the three GIO fan-out handlers, `lcl0_intr`); the PROM's standalone library source (IP22 and IP28 board code: `ip22_setup_gio64_arb` and the default arbitration words; IMPACT graphics initialisation: the board table and probe).
 - Shipped objects: the IRIX 6.5 base-media `IP22boot/mgras.a` and `IP28boot/mgras.a` (`mgras_init.o` and `mgras_retrace.o`), disassembled; shas are on the gr4 page.
-- Shipped PROMs: IP22 5.3 Rev E (sha256 `7b3eb338...`) and IP28 6.2 Rev A, part 070-1477-002 (sha256 `a2c1cf6a...`), both listed in [prom-images.md](../../references/prom-images.md). Addresses are in the `0xbfc00000` window.
+- Shipped PROMs: IP22 5.3 Rev E (sha256 `7b3eb338...`) and IP28 6.2 Rev A, part 070-1477-002 (sha256 `a2c1cf6a...`), both listed in [prom-images.md](../../software/firmware/prom-images.md). Addresses are in the `0xbfc00000` window.
 - Published: MC chip specification revision 1.15, printed p. 22 (CPU memory map), pp. 6 to 7 (arbiter), pp. 28 to 31 (`CPUCTRL1` and `GIO64_ARB`); GIO bus specification v1.1 draft, printed pp. 2-12, 2-13 (product identification word and option-slot address ranges) and 4-23 (GIO64 interrupts).
 
 ## The slot map (established)

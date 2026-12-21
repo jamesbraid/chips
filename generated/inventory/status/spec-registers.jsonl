@@ -125,7 +125,7 @@
 {"doc":"devices/gbe/README.md#display-register-map-published-specification","grade":"understood","row":124,"section":"Display register map (published specification)","state":"Done"}
 {"doc":"devices/gbe/README.md#display-register-map-published-specification","grade":"understood","row":125,"section":"Display register map (published specification)","state":"Done"}
 {"doc":"devices/gbe/README.md#display-register-map-published-specification","grade":"understood","row":126,"section":"Display register map (published specification)","state":"Done"}
-{"doc":"platforms/ip32/prom-firmware-gbe.md#identity-values-the-prom-checks-and-the-board-strap-software-expectations","grade":"understood","row":127,"section":"Identity values the PROM checks, and the board strap (software expectations)","state":"Done"}
+{"doc":"software/firmware/ip32/prom-firmware-gbe.md#identity-values-the-prom-checks-and-the-board-strap-software-expectations","grade":"understood","row":127,"section":"Identity values the PROM checks, and the board strap (software expectations)","state":"Done"}
 {"doc":"devices/gbe/README.md#early-stop-routine-early_gbe_stop-ip32-kernelo","grade":"understood","row":128,"section":"Early stop routine (`early_gbe_stop`, IP32 `kernel.o`)","state":"Done"}
 {"doc":"devices/gbe/README.md#display-register-map-published-specification","grade":"understood","row":129,"section":"Display register map (published specification)","state":"Done"}
 {"doc":"devices/gbe/README.md#display-register-map-published-specification","grade":"understood","row":130,"section":"Display register map (published specification)","state":"Done"}

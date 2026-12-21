@@ -10,7 +10,7 @@ needs only this. This list was written from the code: no model has been built or
 
 1. **A kernel loaded by a PC-compatible boot path** with a boot parameter block that holds the memory size in the
    alternate-memory field. There is no firmware memory map; the kernel makes one. The real machine's firmware is an ARC-style PROM
-   ([boot-path.md](../../software/visws/boot-path.md#boot-into-linux)); the Linux ARC loaders that built the parameter block are not held.
+   ([boot-path.md](../../software/firmware/visws/boot-path.md#boot-into-linux)); the Linux ARC loaders that built the parameter block are not held.
 2. **The processor table**: a 16-bit count at physical `0x1e00` and MP-table processor entries from `0x1e02`, the first marked
    as the boot processor and enabled. Local APIC at `0xfee00000`, version non-zero.
 3. **Board identification**: port `0xfb2` returning a byte with bits 4, 5 and 7 clear (reads as board type 0, the 320);

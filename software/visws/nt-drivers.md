@@ -30,7 +30,7 @@ The setup files are the stock NT 4.0 ones edited by SGI (every changed line is m
 
 - Alpha, MIPS and PowerPC source lists, the old x86 HALs' loader entries and `ntdetect.com`/`setupldr.bin` are commented
   out. The only computer types are `sgiborg_up` and `sgiborg_mp`; the machine identifiers are listed in
-  [boot-path.md](boot-path.md). Setup's HAL-load step names `arcsetup.exe`, with a comment saying it is a placeholder. The file is not one: `arcsetup.exe` is the ARC build of NT's text-mode setup loader (its strings carry the stock setup loader's source names `arcdisp.c`, `arcdtect.c`, `oemdisk.c`, `parseini.c` and `setup.c`, it loads `setupreg.hiv`, `sgiusb00.sys` and the storage drivers, and it reaches the firmware only through the vectors listed in [boot-path.md](boot-path.md)); the firmware runs it in place of `arcldr.exe` when booting the install CD (inferred from the setup file's loader table; the CD's boot sequence was not traced).
+  [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md). Setup's HAL-load step names `arcsetup.exe`, with a comment saying it is a placeholder. The file is not one: `arcsetup.exe` is the ARC build of NT's text-mode setup loader (its strings carry the stock setup loader's source names `arcdisp.c`, `arcdtect.c`, `oemdisk.c`, `parseini.c` and `setup.c`, it loads `setupreg.hiv`, `sgiusb00.sys` and the storage drivers, and it reaches the firmware only through the vectors listed in [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md)); the firmware runs it in place of `arcldr.exe` when booting the install CD (inferred from the setup file's loader table; the CD's boot sequence was not traced).
 - `halbrgup.dll` becomes `hal.dll` for the uniprocessor type and `halborg.dll` for the multiprocessor type. A second table lists
   `halborg.dll` for both types (its use was not read).
 - Display: `sgcomp` ("Cobalt Graphics") is the only entry in the display map, with `sgcodd.dll`; its registry device
@@ -212,7 +212,7 @@ switching (`PsSetCreateThreadNotifyRoutine`, `KeSetSwapContextNotifyRoutine`, `P
 
 Windows 2000 RTM (build 2195, CD dated 7 December 1999) carries SGI support in its own `\I386\` tree, not in an SGI pack. SP4 (build 2195.6717)
 ships byte-identical copies of the files below except `halborg.dll` (SHA-256 prefixes compared). `txtsetup.sif` lists them under the machine type `sgiborg_mp`
-(firmware ids `*SGI-3` to `*SGI-6`, see [boot-path.md](boot-path.md)):
+(firmware ids `*SGI-3` to `*SGI-6`, see [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md)):
 
 | File (size, build time) | Role in `txtsetup.sif` | What it is |
 |---|---|---|

@@ -676,7 +676,7 @@ Where a row says the existing record covers an item, it covers it as the IRIX dr
 
 The Visual Workstation's PCI host is two bridges inside the Lithium I/O ASIC, 33 MHz, 64-bit slots, universal or 3.3 V cards in the 3.3 V slots
 ([lithium](../lithium/README.md)); the PROM sizes and assigns every BAR and sets the command bits before the operating system runs
-([PCI scan](../../software/visws/prom-console-path.md#pci-scan-and-resource-assignment)). The IRIX uses are the Octane's Bridge, the Origin 200's and
+([PCI scan](../../software/firmware/visws/prom-console-path.md#pci-scan-and-resource-assignment)). The IRIX uses are the Octane's Bridge, the Origin 200's and
 Origin 2000's Bridge and the Origin 350, Onyx 350 and Tezro's PIC.
 
 | Item | IRIX hosts (Octane, Origin, Tezro) | PC PCI card on the Visual Workstation | Grade and basis |
@@ -938,7 +938,7 @@ dispatch tree was confirmed by header only; the 6.5-base tree was read in full.
 ### Output channel as the older Octane PROM drives it (IRIX 6.5.7 PROM audio support, read against the Rev 4.17 image)
 
 All **software expectation**: what that code and its own comments say, not a measurement. The register-by-register sequence of the
-Rev 4.17 tune is in [the PROM boot tune](../../platforms/ip30/prom-boot-tune.md).
+Rev 4.17 tune is in [the PROM boot tune](../../software/firmware/ip30/prom-boot-tune.md).
 
 - The older PROM writes the master select (`0xb4 - 4n`) before the generator load, as Linux does; Rev 4.17 writes it after.
   Both bracket the load with writes of `0x80`, and both intend 32 kHz, so the chip must apply the select in at least one of the

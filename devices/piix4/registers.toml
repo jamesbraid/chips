@@ -1828,7 +1828,7 @@ expect = { srst = 1, rcpu = 1 }
 
 [constants]
 RC_PORT = { value = 0xcf9, grade = "established", from = "Intel 82371AB datasheet 290562-001 (April 1997) p.88", doc = "I/O port of the reset control register." }
-PM_BASE = { value = 0xf80, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/visws/boot-path.md", doc = "Power management I/O base the firmware programs through PMBA (software expectation; Linux assumes the same value)." }
-SMB_BASE = { value = 0xfd0, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/visws/boot-path.md", doc = "SMBus I/O base the firmware's function 3 attach programs through SMBBA." }
-BOARD_ID_SHIFT = { value = 0x2, grade = "inferred", from = "PROM 1.1005 boot block, read in Ghidra: software/visws/boot-path.md", doc = "Bit position of the board type in the byte at port 0xfb2 (GPIREG byte 2); the field is four bits wide." }
-IDETIM_PROM_VALUE = { value = 0xc077c077, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/visws/boot-path.md", doc = "Dword the PROM's IDE attach writes to function 1 offset 0x40 (both IDETIM registers)." }
+PM_BASE = { value = 0xf80, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md", doc = "Power management I/O base the firmware programs through PMBA (software expectation; Linux assumes the same value)." }
+SMB_BASE = { value = 0xfd0, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md", doc = "SMBus I/O base the firmware's function 3 attach programs through SMBBA." }
+BOARD_ID_SHIFT = { value = 0x2, grade = "inferred", from = "PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md", doc = "Bit position of the board type in the byte at port 0xfb2 (GPIREG byte 2); the field is four bits wide." }
+IDETIM_PROM_VALUE = { value = 0xc077c077, grade = "established", from = "PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md", doc = "Dword the PROM's IDE attach writes to function 1 offset 0x40 (both IDETIM registers)." }

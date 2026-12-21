@@ -8,7 +8,7 @@ Pages for this board:
 - [address-map.md](address-map.md): physical map, and the order in which the PROM programs the MC.
 - [interrupts.md](interrupts.md): which device drives which INT2 bit.
 - [gio.md](gio.md): GIO32 slots, product-ID probing, graphics-board probes, arbitration.
-- [prom-software.md](prom-software.md): what PROM 4.0.5D (and the changes in 4.0.5G) does.
+- [../../software/firmware/ip20/prom-software.md](../../software/firmware/ip20/prom-software.md): what PROM 4.0.5D (and the changes in 4.0.5G) does.
 - [serial.md](serial.md): the three Z85C30 chips, the console, keyboard and mouse.
 - [keyboard-mouse.md](keyboard-mouse.md): the keyboard's key numbers, control bytes, reset handshake, layout ids and repeat, and the mouse packet.
 - [graphics-dma.md](graphics-dma.md): how the Express (GR2) driver uses the MC graphics DMA engine: GIO port address, modes `0x54`/`0x56`, geometry, completion polling.
@@ -54,7 +54,7 @@ specification, revision 1.15; *IRIX source* is the public tree; *PROM* is 4.0.5D
 
 | Fact | Value | Grade, source |
 |---|---|---|
-| Primary caches | **8 KiB instruction + 8 KiB data** on the R4000; 16 KiB each on the R4400. | **established**: R4000 manual p. 6 and p. 92, Table 4-12 (`IC`, `DC` fields); `hinv` captures; the PROM computes the sizes from `Config` (`0xbfc07564`, `0xbfc07594`; [PROM page](prom-software.md#caches-established)). |
+| Primary caches | **8 KiB instruction + 8 KiB data** on the R4000; 16 KiB each on the R4400. | **established**: R4000 manual p. 6 and p. 92, Table 4-12 (`IC`, `DC` fields); `hinv` captures; the PROM computes the sizes from `Config` (`0xbfc07564`, `0xbfc07594`; [PROM page](../../software/firmware/ip20/prom-software.md#caches-established)). |
 | Primary line size | 16 bytes assumed by the PROM (mask 15); `Config.IB` and `DB` are boot-mode strapping selecting 16 or 32 bytes. The kernel reads them (the kernel CPU error-handling code, `get_config() & CONFIG_IB`). | PROM use **established**; the strapped value on the Indigo module **unknown**: the PROM would have mis-set lines on a 32-byte module, so 16 is **inferred**. |
 | Secondary cache | **1 MiB, unified** (`Config.SS` = joint), one per CPU. | **observed**, `hinv` captures (every published R4000 and R4400 Indigo listing found, e.g. Usenet `alnr2m$ta$1@netlx020.civ.utwente.nl` and `3CF68638.2D0D141C@machtnix.net`, reads "Secondary unified instruction/data cache size: 1 Mbyte"; none differs); firmware and kernel each size it by a tag probe, so the size is read, not fixed: the PROM tries 1 MiB doubling to 4 MiB (`0xbfc07660`) and the kernel 128 KiB doubling to 4 MiB; see [Secondary cache sizing](#secondary-cache-sizing-established). The R4000 allows 128 KiB to 4 MiB (manual p. 33). |
 | No secondary cache | `Config.SC` (bit 17) = 1. The PROM returns 0 and prints " no S-cache"; the kernel tests the same bit. | **established** (`0xbfc07660`, the kernel CPU error-handling code); whether any Indigo shipped without: **unknown**. |
@@ -106,7 +106,7 @@ Source: MIPS R4000 Microprocessor User's Manual, second edition (Joe Heinrich, 1
 
 The manual gives no tag-walk algorithm. From the index rule, the index wraps at the cache size, so a tag at address A + size reads the tag at A: a walk finds the size where that happens. The probe above is that walk, testing zero against nonzero; it is **established** in the binaries, and the wrap argument is **inferred** from the index rule.
 
-The Indigo's line size is **unknown**. The software constants point to 128-byte lines: the kernel's `scache_linemask` and the PROM's default of 128 bytes. If the hardware line is 128 bytes, SB reads 3 (32 words); that is **inferred**. The PROM writes CPUCTRL0 from SB (16 << SB bytes, or 16 when SC is set; see [the PROM page](prom-software.md#caches-established)), so a capture of the MC CPUCTRL0 after reset would show SB. No held capture has one.
+The Indigo's line size is **unknown**. The software constants point to 128-byte lines: the kernel's `scache_linemask` and the PROM's default of 128 bytes. If the hardware line is 128 bytes, SB reads 3 (32 words); that is **inferred**. The PROM writes CPUCTRL0 from SB (16 << SB bytes, or 16 when SC is set; see [the PROM page](../../software/firmware/ip20/prom-software.md#caches-established)), so a capture of the MC CPUCTRL0 after reset would show SB. No held capture has one.
 
 What the kernel does with the size: `config_cache` stores it in `boot_sidcache_size` (and in the primary-cache size variables the inventory prints), and `initmasterpda` reads it for the per-CPU data. It does **not** use it for page colours. The kernel sets the colour mask in `mlreset` to the largest primary-cache size an R4000 can have, 32 KiB, divided by the page size, minus one: **7** for 4 KiB pages, eight colours, selected by virtual and physical address bits 14:12 (the bits that raise a virtual-coherency exception). The mask does not depend on the secondary size or the primary size actually fitted. **Established** (IRIX source; the linked value is not in the object). A model needs only the Index Load Tag behaviour above and `Config.SC` = 0 to get "1 Mbyte" printed.
 

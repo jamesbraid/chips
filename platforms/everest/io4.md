@@ -7,7 +7,7 @@ and flat cable interface that carry VME and graphics. Sources: the shipped `sys/
 `nvram.h`), the 6.5.7 source for the kernel (the Everest kernel code, the kernel Everest flash driver), the flash-update command source for Everest, the
 IO4 monitor (the IO4 PROM source), the shipped IO4 monitor payloads and the IP19 kernel objects, and the published manual 108-7045-030
 (CHALLENGE/Onyx Diagnostic Road Map). Labels follow [AGENTS.md](../../AGENTS.md). No IA, ID, EPC, S1 or F-chip data sheet is held.
-Companion pages: [address-map.md](address-map.md), [cpu-board.md](cpu-board.md), [prom-software.md](prom-software.md).
+Companion pages: [address-map.md](address-map.md), [cpu-board.md](cpu-board.md), [../../software/firmware/io4/prom-software.md](../../software/firmware/io4/prom-software.md).
 
 ## Answers first
 
@@ -233,7 +233,7 @@ hidden keys, `C` to copy a segment in without running it and `J` to jump to an a
 (loader source and the strings in the shipped loader segment).
 
 **Free room.** The flash is 1 MiB. A flash offset is the image file offset plus `0xce0` (file offset `0x320` is flash `0x1000`), which is why the
-segment table's offsets look `0xce0` too large, as [everest-prom-payloads.md](../../software/firmware/everest-prom-payloads.md)
+segment table's offsets look `0xce0` too large, as [everest-prom-payloads.md](../../software/firmware/io4/cpu-prom-payloads.md)
 records. The image's flash length is therefore `file size + 3,296` bytes: the Sep 1996 image (sha256
 `7019deaeacfe5476ffb5e80c50181bb4590c39793de2fc722994ccca83d5a4f1`, 1,035,936 bytes) ends at 1,039,232 and leaves **9,344 bytes**; the
 Nov 1998 image (sha256 `bc9e654a8c05351d44e0ddb38aa35d42a4de5748c5627137213c5c49ad09254f`, 1,012,308 bytes) ends at 1,015,604 and leaves

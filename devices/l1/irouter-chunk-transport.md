@@ -2,7 +2,7 @@
 
 How IP35-family L1 firmware carries a long IRouter message over the node link as three chunk commands, how it routes the reply back, and how the message inside is laid out. This is the transport under the text commands in [text-commands.md](text-commands.md); the framing and the plain request body are in [host-link.md](host-link.md).
 
-Evidence. The L1 side is a re-read of the first ("Base 1MB") image in patch SG0007149 `l1.bin` (version 1.48.1, sha256 prefix `536bfa4c6d02`, 16,027,376 bytes; image list in [firmware-images.md](firmware-images.md)). Addresses are image addresses; file offset = address - `0xffdfff98` for that image. The code is 68k/ColdFire, decoded with Capstone's M68K 040 mode; the divide forms were checked by hand. The host side is `IP35boot/irouter.o` from IRIX 6.5.30 (`IRouterWritePacket`, `IRouterReadPacket`, `IRouterMakePacket`, `IRouterExtract`), read with the MIPS objdump. No device was run. Grades follow [AGENTS.md](../../AGENTS.md).
+Evidence. The L1 side is a re-read of the first ("Base 1MB") image in patch SG0007149 `l1.bin` (version 1.48.1, sha256 prefix `536bfa4c6d02`, 16,027,376 bytes; image list in [../../software/firmware/l1-sysco/firmware-images.md](../../software/firmware/l1-sysco/firmware-images.md)). Addresses are image addresses; file offset = address - `0xffdfff98` for that image. The code is 68k/ColdFire, decoded with Capstone's M68K 040 mode; the divide forms were checked by hand. The host side is `IP35boot/irouter.o` from IRIX 6.5.30 (`IRouterWritePacket`, `IRouterReadPacket`, `IRouterMakePacket`, `IRouterExtract`), read with the MIPS objdump. No device was run. Grades follow [AGENTS.md](../../AGENTS.md).
 
 ## Where the chunks sit (software expectation)
 

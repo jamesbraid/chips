@@ -151,7 +151,7 @@ Linux v2.5.0, and they match; the other macros were not compared. The machine-re
 IP27 build, from the PROM: the IP27 router's local table (16 entries) is at register `0x70100` and its meta table (32 entries) at
 `0x70000`, 8 bytes apart, written by the PROM's distribution routine with turn counts (field `p - 1` of a word is the clockwise turns
 from input port `p`), together with registers `0x10`, `0x18` and `0x20`; see
-[platforms/ip27/prom-routing-tables.md](../../platforms/ip27/prom-routing-tables.md) for addresses, values and grades.
+[software/firmware/ip27/prom-routing-tables.md](../../software/firmware/ip27/prom-routing-tables.md) for addresses, values and grades.
 
 Who reaches the IP35 tables (established by relocation scan). Every call that passes a router register number in the
 IP35 boot objects was checked: `kernel.o` (the census), `klidbg.o` (the `rstat` debug command reads register 0 and `P(L)+0x0`, `+0x88`, `+0x20` and `+0x28`, and writes zero to

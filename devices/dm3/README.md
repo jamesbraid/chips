@@ -111,7 +111,7 @@ The values of `get_chimera_type`: the kernel fills a per-node byte table at star
 0x14f8). A node whose local-block word (`0x34000000` in the node's address space, masked `0xf000`) is `0x8000`, `0x4000`
 or `0xc000` gets no store. Otherwise the L1 controller's C-brick type character decides: `'7'` gives 1, `'8'` 2, `'9'` 3,
 `'0'` 4, `'Q'` 5. For any other character the function makes no store, so the byte keeps its initial value. That value is zero: both functions reach the table through a pointer slot in the small-data section whose relocation names the zero-initialised `.bss` (IK `.srdata` offset 0x28, a 64-bit relocation to `.bss`+0; the validity byte is at +128 plus the node number), and nothing else in the two functions writes it (**inferred** from the relocation; the table's allocation was not traced to a loader). `get_chimera_type` is at 0x14fc. The L1 page [brick-type-reply](../l1/brick-type-reply.md) maps the board-record text `IP35` to type byte `0x43` (`'C'`), which is none of the five, so an Origin 3000 compute node is **inferred** to read type 0; no capture of the character an Origin 3000 C-brick returns is held, and one read of the L1 brick-type reply on such a node would settle it. The PROM page
-[prom-kona-widget-discovery](../../platforms/ip35/prom-kona-widget-discovery.md) maps the same characters to
+[prom-kona-widget-discovery](../../software/firmware/ip35/prom-kona-widget-discovery.md) maps the same characters to
 products: `'8'` is the Onyx 350 graphics blade, `'9'` the Tezro; `'7'` is expected for the Origin 350. Which
 character an Onyx 350 module with a DM3 reports is **unknown**; both `'7'` and `'8'` select the host-derived UST, and no
 capture prints it.

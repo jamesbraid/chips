@@ -6,7 +6,7 @@ This page covers the published configurations, the rules SGI gives for mixing an
 copying node PROMs, and the layout of that configuration data in the shipped PROM
 image. It holds no register contract: the Hub registers are in
 [devices/hub/registers.md](../../devices/hub/registers.md) and the PROM's own behaviour is in
-[ip27-prom-node-numbering.md](prom-node-numbering.md).
+[ip27-prom-node-numbering.md](../../software/firmware/ip27/prom-node-numbering.md).
 
 Each fact carries its grade. The grades follow the repository's rules: established
 means a published SGI manual states it, inferred means a reasoned reading or a
@@ -55,7 +55,7 @@ software expectation taken from a shipped binary.
 The PROM image holds the configuration values in plain big-endian fields near the
 start of the boot flash. Offsets below are payload offsets: the flash address
 minus `0x1fc00000`. These values were read from the PROM 6.156 payload whose
-SHA-256 is recorded in [ip27-prom-node-numbering.md](prom-node-numbering.md)
+SHA-256 is recorded in [ip27-prom-node-numbering.md](../../software/firmware/ip27/prom-node-numbering.md)
 (the "IP27 CPU PROM, PROM 6.156" row). Only this image was read for this page.
 
 | Payload offset | Width | Field | Value in PROM 6.156 | Grade |

@@ -48,7 +48,7 @@ owner's guide or a boot log.
 
 [settled for PROM 1.1005, not for a real 540's reset value] Every device interrupt goes to processor id 0. The PROM 1.1005 routine that
 runs on every processor takes an ordinal from the byte at `0x504` and writes it into the local APIC ID register, the boot processor
-being ordinal 0, before it records the entry ([boot-path.md](../software/visws/boot-path.md#processor-wake-up-and-the-local-apic-identifiers-0x1103c80-0x1103f74)),
+being ordinal 0, before it records the entry ([boot-path.md](../software/firmware/visws/boot-path.md#processor-wake-up-and-the-local-apic-identifiers-0x1103c80-0x1103f74)),
 so the boot processor's id is 0 on a machine running that firmware (established; that the write takes effect on the part is inferred).
 What a real 540 holds at reset is not shown and no longer matters for 1.1005. Older PROMs were not re-read.
 

@@ -3,7 +3,7 @@
 What runs on an Everest CPU board before the IO4 monitor, where each board keeps its byte order, and how the other processors are
 started. The CPU board's own reset PROM is not among the PROM images we hold, so this page reads the CPU PROM source in the 6.5.7 tree
 (the IP19, IP21 and IP25 PROM source), the shipped `sys/EVEREST` headers on the 6.5 media, the shipped IO4 monitor payloads
-(see [prom-software.md](prom-software.md)) and the shipped IP19 and IP25 kernel objects. Labels follow [AGENTS.md](../../AGENTS.md).
+(see [../../software/firmware/io4/prom-software.md](../../software/firmware/io4/prom-software.md)) and the shipped IP19 and IP25 kernel objects. Labels follow [AGENTS.md](../../AGENTS.md).
 **Established** from the source tree is the source's statement, not a reading of the CPU PROM in a board: the shipped CPU PROM binaries
 are not held, so a build difference between the 6.5.7 source and the PROMs on real boards is not excluded. Where a shipped binary
 confirms a point, the line says so.
@@ -27,7 +27,7 @@ confirms a point, the line says so.
    window), so a replacement reset PROM is a socket swap, not a flash write. Established (the programming scripts and the PROM window
    sizes in the shipped `IP19addrs.h` and `IP25addrs.h`).
 5. **The three reset-PROM entries the IO4 monitor calls are the re-enter-slave-loop, POD-over-the-EPC-UART and flash-the-LEDs
-   entries.** Established (source jump table; the monitor side is in [prom-software.md](prom-software.md)).
+   entries.** Established (source jump table; the monitor side is in [../../software/firmware/io4/prom-software.md](../../software/firmware/io4/prom-software.md)).
 6. **Other processors are started by data, not by a PROM call:** the monitor fills the target's 64-byte MPCONF entry (launch address,
    parameter, stack) and sends it interrupt level 8. Established (source of both ends).
 
@@ -66,7 +66,7 @@ below `0x80000`, high half above), checks the magic, requires the start address 
 1 MiB, copies `length` bytes from flash offset `0x1000` to the start address uncached while summing 16-bit halves, compares the sum with
 the header, checks the entry point lies inside the image and jumps. It prints "Downloading PROM header information..." and "Jumping into IO4 PROM."
 (all three sources) and, in the IP21 and IP25 sources, "Downloading PROM code..." Established (source).
-The strings absent from every IO4 image are therefore the CPU PROM's, as [everest-prom-payloads.md](../../software/firmware/everest-prom-payloads.md)
+The strings absent from every IO4 image are therefore the CPU PROM's, as [everest-prom-payloads.md](../../software/firmware/io4/cpu-prom-payloads.md)
 guessed. Only the first segment is loaded this way (the segment loader at `0x81b00000`); choosing the CPU-specific payload is the
 loader's job ([io4.md](io4.md#the-io4-flash)).
 
@@ -156,7 +156,7 @@ The IO4 holds a one-bit endian register in its configuration block, register `0x
 IA test writes). The shipped header gives the reset value as 0, meaning little-endian (`io4.h`). Uses in the source: the CPU PROM and the IO4 monitor's IA bring-up code write
 it with the opposite of a helper's result; the CPU PROM's helper returns 1 for little-endian, so it stores **1 for a big-endian CPU**, and the
 POD register dump prints "Big" for 1. The IO4 monitor's own helper returns the Config BE bit directly (1 big), so the shipped monitor
-(`if the CPU is little-endian store 1`) stores the **opposite** value, consistent with its listing in [prom-software.md](prom-software.md).
+(`if the CPU is little-endian store 1`) stores the **opposite** value, consistent with its listing in [../../software/firmware/io4/prom-software.md](../../software/firmware/io4/prom-software.md).
 Both cannot match the hardware. The three self-consistent uses (CPU PROM write, POD dump text, the MC3 register that documents "big-endian
 systems write a one" with a reset default of little-endian) point to **1 means big-endian**: inferred. The monitor's opposite value reaches
 only IO4s other than the master (window 1 is skipped) and the IA test, so a single-IO4 machine never meets it. Which polarity the hardware

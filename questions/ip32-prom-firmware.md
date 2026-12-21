@@ -1,9 +1,9 @@
 # O2 PROM `firmware` segment: what the code pages leave open
 
 Question. What do the parts of the 4.18 `firmware` segment that the code reading did not settle do? The settled parts are on
-[the start page](../platforms/ip32/prom-firmware-start.md), [the environment page](../platforms/ip32/prom-firmware-env.md),
-[the console page](../platforms/ip32/prom-firmware-console.md), [the ARCS page](../platforms/ip32/prom-firmware-arcs.md) and
-[the memory page](../platforms/ip32/prom-firmware-memory.md).
+[the start page](../software/firmware/ip32/prom-firmware-start.md), [the environment page](../software/firmware/ip32/prom-firmware-env.md),
+[the console page](../software/firmware/ip32/prom-firmware-console.md), [the ARCS page](../software/firmware/ip32/prom-firmware-arcs.md) and
+[the memory page](../software/firmware/ip32/prom-firmware-memory.md).
 
 Status: **unknown** for everything below. Route for each: read the named routine in the held 4.18 image; hardware reads need the
 repository owner's agreement and a plan that names each register's side effects.
@@ -17,7 +17,7 @@ repository owner's agreement and a plan that names each register's side effects.
   Write, Close, Seek and the other I/O entries, the menu runner and the graphical drawing, and the number parser behind `DEBUG`,
   `VERBOSE` and `_udpcksum`. Route: read each in full and grade it.
 - **Other CPU families' cache set-up.** The R4000 (`0x81005cc0`), R46xx (`0x81006170`), R5000 and RM7000 initialisers, and the
-  hit, fill and tag routines they install. The R5000 route is partly on [prom-r5000.md](../platforms/ip32/prom-r5000.md). Route: read
+  hit, fill and tag routines they install. The R5000 route is partly on [prom-r5000.md](../software/firmware/ip32/prom-r5000.md). Route: read
   them in the held image; none has run on hardware.
 - **The exception handlers.** The general-exception (`0x810175c0`) and TLB-miss (`0x810176b8`) handlers' register save, cause decode
   and frame restore, and the per-CPU exception record's frame and stack fields. Route: read the handlers.
@@ -36,8 +36,8 @@ repository owner's agreement and a plan that names each register's side effects.
 
 Status: **unknown**. Routes: read the named routine in the held image, or a model run that exercises it.
 
-- **Quiesce polls for 1, the kernel's stop routine for 0.** [The GBE firmware page](../platforms/ip32/prom-firmware-gbe.md) records the PROM quiesce (`0x8100db6c`) waiting for the three DMA enables to read 1; the kernel routine on [the GBE page](../devices/gbe/README.md) waits for them to read clear. Route: read both loops again for polarity, then the specification's status text.
-- **GBE i2c register polarity.** The PROM treats a written 1 as pulling a line low; the specification gives reset state 1. See [the video i2c page](../platforms/ip32/prom-firmware-video-i2c.md). Route: the specification section 2.11 text.
+- **Quiesce polls for 1, the kernel's stop routine for 0.** [The GBE firmware page](../software/firmware/ip32/prom-firmware-gbe.md) records the PROM quiesce (`0x8100db6c`) waiting for the three DMA enables to read 1; the kernel routine on [the GBE page](../devices/gbe/README.md) waits for them to read clear. Route: read both loops again for polarity, then the specification's status text.
+- **GBE i2c register polarity.** The PROM treats a written 1 as pulling a line low; the specification gives reset state 1. See [the video i2c page](../software/firmware/ip32/prom-firmware-video-i2c.md). Route: the specification section 2.11 text.
 - **Colour-map FIFO wait.** The PROM waits for the field to read 0 on revision 1 and 0x3f otherwise, though the specification calls it free entries. Route: the specification's FIFO text.
 - **Meaning of CRIME rendering-engine `0x400` bit 0.** The PROM takes it as the CRM revision. Route: the CRIME specification and the driver-side use.
 - **Fill, pixel, glyph and copy display operations, the EDID timing path, brightness-down, byte-read routines, MACE video block loader and chip register routines, keyboard decoder string selection and `poll_input`.** Read once only. Route: read each in full.

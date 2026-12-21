@@ -26,7 +26,7 @@ with the product label `L1` (`0xffe3bd5f`), the version string `1.48.1` (`0xffe7
 L1 1.48.1 (Image A), Built 01/22/2007 11:33:34    [Base 1MB image]
 ```
 
-and the same with `B`. The letter is `A` when the words at `0x300008f4` and `0x300008fc` are equal and `B` otherwise (`0xffe3b8a6` to `0xffe3b8bc`); what those words are and their power-on values were not traced. The text is 67 bytes plus the NUL (descriptor length 68); the inner response is 104 bytes and fits one reply chunk. The date and time are build constants, not read from a clock. The other images in the container carry their own build times and labels ([firmware-images.md](firmware-images.md)).
+and the same with `B`. The letter is `A` when the words at `0x300008f4` and `0x300008fc` are equal and `B` otherwise (`0xffe3b8a6` to `0xffe3b8bc`); what those words are and their power-on values were not traced. The text is 67 bytes plus the NUL (descriptor length 68); the inner response is 104 bytes and fits one reply chunk. The date and time are build constants, not read from a clock. The other images in the container carry their own build times and labels ([../../software/firmware/l1-sysco/firmware-images.md](../../software/firmware/l1-sysco/firmware-images.md)).
 
 ## `brick` (established for the no-argument form)
 

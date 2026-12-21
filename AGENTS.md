@@ -57,7 +57,8 @@ Full text and the checks that enforce it: `retools/tools/README-analysis.md#evid
   item a grade. `tools/config/defs-check.toml` holds the check settings.
 - `generated/` and `devices/<unit>/registers.md`: written by `retools/tools/defs/defs-gen`, never edited (CI fails on a
   stale tree). `registers.md` is the published reference page for each unit; consumers include `generated/c/<unit>.h`. After any register map change run `defs-gen`, then `defs-check --build`.
-- `platforms/<board>/`: topology, address map, boot and PROM of one machine; bricks in `platforms/bricks/`.
+- `platforms/<board>/`: topology, address map and boot of one machine; bricks in `platforms/bricks/`.
+  `software/firmware/<family>/`: the PROM pages of one PROM family, indexed in `software/firmware/README.md`.
   `software/kernel/`: how IRIX drives a part. `questions/`: one page per open question. `references/`: the lists of what we hold, the
   specification index (`documents/`) and the public source trees (`code/`, submodules).
 - `generated/inventory/`, `COVERAGE.md`: written by `retools/tools/inventory.py`; never edit by hand.

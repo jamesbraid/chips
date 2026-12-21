@@ -61,9 +61,9 @@ Searched as: dual boot, endian flip, little-endian Windows NT, `Config.BE`, mode
 
 The IO4 images were scanned raw, without unpacking, and carry the banner `IO4 PROM Monitor %s (BE)`. Their segmented builds hold
 compressed IP19, IP21 and IP25 CPU PROMs, all big-endian; the unpacked payloads are described in
-[everest-prom-payloads.md](everest-prom-payloads.md) and were not part of this scan. The IRIX `symmon` boot files for IP19, IP21 and IP25
+[io4/cpu-prom-payloads.md](io4/cpu-prom-payloads.md) and were not part of this scan. The IRIX `symmon` boot files for IP19, IP21 and IP25
 are the other nearby evidence (below). Images listed
-as held in [prom-images.md](../../references/prom-images.md) but not in the published catalogue (an Indy 5.3 dump and an Octane 4.9
+as held in [prom-images.md](prom-images.md) but not in the published catalogue (an Indy 5.3 dump and an Octane 4.9
 image) were not read here.
 
 Method (the scan result behind every count and "none found" on this page): every image was scanned for the encoding direction, for `mfc0`/`mtc0` of Config (CP0 register 16) and the instructions that
@@ -98,10 +98,10 @@ The little-endian awareness is pervasive and read, not guessed:
   command name and the string "e2 endian bit".
 - The program loader rejects the wrong order: "not little endian byte order" at `0xbfc38454` and "not big endian byte order" at
   `0xbfc38478`, and a warning "IO3B needed for little endian IO" at `0xbfc39a8c`. The loader tests the file magic against the CPU's
-  order and the warning is a read of one byte (call sites read in [the IP17 software page](../../platforms/ip17/prom-software.md)).
+  order and the warning is a read of one byte (call sites read in [the IP17 software page](ip17/prom-software.md)).
 
 So the Crimson PROM is endian-neutral at the level of its own code (it addresses registers through the two tables) and can be
-told to restart the other way with `e2endian`. [The IP17 PROM software page](../../platforms/ip17/prom-software.md) reads the
+told to restart the other way with `e2endian`. [The IP17 PROM software page](ip17/prom-software.md) reads the
 little-endian paths in full: a scan of direct references finds no code that halts or restarts on a little-endian CPU. Whether a boot completes on the real board is still unknown.
 
 ## IP20, IP22 and IP24: test, flip, restart
@@ -123,7 +123,7 @@ result with `0x8400` (bits 15 and 10), write the word back (enable-write `0x9800
 store `0x10000` at `0xbfa00000`, and return to the caller. The PROM bit-bangs the part through the MC register: chip select, shift
 out 11 bits, shift in 16. The store of `0x10000` is the restart request of the CPU-mode register at MC offset 0; because it is a
 restart the "return" is normally never reached. Established (the sequence), inferred (that the store of `0x10000` is the
-CPU-restart-and-reload request, from the string and the structure; see [platforms/ip22/prom-software.md](../../platforms/ip22/prom-software.md)
+CPU-restart-and-reload request, from the string and the structure; see [software/firmware/ip22/prom-software.md](ip22/prom-software.md)
 for the same 5.3 Rev E reading). The two mask bits are settled by the firmware source below: bit 15 selects little-endian and bit 10
 big-endian, and [the Indigo2 reset page](../../platforms/ip22/reset-byte-order.md) grounds them in the MC specification.
 
@@ -329,7 +329,7 @@ hand. Each item is established as what the source says, rated *software expectat
   little-endian build sets that bit if it is clear; a comment says no reset is needed afterwards because the MC and the R4000 already
   know. The IP20 little-endian build also adds the HPC-little bit (`0x2000`) to the CPUCTRL1 value that the big-endian build writes as
   `0x1016`, and its initial CPUCTRL0 differs by the MC little-endian select (`0x40000`). This is the source behind the IP20 page's HPC
-  and CPUCTRL1 readings (platforms/ip20/prom-software.md); the value `0x1016` matches the image.
+  and CPUCTRL1 readings (software/firmware/ip20/prom-software.md); the value `0x1016` matches the image.
 - **Three copies of the flip routine, one address difference.** The IP20 and IP22 PROM copies and the standalone library's copy of the serial-EEROM routines all XOR `0x8400` into word 0 and then store the CPUCTRL0 warm-restart bit. The IP20 copy derives the EEROM
   address from the register's big-endian address with bit 2 flipped (MC `+0x30`), the IP22 copy hard-codes `+0x34`, matching the table above.
   The CPUCTRL0 store uses the big-endian address with bit 2 flipped, `0x1fa00000`, in all three. Only the shared-library copy adds a run
@@ -385,8 +385,8 @@ hand. Each item is established as what the source says, rated *software expectat
 ## Visual Workstation PROM 1.1005: a little-endian ARC firmware to copy the shape of
 
 The SGI Visual Workstation 320 and 540 firmware is SGI's own ARC firmware for x86 and Windows NT (loader `arcldr.exe`); it is
-little-endian by nature of the machine. These facts are from the pages [boot-path.md](../visws/boot-path.md) and
-[firmware.md](../visws/firmware.md) (the 1.1005 image; the older images were not re-read for the byte-level tables) and are
+little-endian by nature of the machine. These facts are from the pages [boot-path.md](visws/boot-path.md) and
+[firmware.md](visws/firmware.md) (the 1.1005 image; the older images were not re-read for the byte-level tables) and are
 established there unless noted.
 
 - **Parameter block at physical `0x1000`.** The firmware writes it early (the routine at `1.1005@0x1134635`): signature `ARCS`

@@ -45,7 +45,7 @@ In order, from `0x1fc47578` (IOC4 base `a0`, PIC window `a1`, `B` in `a2`):
 6. `0x1fc454f4(ioc4, pic, B)`:
    - PIC `+0x84` (low word of `DIR_MAP`) = `((B >> 31) & 0x1ffff) | ((II widget-control & 0xf) << 20)`: the 17 address
      bits 47:31 of `B` and the host widget number read from `+0x1400020` of the local block
-     ([prom-host-xio-port.md](../../../platforms/ip35/prom-host-xio-port.md)).
+     ([prom-host-xio-port.md](../../../software/firmware/ip35/prom-host-xio-port.md)).
    - `+0x300` = `0x80000000 | (low 32 bits of B)` and `+0x308` = `0x80000000 | (low 32 bits of B + 0x1000)`: the ring
      base words for the port pairs 0/1 and 2/3. The high words `+0x304` and `+0x30c` are **not** written. Bit 0 of both
      is clear, which the public Linux header defines as 1 KiB rings (`IOC4_SBBR_L_SIZE`, same file, line 195): the four

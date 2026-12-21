@@ -1,6 +1,6 @@
 # O2 R10000 module: product evidence, reset inputs and the cache-block question
 
-The O2's R10000SC processor module, assembly `030-1247-001`: what the public catalogues say about it, which reset inputs the R10000 manual defines and which this module's straps are not known, and why the secondary-cache block size matters to the stock PROM. Related: [CPU modules](cpu-modules.md), [R5000 module](r5000-module.md), [cache](cpu-cache.md), [PROM memory sizing](prom-memory.md).
+The O2's R10000SC processor module, assembly `030-1247-001`: what the public catalogues say about it, which reset inputs the R10000 manual defines and which this module's straps are not known, and why the secondary-cache block size matters to the stock PROM. Related: [CPU modules](cpu-modules.md), [R5000 module](r5000-module.md), [cache](cpu-cache.md), [PROM memory sizing](../../software/firmware/ip32/prom-memory.md).
 
 ## Sources
 

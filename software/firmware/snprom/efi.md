@@ -202,7 +202,7 @@ debug-switch word that SAL_B stores there from the L1's reply ([boot-sequence.md
 | `0x02000021`, `0x02000022` | `console_putc`, `console_getc` | `SN_SAL_CONSOLE_PUTC`, `GETC` |
 | `0x0200002d` | `SNConsoleCallbackRegister(1)` at the end of device bring-up | registers EFI's three console callbacks (`SNConsoleCallbackPutb`, `Readc`, `Poll`, which call `ConOut->OutputString`, `ConIn->ReadKeyStroke` and `WaitForKey`) with SAL: it passes the table at ELF `0x1fe1a0` (relocated entries `SNConsoleCallbackPoll` `0x1fe1b0`, `Readc` `0x1fe1b8`, `Putb` `0x1fe1d0`) after the console connect, and `ExitBootServices` calls it again with 0; SAL_B's handler just stores the pointer and returns 0 |
 
-The PROM-side handlers of the console range are in [the SAL runtime page](../../sal/sn2-runtime.md#console-0x02000021-to-0x0200002c).
+The PROM-side handlers of the console range are in [the SAL runtime page](sal/sn2-runtime.md#console-0x02000021-to-0x0200002c).
 A SAL call returns its status in the first return word (zero for success); `SerialGetControl` reports `EFI_SERIAL_INPUT_BUFFER_EMPTY`
 (`0x100`) when POLL's second word is 0 and `0x20` otherwise.
 
@@ -280,7 +280,7 @@ PROM is bypassed or already ran to `0xffaf8c50`; a synthetic SAL_B must supply w
    arguments, **inferred** for the exact return layout beyond status and the poll flag). `0x2d` and `0x2c` can return 0 without a model.
 5. SN SAL `0x02000008` (variable store, op 4) and `0x02000045` (start I/O), `0x02000056` (`GET_PCIBUS_INFO`, from `InitializeAltixPciRootBridge`), `0x02000057` (`GET_PCIDEV_INFO`, from
    `AltixPciDeviceInit`), `0x0200005d` (VGA selector, from `SnSelectVGAConsole`), `0x02000052` (`IOIF_PCI_SAFE`, from the root bridge load and store) and `0x0200000a`/`0x0200000b`
-   (clock). The call numbers and their PROM-side behaviour are in [the SAL runtime page](../../sal/sn2-runtime.md); EFI ignores the status of the first two. EFI also issues PCI config `0x01000010`/`0x01000011` (from `Ia64PCIRead`/`Write` and the root bridge) and `0x02000013`, which `RtPlSetVirtualAddressMap` sends through the runtime SAL_PROC, so an OS loader's `SetVirtualAddressMap` needs it (**established**). `0x01` (from the shell's POD command), `0x1f`, `0x08` ops 0, 5, 6, 7 (from `InitializeFlash`) and `0x1b` (callers unnamed) were not seen on the boot path. `0x52`, `0x56`, `0x57` and `0x5d` all land in one SAL_B I/O dispatcher (case of `id - 0x02000051`), which is why the export has no separate `sal_0200005x` names. Whether
+   (clock). The call numbers and their PROM-side behaviour are in [the SAL runtime page](sal/sn2-runtime.md); EFI ignores the status of the first two. EFI also issues PCI config `0x01000010`/`0x01000011` (from `Ia64PCIRead`/`Write` and the root bridge) and `0x02000013`, which `RtPlSetVirtualAddressMap` sends through the runtime SAL_PROC, so an OS loader's `SetVirtualAddressMap` needs it (**established**). `0x01` (from the shell's POD command), `0x1f`, `0x08` ops 0, 5, 6, 7 (from `InitializeFlash`) and `0x1b` (callers unnamed) were not seen on the boot path. `0x52`, `0x56`, `0x57` and `0x5d` all land in one SAL_B I/O dispatcher (case of `id - 0x02000051`), which is why the export has no separate `sal_0200005x` names. Whether
    `InitializeAltixPciRootBridge` tolerates "no such bus" from `0x56` was not read (**unknown**); the boot manager needs no PCI device.
 6. A SAL callback pair at record `0x38`/`0x40`; timer callback `0x6000` op 1 must deliver periodic interrupts to EFI's timer handler, or the boot
    manager's countdown and every EFI event timeout never fire (**inferred**: the call is made at start-up with period 10; the handler path was not read).
@@ -295,7 +295,7 @@ PROM is bypassed or already ran to `0xffaf8c50`; a synthetic SAL_B must supply w
 11. PAL: EFI calls PAL for cache flushing (`RtPlCacheFlush`) and cache preload ("cache preloading PAL call failed" is a message, not a stop);
     exact calls and their tolerance were not read (**unknown**).
 
-The boot options, the variable-store access path, the device paths the disk drivers build and what the shell needs to run a loader from a CD or disk are in [efi-boot.md](efi-boot.md); the runtime services Linux calls are tabulated in [the runtime-services page](../../sal/runtime-services.md). The QLogic ISP12160 driver's initialisation sequence and its `ql2.c` assert are in [efi-qlogic.md](efi-qlogic.md). The LSI Fusion MPT SAS driver's PCI configuration test and what makes it publish a disk are in [efi-lsisas.md](efi-lsisas.md).
+The boot options, the variable-store access path, the device paths the disk drivers build and what the shell needs to run a loader from a CD or disk are in [efi-boot.md](efi-boot.md); the runtime services Linux calls are tabulated in [the runtime-services page](sal/runtime-services.md). The QLogic ISP12160 driver's initialisation sequence and its `ql2.c` assert are in [efi-qlogic.md](efi-qlogic.md). The LSI Fusion MPT SAS driver's PCI configuration test and what makes it publish a disk are in [efi-lsisas.md](efi-lsisas.md).
 
 ## Unknowns and routes
 

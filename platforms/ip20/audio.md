@@ -183,7 +183,7 @@ both, which is 146.7 cents (about 1.47 semitones) sharp and is not a property of
 - The audio probe in the PROM's inventory code calls it with flag 1 (volume forced to zero, so no tune), which is the call that decides whether the audio node exists.
 
 The default `volume` is read from the environment variable of that name; 0 means no tune and the probe's run reads the revision only. The default is 128 in 4.0.5D and 80 in 4.0.5G
-([prom-software](prom-software.md)), so the chime plays on a default boot. Which callers are reached on a given boot is the PROM's control flow, not the audio block's.
+([prom-software](../../software/firmware/ip20/prom-software.md)), so the chime plays on a default boot. Which callers are reached on a given boot is the PROM's control flow, not the audio block's.
 
 ## The DSP software IRIX loads
 

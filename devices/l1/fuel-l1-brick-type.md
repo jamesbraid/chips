@@ -11,8 +11,8 @@ The same package of the IRIX patch 7149 container (sha256 `536bfa4c6d0240b7afbc2
 version 1.48.1, package sha256 prefix `38ee84025c55df1e`) was compared byte for byte: every range below is identical in 1.48.1
 (the two bodies differ in 42 bytes in all). Nothing was run. The request code table and the host side are on
 [the chip page](README.md#request-codes-sent-to-the-brick-controller-ip35-l1_commando); how the IP35 PROM uses the reply is
-on [the Fuel PROM paths page](../../platforms/ip34/prom-fuel-class-paths.md) and
-[the PROM brick-class page](../../platforms/ip35/ip35-prom-l1-brick-class.md).
+on [the Fuel PROM paths page](../../software/firmware/ip35/prom-fuel-class-paths.md) and
+[the PROM brick-class page](../../software/firmware/ip35/ip35-prom-l1-brick-class.md).
 
 ## 1. The reply to request `0x0003` (software expectation, 1.44.0 and 1.48.1)
 
@@ -56,8 +56,8 @@ that it holds in this package.
 | Statement | Grade | Basis |
 |---|---|---|
 | For a node board whose name starts `IP34`, the firmware's stored letter after start-up is `A`, so the reply to request 3 carries `A` as its second integer, unless a console command stored another letter. | inferred | the matcher and the reply path are read; that a Fuel board's name text starts `IP34`, and that no later store changes the byte, are not shown |
-| The IP35 PROM expects `A` (upper case) from a Fuel: its type conversion maps `A` and `4` to `I`, and a lower-case `a` (the public Linux header's value for `L1_BRICKTYPE_IP34`, `0x61`) is outside the range it converts. | established for the PROM routine; inferred for what a Fuel sends | [the PROM paths page](../../platforms/ip34/prom-fuel-class-paths.md), item 3 |
-| The same mechanism gives `4` for `IP45`, which agrees with a public Origin 300 console line that prints "4-brick". | observed for the Origin 300; inferred for the link to the matcher | the capture is cited on [the brick-class page](../../platforms/ip35/ip35-prom-l1-brick-class.md) |
+| The IP35 PROM expects `A` (upper case) from a Fuel: its type conversion maps `A` and `4` to `I`, and a lower-case `a` (the public Linux header's value for `L1_BRICKTYPE_IP34`, `0x61`) is outside the range it converts. | established for the PROM routine; inferred for what a Fuel sends | [the PROM paths page](../../software/firmware/ip35/prom-fuel-class-paths.md), item 3 |
+| The same mechanism gives `4` for `IP45`, which agrees with a public Origin 300 console line that prints "4-brick". | observed for the Origin 300; inferred for the link to the matcher | the capture is cited on [the brick-class page](../../software/firmware/ip35/ip35-prom-l1-brick-class.md) |
 | A real Fuel controller returns rack, bay and `A` for request 3, with the rack and bay it was configured with. | unknown | no frame captured on a Fuel; a public Fuel `l1cmd ver` capture reports 1.48.1 (carried from a prior note; not re-read here) |
 | The Fuel controller's stored rack and bay are rack 1, bay 1 on the two public Fuel PROM captures that print them. | observed (PROM output), not a controller reply | carried from a prior note; not re-read here |
 

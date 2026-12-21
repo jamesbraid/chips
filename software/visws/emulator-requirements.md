@@ -7,27 +7,27 @@ pages.
 
 ## Running the real firmware
 
-The PROM 1.0002, 1.0004, 1.0005, 1.0006 and 1.1005 images are held ([firmware.md](firmware.md)), so this route can be tried; no run has been done. 1.1005 is the release a real 320
+The PROM 1.0002, 1.0004, 1.0005, 1.0006 and 1.1005 images are held ([../firmware/visws/firmware.md](../firmware/visws/firmware.md)), so this route can be tried; no run has been done. 1.1005 is the release a real 320
 reports and the one to aim for; "PROM 1.2" is 1.0002, the oldest; it asks for something different (the Lithium `+0x40` read-modify-write). What the image
 asks of the machine before it reaches its main module: RAM that works up to 16 MiB with no sizing (the boot block copies
 the flash to `0x80000` and expands the firmware to `0xf00000`-`0xff0264`), the Lithium configuration window at
 `0xfd0000f8`/`0xfd0000fc` and the PIIX4 behind it, an NS87307 answering on ports `0x2e`/`0x2f`, the 8259 and DMA
 ports, MSR and MTRR instructions, and Cobalt bank registers at `0xc6000048` and up (`0xc6000050` and up on all but Cobalt revisions `0xa0` and `0xa8`) that report populated banks
-([boot-path.md](boot-path.md)). Before any of that the self-test module runs from flash: it needs RAM that answers write and read-back at
+([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md)). Before any of that the self-test module runs from flash: it needs RAM that answers write and read-back at
 `bank * 128 MiB + 64 MiB` in 16 MiB steps for the banks that exist, a timer pair at `0xc6000008`/`0xc6000010`, CMOS at ports `0x70`-`0x73`,
 COM1, the display ID `0x666` at `0xd0000014`, and Lithium identification `0x100210a9` at `0xfc000000` and `0xfd000000`
-([firmware.md](firmware.md#the-self-test-module)). The flash is 512 KiB mapped at `0xfff80000` (software expectation: the HAL maps and programs it), accessed as a 16-bit
+([../firmware/visws/firmware.md](../firmware/visws/firmware.md#the-self-test-module)). The flash is 512 KiB mapped at `0xfff80000` (software expectation: the HAL maps and programs it), accessed as a 16-bit
 AMD-command-set flash with the usual two-cycle unlock; the ARC environment lives in its top 8 KiB sector, which the
 operating system rewrites, so the device needs a persistent, erasable model. The firmware would additionally need the
 chips the HAL expects (PIIX4, NS87307, CMOS RTC, 8259 pair, floppy, IDE and SCSI), a keyboard (a USB or PS/2
 keyboard; the HAL carries `nogfxkbd` and keyboard nodes), and a working Cobalt graphics output for its menus.
 
-What the 1.1005 firmware needs from the processor model itself (established, [processor state at the loader call](boot-path.md#processor-state-at-the-loader-call)): CPUID leaves 0, 1 and 2, `rdmsr` and `wrmsr`, `wbinvd` and `invd`, CR4 (only the global-pages bit is toggled and restored), `ltr`, `lgdt` and `lidt`, 4 KiB paging with the directory at `0xd00000`, `clts` and `fninit`. Hardware task switches (`ljmp` to a TSS selector) and V86 mode are used only when a PCI device with an x86 expansion ROM is found or `DosBoot` begins with `y`. No interrupt is ever enabled on the boot processor (IF stays clear from reset to the loader), so a model that delivers none to it is faithful. Address bit 20 must already pass at reset: the boot processor never writes port `0x92` or a keyboard controller, so A20
+What the 1.1005 firmware needs from the processor model itself (established, [processor state at the loader call](../firmware/visws/boot-path.md#processor-state-at-the-loader-call)): CPUID leaves 0, 1 and 2, `rdmsr` and `wrmsr`, `wbinvd` and `invd`, CR4 (only the global-pages bit is toggled and restored), `ltr`, `lgdt` and `lidt`, 4 KiB paging with the directory at `0xd00000`, `clts` and `fninit`. Hardware task switches (`ljmp` to a TSS selector) and V86 mode are used only when a PCI device with an x86 expansion ROM is found or `DosBoot` begins with `y`. No interrupt is ever enabled on the boot processor (IF stays clear from reset to the loader), so a model that delivers none to it is faithful. Address bit 20 must already pass at reset: the boot processor never writes port `0x92` or a keyboard controller, so A20
 follows the PIIX4's A20GATE input (rows below; inferred that it passes on this board).
 
 ## A replacement for Linux
 
-What the Linux visws port needs before it is entered ([boot-path.md](boot-path.md)), all established from the public
+What the Linux visws port needs before it is entered ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md)), all established from the public
 source:
 
 1. A boot loader (or the emulator acting as one) that loads a kernel and sets the standard `boot_params` block with the
@@ -66,7 +66,7 @@ source:
 10. The standard PC legacy devices (8259 pair, 8254 not used for the clock, CMOS RTC, IDE, floppy, serial, parallel, PS/2
     or USB input through the PIIX4's USB controller on its dedicated Cobalt entry).
 11. The entry state, if the stand-in starts a kernel itself rather than running the PROM and an ARC loader
-    ([processor state at the loader call](boot-path.md#processor-state-at-the-loader-call)): protected mode with paging on and
+    ([processor state at the loader call](../firmware/visws/boot-path.md#processor-state-at-the-loader-call)): protected mode with paging on and
     all RAM identity-mapped (SGI's 2.2.10 image needs exactly this, because its first `lgdt` operand is a virtual address
     and its first CR3 load is made with paging already on); interrupts off. Reproducing the PROM further also reproduces its limits: its
     selector `0x18` is a flat DPL 3 code segment, page 0 is not mapped, and the devices are reachable only through aliases from `0xb0000000`, so
@@ -80,7 +80,7 @@ the Linux list that the HAL also reads (items 3 to 9):
 
 1. An OS loader entry point: run `arcldr.exe` from the system partition, with the ARC firmware services it calls
    for disk, file, memory and environment access, the keyboard and the console, and a populated NT loader block. The
-   loader reads the environment variables named in [boot-path.md](boot-path.md) and expects partition names in the
+   loader reads the environment variables named in [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md) and expects partition names in the
    ARC `multi()` or `scsi()` forms (firmware 1.1002 onwards uses `scsi()`).
 2. The ARC component tree under the loader block: a system node whose identifier gives the product name, the
    processor and floating-point nodes NT registers, and the node "SGI REV INFO" with the children "SYS TYPE" and "BOARD
@@ -101,7 +101,7 @@ A standard Windows installer will not do: the SGI setup program replaces the HAL
 ## Exact versus tolerated
 
 Every access the real firmware makes before its console is up that a model must answer, with what happens on any other answer. "Exact" means a different value changes the path taken in a
-way that stops the boot or changes what the OS sees; "tolerated" means the firmware flags, reports or ignores it. Reading depth is in [boot-path.md](boot-path.md#reset-to-console-in-order-11005);
+way that stops the boot or changes what the OS sees; "tolerated" means the firmware flags, reports or ignores it. Reading depth is in [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#reset-to-console-in-order-11005);
 grades are established for what was read and inferred where a name or a branch only suggests it. Widths are those of the instruction.
 
 | Access (width) | Expected | Other value | Class |
@@ -120,7 +120,7 @@ grades are established for what was read and inferred where a name or a branch o
 | Lithium B window `0xfd0000f8`/`0xfd0000fc` (32-bit; also byte writes at `+0xfc..+0xff`) to PIIX4 configuration, registers `0x04`, `0x4e`, (and a dword `0x25000000` to `0xfd0000fc` after `0x800020c8` at `test+0x46ba`, which zeroes bytes `0xc8` to `0xca` and sets `0xcb`) `0x60`, `0x69`, `0x76`, `0x77`, `0xb0`, `0xb3`, `0xc8`, `0xcb`, function 3 registers `0x40`, `0x80`, and the special-cycle word | accepted and held | wrong behaviour of PM base (`0xf80`) leaves ports `0xf80`-`0xfbf` dead: later PM reads return all ones | exact for `0x40`/`0x80` (PM base `0xf80`; `0x40` reads back `0x0f81`, PIIX4 p. 120), tolerated for the others |
 | Ports `0xcf8`/`0xcfc` (32-bit address, 8-bit data at `0xcff`) to bus 0 device 4 function 0 | the same registers as the window | register `0xcb` bit 0 and the `0xa5` CMOS marker handling go wrong; no halt | tolerated |
 | Lithium identification `0xfc000000`, `0xfd000000` (32-bit read) | `0x100210a9` | the self-test's register test fails and the firmware prints an error (1.1005 drops the message in the main module) | exact |
-| Lithium B `+0x08` (byte; zero means generation 1, so keep it non-zero), `0xff01c004` (32-bit) | generation 1 to 5 stamps (`0x35c0194c`, `0x35f7357f`, `0x363e4470`, `0x366c3dfb`); other values count as generation 5 or later | choose coherent DMA and stream-buffer bits and the audio host-control store | tolerated, exact for the audio write ([boot-path.md](boot-path.md#older-releases-and-reset)) |
+| Lithium B `+0x08` (byte; zero means generation 1, so keep it non-zero), `0xff01c004` (32-bit) | generation 1 to 5 stamps (`0x35c0194c`, `0x35f7357f`, `0x363e4470`, `0x366c3dfb`); other values count as generation 5 or later | choose coherent DMA and stream-buffer bits and the audio host-control store | tolerated, exact for the audio write ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#older-releases-and-reset)) |
 | Lithium `+0x44`/`+0x45`, `+0x48`, `+0x58`, `+0x60` to `+0x70`, `+0x40` (1.0002 to 1.0004) | write-then-read-back registers | none | tolerated |
 | Cobalt CPU block `0xc2000008` (revision, 32-bit) | any; `0xa0` or `0xa8` move the bank registers to `+0x48` | the bank registers are read at the wrong offset | exact |
 | Cobalt memory controller `0xc6000000`..`+0x30` and bank registers `0xc6000048`/`0xc6000050` + 8*i | writeable; after the self-test's probe, reading back the bank codes 3, 2 or 0 | wrong bank codes give wrong memory size | exact (the self-test's probe is what sets them; a model may preset them) |
@@ -135,7 +135,7 @@ grades are established for what was read and inferred where a name or a branch o
 | CMOS `0x70`/`0x71` and extended `0x72`/`0x73` | 128 plus 128 bytes of battery RAM, preset or erased; `0x72`/`0x73` reach the extended bank only when `0xcb` bit 2 is set (reset clear, PIIX4 p. 68), `0x70`/`0x71` only when bit 0 is set | invalid contents are reinitialised; with bit 2 clear, `0x72`/`0x73` are forwarded to ISA instead | tolerated for the firmware; exact for the HAL, which sets bit 2 before its extended-bank accesses ([nt-hal.md](nt-hal.md)) |
 | RTC (CMOS `0`, `2`, `0x0a` bit 7, `0x0b`, `0x0d`) | clock running, update flag toggling about once a second | "not running" flag; the speed fallback and the HAL's calibration need the toggle | exact for the HAL, tolerated for the firmware |
 | PIIX4 PM `0xf80` (16-bit), `0xf84`, `0xf8c`, `0xfb0`-`0xfb7` | status clear on write one; control writes (`0x2000`) accepted | wake status bits set make the self-test take its resume path | tolerated if status reads 0 |
-| PIIX4 function 3 registers `0x90` (SMBBA, written `0x0fd0`), `0xd2` (SMBHSTCFG, written `9`) and command bit 0, then SMBus I/O `0xfd0`-`0xfd7` (one six-byte block write to `0xd2`, never polled, `1.1005@0x11146b8`) | accepted and held; the I/O writes may be ignored | none visible: the firmware does not wait for or read the result. Without the I/O enable the writes are simply lost on a real part | tolerated ([boot-path.md](boot-path.md#boot-devices-and-drivers-11005)) |
+| PIIX4 function 3 registers `0x90` (SMBBA, written `0x0fd0`), `0xd2` (SMBHSTCFG, written `9`) and command bit 0, then SMBus I/O `0xfd0`-`0xfd7` (one six-byte block write to `0xd2`, never polled, `1.1005@0x11146b8`) | accepted and held; the I/O writes may be ignored | none visible: the firmware does not wait for or read the result. Without the I/O enable the writes are simply lost on a real part | tolerated ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#boot-devices-and-drivers-11005)) |
 | 8259 pair (`0x20`, `0x21`, `0xa0`, `0xa1`, `0x4d0`, `0x4d1`), DMA (`0x08`, `0x0b`, `0xd0`..`0xd6`) | accept initialisation | none | tolerated |
 | Port `0x92` bit 1 (APs; bit 0 is fast INIT) | bit 1 set deasserts A20M# whatever A20GATE does (PIIX4 p. 87; the text on that page says the reverse, corrected by spec update p. 54, documentation change 11) | with A20 modelled, a plain latch leaves A20 under A20GATE | exact when APs start and A20 is modelled; tolerated otherwise |
 | A20 with port `0x92` bit 1 clear (reset value `0x00`): A20M# follows the board's A20GATE input; A20M# is high-Z in reset and needs a pull-up (PIIX4 pp. 15, 26, 87) | A20 unmasked for the BSP's accesses above 1 MiB, which it makes with no write to port `0x92` (inferred: A20GATE high or A20M# held high on this board) | masked A20 aliases accesses above 1 MiB onto the low megabyte; the page tables at `0xd00000` then map the wrong memory | exact (inferred). The USB legacy A20GATE pass-through is off at reset (function 2 `0xc0` bit 5, PIIX4 p. 108) |
@@ -144,21 +144,21 @@ grades are established for what was read and inferred where a name or a branch o
 | Display ID `0xd0000014` (32-bit read) | `0x666` | self-test display register test fails (no halt in the main module) | exact for the self-test |
 | Audio host control `0xff001000` (32-bit write `0x4100` on generation 5, late in bring-up) and, just before it, a 256-dword table copy (117 dwords written, entries `0xdeadcafe` skipped) into the window at `0xff018000` when the stamp is at most `0x36ffd62f` | accepted | none | tolerated; exact if the NT audio driver is to start |
 | Page `0x00fff000` (32-bit read) | RAM | unknown use | tolerated |
-| `0xc6000048` (32-bit read, any Cobalt revision; the "DIMM Speed Check") | bit 16 set | the self-test reports a soft failure and the main module waits for Esc before booting ([prom-console-path.md](prom-console-path.md#ram-probe)) | exact for an unattended boot |
+| `0xc6000048` (32-bit read, any Cobalt revision; the "DIMM Speed Check") | bit 16 set | the self-test reports a soft failure and the main module waits for Esc before booting ([../firmware/visws/prom-console-path.md](../firmware/visws/prom-console-path.md#ram-probe)) | exact for an unattended boot |
 | Cobalt revision `0xc2000008` low byte | `0xa0` to `0xaf` | the "Cobalt-I/O Bus" row reports a soft failure (same wait) | exact for an unattended boot |
-| Display registers `0xd0000018` to `0xd0080020`, 40 bit-walked words ([prom-console-path.md](prom-console-path.md#cobalt-lithium-and-piix4-register-tests)); Lithium B `+0x58` bits 1:0, `+0xf8` bits 23:2, `+0x44` bits 29:24; PIIX4 function 0 bytes `0x90`, `0x93`, `0x95`, `0xb2` (byte lane = register & 3; every pattern incl. a walking bit) | hold written values; dummy reads 4 bytes above must not fault | soft failure, same wait | exact for an unattended boot |
-| Standard CMOS seconds and minutes (ports `0x70`/`0x71`, registers `0` and `2`), year | seconds or minutes differ between the self-test's read and the main module's later read; year 1998 to 2040 | counted failure ("Real-time clock is not running!"), same wait ([prom-console-path.md](prom-console-path.md#rtc-row)) | exact for an unattended boot |
+| Display registers `0xd0000018` to `0xd0080020`, 40 bit-walked words ([../firmware/visws/prom-console-path.md](../firmware/visws/prom-console-path.md#cobalt-lithium-and-piix4-register-tests)); Lithium B `+0x58` bits 1:0, `+0xf8` bits 23:2, `+0x44` bits 29:24; PIIX4 function 0 bytes `0x90`, `0x93`, `0x95`, `0xb2` (byte lane = register & 3; every pattern incl. a walking bit) | hold written values; dummy reads 4 bytes above must not fault | soft failure, same wait | exact for an unattended boot |
+| Standard CMOS seconds and minutes (ports `0x70`/`0x71`, registers `0` and `2`), year | seconds or minutes differ between the self-test's read and the main module's later read; year 1998 to 2040 | counted failure ("Real-time clock is not running!"), same wait ([../firmware/visws/prom-console-path.md](../firmware/visws/prom-console-path.md#rtc-row)) | exact for an unattended boot |
 | Memory controller `+0x18` after the ECC test (32-bit read) | 0 | the "ECC RAM Bus" row marks the slot bad | exact for an unattended boot |
 | PCI configuration reads of an absent device (ports `0xcf8`/`0xcfc`, 16-bit) | `0xffff` | the scan sees a phantom device | exact |
 | PCI configuration for devices behind the bridges, bus numbers `+0x44`/`+0x45` | standard header 0 and header 1 behaviour; bus 0 is Lithium B | the bridge assignment and device scan misplace devices | exact |
 | Processor state at the loader call (a stand-in that enters a loader or kernel itself) | CS `0x08`, data registers `0x10`, selector `0x18` a flat code segment, PG and PE set, CR3 `0xd00000`, RAM identity-mapped, page 0 not present, IF clear, CD and NW clear, MTRR 0 write-back (type 6 with `coherentdma`) over the populated first 512 MiB group (128 MiB on a 128 MiB board), everything else uncacheable | a loader that relies on another state (a writable `0x18`, page 0, a device at its physical address, a different CS selector) behaves differently from the real firmware | exact for SGI's 2.2.10 image only as far as paging on and identity-mapped RAM; the rest is tolerated by the images held |
-| Floppy/IDE/SCSI/USB/network adapters | as the driver names ([boot-path.md](boot-path.md#from-the-menu-to-the-loader)) | the boot entry cannot be opened ("Invalid boot device") | exact for the chosen boot device |
+| Floppy/IDE/SCSI/USB/network adapters | as the driver names ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#from-the-menu-to-the-loader)) | the boot entry cannot be opened ("Invalid boot device") | exact for the chosen boot device |
 | Serial console choice | `console` variable begins `d` selects `serial(0)` | video and keyboard | tolerated |
 
 ## Not known
 
-The graphics-memory split, the stand-in's ARC services at the byte level (the table's layout is in [boot-path.md](boot-path.md); which entries the loader calls is not enumerated),
-the Cobalt memory controller's reset values and the register at `0xc6000048` on revisions other than `0xa0` and `0xa8`, and what the V86 monitor does with the embedded BIOS's port accesses. Where the embedded BIOS image goes is settled (`0xf8000` to `0xfffff`). The real firmware assigns PCI resources itself ([prom-console-path.md](prom-console-path.md#pci-scan-and-resource-assignment)), so a stand-in that skips it must do the same (bus numbers, BARs, bridge windows, command bits) or leave Linux and the HAL to; the HAL assigns anything unassigned. See
+The graphics-memory split, the stand-in's ARC services at the byte level (the table's layout is in [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md); which entries the loader calls is not enumerated),
+the Cobalt memory controller's reset values and the register at `0xc6000048` on revisions other than `0xa0` and `0xa8`, and what the V86 monitor does with the embedded BIOS's port accesses. Where the embedded BIOS image goes is settled (`0xf8000` to `0xfffff`). The real firmware assigns PCI resources itself ([../firmware/visws/prom-console-path.md](../firmware/visws/prom-console-path.md#pci-scan-and-resource-assignment)), so a stand-in that skips it must do the same (bus numbers, BARs, bridge windows, command bits) or leave Linux and the HAL to; the HAL assigns anything unassigned. See
 [questions/visws-firmware-open.md](../../questions/visws-firmware-open.md).
 
 ## Questions a machine model needs answered
@@ -166,14 +166,14 @@ the Cobalt memory controller's reset values and the register at `0xc6000048` on 
 Answers from the HAL (symbols applied), the loader and the PROM pages, each graded.
 
 1. **Processor table, power-management block and hand-off.** The firmware writes the table at physical `0x1e00` from every running
-   processor ([boot-path.md](boot-path.md#boot-into-nt) item 8); the HAL reads it at `0x1000 + 0xe00` and falls back to a built-in
+   processor ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#boot-into-nt) item 8); the HAL reads it at `0x1000 + 0xe00` and falls back to a built-in
    one-entry table (`DebugCpuTable`) when the count is zero (established). The PIIX4 power-management block at `0xf80` is set up by the
    boot block, through function 3 of the PIIX4: base register `0x40` = `0x0f80`, enable register `0x80` = 1 (established, firmware).
    The HAL never programs the base; it reads the status word at `0xf80`, the enable at `0xf82` and the control at `0xf84`
    (established). NT hand-off: the firmware loads `arcldr.exe` named by its environment variables, publishes the ARC system parameter block
    at `0x1000` with the vector table, and the loader builds the NT loader block, whose ARC tree must carry the "SGI REV INFO" children the
    HAL reads (established, boot-path.md). Linux hand-off: the firmware starts an ARC program (`arclx.exe` or a later loader, both held; `larc.exe` is not)
-   that writes the boot block ([boot-path.md](boot-path.md#linux-loader-handoff)); what the firmware leaves in the block's other fields is unknown.
+   that writes the boot block ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#linux-loader-handoff)); what the firmware leaves in the block's other fields is unknown.
 2. **Cobalt interrupt handling and the 8259/PIIX4 path.** [nt-hal.md](nt-hal.md#interrupt-delivery-in-the-hal) (established): all 30
    Cobalt APIC entries are masked at start-up; a device interrupt is enabled by writing the entry's vector with the level bit and
    unmasking the Lithium bridge's per-line enable; the master 8259's output is Cobalt entry 12, polled with OCW3 `0x0c`, with a specific
@@ -191,7 +191,7 @@ Answers from the HAL (symbols applied), the loader and the PROM pages, each grad
    ([questions/visws-firmware-open.md](../../questions/visws-firmware-open.md)).
 5. **A direct 8259-to-CPU route.** Nothing shows one. The HAL masks the local APIC's LINT0 on every processor, takes the master 8259 only
    through Cobalt entry 12, and the Linux port does the same (established for both). The PROM never unmasks LINT0 on the boot processor: the legacy-BIOS case writes it masked and the default path writes no local-vector-table
-   register (established, [processor state at the loader call](boot-path.md#processor-state-at-the-loader-call)); the other processors' tables are unknown.
+   register (established, [processor state at the loader call](../firmware/visws/boot-path.md#processor-state-at-the-loader-call)); the other processors' tables are unknown.
 6. **Per-interrupt cost, destinations and acknowledge.** [hal-hot-path.md](hal-hot-path.md) (established): the HAL's interrupt level is the local
    APIC task-priority register, a device interrupt touches only the local APIC (no Cobalt, Lithium or PIIX4 register), the clock costs three Cobalt
    register accesses per tick (status read, write and read-back), a legacy interrupt costs four to seven 8259 port accesses, and every device line and the clock are written with destination 0, which on the I/O APIC layout means processor id 0 (inferred); only the NMI
@@ -201,4 +201,4 @@ Answers from the HAL (symbols applied), the loader and the PROM pages, each grad
    off, paging on with the directory at `0xd00000` identity-mapping all RAM (page 0 unmapped, devices only through aliases from `0xb0000000`),
    a 256-gate IDT of firmware stubs, caches on with write-back MTRRs over populated RAM only (512 MiB-granular, from the bank table), 8259s masked, and no difference between the NT loader
    and a Linux loader (established, 1.1005; selector `0x18` is a code segment, which stops mainline 2.2 and 2.4 kernels at their first store but not SGI's
-   2.2.10 image). Detail and addresses: [boot-path.md](boot-path.md#processor-state-at-the-loader-call).
+   2.2.10 image). Detail and addresses: [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#processor-state-at-the-loader-call).

@@ -59,7 +59,7 @@ in order:
 2. **Presence probe.** It reads the vendor and device word through a bus-error-trapping access. Before that read
    it masks the Bridge's PCI master-timeout interrupt and clears any pending PCI error, so an empty slot cannot
    fault the machine or raise a fatal interrupt. A trapped bus error means empty. **Inferred** (kernel reading
-   [8]); the trapped-error path is also in the IP35 probe notes ([platforms/ip35/ip35-boot-probe-registers.md](../ip35/ip35-boot-probe-registers.md)).
+   [8]); the trapped-error path is also in the IP35 probe notes ([software/firmware/ip35/ip35-boot-probe-registers.md](../../software/firmware/ip35/ip35-boot-probe-registers.md)).
 3. **Empty-slot check.** If the read completed and the vendor field is all ones, the slot is empty. The
    absent-function rule (vendor halfword `0xffff`) is established in [bridge-pci-driver-windows.md](../../software/kernel/bridge-pci-driver-windows.md).
 
@@ -93,7 +93,7 @@ In the IRIX 6.5.7m source the kernel's Bridge driver has one BAR-placement routi
 - It accepts a BAR the firmware already placed only if the card's command register has the matching decode bit set. It takes the BAR's size as the lowest set bit of the address bits, and skips a BAR whose base is not below that size (an unassigned BAR reads back small, so it counts as unplaced).
 - Anything unplaced is carved from three free lists: I/O `0x4` to `0xFFFFFFFF`, low memory `0x10` to `0x1FFFFF`, high memory `0x200000` to `0x3FFFFFFF`.
 
-So any difference between an Origin and an Octane for the same card comes from the firmware's starting state, not from kernel code. The IP30 PROM places BARs 0 up to the first one that reads back size zero, so a card whose BAR 1 is absent keeps BAR 3 unassigned ([IP30 PROM PCI assignment](../ip30/prom-pci-assignment.md)). That the Origin PROM leaves a card's BARs unassigned is **inferred** from the kernel handling above; the IP27 PROM's own PCI pass was not read for this. **Unknown**: whether the 6.5.21 kernel keeps separate pools per platform; a read of that kernel's allocator would settle it.
+So any difference between an Origin and an Octane for the same card comes from the firmware's starting state, not from kernel code. The IP30 PROM places BARs 0 up to the first one that reads back size zero, so a card whose BAR 1 is absent keeps BAR 3 unassigned ([IP30 PROM PCI assignment](../../software/firmware/ip30/prom-pci-assignment.md)). That the Origin PROM leaves a card's BARs unassigned is **inferred** from the kernel handling above; the IP27 PROM's own PCI pass was not read for this. **Unknown**: whether the 6.5.21 kernel keeps separate pools per platform; a read of that kernel's allocator would settle it.
 
 ### Guest placeholders
 

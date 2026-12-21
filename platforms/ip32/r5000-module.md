@@ -1,6 +1,6 @@
 # O2 R5000-200 module: product evidence, identity words, Config inputs and what the stock software does
 
-The O2 offering with one 200 MHz R5000 and a 1 MiB secondary cache: the public evidence for it, the observed identity and cache tuple, which Config fields are known and which are not, what the stock PROM and the IRIX 6.5.30 kernel read and assume on an R5000, and the board and firmware boundaries. Related: [PROM and the R5000](prom-r5000.md), [CPU modules](cpu-modules.md), [cache](cpu-cache.md), [R10000 module](r10000-module.md).
+The O2 offering with one 200 MHz R5000 and a 1 MiB secondary cache: the public evidence for it, the observed identity and cache tuple, which Config fields are known and which are not, what the stock PROM and the IRIX 6.5.30 kernel read and assume on an R5000, and the board and firmware boundaries. Related: [PROM and the R5000](../../software/firmware/ip32/prom-r5000.md), [CPU modules](cpu-modules.md), [cache](cpu-cache.md), [R10000 module](r10000-module.md).
 
 ## Product and specimen evidence
 
@@ -47,7 +47,7 @@ The CPU speed alone allows several legal system clocks, so EC cannot be derived 
 
 ## What the stock PROM and IRIX kernel do on an R5000
 
-Sources: the chips reverse-engineering notes on the PROM ([PROM and the R5000](prom-r5000.md); images 4.8 and 4.18 read routine by routine, sixteen others surveyed) and a reading of the IRIX 6.5.30 IP32 kernel objects (earlier kernels not read). The authors read shipped binaries and ran no hardware. Every row below is a **software expectation** at the notes' established grade unless it says otherwise; a software expectation is not a hardware contract. Identifiers from the binaries are omitted.
+Sources: the chips reverse-engineering notes on the PROM ([PROM and the R5000](../../software/firmware/ip32/prom-r5000.md); images 4.8 and 4.18 read routine by routine, sixteen others surveyed) and a reading of the IRIX 6.5.30 IP32 kernel objects (earlier kernels not read). The authors read shipped binaries and ran no hardware. Every row below is a **software expectation** at the notes' established grade unless it says otherwise; a software expectation is not a hardware contract. Identifiers from the binaries are omitted.
 
 **Identity and CPU workarounds.**
 
@@ -123,7 +123,7 @@ images and **inferred** except where 4.8 and 4.18 were read: 2.3 to 4.8 test
 only for `0x09`; 4.9 and 4.10 test `0x23`; 4.11 to 4.13 test `0x23` and `0x28`;
 4.14 and later also `0x27`. The memory sizing has no CPU test in 4.8 and
 4.18, and nothing in the PROM or the kernel objects read refuses an R5000
-at any RAM size. Bank 0 must hold a module. RAM populations are on the [PROM memory sizing page](prom-memory.md). The banner naming
+at any RAM size. Bank 0 must hold a module. RAM populations are on the [PROM memory sizing page](../../software/firmware/ip32/prom-memory.md). The banner naming
 R5000 in a release is a label, not evidence of behavior.
 
 **Still unknown in the notes.** The meaning of one PROM routine that returns

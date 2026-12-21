@@ -11,7 +11,7 @@ Questions answered:
 2. Where does a guest get 320 MiB of usable memory on a 256 MiB machine, which structure does it read, and what must a model
    write so the advertised ranges match what is backed?
 
-Companion pages: [node configuration](node-configuration.md), [PROM routing tables](prom-routing-tables.md), [the Hub memory
+Companion pages: [node configuration](node-configuration.md), [PROM routing tables](../../software/firmware/ip27/prom-routing-tables.md), [the Hub memory
 configuration word](../decode-mapped-uncached-and-region.md), [IP35 memory population](../ip35/memory-population.md) for the
 Bedrock equivalent.
 

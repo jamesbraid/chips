@@ -178,7 +178,7 @@ its module, and the PROM cannot tell controller resets from network resets, so i
 
 **What survives it.** The marker register is read on the second pass, so it survives a Hub reset. The kernel's restart marker, which
 IRIX stores to another processor-interface register before storing `0x81` and the PROM reads on the next start to skip diagnostics, relies on the
-same thing (see [prom-node-numbering.md](prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on)).
+same thing (see [../../software/firmware/ip27/prom-node-numbering.md](../../software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on)).
 Both are *software expectations*. What else the Hub keeps (memory contents, the other processor-interface registers, node
 numbering) is **unknown**: the PROM redoes memory configuration, directory initialisation and node numbering on each pass.
 
@@ -218,7 +218,7 @@ OpenBSD's halt and reboot paths store the PROM-operation word (with skip-diagnos
 
 Whether the PROM clears the `0x52737430` marker again later in a boot, so that a later `rst` repeats the two-pass reset, is **unknown** for 6.5.30: a pattern search of the image found no other access to the register by a constructed address. Further disassembly of the PROM's start-up would settle it. Either way the hardware requirement is the same: the register keeps what was last written across a node reset. The power-on clears it, because the Hub loses power. **inferred**.
 
-**Processor-enable registers** (`0x00_0050`, `0x00_0058`) reset to zero (hwreg table; see `devices/hub/registers.toml`), and both processors execute the PROM after a reset before any enable is written, so the reset value does not hold a processor in reset. **inferred**. Whether any reset restores a processor whose enable was cleared is **unknown**. The PROM's two-pass reset needs the node reset to restart a processor that withdrew itself, so a bit-0 reset at least does. **inferred**. Where the PROM withdraws a processor is on [prom-multiprocessor-start](prom-multiprocessor-start.md) and [prom-node-numbering](prom-node-numbering.md).
+**Processor-enable registers** (`0x00_0050`, `0x00_0058`) reset to zero (hwreg table; see `devices/hub/registers.toml`), and both processors execute the PROM after a reset before any enable is written, so the reset value does not hold a processor in reset. **inferred**. Whether any reset restores a processor whose enable was cleared is **unknown**. The PROM's two-pass reset needs the node reset to restart a processor that withdrew itself, so a bit-0 reset at least does. **inferred**. Where the PROM withdraws a processor is on [prom-multiprocessor-start](../../software/firmware/ip27/prom-multiprocessor-start.md) and [prom-node-numbering](../../software/firmware/ip27/prom-node-numbering.md).
 
 **`0x02_0068`.** IRIX's register table calls it a reset-survivor flag, Linux calls it the hard-reset bit, and later Hubs use it for a credit mode. Its reset behaviour is **unknown**; no supported guest reads it to tell cold from warm.
 

@@ -199,7 +199,7 @@ note the driver comment cites is not held, and a part measurement would settle i
 
 The public Linux `meth.c` driver names this part's identifier `0x0015F42` for the O2's MACE Ethernet, and the
 IP32 PROM names the same value `ICS1890-0` and the model-1 value `ICS1889-0` (software expectation; the PROM
-routine is described in `platforms/ip32/prom-firmware-arcs.md`). The IRIX IOC3 Ethernet driver's accept list
+routine is described in `software/firmware/ip32/prom-firmware-arcs.md`). The IRIX IOC3 Ethernet driver's accept list
 for PHY identities is on the [IOC3 page](../ioc3/README.md).
 
 The IP30 6.5.30 kernel (see Address on the Octane for the file) also carries a table of per-identity register writes that

@@ -25,7 +25,7 @@ hardware requirements, or a run.
 ## Non-ACPI HAL on x64
 
 [route: missing source] See the previous entry. The firmware's fixed ACPI table has no DSDT, FACS or MADT, so an ACPI HAL cannot enumerate devices
-([boot-path.md](../software/visws/boot-path.md#legacy-bios-and-the-acpi-tables)). The build 2223 HAL needs no ACPI table (it touches none), which says nothing about an x64 HAL. Settles it: the same sources.
+([boot-path.md](../software/firmware/visws/boot-path.md#legacy-bios-and-the-acpi-tables)). The build 2223 HAL needs no ACPI table (it touches none), which says nothing about an x64 HAL. Settles it: the same sources.
 
 ## Time-stamp counter agreement across processors
 

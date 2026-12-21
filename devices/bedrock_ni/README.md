@@ -192,7 +192,7 @@ Rating: software expectation unless marked.
 ## PROM hub-initialisation stores, routing table writes and discovery timing
 
 Rating: software expectation, from the IP35 PROM 6.210 disassembly. Check
-[partition fences and reset](../../platforms/ip35/prom-partition-fences-and-reset.md) first for stores already covered there.
+[partition fences and reset](../../software/firmware/ip35/prom-partition-fences-and-reset.md) first for stores already covered there.
 
 - Power-on hub init (`func_1fc676c8`): reset enable 1 (`0x1fc67724`), diagnostic parameters 0 (`0x1fc67730`), channel
   control `0x166` (`0x1fc67748`), port parameters (`0x1fc6779c`), channel age `0xc800` (`0x1fc677a8`), port errors 0

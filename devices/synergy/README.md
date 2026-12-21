@@ -31,7 +31,7 @@ stated. The chip's role, placement and the platform around it are in
 
 The only bring-up code held is SGI's simulator fake PROM. Per Synergy it writes all ones to the eight vector-mask
 registers, then `FSB_CONFIG` with `(nasid << 16) | (synergy << 9)`; the order and where this sits among the other node
-setup is in [fake-prom.md](../../platforms/sn1-ia64/fake-prom.md#what-it-initialises-in-order) (software expectation; the fake PROM is not silicon firmware). The kernel then enables a vector for a processor by setting its bit in
+setup is in [fake-prom.md](../../software/firmware/sn1-ia64/fake-prom.md#what-it-initialises-in-order) (software expectation; the fake PROM is not silicon firmware). The kernel then enables a vector for a processor by setting its bit in
 the A (slot 0) or B (slot 1) mask register and clearing it in the other, as
 [synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use) describes. What a real
 PROM did, and whether the L4 needed initialising first, is unknown.
@@ -81,7 +81,7 @@ and their bits; would be settled by a Synergy specification or an SN1 IA-64 PROM
   value, bits 63:48 first and bits 15:0 last, in the low 16 bits of its store, so the chip is inferred to latch the low 16 bits
   of each store as one quarter of the register. The reasoning: the Bedrock junk bus takes 16-bit writes, and the stock
   Origin 3000 PROM's flash command writer appears to send one 16-bit word per 64-bit store at an 8-byte stride (inferred,
-  [boot-flash](../../platforms/ip35/boot-flash.md)). That Synergy decodes its window the same way, and does not merge or
+  [boot-flash](../../software/firmware/ip35/boot-flash.md)). That Synergy decodes its window the same way, and does not merge or
   ignore a store, is unknown; a Synergy specification, an SN1 IA-64 PROM image, or a read-back after a remote write on
   hardware would settle it.
 - PIO write barrier: after a read of the Bedrock revision register, the kernel polls `0x330` (Synergy 0) or `0x338`

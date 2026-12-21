@@ -11,7 +11,7 @@ IP35):
 
 Grades: **E** established (read in the named bytes, or a published page states it; address or page given), **I** inferred
 (a reasoned reading, reasoning given), **U** unknown (route to settle it given). Companion pages: [reset fetch, ckseg1 and
-the Bedrock node number](decode-reset-and-kseg1.md), [IP27 PROM node numbering](ip27/prom-node-numbering.md),
+the Bedrock node number](decode-reset-and-kseg1.md), [IP27 PROM node numbering](../software/firmware/ip27/prom-node-numbering.md),
 [IP35 NASID numbering](ip35/nasid-numbering.md), [write timing](../devices/hub/config-write-timing.md),
 [run-time decode changes](../devices/hub/runtime-address-decode-changes.md). Register pages: [Hub](../devices/hub/README.md),
 [Hub processor interface](../devices/hub_pi/README.md), [Hub memory and directory](../devices/hub_md/README.md),
@@ -88,7 +88,7 @@ DIMM size probe (section 3, not found).
   [decode-reset-and-kseg1.md](decode-reset-and-kseg1.md)), and nothing on SysAD tells the node controller whether an uncached
   read is an instruction fetch or a load (section 1.1). The node controller routes it by the node field alone, so the same read
   aimed at node 0 from node 1 is a remote uncached read of node 0 memory. **Inferred** that it works and is the window to use
-  (an uncached remote read is what the PROM's cross-node mailbox polls are, [prom-node-numbering.md](ip27/prom-node-numbering.md));
+  (an uncached remote read is what the PROM's cross-node mailbox polls are, [prom-node-numbering.md](../software/firmware/ip27/prom-node-numbering.md));
   no PROM or kernel sequence was found that fetches instructions from a remote node, so that exact case is **unknown** as a
   hardware observation. It would be settled by starting a node-1 processor at such an address on a machine and seeing whether it
   runs. Cached fetch (kseg0 or attribute 4 to 7) at a remote node's memory is a separate case this page did not read.
@@ -178,7 +178,7 @@ known case of a mapped uncached page to boot flash.
   true when those bits are 0, and `nasid_to_region` (0xc00000000004f628) returns `nasid >> 1` when it is not (the code has no
   shift of 2 for the value 2: **E** for the code, **U** whether any shipped configuration uses the value 2). The region of a
   Bedrock node is therefore `nasid` or `nasid >> 1` in IRIX. **E.**
-- The PROM sets the region size ([ip27/prom-node-numbering.md](ip27/prom-node-numbering.md), [ip35/nasid-numbering.md](ip35/nasid-numbering.md)).
+- The PROM sets the region size ([../software/firmware/ip27/prom-node-numbering.md](../software/firmware/ip27/prom-node-numbering.md), [ip35/nasid-numbering.md](ip35/nasid-numbering.md)).
 
 ### 2.2 Who writes it, and the values
 
@@ -187,7 +187,7 @@ known case of a mapped uncached page to boot flash.
 | IRIX Hub `mlreset(0)` | 6.5.22 IP27 `sd` at 0xc000000000026138 (`ori 1` at 0x26134), 6.5.30 0xc00000000002638c (`ori 1` at 0x26388) | the mask of regions that hold a probed node, **with bit 0 forced on**, to every node's processor interface through its node alias | E |
 | IRIX Bedrock `mlreset(0)` | 6.5.22 IP35 `sd` at 0xc00000000004e5b8, 6.5.30 0xc00000000004dc80, for interface 0 (offset 0x18) and interface 1 (0x200018) | the region mask **without** forcing bit 0 | E |
 | IP35 PROM 6.210 | 0x1fc5c1d0 to 0x1fc5c1f8, both interfaces | the same value it stores to the local-block region-present register (0x604020), see [write timing](../devices/hub/config-write-timing.md) section 3.4 | E |
-| IP27 PROM 6.156 | none found | three searches found no store ([prom-node-numbering.md](ip27/prom-node-numbering.md)); the monitor ELF was not read | I |
+| IP27 PROM 6.156 | none found | three searches found no store ([prom-node-numbering.md](../software/firmware/ip27/prom-node-numbering.md)); the monitor ELF was not read | I |
 
 Values read after the stock PROM in a published console log (an OpenBSD boot printing the registers before writing them): an
 Origin 200 prints region present 0xffffffffffffffff and cached-alias size 2; a Fuel prints 0x1 and 2. **E** that the log says
@@ -241,7 +241,7 @@ header's N mode and eight in M mode.
   The text "256 MB dimm banks not allowed on IP27 node boards" is at 0x1fc5f381, 0x1fc63790 and 0x1fc637f9, and the PROM also carries
   "Disabling memory bank %d in module %d slot %d" (0x1fc5f3e8) and the `DisableMemMask` variable (0x1fc5e5a8). **E** for the
   strings; **I** that disabling writes code 0 and that the clock rule is what the strings guard. The routine that probes
-  DIMM sizes and writes the codes is `mdir_config` (`0x1fc566c8`), read in [prom-memory-sizing.md](ip27/prom-memory-sizing.md): it
+  DIMM sizes and writes the codes is `mdir_config` (`0x1fc566c8`), read in [prom-memory-sizing.md](../software/firmware/ip27/prom-memory-sizing.md): it
   prints "Bank %d: %s MB (%s)" (`0x1fc62cd0`; the code reaches it through the pool base, so no word in the segment points at it) and
   writes the codes after probing the back door. The "Disabling memory bank" path itself was not traced here. **U.**
 - **Size.** A bank's code gives how much of its 512 MB window is populated, in 4 MB steps (`MD_SIZE_BYTES`: 4 MB shifted left by
@@ -277,7 +277,7 @@ header's N mode and eight in M mode.
   expectation, graded inferred on [the Hub memory page](../devices/hub_md/README.md#firmware-evidence-for-the-memory-and-directory-unit-software-expectation-unless-stated).
 
 The Bedrock counterpart (per-bank enables, one size code per bank pair, the same XOR with the select) is in
-[prom-md-config.md](ip35/prom-md-config.md) and [ip35-prom-memory-bank-config.md](ip35/ip35-prom-memory-bank-config.md).
+[prom-md-config.md](../software/firmware/ip35/prom-md-config.md) and [ip35-prom-memory-bank-config.md](../software/firmware/ip35/ip35-prom-memory-bank-config.md).
 
 ## What stays open
 
@@ -286,5 +286,5 @@ The Bedrock counterpart (per-bank enables, one size code per bank pair, the same
 | Hub and Bedrock handling of a mapped uncached page versus the xkphys form of the same address | a load through each on a machine, or a chip specification |
 | Where the recorded C = 7 of an accelerated physical mapping is applied (section 1.3) | read the entry builder that runs after `genphysfault` |
 | Reset value of region present on either chip; whether the Hub checks uncached accesses against it | a read before firmware stores, or a Hub specification |
-| What an address beyond a bank's size does in the memory itself (the PROM's probe is read: [prom-memory-sizing.md](ip27/prom-memory-sizing.md)) | a probe read past a small bank on hardware |
+| What an address beyond a bank's size does in the memory itself (the PROM's probe is read: [prom-memory-sizing.md](../software/firmware/ip27/prom-memory-sizing.md)) | a probe read past a small bank on hardware |
 | What the DIMM select does beyond permuting bank windows | the same probe with the select changed |

@@ -7,7 +7,7 @@ graphics slots, interrupts and arbitration are on [gio-graphics-slots.md](gio-gr
 Read from the IRIX 6.5.22 IP22 objects (the one `IP22boot` set serves both the Indigo2 and the Indy, told apart by the Full House test): `kernel.o` (sha256
 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`), `if_xpi.o` (`e5ccb06addd57654dfc634266f92dc118911f935dc2118cadba04ce522aa6dc2`), `if_gfe.o`
 (`93243503aea6eccf33aef7ef7ac816a90b163139450c80dbd777b9a491926658`) and `if_eg2.o` (`d20778bd5aa9cdeb4377fbf0263529228cb087013b2177e8bd5d1f81441d486d`); the IP22 5.3 Rev E and IP24 5.3 Rev B10 PROMs
-([prom-images.md](../../references/prom-images.md)); the public Linux `arch/mips/sgi-ip22/ip22-gio.c` and `arch/mips/include/asm/sgi/gio.h`; NetBSD `sys/arch/sgimips/gio/giodevs` and
+([prom-images.md](../../software/firmware/prom-images.md)); the public Linux `arch/mips/sgi-ip22/ip22-gio.c` and `arch/mips/include/asm/sgi/gio.h`; NetBSD `sys/arch/sgimips/gio/giodevs` and
 OpenBSD `sys/arch/sgi/gio/gio.c`; and the GIO bus specification v1.1 draft (printed pp. 2-12, 2-13).
 
 ## Short answer

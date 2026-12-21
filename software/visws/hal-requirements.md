@@ -28,7 +28,7 @@ the HAL must do, and what the guest sees. A gap is graded *unknown* and links an
 ## Sources
 
 Build-by-build reading of the code (structures, dispatch tables, SGI-specific code, build differences): [hal-builds.md](hal-builds.md).
-Hardware facts: [nt-hal.md](nt-hal.md), [hal-hot-path.md](hal-hot-path.md), [boot-path.md](boot-path.md), [firmware.md](firmware.md),
+Hardware facts: [nt-hal.md](nt-hal.md), [hal-hot-path.md](hal-hot-path.md), [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md), [../firmware/visws/firmware.md](../firmware/visws/firmware.md),
 [emulator-requirements.md](emulator-requirements.md), the [platform pages](../../platforms/visws/README.md), the
 [Cobalt page](../../devices/cobalt/README.md) with its [register list](../../devices/cobalt/registers.md), and the
 [Lithium page](../../devices/lithium/README.md). Open questions already filed: [visws-hal-open.md](../../questions/visws-hal-open.md),
@@ -84,7 +84,7 @@ of them uncached is part of every requirement that touches a register.
 - Guest sees: the product name the HAL derives from the system identifier. NT 4.0 shows a name beginning "Silicon Graphics".
 
 #### HR-ARC-02 Memory descriptors, including graphics memory
-- Grade: established for how the HAL uses descriptors, unknown for how the firmware picks the split ([boot-path.md](boot-path.md#boot-into-nt),
+- Grade: established for how the HAL uses descriptors, unknown for how the firmware picks the split ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#boot-into-nt),
   [nt-hal.md](nt-hal.md#memory-banks-and-the-graphics-split)).
 - Fact: type 3 descriptors are ignored, type 6 counts toward the total only, type `0x16` is graphics memory, the rest is OS memory. The
   first type `0x16` descriptor large enough holds the boot frame buffer. Banks start on a 4 MiB boundary and are a multiple of 1,024
@@ -110,7 +110,7 @@ of them uncached is part of every requirement that touches a register.
 - Grade: established (HAL reader and firmware writer both read).
 - Fact: a 16-bit count, then 20-byte entries: type 0, local APIC id, version, flags (bit 0 enabled, bit 1 bootstrap), then `cpuid`
   words. The first entry's version byte decides whether startup IPIs and the APIC error vector are used. A zero count makes the SGI
-  HAL fall back to a built-in one-entry table ([boot-path.md](boot-path.md#boot-into-nt) item 8). Which local APIC id the bootstrap
+  HAL fall back to a built-in one-entry table ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#boot-into-nt) item 8). Which local APIC id the bootstrap
   processor carries is unknown ([question](../../questions/visws-hal-open.md#which-local-apic-id-the-bootstrap-processor-has)).
 - Our HAL must: map physical page `0x1000`, read the count and entries at `+0xe00`, and accept ids as written. With a zero count it
   runs one processor and uses the id the boot processor reads from its own local APIC. The built-in table's contents are unknown, so
@@ -130,7 +130,7 @@ of them uncached is part of every requirement that touches a register.
 - Grade: established for access (flash at `0xfff80000`), unknown for the HAL's rewrite and the default table
   ([visws-firmware-open.md](../../questions/visws-firmware-open.md#the-environment-block-hal-side-and-defaults)).
 - Fact: the environment block lives in the top sector of a 512 KiB flash, AMD-style command set, 16-bit access. The HAL's
-  `HalSetEnvironmentVariable` rewrites it. The graphics miniport writes `cogfxmem` through that call ([firmware.md](firmware.md)).
+  `HalSetEnvironmentVariable` rewrites it. The graphics miniport writes `cogfxmem` through that call ([../firmware/visws/firmware.md](../firmware/visws/firmware.md)).
 - Our HAL must: provide get and set of named variables backed by the flash block, keep the block's checksum valid and reject an
   invalid block rather than writing over it.
 - Guest sees: a graphics memory change in the control panel survives a restart and appears as descriptors on the next boot.
@@ -432,7 +432,7 @@ of them uncached is part of every requirement that touches a register.
 - Grade: unknown for the microcode and MTRR state the firmware leaves on the other processors, established for the local APIC
   set-up (HR-INT-10).
 - Fact: the firmware parks the other processors with INIT after it records them. The start stub's local vector table settings
-  are unknown ([boot-path.md](boot-path.md#legacy-bios-and-the-acpi-tables), last bullet).
+  are unknown ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#legacy-bios-and-the-acpi-tables), last bullet).
 - Our HAL must: program each processor's local APIC itself and not rely on any vector table the firmware wrote. It copies the
   boot processor's MTRRs and PAT to the others before they run OS code, which is the usual rule and our own design.
 - Guest sees: processors with matching cache settings.
@@ -515,7 +515,7 @@ of them uncached is part of every requirement that touches a register.
   192 KiB with memory above 16 MiB), growing in 64 KiB steps. Common buffers are contiguous memory below the adapter's mask.
   Cache flushing around DMA goes through HR-IPI-03 ([nt-hal.md](nt-hal.md#dma)). Firmware sets coherent-DMA and stream-buffer bits in
   the Lithium registers at `+0x60` to `+0x70` before the OS runs, and the HAL never touches them
-  ([boot-path.md](boot-path.md#pci-bus-numbering-and-windows)).
+  ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#pci-bus-numbering-and-windows)).
 - Our HAL must: implement the XP DMA adapter operations (HR-XP-06) on that basis. It must not clear or rewrite the firmware's Lithium
   DMA bits. Whether bus masters can reach above 16 MiB or 4 GiB is unknown, so buffers over 16 MiB are copied as in the SGI HAL.
 - Guest sees: IDE and SCSI DMA through bounce buffers when a buffer sits high.
@@ -525,7 +525,7 @@ of them uncached is part of every requirement that touches a register.
 - Fact: the 8259 pair, 8237 DMA at the usual ports (floppy and parallel use it), CMOS, and the NS87307 at `0x2e` and `0x2f`. The HAL
   initialises the NS87307 (`Ns307InitChip`). The values `0x0fc0` (GPIO) and `0x0fc8` (power management) are not immediates in the HAL. At
   `0x8001aac0` it selects logical devices 7 and 8 and reads each one's base from registers `0x60` and `0x61`, storing the results at `0x80028602` and
-  `0x80028608`. The values come from the firmware's boot block (step `0x10`, [boot-path.md](boot-path.md#boot-into-nt) and the boot-block table) and from Linux's `setup.c`. The PIIX4's power-management block is at
+  `0x80028608`. The values come from the firmware's boot block (step `0x10`, [../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#boot-into-nt) and the boot-block table) and from Linux's `setup.c`. The PIIX4's power-management block is at
   `0xf80`, set by firmware through function 3 offset `0x40` ([boards-320-540.md](../../platforms/visws/boards-320-540.md#the-byte-at-port-0xfb2)).
 - Our HAL must: initialise the 8259s as in HR-INT-08, run the NS87307 initialisation, and never program the PM base.
 - Guest sees: legacy ports as on a PC, with the 8259 behind Cobalt entry 12.
@@ -594,7 +594,7 @@ of them uncached is part of every requirement that touches a register.
 - Fact: the routine writes CMOS `0x61` = `0x5a`, reads CMOS `0x60`, and if that reads `0x49` ('I') sets or clears bit 0 of port `0xfb5` (set below
   board revision `0x20`). It then writes `0x2000` (suspend enable, type 0) to port `0xf84`. It sends no stop-grant cycle and does not clear the
   status register. The only stop-grant send in the image is in the NMI handler (HR-PWR-04). Linux sends the cycle after the control write and
-  the firmware's main module sends it too ([boot-path.md](boot-path.md#pci-bus-numbering-and-windows)). Port `0xfb5` bit 0 is PIIX4 output pin GPO8.
+  the firmware's main module sends it too ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#pci-bus-numbering-and-windows)). Port `0xfb5` bit 0 is PIIX4 output pin GPO8.
   What SGI wired to it is unknown ([boards-320-540.md](../../platforms/visws/boards-320-540.md#the-byte-at-port-0xfb2)).
 - Our HAL must: write the `0x2000` control word as the shipped HAL does, and send the stop-grant cycle (HR-PWR-04) only because Linux and
   the firmware do. That order (status clear, stop-grant, `0x2000`) is our design and is untested on hardware. The CMOS test and the `0xfb5` write
@@ -608,7 +608,7 @@ of them uncached is part of every requirement that touches a register.
   `0x00120002` to the data register at `+0xfc`. The SGI HAL does this in the power-management NMI routine (`0x8001ecf0`) only when the byte at bridge B's
   window `+0x08` (its revision) is nonzero. When it is zero the routine writes ports `0xff1` = `0xca` and `0xff0` = `0xba` instead. Neither
   `HalpPwrMgmtSuspend` nor `HalReturnToFirmware`'s power-down path sends it. Linux and the firmware send the same pair
-  ([boot-path.md](boot-path.md#pci-bus-numbering-and-windows)).
+  ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#pci-bus-numbering-and-windows)).
 - Our HAL must: send it through bridge B's window, not through `0xcf8`, from the NMI path as the SGI HAL does, and from power off if
   hardware needs it.
 - Guest sees: nothing on its own.
@@ -640,7 +640,7 @@ of them uncached is part of every requirement that touches a register.
 - Fact: `serial(0)` is the 16550-compatible port at `0x3f8` (IRQ 4) and `serial(1)` at `0x2f8` (IRQ 3). Both are NS87307 UARTs that the
   firmware activates. `HALOUT` picks screen, `COMn` (default 19200) or none. The NT 4.0 HAL exports the debug-port routines `KdPortInitialize`,
   `KdPortGetByte`, `KdPortPollByte`, `KdPortPutByte`, `KdPortRestore` and `KdPortSave` (ordinals 66 to 71) and the variable `KdComPortInUse`
-  (ordinal 65, at `0x800211a0`, a data export). Chappell lists the `KdPort*` exports as removed after 5.0 ([boot-path.md](boot-path.md#serial-output-before-the-console)).
+  (ordinal 65, at `0x800211a0`, a data export). Chappell lists the `KdPort*` exports as removed after 5.0 ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#serial-output-before-the-console)).
 - Our HAL must: not carry a debug-port driver, and export `KdComPortInUse` (HR-DBG-04). The HAL's obligation is port I/O for the transport
   module and a working 16550 with the NS87307 enabled.
 - Guest sees: `/DEBUG` over COM1 works with the stock transport if the NS87307 UART is live. This is untested.
@@ -781,7 +781,7 @@ Learn pages describe current Windows, so a row marked "current docs" needs a che
 | # | Expectation | Source | Consequence for our HAL | Status |
 |---|---|---|---|---|
 | HR-XP-01 | Setup installs one HAL under the name `hal.dll`, and a `/HAL` switch in `boot.ini` can pick another | [Chappell, HAL variants](https://www.geoffchappell.com/studies/windows/km/hal/history/index.htm) (third-party study of shipped files) | Ours ships as `hal.dll` with an installer entry. SGI's `txtsetup.sif` machine-type entry shows the NT mechanism ([nt-drivers.md](nt-drivers.md)). | verified in a secondary source |
-| HR-XP-02 | 32-bit XP ships seven HALs. Three are ACPI (`halacpi.dll`, `halaacpi.dll`, `halmacpi.dll`) and four are not (`hal.dll`, the standard PC HAL, `halapic.dll`, `halmps.dll`, `halsp.dll`). Server 2003 has six, three of them non-ACPI (`halsp.dll` is not in it). The ACPI split is Chappell's, inferred from the internal HAL name strings. | [Chappell, HAL variants](https://www.geoffchappell.com/studies/windows/km/hal/history/index.htm) (third-party study of shipped files). KB 309283 (HAL options after Setup, a BetaArchive copy) was seen only in a search summary and not opened. | Our 32-bit HAL is a non-ACPI HAL of the MPS kind. The firmware has no usable ACPI tables ([boot-path.md](boot-path.md#legacy-bios-and-the-acpi-tables)). | verified in a secondary source; KB 309283 unverified |
+| HR-XP-02 | 32-bit XP ships seven HALs. Three are ACPI (`halacpi.dll`, `halaacpi.dll`, `halmacpi.dll`) and four are not (`hal.dll`, the standard PC HAL, `halapic.dll`, `halmps.dll`, `halsp.dll`). Server 2003 has six, three of them non-ACPI (`halsp.dll` is not in it). The ACPI split is Chappell's, inferred from the internal HAL name strings. | [Chappell, HAL variants](https://www.geoffchappell.com/studies/windows/km/hal/history/index.htm) (third-party study of shipped files). KB 309283 (HAL options after Setup, a BetaArchive copy) was seen only in a search summary and not opened. | Our 32-bit HAL is a non-ACPI HAL of the MPS kind. The firmware has no usable ACPI tables ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#legacy-bios-and-the-acpi-tables)). | verified in a secondary source; KB 309283 unverified |
 | HR-XP-03 | x64 builds of Windows have a single HAL named `hal.dll`. The Wikipedia article on Windows Server 2003 states, in its lead: "IA-64 and x64 builds of Windows Server 2003 as well as Windows Server 2008 and later strictly require ACPI". The Wikipedia article on Ntdetect.com says only that in Vista and later "the HAL only supports ACPI"; it does not mention x64. | [Chappell, HAL variants](https://www.geoffchappell.com/studies/windows/km/hal/history/index.htm) (one x64 HAL; he never studied XP x64), [Wikipedia, Windows Server 2003](https://en.wikipedia.org/wiki/Windows_Server_2003) (secondary, no Microsoft source given) | Whether a non-ACPI x64 HAL can boot is not established by Microsoft material, and Server 2003 x64 is not XP x64. Treat "x64 needs ACPI" as unverified ([question](../../questions/visws-hal-requirements-open.md#non-acpi-hal-on-x64)). | single x64 HAL verified; ACPI requirement unverified |
 | HR-XP-04 | Legacy HAL bus routines (`HalGetBusData`, `HalSetBusDataByOffset`, `HalGetInterruptVector`, `HalTranslateBusAddress`, `HalAssignSlotResources`, `HalGetAdapter` and the common-buffer routines) are obsolete but "exported only to support existing drivers". PnP supplies resources and a bus interface replaces bus data access. | [Windows kernel DDI index, Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/_kernel/) (current docs) | We must still implement them, because SGI's NT 4.0 era drivers call them. The PnP path becomes primary (HR-XP-05). | verified |
 | HR-XP-05 | Interrupt claims travel up the PnP tree to a translator at the HAL device node, which works out the routing and calls `HalGetInterruptVector` to pick processors, IRQL and vector. The result goes to the root interrupt arbiter in the PnP manager. | ["Arbitration and Translation, Part 3"](https://learn.microsoft.com/archive/blogs/doronh/arbitration-and-translation-part-3) (a guest post by Jake Oshins on Doron Holan's blog, 2010: Windows 7-era hindsight about earlier systems, now archived there) | Our HAL provides ISA and PCI interrupt translators and requirement-to-resource translation, from the tables in HR-INT-06 and HR-INT-09. SGI's Windows 2000 HAL already carries translator entry points ([nt-hal.md](nt-hal.md#the-windows-2000-builds)). The entry point by which the PCI driver asks for pin routing is not established from public Microsoft material. | partly verified; post is later than XP |
@@ -791,7 +791,7 @@ Learn pages describe current Windows, so a row marked "current docs" needs a che
 | HR-XP-09 | `KeQueryPerformanceCounter` is a HAL export. The counter is monotonically nondecreasing, its frequency is fixed at boot and the same on every processor. | [KeQueryPerformanceCounter](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-kequeryperformancecounter) (current docs) | HR-CLK-06. | verified |
 | HR-XP-10 | `KeStallExecutionProcessor` is a HAL export that busy-waits at least the interval and not significantly longer, at any IRQL, for intervals under about 50 microseconds. | [KeStallExecutionProcessor](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-kestallexecutionprocessor) | HR-CLK-07. | verified |
 | HR-XP-11 | Export surface, per Chappell (x64 "all" means 5.2 SP1 onward). x86: 5.1 adds `KeAcquireInStackQueuedSpinLock`, its `RaiseToSynch` form and `KeReleaseInStackQueuedSpinLock`. `HalDisableSystemInterrupt` and `HalEnableSystemInterrupt` run through 5.2, `HalSetTimeIncrement` through 6.2. x64: the kernel exports the IRQL and spin lock routines (only partly shown in Chappell's table, which marks several "see kernel"), and the HAL exports `HalHandleMcheck`, `HalSendNMI` and `HalIsHyperThreadingEnabled` (5.2 SP1 on), `HalCallBios` (5.2 to 6.1) and `x86BiosExecuteInterrupt`, `x86BiosInitializeBiosEx`, `x86BiosTranslateAddress` (5.2 only). `HalEnumerateProcessors` (x64 from 6.0) and `HalPerformEndOfInterrupt` and `HalRequestDeferredRecoveryServiceInterrupt` (6.1) postdate XP. | Chappell, HAL exports (third-party table from shipped files) | We implement the x86 export set for XP and the x64 set for XP x64. The `x86Bios*` set needs a decision (HR-XP-12). | verified in a secondary source |
-| HR-XP-12 | x64 has no V86 mode, so HAL BIOS calls run through an emulator, and the x86 HAL's V86 call path is not carried over. | Chappell (the `x86Bios*` and `HalCallBios` exports appear on x64 only, in 5.2) | The VisWS firmware has an embedded legacy BIOS only for some boot cases and exposes no VGA mode we know of ([boot-path.md](boot-path.md#legacy-bios-and-the-acpi-tables)). We provide neither BIOS call path unless a guest asks. | inferred |
+| HR-XP-12 | x64 has no V86 mode, so HAL BIOS calls run through an emulator, and the x86 HAL's V86 call path is not carried over. | Chappell (the `x86Bios*` and `HalCallBios` exports appear on x64 only, in 5.2) | The VisWS firmware has an embedded legacy BIOS only for some boot cases and exposes no VGA mode we know of ([../firmware/visws/boot-path.md](../firmware/visws/boot-path.md#legacy-bios-and-the-acpi-tables)). We provide neither BIOS call path unless a guest asks. | inferred |
 | HR-XP-13 | Bug check `0x80` NMI_HARDWARE_FAILURE carries no parameters. Microsoft says only that "a variety of hardware malfunctions" cause it. That an unclaimed NMI leads to it is not stated on the page and is our reading. | [Bug Check 0x80](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x80--nmi-hardware-failure) | HR-MEM-03 bug checks with it. HR-NMI-02 does not, as the shipped HAL does not. | verified for the code and parameters; the NMI link is inferred |
 | HR-XP-14 | Calling `KeRaiseIrql` with a level below the current one, or `KeLowerIrql` other than to restore, is a fatal error. | [Managing hardware priorities](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/managing-hardware-priorities) | HR-INT-11 and HR-INT-12 follow it. Whether XP's kernel writes the CPU registry values that HR-ARC-05 lists is unchecked. | verified for IRQL |
 | HR-XP-15 | Windows 2000 was the last release with the SGI-specific HAL, per Wikipedia, which links that to the end of SGI support. Wikipedia says XP is unsupported on the machine. The Usenet message says patching SGI's Windows 2000 HAL into XP "might" be possible, that the result would be an XP-lookalike on Windows 2000 files, and that an old XP beta still had Cobalt support. None is a Microsoft statement about XP's loader. | [Wikipedia, SGI Visual Workstation](https://en.wikipedia.org/wiki/SGI_Visual_Workstation) (secondary), Usenet message `2msncjFqmo81U1@uni-berlin.de` (2004) | We have no evidence about an ARC path in XP's loader, so the loader contract is ours (HR-ARC-01 to 04, [question](../../questions/visws-hal-requirements-open.md#what-loads-xp-and-what-it-hands-the-hal)). | unverified for XP's loader |

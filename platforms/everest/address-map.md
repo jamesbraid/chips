@@ -5,7 +5,7 @@ the structures the CPU PROM leaves in low memory. Sources: the shipped `sys/EVER
 source copies for `IP19.h`, `IP19addrs.h`, `IP25.h`, `IP25addrs.h`, `evconfig.h`, `evmp.h`, `gda.h`, `io4.h`, `mc3.h`), the CPU PROM
 and kernel source in the 6.5.7 tree (the IP19 and IP25 PROM source, the Everest kernel code), the shipped IO4 monitor payloads and the
 IP19 and IP25 kernel objects, and the published diagnostic manual 108-7045-030. Labels follow [AGENTS.md](../../AGENTS.md). Companion pages:
-[cpu-board.md](cpu-board.md), [memory.md](memory.md), [io4.md](io4.md), [prom-software.md](prom-software.md).
+[cpu-board.md](cpu-board.md), [memory.md](memory.md), [io4.md](io4.md), [../../software/firmware/io4/prom-software.md](../../software/firmware/io4/prom-software.md).
 
 ## Answers first
 

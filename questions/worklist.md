@@ -56,7 +56,7 @@ Rank is by what an emulator session is likely to need, then by whether the route
 | 35 | IOC4: the ATA error line mask and the request-record words around the list. | README.md:178 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 36 | IOC3 and IOC4: reset values and the per-record words. | README.md:179 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 37 | Router scan-chain tunnel (IP35). | README.md:191 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 38 | ~~IP35 PROM size probe: the bank-0 swap guard.~~ | README.md:249 | settled | platforms/ip35/ip35-prom-memory-bank-config.md item 3 (guard: bank byte 0 zero or bank 0 in the disabled list, then the first of banks 1 to 3 that is nonzero and not disabled) |
+| 38 | ~~IP35 PROM size probe: the bank-0 swap guard.~~ | README.md:249 | settled | software/firmware/ip35/ip35-prom-memory-bank-config.md item 3 (guard: bank byte 0 zero or bank 0 in the disabled list, then the first of banks 1 to 3 that is nonzero and not disabled) |
 | 39 | IP35 PROM: bits 62 and 61 of local-block scratch 1 (`0x9200000001608008`). | README.md:275 | narrowed | mask resolved; bits 62:61 have no PROM writer; next is a hardware read |
 | 40 | Onyx 3000 V-brick: which Crosstalk widget the V12 answers at, whether the Xbridge heads answer on an empty brick, and which type letter and board records its L1 reports. | README.md:288 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 41 | Onyx 3000 graphics console: which keyboard the I-brick PROM binds when both an IOC3 PS/2 path and a USB path could exist. | README.md:291 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
@@ -78,7 +78,7 @@ Rank is by what an emulator session is likely to need, then by whether the route
 | 57 | IP35 board-identification word: class 0xc, bits 11:4, and what a real processor module drives in bits 3:0. | README.md:226 | settled-unknown | PROM re-surveyed (56 loads, all mask bits 15:12); needs a document or a raw read |
 | 58 | IP35 flash configuration block: where a real Fuel's reference record comes from and the checksum rule at +0x34. | README.md:233 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 59 | IP35 network-interface port status: bit 0 and bit 2, and the whole word on a node with no router. | README.md:238 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 60 | ~~IP35 PROM refusal of 256 MB DIMM banks "on IP27 node boards": what selects it on an IP35 board.~~ | README.md:241 | settled | platforms/ip35/ip35-prom-memory-bank-config.md item 6 (the text is code 0x2f of the shared code table; no site found raises it, inferred; the public IP27 PROM used a 180 or 195 MHz clock test the IP35 image lacks) |
+| 60 | ~~IP35 PROM refusal of 256 MB DIMM banks "on IP27 node boards": what selects it on an IP35 board.~~ | README.md:241 | settled | software/firmware/ip35/ip35-prom-memory-bank-config.md item 6 (the text is code 0x2f of the shared code table; no site found raises it, inferred; the public IP27 PROM used a 180 or 195 MHz clock test the IP35 image lacks) |
 | 61 | IP35 PROM: pending bank 0 bits 12 to 17 and the progress doublewords at 0x100000c0. | README.md:254 | narrowed | the wait loop, its helpers and the 0xc0/0xff progress codes are read; the setter and the bits' meaning are open |
 | 62 | IP35 PROM: what a poll pass costs in time (uncached instruction fetch from the boot window, uncached register load) and the real-time counter's period on hardware. | README.md:260 | settled-unknown | PROM strings and routines re-checked; no calibration in any binary; needs hardware |
 | 63 | ~~Origin 3000 NASIDs: which PROM routine assigns the processors' virtual ids.~~ | README.md:402 | settled | platforms/ip35/nasid-numbering.md (virtual ids from the base I/O PROM) |
@@ -145,7 +145,7 @@ Same ranking rules; each file states its own open items.
 | [uv-open.md](uv-open.md) | UV hubs | check first: other pages now hold PROM readings for these |
 | [altix-io-sn2-cross-check.md](altix-io-sn2-cross-check.md) | Altix I/O cross-check | check first: other pages now hold PROM readings for these |
 | [ip35-io9-pci-wiring.md](ip35-io9-pci-wiring.md) | IP35 base I/O board: PCI devices and interrupt routing | binary reading (PROM or kernel) |
-| [ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md) | IP35 PROM: processor presence and waits | binary reading (PROM or kernel) |
+| [ip35-prom-mp-presence-poll.md](../software/firmware/ip35/ip35-prom-mp-presence-poll.md) | IP35 PROM: processor presence and waits | binary reading (PROM or kernel) |
 | [ip27-prom-pair-timing-and-peer-flags.md](ip27-prom-pair-timing-and-peer-flags.md) | IP27 PROM: pair timing, port-reset restart, peer exception flag | binary reading (PROM or kernel) |
 | [tezro-v12-placement.md](../platforms/ip35/tezro-v12-placement.md) | Tezro: where the V12 sits | see the file |
 | [v12-nic.md](v12-nic.md) | Odyssey V10/V12 board NIC | see the file |

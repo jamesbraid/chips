@@ -78,7 +78,7 @@ head held, provided the OR operand has nothing above bit 11. It has none for a d
 The device number is the routine's third argument; it indexes the eight-register Device array and the 4 KiB configuration windows, which is the basis for that range (inferred; the six callers' values were not traced). The kept bits include bit 13 (device swap) and bits 19 and 20 (the two DMA swap bits); the PROM writes none of them. The PROM's own diagnostic (`0x1fc4ca98`, `0x1fc4d0e4` to
 `0x1fc4d180`) compares Device(0) to Device(3) low words with `0x18001000` ORed with the device's offset code, which sets bits 28, 27 and 12 only: so the swap bits are expected
 clear at reset (inferred: the routine only reads, and a read after firmware set-up is not a reset value). No other store to a Device register exists in the CPU PROM
-(scan of every non-stack store with displacement `0x40` to `0x7c` and `0x200` to `0x23c`, each base traced; see [the PROM interrupt-register page](../../platforms/ip35/prom-bridge-interrupt-stores.md)).
+(scan of every non-stack store with displacement `0x40` to `0x7c` and `0x200` to `0x23c`, each base traced; see [the PROM interrupt-register page](../../software/firmware/ip35/prom-bridge-interrupt-stores.md)).
 IRIX does not ask for a swap for the IOC3's DMA either: `if_ef.o` allocates its descriptor-ring map with flags `0x61` (data, 64-bit, no byte-stream flag) and its
 ring addresses with `pciio_dmatrans_addr` flags `0x50` (command, 64-bit); neither carries the byte-stream flag `0x1000` or the word-values flag `0x2000` (`if_efattach`
 `0x528` to `0x534`, `ef_ioc3init` `0xee8` and `0xf14`). So at the IOC3's DMA the PROM leaves the swap bits at the head's reset state and IRIX requests none: the byte order of ring

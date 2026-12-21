@@ -103,7 +103,7 @@ addresses, or connect a named connector to one bus. GBE has separate
 software-driven monitor and flat-panel I2C buses. That does not place a camera,
 decoder, or codec on them. This page records only the published physical
 purposes. The [MACE audio page](../../devices/mace_audio/README.md) owns codec
-transactions and audio behavior, while the [GBE firmware page](prom-firmware-gbe.md) owns GBE's I2C interfaces. This page adds no
+transactions and audio behavior, while the [GBE firmware page](../../software/firmware/ip32/prom-firmware-gbe.md) owns GBE's I2C interfaces. This page adds no
 codec register or MACE register semantics.
 
 ## Digital Video Option boundaries
@@ -177,7 +177,7 @@ source-code and HDL appendices were not read.
 | M | SGI, *MACE I/O ASIC Specification*, chip revision 2.0. Cover dated May 31, 1996. Video pages dated July 15, 1996. | 11, 14–21, 149–150 |
 | P | Philips, *SAA7111*, preliminary data, 1996-10-30. | PDF/printed 6, 36–38, pin address select and I2C address tables. |
 | E | Philips, *SAA7185B*, preliminary data, 1996-07-03. | PDF/printed 5, 9, 13, 22, serial interface/address tables. |
-| G | [GBE firmware page](prom-firmware-gbe.md). It cites GBE ASIC spec rev. 1.1, July 18, 1996. | PDF pp. 3–4, 10, 36.  |
+| G | [GBE firmware page](../../software/firmware/ip32/prom-firmware-gbe.md). It cites GBE ASIC spec rev. 1.1, July 18, 1996. | PDF pp. 3–4, 10, 36.  |
 
 Public software cross-checks are limited to the exact files and search scope
 below:

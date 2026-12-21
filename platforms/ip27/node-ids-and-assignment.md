@@ -7,8 +7,8 @@ single-node Origin 200 NASID, populate site, populate gate, PCFG entry addresses
 This page says which structures carry a node number on an IP27 (Origin 200, Origin 2000, Onyx2) boot, who writes each one
 and when, how the PROM chooses the values (including a lone node and a back-to-back pair), and the byte layout of the
 KLCONFIG hub record that the kernel reads afterwards. The order of the writes to the Hub registers and what the other
-processors do meanwhile is in [prom-node-numbering.md](prom-node-numbering.md). The advertisement word, barrier,
-discovery deadlines and launch are in [cross-node-boot-checks.md](cross-node-boot-checks.md).
+processors do meanwhile is in [../../software/firmware/ip27/prom-node-numbering.md](../../software/firmware/ip27/prom-node-numbering.md). The advertisement word, barrier,
+discovery deadlines and launch are in [../../software/firmware/ip27/cross-node-boot-checks.md](../../software/firmware/ip27/cross-node-boot-checks.md).
 
 Sources and ratings. **Established** means read in the 6.156 image's code (addresses given, payload load addresses, low 32
 bits) or in the IRIX 6.5.7 IP27 PROM sources and cross-checked against the same code in the 6.156 image. The 6.5.7 sources
@@ -23,7 +23,7 @@ agrees with the computation here.
 |---|---|---|---|---|
 | Hub NI_STATUS_REV_ID (`0x600000`) node field | 9 bits, 16:8 (mask NSRI_NODEID) | PROM only: `net_node_set` (0x1fc4d37c), and a vector read-modify-write from the global master for a hub with no processors | PROM `get_nasid`, kernel `get_nasid`; the slave loop at 0x1fc04858 takes 8 bits (15:8) | **Established** that firmware writes it: the same routine takes the new number, rewrites the register twice and then writes the new value, each time keeping the other bits. The kernel only reads it. Reset value **inferred** 0 (see below) |
 | Hub NI_STATUS_REV_ID bit 17 | 1 = fine region size, 0 = coarse | PROM, cleared by `set_coarse_mode` when the numbering needs it | PROM, kernel | See [decode-mapped-uncached-and-region.md](../decode-mapped-uncached-and-region.md) |
-| Hub NI_SCRATCH_REG1 (`0x600108`) advertisement | 16 bits, 15:0, `ADVERT_NASID`; `0xffff` means none yet | PROM: the global master's distribution step, or a node for itself | PROM node waiting for its number | Before assignment the same 16 bits count objects found in discovery. Layout in [cross-node-boot-checks.md](cross-node-boot-checks.md) |
+| Hub NI_SCRATCH_REG1 (`0x600108`) advertisement | 16 bits, 15:0, `ADVERT_NASID`; `0xffff` means none yet | PROM: the global master's distribution step, or a node for itself | PROM node waiting for its number | Before assignment the same 16 bits count objects found in discovery. Layout in [../../software/firmware/ip27/cross-node-boot-checks.md](../../software/firmware/ip27/cross-node-boot-checks.md) |
 | PROM configuration table (`pcfg_t`) hub entry | signed 16 bits at entry offset 2 | PROM discovery (default `0xffff`), `nasid_assign` (global master only), then copied to the other masters | PROM routing, partitioning, KLCONFIG build | Memory-resident table at physical `0x1b00000` of the node whose number is used to form the address |
 | KLCONFIG common header (`klinfo_t`) | signed 16 bits at byte 34 of every component | PROM KLCONFIG build | kernel, tools | `-1` (`0xffff`) is the invalid value |
 | KLCONFIG hub component, port record | signed 16 bits at byte `0x3c` | PROM, `setup_hub_port` | kernel | Node number of the board across the link, not this node's own number |
@@ -56,7 +56,7 @@ node 0, which is what the kernel hand-off sees on a one-node machine.
 3. **Router in the path.** Numbers follow from the router's meta-id arithmetic; not read here.
 
 The global master gets node 0, which is not necessarily the node in the lowest slot: the master is the election winner
-(priority order in [cross-node-boot-checks.md](cross-node-boot-checks.md)).
+(priority order in [../../software/firmware/ip27/cross-node-boot-checks.md](../../software/firmware/ip27/cross-node-boot-checks.md)).
 
 After the assignment the master adds the `NASIDOffset` environment value to every number and sets coarse mode if any number
 exceeds 63 (source only for the threshold). A node that does not hold the master role learns its number from the
@@ -71,7 +71,7 @@ another partition. The kernel has no writer. Nothing held says whether the silic
 unsafe because outstanding processor-interface and memory transactions lose their acknowledgements, while network-interface
 (NI), uncached-alias, boot-time and I/O-alias transactions are safe, which is why the PROM runs the write from the
 uncached alias with the other processors held in a delay. **Reset value: unknown.** The PROM's network
-initialisation writes the field to 0 on every pass ([prom-soft-reset-and-node-number.md](prom-soft-reset-and-node-number.md)), and
+initialisation writes the field to 0 on every pass ([../../software/firmware/ip27/prom-soft-reset-and-node-number.md](../../software/firmware/ip27/prom-soft-reset-and-node-number.md)), and
 a source comment says the field "may be non-zero on reset", so the PROM never relies on the power-on value; by the time it
 addresses its own table the field is 0. No read of the field before that write is held. A read-only access on a node board
 straight after reset would settle it (needs the owner's agreement first).
@@ -81,7 +81,7 @@ straight after reset would settle it (needs the owner's agreement first).
 Everything that changes the numbers comes before the slave loop, so by the time a node's second processor waits for launch,
 its NI_STATUS_REV_ID node field holds its assigned number: 0 on the global master, 1 on the peer of a back-to-back pair
 (**established** from the order of the main routine; see the table of steps in
-[prom-node-numbering.md](prom-node-numbering.md)). A node that never got that far, for example one still in the
+[../../software/firmware/ip27/prom-node-numbering.md](../../software/firmware/ip27/prom-node-numbering.md)). A node that never got that far, for example one still in the
 pre-assignment barrier, still reads 0 and would look for its launch block in node 0's memory image, the same address it
 used for the PROM table.
 
@@ -93,7 +93,7 @@ fields; no PROM path produces it on a one-node machine (the only constants are 0
 - **What does the node-id assignment read?** Only the tables the PROM has already filled: the hub entries of its own configuration table (default `0xffff`,
   or a number an earlier step stored), whether discovery found one hub or two, and (with a router) the router meta-id arithmetic. It reads no widget id, no
   crosstalk or Bridge register and does not use the NUMAlink status beyond what discovery already recorded by probing neighbours. The neighbour probe is the
-  discovery's vector reads of the peer's scratch registers ([cross-node-boot-checks.md](cross-node-boot-checks.md)). Established (see "What number a node gets").
+  discovery's vector reads of the peer's scratch registers ([../../software/firmware/ip27/cross-node-boot-checks.md](../../software/firmware/ip27/cross-node-boot-checks.md)). Established (see "What number a node gets").
 - **What do the words at gp-26536 and gp+8504 hold?** They are not PROM 6.156 globals: no PROM routine in the unpacked 6.156 image uses either offset. Both
   belong to the kernel's own global-pointer area, where the node-id routine derives the number as bits 16:8 of `NI_STATUS_REV_ID` read through the Hub alias; these
   words are indirections used to reach code or the Hub, not a stored node number. A value of `0xc0` in the node field has no source in the PROM (above), so a

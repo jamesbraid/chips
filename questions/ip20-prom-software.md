@@ -1,7 +1,7 @@
 # Indigo R4000 PROM software: what the first reading left open
 
 Question. What does the Indigo R4000 (IP20) PROM 4.0.5D Rev A do in the places the first reading could not settle? The settled parts are on
-[the IP20 PROM software page](../platforms/ip20/prom-software.md).
+[the IP20 PROM software page](../software/firmware/ip20/prom-software.md).
 
 Status: **unknown** for everything below.
 

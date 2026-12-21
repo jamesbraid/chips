@@ -14,7 +14,7 @@ What the [IP12 platform page](../platforms/ip12/README.md) and [PIC1 page](../de
 | `stand/ide` for the Indigo, `hw_field.ide` (package list: `ide.CPUBOARD=IP12+GFXBOARD=LIGHT+GFXBOARD=EXPRESS`) | stripped ECOFF diagnostics, 636048 bytes | `5979f1532c4e0de0208115ff47197f9023901c8a663e713ed4a3c2859323ff4c` |
 | `stand/ide` for the Personal IRIS, `mg_field.ide` (`GFXBOARD=ECLIPSE+SERVER`) | stripped ECOFF diagnostics, 485744 bytes | `f75b7ca587a7c628d370b8e885f6b3f9f8dbece0c6705a15649828158bd36843` |
 
-PROM images are in [prom-images.md](prom-images.md). A byte-swapped `.u56` dump is converted by swapping each pair of bytes (`b[0::2], b[1::2] = b[1::2], b[0::2]`); the swapped `070-8088-xxx.u56` equals the `.bin` of the same part byte for byte.
+PROM images are in [../software/firmware/prom-images.md](../software/firmware/prom-images.md). A byte-swapped `.u56` dump is converted by swapping each pair of bytes (`b[0::2], b[1::2] = b[1::2], b[0::2]`); the swapped `070-8088-xxx.u56` equals the `.bin` of the same part byte for byte.
 
 How the IRIX 5.3 files were taken from the disc. The `eoe1.sw` archive is a 13-byte header (`im001V530P00` and a zero byte) followed by one record per file with data: a 16-bit big-endian path length, the
 path, then `cmpsize` bytes (the file's own size when the `.idb` gives `cmpsize(0)`), compress-format when `cmpsize` differs from `size`. Directories and symbolic links have no record. The ECOFF objects were read with a symbol-table

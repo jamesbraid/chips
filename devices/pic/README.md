@@ -798,7 +798,7 @@ reads of `+0x20`, `+0x48`, `+0x80`.
 ## SAL runtime PIC attach and PCI scan (`pic_attach2`, `0xffb6d9c0`)
 
 Run by the first `SN_SAL_IOIF_GET_HUBDEV_INFO` (`0x55`) or `IOIF_INIT` (`0x5f`) call, not by the boot path to "Loading EFI"
-([SAL runtime page](../../software/sal/sn2-runtime.md#io-interface-calls-0x51-to-0x5f-0x60-0x64)): `0xffb2d450` builds the bus list
+([SAL runtime page](../../software/firmware/snprom/sal/sn2-runtime.md#io-interface-calls-0x51-to-0x5f-0x60-0x64)): `0xffb2d450` builds the bus list
 (`0xffb2aff0`), then `pic_attach` (`0xffb6d740`, "pic_attach: bridge0=0x%lx, bridge1=0x%lx") calls `pic_attach2` for bus 0 (window `W`)
 and bus 1 (`W + 0x80_0000`), and `0xffb2be00` scans and sets up devices. Same Itanium conventions and accessors as
 [the previous section](#prom-set-up-of-a-pic-in-main_three-0xffab0c00); the code is a port of the IRIX sequence above, with the
@@ -1213,7 +1213,7 @@ ends in a master timeout, and both the PROM and the kernel accept a fault as "ab
 state exists. Unknown: whether an empty slot returns all ones instead of faulting. It would be settled by the PIC
 specification's master-timeout section (not held), or, as a last resort, a configuration read of an empty slot on a real
 Origin 350 or Tezro followed by reads of the same head's `+0x104` and `+0x174` (needs the owner's approval). The code reading is in
-[the boot-probe question](../../platforms/ip35/ip35-boot-probe-registers.md#5-failed-configuration-reads-at-a-pic).
+[the boot-probe question](../../software/firmware/ip35/ip35-boot-probe-registers.md#5-failed-configuration-reads-at-a-pic).
 
 ### What the PROM needs from the model
 

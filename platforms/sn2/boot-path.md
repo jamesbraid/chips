@@ -125,7 +125,7 @@ procedure entry the SAL tells it about. The SN-specific calls are ids `0x0200000
 
 **Evidence.**
 - *Kernel side of every SN SAL call*, with arguments, results, which calls are fatal, and the first-use order:
-  [software/sal](../../software/sal/README.md). Established (Linux v5.3 `sn_sal.h` and all callers), checked twice.
+  [software/sal](../../software/firmware/snprom/sal/README.md). Established (Linux v5.3 `sn_sal.h` and all callers), checked twice.
 - *PROM side*: which ids each of four PROM images answers, in which mode, and the handlers read in full
   (`SN_SAL_GET_SN_INFO`, `SN_SAL_GET_SAPIC_INFO`): [snprom README](../../software/firmware/snprom/README.md#sal-dispatch).
   Established for the tables, checked. Most handlers are named, not read.
@@ -225,12 +225,12 @@ what the kernel does; every PROM-side effect is unknown unless a page above says
 | `fs_initcall` `sn_io_late_init` | `io_common.c` 555: nearest node for each PCI bridge, then `sn_ioif_inited = 1` | |
 
 **6a. Machine vector, `sn_setup`, SAL calls.** README of this directory (SHub generation, `is_shub1()` at `setup.c` 195 to 225
-and 681 to 695), [software/sal](../../software/sal/README.md#calls-needed-to-boot). Established, checked. Gap: the DSDT OEM revision threshold (0x20101) that selects the ACPI path
+and 681 to 695), [software/sal](../../software/firmware/snprom/sal/README.md#calls-needed-to-boot). Established, checked. Gap: the DSDT OEM revision threshold (0x20101) that selects the ACPI path
 is quoted by the SAL page and was not re-verified there; the 350 PROM's DSDT is unknown.
 
 **6b. klconfig and discovery.** `io_init.c`, `io_acpi_init.c`, `klconfig.h` (246 lines at v5.3: `kl_config_hdr`, `lboard_s`, `klinfo_s`, `KLTYPE_SNIA`
 and `KLTYPE_TIO`, brick types). The kernel walks the board list in `build_cnode_tables` only to find nodes that need a compact
-node number. SAL and structure facts: [software/sal](../../software/sal/README.md#structures-the-prom-fills), checked. The layout of the klconfig graph, what the PROM
+node number. SAL and structure facts: [software/sal](../../software/firmware/snprom/sal/README.md#structures-the-prom-fills), checked. The layout of the klconfig graph, what the PROM
 writes on a one-node 350 and which three fields Linux reads are on [klconfig](klconfig.md): layouts established from v5.3 and v2.6.12
 and cross-checked against the PROM's stores; the PROM builder read; the I/O board type for a 350 and the heap address of the
 area unknown. The ProPack 2.6.5 kernel has no DWARF, so only its scan loads (offsets 20, 5, 48) confirm the layout.
@@ -290,7 +290,7 @@ user-mapped RTC counter at v4.9.
 | 2b Memory init and test, SPD, NASID, no-link route | memory init not yet checked; SPD, NASID, no-link checked | independent check of memory-init; route-table initialisation (item 1 of the stage 2 gaps) | row 7 |
 | 2c Interrupt delivery in the PROM | in progress | trace `SN_SAL_IOIF_INTERRUPT` handler and PIC interrupt set-up | row 7 |
 | 2d I/O: II, PIC, IOC4 | not yet checked (static); IOC4 PROM reads not started | `0xffab1cc0` II set-up (in `main`), `main_three` run, then the IOC4 probe in the SAL I/O handlers | row 7 |
-| 3 SAL and PAL runtime interfaces | kernel side checked; PROM handlers for the boot-time calls read ([sn2-runtime](../../software/sal/sn2-runtime.md), not yet checked); PAL procedures in progress | independent check of the SAL runtime page; read the provider methods behind `IOIF_INTERRUPT` and the console device backends | rows 7 and 8 (SHub 2, SAL not read); row 9 for the shipped caller set |
+| 3 SAL and PAL runtime interfaces | kernel side checked; PROM handlers for the boot-time calls read ([sn2-runtime](../../software/firmware/snprom/sal/sn2-runtime.md), not yet checked); PAL procedures in progress | independent check of the SAL runtime page; read the provider methods behind `IOIF_INTERRUPT` and the console device backends | rows 7 and 8 (SHub 2, SAL not read); row 9 for the shipped caller set |
 | 4 EFI | read, not yet checked ([efi.md](../../software/firmware/snprom/efi.md): container, hand-off record, tables, console calls, boot manager, variable store) | PROM-side builders of the SAL and ACPI tables, SAL handlers for the variable store and timer callbacks, the PCI root bridge calls | row 7 (EFI component inside it); see inventory |
 | 5 ELILO | read: two builds and the 3.16 source ([elilo-ia64](../../software/boot/elilo-ia64.md)) | the shipped release, `elilo.conf` and boot partition layout | not held: see inventory |
 | 6a-b Linux platform setup, SAL calls, klconfig | 6a checked; 6b [not yet checked](klconfig.md); held 2.6.5 kernel read ([sn2-early-boot](../../software/linux/sn2-early-boot.md), not yet checked) | independent check of klconfig; read `0xffa7e3b0` for the 350's I/O board type | row 9 (symbols, no DWARF); row 7 |

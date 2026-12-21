@@ -1,7 +1,7 @@
 # O2 PROM first stage and `post1`: what the two pages leave open
 
 Question. What do the parts of the O2 PROM's first-stage loader and `post1` that the code alone cannot settle do on hardware? The
-settled parts are on [the first-stage page](../platforms/ip32/prom-sloader.md) and [the post1 page](../platforms/ip32/prom-post1.md).
+settled parts are on [the first-stage page](../software/firmware/ip32/prom-sloader.md) and [the post1 page](../software/firmware/ip32/prom-post1.md).
 
 Status: **unknown** for everything below. Where a route is software it names the object to read; hardware reads need the
 repository owner's agreement and a plan that names each register's side effects.

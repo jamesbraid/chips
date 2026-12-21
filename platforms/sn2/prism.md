@@ -447,7 +447,7 @@ Unknown:
   the SAL revision is at least `0x0406` ("SGI prom rev 4.06 or greater required for tioca support",
   `v5.3:arch/ia64/sn/pci/tioca_provider.c`). Established as the code. The 2.6.5-7.244 and 2.6.16.60-0.21 trees (read
   2026-11-21, below) gate only on that revision and have no SHub test, so the "SHub 1 only" and "skipped for SHub 2" wording
-  from v5.3 is **unconfirmed** here. The SAL calls the kernel makes are on [the SAL page](../../software/sal/README.md).
+  from v5.3 is **unconfirmed** here. The SAL calls the kernel makes are on [the SAL page](../../software/firmware/snprom/sal/README.md).
 - **Public boot logs.** Two serial-console boot logs in a 2019 public forum post (forums.irixnet.org, thread 849, post 12) are
   the only Prism kernel logs held. The poster calls the machine a deskside or rack Prism with two CPUs and one node. Both print
   `booting generic kernel on platform sn2`, `SAL 3.2: SGI SN2 version 4.65` and six ACPI tables with SGI SN2 OEM IDs

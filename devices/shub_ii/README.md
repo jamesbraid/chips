@@ -418,7 +418,7 @@ Read in Ghidra (IA-64 module, `--sn2-prom --no-analysis`) on `shub1snprom.bin` o
 "2.4" is `include/asm-ia64/sn/sn2/shubio.h` in Linux/MIPS tree at 8ef7d46c (offsets all match; it carries no INIT values for
 the II, so every reset value stays **unknown**); "PROM" is the register-name table of the SHub 1 error decoder
 (16-byte records `{name offset:32, field-list word:32, register offset:64}` at `0xffc075c0` to `0xffc08040`, name pool base
-`0xffc08068`; pairing re-derived from `II_IGFX0`. The field-list word splits into a 16-bit index and a 16-bit count into the field table on the SHub 2 image, [decoded there](../../platforms/sn2/prom-scratch.md); the same split on this image is inferred, not re-decoded).
+`0xffc08068`; pairing re-derived from `II_IGFX0`. The field-list word splits into a 16-bit index and a 16-bit count into the field table on the SHub 2 image, [decoded there](../../software/firmware/snprom/prom-scratch.md); the same split on this image is inferred, not re-decoded).
 
 The stop at ip `0xffa0e5b0`, b0 `0xffab22d0`, is the `ld8` of `0x8_01c1_0018` called at `0xffab22cc`: IBCT0
 (2.4 `IIO_IBCT0`, PROM `II_IBCT0`; fields `POISON`, `NOTIFY`, `ZEROFILL`, which are 2.4 bits 8, 4 and 0).

@@ -5,10 +5,10 @@ big-endian build (for IRIX) and a little-endian build (for Windows NT) and run t
 selector could use. This page adds only what the neighbouring pages do not say. It links them for the evidence:
 [reset-byte-order](reset-byte-order.md) (EEROM layout, `WR_ST`, the MC `LITTLE` bit, MC views, memory mapping and the stock flip's latent
 EEROM defect, sections 1 to 7), [HPC3 byte order](../../devices/hpc3/byte-order.md), [byte order in shipped firmware](../../software/firmware/byte-order.md)
-and the [PROM environment](prom-environment.md).
+and the [PROM environment](../../software/firmware/ip22/prom-environment.md).
 
 Sources, in addition to those pages: the public IRIX 6.5.7 tree: the IP22 PROM source (start-up code, serial-EEROM routines, build rules, main code) and
-the PROM's standalone library source (byte-order command); the IP22 5.3 Rev E and IP24 5.3 Rev B10 images (listed in [prom-images.md](../../references/prom-images.md));
+the PROM's standalone library source (byte-order command); the IP22 5.3 Rev E and IP24 5.3 Rev B10 images (listed in [prom-images.md](../../software/firmware/prom-images.md));
 *HPC3 Chip Specification* 1.4 section 2.6.3.1; *MC Chip Specification* 1.15 sections 1.3, 2.9, 5.1 and 5.6; *MUX Chip Specification* (describing MUX revision 1.2). Nothing was run
 and no hardware was read.
 
@@ -113,8 +113,8 @@ PROM that gives each build its own view. The little-endian build running on a bi
 | Store | Holds | Power-off | `SIN`, watchdog | `WR_ST` | `WRST`, CPU warm | Cleared by | Rating |
 |---|---|---|---|---|---|---|---|
 | MC EEROM, word 0 bits 15 and 10 | the CPU's byte order and the MC's | kept | kept, and re-read | kept; re-read by the CPU's restart | kept; not re-read | nothing in held software except the flip and `endian` command rewriting it; the stock PROM rewrites little-endian back to big-endian | source of the mode *established*; persistence *inferred*; "kept" across every reset kind follows from it being a separate part, *inferred* |
-| Indigo2 PROM environment (93CS56 on the HPC3) | `OSLoader`, `OSLoadFilename`, `SystemPartition`, `AutoLoad` and the rest | kept | kept | kept | kept | a bad checksum or a bad revision byte (the PROM reinitialises to defaults); an interrupted `setenv` leaves a stale checksum; `resetenv` not decoded | layout *established* ([PROM environment](prom-environment.md)); clearing rules *established* and *inferred* as stated there |
-| Indy PROM environment (battery RAM behind the DS1386 path) | the same records | kept while the battery lasts | kept | kept | kept | the same checksum rule; battery failure | record table *established*, write path decoded in the IP24 image (one 32-bit store per byte, [prom-environment.md](prom-environment.md)); battery *inferred* |
+| Indigo2 PROM environment (93CS56 on the HPC3) | `OSLoader`, `OSLoadFilename`, `SystemPartition`, `AutoLoad` and the rest | kept | kept | kept | kept | a bad checksum or a bad revision byte (the PROM reinitialises to defaults); an interrupted `setenv` leaves a stale checksum; `resetenv` not decoded | layout *established* ([PROM environment](../../software/firmware/ip22/prom-environment.md)); clearing rules *established* and *inferred* as stated there |
+| Indy PROM environment (battery RAM behind the DS1386 path) | the same records | kept while the battery lasts | kept | kept | kept | the same checksum rule; battery failure | record table *established*, write path decoded in the IP24 image (one 32-bit store per byte, [../../software/firmware/ip22/prom-environment.md](../../software/firmware/ip22/prom-environment.md)); battery *inferred* |
 | Main memory | anything a loaded program left | lost | lost | refresh continues by the specification, so contents are plausibly kept; the stock flip clears `RFE` (section 1) | kept | the PROM re-sizes every bank on each start and may overwrite it | refresh *established*; contents kept *inferred*; whether the PROM clears RAM *unknown* |
 | MC and HPC3 registers | CPUCTRL0 and the rest | reset | reset | "most of MC" kept | kept | by the PROM's own set-up | *unknown* which registers `WR_ST` keeps |
 

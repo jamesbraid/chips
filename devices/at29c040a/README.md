@@ -2,7 +2,7 @@
 
 Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256 `7ab4ab1a1f0ab72b9b868464a53df8dea64dbeadda2d56a676d6beef7e7c92a7`, the digikey-hosted copy, now held in the Library under the same hash). Every page citation below was checked. Also called the O2 system PROM flash, the boot flash, the 29C040A or "flash PROM" (512 KiB, 4 Mbit, socketed at U203 on the photographed boards). The part has no register file, but its command cycles, identity bytes, polling bits and
 timing are mapped in `devices/at29c040a/registers.toml` (reference `devices/at29c040a/registers.md`, QEMU header `generated/qemu/at29c040a.h`). Two published O2 board photographs show it at U203 (inferred; see
-[o2-prom-rom.md](../../platforms/ip32/prom-rom.md)). The base board note in [baseio.md](../baseio/README.md) records an AMD AM29LV800B
+[o2-prom-rom.md](../../software/firmware/ip32/prom-rom.md)). The base board note in [baseio.md](../baseio/README.md) records an AMD AM29LV800B
 on a different board instead.
 
 Source: Atmel, *AT29C040A: 4-megabit (512K x 8), 5-volt only, 256-byte sector Flash Memory*, revision
@@ -131,7 +131,7 @@ The IRIX `flash` and `flashinst` tools on the same media are the Everest and Ori
 
 ## How the O2 PROM and the stand-alone diagnostic program it (software expectation)
 
-Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image was not compared with it, so each fact is a software expectation. The same writer is the one behind the PROM's environment rewrite ([prom-environment.md](../../platforms/ip32/prom-environment.md)).
+Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image was not compared with it, so each fact is a software expectation. The same writer is the one behind the PROM's environment rewrite ([prom-environment.md](../../software/firmware/ip32/prom-environment.md)).
 
 - **PROM writer.** It sets and clears the flash write enable (bit 0 of the same MACE ISA control word the kernel uses) around the whole segment rewrite. It stores each 32-bit word as four byte writes, most significant byte first, in ascending addresses through the whole 256-byte sector. After the 256th byte it spins a fixed count of 2048 loop iterations (a software delay, not a calibrated time), re-reads the byte it just wrote and compares the whole byte. It repeats the wait and compare until they match, with no timeout, so a part that never completes hangs the PROM. It never writes the `0xaa`, `0x55`, `0xa0` prefix, which agrees with the kernel routine above.
 - **Partial sectors.** The segment-rewrite routine copies the whole header out of the flash and writes it back; a comment in the source gives the reason as avoiding the problem of crossing a flash sector. That fits the part's rule that a sector is reprogrammed as a whole (p. 2).
@@ -165,7 +165,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 ## Bring-up sequence
 
 - **Reading.** None needed. The part answers reads as an EPROM does (p. 2) once `CE` and `OE` are low, so the reset vector fetch
-  works with no setup. The O2's ROM window decode is on [prom-rom.md](../../platforms/ip32/prom-rom.md).
+  works with no setup. The O2's ROM window decode is on [prom-rom.md](../../software/firmware/ip32/prom-rom.md).
 - **Writing on the O2.** The order the kernel and PROM both use (software expectation): raise the interrupt level (kernel only), set the MACE
   write enable, write the 256 bytes of one sector in ascending order with byte stores, clear the write enable, wait, and re-read the
   last byte until it equals what was written. See the two sections above for the waits.
@@ -208,7 +208,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 
 - The datasheet revision held, `0333I-FLASH-05/02`, is the only one. Four speed grades (90, 120, 150, 200 ns), commercial and
   industrial ranges and three packages (PLCC, PDIP, TSOP) differ in access time, standby current and package only (pp. 6 and 13).
-  The photographed O2 parts are the 120 ns and 150 ns TSOP grades: the markings on two published board photographs read `12TC` and `15TC`, and the ordering table (p. 13) gives those suffixes as the 120 ns and 150 ns TSOP parts (inferred from the photograph readings, see [prom-rom.md](../../platforms/ip32/prom-rom.md)). The datasheet gives one identity pair for all grades (p. 5).
+  The photographed O2 parts are the 120 ns and 150 ns TSOP grades: the markings on two published board photographs read `12TC` and `15TC`, and the ordering table (p. 13) gives those suffixes as the 120 ns and 150 ns TSOP parts (inferred from the photograph readings, see [prom-rom.md](../../software/firmware/ip32/prom-rom.md)). The datasheet gives one identity pair for all grades (p. 5).
 - The "not recommended for new designs" footnote on pp. 5, 6 and 13 marks the 200 ns grade only (`AT29C040A-20`, shaded in the
   operating-range table, the AC read table and the ordering table; read from the page images). The 90, 120 and 150 ns grades,
   including the photographed `-12TC` and `-15TC` parts, are not marked. (established)
@@ -225,7 +225,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 
 ## Board wiring
 
-- **Fitting.** Two published photographs show a socketed part at U203 (see [prom-rom.md](../../platforms/ip32/prom-rom.md)); the MACE specification's feature list names an Atmel 512K by 8
+- **Fitting.** Two published photographs show a socketed part at U203 (see [prom-rom.md](../../software/firmware/ip32/prom-rom.md)); the MACE specification's feature list names an Atmel 512K by 8
   flash on MACE's ISA side (inferred to be this part; it gives no part number).
 - **Data and address path.** The CPU's 4 MB ROM window at physical `0x1fc00000` reaches the part through MACE's ISA interface. A
   512 KiB part is repeated eight times through the window (MACE section 5.5, p. 133, established; the count is arithmetic).
@@ -257,7 +257,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | Not applicable: the part has no interrupt or ready pin (pin list, Atmel AT29C040A datasheet 0333I-FLASH-05/02, p. 1, Library `library/cache/asic/at29c040a-datasheet.pdf`: no ready or interrupt pin among the pins); the end of a program cycle is found by polling |
 | DMA and descriptor formats | Not applicable: a byte-wide memory part with no bus master; any DMA to the ROM window is MACE's |
-| byte order | Not applicable: the part is 512K by 8 and moves one byte per cycle (p. 1); MACE splits the CPU's wider reads into byte cycles and accepts only single-byte writes (MACE p. 133; [prom-rom.md](../../platforms/ip32/prom-rom.md#flash-access-established-mace-p-133)). What it does with a wider write is unknown ([Board wiring](#board-wiring)) |
+| byte order | Not applicable: the part is 512K by 8 and moves one byte per cycle (p. 1); MACE splits the CPU's wider reads into byte cycles and accepts only single-byte writes (MACE p. 133; [prom-rom.md](../../software/firmware/ip32/prom-rom.md#flash-access-established-mace-p-133)). What it does with a wider write is unknown ([Board wiring](#board-wiring)) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
 | revision differences | [Revision differences](#revision-differences) |

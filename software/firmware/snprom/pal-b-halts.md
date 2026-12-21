@@ -6,7 +6,7 @@ the IA-64 Ghidra module (every bundle of the 6 MiB image dumped, branches and co
 image addresses. For this PAL they are also the run addresses: `cr.iva` is set at `0xffed88b0` to `0x80000000ffe78000`, the image
 address of PAL_B 5.73, so nothing is relocated at run time. The `movl` constants inside the PAL (for example `0x80000000fff68170`
 at `0xffee0186`) are link-time addresses, `0x88000` above the image address, and the code subtracts the difference (`sub r6=r2,r3`
-at `0xffee0190`). The stop is not a read of msr[1640]: the Dell pattern in [../pal/cross-vendor.md](../pal/cross-vendor.md) (a
+at `0xffee0190`). The stop is not a read of msr[1640]: the Dell pattern in [pal/cross-vendor.md](pal/cross-vendor.md) (a
 msr[1640] bit 4 test that branches to its own bundle) is a different site; the shape is the same, a deliberate stop with no re-read.
 
 Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing here says what hardware does unless a manual says it.

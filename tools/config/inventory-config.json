@@ -5,6 +5,11 @@
   "prose": [
    "devices/*/*.md",
    "platforms/*/*.md",
+   "software/firmware/io4/*.md",
+   "software/firmware/ip*/*.md",
+   "software/firmware/sn1-ia64/*.md",
+   "software/firmware/snprom/prom-scratch.md",
+   "software/firmware/prom-images.md",
    "software/kernel/*.md",
    "software/kernel/*/*.md",
    "devices/*/readings/*.md",
