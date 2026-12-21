@@ -38,6 +38,46 @@ marks the rest as indexed.
 
 One 32-bit read at the Crossbow widget-0 identification address (physical `0x10000004`, uncached, PROM monitor, 2026-09-28) on the owner's Octane2 returned `0x50000001`: revision code 5 in bits 31:28, with the Crossbow reported by `hinv` as revision 1.4. **established** for that board at PROM time; it does not define every Crossbow revision label. Another published Octane (250 MHz, board `030-0887-005`) reports Crossbow 1.2, and the OpenBSD Octane capture reports numeric revisions 4 (Crossbow), 4 (HEART) and 3 (Bridge). The mapping from the numeric revision to the dotted label is therefore taken only where a read and a label pair on one machine.
 
+The same board and session read the rest of widget 0 and all eight link sets. Each value is one 32-bit read at slot + 4 from the PROM
+monitor after the firmware had initialised the machine (physical `0x10000000` plus the slot), so none is a power-on value.
+The values are copied from the measurement tables of the QEMU manual page for this chip; the raw console dumps are not held in this
+repository (rating: established for that board after firmware, second-hand).
+
+| Slot | Value | Reading |
+|---|---|---|
+| `0x08` status | `0x200` | bits 9:6 hold 8, the port the read came from (HEART's); no error bit. Bits 9:6 are reserved in the Crossbow specification, so this is the XBridge field of [family.md](family.md#4-register-map) on a code-5 chip, inferred: one read cannot tell a constant 8 from the requester's port |
+| `0x10`, `0x18`, `0x40` | 0, 0, 0 | nothing logged |
+| `0x20` control | `0x24` | bits 5 and 2 enabled, as `xbow_attach` writes it |
+| `0x28` packet time-out | `0xfffff` | the specification default |
+| `0x30`, `0x38` interrupt destination | `0x3a080000`, `0x80` | vector 58, target widget 8, address `0x80`: HEART's interrupt packet register and the vector HEART gives widget 0's errors ([HEART page](../heart/README.md#interrupt-vectors-established-names-from-the-monitor-table-at-0x48858)) |
+| `0x48` LLP control | `0x03ff1810` | the specification default |
+| `0x58` arbitration reload | 2 | the specification default |
+| `0x60`, `0x68` performance counters | `0x800000`, `0x800000` | bit 23 set, select and count zero. Bit 23 is reserved in the specification; whether it is set at reset or by the PROM is unknown |
+| `0x70` NIC | 2 | the specification default (data-valid set), so the register is present on this chip |
+| `0x78` fence | `0xf7` | see [family.md](family.md#4-register-map) |
+
+Link sets (link status `+0x10`, auxiliary status `+0x38`, link control `+0x08`), and what the board holds at each port from its IRIX hardware
+graph and the identification reads:
+
+| Link | Fitted | Status | Auxiliary | Control |
+|---|---|---|---|---|
+| 8 | HEART | `0x80000000` | `0x20` | `0x001301e2` |
+| 9 | none | `0x20` | `0x50` | `0x80080000` |
+| 10 | none | `0xb0` | `0xd9000050` | `0x80080000` |
+| 11 | graphics (V12) | `0x80000000` | `0x20` | `0x001301e2` |
+| 12 | none | `0xb0` | `0x22000050` | `0x80080000` |
+| 13 | none | `0xb0` | `0x31000050` | `0x80080000` |
+| 14 | none | `0xb0` | `0x6c000050` | `0x80080000` |
+| 15 | Bridge | `0x80000000` | `0x30` | `0x000f01e2` |
+
+Decoded with the field tables below: fitted links are alive with no error, widget present (auxiliary bit 5) and a 16-bit link (bit 4 clear)
+except the Bridge's, which is 8-bit (bit 4 set) though no control word forces it. Empty ports show failure mode (bit 6), maximum
+transmitter retry (status bit 5) and width bit 4 set; ports 10 and 12 to 14 also show receiver errors (status bit 4), receive counter
+overflow (bit 7) and nonzero receive counts in auxiliary 31:24, and port 9 shows none. The fitted links read widget credit 4, 4 and 3
+and the empty ones the default 2. The fitted links' control words have interrupt enables 17, 16, 8, 7, 6, 5 and 1 set, which is not what
+the IRIX kernel's attach routine writes (it sets 17, 16, 5, 3, 1 and 0 and clears 8, 7, 6 and 4). Whether the PROM set these words and no kernel had
+attached yet, or the chip ignores the kernel's write, is unknown; a read of link control before and after a kernel attach would settle it. Empty-port receiver errors on four of five ports are unexplained.
+
 ## Register inventory
 
 The census reaches 33 register rows (one per slot and per whether the access is indexed: offsets 0x0 to 0x58, and
@@ -75,7 +115,7 @@ fields: **E** established (the routine that uses it read in full, or an arithmet
 | `0x58` | arbitration reload | 4 | r | `idbg_xbowregs` only | printed | inferred |
 | `0x60` | performance counter A | 4 | rw | `xbow_update_perf_counters`, `xbow_enable_perf_counter`, through a pointer to slot + 4 that `xbow_attach` stores | bits 19:0 count (mask 0xfffff), bits 22:20 link select | established |
 | `0x68` | performance counter B | 4 | rw | same, second pointer | same | established |
-| `0x70` | NIC | - | none | no scanned routine | none; see the reset section | unknown (test: a PROM-monitor read of it on an Octane, listed in `devices/xbow/family.md`) |
+| `0x70` | NIC | - | none | no scanned routine | none; see the reset section | established for the register's presence and value 2 after firmware on one Octane2 ([measured](#measured-on-an-octane2)); role unknown, and the specification says its controller does not work |
 | `0x100` + `0x40` per link (`0x100` link 8 up to `0x2c0` link 15) | link input buffer flush | - | r | no held routine reaches it | a read marks every entry in that link's input buffer and its response is held until those packets have been delivered to their targets; the value read is 0 when the flush finished, 1 when another link's flush is already in progress and this one was refused (retry later); only one flush runs at a time | established (Crossbow ASIC specification rev 12.0, sections 3.1.2 and 3.3.1, printed pp. 70, 71 and 77, and the register map, p. 74); no shipped software is seen using it; how long the read is held is not stated (unknown, settled by timing a flush read on a loaded crossbar) |
 | `0x108` | link control | 4 | rw | `xbow_attach`, `xbow_errintr_handler`, `xbow_enable_perf_counter`, `xbow_reset_link`; PROM link reset | see the entry below | established |
 | `0x110` | link status | 4 | r | `xbow_link_alive`, `xbow_reset_link`, `xbow_error_handler`, PROM tests | bit 31 is "alive" | established |
@@ -778,8 +818,21 @@ Checklist: complete
 
 See [the open questions](../../questions/README.md): the PROMs' large crossbar routines (initialisation, credits, arbitration, diagnostics) that
 take their window pointer from a record field, the input-buffer flush use, the packet time-out, LLP control and
-arbitration reload values. The interrupt vector assignment the three kernels program into `0x30` and `0x38` is answered in "Which interrupt vectors fire?" above (58 on IP30, a run-time level in 64 to 127 on IP27 and IP35); what the PROM images program there was not searched, and the PROM routines reach the crossbar through a window pointer held in a record field that the census does not follow (the route is to resolve that field from each PROM's initialisation routine to its allocation).
+arbitration reload values. The interrupt vector assignment the three kernels program into `0x30` and `0x38` is answered in "Which interrupt vectors fire?" above (58 on IP30, a run-time level in 64 to 127 on IP27 and IP35); what the PROM images program there was not searched (one Octane2 read after PROM start-up shows `0x3a080000` and `0x80`, vector 58 to HEART's interrupt register, see [Measured on an Octane2](#measured-on-an-octane2)), and the PROM routines reach the crossbar through a window pointer held in a record field that the census does not follow (the route is to resolve that field from each PROM's initialisation routine to its allocation).
 
 ## Used by
 
 - [Xbow routines of the IP30 kernel](../../software/kernel/ip30/xbow-routines.md)
+
+## Cold read
+
+Last read at 404c3c8e34b6 on 2026-12-21: 4 gaps fixed, 10 hardware-only, 8 model approximations listed below.
+
+- The model's illegal-destination attribution (to the receiving port) and its choice to drop, without logging, a request to a legal port whose link is down are not in the page; the specification names the flag only.
+- An empty port on the Octane crossbar reads the 8-bit width bit beside failure mode, and no empty port records receiver errors or retry counts; four of the five measured empty ports do show them.
+- Performance counters reset to zero and drop bit 23; the measured board reads bit 23 set after the PROM.
+- The resource lock's acquire and release rule is copied from the XBridge model; the page rates it inferred for a code-5 Crossbow.
+- The reset fences reset to `0xff` and keep a programmed value across a warm reset; the page rates both inferred.
+- A store to the read-only error address registers fails and logs a register access error on the Crossbow but completes on the integrated crossbars; the page has only the specification's text.
+- The Origin 2000 model reports revision code 2 and the Octane machines code 5; which revision each module shipped with is unknown.
+- The GIGAchannel link-to-widget mapping is a model choice.
