@@ -4,11 +4,11 @@
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#answers-first","grade":"named-only","row":4,"section":"Answers first","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":5,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"software/firmware/ip22/prom-software.md#boot-flow-menu-and-commands","grade":"named-only","row":6,"section":"Boot flow, menu and commands","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#indy-and-indigo2-ip22-ip24-how-irix-restarts-halts-and-powers-off","grade":"named-only","row":6,"section":"Indy and Indigo2 (IP22, IP24): how IRIX restarts, halts and powers off","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":7,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":8,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":9,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":10,"section":"IRIX files this repository reads","state":"To do"}
+{"doc":"platforms/ip32/restart-halt-and-power-off.md#o2-ip32-how-irix-restarts-halts-and-powers-off","grade":"named-only","row":10,"section":"O2 (IP32): how IRIX restarts, halts and powers off","state":"To do"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#what-was-read","grade":"named-only","row":11,"section":"What was read","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":12,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
 {"doc":"platforms/ip35/metarouter-route-and-roles.md#what-was-read-and-run","grade":"named-only","row":13,"section":"What was read and run","state":"To do"}

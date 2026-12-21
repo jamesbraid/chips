@@ -3,7 +3,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":4,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":6,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":7,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":8,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":8,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":12,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":13,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":16,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -118,6 +118,7 @@
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":267,"section":"Processor","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":269,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":270,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#the-path","grade":"named-only","row":271,"section":"The path","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":275,"section":"Evidence and its limits","state":"To do"}
 {"doc":"","grade":"named-only","row":278,"section":"","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":280,"section":"8254 timer block (established)","state":"To do"}
@@ -254,7 +255,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":865,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":867,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":868,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":869,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":869,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":873,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":874,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":877,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -374,6 +375,7 @@
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":1140,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":1143,"section":"Processor","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":1144,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#the-path","grade":"named-only","row":1153,"section":"The path","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":1158,"section":"Evidence and its limits","state":"To do"}
 {"doc":"","grade":"named-only","row":1161,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1164,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -497,7 +499,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1592,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":1594,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":1595,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":1596,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":1596,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":1600,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1607,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1611,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -996,13 +998,13 @@
 {"doc":"","grade":"named-only","row":2399,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2407,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":2408,"section":"","state":"To do"}
-{"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":2411,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#origin-200-and-2000-ip27-how-irix-restarts-halts-and-powers-off","grade":"named-only","row":2411,"section":"Origin 200 and 2000 (IP27): how IRIX restarts, halts and powers off","state":"To do"}
 {"doc":"","grade":"named-only","row":2412,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":2413,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":2424,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":2426,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/firmware/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":2427,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"named-only","row":2430,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":2430,"section":"Power off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2432,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":2433,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2434,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -2309,7 +2311,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5588,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5589,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5590,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":5591,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":5591,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5593,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5599,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5600,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -3034,7 +3036,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":9500,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":9501,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":9503,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":9511,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":9511,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":9515,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":9591,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":9592,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -3836,7 +3838,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":15099,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":15101,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":15102,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":15103,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":15103,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":15107,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":15118,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":15122,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -4358,7 +4360,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17833,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17834,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17835,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":17836,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":17836,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17838,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17844,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17845,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -5006,7 +5008,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":21564,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"software/firmware/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":21574,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":21583,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":21604,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":21604,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":21608,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":21681,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":21682,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -5633,7 +5635,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":26598,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":26600,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":26601,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":26602,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":26602,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":26606,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":26607,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":26608,"section":"What decides it (established)","state":"To do"}
@@ -6223,7 +6225,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":29077,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":29078,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":29079,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":29080,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":29080,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":29082,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":29088,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":29089,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -6846,7 +6848,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":32678,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":32679,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":32681,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":32689,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":32689,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":32692,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":32729,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":32730,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -7472,7 +7474,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":37268,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":37270,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":37271,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":37272,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":37272,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":37276,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":37287,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#dp8572a-against-dp8573a","grade":"named-only","row":37288,"section":"DP8572A against DP8573A","state":"To do"}
@@ -7982,7 +7984,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":39874,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":39875,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":39876,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":39877,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":39877,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":39879,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":39885,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":39886,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -8630,7 +8632,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":43595,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"software/firmware/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":43605,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":43614,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":43635,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":43635,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":43639,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":43713,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":43714,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -9243,7 +9245,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":48434,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48436,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":48437,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":48438,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":48438,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":48442,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":48443,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":48446,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -9358,6 +9360,7 @@
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":48697,"section":"Processor","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":48699,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":48700,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#the-path","grade":"named-only","row":48701,"section":"The path","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":48705,"section":"Evidence and its limits","state":"To do"}
 {"doc":"","grade":"named-only","row":48708,"section":"","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":48710,"section":"8254 timer block (established)","state":"To do"}
@@ -9835,7 +9838,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50878,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50879,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50880,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":50881,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":50881,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50883,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50889,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50890,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -10467,7 +10470,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":54508,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":54509,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":54511,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":54519,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":54519,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":54522,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":54559,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":54560,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -11141,7 +11144,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":59736,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":59738,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":59739,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":59740,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":59740,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":59744,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":59751,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":59755,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -11685,7 +11688,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62458,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62459,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62460,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":62461,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":62461,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62463,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62469,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62470,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -12333,7 +12336,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":66184,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"software/firmware/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":66194,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":66203,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":66224,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":66224,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":66228,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66301,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66302,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -12959,7 +12962,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":71231,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":71233,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":71234,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":71235,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":71235,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":71239,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":71240,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":71243,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -13067,6 +13070,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":71437,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":71438,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/mc/README.md#what-the-irix-kernel-does-to-the-mc-mlreset-established","grade":"named-only","row":71446,"section":"What the IRIX kernel does to the MC (`mlreset`, `established`)","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#the-path","grade":"named-only","row":71454,"section":"The path","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":71458,"section":"Evidence and its limits","state":"To do"}
 {"doc":"","grade":"named-only","row":71461,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":71462,"section":"","state":"To do"}
@@ -13519,7 +13523,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73396,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73397,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73398,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":73399,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":73399,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73401,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73407,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73408,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -14156,7 +14160,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":77035,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":77036,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":77038,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":77046,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":77046,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":77050,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":77124,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":77125,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -14800,7 +14804,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":81829,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81831,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":81832,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":81833,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":81833,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":81837,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":81838,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":81841,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -14920,6 +14924,7 @@
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":82106,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":82109,"section":"Processor","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":82110,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#the-path","grade":"named-only","row":82119,"section":"The path","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":82124,"section":"Evidence and its limits","state":"To do"}
 {"doc":"","grade":"named-only","row":82127,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":82130,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -15391,7 +15396,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84124,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84125,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84126,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":84127,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":84127,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84129,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84135,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84136,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -16029,7 +16034,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":87805,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":87806,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":87808,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":87816,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":87816,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":87820,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":87894,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":87895,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -16689,7 +16694,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":92852,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":92854,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":92855,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":92856,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":92856,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":92860,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":92861,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":92864,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -16720,12 +16725,14 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":92937,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":92940,"section":"","state":"To do"}
 {"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":92946,"section":"3. What the host sends for one capture","state":"To do"}
+{"doc":"platforms/ip32/restart-halt-and-power-off.md#the-path","grade":"named-only","row":92954,"section":"The path","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":92955,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip32/restart-halt-and-power-off.md#the-path","grade":"named-only","row":92956,"section":"The path","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":92957,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":92958,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":92959,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":92962,"section":"Evidence and its limits","state":"To do"}
-{"doc":"software/firmware/ip32/prom-environment.md#o2-prom-environment-the-flash-env-segment-its-checksums-and-how-setenv-writes-it","grade":"named-only","row":92966,"section":"O2 PROM environment: the flash \"env\" segment, its checksums and how setenv writes it","state":"To do"}
+{"doc":"platforms/ip32/restart-halt-and-power-off.md#the-path","grade":"named-only","row":92966,"section":"The path","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":92971,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":92972,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":92977,"section":"Inputs of the table writer","state":"To do"}
@@ -17666,7 +17673,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":95566,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":95567,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":95568,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":95569,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":95569,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":95571,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":95577,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":95578,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -18289,7 +18296,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":99274,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":99275,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":99277,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":99285,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":99285,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":99288,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":99325,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":99326,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -19154,7 +19161,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":104414,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":104416,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":104417,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":104418,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":104418,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":104422,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104429,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":104433,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -19653,13 +19660,13 @@
 {"doc":"","grade":"named-only","row":105221,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105229,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":105230,"section":"","state":"To do"}
-{"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":105233,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#origin-200-and-2000-ip27-how-irix-restarts-halts-and-powers-off","grade":"named-only","row":105233,"section":"Origin 200 and 2000 (IP27): how IRIX restarts, halts and powers off","state":"To do"}
 {"doc":"","grade":"named-only","row":105234,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":105235,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":105246,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":105248,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/firmware/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":105249,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"named-only","row":105252,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":105252,"section":"Power off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105254,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":105255,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105256,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -21137,7 +21144,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":108591,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":108592,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":108593,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":108594,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":108594,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":108596,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":108602,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":108603,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -21872,7 +21879,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":112610,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":112611,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":112613,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":112621,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":112621,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":112625,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":112701,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":112702,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -22660,7 +22667,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":118072,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":118074,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":118075,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":118076,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":118076,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":118080,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":118081,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":118084,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -22814,6 +22821,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":118387,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#ip12-and-405g","grade":"named-only","row":118388,"section":"IP12 and 4.0.5G","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":118389,"section":"Other rows","state":"To do"}
+{"doc":"platforms/ip30/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":118392,"section":"Short answers","state":"To do"}
 {"doc":"devices/ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32","grade":"named-only","row":118393,"section":"Year base and century as IRIX reads them (IP30, IP32)","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":118395,"section":"Answer","state":"To do"}
 {"doc":"software/firmware/ip22/prom-software.md#images-and-differences-from-51-rev-b","grade":"named-only","row":118396,"section":"Images and differences from 5.1 Rev B","state":"To do"}
@@ -24156,7 +24164,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121517,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121518,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121519,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":121520,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":121520,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121522,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121528,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121529,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -24840,7 +24848,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":125322,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":125323,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":125325,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":125333,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":125333,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":125337,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":125411,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":125412,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -25540,7 +25548,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":130286,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":130288,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":130289,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":130290,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":130290,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":130294,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130301,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":130305,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -25997,7 +26005,7 @@
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":131030,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":131032,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/firmware/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":131033,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"named-only","row":131036,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":131036,"section":"Power off","state":"To do"}
 {"doc":"","grade":"named-only","row":131039,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":131040,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":131041,"section":"","state":"To do"}
@@ -27103,7 +27111,7 @@
 {"doc":"","grade":"named-only","row":132784,"section":"","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"located","row":132785,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"Partial"}
 {"doc":"devices/l1/README.md#request-codes-sent-to-the-brick-controller-ip35-l1_commando","grade":"named-only","row":132786,"section":"Request codes sent to the brick controller (IP35, `l1_command.o`)","state":"To do"}
-{"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":132787,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":132787,"section":"Power off","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":132788,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":132789,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":132790,"section":"","state":"To do"}
@@ -27716,7 +27724,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":135047,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":135048,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":135049,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":135050,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":135050,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":135052,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":135058,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":135059,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -28510,7 +28518,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":139314,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":139315,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":139317,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":139325,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":139325,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":139329,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":139351,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":139430,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -29214,7 +29222,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":144797,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":144799,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":144800,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":144801,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":144801,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":144805,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":144812,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":144816,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -29713,13 +29721,13 @@
 {"doc":"","grade":"named-only","row":145604,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":145612,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":145613,"section":"","state":"To do"}
-{"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":145616,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#origin-200-and-2000-ip27-how-irix-restarts-halts-and-powers-off","grade":"named-only","row":145616,"section":"Origin 200 and 2000 (IP27): how IRIX restarts, halts and powers off","state":"To do"}
 {"doc":"","grade":"named-only","row":145617,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":145618,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":145629,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":145631,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/firmware/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":145632,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"named-only","row":145635,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":145635,"section":"Power off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145637,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":145638,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145639,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -31169,7 +31177,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148963,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148964,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148965,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":148966,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":148966,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148968,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148974,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":148975,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -31902,7 +31910,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":152970,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":152971,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":152973,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":152984,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":152984,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":152988,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":153064,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":153065,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -32719,7 +32727,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":158773,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":158775,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":158776,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":158777,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":158777,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":158781,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":158788,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":158792,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -33187,7 +33195,7 @@
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":159536,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":159538,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/firmware/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":159539,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"named-only","row":159542,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":159542,"section":"Power off","state":"To do"}
 {"doc":"","grade":"named-only","row":159545,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":159546,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":159547,"section":"","state":"To do"}
@@ -34320,7 +34328,7 @@
 {"doc":"","grade":"named-only","row":161309,"section":"","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"located","row":161310,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"Partial"}
 {"doc":"devices/l1/README.md#request-codes-sent-to-the-brick-controller-ip35-l1_commando","grade":"named-only","row":161311,"section":"Request codes sent to the brick controller (IP35, `l1_command.o`)","state":"To do"}
-{"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":161312,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":161312,"section":"Power off","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":161313,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/l1/README.md#request-codes-sent-to-the-brick-controller-ip35-l1_commando","grade":"named-only","row":161314,"section":"Request codes sent to the brick controller (IP35, `l1_command.o`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":161315,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
@@ -34897,7 +34905,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163970,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163971,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163972,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":163973,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":163973,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163975,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163981,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":163982,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -35691,7 +35699,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":168242,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":168243,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":168245,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":168256,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":168256,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":168260,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":168282,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":168361,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -36447,7 +36455,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":174653,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":174655,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":174656,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":174657,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":174657,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":174661,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":174668,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":174672,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -36946,13 +36954,13 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":175460,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175468,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":175469,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":175472,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#origin-200-and-2000-ip27-how-irix-restarts-halts-and-powers-off","grade":"named-only","row":175472,"section":"Origin 200 and 2000 (IP27): how IRIX restarts, halts and powers off","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":175473,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":175474,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":175485,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":175487,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/firmware/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":175488,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"named-only","row":175491,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":175491,"section":"Power off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175493,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":175494,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175495,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -38457,7 +38465,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178786,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178787,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178788,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":178789,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":178789,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178791,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178797,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":178798,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -39198,7 +39206,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":182875,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":182876,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":182878,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":182889,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":182889,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":182893,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":182969,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":182970,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -40241,7 +40249,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188855,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188856,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188857,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":188858,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":188858,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188860,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188866,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":188867,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -41831,7 +41839,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":193088,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":193090,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":193091,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":193092,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":193092,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":193096,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193103,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":193107,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -42330,13 +42338,13 @@
 {"doc":"","grade":"named-only","row":193895,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193903,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":193904,"section":"","state":"To do"}
-{"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":193907,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#origin-200-and-2000-ip27-how-irix-restarts-halts-and-powers-off","grade":"named-only","row":193907,"section":"Origin 200 and 2000 (IP27): how IRIX restarts, halts and powers off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":193908,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":193909,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":193920,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":193922,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/firmware/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":193923,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"named-only","row":193926,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":193926,"section":"Power off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":193928,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":193929,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":193930,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -43211,7 +43219,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":199644,"section":"IP27 build","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":199645,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":199646,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":199686,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":199686,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-uuid.o.md#readings-ip27usrcpusysgenip27bootosauuido","grade":"understood","row":199691,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(uuid.o)`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":199705,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":199749,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -44279,7 +44287,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":206914,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":206916,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":206917,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":206918,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":206918,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":206922,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":206923,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":206926,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -44446,6 +44454,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":207231,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#ip12-and-405g","grade":"named-only","row":207232,"section":"IP12 and 4.0.5G","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":207233,"section":"Other rows","state":"To do"}
+{"doc":"platforms/ip30/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":207236,"section":"Short answers","state":"To do"}
 {"doc":"devices/ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32","grade":"named-only","row":207237,"section":"Year base and century as IRIX reads them (IP30, IP32)","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":207239,"section":"Answer","state":"To do"}
 {"doc":"software/firmware/ip22/prom-software.md#images-and-differences-from-51-rev-b","grade":"named-only","row":207240,"section":"Images and differences from 5.1 Rev B","state":"To do"}
@@ -45812,7 +45821,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210487,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210488,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210489,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":210490,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":210490,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210492,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210498,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210499,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -46501,7 +46510,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":214359,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":214360,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":214362,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":214373,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":214373,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":214377,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":214399,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":214476,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -47528,7 +47537,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220699,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220700,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220701,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":220702,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":220702,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220704,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220710,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":220711,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -48855,7 +48864,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":224585,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":224587,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":224588,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":224589,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":224589,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":224593,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":224594,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":224597,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -49022,6 +49031,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":224902,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#ip12-and-405g","grade":"named-only","row":224903,"section":"IP12 and 4.0.5G","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":224904,"section":"Other rows","state":"To do"}
+{"doc":"platforms/ip30/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":224907,"section":"Short answers","state":"To do"}
 {"doc":"devices/ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32","grade":"named-only","row":224908,"section":"Year base and century as IRIX reads them (IP30, IP32)","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":224910,"section":"Answer","state":"To do"}
 {"doc":"software/firmware/ip22/prom-software.md#images-and-differences-from-51-rev-b","grade":"named-only","row":224911,"section":"Images and differences from 5.1 Rev B","state":"To do"}
@@ -49724,7 +49734,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":229843,"section":"IP27 build","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":229844,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":229845,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":229885,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":229885,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"","grade":"named-only","row":229890,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":229904,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":229948,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -50947,7 +50957,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236833,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236834,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236835,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":236836,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":236836,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236838,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236844,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":236845,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -52299,7 +52309,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":240679,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":240681,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":240682,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":240683,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":240683,"section":"Halt","state":"Partial"}
 {"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":240687,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":240688,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":240691,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -52330,12 +52340,14 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":240764,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":240767,"section":"","state":"To do"}
 {"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":240773,"section":"3. What the host sends for one capture","state":"To do"}
+{"doc":"platforms/ip32/restart-halt-and-power-off.md#the-path","grade":"named-only","row":240781,"section":"The path","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":240782,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip32/restart-halt-and-power-off.md#the-path","grade":"named-only","row":240783,"section":"The path","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":240784,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":240785,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":240786,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":240789,"section":"Evidence and its limits","state":"To do"}
-{"doc":"software/firmware/ip32/prom-environment.md#o2-prom-environment-the-flash-env-segment-its-checksums-and-how-setenv-writes-it","grade":"named-only","row":240793,"section":"O2 PROM environment: the flash \"env\" segment, its checksums and how setenv writes it","state":"To do"}
+{"doc":"platforms/ip32/restart-halt-and-power-off.md#the-path","grade":"named-only","row":240793,"section":"The path","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":240798,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":240799,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":240804,"section":"Inputs of the table writer","state":"To do"}
@@ -53334,7 +53346,7 @@
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":246365,"section":"Interrupts","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":246382,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":246383,"section":"","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":246441,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":246441,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"","grade":"named-only","row":246445,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":246459,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":246502,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -53840,7 +53852,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":252409,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":252411,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":252412,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":252413,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":252413,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":252417,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252424,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":252428,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -54308,7 +54320,7 @@
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":253172,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":253174,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/firmware/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":253175,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"named-only","row":253178,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":253178,"section":"Power off","state":"To do"}
 {"doc":"","grade":"named-only","row":253181,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":253182,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":253183,"section":"","state":"To do"}
@@ -55417,7 +55429,7 @@
 {"doc":"","grade":"named-only","row":254950,"section":"","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"located","row":254951,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"Partial"}
 {"doc":"devices/l1/README.md#request-codes-sent-to-the-brick-controller-ip35-l1_commando","grade":"named-only","row":254952,"section":"Request codes sent to the brick controller (IP35, `l1_command.o`)","state":"To do"}
-{"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":254953,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":254953,"section":"Power off","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":254954,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/l1/README.md#request-codes-sent-to-the-brick-controller-ip35-l1_commando","grade":"named-only","row":254955,"section":"Request codes sent to the brick controller (IP35, `l1_command.o`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":254956,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
@@ -56084,7 +56096,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257467,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257468,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257469,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":257470,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":257470,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257472,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257478,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257479,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -56884,7 +56896,7 @@
 {"doc":"devices/octane-digital-video/README.md#25-dma","grade":"named-only","row":261804,"section":"2.5 DMA","state":"To do"}
 {"doc":"devices/tpu/README.md#43-tpu_run-loading-and-starting-a-job","grade":"named-only","row":261805,"section":"4.3 TPU_RUN: loading and starting a job","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":261807,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":261818,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":261818,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":261822,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":261844,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":261923,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -57857,7 +57869,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268252,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268253,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268254,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip27/power-and-reset-domains.md#parts-in-the-module-domain","grade":"named-only","row":268255,"section":"Parts in the module domain","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":268255,"section":"Short answers","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268257,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268263,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":268264,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -59348,7 +59360,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":273107,"section":"Graded register table","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":273109,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":273110,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":273111,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#halt","grade":"located","row":273111,"section":"Halt","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":273115,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273122,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273126,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -59816,7 +59828,7 @@
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":273870,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":273872,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/firmware/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":273873,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"named-only","row":273876,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":273876,"section":"Power off","state":"To do"}
 {"doc":"","grade":"named-only","row":273879,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":273880,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":273881,"section":"","state":"To do"}
@@ -60825,7 +60837,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":279553,"section":"IP27 build","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":279554,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":279555,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#2-how-a-user-sets-the-wake-alarm","grade":"named-only","row":279595,"section":"2. How a user sets the wake alarm","state":"To do"}
+{"doc":"platforms/ip27/restart-halt-and-power-off.md#from-the-system-call-to-the-restart-routine","grade":"named-only","row":279595,"section":"From the system call to the restart routine","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-uuid.o.md#readings-ip27usrcpusysgenip27bootosauuido","grade":"understood","row":279600,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(uuid.o)`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":279614,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":279658,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -62126,7 +62138,7 @@
 {"doc":"software/firmware/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":297454,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":297456,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"software/firmware/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":297467,"section":"Addresses other code depends on (established)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#short-answers","grade":"named-only","row":297468,"section":"Short answers","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":297468,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip35/partitioning.md#which-processors-reach-the-loop","grade":"named-only","row":297470,"section":"Which processors reach the loop","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":297477,"section":"6. How the Discreet video layer selects the board","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":297478,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -62154,7 +62166,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":297543,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/baseio/README.md#facts-this-page-leaves-open","grade":"named-only","row":297544,"section":"Facts this page leaves open","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":297573,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/firmware/io4/prom-software.md#arc-question-4","grade":"named-only","row":297575,"section":"ARC (question 4)","state":"To do"}
+{"doc":"platforms/ip30/restart-halt-and-power-off.md#prom-entries-prom-417","grade":"named-only","row":297575,"section":"PROM entries (PROM 4.17)","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":297576,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"software/firmware/ip32/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":297586,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":297593,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -62288,7 +62300,7 @@
 {"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":298179,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
 {"doc":"devices/shub/shub2.md#the-flash-open-and-the-lbi-byte-registers","grade":"named-only","row":298181,"section":"The flash open and the LBI byte registers","state":"To do"}
 {"doc":"software/firmware/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":298186,"section":"Addresses other code depends on (established)","state":"To do"}
-{"doc":"platforms/ip32/power-off-and-wake.md#short-answers","grade":"named-only","row":298187,"section":"Short answers","state":"To do"}
+{"doc":"platforms/ip22/restart-halt-and-power-off.md#short-answers","grade":"named-only","row":298187,"section":"Short answers","state":"To do"}
 {"doc":"platforms/ip35/partitioning.md#which-processors-reach-the-loop","grade":"named-only","row":298189,"section":"Which processors reach the loop","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":298195,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":298199,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -62332,4 +62344,4 @@
 {"doc":"","grade":"named-only","row":298313,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":298314,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":298316,"section":"Access sequences (established unless marked)","state":"To do"}
-{"doc":"software/firmware/io4/prom-software.md#arc-question-4","grade":"named-only","row":298330,"section":"ARC (question 4)","state":"To do"}
+{"doc":"platforms/ip30/restart-halt-and-power-off.md#prom-entries-prom-417","grade":"named-only","row":298330,"section":"PROM entries (PROM 4.17)","state":"To do"}

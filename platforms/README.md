@@ -60,6 +60,7 @@
 | [gio-option-cards.md](ip22/gio-option-cards.md) | Indigo2 and Indy (IP22, IP24) GIO option cards: slot bases, the product-ID word and who reads it | How the PROM and IRIX find a GIO card that is not a graphics board on the Indigo2 (IP22) and the Indy (IP24): which... |
 | [graphics-reset-and-retrace-latch.md](ip22/graphics-reset-and-retrace-latch.md) | Indy and Indigo2 graphics: the MC graphics reset and the retrace latch | What a driver has to touch outside the graphics board itself to reset a GIO graphics board and to acknowledge its... |
 | [reset-byte-order.md](ip22/reset-byte-order.md) | Indy and Indigo2: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R4000, R4400 and R4600 in the Indy (IP24) and Indigo2 (IP22) get their byte order and... |
+| [restart-halt-and-power-off.md](ip22/restart-halt-and-power-off.md) | Indy and Indigo2 (IP22, IP24): how IRIX restarts, halts and powers off | Questions answered: what IRIX's `mdboot`, `prom_reboot` and `prom_reinit` do on the Indigo2 and Indy for restart... |
 
 ## ip27
 
@@ -77,6 +78,7 @@
 | [onyx2-deskside-and-rack.md](ip27/onyx2-deskside-and-rack.md) | Onyx2: two Hubs on one Crossbow, the UST control port, widget-map selection and the pipe | Onyx2 is Origin 2000 silicon (IP27 node boards, Hub, Crossbow, Router) with a graphics BaseIO and InfiniteReality... |
 | [pci-discovery.md](ip27/pci-discovery.md) | PCI discovery and the Origin 200 device-number map | Status: imported from published sources, not independently reviewed. |
 | [power-and-reset-domains.md](ip27/power-and-reset-domains.md) | SN0 power domains and reset reach | Status: draft. |
+| [restart-halt-and-power-off.md](ip27/restart-halt-and-power-off.md) | Origin 200 and 2000 (IP27): how IRIX restarts, halts and powers off | Questions answered: (1) what IRIX's `sysctlr_power_off` does and how the request reaches the module controller; (2)... |
 | [scsi-tape-identity.md](ip27/scsi-tape-identity.md) | Origin 200: the ARCHIVE Python tape drive and what IRIX does with each product string | Question answered: is the tape product string `Python 25601` (ARCHIVE Python DDS-1, a 4 mm DAT) a real Origin 200... |
 
 ## ip30
@@ -86,6 +88,7 @@
 | [dual-processor.md](ip30/dual-processor.md) | IP30 dual-processor Octane: start-up, HEART and module facts | How a two-processor Octane (IP30 with two R10000 or R12000 parts) starts its second processor, what the HEART... |
 | [flash.md](ip30/flash.md) | IP30 boot flash | The IP30 boot PROM sits in flash that the Bridge chip drives. |
 | [reset-byte-order.md](ip30/reset-byte-order.md) | Octane: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R10000, R12000 and R14000 in the Octane (IP30) get their byte order and mode bits at... |
+| [restart-halt-and-power-off.md](ip30/restart-halt-and-power-off.md) | Octane and Octane2 (IP30): how IRIX restarts, halts and powers off | Questions answered: what IRIX's `mdboot`, `prom_reboot` and `prom_reinit` do on the Octane family for restart, halt... |
 | [system-board.md](ip30/system-board.md) | Octane (IP30) system board: bus topology, onboard PCI map, interrupt routes, console path and processor address map | Labels follow AGENTS.md: established, inferred, unknown; "established" marks what a program relies on. |
 | [xio-slots.md](ip30/xio-slots.md) | IP30 and Octane2: XIO slot letters and Crossbow widget numbers | Question answered: on an Octane (IP30) and an Octane2, which Crossbow widget number does each XIO slot (A, B, C, D)... |
 
@@ -103,6 +106,7 @@
 | [r5000-module.md](ip32/r5000-module.md) | O2 R5000-200 module: product evidence, identity words, Config inputs and what the stock software does | The O2 offering with one 200 MHz R5000 and a 1 MiB secondary cache: the public evidence for it, the observed... |
 | [rear-serial-ports.md](ip32/rear-serial-ports.md) | O2 rear serial ports: connector, signals, levels and how software drives them | Question answered: which signals reach the O2's two rear serial connectors, at what levels, which MACE UART is "port... |
 | [reset-byte-order.md](ip32/reset-byte-order.md) | O2: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R5000, RM5200, RM7000 and R10000/R12000 in the O2 (IP32) get their byte order and mode... |
+| [restart-halt-and-power-off.md](ip32/restart-halt-and-power-off.md) | O2 (IP32): how IRIX restarts, halts and powers off | Questions answered: what IRIX's `mdboot`, `prom_reboot` and `prom_reinit` do on the O2 for restart, halt and... |
 
 ## ip34
 
@@ -129,6 +133,7 @@
 | [pic-alias-big-window.md](ip35/pic-alias-big-window.md) | IP35 kernel: how a Bedrock processor reaches a PIC's memory aliases at 0x4000_0000 and 0xc000_0000 | Question. |
 | [pic-option-connector-map.md](ip35/pic-option-connector-map.md) | IP53 machines: which PIC head and which PCI device number each option connector uses | Question. |
 | [reset-mode-bits.md](ip35/reset-mode-bits.md) | Reset mode bits on IP27 and IP35: what sets the processor's byte order, and whether firmware can change it | This page answers four questions about the Origin 200/2000 node board (IP27, Hub) and the Origin 300/3000, Onyx 300... |
+| [restart-halt-and-power-off.md](ip35/restart-halt-and-power-off.md) | Origin 300 and 3000 family (IP35): how IRIX restarts, halts and powers off | Question answered: what IRIX's halt path ends in, and how it powers the machine off. |
 | [slice-low-memory.md](ip35/slice-low-memory.md) | IP35 processor slices: how each slice sees low node memory (exception vectors, cache-error area, cached alias) | Question. |
 | [tezro-io-topology.md](ip35/tezro-io-topology.md) | Tezro: the widget population, per-head PCI devices, the second PROM build, and the graphics board's identity | Question. |
 | [tezro-ti-bridge.md](ip35/tezro-ti-bridge.md) | Tezro: the TI PCI-to-PCI bridge (104c:ac28) on widget 15, head 0, device 2 | Question. |
