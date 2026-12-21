@@ -818,7 +818,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at be23cad5e188 on 2026-12-21: 1 gaps fixed, 11 hardware-only, 6 model approximations listed below.
+Last read at be23cad5e188 on 2026-12-21: 1 gaps fixed, 11 hardware-only, 6 model approximations listed below. Partial: inbound-dma.md was read only in sections 1 and 3 to 6, and the PROM node-record halfword 0x700 needs an IA-64 disassembly not yet done.
 
 - A block transfer finishes inside the control write and, with notify, stores 0 at the notification address; no busy state is visible between the start and the end.
 - The model refuses a control value other than zero fill (0x01, 0x11) or a notified copy (0x10), and a source, destination or notify address with bits 63:49 or 37:36 set.
