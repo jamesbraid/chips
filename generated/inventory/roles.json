@@ -131,6 +131,7 @@
 "BEDROCK_PI_IPI_A":["w reset unknown established"],
 "BEDROCK_PI_IPI_B":["w reset unknown established"],
 "BEDROCK_WIN_GFX_WINDOW":["rw reset unknown established"],
+"BERR_ADDR":["berr addr berr misc and piu err read zero and are never latched and wid err cmdword is never set"],
 "BRICK":["id id id id id id id id id id id id id id id id id id the kernel also keeps a string id indexed the same way id id"],
 "BY":["id is open drain"],
 "BadVAddr":["badvaddr context and entryhi after a cache operation raises a tlb exception settled by another manual section or errata statement or a trap on a part under a stated plan", "badvaddr is loaded by tlb refill tlb invalid tlb modified and address error exceptions not by a bus error"],

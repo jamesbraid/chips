@@ -24,10 +24,10 @@
 {"doc":"devices/gbe/README.md#early-stop-routine-early_gbe_stop-ip32-kernelo","grade":"understood","row":23,"section":"Early stop routine (`early_gbe_stop`, IP32 `kernel.o`)","state":"Done"}
 {"doc":"devices/gbe/README.md#early-stop-routine-early_gbe_stop-ip32-kernelo","grade":"understood","row":24,"section":"Early stop routine (`early_gbe_stop`, IP32 `kernel.o`)","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":25,"section":"Register inventory","state":"Done"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":26,"section":"Register inventory","state":"Done"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"located","row":26,"section":"Register inventory","state":"Partial"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":27,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":28,"section":"Register inventory","state":"Done"}
-{"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":29,"section":"Register inventory","state":"Done"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"located","row":29,"section":"Register inventory","state":"Partial"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":30,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":31,"section":"Register inventory","state":"Done"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":32,"section":"Register inventory","state":"Done"}
