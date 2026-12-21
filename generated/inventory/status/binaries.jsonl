@@ -842,7 +842,7 @@
 {"doc":"devices/r10000_tlb/README.md#sources-and-grades","grade":"named-only","row":3363,"section":"Sources and grades","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#sources","grade":"named-only","row":3364,"section":"Sources","state":"To do"}
 {"doc":"devices/mace/README.md#calendar-clock-established-sequences-inferred-chip","grade":"named-only","row":3365,"section":"Calendar clock (established sequences, inferred chip)","state":"To do"}
-{"doc":"devices/mace/README.md#ip32-prom-image-layout-established-usrcpufirmwareip32promimage-of-irix-6530-431872-bytes","grade":"named-only","row":3366,"section":"IP32 PROM image layout (established, `usr/cpu/firmware/ip32prom.image` of IRIX 6.5.30, 431872 bytes)","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-o2-prom-paces-its-sector-loads","grade":"named-only","row":3366,"section":"How the O2 PROM paces its sector loads","state":"To do"}
 {"doc":"software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3367,"section":"Where the PROM writes Config","state":"Done"}
 {"doc":"devices/l2/README.md#behaviour-checklist","grade":"understood","row":3368,"section":"Behaviour checklist","state":"Done"}
 {"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3369,"section":"Unknowns and the test that settles each","state":"To do"}

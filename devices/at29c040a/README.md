@@ -131,13 +131,42 @@ The IRIX `flash` and `flashinst` tools on the same media are the Everest and Ori
 
 ## How the O2 PROM and the stand-alone diagnostic program it (established)
 
-Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image was not compared with it, so each fact is established. The same writer is the one behind the PROM's environment rewrite ([prom-environment.md](../../software/firmware/ip32/prom-environment.md)).
+Read from the public IRIX 6.5.7 source tree, own words, and then read again in the PROM 4.18 image (SHA-256 `11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c`, the build IRIX 6.5.30 ships with) at the addresses in [the pacing section](#how-the-o2-prom-paces-its-sector-loads). The same writer is the one behind the PROM's environment rewrite ([prom-environment.md](../../software/firmware/ip32/prom-environment.md)).
 
 - **PROM writer.** It sets and clears the flash write enable (bit 0 of the same MACE ISA control word the kernel uses) around the whole segment rewrite. It stores each 32-bit word as four byte writes, most significant byte first, in ascending addresses through the whole 256-byte sector. After the 256th byte it spins a fixed count of 2048 loop iterations (a software delay, not a calibrated time), re-reads the byte it just wrote and compares the whole byte. It repeats the wait and compare until they match, with no timeout, so a part that never completes hangs the PROM. It never writes the `0xaa`, `0x55`, `0xa0` prefix, which agrees with the kernel routine above.
 - **Partial sectors.** The segment-rewrite routine copies the whole header out of the flash and writes it back; a comment in the source gives the reason as avoiding the problem of crossing a flash sector. That fits the part's rule that a sector is reprogrammed as a whole (p. 2).
 - **Stand-alone diagnostic.** The IP32 `ide` MACE flash test has an `unlock_flash` routine. It saves the last 256-byte sector of the part, writes the six-cycle software data protection disable sequence (`0xaa`, `0x55`, `0x80`, `0xaa`, `0x55`, `0x20` to the two command addresses), writes the sector back, waits 7 ms and tests the result. Its test assigns instead of comparing, so it cannot report a failure. Its warning text says the part is destroyed if the routine is run more than 10,000 times, which is the part's typical endurance (p. 1). Its existence says that a diagnostic needed to turn protection off; it does not say any shipped part had it on.
 - **Header constants.** The kernel header gives the flash base `0x1fc00000`, a 256-byte page, a 512 KiB size and a 16 KiB protected segment at the start, with the programmable area starting after it.
 - **Poll test in the source.** The kernel source's default build tests only bit 7 of the last byte of the sector against bit 7 of the data. A build variant (`P0_WAR`, a workaround whose cause the source does not state) compares the whole byte. The shipped 6.5.30 object compares the whole byte (read above), so it matches the variant (inferred; the reason is unknown).
+
+## How the O2 PROM paces its sector loads
+
+PROM 4.18, `firmware` segment (loaded at `0x81000000`, cached KSEG0), disassembled in full for the routines below. Both writers of the `env` segment, the create routine `0x810394d0` and the rewrite routine `0x810396f0` (`rewriteFlashSegment`), call one word writer through the flash area descriptor at `0x81054f58`: word writer `0x81003450` at descriptor offset `+0x10`, write-enable switch `0x810034e8` at `+0x18`. The switch sets or clears bit 0 of the MACE ISA control word at `0xbf310008`. The caller counts bytes from 0 and the segment starts on a 256-byte boundary, so the count is the position in the sector. Stores go to the uncached `0xbfc04000` alias. (established)
+
+**Per sector** (established):
+
+1. Each 32-bit word is four `sb` stores, most significant byte first (`0x81003478`, in a branch delay slot). One byte costs 11 instructions and one uncached store.
+2. The store that makes the count 256 is the last byte of a word. The `bne` at `0x81003474` is not taken, the byte is copied aside for the compare and the code falls into the spin.
+3. **The spin** (`0x81003488` to `0x81003498`) loads 0x800 into a register and runs `addu v0,v0,t9` (t9 is -1), `bgtzl v0` back to the `addu` and a delay-slot `addiu t9,-1`: 2048 iterations of 3 instructions, 6144 instructions in all. It touches no memory and no MACE register: it is neither a flash read nor a Count-register wait. It is 12 bytes of cached code.
+4. One `lbu` of the byte just stored (`0x8100349c`, uncached read through MACE) is compared with the stored value as a whole byte. Equal clears the count and returns. Unequal reloads 0x800 and spins again (`0x810034c0`), with no limit, so a part that never finishes hangs the PROM.
+5. The caller then writes the next word, and the first store of the next sector follows after a few tens of instructions: the rest of the word writer's return path and the caller's loop.
+
+The same five-instruction spin setup and loop is also in the 4.18 flash dump, the 6.5 base media PROM image and the held 2.3 PROM (found by searching for the instruction words; only 4.18 was read in full), so the pacing is not a late change (inferred for those three).
+
+**Partial last sector** (established for the code, inferred for the case): the wait runs only when the count reaches exactly 256. The create routine writes a `0x3f0` segment (`0x3ac` body plus `0x44`), which is three full sectors and a last sector of `0xf0` bytes with no wait after it: the writer returns, clears the write enable and the PROM goes on. A rewrite keeps the segment's own length, so the factory `0x400` segment gets a wait after all four sectors.
+
+**Time on a real O2** (inferred). The loop is 6144 instructions of register-only code from cached memory (the PROM forces K0 to 3 before the firmware runs, [prom-r5000.md](../../software/firmware/ip32/prom-r5000.md), established). Cycle counts follow the CPU manuals, not a measurement:
+
+- R5000: integer code issues one instruction per cycle (the dual issue mechanism pairs only an FP ALU operation with another kind, NEC VR5000 user manual U11761EJ6V0UM ch. 5, p. 98) and a branch costs one delay-slot cycle (p. 90). Best case is 3 cycles per iteration, 6144 cycles: 34.1 microseconds at 180 MHz, 30.7 at 200 MHz. At twice that cost, 68 and 61 microseconds.
+- R10000: four-way, out of order, with branch prediction. The decrement chain limits it to 1 cycle per iteration, so 2048 cycles is the floor: 11.7 microseconds at 175 MHz, 10.5 at 195 MHz. Taking the R5000's 3 cycles per iteration as a cautious ceiling, 35.1 and 31.5 microseconds.
+- Clocks: the PROM's nominal Count table has 90 and 100 MHz entries (180 and 200 MHz R5000) and 87.37 and 97.5 MHz entries (R10000 at 175 and 195 MHz) in every version ([prom-r5000.md](../../software/firmware/ip32/prom-r5000.md), established); the CRIME specification's processor table lists 175 and 195 MHz (p. 5-13).
+- The one uncached read and the stores around it: unknown. The MACE specification (pp. 121 and 133) and the CRIME specification (section 5.6, pp. 5-14 to 5-17) give the PIO handshake but no ISA cycle count, so the cost is not held. The part's own read access is 120 or 150 ns (p. 6), a floor. To reach 150 microseconds the gap would need the read, or the few tens of instructions, to cost about 116 microseconds on top of the 34 above. Nothing held suggests a PIO access is that slow, but that is not measured.
+
+The loop therefore does not reach 150 microseconds: reaching it would take 13 to 15 cycles per iteration, 27 000 cycles at 180 MHz (150 microseconds times 180 MHz, over 2048). If the first read-back matches, the next sector's first byte load arrives roughly 10 to 40 microseconds after the previous sector's last one, inside the 150 microsecond byte-load window, with a different sector address on A8 to A18 (p. 9 note 1). **Inferred** (code established; cycle counts from the manuals; the read cost unknown).
+
+**What the read-back returns inside the window is unknown.** The datasheet does not say whether a read during the byte-load window returns the old array byte or the latched byte (p. 2 describes a read as a polling operation only once programming has been initiated). A read-back that returns the old byte, with old and new bytes equal in the last position, matches at once and sends the PROM on to the next sector inside the window. One that differs makes the PROM spin and read again until the part's polling data (I/O7 complemented, p. 3) clears at the end of the cycle, so about 10 ms of repeats. Unknown: which one a part does, and what it does with a load to a different sector inside the window (see "Partial loads, repeated bytes and the 10 ms bound" above); would be settled by a read of a physical part. Nothing in the PROM waits for the 150 microsecond window to end.
+
+**DATA polling and the toggle bit** (established for the code): the only poll is the whole-byte equality of the one read-back after a full sector, which acts as DATA polling on the last loaded byte once the cycle has started (inferred, as for the kernel above: the part returns I/O7 complemented until done). The code never reads twice at one address for the toggle bit I/O6, and it has no minimum wait other than the spin. A partial last sector gets no read-back at all.
 
 ## Chip erase (unknown)
 
@@ -197,7 +226,7 @@ Read from the public IRIX 6.5.7 source tree, own words; the shipped PROM image w
 - Byte loads: write pulse at least 90 ns, pulse high at least 100 ns, address setup 10 ns and hold 50 ns, data setup 50 ns and
   hold 10 ns (p. 8); each load must start within 150 microseconds (`tBLC`) of the previous one (pp. 2 and 9).
 - The sector program takes at most 10 ms (`tWC`) from the end of loading (pp. 2 and 9). Both IRIX writers wait before they read
-  back: the kernel 7 ms then 1 ms steps, the PROM a counted spin of 2048 iterations (established).
+  back: the kernel 7 ms then 1 ms steps, the PROM a counted spin of 2048 iterations (established; [how it paces its sector loads](#how-the-o2-prom-paces-its-sector-loads)).
 - Software data protection commands obey the same byte-load timing (p. 3). Enabling or disabling protection takes effect at the end of
   the sector program that follows the command (p. 10, notes 2 and 3), which is why the enable and disable sequences are followed by a
   sector load.
