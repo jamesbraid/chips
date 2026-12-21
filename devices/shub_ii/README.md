@@ -3,7 +3,7 @@
 Also known as / searched as: SHub 1 II, SHub II, SN2 Crosstalk interface, XIO interface of the Altix node chip, `shubio.h`, `IIO_` registers, block transfer engine, BTE, CRB, ITTE, big and small windows.
 
 The II is the part of SHub 1 that talks to Crosstalk: the unit that processor loads and stores to widgets leave
-through, that DMA from widgets enters through, and that holds the two block transfer engines (BTEs). On an Altix 3000
+through, that DMA from widgets enters through, and that holds the two block transfer engines (BTEs). SHub 1 carries it, in the Altix 350 and the Altix 3000 family; SHub 2 has none (inferred, see the [behaviour checklist](#behaviour-checklist)).
 Register layouts, with a grade on
 every field, are in [registers.toml](registers.toml); the generated reference is [registers.md](registers.md). The
 chip-level context, the SHub 2 differences and how software tells the two apart are in [../shub/README.md](../shub/README.md).
@@ -815,3 +815,14 @@ See [questions/shub-ii-reset-and-roles.md](../../questions/shub-ii-reset-and-rol
 | board wiring | [IX-brick wiring](../../platforms/sn2/altix-3000.md#ix-brick-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at be23cad5e188 on 2026-12-21: 1 gaps fixed, 11 hardware-only, 6 model approximations listed below.
+
+- A block transfer finishes inside the control write and, with notify, stores 0 at the notification address; no busy state is visible between the start and the end.
+- The model refuses a control value other than zero fill (0x01, 0x11) or a notified copy (0x10), and a source, destination or notify address with bits 63:49 or 37:36 set.
+- The engines' second local window form (`0x141_0000`, used only by the PROM's credit top-up) is not decoded, although the page leaves it unknown; the model's manual states both a local form at `0x100_0000` and that this form is undecoded.
+- Every II register is a stored cell that resets to zero, including the inbound access words (the page infers all ones for the device mask) and the local access protection register (the header says all nodes allowed); only ILCSR bit 13 is forced.
+- A big window through a translation entry with the I/O bit set, and a window no widget answers, are refused; the page leaves both unknown.
+- An inbound PIC request is refused when its widget's bit in IIWA is clear; the device mask, CRB capture, marking and deallocation, and inbound ordering are not modelled, and every inbound write is coherent and immediate.
