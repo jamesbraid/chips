@@ -55,10 +55,18 @@ NetBSD driver facts were not individually reopened.
 - **Established**: the IRIX header calls the parts' decode chip-select only ("hardware checks only the
   chip select; any address within range is ok"). The two selects sit at IOC3 byte-bus offsets `0xa0000` (index
   port) and `0xc0000` (data port), `0x20000` apart (IRIX header; Linux uses the same offsets). IRIX stores
-  and loads the bare select address. OpenBSD's Bridge byte accessor exclusive-ors every byte address with 3, so
-  its access lands at select + 3, which is the "three bytes up" the sources mention; both reach the part
-  because the select alone decides. **Unknown**: the true width of one select's decode window (a schematic or
-  an IOC3 byte-bus description would settle it) and whether the IOC3 forwards wider accesses.
+  and loads the bare select address.
+- **Established** (public driver source, read at the cited lines): the byte lane a driver's byte access
+  reaches. OpenBSD openbsd-sgi `sys/arch/sgi/xbow/xbridge.c` at 2df91d80c104 gives IOC3, IOC4 and RAD1 the plain
+  bus-space tag in `xbridge_probe_device_hook`; only the swapping tag applies an exclusive-or with 3 to the byte
+  address. `sys/arch/sgi/pci/ioc.c` passes the plain tag to the RTC attach in `sys/arch/sgi/dev/dsrtc.c`, which
+  reads and writes at offset 0 of each select, so OpenBSD's byte access lands at select + 0. Linux
+  `arch/mips/include/asm/mach-ip30/mangle-port.h` at db2ddb871435 defines the byte swizzle as `port ^ 3`, and
+  `arch/mips/include/asm/io.h` applies it to `readb` and `writeb`, so Linux's access lands at select + 3. The two
+  drivers reach different bytes of the same select.
+- **Inferred**: both drivers work because the part decodes only the select, so the select's window covers both
+  bytes. **Unknown**: the true width of one select's decode window (a schematic or an IOC3 byte-bus description
+  would settle it) and whether the IOC3 forwards wider accesses.
 - **Established**: on the O2 the same part is directly mapped through MACE, one register per 0x100
   bytes in byte lane 7 (IRIX 6.5.30 and Linux both address it that way). That the part is a DS1685-family
   die is **inferred** from the register set. The path is covered in [coverage-mace.md](../mace/coverage.md) and
@@ -307,7 +315,7 @@ first write. A guest must therefore select the bank itself, as Linux does in pro
 ## Byte order and the byte bus
 
 **Established** (datasheet pages 9 and 18): every register is eight bits, so no field spans a byte; the century and year are separate bytes and the calendar format (binary or BCD)
-is the DM bit. **Established:** the Octane reaches the part through two byte ports on the IOC3 byte bus (an index port and a data port), and OpenBSD's byte accessor (exclusive-or with 3, read in source) moves a driver's byte three bytes above the address it names, while IRIX and Linux use the bare select address; the O2 reaches it through a MACE window one byte every 0x100, byte lane 7 of
+is the DM bit. **Established:** the Octane reaches the part through two byte ports on the IOC3 byte bus (an index port and a data port), and the byte lane a driver reaches depends on its accessor: OpenBSD's Bridge reads the select itself (offset 0), Linux's `readb` exclusive-ors the address with 3 (offset 3), both read in source (see Placement), while IRIX uses the bare select address; the O2 reaches it through a MACE window one byte every 0x100, byte lane 7 of
 a 64-bit word ("Year base and century as IRIX reads them"). Whether the IOC3 select answers across its whole span is **unknown**, but the IRIX header says only the chip select is decoded, so any address inside a select reaches the part (open question 1).
 
 ## Error behaviour
@@ -349,8 +357,8 @@ the calendar clock raises MACE ISA interrupt bit 8 (established in the MACE spec
 
 ## Open questions
 
-1. **Byte-bus span.** The three-byte offset is answered ("Placement": OpenBSD's exclusive-or 3, which the IRIX
-   header's chip-select-only decode makes harmless). Still open: how wide one select's decode window is, since
+1. **Byte-bus span.** Which byte lane each driver uses is answered ("Placement": OpenBSD reads offset 0, Linux
+   offset 3, and the chip-select-only decode lets both work). Still open: how wide one select's decode window is, since
    the selects are `0x20000` apart and the part decodes only the select. Settled by the IOC3's byte-bus
    description or a board schematic.
 2. **The Bridge interrupt route.** Linux puts the clock on Bridge pin 6, and OpenBSD takes the power event from
