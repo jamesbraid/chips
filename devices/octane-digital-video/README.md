@@ -725,7 +725,7 @@ From `srv_llvgi1_interface.o`, `srv_llvgi1_interrupt.o`, `srv_llvgi1_lib.o` and 
 
 | Offset in channel | Slot | Name | Role | Written by | Grade |
 |---|---|---|---|---|---|
-| `+0x000` | 0 | setup | channel configuration: pixel format, direction, mode bits; a software shadow holds it (the driver never reads it back) | `srv_dma_setup`, once per transfer set-up, value from the per-channel setup word | E (write), I (fields) |
+| `+0x000` | 0 | setup | channel configuration: pixel format and mode bits (whether it also carries the transfer direction is not established, see 20.4); a software shadow holds it (the driver never reads it back) | `srv_dma_setup`, once per transfer set-up, value from the per-channel setup word | E (write), I (fields) |
 | `+0x010` | 2 | intenab | interrupt enable; shadowed | `0x10` at abort (`srv_dma_abort_chan`) and in `srv_gio_dma_init`; at set-up the status-clear value ORed with `0x10` | E |
 | `+0x020` | 4 | hparam | horizontal parameters (active pixels, per `srv_dma_h_params`) | `srv_dma_h_params` | E (reg), I (fields) |
 | `+0x030` | 6 | vparam | vertical parameters (`srv_dma_v_params`) | `srv_dma_v_params` | E (reg), I (fields) |
@@ -1039,7 +1039,7 @@ The playback trace and this decode agree field for field, so the open fields of 
 
 ### 19.3 Descriptors and cache handling
 
-`srv_dma_req` (one routine for both directions) turns each page of the client buffer into a descriptor entry: a 64-bit value whose low 20 bits are the page's GIO DMA address shifted right by the page shift (14 in the trace), upper bits cleared, and the **last** entry with `0xf` in bits 35:32. It writes the array to host memory and does a cache operation on it (flags `0x29003`) unless `srv_coherency_war` is clear. Nothing in the driver distinguishes a write list from a read list; the board decides from the setup direction. E.
+`srv_dma_req` (one routine for both directions) turns each page of the client buffer into a descriptor entry: a 64-bit value whose low 20 bits are the page's GIO DMA address shifted right by the page shift (14 in the trace), upper bits cleared, and the **last** entry with `0xf` in bits 35:32. It writes the array to host memory and does a cache operation on it (flags `0x29003`) unless `srv_coherency_war` is clear. Nothing in the driver distinguishes a write list from a read list. How the board learns the direction is not established (20.4). E for the driver, U for the board.
 
 After a buffer completes, `_srv_dmrb_info` (called from `_srv_process_drb`) invalidates the CPU data cache over the buffer's pages (`dki_dcache_inval`, once per 16 KB page, both page lists when the record has `0x20`) when `srv_invalidate_war` is set, then builds a completion record and enqueues it to the client's FIFO (`dms_fifo_enq`). The record carries a UST taken from `nanotime` divided by 1000, the MSC, the request's start address plus offset and the buffer length. `dmBufferGetUSTMSCpair` in Smoke reads that pair for each captured frame. E (code), I (that the pair Smoke reads is this record).
 
@@ -1147,6 +1147,8 @@ Searched in `srv.a` and the n32 `mgv.so` (6.5.30; the 32-bit-ABI `mgv.so` was no
 | 23:16 | `0xa0` in one mode, else a byte returned by a helper chosen by bit 6 (`0x80` in the trace) | E (flow), U (what the helper computes) |
 | 43:32, 44 | `srv_dma_setup` (`0xfff`, 1) | E |
 | none found | 8, 9, 12, 16 to 22 other than the byte above, 50 to 63 | E (absence in the two objects), U (meaning) |
+
+**Direction and pixel depth.** The transfer direction reaches the driver only as bit 0 of the request flags (19.1), which picks the interrupt-enable base and the channel state. In `srv.a` and the 6.5.30 n32 `mgv.so` (the only objects searched) no code writes a dedicated direction bit into the setup word: the writers are the ones tabulated above (**established** for those two objects). So no direction bit is known, and which of the format bits 10 and 11, the field-dominance pair 6 and 7 or the byte in 23:16 it uses to tell a read from a write is **unknown** (route: the VGI1 documentation, or a capture of the setup word in each direction on a board). A model that reads a particular setup bit as the direction is choosing, not following this page. The stride is the width times the bytes per pixel that the format code gives (19.2); the playback trace has stride `0xb40` (2880) for a 720-pixel line (hparam `0x5a0` clocks at two clocks a pixel), so code 12 with bit 45 clear is 4 bytes a pixel (**inferred**: a division of two traced values by a rule the code states; the pixel-size table itself was not read, as `mgv.so` is not held in the reverse-engineering roots). What the board then stores per pixel is **unknown**.
 
 The route that settles bits with no writer and no meaning is the VGI1 chip documentation or a capture of the board's reaction to each bit. Request flag bits 1 and 2 (19.1): `srv_dma_setup` turns them into channel state `0x40` and `0x10000`. Both state bits are read later: `0x10000` by `srv_dma_start_dma`, together with a request-block flag, in a branch before it translates the descriptor address through the GIO DMA map; `0x40` is tested, together with `0x800000`, in the request-completion handler `srv_dma_drb_intrs`. What the flags mean to the board is U; neither branch was decoded further.
 
@@ -1314,3 +1316,16 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
 | board wiring | [identity](#1-identity), [why the graphics board matters](#23-why-the-graphics-board-matters) and [the graphics query behind "Unable to find IMPACT Graphics"](#13-the-graphics-query-behind-unable-to-find-impact-graphics-assuming-board-0) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at be23cad5e188 on 2026-12-21: 2 gaps fixed, 6 hardware-only, 8 model approximations listed below. Partial: skimmed sections 9 and 15 to 18 and 21 to 22 against the QEMU model's claims (identity, probe, register blocks, CC1 and VGI1 behaviour, capture, preview) rather than line by line; `srv-register-map.md` skimmed.
+
+- Capture is taken from setup-word bit 10; this page finds no direction bit in the setup word (20.4).
+- A frame is read from guest memory as 3-byte B G R pixels at a 4-byte-pixel stride; the page infers 4 bytes a pixel from the stride.
+- Each request ends half a field after its start vertical and a capture request lasts one field; the page gives only the order of events and that a buffer's expected end count is doubled in two modes.
+- Status bit 1 is added to every start vertical (0x23) and bit 4 when the trigger holds 1; the page says bit 1 is a descriptor boundary and bit 4 a trigger event.
+- Field interrupts use NTSC timing (16683333 ns) whatever format the guest selects; the PAL period the page records (20 ms) is not used.
+- The EDH and I2C parts, keyer and colour tables are plain storage, and indirect 37 bit 7 and 17 bits 0, 4 and 6 read zero.
+- The colour space converter's table load completes at once and its tables are not applied to the frame; the video-to-texture transfer starts nothing.
+- Preview windows use model-chosen rules for offsets, vertical start (stored, no effect), zoom scaling and freeze where the page lists the encodings unknown.
