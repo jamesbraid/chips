@@ -1,0 +1,21 @@
+{
+"assets":[],
+"identity":{"byte_order":"big","catalog":{"board":"l2","kind":"shipped","name":"prom/l2prom-unknown-78be6e20.bin","part":"","rev":"","sha256":"78be6e20f8f084f1263a88d1456a2029f34afcf2c77044779bc8ec84563ab0c8","size":2698572,"version":"unknown"},"container":"estf","family":"l2","file":"l2prom-unknown-78be6e20.bin","sha256":"78be6e20f8f084f1263a88d1456a2029f34afcf2c77044779bc8ec84563ab0c8","size":2698572,"transforms":[]},
+"kind":"prom",
+"schema":"sgi-prom",
+"segments":[
+{"build":20010620160914,"checks":[{"ok":true,"rule":"body-length"},{"ok":true,"rule":"record-word-sum"}],"compression":"none","cpu":"powerpc","entry":null,"file":"segments/l2.bin","format":"flat","id":null,"length":"0x292d24","load":"0xfe000000","name":"l2","offset":"0x28","parent":null,"regions":[],"sha256":"228630ffe3110d557c26c094c4d1d8c0197d5f373ef19a58f52958452befd651","stored_length":"0x292d24","version":"1.6.0"},
+{"checks":[],"compression":"gzip","cpu":"powerpc","entry":null,"file":"segments/kernel.bin","format":"flat","id":null,"length":"0x15ac6c","load":"0x0","name":"kernel","offset":"0x4a20c","parent":"l2","regions":[],"sha256":"ceae501b92ffdc05b75c1a86252daf8e1679a00ea259f2e2c225ae0f55127852","stored_length":"0x8aaf4"}
+],
+"strings":[
+{"address":{"address":"0xeb60c","offset":"0xeb60c","segment":"kernel"},"grade":"established","kind":"banner","text":"Linux version 2.4.5-sgil2 (dsd@esl3) (gcc version 2.95.2 19991030 (2.95.3 prerelease/franzo)) #1 Wed Jun 20 15:59:17 CDT 2001"},
+{"address":{"address":"0xfe000008","offset":"0x8","segment":"l2"},"grade":"established","kind":"banner","text":"SGI L2 Controller ROM 0.01"},
+{"address":{"address":"0xfe002050","offset":"0x2050","segment":"l2"},"grade":"established","kind":"banner","text":"SGI L2 Controller Boot Loader"},
+{"address":{"address":"0xfe040008","offset":"0x40008","segment":"l2"},"grade":"established","kind":"banner","text":"SGI L2 Controller ROM 0.01"},
+{"address":{"address":"0xfe041fa0","offset":"0x41fa0","segment":"l2"},"grade":"established","kind":"banner","text":"SGI L2 Controller Boot Loader"},
+{"address":{"address":"0xfe292cd8","offset":"0x292cd8","segment":"l2"},"grade":"established","kind":"version","text":"20010620160914 1.6.0"}
+],
+"tables":[],
+"tool":{"name":"promkit","revision":""},
+"version":1
+}

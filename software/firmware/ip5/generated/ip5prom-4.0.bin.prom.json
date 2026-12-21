@@ -1,0 +1,13 @@
+{
+"assets":[],
+"identity":{"byte_order":"big","catalog":{"board":"ip5","kind":"dumped","name":"prom/ip5prom-4.0.bin","part":"070-040x-008","rev":"","sha256":"49036d7d12b022494721b2666a6443306e4610946794043b2b35037d1df84010","size":131072,"version":"4.0"},"container":"raw","family":"ip5","file":"ip5prom-4.0.bin","sha256":"49036d7d12b022494721b2666a6443306e4610946794043b2b35037d1df84010","size":131072,"transforms":[]},
+"kind":"prom",
+"schema":"sgi-prom",
+"segments":[
+{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0x20000","load":null,"name":"image","offset":"0x0","parent":null,"regions":[],"sha256":"49036d7d12b022494721b2666a6443306e4610946794043b2b35037d1df84010","stored_length":"0x20000"}
+],
+"strings":[],
+"tables":[],
+"tool":{"name":"promkit","revision":""},
+"version":1
+}

@@ -1,0 +1,13 @@
+{
+"calls":[],
+"device_accesses":[],
+"functions":[],
+"image":{"file":"l2prom-unknown-78be6e20.bin","sha256":"78be6e20f8f084f1263a88d1456a2029f34afcf2c77044779bc8ec84563ab0c8"},
+"kind":"code",
+"matches":[],
+"modules":[],
+"objects":[],
+"schema":"sgi-prom",
+"tool":{"name":"promkit","revision":""},
+"version":1
+}
