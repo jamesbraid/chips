@@ -61984,7 +61984,7 @@
 {"doc":"software/firmware/ip32/prom-firmware-arcs.md#halt-vector-stubs-established","grade":"named-only","row":294816,"section":"Halt-vector stubs (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-arcs.md#halt-vector-stubs-established","grade":"named-only","row":294817,"section":"Halt-vector stubs (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":294823,"section":"Boot menu and monitor commands","state":"To do"}
-{"doc":"software/firmware/ip32/prom-assets.md#sound","grade":"understood","row":294827,"section":"Sound","state":"Done"}
+{"doc":"software/firmware/ip32/prom-assets.md#sound","grade":"named-only","row":294827,"section":"Sound","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-video-i2c.md#the-mace-i2c-controller-as-the-code-drives-it-established-for-the-bits-tested","grade":"named-only","row":294839,"section":"The MACE i2c controller as the code drives it (established for the bits tested)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-video-i2c.md#the-mace-i2c-controller-as-the-code-drives-it-established-for-the-bits-tested","grade":"named-only","row":294840,"section":"The MACE i2c controller as the code drives it (established for the bits tested)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-video-i2c.md#the-mace-i2c-controller-as-the-code-drives-it-established-for-the-bits-tested","grade":"named-only","row":294841,"section":"The MACE i2c controller as the code drives it (established for the bits tested)","state":"To do"}
