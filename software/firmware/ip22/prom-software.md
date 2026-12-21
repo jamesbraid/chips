@@ -174,7 +174,7 @@ Slot numbering and names follow the public ARC layout (NetBSD `struct arcbios_fv
 | `0x00` | 0 | `0xbfc377cc` | Load (path, top, &entry, &low) | established |
 | `0x04` | 1 | `0xbfc37918` | Invoke | established |
 | `0x08` | 2 | `0xbfc37c24` | Execute (Load then Invoke) | established |
-| `0x0c` to `0x18` | 3-6 | `0xbfc00618`, `0xbfc00620`, `0xbfc00628`, `0xbfc00630` | Halt, PowerDown, Restart, Reboot: Halt, Restart and Reboot load `s0` = 1, 3, 4 and jump to `0xbfc006cc`; PowerDown jumps to `0xbfc00e40` | inferred |
+| `0x0c` to `0x18` | 3-6 | `0xbfc00618`, `0xbfc00620`, `0xbfc00628`, `0xbfc00630` | Halt, PowerDown, Restart, Reboot: Halt, Restart and Reboot load `s0` = 1, 3, 4 and jump to `0xbfc006cc`; PowerDown jumps to `0xbfc00e40` (routines under [Halt, power-down, restart and reboot entries](#halt-power-down-restart-and-reboot-entries-ip22-53-rev-e)) | inferred names, established routines |
 | `0x1c` | 7 | `0xbfc00638` | EnterInteractiveMode: if the caller is inside the PROM and the `0xfeeddead` marker is set, it re-enters the monitor (`0xbfc43e9c`, or `0xbfc02cf0` with a fresh stack); otherwise it restarts with `s0` = 5 | inferred |
 | `0x20` | 8 | null | ReturnFromMain (NetBSD name; null here) | established |
 | `0x24` to `0x3c` | 9-15 | `0xbfc31fa8`, `31fb4`, `31fd8`, `31fe4`, `32034`, `322f8`, `3a3c0` | GetPeer, GetChild, GetParent, GetConfigurationData, AddChild, DeleteComponent, GetComponent | inferred (AddChild verified by its callers) |
@@ -196,6 +196,24 @@ There is no TestUnicodeCharacter or GetDisplayStatus slot: the vector is 140 byt
 Private vector, 13 entries (names unknown): `0x9fc0d1e8`, `0x9fc101f4`, `0x9fc378a4`, `0x9fc37c00` (calls Invoke), `0x9fc37d48`
 (sets a flag at `0xa8746004` and calls Execute), `0x9fc39510`, `0x9fc395b0`, `0x9fc16100`, `0x9fc35990`, `0x9fc37660` (stub returning 1),
 `0x9fc0c320` (returns 0), `0x9fc42390`, `0x9fc36edc`.
+
+## Halt, power-down, restart and reboot entries (IP22 5.3 Rev E)
+
+Read by listing; what IRIX calls and when is on [how IRIX restarts, halts and powers off](../../../platforms/ip22/restart-halt-and-power-off.md). All routines below are in the 5.3 Rev E image.
+
+**Stubs (established).** Halt (`0xbfc00618`), Restart (`0xbfc00628`) and Reboot (`0xbfc00630`) load `s0` = 1, 3 and 4 and fall into the common entry at `0xbfc006cc`. EnterInteractiveMode (`0xbfc00638`) checks the `0xfeeddead` marker at `0xa87c7d40` and a flag in PROM memory (`0xa8740dc8`); if the PROM was running it re-enters the monitor, else it loads `s0` = 5 and enters the common entry. PowerDown (`0xbfc00620`) jumps straight to the power-down routine at `0xbfc00e40`.
+
+**Common entry `0xbfc006cc` (established; subroutine names inferred).** It sets the status register to `0x30400000` (kernel mode, bootstrap vectors, both coprocessor bits), then calls in order:
+
+1. `0xbfc00ab4`, which stops the HPC3 DMA channels (inferred from the registers it touches);
+2. `0xbfc00b2c`, which starts the AES transmit side (inferred);
+3. `0xbfc0083c`, which clears PROM memory and sweeps the caches;
+4. `0xbfc04634`, which resets the graphics board;
+5. `0xbfc02714` with argument 0, which sets up the PROM's own software state.
+
+It then dispatches on `s0`. Restart (3) runs the restart routine `0xbfc028c8`: it shows "Okay to power off the system now. Press any key to restart." (string at file offset `0x52f32`) through the dialog routine `0xbfc47408`, plays a short tone (`0xbfc03570`), calls `0xbfc0e1b8` (reads the clock command register and a one-character setting compared against `y` and `Y`; purpose not traced), then calls the start-up routine `0xbfc10240`. The wait for a key is inferred to be inside the dialog routine; the listing of the restart routine has no other wait. For the other values the entry calls `0xbfc0e1b8` first. Halt (1) runs `0xbfc02878`, which shows a similar message ending "Press RESET button to restart." and spins. Reboot (4) runs `0xbfc0294c`, which tries an autoboot (`0xbfc47fb0` with three zero arguments) and, if it fails, prints "Unable to boot; press any key to continue" and enters the monitor. EnterInteractive (5) enters the monitor at `0xbfc02cf0`. No store to the memory controller reset window was found in the top level of the entry or of its five callees; their own callees were not read, so a reset deeper down is not excluded (**unknown**). Would settle it: a listing of the callees' callees.
+
+**Power-down `0xbfc00e40` (established).** Also the fall-through of the power-switch exception handler (`0xbfc00e30`). It sets bit 3 of the DS1286 command register and zeroes the watchdog alarm registers (`0x30`, `0x34`); stores `0xf3` to the front-panel word (`0xbfbd9850`) and waits about a million loop counts, repeating while local-1 status (`0xbfbd900b`) bit 1 (power switch held) is set; then loops storing `0xfffffffe` to the panel word, waiting, reading the clock command register, and if the alarm flag is clear retrying, else setting bit 2 and reading the hour-alarm register. It never returns. The last loop matches the kernel's `cpu_powerdown`, so a PROM power-down and a kernel power-down end in the same panel write. The IP24 image (`333a0b2e…`) was not read for these entries.
 
 ## Environment and NVRAM (established)
 
