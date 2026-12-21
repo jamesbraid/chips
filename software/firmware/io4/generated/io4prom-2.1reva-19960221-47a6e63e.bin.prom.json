@@ -1,0 +1,15 @@
+{
+"assets":[],
+"identity":{"byte_order":"unknown","catalog":{"board":"io4","kind":"shipped","name":"prom/io4prom-2.1reva-19960221-47a6e63e.bin","part":"","rev":"A","sha256":"47a6e63ee9f77a97baf81da6c77d868c816a72cc41039f77ae4307c3bc1a4d95","size":1029914,"version":"2.1"},"container":"raw","family":"io4","file":"io4prom-2.1reva-19960221-47a6e63e.bin","sha256":"47a6e63ee9f77a97baf81da6c77d868c816a72cc41039f77ae4307c3bc1a4d95","size":1029914,"transforms":[]},
+"kind":"prom",
+"schema":"sgi-prom",
+"segments":[
+{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0xfb71a","load":null,"name":"image","offset":"0x0","parent":null,"regions":[],"sha256":"47a6e63ee9f77a97baf81da6c77d868c816a72cc41039f77ae4307c3bc1a4d95","stored_length":"0xfb71a"}
+],
+"strings":[
+{"address":{"address":"0xbfc04199","offset":"0x4199","segment":"image"},"grade":"established","kind":"banner","text":"SGI Version 2.1 Rev A MIPS3,   Feb 21, 1996"}
+],
+"tables":[],
+"tool":{"name":"promkit","revision":""},
+"version":1
+}

@@ -1,0 +1,13 @@
+{
+"assets":[],
+"identity":{"byte_order":"unknown","catalog":{"board":"io4","kind":"shipped","name":"prom/io4prom-unknown-f32d8360.bin","part":"","rev":"","sha256":"f32d8360e21ebd84461ffa827ecd93acac6d8a41a0bfaf380df8311e090fb159","size":697424,"version":"unknown"},"container":"raw","family":"io4","file":"io4prom-unknown-f32d8360.bin","sha256":"f32d8360e21ebd84461ffa827ecd93acac6d8a41a0bfaf380df8311e090fb159","size":697424,"transforms":[]},
+"kind":"prom",
+"schema":"sgi-prom",
+"segments":[
+{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0xaa450","load":null,"name":"image","offset":"0x0","parent":null,"regions":[],"sha256":"f32d8360e21ebd84461ffa827ecd93acac6d8a41a0bfaf380df8311e090fb159","stored_length":"0xaa450"}
+],
+"strings":[],
+"tables":[],
+"tool":{"name":"promkit","revision":""},
+"version":1
+}
