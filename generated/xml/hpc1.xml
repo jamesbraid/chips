@@ -2,7 +2,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1beb20faf2a55d5924ca0bb8f3d9870b46463eb4e196b90be2a5ae4bd987ebee -->
+<!-- input sha256 c06ea8f5127aeea98b7276f70be735d0629e07045732447d56a1c0116574685f -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="shipped code">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped driver object, the shipped header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>

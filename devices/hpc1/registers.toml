@@ -168,7 +168,7 @@ doc = "Ethernet channel control: reset, interrupt clear and loopback. Reading bi
 reset = { bits = [0, 0], grade = "established", doc = "Reset the Ethernet chip and the channel; held for at least 10 microseconds." }
 clear_int = { bits = [1, 1], grade = "established", doc = "Write 1 to clear the channel interrupt; reads 1 while an interrupt is pending." }
 bit2 = { bits = [2, 2], grade = "unknown", doc = "The NetBSD header names it loopback-enable. The shipped code writes it set (7, 4, 6) in operation and NetBSD leaves it clear (3 then 0), so its polarity is not settled." }
-clear_overflow = { bits = [3, 3], grade = "inferred", doc = "Clear the receive buffer overflow condition, by the NetBSD header; the shipped driver writes it once, after an overflow." }
+clear_overflow = { bits = [3, 3], grade = "inferred", doc = "Clear the receive buffer overflow condition, by the NetBSD header. The shipped interrupt handler reads this register, tests bit 3 and writes 12 when it is set, so it reads one after an overflow; that the write clears it is inferred." }
 
 [registers.enet_rcv_count]
 offset = 0x44

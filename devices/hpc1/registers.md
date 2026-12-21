@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1beb20faf2a55d5924ca0bb8f3d9870b46463eb4e196b90be2a5ae4bd987ebee -->
+<!-- input sha256 c06ea8f5127aeea98b7276f70be735d0629e07045732447d56a1c0116574685f -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -149,7 +149,7 @@ Ethernet channel control: reset, interrupt clear and loopback. Reading bit 1 rep
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3 | `clear_overflow` | inferred |  | shipped code; NetBSD register header; Indigo PROM | Clear the receive buffer overflow condition, by the NetBSD header; the shipped driver writes it once, after an overflow. |
+| 3 | `clear_overflow` | inferred |  | shipped code; NetBSD register header; Indigo PROM | Clear the receive buffer overflow condition, by the NetBSD header. The shipped interrupt handler reads this register, tests bit 3 and writes 12 when it is set, so it reads one after an overflow; that the write clears it is inferred. |
 | 2 | `bit2` | unknown |  | shipped code; NetBSD register header; Indigo PROM | The NetBSD header names it loopback-enable. The shipped code writes it set (7, 4, 6) in operation and NetBSD leaves it clear (3 then 0), so its polarity is not settled. |
 | 1 | `clear_int` | established |  | shipped code; NetBSD register header; Indigo PROM | Write 1 to clear the channel interrupt; reads 1 while an interrupt is pending. |
 | 0 | `reset` | established |  | shipped code; NetBSD register header; Indigo PROM | Reset the Ethernet chip and the channel; held for at least 10 microseconds. |

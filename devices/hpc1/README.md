@@ -22,7 +22,7 @@ clock, the interrupt controller and the DSP firmware interface. This page record
   software expectation, never seen on hardware.
 - **Receive count `0x5ed` against the armed `0x632`.** They are two different driver constants, not one number minus another. Each is the
   most bytes the receive DMA may write into one armed buffer. The boot PROM arms 1514 + 3 = 1517 (`0x5ed`) bytes; the IRIX kernel arms 1514 + 8 + 64 = 1586 (`0x632`), with 8 and 64 bytes of
-  extra room beyond the 1514-byte frame. Under IRIX a received frame's length is `0x62f` minus the remaining count. **Established.**
+  extra room beyond the 1514-byte frame. Under IRIX a received frame's length is `0x62f` minus the remaining count. The buffer holds two leading bytes (value unknown, no software reads them), then the frame without its check sequence, then one receive-status byte, so the PROM's `0x5ed` is 2 + 1514 + 1; the status byte is at buffer offset `0x632 - remaining - 1` for IRIX, and software accepts a frame only if status bit `0x20` is set ([receive frame layout](../../platforms/ip20/ethernet.md#receive-frame-layout-and-status-established)). **Established** for the layout (the PROM, the IRIX driver and NetBSD agree); the chip-side writing is the software expectation.
 - **Transmit descriptors are never written by the chip.** The driver sets word 0 bit 30 (its own "posted" flag) when it queues a
   frame and clears it when it reclaims; word 0 bit 31 is end-of-packet, bit 15 interrupt-when-done, and word 1 bit 31 end-of-chain,
   which the driver leaves set on the last queued descriptor and clears on the old tail when it chains a new frame. After a chain
@@ -42,7 +42,7 @@ clock, the interrupt controller and the DSP firmware interface. This page record
   of byte address split over `+0x184` (15:0) and `+0x188` (27:16), start word in the DSP's SRAM view at `+0x18c`, `1` or `3` at
   `+0x190` to start host-to-DSP or DSP-to-host. Folded mode (bit 2) is never used by shipped code: **unknown**. The counter at `+0x194` is a read-only 24-bit
   free-running counter whose rate no source states (**unknown**; the diagnostics' comment calls it the GIO bus clock; the R3000 kernel assumes 33.3, 25 or 30 MHz by graphics board, below, **inferred**).
-  `+0x1b4` is written `0x4100` by the DSP programs, fields **unknown**. Detail:
+  `+0x1b4` is written `0x4100` by the DSP programs, fields **unknown**. The DSP programs also store an interrupt-configuration word at `+0x1a8` (the DSP's `y:$ffea`); no host code and no register-file entry names it, so a host access there has no known effect (**unknown**; the stores and their values are on the microcode page). Detail:
   [the DSP-side register table](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it). Grades as there.
 - **IP12 (R3000 Indigo) against IP20.** The DSP register block, the handshake pair `+0x198` and `+0x1a0` and the DSP interrupt (INT2 local 1 bit 4) are the
   same in both boards' headers and both `hdsp` driver objects. Differences are the endian byte (`+0xc3`: the R3000 kernel
@@ -115,7 +115,7 @@ names lanes in field bits. **Established** (header, both orders; kernel and PROM
 | `+0xd00` to `+0xd2f` | three Z85C30 serial blocks of 16 bytes | established |
 | `+0xd30` to `+0xd3f` | fourth 16-byte block: the two headphone gain converters at `+0xd30` and `+0xd34` | established |
 | `+0xe00` to `+0xe7f` | real-time clock, one byte register per word | established |
-| `+0x50000` | board revision word (physical `0x1fbd0000`) | established that it is read; that the HPC itself decodes it is unknown |
+| `+0x50000` | board revision word (physical `0x1fbd0000`) | established that it is read; that the HPC itself decodes it is unknown. IP20 software reads `(~word & 0x7000) >> 12` as the revision; the R3000 board's kernel takes bits 14:12 without inversion, and bit 15 set means an Indigo ([IP12 page](../../platforms/ip12/README.md)); the IP20 parity code switches on from revision 2 ([IP20 page](../../platforms/ip20/README.md)) |
 | `+0x60000` to `+0x7ffff` | DSP SRAM, 24-bit words in 32-bit slots, 128 KB | established (header, PROM load routine) |
 | PROM at `0x1fc00000` | the boot PROM follows the window | established |
 
@@ -220,7 +220,7 @@ Sequence that the IRIX driver issues, which is what the receive and transmit cha
    to `+0x38`, then writes the receive command again with bit 0 also set (`0x3f`).
 4. Transmit (`ec_transmit`): writes the queue head to `+0x10`, `+0x20`, `+0x24` and starts transmit by writing `0x400000` to `+0x34`.
 5. Interrupt (`if_ecintr`): reads `+0x3c` bit 1 (pending), reads `+0x38` and `+0x34` for the channel state, acknowledges by writing 6 to
-   `+0x3c` (clear interrupt, bit 2 kept set), clears a receive overflow by writing 12 (`0x0c`), and sets `+0x2c` to its delay value.
+   `+0x3c` (clear interrupt, bit 2 kept set), and sets `+0x2c` to its delay value. On a separate path it reads `+0x3c`, tests bit 3 and, when set, writes 12 (`0x0c`: clear overflow, bit 2 kept) (IP12 `if_ec2.o`, `if_ecintr+0x5c4` to `+0x600`). So bit 3 reads one after a receive overflow. **Established** for the read, the test and the write; that the write clears the bit is **inferred**; which frames set it is **unknown**.
 
 The kernel and the PROM write the same registers at the same offsets. The PROM's reset writes 5 to `+0x3c` where the kernel writes 7 (the PROM sets
 reset and bit 2, without clearing an interrupt). **Established.**
@@ -609,3 +609,19 @@ All **unknown** after the held sources unless marked. No HPC1 specification is h
 | board wiring | [Interrupt status](#interrupt-status) (which INT2 source each channel drives) and [Address window](#address-window) (peripheral decode) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at be23cad5e188 on 2026-12-21: 4 gaps fixed, 10 hardware-only, 11 model approximations listed below.
+
+- Every reset value is zero (the page leaves all unknown); the endian word's revision bits read zero and the pre-1.5 variant raises a bus error on a store to `+0xc0`.
+- The parallel channel is a placeholder except `+0xac`, which drops bits 31:28; `+0x134` and the control register read zero.
+- Receive completion clears both bit 31 and bit 30 of descriptor word 0; the two leading buffer bytes are written as zero.
+- Ethernet channels run a whole chain inside the start write; a frame over 4096 bytes, one over 32 descriptors, an empty frame and more than 256 frames per start are model limits the page does not state.
+- A received frame larger than the armed count is dropped and sets overflow; it does not spill into the next descriptor.
+- The Ethernet interrupt is raised for a chip interrupt or a descriptor with bit 15; the hardware rule is unknown.
+- SCSI: `+0x98` and `+0x9c` read zero (no FIFO), descriptors are not written back, a chain of more than 16 empty descriptors stops the channel, transfers are instant.
+- DSP without the DSP core: a synthetic reply sets `+0x198` to `0xffff` and status bit 1 when bit 0 of `+0x1b0` clears with word 0 not all ones, and a stand-in writes revision 10 and the run state; `+0x194` reads zero on the R4000 board.
+- DSP DMA completes instantly, folded mode is refused, and a transfer outside memory still sets end of DMA.
+- Empty GIO slots answer every access with a bus error; unlisted window ranges read zero and drop writes.
+- The `board-rev` word is a model property, default 0, inverted into bits 14:12 only.
