@@ -51,7 +51,7 @@ Rating: established. What the shipped IRIX 6.5.30 code does is read from binarie
   selects the path for revision 0, 0xa1 the path for revision 1.1. No shipped routine compares it with another value.
   The PROM's low-level helper at `0xbfc06708` returns `id & 0xf`. The compares sit in the routine at `0x8102f8d0` (0xa0 builds no graphics record, 0xa1 names it `SGI-CRM, Rev B` or `Rev C` by bit 0 of the engine control word) and `display_init` (0xa1 only; see [software/firmware/ip32/prom-firmware-gbe.md](../../software/firmware/ip32/prom-firmware-gbe.md)).
 - Why the kernel reads bits 63:32: the upper word is a minor-revision discriminator of the pre-1.5 parts (0 is 1.1, 1 is 1.3, larger is 1.4), by the IRIX return values and NetBSD's attach text agreeing ([devices/crime/coverage.md](coverage.md)). What a 1.5 holds there is **unknown**; the specification's identification register has only bits 7:0
-  (ID value 7:4, revision 3:0). See the open entry. A shipped part does hold a nonzero upper word: the QEMU manual page for CRIME reads the NYCBUG dmesgd 5290 NetBSD 9.99.31 report of an R12000 O2 as `rev 1.4 (CRIME_ID: 17592186044577)`, that is `0x1000000000a1`, upper word `0x1000` (observed for that machine; that capture was not re-read here), and the OpenBSD 5.2-current report (dmesgd 2432) prints `crime rev 10.1`, which its attach code formats from the ID nibble and revision, so the low byte is `0xa1` (inferred from the print format). No public capture shows `0xb1`.
+  (ID value 7:4, revision 3:0). See the open entry. A shipped part does hold a nonzero upper word: the QEMU manual page for CRIME reads the NYCBUG dmesgd 5290 NetBSD 9.99.31 report of an R12000 O2 as `rev 1.4 (CRIME_ID: 17592186044577)`, that is `0x1000000000a1`, upper word `0x1000` (observed for that machine; the report was re-read on 2026-12-21 and prints exactly that line, for a NetBSD/sgimips 9.99.31 boot on an O2 with an R12000, revision 2.3), and the OpenBSD 5.2-current report (dmesgd 2432) prints `crime rev 10.1`, which its attach code formats from the ID nibble and revision, so the low byte is `0xa1` (inferred from the print format). No public capture shows `0xb1`.
 - A CRIME 1.5 resets to `0xb1` (spec Table 5-8). It does not satisfy the IP32 graphics probe: `crimeProbe` returns 0 for it, and `crime_earlyinit` treats only a return of 1 as success (established: `crime_earlyinit` returns 0 at once when `crimeProbe` returns 0, by the branch at 0x4e98 to 0x52cc and on to the common return at 0x5180; it initialises no graphics state on that path). The PROM compares the word with `0xa0` and `0xa1` only, so `0xb1` matches neither graphics path. The kernel's own `get_crimerev` never tests the high nibble (the published source has the "No CRIME chip found" panic compiled out), so a `0xb1` part is classed as revision 1.1 from its low nibble and takes the `0x48` status layout. Established; whether a real 1.5 boots the shipped IRIX 6.5.30 graphics is unknown.
 
 ## Register inventory
@@ -163,6 +163,19 @@ pairing, `0x270` with "Repl", rests on that order alone, hence inferred; the reg
 
 ### CPU interface control (`0x8`)
 
+Field layout (established, specification Table 5-9, printed pages 5-26 and 5-27; the other bullets say what the code does with them):
+
+| Bits | Field | Access | Reset |
+|---|---|---|---|
+| 13 | R5000 SysADC check control (not used in CRIME 1.5) | read/write | 0 |
+| 12 | CRIME SysADC check control (not used in CRIME 1.5) | read/write | 0 |
+| 11 | cold reset, set by software or the watchdog and cleared by hardware | read/write | 0 |
+| 10 | soft reset (not used in CRIME 1.5) | read/write | 0 |
+| 9 | watchdog enable | read/write | 0 |
+| 8 | endianness, 1 for big | read only | none |
+| 7:5 | JUICE: coherent loads above 8 MB (001) to 32 MB (111), in 4 MB steps, are ignored; 000 ignores all coherent loads | read/write | 001 |
+| 4:0 | reserved | read only | 0 |
+
 - Written bits (established): `mlreset` reads the register, then writes it. For a processor whose implementation field
   (`PRId` bits 15:8) is below 0x23 it clears bits 13, 12 and 9 (mask `0x3200`); otherwise it clears bit 9 and sets bits
   13:12 (`0x3000`). The PROM's reset code reads bits 13:12 and compares them with `0x3000`. The specification lists bit
@@ -199,7 +212,7 @@ bits. So the counter is writable and 32 bits of it are used; the PROM's 66 ticks
 - Hardware interrupt (`0x28`): the graphics object's `crime_init` reads it, ANDs `0xfff0ffff` and stores it back,
   clearing the four GBE interrupt bits 19:16 (the specification says a GBE interrupt is cleared by writing 0 to its bit).
   The probes test bits 21, 20 and 7 (below).
-- Writable bits: per the specification as the QEMU manual page cites it (pages 109 to 111 and 116 to 118; not re-read here), the hardware register's read/write bits are 30, 29:28, 24:22 and 19:16, every other bit is read-only, and bit 31 is a registered copy of the VICE interrupt pin. The scanned code writes this register only to clear bits 19:16 and, in the PROM, with 0. QEMU's legacy profile latches bit 31 where the specification latches bit 30 (an approximation; the specification's side looks right, and no scanned code depends on it).
+- Writable bits (established, specification Table 5-13, printed pages 5-29 and 5-30, and section 5.7.2, printed page 5-21): the hardware register's read/write bits are 30, 29:28, 24:22 and 19:16, every other bit is read-only, and bit 31 is a registered copy of the 100 MHz VICE interrupt pin. The software interrupt register (Table 5-12, printed page 5-29) is read/write in bits 31:30, 29:28 and 24:0, and the enable register (Table 5-11) in all 32 bits; every reset value is 0. The scanned code writes this register only to clear bits 19:16 and, in the PROM, with 0. QEMU's legacy profile latches bit 31 where the specification latches bit 30 (a model difference; the specification's side looks right, and no scanned code depends on it).
 - Cross-references to the graphics side: `crimeFifoFullHandler` reads `0x10` and tests bit 26 (rendering engine FIFO full,
   level sensitive). `0x8168` is the body that follows the 8-byte `add_ioboard` symbol in IP32's `kernel.o` (the symbol at `0x8160`
   is a bare return; objdump labels the body `add_ioboard+0x8`, past the recorded size). It writes two registers in the VICE window
@@ -254,6 +267,11 @@ Decode routine at `kernel.o` `0x105c4` (read in full), printed as `MEMORY Error/
 | 20 | soft ECC error, same bit-24 rule | established |
 | 24 | R/M/W flag for 22, 21 and 20 (specification: "ECC read error during a read-modify-write") | established (the specification gives the same bit meaning) |
 | 18, 17, 16, 15, 7 | access source: CPU, VICE, GBE, RE, MACE (the single bit under mask `0x78080`; none or several prints "UNKNOWN ACCESS TYPE") | established |
+| 23 | ECC read error; the kernel never tests it | established by the specification (Table 6-16, printed page 6-33) only |
+| 19 | reserved, read/write, reset 0 | established by the specification only |
+| 14:8, 6:0 | rendering engine source id and MACE source id, qualifying bits 15 and 7; the kernel never reads them | established by the specification only |
+
+The specification does not define a hard or a soft ECC error. Reading a soft error as a corrected single-bit error and a hard error as an uncorrected one fits its ECC text (inferred; an emulator that never injects ECC errors does not need the distinction).
 
 `ecc_handler` (`0xd894`, the R10000 cache-error exception path) reads `0x48`, `0x250`, `0x40` and `0x258`, tests
 `0x250 & 0x240000` (hard error with CPU access), `0x48 & 5 == 5` and, for the ten-bit layout, `0x48 & 0x201 == 0x201`, and in
@@ -317,7 +335,7 @@ numbers are printed pages of the CRIME 1.5 Specification, revision 0.3.
   kernel's three-bit layout. The address register (p. 5-32) is treated by the kernel as an opaque doubleword.
 - Memory error status (pp. 6-32 to 6-33): bits 27, 26, 25 invalid address (RMW, write, read), 24 ECC read error during
   RMW, 23 ECC read error, 22 multiple hard errors, 21 hard error, 20 soft error, 18 CPU, 17 VICE, 16 GBE, 15 RE, 7 MACE:
-  the kernel's decode matches every bit it uses. Bank control (p. 6-32): bit 8 SDRAM size, 4:0 compare bits, as the sizing
+  the kernel's decode matches every bit it uses. Bank control (p. 6-32): bit 8 SDRAM size, 7:5 reserved (read only, reset 0), 4:0 compare bits (reset to the bank number), as the sizing
   routines use them. Memory controller control (p. 6-30): bit 0 ECC enable.
 - Timer (p. 5-31): 31:0 value; the specification's 66.7 MHz is consistent with the PROM's 66 ticks per microsecond.
 
@@ -449,6 +467,19 @@ Every Unknown in the questions above would be settled by a read or store test on
 
 ## DMA, banks and descriptors
 
+CPU address windows CRIME answers (established, specification Table 3-1 and section 3.1.2, printed pages 3-3 and 3-4; the full map with the other ASICs' windows is in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/memory.md#cpu-address-windows-and-aliases)):
+
+| Physical address | Size | Window |
+|---|---|---|
+| `0x00000000` | 256 MB | low memory, the alias KSEG0 reaches |
+| `0x10000000`, `0x12000000` | 32 MB each | frame buffer and depth buffer, linear access |
+| `0x14000000` | 32 MB | CRIME registers |
+| `0x20000000` | 512 MB | high memory alias; the table marks the responder with a question mark and the text says it aliases the upper 512 MB of the 1 GB window below (inferred: same memory as offset 512 MB and up of the full window) |
+| `0x40000000` | 1 GB | full memory |
+| `0x80000000` | 1 GB | memory with ECC checking and correction suppressed; ECC is still generated on writes and a partial write still reads, merges and writes back |
+
+A memory location must be reached through only one of the low alias, the high alias and the full window, or the caches see incoherent copies. The frame and depth buffer windows' mapping onto tiled memory is unknown (no shipped code touches them).
+
 - Established (Specification Table 6-14, printed page 6-32): the memory controller serves eight banks. A bank is selected
   when bits 4:0 of its control register match request address bits 29:25 (16 Mbit parts) or bits 4:2 match bits 29:27
   (64 Mbit parts, bit 8 set). The PROM's sizing loop and the monitor's `cpu_get_memsize` read the same fields
@@ -458,7 +489,7 @@ Every Unknown in the questions above would be settled by a read or store test on
   (7, with a source id in 6:0). The IRIX decode agrees ([Memory error status](#memory-error-status-0x250-address-0x258-ecc-registers)).
 - The descriptor and translation formats each master uses are not CRIME's own: the rendering engine's tile translation tables
   are in [TLB pages](#tlb-pages) and the memory transfer engine in [Memory transfer engine registers](#memory-transfer-engine-registers),
-  with the layout of a table entry in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/memory.md#cpu-address-windows-and-aliases-pass-6);
+  with the layout of a table entry in [the crime repository](https://github.com/jamesbraid/crime/blob/main/devices/re/memory.md#cpu-address-windows-and-aliases);
   MACE's per-channel descriptor blocks are on [the MACE video page](../mace_video_out/mace-video.md#dma-and-descriptor-formats)
   and the MACE audio and Ethernet pages; the VICE descriptors are on [the VICE page](../vice/README.md).
 - Established (Specification section 6.2.3.2 and Tables 6-3 to 6-5, printed pages 6-13 and 6-14): the memory controller has five
@@ -1281,3 +1312,17 @@ The deep behaviour of the registers, the rendering engine and the memory control
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 0f1117da052c on 2026-12-21: 7 gaps fixed, 10 hardware-only, 9 model approximations listed below. The read covered the CPU interface, interrupt, error, timer and memory-controller parts of the page against the model's register file; the rendering engine sections were not re-read.
+
+- The software interrupt register accepts only bits 29:28 (30:28 in the legacy profile); the specification makes bits 31:30, 29:28 and 24:0 writable.
+- The legacy profile latches hardware interrupt bit 31 where the specification latches bit 30.
+- No CPU access sets hardware interrupt bits 20 or 21 or the CPU error registers, so IRIX's bad-address probes (which test bits 21, 20 and 7 of `0x28`) never see a failure from CRIME.
+- The memory error status sets only bits 25 and 26, none of the client, multiple-error or ECC bits; a write of zero is refused, ignored or honoured depending on profile.
+- The control register reads `0x120` (1.5 profile) or `0x100` (legacy), so the coherent-read limit reads 001 or 000 where the reset is 001, and a write that sets bit 11 with any other bit is refused.
+- The watchdog is not modelled and reads zero.
+- Eight-bank profile: a bank with no backing reads zero and drops writes (a real empty bank's answer is unknown), and the QEMU manual page says both that a 16 Mbit bank (bit 8 clear) faults and that a 32 MiB bank is placed with bit 8 clear, which the owner should reconcile.
+- ECC is not modelled: `0x200` reads zero, `0x260` to `0x270` hold only the stored replacement byte.
+- The timer counts virtual time, or the first vCPU thread's CPU time with `x-timer-clock=cpu-time`.
