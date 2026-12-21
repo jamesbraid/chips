@@ -17,7 +17,7 @@ owner's `hinv` pages cited below were checked only for the Onyx2 deskside postin
 
 Grades on this page (the labels of [AGENTS.md](../../AGENTS.md), with this page's reading of each): **established** means a manual states it; **observed** means a real listing
 shows it; **software expectation** means a routine read in full or a driver states it; **inferred** means a reasoned reading, including what a public driver expects; **unknown** means
-no held source settles it.
+no held source settles it. **Approximation** is as in [AGENTS.md](../../AGENTS.md).
 
 ## Composition
 

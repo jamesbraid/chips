@@ -279,7 +279,7 @@ the same spacing (`0x8e0`); 2.25 has one table at `0xfff77070`.
 
 ### PAL_B 5.73 br.ia at 0xffed641c
 
-Re-read in the Ghidra slot listing of `snprom-10.54-70399`; the bundle is `0xffed6410` and this is its slot 2. Grades: established (code as read), inferred, unknown.
+Re-read in the Ghidra slot listing of `snprom-10.54-70399`; the bundle is `0xffed6410` and this is its slot 2. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 - **Gate (established).** msr[1225] is read at `0xffed6300`. Bit 14 or bit 2 set goes to `0xffed6360`, the `br.ia` path; both clear calls the loader at `0xffe96d40` with return address `0xffed6350`, which branches to `0xffed75e0`. So the `br.ia` and the loader are alternatives, not a sequence.
 - **Operands (established).** b1 = `0x80000000ffffffe0` (`movl r9` at `0xffed6366`, `mov b1=r9` at `0xffed63ec`); b0 = r12 + `0x2130` = `0xffed75e0`, with r12 = `0xffed54b0` from `mov r12=ip` at `0xffed54b6` (static read); r3 = 1, r5 = 0, r1 = `0x99` (`0xffed62fc`, no later write before the `br.ia`).

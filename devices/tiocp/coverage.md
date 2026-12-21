@@ -2,8 +2,7 @@
 
 What the shipped software and the public drivers settle about the TIOCP, the PCI-X bridge of the later (Altix-class)
 SN generation. Register-level facts live on [the chip page](README.md); this page grades each coverage
-question and says what would settle the rest. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**,
-**unknown**.
+question and says what would settle the rest. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 Sources read for this page: IRIX 6.5.30 IP35 `pcibr.o` (the shared Bridge-family accessors, read in full where cited),
 the IRIX 6.5.30 IP35 `space.o` debug types, and the public Linux ia64 SN code of the 2.6.33 era

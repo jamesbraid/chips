@@ -2,8 +2,7 @@
 
 What the shipped software, the published specification and the public drivers settle about the MACE (the O2's I/O
 ASIC), and what stays open. Register tables and routine readings are on [the chip page](README.md); this
-page grades the coverage questions that were open. Labels follow [AGENTS.md](../../AGENTS.md): **established**,
-**inferred**, **unknown**.
+page grades the coverage questions that were open. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 Sources: IRIX 6.5.30 IP32 `kernel.o` (`read_dallas_nvram`, `write_dallas_nvram`), `mhpckm.o` (`pckm_attach`, the
 `mace_rev` variable), `if_me.o` (already on the chip page); the MACE I/O ASIC specification, chip revision 2.0, 31 May

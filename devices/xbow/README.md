@@ -57,7 +57,7 @@ to `0xc00000001fc01b80`, read in full), inside the branch that follows a part-nu
 
 Access and width are what the instructions do (software expectation wherever a site exists). The grade is of the role and
 fields: **E** software expectation (the routine that uses it read in full, or an arithmetic the code performs), **I** inferred,
-**U** unknown. Link registers repeat at + 0x40 per link. Names are the specification's, applied after the reading.
+**U** unknown. **Established** and **observed** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. Link registers repeat at + 0x40 per link. Names are the specification's, applied after the reading.
 
 | slot | register | width | access seen | who touches it (`xbow.o` routine unless stated) | what the code does | grade |
 |---|---|---:|---|---|---|---|

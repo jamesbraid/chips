@@ -6,7 +6,7 @@ registers are involved (enable, present, number, NMI, inter-processor interrupt,
 bounded wait, what must a model provide for four processors on one Bedrock, and how are a 2-processor and a 4-processor Tezro built?
 This page collects the answers and links the pages that hold the evidence. Grades: **established** (read in the shipped PROM 6.210
 (unpacked segment sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`) or IRIX 6.5.30 kernel), **software expectation**,
-**inferred**, **unknown**.
+**inferred**, **unknown**. **Observed** and **approximation** are as in [AGENTS.md](../../../AGENTS.md).
 
 ## 1. What starts the other processors
 

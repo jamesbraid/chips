@@ -226,7 +226,7 @@ Source: IC Ensemble, *ICE1724 PCI Multi-Channel Audio Controller (Envy24HT)*, pr
 (one page reads "Rev. 0.9"), 68 pages, marked confidential. The copy is a third-party one from the ALSA project's manual archive.
 Page numbers below are the printed ones ("datasheet p."). The register layout, access types and reset values are in
 `devices/ice1724/registers.toml`, which generates [devices/ice1724/registers.md](registers.md). This section holds the facts that do not fit a
-register table. Grades: established means the datasheet states it; inferred means a reading the text does not state, with the reason given.
+register table. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 The VIA VT1720 datasheet (Envy24PT, rev. 1.0, 2004) is a sibling part. It is named below only where it is noted as a sibling statement.
 A sibling statement is never **established** for this chip; where the page leans on one it says so and rates it **inferred**.

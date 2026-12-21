@@ -2,7 +2,7 @@
 
 The Onyx 350 guide (007-4632-001) fixes the base module's role, board, CPU and memory ranges, IO9 slot and graphics connector, while the published captures give one observed board tuple and two different graphics attachments, none of them a stock single-module system.
 
-This page extends [product-configurations.md](product-configurations.md), which already holds the Onyx 350 USB card, factory disk and serial daughtercard facts and the PCI interrupt readings, and [the option connector map](../ip35/pic-option-connector-map.md), which holds the PIC head and device-number joins. It repeats neither. Grades follow [AGENTS.md](../../AGENTS.md): **established** (a printed guide page, or what a published capture literally shows for that machine), **inferred**, **unknown**. Page numbers are the guide's printed pages.
+This page extends [product-configurations.md](product-configurations.md), which already holds the Onyx 350 USB card, factory disk and serial daughtercard facts and the PCI interrupt readings, and [the option connector map](../ip35/pic-option-connector-map.md), which holds the PIC head and device-number joins. It repeats neither. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Page numbers are the guide's printed pages.
 
 ## What the guide fixes (007-4632-001)
 

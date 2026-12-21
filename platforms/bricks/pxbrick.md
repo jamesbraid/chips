@@ -11,9 +11,7 @@ one-PIC topology onto this three-PIC enclosure.
 This page holds prose facts only, so there is no generated contract for it. The sibling
 enclosure is [ixbrick.md](ixbrick.md). The predecessor is [pbrick.md](pbrick.md).
 
-Grades: **established** (stated in a cited source, or drawn in one), **inferred** (a
-reading of software expectations, a sibling platform or a driver constant), **unknown**
-(with what would settle it). A figure read as extracted text, not rendered, is noted.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. A figure read as extracted text, not rendered, is noted.
 
 ## Sources
 

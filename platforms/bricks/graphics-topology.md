@@ -2,8 +2,7 @@
 
 Three questions about the Onyx 3000 family (IP35 platform, Bedrock hosts, Xbridge I/O bricks): which Crosstalk
 widget an InfiniteReality pipe in a G-brick answers at and what is between it and the compute brick, what a
-V-brick (InfinitePerformance, V12 boards) looks like to a host, and what keyboard the graphics console uses. Labels follow [AGENTS.md](../../AGENTS.md):
-**established**, **inferred**, **unknown**. Manuals are cited by SGI document number and printed page. The
+V-brick (InfinitePerformance, V12 boards) looks like to a host, and what keyboard the graphics console uses. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Manuals are cited by SGI document number and printed page. The
 Onyx 3000 graphics owner's guide is 007-4264-002 (November 2001, the revision that adds the V-brick). The family
 reference guide is "SGI 3000 Family Reference Guide". Binaries are named by IRIX release, object and routine.
 

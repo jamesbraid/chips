@@ -753,7 +753,7 @@ Short names the topology script and the L1 print, initials, and a part label. Th
 ## Conflicts and unsure mappings
 
 Each entry below was rechecked against more sources after the first list was made. A conclusion carries a label:
-established, inferred or still unresolved. "Open" says what would settle what remains. Entries without a label
+established, inferred or still unresolved. **Observed** and **software expectation** are as in [AGENTS.md](../AGENTS.md), and so are **approximation** and **unknown**. "Open" says what would settle what remains. Entries without a label
 (Eclipse, Speedo and IP30, Ultra and Newpress, Hollywood, Ktown) were not rechecked and stand as first recorded.
 The tables mark unsure rows with "(?)". Nothing here is settled by preference.
 

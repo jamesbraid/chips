@@ -7,7 +7,7 @@ chip-level and driver-level view to the attachment facts already on [the Prism o
 
 Ratings: **established** (read in full in a document, public source or shipped binary), **software expectation** (what public
 driver or firmware code needs; never a silicon fact), **inferred** (reasoned; the reason is given), **unknown** (the route that
-would settle it is in the last section). A third-party report (a commit message or blog post) is inferred at best.
+would settle it is in the last section). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). A third-party report (a commit message or blog post) is inferred at best.
 
 Sources: the SGI Prism guides cited on the Prism pages (printed page numbers; PDF page equals printed page for 007-4751-001 and
 007-4701-003 p.23 is PDF 45); `007-4751-001` *Obtaining Maximum Performance on Silicon Graphics Prism Visualization Systems*;

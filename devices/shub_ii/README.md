@@ -174,8 +174,7 @@ Ghidra with the IA-64 processor module; the decompiler gave the structure, and e
 access width quoted here was taken from or checked against the disassembly listing. Each function named was read in full.
 Register names and field layouts are the Linux v5.3 `shubio.h` ones ([registers.toml](registers.toml)). Nothing was run.
 
-Grades: **software expectation** is a value, address or test read in the code; **inferred** is a meaning, or a requirement worked
-out from a branch; **unknown** is stated as such. A meaning that `shubio.h` does not give is never established. Crossbow
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. A meaning that `shubio.h` does not give is never established. Crossbow
 and PIC widget registers are not II registers; they are listed only where the PROM reaches them through the II windows.
 
 Other pages: [boot-sequence](../../software/firmware/snprom/boot-sequence.md#2-io-discovery-on-one-node-main_three),

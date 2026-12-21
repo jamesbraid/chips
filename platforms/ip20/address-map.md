@@ -5,8 +5,7 @@ order in which the PROM 4.0.5D programs the MC. The MC registers themselves are 
 else the PROM does is on [the PROM software page](../../software/firmware/ip20/prom-software.md). The interrupt controller whose six lines the MC forwards to the CPU is [INT2](../../devices/int2/README.md); which
 device drives which bit is [the interrupt routing table](interrupts.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** (public IRIX source tree, shipped IRIX header, or the MC specification, and
-the PROM listing agrees), **inferred**, **unknown**. Sources are named per row: *map* is the MC specification's physical map
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Sources are named per row: *map* is the MC specification's physical map
 (section 4); *IRIX* is the public tree's `sys/IP20.h`, `mc.h` and `IP20addrs.h` (the same text ships as headers with IRIX
 6.5); *NetBSD* is `sys/arch/sgimips/gio/gio.c` (a public driver, used here only to confirm probe addresses).
 

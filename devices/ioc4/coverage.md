@@ -2,7 +2,7 @@
 
 What the shipped software and the public drivers settle about the IOC4, and what stays open. Register tables and the
 per-routine readings are on [the chip page](README.md); this page grades the coverage questions that were
-open. Labels follow [AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip).
+open. Labels follow [AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
 
 Sources: IRIX 6.5.30 IP35 objects `ioc4.o`, `sio_ioc4.o` (a member of `sduart.a`) and `ide.o`, read in full where a
 routine is cited. A shipped development header of the IRIX 6.5.30 media (`usr/include/sys/PCI`) was read for the role of

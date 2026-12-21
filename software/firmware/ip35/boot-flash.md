@@ -5,8 +5,7 @@ system configuration and error records. This page records what the published sou
 about the flash's size, its two selections and the windows that reach it, and what they leave
 open. Except for the environment records, which match a captured Origin 300 boot, nothing here was read from a fitted flash part or a board.
 
-Grades: **established** (a published patent or a public header, quoted or cited below),
-**inferred** (a reasoned reading), **unknown** (not settled, with the route that would settle it).
+Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Address windows
 

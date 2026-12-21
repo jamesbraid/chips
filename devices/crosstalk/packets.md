@@ -14,7 +14,7 @@ Every fact carries a label from [AGENTS.md](../../AGENTS.md): **established**
 **software expectation** (what a shipped header, a shipped binary or a public driver
 sets or assumes, which says what software relies on and not what the silicon does),
 **inferred** (a reasoned reading, with the reasoning given) or **unknown** (with the
-measurement that would settle it). Section 11 collects the points only a capture on
+measurement that would settle it). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Section 11 collects the points only a capture on
 a real link could settle.
 
 ## Names

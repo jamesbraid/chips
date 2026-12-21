@@ -9,8 +9,7 @@ was re-read against the published PDF. The one tie to an SGI board is the Octane
 generated reference is `devices/lh28f800su/registers.md`. The 512 KiB part that O2 boards carry is on the
 [AT29C040A page](../at29c040a/README.md), and the AMD AM29LV800B named in the base board note is in [baseio.md](../baseio/README.md).
 
-Labels: **established** means the datasheet states it. **Inferred** means a reading of the datasheet's tables or
-arithmetic on a stated value. **Unknown** means the datasheet does not settle it.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Array and blocks (established, pp. 2, 4 to 7)
 

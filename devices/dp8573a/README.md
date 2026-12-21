@@ -9,7 +9,7 @@ how software reaches it, what the shipped IP20 PROM and kernel do with it, and w
 its clock check.
 
 Labels follow [AGENTS.md](../../AGENTS.md): **established** is a data sheet page, or a shipped object or the public IRIX source read in full (the grades in `registers.toml` use it that way);
-**inferred** is reasoned; **unknown** is unsettled. Prose also tags a fact **software expectation** when it states what shipped software does rather than what the chip does; such a fact is established by the
+**inferred** is reasoned; **unknown** is unsettled. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. Prose also tags a fact **software expectation** when it states what shipped software does rather than what the chip does; such a fact is established by the
 reading, and its toml grade is `established`. Nothing was measured on a board.
 
 Also called: DP8572A, DP8573, "the Indigo RTC", "the TOD clock", "the battery clock", "the NVRAM clock chip" (the part behind HPC1 at `0x1fb80e00`).

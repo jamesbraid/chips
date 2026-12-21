@@ -2,9 +2,7 @@
 
 Which board each Discreet high-definition video path reaches, under what names the shipped software and the published manuals
 call it, and which repository holds the register-level account. It is the placement note for four names that were handed over as
-four boards and turned out to be five boards, two of which have two names each. Grades: **established** (a published document or a
-shipped binary read in full, cited in the owning page), **software expectation** (what a shipped binary requires), **observed**
-(a published capture), **inferred**, **unknown**; the owning pages give the evidence.
+four boards and turned out to be five boards, two of which have two names each. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## What the names mean
 

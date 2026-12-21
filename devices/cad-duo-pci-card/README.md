@@ -8,7 +8,7 @@ interface and one PS/2 keyboard and mouse pair, and no serial ports. The chip's 
 `0x09`, and the absence of serial ports are all read there from IRIX and the public drivers (software expectation). This page holds
 what that page does not.
 
-Grades: **established** means a capture or a published specification states the fact. **Software expectation** means IRIX or a public driver reads it that way. **Inferred** means arithmetic or reasoning on one. **Unknown** means no source here settles it.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Identity and board record
 

@@ -9,10 +9,7 @@ bytes as it goes. The register offsets, widths and bit meanings are in
 formats, the interaction with the UART, and the open questions. The UART
 frontend itself is in [mace-base.md](../../platforms/ip32/mace-base.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** (a published document
-states it, with the page), **inferred** (a reasoned reading, with the
-reasoning) or **unknown**. **Software expectation** marks what shipped IRIX or
-Linux does, which is not a statement about the hardware.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 Sources:
 

@@ -13,7 +13,7 @@ Its page is [the Octane PCI module page](../octane-pci-module/README.md).
 
 Status: draft, imported from published sources, not independently reviewed. It adds no register contract.
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual, a real listing or a measurement states it; a routine read in full is a **software expectation**; **inferred** means a reasoned reading; **unknown** means no held source settles it.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Composition and identity
 

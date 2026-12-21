@@ -2,7 +2,7 @@
 
 Question. Which OpenBSD files drive the IOC4, what do they touch, and is there a NetBSD driver?
 OpenBSD has an IOC4 driver (the `iof` files); NetBSD has none. The [chip page](README.md#against-the-public-drivers-reported-after-the-reading-above) cites it. Ratings follow
-[AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip).
+[AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
 
 ## Short answer
 

@@ -1,6 +1,6 @@
 # Which SGI PROMs have IRIX source, and how the held images match it
 
-For each PROM, board firmware, controller and option-card image we hold: whether the public IRIX 6.5.7 source tree (and the 6.5.5 tree) carries its source, what kinds of material that source covers, what is missing, and whether the source is the same revision as the image we hold. A reader translating PROM routines from the shipped image needs this to know where source can confirm a reading and where only the binary can. Labels follow [AGENTS.md](../../AGENTS.md): established is read from the tree or from a byte comparison, inferred is a reasoned reading, unknown is not settled. Source file names and paths are deliberately absent; the source is described by what it builds.
+For each PROM, board firmware, controller and option-card image we hold: whether the public IRIX 6.5.7 source tree (and the 6.5.5 tree) carries its source, what kinds of material that source covers, what is missing, and whether the source is the same revision as the image we hold. A reader translating PROM routines from the shipped image needs this to know where source can confirm a reading and where only the binary can. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Source file names and paths are deliberately absent; the source is described by what it builds.
 
 ## Short answers
 

@@ -3,7 +3,7 @@
 Inventory of the IA-64 binaries this repository holds or can reach through our holdings for SGI's SN2 machines (Altix 350,
 3000, 4700, Prism) and the SN1 IA-64 platform. It lists each file by its repository path or holdings id, with its
 sha256, kind, product, ELF status and machine. It is a list, not a reading: nothing here is a register contract. Grades
-follow [sn2-holdings](sn2-holdings.md): established (read in the file), inferred, unknown.
+follow [sn2-holdings](sn2-holdings.md): established (read in the file), inferred, unknown. **Observed** and **software expectation** are as in [AGENTS.md](../AGENTS.md), and so is **approximation**.
 
 Counts: 11 IA-64 binaries (8 PROM images, 2 kernel ELF images, 1 kernel module). Nothing for SN1. The files are in the chips
 RE root under `sn2/`; the root is never committed. Hashes come from that root's `SHA256SUMS` and from the Prism package's

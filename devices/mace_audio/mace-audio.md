@@ -9,10 +9,7 @@ where the sources disagree. Register fields live in
 (codec), [devices/mace_timer/registers.toml](../mace_timer/registers.toml) (audio time stamps) and
 [devices/mace_isa/registers.toml](../mace_isa/registers.toml) (audio interrupt causes).
 
-Ratings follow [AGENTS.md](../../AGENTS.md): **established** means read in the cited
-passage, **inferred** is a reasoned reading, **unknown** means the sources do not settle it.
-**Software expectation** (what a shipped driver or PROM does) and **observed** (a
-published capture or photograph) are used where the text names them. Emulator runs are
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Emulator runs are
 model behaviour, not hardware evidence.
 
 ## Sources

@@ -10,7 +10,7 @@ image. It holds no register contract: the Hub registers are in
 
 Each fact carries its grade. The grades follow the repository's rules: established
 means a published SGI manual states it, inferred means a reasoned reading or a
-software expectation taken from a shipped binary.
+software expectation taken from a shipped binary. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md), and so is **unknown**.
 
 ## Published configurations
 

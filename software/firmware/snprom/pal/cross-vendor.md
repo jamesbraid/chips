@@ -4,8 +4,7 @@ Scope: the PAL_A and PAL_B images in the firmware of seven Intel, Dell and IBM I
 SGI SAL 5.04 `shub1snprom.bin` read in [the snprom pages](../README.md). The aim is to say which readings in
 [pal-authentication.md](../pal-authentication.md), [pal-instructions.md](../pal-instructions.md),
 [pal-msrs.md](../pal-msrs.md) and [boot-sequence.md](../boot-sequence.md) rest on code that other vendors ship
-unchanged. Labels as in [AGENTS.md](../../../../AGENTS.md): **established** (computed or read in full here), **inferred**
-(reasoned, reasoning given), **unknown**. "Shipped" is never "boots": nothing here ran on a processor. No firmware bytes, key
+unchanged. Ratings follow [AGENTS.md](../../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. "Shipped" is never "boots": nothing here ran on a processor. No firmware bytes, key
 bytes, signature values or listings are reproduced; versions, addresses, sizes and short hashes are.
 
 ## Result in brief

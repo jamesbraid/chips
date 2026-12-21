@@ -2,8 +2,7 @@
 
 The IP35 CPU PROM 6.210 `serial_dma` diagnostic loops UART port 0 of an IOC4 back to itself through DMA rings behind a
 PIC and checks 126 received ring entries against a fixed pattern; this page records every store its IOC4 path issues and every value
-it waits for. A second path, which reads as the IOC3 variant, is summarised at the end. Grades follow [AGENTS.md](../../../AGENTS.md): **established** (code read in full), **inferred**,
-**unknown**. Nothing was run.
+it waits for. A second path, which reads as the IOC3 variant, is summarised at the end. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was run.
 
 Image: unpacked IP35 PROM segment (sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`, load address
 `0xc00000001fc00000`; addresses are image addresses). Global pointer `0xc00000001fd6f740`. Register names for the IOC4

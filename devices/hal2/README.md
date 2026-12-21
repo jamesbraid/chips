@@ -2,7 +2,7 @@
 
 HAL2 is the audio ASIC of the Indy (IP24) and Indigo2 (IP22); `hinv` calls it "A2" (`version A2 revision 4.1.0` on Indy captures, `1.1.0` on
 Indigo2 captures). It sits on the HPC3's peripheral bus (PBUS): four PIO windows, and sample data on PBUS DMA channels. Labels as in
-[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**; with no HAL2 specification held, a fact read from a driver, the PROM or a diagnostic is a **software expectation**, and "established" below means it only for the HPC3 specification pages cited and for what software demonstrably writes. The register contract is [registers.md](registers.md) (the chip) and
+[AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**; with no HAL2 specification held, a fact read from a driver, the PROM or a diagnostic is a **software expectation**, and "established" below means it only for the HPC3 specification pages cited and for what software demonstrably writes. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). The register contract is [registers.md](registers.md) (the chip) and
 [registers-extra.md](registers-extra.md) (the HPC3 registers it uses), generated from [registers.toml](registers.toml) and
 [registers-extra.toml](registers-extra.toml).
 

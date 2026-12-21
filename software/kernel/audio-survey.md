@@ -1,7 +1,6 @@
 # Audio options of the Fuel, Tezro and Octane
 
-Scope: which audio hardware the SGI documents and the IRIX 6.5.30 IP30 and IP35 driver objects tie to the Fuel (IP35 build), the Tezro (IP35 build) and the Octane/Octane2 (IP30 build). Labels as in [AGENTS.md](../../AGENTS.md):
-**established**, **inferred**, **unknown**. Document citations are title, number, printed page. "(pdf n)" gives the file page
+Scope: which audio hardware the SGI documents and the IRIX 6.5.30 IP30 and IP35 driver objects tie to the Fuel (IP35 build), the Tezro (IP35 build) and the Octane/Octane2 (IP30 build). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Document citations are title, number, printed page. "(pdf n)" gives the file page
 where the printed page differs. I read the binaries named below; for those drivers this workspace's reading is binary-only.
 The DM8 board has its own page: [dm8.md](../../devices/dm8/README.md). The per-driver audit (every audio driver in 6.5.30 and 6.5.22, configuration, inventory strings, hinv captures,
 the Audigy question) is [drivers.md](audio-drivers.md); where this page disagrees with it, drivers.md is later.

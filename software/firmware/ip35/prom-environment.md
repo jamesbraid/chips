@@ -1,8 +1,7 @@
 # IP35 PROM environment: the base I/O NVRAM and the CPU PROM log in node flash
 
 Question answered: on a Fuel, a Tezro or Origin 350, or an Origin 3200 or Onyx 3000, where do the PROMs keep their environment variables, how is each
-store protected, and what bytes does `setenv console d` leave behind. Ratings follow [AGENTS.md](../../../AGENTS.md): **established**, **inferred**,
-**unknown**. The sibling page for the Origin 200, 2000 and Onyx2 is [../ip27/prom-environment.md](../ip27/prom-environment.md); the NVRAM layout and
+store protected, and what bytes does `setenv console d` leave behind. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The sibling page for the Origin 200, 2000 and Onyx2 is [../ip27/prom-environment.md](../ip27/prom-environment.md); the NVRAM layout and
 checksum here are the same design, with the differences listed below.
 
 ## Evidence

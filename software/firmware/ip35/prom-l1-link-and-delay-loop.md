@@ -7,8 +7,7 @@ PROM talk to the L1, what does it do when the L1 does not answer, and what do th
 Method. objdump of the unpacked segment (SGI Version 6.210, sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`,
 addresses are image addresses), the register table in `devices/bedrock`, and the model's own source for the counter. Nothing was run.
 The L1 side of the link is in the controller repository. The run's evidence is the launch record and the pc samples of the 2026-11-20
-firmware-L1 launch. Grades: **established** (the routine was read and the claim follows), **inferred** (reasoning stated),
-**unknown**. Other pages: [request timeouts](prom-l1-request-timeouts.md), [NASID numbering](../../../platforms/ip35/nasid-numbering.md).
+firmware-L1 launch. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Other pages: [request timeouts](prom-l1-request-timeouts.md), [NASID numbering](../../../platforms/ip35/nasid-numbering.md).
 
 ## 1. The loop at 0x1fc6b834 is a microsecond delay, not a poll of the L1
 

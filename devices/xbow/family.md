@@ -7,9 +7,7 @@ widgets behind the ports, and the shared widget register block are covered in
 [crosstalk-link.md](../crosstalk/README.md), and the per-register evidence is in
 [`devices/xbow/README.md`](README.md) and its census.
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established** (a binary read in full, a
-published page, or a public driver file), **inferred** (reasoned; the reasoning is
-given), **unknown** (with the test that would settle it). Everything is in this
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Everything is in this
 file's author's words. Nothing here is copied from the proprietary Crossbow ASIC
 Specification; reset values are the Crossbow ASIC Specification rev 12.0's stated defaults and are graded in
 [the README's reset expectations](README.md#reset-expectations); link-training behaviour is not documented there.

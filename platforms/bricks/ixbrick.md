@@ -8,9 +8,7 @@ the enclosure itself carries: slots, the IO9 card, power and management, the USB
 card, physical size and the PIC wiring as drawn. It holds no register facts, so
 there is no generated contract for it.
 
-Grades: **established** (stated in a cited source, or drawn in one), **inferred**
-(from established facts or from a sibling platform), **unknown** (with what would
-settle it). The IX-brick is not the Origin 350 compute module, whose hardware graph
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The IX-brick is not the Origin 350 compute module, whose hardware graph
 also prints `IXbrick`. See [interconnect-naming.md](../../references/interconnect-naming.md).
 
 ## Short answers

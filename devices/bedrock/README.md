@@ -517,7 +517,7 @@ boot-space words, see the `window-18` space); consumers that split a register in
 ### Graded register table
 
 Grade is of the role and fields: **E** software expectation (the routine read in full, or an arithmetic the code performs,
-or a field range the binary prints), **I** inferred, **U** unknown. Names are descriptive, taken from the message
+or a field range the binary prints), **I** inferred, **U** unknown. **Established** and **observed** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. Names are descriptive, taken from the message
 tables and routine names; they are not specification names.
 
 | block offset | register | access seen | who touches it (`kernel.o`) | what the code does | grade |

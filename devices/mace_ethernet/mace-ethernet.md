@@ -7,9 +7,7 @@ field positions are in `devices/mace_ethernet/registers.toml`, and this page doe
 them. The page covers what the defs cannot say: behaviour, timing, interactions
 and what the specification leaves open. The multicast hash algorithm is under Address filter. The incoming message queue and the transmit diagnostic words (`0x80`, `0x88`, `0xc0` to `0xf8`) are read-only and marked diagnostic or reserved, so the page gives them no meaning (unknown); the backoff seed has its own register entry.
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** (the published
-document states it, with the page), **inferred** (a reasoned reading, with the
-reasoning) or **unknown**.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 Source:
 

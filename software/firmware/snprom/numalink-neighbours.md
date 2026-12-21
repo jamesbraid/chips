@@ -642,7 +642,7 @@ branch predicates and constants. Nothing was run. This section settles what the 
 requests the receive wait serves, how long it lasts, what the PROM does with no answer) and gives the contract for a stub L1
 behind the stand-in's UART. It covers the passive stand-in that A's PROM drives; a second node running its own PROM asks its own L1
 (the section above). The L1 side of each reply is in sysco `software/firmware/l1/sn2-remote-node-replies-1.62.1.md`.
-Grades: established is the PROM's code read in full; what real hardware does stays inferred. 
+Grades: established is the PROM's code read in full; what real hardware does stays inferred. **Observed** and **software expectation** are as in [AGENTS.md](../../../AGENTS.md), and so are **approximation** and **unknown**.
 
 ### Which object carries a remote request (established)
 

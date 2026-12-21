@@ -2,7 +2,7 @@
 
 Question. The IOC4's four 16550 UARTs run from a clock derived from the PCI clock. How does software on an Origin 350,
 Onyx 350 or Tezro learn which of 33.33 MHz and 66.67 MHz it has, and do `+0x24` bits 3:0 or the PIC's speed field tell it?
-Ratings follow [AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip).
+Ratings follow [AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
 
 ## Short answer
 

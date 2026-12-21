@@ -10,10 +10,7 @@ XBridge registers are in [bridge-family.md](../../devices/bridge/family.md) and 
 the pipes, the capture) is in [gbrick.md](gbrick.md) and [graphics-topology.md](graphics-topology.md). No physical
 N-brick is identified, and no retained inventory, console capture, photograph or L1 transcript of an N-brick exists.
 
-Grades: **established** (stated in a cited published source, or drawn in one), **inferred** (reasoned from established
-facts, or from a driver or a sibling platform), **unknown** (not settled, with the evidence that would settle it).
-**Software expectation** marks what a shipped binary or public driver does or assumes; it says what software expects,
-not what the hardware does.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Sources
 

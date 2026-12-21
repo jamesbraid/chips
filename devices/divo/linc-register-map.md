@@ -5,8 +5,7 @@ the `DIVO.so` video library makes, read from the object code. It is a list of so
 manual: no published specification of the LINC ASIC, the VIP or the board's other blocks is held. The contract it
 supports is in [README.md](README.md). Sources (`B1` to `B4`) are defined there.
 
-Ratings: **SE** software expectation (the shipped code does exactly this; read in full), **I** inferred (a reading of the
-access, not stated by the code), **U** unknown. Offsets are byte offsets from the base of one LINC's 128 MiB memory
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **SE** software expectation, **I** inferred, **U** unknown. Offsets are byte offsets from the base of one LINC's 128 MiB memory
 window (the driver calls the two LINCs "pipes" 0 and 1; pipe 1's window is pipe 0's plus `0x8000000`). Addresses are
 the driver's literals; names in the second column are mine, chosen from what the code does with the word.
 

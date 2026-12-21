@@ -15,9 +15,7 @@ here carries over to the module without saying so. See
 [origin300-pci-expansion-module.md](origin300-pci-expansion-module.md). The IX-brick enclosure
 ([ixbrick.md](ixbrick.md)) is a different PIC-based brick with a similar slot count.
 
-Grades: **established** (stated in a cited published source, or drawn in one), **inferred**
-(reasoned from established facts, or from a driver or a sibling platform), **unknown** (not settled,
-with the evidence that would settle it).
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Sources
 

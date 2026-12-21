@@ -6,8 +6,7 @@ This page records what the shipped IP20 PROM image `SGI Version 4.0.5D Rev A IP2
 image alone, as MIPS code loaded at virtual `0xbfc00000` (image offset = address minus `0xbfc00000`). Addresses below are image addresses in
 that window; the `0x9fc` and `0xbfc` windows are the same bytes.
 
-Grades: **established** (read in full in the disassembly), **inferred** (reasoned from a partial read, a name or a public header),
-**unknown**. Disassembly is from the MIPS objdump in the toolchain container, over the whole image; the decompiler was not used. Register
+Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Disassembly is from the MIPS objdump in the toolchain container, over the whole image; the decompiler was not used. Register
 names for the memory controller (MC) come from the public Linux `arch/mips/include/asm/sgi/mc.h` (v5.3), the names for the first peripheral
 controller (HPC1) from the public NetBSD `sys/arch/sgimips/hpc/hpcreg.h`. The ARC component and memory-type numbers follow the public ARC
 specification and the same NetBSD tree. Cross-references that only name a binary address were each confirmed by finding the `lui` plus

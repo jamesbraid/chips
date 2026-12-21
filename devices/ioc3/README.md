@@ -69,7 +69,7 @@ The 40 indirect calls sit in the serial driver (`ioc3_serial_intr` 19, `ioc3_rea
 ## Short answers
 
 Answers to the questions asked most about the IOC3 (Origin 200/2000 BaseIO, Octane system board, Origin 300 and Fuel I/O, I-brick IO7), grouped by topic. Ratings: **established** means read in the shipped IRIX
-driver source or the shipped objects and PROM diagnostic source; **software expectation** means what a guest or the firmware does, not a measurement of the chip.
+driver source or the shipped objects and PROM diagnostic source; **software expectation** means what a guest or the firmware does, not a measurement of the chip. **Observed** and **inferred** are as in [AGENTS.md](../../AGENTS.md), and so are **approximation** and **unknown**.
 
 **Registers the serial and reset code touch**
 

@@ -1,6 +1,6 @@
 # IP27 kernel: what is specific to a graphics pipe, and what an Onyx2 changes
 
-Question answered: for a driver writer who targets an InfiniteReality pipe on an Onyx2 and has read the Origin 2000 platform pages, which platform behaviour does the IRIX 6.5.30 IP27 kernel apply to a graphics pipe, and does it treat an Onyx2 differently from an Origin 2000. Ratings follow [AGENTS.md](../../AGENTS.md): **established** (the whole routine read in the shipped binary), **inferred**, **unknown**. Nothing was run and no hardware was read.
+Question answered: for a driver writer who targets an InfiniteReality pipe on an Onyx2 and has read the Origin 2000 platform pages, which platform behaviour does the IRIX 6.5.30 IP27 kernel apply to a graphics pipe, and does it treat an Onyx2 differently from an Origin 2000. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was run and no hardware was read.
 
 ## Answer
 

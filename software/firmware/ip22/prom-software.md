@@ -6,8 +6,7 @@ sha256 `7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a`. The i
 (image offset = address minus `0xbfc00000`). Addresses below are image addresses in that window. The `0x9fc` and `0xbfc` windows are the
 same bytes.
 
-Grades: **established** (read in full in the disassembly), **inferred** (reasoned from a partial read, a name or a public header),
-**unknown**. Disassembly is from the MIPS objdump in the toolchain container; the decompiler was used for navigation only. Register
+Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Disassembly is from the MIPS objdump in the toolchain container; the decompiler was used for navigation only. Register
 names for the memory controller (MC) come from the public Linux `arch/mips/include/asm/sgi/mc.h`. The component class and type numbers
 come from the public NetBSD `arcbios.h`, whose SGI branch carries SGI's own numbering.
 
@@ -82,8 +81,7 @@ After that the reset path (established as call order, roles inferred):
 Covers the pre-flip path in both images, the same path for the Indy image, and what the PROM does on the far side of
 a flip-induced restart. Both images are the flat 524288-byte files listed in [prom-images.md](../prom-images.md), loaded at
 `0xbfc00000` with no container to unpack. The IP24 image is `SGI Version 5.3 Rev B10 R4X00/R5000 IP24 Feb 12, 1996` (sha256 `333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae`).
-Both were disassembled again for this page with a second disassembler; nothing differs from the reading above. Grades: established
-(read), and the QEMU manual-page rating *software expectation* for what a stock PROM does or relies on. Nothing was run.
+Both were disassembled again for this page with a second disassembler; nothing differs from the reading above. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was run.
 
 **The pre-flip path agrees in both images.** `0xbfc00000` is `j 0xbfc003c0`. From there: Status is written with `0x30410000` (`SR`, bit 20, clear), Cause, PageMask, WatchLo and WatchHi are
 cleared, Config is written with `2`, read back, bit 15 is masked, and a clear bit calls the flip: `jal` at `0xbfc003f4` to `0xbfc01f00` in

@@ -9,8 +9,7 @@ card cage, PCI Card cage (the Technical Report's name), `XTALKPCI` (the `hinv` b
 Octane PCI expansion, XIO PCI cage (not the one-slot [PCI shoehorn](../pci-shoehorn/README.md) and not the Origin 2000
 [PCI shoebox](../pci-shoebox/README.md)).
 
-Grades: **established** means a published SGI specification or a real capture states the fact; a driver's behaviour is a **software expectation**. **Inferred**
-means a reading of one. **Unknown** means no source here settles it.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Slots
 

@@ -12,7 +12,7 @@ No physical X-brick is identified, and no board part number or silicon revision 
 Grades: **established** (stated in a cited published source, or drawn in one), **inferred** (reasoned from
 established facts, or from a driver or a sibling platform), **unknown** (not settled, with the evidence that would
 settle it). A software expectation from a shipped binary or a public driver is graded inferred: it says what software
-does, not what the hardware does.
+does, not what the hardware does. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
 
 ## Sources
 

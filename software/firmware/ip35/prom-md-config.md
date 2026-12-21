@@ -10,8 +10,7 @@ layout, final layout; see the count below), with one more per failed bank and pe
 "Reboot reset type". A model that re-lays only on a changed decode sees nearly as many events as one that re-lays on every
 store. What cannot be told from the PROM alone is listed in "What the PROM alone cannot settle".
 
-Grades: **E** established (the instructions were read and the control flow followed), **I** inferred (follows from
-the code plus one stated assumption), **U** unknown (not traced, or not decidable from the PROM image).
+Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown.
 
 ## Sources
 

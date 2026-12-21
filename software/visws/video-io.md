@@ -6,7 +6,7 @@ Windows and QuickTime layers above it) loads, captures and plays. Read from the 
 its CodeView symbol file `sgilivid.pdb`, which gives function names, the layout of every driver record and the driver's own
 member names. The sibling `sgijack.sys` (analogue front end) and the user-mode library `sgival.dll` (which fills the records
 and holds the NTSC and PAL defaults) were read the same way where this page says so. Labels follow the repository rules:
-**established** is read in full from the named function; **inferred** is a reasoned reading; **unknown** is not settled.
+**established** is read in full from the named function; **inferred** is a reasoned reading; **unknown** is not settled. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**.
 Where a bit meaning is only the driver's own naming and use, the text says "software expectation".
 
 Related pages ([nt-drivers.md](nt-drivers.md#video-capture-and-output-sgilividsys-522), [the Lithium page](../../devices/lithium/README.md#window-offsets-beyond-the-audio-file-sgilividsys-522))

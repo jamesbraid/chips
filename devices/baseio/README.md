@@ -19,9 +19,7 @@ and the [Bridge routing page](../bridge/routing-and-diagnostics.md)), the Origin
 base I/O (an IOC3 and other parts behind an XBridge head: [IOC3 boards](../ioc3/boards.md), [IP35 platform](../../platforms/ip35/address-map.md)), and the
 optional XIO boards [MENET](../menet/README.md) and [MSCSI](../mscsi/README.md).
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established** (published manual page, a measurement, or a hardware
-listing printed by a real machine), **inferred** (a reading of a figure, a photograph or a name),
-**unknown** (what would settle it is named in the open questions). What a driver or kernel does, read
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. What a driver or kernel does, read
 from its code or disassembly, is a **software expectation**: it says what software expects of the hardware, not
 what the hardware does, and a kernel reading not yet re-read in this repository stays at that rating
 (reference [8]).

@@ -113,7 +113,7 @@ dispatch on, so it is the best stable key for a name.
 
 Grades: established means a shipped kernel routine that registers a driver for the part was read and passes that part and
 manufacturer number (`xbow_init` and `xbridge_init` in the IP27 kernel, the HEART initialiser in the IP30 kernel,
-`pic_init` in the IP35 object, `tpu_reg` in the TPU driver of all three kernels); the other rows are inferred, resting on published headers or tables with no binary read.
+`pic_init` in the IP35 object, `tpu_reg` in the TPU driver of all three kernels); the other rows are inferred, resting on published headers or tables with no binary read. **Observed** and **software expectation** are as in [AGENTS.md](../AGENTS.md), and so are **approximation** and **unknown**.
 The "H" source column records where a number is also printed, for provenance only; no text from it is reproduced.
 
 No widget ids for the GSN graphics boards are given here: the only source

@@ -192,8 +192,7 @@ Established as published description (`007-4240-002` pp. 115-116, 118, 121-125, 
 ### Node reset: sources, reach and register survival
 
 Reads of the L1 1.44.0 image for the C-brick (package 0), the stock IP35 PROM 6.210 and the IRIX 6.5.30 IP35 kernel, with the
-XBridge pin list for the I-brick side. Grades: E established (read in the instruction stream or quoted from a header), I inferred,
-U unknown.
+XBridge pin list for the I-brick side. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown.
 
 | Question | Answer | Grade |
 |---|---|---|

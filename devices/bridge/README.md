@@ -81,7 +81,7 @@ accessor in the IP27 `unix` and, for four accessors where the chips differ, run 
 (`retools/tools/chips/run_routine.py`) over the IP35 copy of the accessors (a harness stop is a panic path or a stub read, not told
 apart). Grade is of the role and fields: **E** software expectation (the accessor and its callers read in full, or an arithmetic
 the code performs), **I** inferred (role from an accessor name or a PROM string, no field arithmetic read), **U**
-unknown. Names are the public names used in `generated/c/bridge.h`, except where an IRIX accessor name is quoted.
+unknown. **Established** and **observed** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. Names are the public names used in `generated/c/bridge.h`, except where an IRIX accessor name is quoted.
 
 Two views to keep apart. The widget identification word (slot `0x0`) is the 32-bit load at `+0x4`, which software that
 numbers bytes of the window calls "byte 4": `pcireg_control_get` loads it with `lw` at displacement 4 of the raw window

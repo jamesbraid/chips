@@ -3,8 +3,7 @@
 Also searched as: PROM log, `ip27log`, `LastModule`, `Origin200Module`, module id storage, `initlog`, inventory records, `NVOFF_PNT`, "Updated new configuration", M48T35 offset `0x14ff`.
 
 Question answered: on an Origin 200, Origin 2000 or Onyx2, where do the PROMs keep their environment variables, how is the store protected, and what
-bytes does `setenv` leave behind (the case that matters is `setenv console d`). Ratings follow [AGENTS.md](../../../AGENTS.md): **established**,
-**inferred**, **unknown**.
+bytes does `setenv` leave behind (the case that matters is `setenv console d`). Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Evidence
 

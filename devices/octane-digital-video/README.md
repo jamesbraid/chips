@@ -4,7 +4,7 @@ Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (th
 
 Status: **scoping draft, not independently reviewed.** It records what the shipped IRIX 6.5 software for the
 Octane (IP30) Digital Video option reveals about its hardware and what a "board present, enumerates, opens" model
-needs. It is not a register manual. Labels follow [AGENTS.md](../../AGENTS.md); the letters stand for the ratings **E** = software expectation (read from shipped code; the word "established" is used only where a published document is cited, and "observed" only for a capture), **I** = inferred, **U** = unknown. "Approximation" is not used on this page: no stand-in value is chosen here. A software-expectation fact is **E** here when the whole routine or table was read from a shipped binary,
+needs. It is not a register manual. Labels follow [AGENTS.md](../../AGENTS.md); the letters stand for the ratings **E** = software expectation (read from shipped code; the word "established" is used only where a published document is cited, and "observed" only for a capture), **I** = inferred, **U** = unknown. **Approximation** is as in [AGENTS.md](../../AGENTS.md). "Approximation" is not used on this page: no stand-in value is chosen here. A software-expectation fact is **E** here when the whole routine or table was read from a shipped binary,
 and **I** when it is a reading from call lists or names.
 Nothing here depends on a physical board. No IRIX source or restricted held document was read.
 

@@ -9,8 +9,7 @@ IP35):
 4. What does the processor-interface region-present register (offset 0x18) do to the decode: fault, route, or nothing? And
    what decode effect does the Hub's memory configuration word have (bank enable, size, interleave)?
 
-Grades: **E** established (read in the named bytes, or a published page states it; address or page given), **I** inferred
-(a reasoned reading, reasoning given), **U** unknown (route to settle it given). Companion pages: [reset fetch, ckseg1 and
+Ratings follow [AGENTS.md](../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Companion pages: [reset fetch, ckseg1 and
 the Bedrock node number](decode-reset-and-kseg1.md), [IP27 PROM node numbering](../software/firmware/ip27/prom-node-numbering.md),
 [IP35 NASID numbering](ip35/nasid-numbering.md), [write timing](../devices/hub/config-write-timing.md),
 [run-time decode changes](../devices/hub/runtime-address-decode-changes.md). Register pages: [Hub](../devices/hub/README.md),

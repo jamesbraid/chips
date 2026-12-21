@@ -17,8 +17,7 @@ are therefore 5.04 rows, and 4.65 is inferred to match.
 
 Kernel side: the public linux-sn2 tree (`arch/ia64/sn/pci/tioca_provider.c`, `include/asm/sn/tioca.h`, `tioca_provider.h`,
 `pcibus_provider_defs.h`, `addrs.h`, `sn_sal.h`, branch `master-epic-sn2`) and the 2.6.5-7.308 reading on
-[the Prism page](../../platforms/sn2/prism.md#tioca-kernel-expectations-265-7308). Grades as in [AGENTS.md](../../AGENTS.md):
-established is the instruction-level fact, a software expectation is a value code needs, never a silicon measurement.
+[the Prism page](../../platforms/sn2/prism.md#tioca-kernel-expectations-265-7308). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Quick answers: how the Prism PROM finds and drives a TIO
 

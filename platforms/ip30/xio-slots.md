@@ -1,8 +1,7 @@
 # IP30 and Octane2: XIO slot letters and Crossbow widget numbers
 
 Question answered: on an Octane (IP30) and an Octane2, which Crossbow widget number does each XIO slot (A, B, C, D) have, which widget does the PCI
-module take, and which widget carries a second graphics head. Ratings follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**,
-**unknown**. Page numbers are printed page numbers. No IRIX source and no binary were read; the table rests on published manuals and on posted
+module take, and which widget carries a second graphics head. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Page numbers are printed page numbers. No IRIX source and no binary were read; the table rests on published manuals and on posted
 `hinv` captures.
 
 ## The table

@@ -45,7 +45,7 @@ them. Register names and the register census are in [devices/hub/README.md](../.
 
 E, I and U are the repository's three labels ([AGENTS.md](../../../AGENTS.md)): **E** established (the routine or code
 path was read in full in the shipped bytes, address given), **I** inferred (a reasoned reading, reasoning
-given), **U** unknown (route to settle it given). A step order taken from a function that was read for the steps
+given), **U** unknown (route to settle it given). **Observed** and **software expectation** are as in [AGENTS.md](../../../AGENTS.md), and so is **approximation**. A step order taken from a function that was read for the steps
 listed but not for every branch is **I**, even when each routine it calls is **E**.
 
 ## What was read

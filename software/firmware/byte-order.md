@@ -2,8 +2,7 @@
 
 Does any shipped SGI PROM or IRIX tool support a little-endian MIPS machine, and what can change a machine's byte order? This page
 reads 170 PROM images and the IRIX 6.5 and 6.5.30 boot, diagnostic and flash binaries for that question only. Windows NT for MIPS
-(little-endian kernel, little-endian ARC firmware) is the reason to ask. Labels follow [AGENTS.md](../../AGENTS.md): established is a
-code path or string read in a listing, inferred is a reasoned reading, unknown is not settled. The image totals (170 images, `jr ra`
+(little-endian kernel, little-endian ARC firmware) is the reason to ask. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The image totals (170 images, `jr ra`
 counts, absence of a pattern) are the result of one scan, described under "Images read"; a pattern that was not found is inferred
 absent, not established absent.
 

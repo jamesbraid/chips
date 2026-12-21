@@ -9,9 +9,7 @@ frontends, and the Misc Control register with its Number-In-a-Can line.
 Register offsets, widths and reset values live in the defs; this
 page does not repeat them.
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** (a published document
-states it, with the page), **inferred** (a reasoned reading, with the
-reasoning) or **unknown**.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 Sources:
 

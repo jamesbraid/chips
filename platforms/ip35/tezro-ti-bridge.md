@@ -179,7 +179,7 @@ Page numbers are the PCI2050 data manual's printed pages (SCPS053B, 2003 edition
 Answers: what does the stock IP35 PROM leave in the bridge, and what does IRIX 6.5.30 write into it. Same images as
 above (PROM 6.210 payload; IRIX objects `pciio_ppb.o` `aadca7cf...`, `pcibr.o` `5a79bfd6...`, `pciio.o` `4d2e3ed5...`).
 PROM addresses are payload load addresses; kernel offsets are object offsets, with the routine in brackets. Nothing was
-run. Grades: established (read in full or re-derived), inferred, unknown.
+run. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ### The PROM leaves the bridge at its power-up state (established for the scan path; unknown for the diagnostic)
 

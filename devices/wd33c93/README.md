@@ -11,8 +11,7 @@ driver does to that channel.
 
 Also searched as: WD33C93, WD33C93A, WD33C93B, WD93, `wd93` driver, Indigo SCSI, IP12 and IP20 SCSI, `sc0`, Western Digital SCSI bus interface controller.
 
-Labels follow [AGENTS.md](../../AGENTS.md): **established** is stated by the data sheet, **software expectation** is read from a
-shipped object, the PROM or a public driver, **inferred** is reasoned, **unknown** is unsettled. Nothing was measured on a board. Reset values come from the data sheet,
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was measured on a board. Reset values come from the data sheet,
 so they hold for the part, not for any board measurement.
 
 ## Sources

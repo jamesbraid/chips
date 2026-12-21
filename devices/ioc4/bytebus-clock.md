@@ -2,7 +2,7 @@
 
 Question. What sits on the IOC4's byte bus on an Origin 350, Onyx 350 or Tezro, which register map does software use, how
 are its bytes reached, and which year does the clock count from? Ratings follow [AGENTS.md](../../AGENTS.md):
-**software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). Nothing here was read from a machine.
+**software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Nothing here was read from a machine.
 
 ## Short answer
 

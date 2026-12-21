@@ -1,7 +1,7 @@
 # DM2 video interrupts and the status ring
 
 Status: **draft, not independently reviewed.** Part of the [DM2 scoping datasheet](README.md).
-Grades: **E** software expectation (read from shipped code; established only where a published manual or a measurement is cited) (the cited instructions were read), **I** inferred (reasoning given), **U** unknown (what would settle it given).
+Grades: **E** software expectation (read from shipped code; established only where a published manual or a measurement is cited) (the cited instructions were read), **I** inferred (reasoning given), **U** unknown (what would settle it given). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
 Decompiler output was not used. Every address is a `.text` offset in the IP30 object unless a column says otherwise.
 
 ## Sources

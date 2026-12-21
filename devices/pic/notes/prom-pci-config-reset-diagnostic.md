@@ -2,8 +2,7 @@
 
 The IP35 CPU PROM 6.210 runs a configuration-space check, `io_config_space`, that compares the Command/Status dword and
 BAR 0 of nine known PCI devices behind a PIC against fixed reset values; for the IOC4 it expects Status `0x0220` and
-Command `0`. Grades follow [AGENTS.md](../../../AGENTS.md): **established** (routine read in full), **inferred**,
-**unknown**. Nothing was run.
+Command `0`. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing was run.
 
 Image: IP35 `ip35prom.img`, unpacked segment (sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`,
 load address `0xc00000001fc00000`); addresses below are image addresses. Global pointer `0xc00000001fd6f740`, so a table

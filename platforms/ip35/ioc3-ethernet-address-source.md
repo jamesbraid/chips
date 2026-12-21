@@ -5,8 +5,7 @@ reads a text field of the IO8 board information area, the Fuel sends the control
 (section 3). This page records the route
 selection, the byte layout of the board information area, and what stays unknown.
 
-Grades: **established** (read in full in a shipped binary or a published page), **observed** (a published capture), **inferred**,
-**unknown**. Method: `objdump` of the IRIX 6.5.30 IP35 objects `if_ef.o`, `eeprom.o`, `l1_command.o` and `kernel.o`; the Origin 300
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Method: `objdump` of the IRIX 6.5.30 IP35 objects `if_ef.o`, `eeprom.o`, `l1_command.o` and `kernel.o`; the Origin 300
 guide `007-4498-002` printed pp. 181-182 (PDF pp. 207-208); sysco's L1 pages. Nothing was run. No source file names are used.
 
 ## Does any PROM or IRIX check the SGI prefix (08:00:69)?

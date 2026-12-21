@@ -9,7 +9,7 @@ R4000 board (IP20). The register offsets, bit meanings, grades and `ro`/`w1c` ma
 
 Also searched as: INT2, Indigo interrupt controller, IP20 interrupt controller, local interrupt registers, `LIO_0_ISR`, `LIO_1_ISR`, `PORT_CONFIG`, `PCON_*`, 8254 timer, programmable interval timer, scheduler clock, `setlclvector`, `VECTOR_*`.
 
-Labels follow [AGENTS.md](../../AGENTS.md), with one addition: **software expectation** is what a shipped object, PROM, public header or driver does or assumes (no INT2 specification is held, so nothing here is hardware-established). **inferred** is reasoned, **unknown** is unsettled. Nothing was measured on hardware.
+Labels follow [AGENTS.md](../../AGENTS.md), with one addition: **software expectation** is what a shipped object, PROM, public header or driver does or assumes (no INT2 specification is held, so nothing here is hardware-established). **inferred** is reasoned, **unknown** is unsettled. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Nothing was measured on hardware.
 
 ## Sources
 

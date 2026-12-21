@@ -6,9 +6,7 @@ offsets, widths and bit meanings live in `devices/mace_ps2/registers.toml`; this
 covers what the specification says in prose, the interrupt levels, and the
 open questions.
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** (a published document
-states it, with the page), **inferred** (a reasoned reading, with the
-reasoning) or **unknown**.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 Sources:
 

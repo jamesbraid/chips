@@ -3,7 +3,7 @@
 Question. Which input fixes the host-side widget number of a Bedrock node: the L1 brick type, the module class, the board, a configuration field or a register read?
 
 Method. objdump of the unpacked segment (SGI Version 6.210, sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`; image addresses), the Bedrock register pages
-of this repository and the model's source for the register. Nothing was run. Grades: **established** (routine read in full), **inferred**, **unknown**.
+of this repository and the model's source for the register. Nothing was run. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 Related: [stall note](prom-l1-link-and-delay-loop.md), [lead test](prom-lead-test-and-shared-uart.md).
 
 ## Answer

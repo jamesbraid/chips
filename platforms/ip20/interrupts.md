@@ -2,7 +2,7 @@
 
 Which device drives which INT2 bit, and what clears it. Register detail is in [devices/int2](../../devices/int2/README.md). Labels:
 **established** means read in a shipped object or stated by the shipped header (`usr/include/sys/IP20.h`); **inferred** is a reasoned reading;
-**unknown** is unsettled. IP12 (R3000) differences, where a source states them, are noted at the end. Nothing was measured on a board. This page is the R4000 board only. The Indigo2 R10000 (IP28) takes the same INT2 assignment in the IRIX 6.5.7 table (software expectation), and its CPU-pin row is in [devices/r10000_cp0](../../devices/r10000_cp0/README.md#interrupt-pins-by-board).
+**unknown** is unsettled. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. IP12 (R3000) differences, where a source states them, are noted at the end. Nothing was measured on a board. This page is the R4000 board only. The Indigo2 R10000 (IP28) takes the same INT2 assignment in the IRIX 6.5.7 table (software expectation), and its CPU-pin row is in [devices/r10000_cp0](../../devices/r10000_cp0/README.md#interrupt-pins-by-board).
 
 ## CPU interrupt levels (established)
 

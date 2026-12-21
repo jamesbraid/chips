@@ -14,8 +14,7 @@ addresses); every constant, accessor width and mask quoted as established was th
 the same bytes. Where only the decompiler shows a value (a merged mask, a loop bound), the entry says so and is graded inferred.
 Nothing was run and no hardware was read. Names in quotes are strings the image prints; the register names are ours.
 
-Grades as in [AGENTS.md](../../AGENTS.md): established is the instruction-level fact read in the image, a software expectation,
-never a silicon measurement. Reset values are unknown throughout: the PROM writes each register before it relies on it, or ignores it.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Reset values are unknown throughout: the PROM writes each register before it relies on it, or ignores it.
 
 ## How the PROM addresses a TIO (established)
 

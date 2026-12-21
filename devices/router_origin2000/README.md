@@ -16,7 +16,7 @@ LLP rows for the router network.
 This page keeps the public facts about the router that the register contract does not
 carry: how it is built, what a message looks like, what the histogram selectors count,
 and which boards carry it. Each fact has a grade and a source. Grades follow the
-chips vocabulary: established, inferred, approximation, unknown.
+chips vocabulary: established, inferred, approximation, unknown. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md).
 
 ## Ports, routing and messages
 

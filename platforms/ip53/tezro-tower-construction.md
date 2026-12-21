@@ -53,8 +53,7 @@ configuration, and the one with widget locations is an owner's stopgap
 
 ## V12 and optional XIO board placement
 
-Labels: **established** (read from a shipped binary or shown by a public
-capture, with the count), **inferred** (a stated reading) and **unknown**.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 Sources: the tower guide above; the public hinv and gfxinfo captures in the
 the public capture archive (2,939 store entries searched); the stock IP35 PROM
 6.210 read statically (SHA-256

@@ -5,7 +5,7 @@ and IO6 boards, and the Octane (IP30) use it; XBridge and PIC differences are no
 that come up beside it: Hub (the host end on IP27), HEART (Octane), Crossbow, ISP1040, IOC3, DS2505 (Bridge NIC pin).
 Register layouts are in [README.md](README.md) and [family.md](family.md); byte order is in [byte-order.md](byte-order.md).
 
-Grades: established, observed, software expectation, inferred, unknown. Sources are IRIX 6.5.7 kernel and boot-firmware
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Sources are IRIX 6.5.7 kernel and boot-firmware
 source plus the shipped 6.5.30 binaries already read for [README.md](README.md); the Bridge specification rev 4.0 and
 the public Linux and OpenBSD drivers where named.
 

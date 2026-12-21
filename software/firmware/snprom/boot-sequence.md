@@ -828,7 +828,7 @@ Re-read in Ghidra (`--sn2-prom --no-analysis`, address lists) and an ia64 objdum
 
 ## The ICC underflow workaround stores and the clock distribution (SAL 5.04, read 2026-11-22)
 
-Image `shub1snprom.bin` (snprom 10.54, SAL 5.04). Ghidra IA-64 decompile (`--sn2-prom --no-analysis`) of every function named, call order and branch tests from an `ia64-linux-gnu-objdump` listing. Nothing was run and no hardware was read. Not yet checked by an independent reader. Grades are those of this repository: established means read in the image (a software expectation, not a hardware fact).
+Image `shub1snprom.bin` (snprom 10.54, SAL 5.04). Ghidra IA-64 decompile (`--sn2-prom --no-analysis`) of every function named, call order and branch tests from an `ia64-linux-gnu-objdump` listing. Nothing was run and no hardware was read. Not yet checked by an independent reader. Grades are those of this repository: established means read in the image (a software expectation, not a hardware fact). **Observed** and **inferred** are as in [AGENTS.md](../../../AGENTS.md), and so are **approximation** and **unknown**.
 
 ### The 20 zero stores before the first global barrier (`0xffae3160`)
 
@@ -1367,7 +1367,7 @@ Method: the image (sha256 starts `51ccf9ad`) was read in Ghidra with the IA-64 p
 
 ## PAL self-test state handed to SAL_A
 
-How PAL builds `r35`, which failures reach it, and what SAL_A does with it. Image: SAL 5.04 PROM, PAL_B 5.73. Addresses are read in Ghidra (IA-64 module, SN2 PROM import) and cross-checked against `ia64-linux-gnu-objdump -z`; "listing" below means both agree. Ratings: established (read), inferred, unknown.
+How PAL builds `r35`, which failures reach it, and what SAL_A does with it. Image: SAL 5.04 PROM, PAL_B 5.73. Addresses are read in Ghidra (IA-64 module, SN2 PROM import) and cross-checked against `ia64-linux-gnu-objdump -z`; "listing" below means both agree. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ### What `r35` is (established)
 

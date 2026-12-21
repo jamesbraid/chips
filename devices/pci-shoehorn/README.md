@@ -9,10 +9,7 @@ three-slot PCI shoebox ([pci-shoebox.md](../pci-shoebox/README.md)) and from the
 board: its identity, where it fits, its slot, its interrupt wiring as software expects it, what the PROM and IRIX
 print for it, and what is unknown.
 
-Grades: **established** means a hinv or PROM capture, a photograph of the board's label or ASIC, or a published
-specification states the fact. **Software expectation** means a shipped binary or public driver does it, which shows
-what software assumes, not what the board wires. **Inferred** means a reasoned reading, usually of a public driver.
-**Unknown** means no held source settles it. The captures are public forum and Usenet transcripts. They are counted here, not quoted.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The captures are public forum and Usenet transcripts. They are counted here, not quoted.
 
 Status: draft, not independently reviewed.
 

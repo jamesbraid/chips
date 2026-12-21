@@ -4,7 +4,7 @@ This page answers five product questions for the IP53 family (Origin 350, Onyx 3
 PCI parts, the Onyx 350 system disk and serial daughtercard, and which VPro boards each host shipped with. It also
 records the PCI interrupt facts available for the Fuel. Each fact carries one grade: **established** (a printed guide
 page, or a published capture described generically), **software expectation** (a driver or kernel table), **inferred**,
-or **unknown**. Printed page numbers are the guide's own; PDF page numbers are not used.
+or **unknown**. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Printed page numbers are the guide's own; PDF page numbers are not used.
 
 Captures are described by their public thread or page, not by any local path. Pci.ids names are from the public PCI ID
 database snapshot of 2026-10-01.

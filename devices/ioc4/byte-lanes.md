@@ -2,7 +2,7 @@
 
 Question. Which IOC4 registers depend on the byte lane a processor access uses, and how does a little-endian
 processor reach them when the shipped IRIX code on a big-endian processor uses plain offsets? Ratings follow
-[AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). No source here measures a lane on silicon.
+[AGENTS.md](../../AGENTS.md): **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). No source here measures a lane on silicon.
 
 ## Short answer
 

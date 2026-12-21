@@ -586,7 +586,7 @@ Make bit 20 an **edge latch**: it sets on the low-to-high transition of "UART ou
 
 ### Node console UART: part and link (read 2026-11-17, nothing run)
 
-What the SHub 1 console UART is, what is at the other end and what its datasheets say about THRE. Grades: established, software expectation, inferred, unknown.
+What the SHub 1 console UART is, what is at the other end and what its datasheets say about THRE. Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 **Answer first: THRE on an IER write.** For an enable that goes 0 to 1 while THRE is set (transmit FIFO empty), the 16550-family datasheets read here all say the part raises the THRE interrupt, and the public Linux 8250 core relies on it. For the SHub's own part this is **inferred**, because the part is unidentified. For a write that leaves IER bit 1 at 1 (the 3 to 3 case), **unknown**: no datasheet read addresses it and the Linux probe tests only 0 to 1. Rule 4 above keeps its grade. Evidence:
 

@@ -7,8 +7,7 @@ and 6.5.30. It covers memory hot-plug, partitioning (region, partition, protecti
 error-driven bank disable, directory and ECC mode changes, processor-interface and memory-controller remapping, and any
 kernel routine that writes these registers after `mlreset`: register, routine, address, and whether it runs by default.
 
-Grades: **E** established (routine read in full, or every store site and caller enumerated), **I** inferred (reasoning
-given), **U** unknown. Builds and the method are in the first sections of the companion page; addresses below are link
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Builds and the method are in the first sections of the companion page; addresses below are link
 addresses, written "6.5.30 / 6.5.22". "IP27" is the Hub platform, "IP35" the Bedrock platform.
 
 ## Answer

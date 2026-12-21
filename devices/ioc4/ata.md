@@ -4,7 +4,7 @@ The ATA/ATAPI channel of the IOC4 as three software consumers use it: the SLES 9
 installer, the later public Linux drivers, and the SHub 1 PROM's EFI. It adds to the chip page ([README.md](README.md)),
 which reads the IRIX `ide.o` path, and to [linux-driver-notes.md](linux-driver-notes.md) and [coverage.md](coverage.md);
 those pages hold the register-field names. Labels are the repository's: **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip)
-([AGENTS.md](../../AGENTS.md)). A driver shows what software expects, never what the silicon does for other inputs.
+([AGENTS.md](../../AGENTS.md)). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). A driver shows what software expects, never what the silicon does for other inputs.
 
 Sources, all read for this page:
 

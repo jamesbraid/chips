@@ -11,8 +11,7 @@ from and what is still unknown. The older Origin 3000 router is in [../router/RE
 [../router_sn1/registers.md](../router_sn1/registers.md); the Altix 3000 router brick carries a chip of that family
 (see "Generations").
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** (read in full from a shipped binary, or defined by SGI's own
-Linux platform code or a published manual), **inferred** (reasoned, reasoning given), **unknown**.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Sources and what each gave
 

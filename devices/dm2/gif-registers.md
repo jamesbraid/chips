@@ -2,8 +2,7 @@
 
 Status: **scoping draft, not independently reviewed.** Part of the DM2 contract set that hangs off
 [xio-dmediapro-dm2.md](README.md) (its section 2 lists what the kernel driver touches; its section 9 sized
-this item). Labels follow [AGENTS.md](../../AGENTS.md): **E** established (read in full from a shipped binary),
-**I** inferred (reasoning given), **U** unknown (route to settle it given); a cell that says software expectation uses that rating (what shipped software does, not proof of the hardware). Only the hardware and the shipped software's use of it are described here.
+this item). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Only the hardware and the shipped software's use of it are described here.
 
 ## 1. Sources and method
 

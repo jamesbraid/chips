@@ -13,9 +13,7 @@ KLTYPE_MSCSI, QL1040B board.
 Status: draft, imported from published sources. The routine behind the `Probing MSCSI` messages was read in the public
 IRIX 6.5.7 source (see Bus type per channel); the shipped 6.5.30 kernel's copy of it was read as strings only.
 
-Grades follow [AGENTS.md](../../AGENTS.md): **established** means a manual states it; **observed** means a real listing
-shows it; **software expectation** means a routine read in full states it; **inferred** means a reasoned reading, including what a kernel string or a driver implies; **unknown**
-means no held source settles it.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Composition and part numbers
 

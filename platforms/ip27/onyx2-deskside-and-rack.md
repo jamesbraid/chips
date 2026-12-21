@@ -1,9 +1,7 @@
 # Onyx2: two Hubs on one Crossbow, the UST control port, widget-map selection and the pipe
 
 Onyx2 is Origin 2000 silicon (IP27 node boards, Hub, Crossbow, Router) with a graphics BaseIO and InfiniteReality pipes in
-a deskside or rack chassis. No firmware or kernel word says "Onyx2"; the platform is recognised by slot code (below). Ratings:
-**established** (printed in a cited manual, shown by a real-hardware capture), **software expectation** (read in a shipped
-binary), **inferred**, **unknown**. Binaries are the PROM 6.156 payload (`ip27prom.img`, payload sha256 `c2c69bf3...`) and the
+a deskside or rack chassis. No firmware or kernel word says "Onyx2"; the platform is recognised by slot code (below). Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Binaries are the PROM 6.156 payload (`ip27prom.img`, payload sha256 `c2c69bf3...`) and the
 IRIX 6.5.30 `unix.IP27`.
 
 ## Two Hubs on one Crossbow (deskside)

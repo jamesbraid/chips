@@ -4,7 +4,7 @@ Status: **scoping draft, not independently reviewed.** It records what the shipp
 software for two XIO video boards reveals about their hardware, and how much remains
 unknown. It is not a register manual: the DM2 register map is partly located, the
 rest is sized in section 9. Labels follow [AGENTS.md](../../AGENTS.md): **E** software expectation (read from shipped code; established only where a published manual or a measurement is cited),
-**I** inferred, **U** unknown. The IRIX-side driver and daemon facts are in the sibling kernel
+**I** inferred, **U** unknown. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). The IRIX-side driver and daemon facts are in the sibling kernel
 repository's note on the DMediaPro and DIVO software stack; this page keeps the hardware.
 
 Also known as: DMediaPro DM2, XT-DIGVID, `xtdigvid` (kernel driver and `libdigvid.so` media library), "DM2 board"; its parts are the XG crosstalk ASIC, the GIF FPGA and the VBOB breakout box (the control link is called CLINK). The DM3 is the same design for Onyx 350 and Tezro hosts: see [DM3](../dm3/README.md).

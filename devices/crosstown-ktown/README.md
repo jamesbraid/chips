@@ -4,7 +4,7 @@ What these four names are, which is a protocol, which a board, which a cable, ho
 changes when it leaves the enclosure, which machines and graphics pipes use them, and what shipped
 software can see of them. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**,
 **unknown**; what shipped software does or expects, read from its code or strings, is a **software expectation**, and a
-single forum post is **reported**. A published `hinv` capture is established for the machine it came from. Each fact names its source. IRIX binaries are named by release, file and offset.
+single forum post is **reported**. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). A published `hinv` capture is established for the machine it came from. Each fact names its source. IRIX binaries are named by release, file and offset.
 Shipped IRIX headers and scripts are named as provenance only; nothing is copied from them.
 Manuals are cited by SGI document number and printed page. Public forum captures are cited by
 title or URL.

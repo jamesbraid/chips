@@ -1,8 +1,7 @@
 # IP30 PROM: the ARCS component tree and its identifier strings
 
 Question answered: which class, type, flags and identifier string does the Octane (IP30) 6.5.30 PROM give each node of its ARCS configuration tree, and
-is there a node called "IP30-Internal Bus"? Ratings follow [AGENTS.md](../../../AGENTS.md): **established** (read in the disassembly, address cited),
-**inferred** (reasoned, reasoning given), **unknown**. Nothing here was read from a real Octane.
+is there a node called "IP30-Internal Bus"? Ratings follow [AGENTS.md](../../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Nothing here was read from a real Octane.
 
 Evidence: `root/firmware/IP30prom.bin` (`platforms/ip30/prom.bin`, 879,312 bytes, sha256 `ee4722ca…`, banner Rev 4.17), flat at `0x9fc00000`, read as
 big-endian MIPS64 with `objdump`. Addresses are program addresses. The image holds an older stage (banner Rev 4.9) near file offset `0x19000` with a second

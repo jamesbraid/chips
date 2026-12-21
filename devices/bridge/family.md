@@ -31,8 +31,7 @@ Names, with where each comes from (the naming audit is [interconnect-naming.md](
   its author guessed Xbridge. OpenBSD's `xbowdevs` comment is the better statement: PIC is one chip with two widget
   register sets, and the second set reports `0xd112`.
 
-Grades: **E** established (code read in full, a published manual page, or a captured value), **I** inferred, **U**
-unknown. Every unknown names the test that would settle it.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Codes on this page: **E** established, **I** inferred, **U** unknown. Every unknown names the test that would settle it.
 
 ## Sources used
 

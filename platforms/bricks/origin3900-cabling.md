@@ -26,7 +26,7 @@ Short answers.
 Related: [size ladder](size-ladder.md), [Cx-brick](cxbrick.md), [R-brick](rbrick.md), [PROM on MetaRouter systems](../ip35/metarouter-route-and-roles.md).
 Grades as in [AGENTS.md](../../AGENTS.md): **established** (a document says or draws it), **inferred** (reasoning,
 arithmetic, or a PROM replay: the shipped code run over a graph built here, which says what the PROM accepts, not what
-SGI shipped), **unknown**. The 16-processor "3900 hinv" in circulation is an emulator output and is not evidence.
+SGI shipped), **unknown**. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so is **approximation**. The 16-processor "3900 hinv" in circulation is an emulator output and is not evidence.
 
 ## 1. Connector numbers are router port numbers
 

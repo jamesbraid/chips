@@ -6,7 +6,7 @@ and Origin 3000 bricks) and the PIC (`0xd102`, Origin 350, Tezro). Device names 
 IOC3, IOC4, RAD1, bcm570x / Tigon3 (`tg`), Xframe (`xg`). The register map is in [README.md](README.md) and
 [family.md](family.md); the PIC's own byte-placement rules are in [../pic/README.md](../pic/README.md).
 
-Grades: established, observed, software expectation, inferred, unknown. Emulator runs are model behaviour and are never
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Emulator runs are model behaviour and are never
 used here as hardware evidence.
 
 ## The five controls
