@@ -9,6 +9,7 @@ Decoded output for every published IP27 and IO6 image (segment table, decoded ta
 - [boot-flash.md](boot-flash.md): IP27 boot flash: how the Hub presents the flash, command addresses, and whether anyone runs from the remote window
 - [cross-node-boot-checks.md](cross-node-boot-checks.md): IP27 PROM across nodes: advertisement word, discovery, barrier, number distribution and launch
 - [firmware-handoff-structures.md](firmware-handoff-structures.md): IP27 firmware hand-off structures: low-memory map, parameter block, call vectors, hardware directory, global data area, launch blocks and memory descriptors
+- [prom-assets.md](prom-assets.md): IP27 and IO6 PROM visual assets: logo, tagline, fonts, cursors and border frames
 - [prom-boot-loader.md](prom-boot-loader.md): IP27 base I/O PROM: how it picks, loads and refuses a program, and why it has no os_type
 - [prom-boot-status-and-cache-as-ram.md](prom-boot-status-and-cache-as-ram.md): IP27 PROM boot-status register (FPR0) and the cache-as-RAM phase
 - [prom-change-node-id.md](prom-change-node-id.md): IP27 PROM Change-Node-ID: what is re-based, what protects the window, and what still uses low addresses
