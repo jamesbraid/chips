@@ -293,10 +293,19 @@ below 11 (11 is the count in the jump table), returns at once when a status regi
 `0xbf300000` has bit 1 clear (inferred: no audio hardware), reads the `volume` variable (string `0x810493dc` / `0x810488bc`),
 and does nothing when it parses to 0. Otherwise it clamps the value to 255, turns it into an attenuation
 `17 - volume / 17` and applies it through `0x81001590`. It then renders the tune into a heap buffer and feeds it to the
-audio ring at `0xbf30xxxx` in chunks (the DMA and ring layout are not read here). The start-reason dispatch
-(`0x81000848`, table `0x8104938c` / `0x8104886c`) plays tune 0 for reasons 0 and 1 (power-on, reset) and tune 1 for
-reasons 3, 4 and 5; reasons 2, 6 and 7 play nothing. The hidden monitor command `.play N` (name string `0x810490f0` / `0x810485d0`) parses its argument and calls the same
-routine (handler `0x81039930`; established).
+audio ring at `0xbf30xxxx` in chunks (the DMA and ring layout are not read here). The start-reason dispatch (`0x81000848`, table `0x8104938c` / `0x8104886c`) handles 8 start reasons (established):
+
+| Reason | Meaning | Chime |
+|---|---|---|
+| `0`, `1` | cold / warm boot (power-on, reset) | tune `0` |
+| `2` | silent restart | none |
+| `3` | Halt | tune `1` |
+| `4` | PowerDown via DS1687 RTC `0xbf3a0a07` bit `0x20` | tune `1` |
+| `5` | wait-key halt | tune `1` |
+| `6` | reboot / autoboot | none |
+| `7` | silent boot | none |
+
+Tunes `2..10` are only reachable through the hidden monitor command `.play N` (name string `0x810490f0` / `0x810485d0`, handler `0x81039930`; established), which parses its argument and calls the same routine.
 
 **Tune table.** The jump table at `0x81049414` (4.18) / `0x810488f4` (4.8) holds 11 stubs. Each loads an array pointer,
 a voice count, a total length and a scratch size, then runs the common play path. Established, identical in both

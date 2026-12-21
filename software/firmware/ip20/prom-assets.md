@@ -132,6 +132,23 @@ SHA-256 prefix `09e324ed79cecd6f`).
   - Corporate tagline (`0x30`) at `(text_x + 0x208, 0x32)`.
   - `"W   E   L   C   O   M   E     T   O"` in font 2: shadow at `(text_x + 5, 0xc2)`, foreground at `(text_x, 0xc8)`.
 
+## Sound
+
+`play_dsp_tune(int silent, int tune_idx)` drives the boot, shutdown and diagnostic chimes on IP12 and IP20 (established):
+
+| PROM build | `play_dsp_tune` | Callers |
+|---|---|---|
+| IP20 (`4.0.5D Rev A`) | `0xbfc01f5c` | 6 |
+| IP12 4D/35 (`4.0.1 Rev C`) | `0xbfc02400` | 4 |
+| IP12 Indigo R3000 (`4.0.1 Rev C`) | `0xbfc02440` | 4 |
+| IP12 Indigo R3000 (`4.0.1 Rev D`) | `0xbfc02800` | 4 |
+
+Sequence index assignments across these builds (established):
+
+- Sequence `0`: boot chime, and silent audio probe when called with `a0=1` (`silent` nonzero).
+- Sequence `1`: Halt and PowerDown chime, played before printing `"Okay to power off the system now."`.
+- Sequence `2`: graphics diagnostic failure (`bit 0x2`).
+
 ## Grades
 
 | Asset | Grade |
@@ -144,3 +161,4 @@ SHA-256 prefix `09e324ed79cecd6f`).
 | IP20 return arrow and dialog icon locations | established |
 | IP20 dialog icon quadrant mask alignment | inferred |
 | IP20 `512x256` RLE logo and `0xbfc40908` layout coordinates | established |
+| IP12/IP20 `play_dsp_tune` addresses, caller counts and sequences 0..2 | established |

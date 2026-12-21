@@ -82,6 +82,23 @@ All 5 dialog icons match IP22 to IP28 and IP32 (bottom-to-top, 1-bit MSB-first):
 
 All established.
 
+## Sound
+
+`play_hello_tune` plays the Octane chimes through the RAD audio chip: at `0x1fc34ca8` in `6.5 Rev 4.17` and `0x1fc34bc4` in `4.9` (established). For the RAD programming sequence, decoder and completion check, see [prom-boot-tune.md](prom-boot-tune.md).
+
+- **Tune lookup (`0x1fc34e90` in `6.5 Rev 4.17`, established)**: selects from 3 tunes of 31,941 B (tune `0`), 20,194 B (tune `1`) and 14,158 B (tune `2`).
+- **NVRAM gating (established)**: skips playback when `volume` (NVRAM offset `0x48`) or the `boottune` enable byte (NVRAM offset `0x5e`, exposed as the `boottune` environment variable) is zero.
+
+Call sites in `6.5 Rev 4.17` (5 callers, established):
+
+| Caller | Event | Tune |
+|---|---|---|
+| `0x1fc32d20` | boot | `0` |
+| `0x1fc3358c` | Halt | `1` |
+| `0x1fc335ec` | PowerDown | `1` |
+| `0x1fc336dc` | failed autoboot | `1` |
+| `0x1fc37434` | POST check `0x00100002` | `2` (action `5` is silent) |
+
 ## Grades
 
 | Asset | Grade |
@@ -91,3 +108,4 @@ All established.
 | Eight multi-layer isometric menu icons | established |
 | Five dialog icons | established |
 | `OCTANE` `889x178` RLE logo and header | established |
+| `play_hello_tune`, tune lookup, NVRAM gating and 5 callers | established |

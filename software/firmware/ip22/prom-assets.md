@@ -104,6 +104,24 @@ On IP26 and IP28, the height word in the 8-byte `(width, height)` header carries
 | IP28 | `indigo2_half` | `918x150` | `0x069560` | `0x069dd6` | 2,166 | `0x06d4ec` | `(0x396, 0x40000096)` |
 | IP28 | `10000_half` | `918x150` | `0x069dd6` | `0x06d4ec` | 14,102 | `0x06d4ec` | `(0x396, 0x40000096)` |
 
+## Sound
+
+`play_hello_tune` and `wait_hello_tune` play the boot, shutdown and diagnostic chimes across IP22, IP24, IP26 and IP28 (established):
+
+| Family and PROM build | `play_hello_tune` | Synthesis | NVRAM gating | Callers |
+|---|---|---|---|---|
+| IP24 (`5.3 Rev B10`) | `0x9fc030b4` | not recorded here | not recorded here | 7 (includes reset-shutdown and `.play <tune #>`) |
+| IP22 (`5.1 Rev B`) | `0x9fc02ba4` | ADPCM | not recorded here | 5 |
+| IP22 (`5.3 Rev E`) | `0x9fc03360` | KS | not recorded here | 5 |
+| IP26 (`6.0.1 Rev A`) | `0x1fc02fd8` | not recorded here | `volume` (`0xe8`), `boottune` (`0xf2`) | 5 |
+| IP28 (`6.2 Rev A`) | `0x9fc03404` | not recorded here | `volume` (`0xe8`), `boottune` (`0xf2`) | 5 |
+
+Tune index assignments across these builds (established):
+
+- Tune `0`: boot chime.
+- Tune `1`: Halt, PowerDown and `"Unable to boot"`.
+- Tune `2`: POST/diagnostic failure (`bit 0x2`).
+
 ## Grades
 
 | Asset | Grade |
@@ -113,3 +131,4 @@ On IP26 and IP28, the height word in the 8-byte `(width, height)` header carries
 | Multi-layer isometric menu icons (10 on IP22/IP24/IP26, 8 on IP28) | established |
 | Five dialog icons (bottom-to-top 1-bit MSB-first) | established |
 | RLE wordmarks and `0x40000096` double-height header flag | established |
+| `play_hello_tune` / `wait_hello_tune` addresses, callers, NVRAM offsets and tunes 0..2 | established |

@@ -67662,27 +67662,27 @@
     },
     {
       "address_unknown": 0,
-      "done": 3,
+      "done": 2,
       "grades": {
         "located": 0,
-        "named-only": 75,
+        "named-only": 76,
         "no-software-dependency": 0,
-        "understood": 3,
+        "understood": 2,
         "undocumented": 1080
       },
       "multi_unit": 0,
       "out_of_scope": 0,
       "partial": 0,
-      "pct_done": "0.3",
+      "pct_done": "0.2",
       "pct_mentioned": "6.7",
-      "pct_partial_or_done": "0.3",
+      "pct_partial_or_done": "0.2",
       "reused": 0,
       "rows": 1158,
       "shared_address": 0,
       "table": "functions in firmware/ip32prom.image(firmware)",
       "templated": 0,
-      "to_do": 1155,
-      "understood_distinct": 3,
+      "to_do": 1156,
+      "understood_distinct": 2,
       "understood_with_open": 1
     },
     {
@@ -67795,13 +67795,13 @@
       "audited_real_pct": "85.0",
       "audited_sample": 20,
       "copies": 24390,
-      "copies_done": 1785,
-      "done": 1270,
+      "copies_done": 1784,
+      "done": 1269,
       "grades": {
         "located": 2578,
-        "named-only": 7559,
+        "named-only": 7560,
         "no-software-dependency": 0,
-        "understood": 1270,
+        "understood": 1269,
         "undocumented": 10455
       },
       "multi_unit": 3,
@@ -67816,17 +67816,17 @@
       "shared_address": 27,
       "table": "functions",
       "templated": 3915,
-      "to_do": 18014,
-      "understood_distinct": 1256,
+      "to_do": 18015,
+      "understood_distinct": 1255,
       "understood_with_open": 215
     },
     {
-      "done": 983,
+      "done": 982,
       "grades": {
         "located": 1547,
-        "named-only": 179,
+        "named-only": 180,
         "no-software-dependency": 0,
-        "understood": 983,
+        "understood": 982,
         "undocumented": 10188
       },
       "out_of_scope": 23841,
@@ -67838,8 +67838,8 @@
       "rows": 12897,
       "table": "functions (distinct names)",
       "templated": 1498,
-      "to_do": 10367,
-      "understood_distinct": 974,
+      "to_do": 10368,
+      "understood_distinct": 973,
       "understood_with_open": 183
     },
     {
