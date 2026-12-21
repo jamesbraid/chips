@@ -2161,7 +2161,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 404c3c8e34b6 on 2026-12-21: 3 gaps fixed, 8 hardware-only, 7 model approximations listed below. The page is 325 KB with some 1,100 lines of routine listings; this read covered the register inventory, addressing, reset, error and interrupt sections and the pages they link, and checked each model topic below against the page. It did not re-read the routine listings.
+Last read at 404c3c8e34b6 on 2026-12-21: 3 gaps fixed, 8 hardware-only, 7 model approximations listed below. Partial: the page is 325 KB with some 1,100 lines of routine listings; this read covered the register inventory, addressing, reset, error and interrupt sections and the pages they link, and checked each model topic below against the page. It did not re-read the routine listings.
 
 - The model stores every reset value of its own choosing except two Linux composite constants; the page leaves power-on values unknown outside the vendor table's words.
 - `MD_PERF_CNT0` to `MD_PERF_CNT5` store 20 bits and never count, and `MD_PERF_SEL` is not decoded; the page now gives its enable and set-number layout and the six sets the kernel selects.
