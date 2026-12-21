@@ -7,6 +7,7 @@ Decoded output for every published IO4 image (segment table, decoded tables, str
 ## Pages
 
 - [cpu-prom-payloads.md](cpu-prom-payloads.md): CPU PROM payloads inside the Challenge and Onyx IO4 flash images
+- [prom-assets.md](prom-assets.md): Everest (IO4) PROM visual assets: segments, logos, tagline, palette and fonts
 - [prom-software.md](prom-software.md): Everest IO4 PROM monitor 4.21 (IP19, IP21, IP25): what its own software does
 
 ## Open questions

@@ -6,6 +6,7 @@ Decoded output for every published IP22, IP24, IP26 and IP28 image (segment tabl
 
 ## Pages
 
+- [prom-assets.md](prom-assets.md): Indigo2, Indy, POWER Indigo2 and 10000 Indigo2 PROM visual assets: palette, gradient, fonts, icons and wordmarks
 - [prom-console-input.md](prom-console-input.md): Indy, Indigo2 and Power Indigo2 PROM: what it does when no PS/2 keyboard or mouse answers
 - [prom-environment.md](prom-environment.md): Indigo2 (IP22) PROM environment store
 - [prom-memory-bringup.md](prom-memory-bringup.md): Indy (IP24) PROM 5.3 Rev B10: memory-controller bring-up from reset to usable RAM

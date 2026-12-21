@@ -62119,7 +62119,10 @@
 {"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":297388,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":297394,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":297398,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"software/firmware/ip35/prom-assets.md#ip35-prom-visual-assets-logos-dispatch-logic-fonts-and-6131-easter-egg","grade":"named-only","row":297400,"section":"IP35 PROM visual assets: logos, dispatch logic, fonts and 6.131 easter egg","state":"To do"}
+{"doc":"software/firmware/ip35/prom-assets.md#ip35-prom-visual-assets-logos-dispatch-logic-fonts-and-6131-easter-egg","grade":"named-only","row":297401,"section":"IP35 PROM visual assets: logos, dispatch logic, fonts and 6.131 easter egg","state":"To do"}
 {"doc":"platforms/ip27/netboot-and-standalone-shell.md#ip27-netboot-and-the-standalone-shell-sash","grade":"named-only","row":297417,"section":"IP27 netboot and the standalone shell (sash)","state":"To do"}
+{"doc":"software/firmware/ip35/prom-assets.md#ip35-prom-visual-assets-logos-dispatch-logic-fonts-and-6131-easter-egg","grade":"named-only","row":297451,"section":"IP35 PROM visual assets: logos, dispatch logic, fonts and 6.131 easter egg","state":"To do"}
 {"doc":"software/firmware/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":297454,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip35/partitioning.md#time-of-day-and-inits-run-level-change","grade":"named-only","row":297456,"section":"Time of day and init's run-level change","state":"To do"}
 {"doc":"software/firmware/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":297467,"section":"Addresses other code depends on (established)","state":"To do"}
@@ -62166,6 +62169,7 @@
 {"doc":"software/firmware/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":297724,"section":"Boot menu and monitor commands","state":"To do"}
 {"doc":"platforms/ip27/netboot-and-standalone-shell.md#what-sash-is-and-needs","grade":"named-only","row":297725,"section":"What `sash` is and needs","state":"To do"}
 {"doc":"software/firmware/ip32/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":297732,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
+{"doc":"software/firmware/ip35/prom-assets.md#ip35-prom-visual-assets-logos-dispatch-logic-fonts-and-6131-easter-egg","grade":"named-only","row":297745,"section":"IP35 PROM visual assets: logos, dispatch logic, fonts and 6.131 easter egg","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":297748,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":297752,"section":"Entry points that build such strings","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":297754,"section":"Entry points that build such strings","state":"To do"}

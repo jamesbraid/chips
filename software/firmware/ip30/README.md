@@ -7,6 +7,7 @@ Decoded output for every published IP30 image (segment table, decoded tables, st
 ## Pages
 
 - [prom-arcs-tree.md](prom-arcs-tree.md): IP30 PROM: the ARCS component tree and its identifier strings
+- [prom-assets.md](prom-assets.md): Octane (IP30) PROM visual assets: palette, gradient, fonts, icons and wordmark
 - [prom-boot-tune.md](prom-boot-tune.md): IP30 PROM 6.5 Rev 4.17: the boot tune and the one read that checks it
 - [prom-console-input.md](prom-console-input.md): IP30 PROM: keyboard detection and the console choice with no keyboard
 - [prom-environment.md](prom-environment.md): IP30 PROM environment: the DS1687 NVRAM and the flash PDS

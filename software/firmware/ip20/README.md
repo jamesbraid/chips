@@ -6,6 +6,7 @@ Decoded output for every published IP20 and IP12 (Indigo) image (segment table, 
 
 ## Pages
 
+- [prom-assets.md](prom-assets.md): IP6, IP12 and IP20 PROM visual assets: console fonts, logo, tagline, palette and icons
 - [prom-software.md](prom-software.md): Indigo R4000 (IP20) PROM 4.0.5D Rev A: what its own software does
 
 ## Open questions

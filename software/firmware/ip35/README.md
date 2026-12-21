@@ -17,6 +17,7 @@ Decoded output for every published IP35 image (segment table, decoded tables, st
 - [ip35-prom-pod-mode-and-live-config.md](ip35-prom-pod-mode-and-live-config.md): IP35 PROM: entering POD mode, and what its configuration report shows for the processor
 - [ip35-prom-poll-timing.md](ip35-prom-poll-timing.md): IP35 PROM: how long the start-up polls and waits really take, how the real-time counter is set, and what the barrier's skew margin is
 - [ip35-prom-reset-barrier.md](ip35-prom-reset-barrier.md): IP35 PROM: the reset barrier, boot-master election, progress registers and interrupt-line self test
+- [prom-assets.md](prom-assets.md): IP35 PROM visual assets: logos, dispatch logic, fonts and 6.131 easter egg
 - [prom-baseio-io9-init.md](prom-baseio-io9-init.md): IP35 PROM and the base I/O: how the board record is built, how the BaseIO monitor finds its devices, and its Ethernet and SCSI start-up checks
 - [prom-boot-waits-and-reply-parser.md](prom-boot-waits-and-reply-parser.md): IP35 PROM 6.210: the waits behind the stall, the L1 reply parser and the UART inputs
 - [prom-bridge-interrupt-stores.md](prom-bridge-interrupt-stores.md): IP35 PROM 6.210: every store to a bridge's interrupt registers, its Device registers and PCI configuration offset 0x3c
