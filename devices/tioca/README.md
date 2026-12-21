@@ -82,7 +82,7 @@ The header gives no direction. What the code read supports:
 
 | register | access | grade | basis |
 |---|---|---|---|
-| `control1`, `control2`, `int_mask` | rw | established (established) | the provider sets and clears single bits by reading the register and writing it back; `control2` is also read back after a flush |
+| `control1`, `control2`, `int_mask` | rw | established | the provider sets and clears single bits by reading the register and writing it back; `control2` is also read back after a flush |
 | `int_status_alias`, `mult_error_alias` | rw | established (write); inferred (clear-on-write) | the provider writes the one bit it wants cleared before unmasking GART fetch errors; readability unknown |
 | `gart_aperature`, `gart_ptr_table` | rw | established (write); unknown (read) | written once each at GART setup |
 | `agp_dma_addr_extn` | rw | established (read); unknown (write) | read by the 48-bit direct path |

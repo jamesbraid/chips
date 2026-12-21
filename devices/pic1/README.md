@@ -60,21 +60,21 @@ Physical `0x1fa00000` plus the offset; every register is a 32-bit word. Where th
 
 | Offset | Name | Access | What | Grade |
 |---|---|---|---|---|
-| `0x00000` | `cpuctrl` | rw | board control: refresh, endianness, refill, graphics DMA interrupt and sync, VME bits, parity enable and write-bad-parity, watchdog, graphics reset | established (established: all sixteen bits named by the header; PROM, kernel and diagnostic use most) |
-| `0x00004` | `mode` | r | reset-configuration straps: block sizes, streaming, no-cache, store-partial, bus drive. The PROM reads it once (`0xbfc15a20`) for its start-up banner: bits 1:0 give the data refill size and bits 3:2 the instruction refill size (`4 << (~field)` words), bit 4 prints instruction streaming and bit 6 partial word stores; bits 5 and 7 are not decoded. The decode is on [the IP12 cache page](../../platforms/ip12/caches.md#the-refill-width-is-a-pic1-strap-the-prom-decodes) | established (established, read-only) |
-| `0x00008` | `sysid` | r | FPPRES- pin (set means no FPU), graphics DMA error and done, VME read-modify-write, chip revision | established (established: bit 0 sense from kernel and diagnostic; bit 5 from the header alone) |
-| `0x10000`, `0x10004` | `memcfg0`, `memcfg1` | rw | four 16-bit bank descriptors | established (established) |
+| `0x00000` | `cpuctrl` | rw | board control: refresh, endianness, refill, graphics DMA interrupt and sync, VME bits, parity enable and write-bad-parity, watchdog, graphics reset | established (all sixteen bits named by the header; PROM, kernel and diagnostic use most) |
+| `0x00004` | `mode` | r | reset-configuration straps: block sizes, streaming, no-cache, store-partial, bus drive. The PROM reads it once (`0xbfc15a20`) for its start-up banner: bits 1:0 give the data refill size and bits 3:2 the instruction refill size (`4 << (~field)` words), bit 4 prints instruction streaming and bit 6 partial word stores; bits 5 and 7 are not decoded. The decode is on [the IP12 cache page](../../platforms/ip12/caches.md#the-refill-width-is-a-pic1-strap-the-prom-decodes) | established (read-only) |
+| `0x00008` | `sysid` | r | FPPRES- pin (set means no FPU), graphics DMA error and done, VME read-modify-write, chip revision | established (bit 0 sense from kernel and diagnostic; bit 5 from the header alone) |
+| `0x10000`, `0x10004` | `memcfg0`, `memcfg1` | rw | four 16-bit bank descriptors | established |
 | `0x10100` | `refresh_timer` | w | write-only refresh timer | inferred (header: write-only; unused by held code) |
-| `0x10200` | `parity_error` | r | who and which byte lane | established (established) |
+| `0x10200` | `parity_error` | r | who and which byte lane | established |
 | `0x10204`, `0x10208` | `parity_addr_cpu`, `parity_addr_dma` | r | latched addresses | inferred (unit disputed) |
-| `0x10210` | `parity_clear` | w | clears the three above | established (established) |
-| `0x20000`, `0x20004` | `gio_slot0`, `gio_slot1` | rw | slave-only (bit 0), long-burst (bit 1) | established (established) |
-| `0x20008`, `0x2000c` | `gio_burst`, `gio_delay` | rw | burst and bus-grant periods; the eight-bit store and read-back is established (established), the 150 ns unit is a header comment, inferred | established (established) for the register, inferred for the unit |
+| `0x10210` | `parity_clear` | w | clears the three above | established |
+| `0x20000`, `0x20004` | `gio_slot0`, `gio_slot1` | rw | slave-only (bit 0), long-burst (bit 1) | established |
+| `0x20008`, `0x2000c` | `gio_burst`, `gio_delay` | rw | burst and bus-grant periods; the eight-bit store and read-back is established, the 150 ns unit is a header comment, inferred | established for the register, inferred for the unit |
 | `0x70000`, `0x80000`-`0x8000c` | `tw_trig`, `tw_status`, `tw_start`, `tw_mask`, `tw_subs` | w, r, r, rw, rw | the header's "three-way transfer" | inferred (names from the header; behaviour unknown) |
-| `0x90000` | `vme_rmw` | r (byte) | next read and write become one locked cycle; the header's legend calls it a write strobe, but the kernel's `orw_rmw` family (`0x98c0` to `0x99c4`) reads it with interrupts off before each locked update | established (established) |
-| `0xa0000` | `dabr` | rw | physical address of the first DMA descriptor | established (established) |
+| `0x90000` | `vme_rmw` | r (byte) | next read and write become one locked cycle; the header's legend calls it a write strobe, but the kernel's `orw_rmw` family (`0x98c0` to `0x99c4`) reads it with interrupts off before each locked update | established |
+| `0xa0000` | `dabr` | rw | physical address of the first DMA descriptor | established |
 | `0xa0004`-`0xa0014` | `gdma_bufadr`, `gdma_buflen`, `gdma_dest`, `gdma_stride`, `gdma_nextdesc` | r | the descriptor as the chip holds it | inferred (read-only per header; no held code reads them) |
-| `0xa0100` | `gdma_start` | w | start the DMA | established (established) |
+| `0xa0100` | `gdma_start` | w | start the DMA | established |
 
 The Grade column is the `registers.toml` grade, followed by the evidence class in the three-label scheme. "Established" here means a name from the shipped header agreeing with shipped code read in full, which in the three-label scheme is established: nothing was measured on a board. Inferred rows are inferred in both places. Bit 5 of `sysid` (`vme_rmw`) rests on the header alone, and NetBSD puts it at bit 4, so `registers.toml` grades that bit inferred.
 

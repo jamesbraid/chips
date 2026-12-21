@@ -189,8 +189,8 @@ keyboard and mouse on its daughtercard; the IX-brick has two RS-232 on a standar
 PS/2 connector in the connector lists (`IX` pp.3, 10, 27-28; inferred absence: the IOC4 silicon still has the keyboard and mouse controller). Keyboard and
 mouse come from the USB card. Storage: SCSI internal and external through the QLogic part, optical drive on the IOC4's IDE link as drawn (`U3900` Figure 4-3); the
 Altix `hinv` lists the drive on the IOC4's `pci01.01.0` (sibling observation); whether the IX-brick's IDE channel uses the same IOC4 ATA function is not
-shown. RT interrupts: RTI and RTO jacks attached to the IOC4 as drawn (`IX` p.5); which IOC4 pins or functions drive them is unknown (established of
-a general-purpose pin for external interrupt output is not evidence for this board). Interrupt route: through a PIC to a compute brick over Crosstown2,
+shown. RT interrupts: RTI and RTO jacks attached to the IOC4 as drawn (`IX` p.5); which IOC4 pins or functions drive them is unknown (software expects
+a general-purpose pin for external interrupt output, which is not evidence for this board). Interrupt route: through a PIC to a compute brick over Crosstown2,
 route unknown. Station address source, PHY and subsystem ID for the BCM5701 on this board are unknown.
 
 ## Drives, USB and bays
@@ -238,7 +238,7 @@ Read by disassembly of the IRIX 6.5.30 IP35 kernel objects and the stock PROM 6.
   speed of 600 MHz.
 - **The guest `IXbrick` label** (established): the kernel takes the name from the attached L1's type letter; the Origin 350 letters and the standalone IX-brick's
   `=` map to the same name, which explains the label on Origin 350 compute modules.
-- **Widget to bus** (established established, the IRIX kernel's table): for `=`, widgets `0xc`, `0xd`, `0xf` are buses 1, 5, 3, each PIC's second bus one
+- **Widget to bus** (established, the IRIX kernel's table): for `=`, widgets `0xc`, `0xd`, `0xf` are buses 1, 5, 3, each PIC's second bus one
   higher; this is the Linux 2.4 entry above. For `7`, `8`, `Q`, widget `0xf` alone is bus 1.
 - **Buffer allocation and reset** (established): the PIC attach sets an initial buffer-allocation range of devices 0 to 1 and reset limit 1 on every `=` bus,
   except brick bus 1, which gets 0 to 3. For `9`, brick bus 2 gets 0 to 2, and the bus helper swaps bus numbers 3 and 4. The PIC's slot scans run over a fixed 0 to 3
