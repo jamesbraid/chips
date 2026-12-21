@@ -158,7 +158,7 @@ unknown, because the header names none.
 - Which Bedrock input each of the brick controller's reset lines reaches is unknown (a pin description would settle it).
   The front-panel reset on a C-brick resets processors and ASICs and loses memory contents, and the NMI switch resets
   without losing memory (published manual text, 007-4240-002 pp. 116 and 288, established).
-- Established (inferred): IRIX stores its restart request word in scratch 2 of every node before it asks for a
+- Inferred: IRIX stores its restart request word in scratch 2 of every node before it asks for a
   reset, and the PROM's cold path reads it back and rewrites only some bits, so scratch 2 is expected to survive the group
   reset. The stock PROM uses scratch 3 only as a hub-wide lock (take by reading the twin until it returns 0, release by
   writing 0, break a lock held longer than a fixed 10,000,000 timer units) and never touches scratch 4. A supply cycle
