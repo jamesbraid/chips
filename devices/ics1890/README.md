@@ -42,8 +42,10 @@ The address comes from the LED pin connections (register 16 bits 10 to 6,
 datasheet p. 29), so a board sets it in hardware and software can only read it.
 The datasheet does not say which address a given board uses.
 
-One PHY answers at MII address 1 on one Octane2 (established, below). Whether the part is an ICS1890 and reads
-back identity `0x15f42` (model 2, revision 3), and which address the other Octane boards use, is **unknown** here. The address and identity are attributed to three public Linux boot captures, but those captures are not held in this repository and could not be re-read, so that claim rests only on a note from another project. The route that settles the identity is a read of registers 2 and 3 on a board, or a
+One PHY answers at MII address 1 on one Octane2 (established, below). Three public Octane boot logs print address 1
+with identity `0x15f42` (model 2, revision 3), established for what they show (see Address on the Octane, below).
+Which address the other Octane boards strap, and whether the Octane2 part has that identity, is **unknown** here.
+The route that settles the other boards is a read of registers 2 and 3 on a board, or a
 public Octane boot log that prints the PHY address and identifier, kept with its source. The datasheet
 values above show what the part reports by default, which is consistent with
 model 2, revision 3, but do not show what an Octane board's part does.
@@ -65,14 +67,21 @@ IRIX does not depend on the address. The `if_ef` probe in the IP30 6.5.30 kernel
 the revision nibble dropped. So the kernel accepts the part wherever it answers and learns the address from the scan (established: it shows what
 IRIX tolerates, not where the board straps the part).
 
-Three public linux-mips posts are reported to print this identity at MII address 1 (link up at 100 Mb/s on each):
-`20050709093403.GB1586@hattusa.textio` (2005-07-09, dual 195 MHz R10000 Octane, frontplane `030-0891-003`, HEART E, Bridge C, Linux
-2.6.12-ip30, half duplex), `42FB71D4.9040408@gentoo.org` (2005-08-11, an IP30 with no board revision given, full duplex) and
-`060345a6-bef2-ec17-e264-eccda29f5c8b@gentoo.org` (2019-06-26, dual R14000 Octane, HEART F, Bridge D, in a base64 text attachment). The
-Linux ioc3-eth driver prints the vendor field as `(id1 << 12) | (id2 >> 4)`, which includes the model bits and is not an OUI, and its
-`meth.h` names `0x0015f42` as ICS1890, so the printed `0x15f42` decodes to words `0x0015` and `0xf423` (model 2, revision 3). Rating:
-unknown, as the paragraph above says: the posts are reported by the project that supplied the datasheet and could not be re-read when
-this page was updated (the mailing-list index was unreachable on 2026-12-14), so no identity is observed from them here until they are. Transfer to an Octane2 is inferred from the later HEART F capture and is unmeasured for its PHY package and straps; the Octane2 read above agrees on the address only.
+Three public linux-mips posts print this identity at MII address 1, with link up at 100 Mb/s on each. Each is
+**established** for what it shows on the machine it names:
+
+- Thiemo Seufer, 2005-07-09 (`20050709093403.GB1586@hattusa.textio`): dual 195 MHz R10000 Octane, frontplane
+  `030-0891-003`, HEART E, Bridge C, Linux 2.6.12-ip30, half duplex.
+- Aaron Walker, 2005-08-11 (`42FB71D4.9040408@gentoo.org`): an IP30 with no board revision given, Linux-MIPS CVS
+  20050703, full duplex.
+- Joshua Kinard, 2019-06-26 (`060345a6-bef2-ec17-e264-eccda29f5c8b@gentoo.org`): dual R14000 Octane, HEART F, Bridge D,
+  Linux 4.18.20-mipsgit, with the console in a base64 text attachment.
+
+All three print the vendor word `0x15f42`, model 2, revision 3. The Linux ioc3-eth driver prints the vendor field as
+`(id1 << 12) | (id2 >> 4)`, which includes the model bits and is not an OUI, and its `meth.h` names `0x0015f42` as
+ICS1890, so the printed word is registers 2 and 3 of `0x0015` and `0xf423`. These are Octane boards, not the Octane2
+read above, which agrees on the address only. Transfer of the identity to the Octane2 board is **unknown**: its PHY
+package and straps are not described.
 Of the public OpenBSD captures, the one at miod.online.fr (OpenBSD 4.3-beta, SGI story part 4) has no Ethernet attachment line and
 establishes neither the address nor the identity.
 
@@ -217,8 +226,8 @@ datasheet calls bits 2 and 1 reserved.
 - The MII address is set by the LED pins at reset (register 16 bits 10 to 6) and is read-only afterwards
   (established, datasheet p. 29). The Octane and O2 strapping is not held; see Open questions. The IP30 `if_ef` probe reads only registers 2 and 3 (read in full), and the IP32 PROM's naming routine takes the identifier it is given; neither reads register 0 or 16, so neither shows the strap. The IP32 PROM's own PHY management cycles (the set-up routine named in the PROM page) were not decoded for which registers they read; decoding them is the route to a register 0 or 16 value on an O2, and a boot log that prints them is the route on an Octane.
 - The IOC3 reaches the PHY through its MII management port. The IOC3 page records the PHY seen on each board
-  (`devices/ioc3/boards.md`) and carries the three published Linux Octane captures that report this part at
-  address 1. Those captures are not re-read here; the address is observed only on the one Octane2 read (see Address on the Octane).
+  (`devices/ioc3/boards.md`). The three public Octane posts report this part at address 1 (see Address on the Octane);
+  the Octane2 read above is the only address read directly.
 - The PHY reset line is IOC3 GPIO pin 5 (established). In the IP30 6.5.30 kernel (`IP30/unix`, sha256 above)
   the `if_efattach` routine calls a short routine at `0xa8000000200bea24` that writes 0 to the pin 5 register (IOC3
   offset `0x54`), writes `0x20` to the GPIO control register (offset `0x34`), waits 10 microseconds, writes 1 to pin 5 and
@@ -253,8 +262,8 @@ datasheet calls bits 2 and 1 reserved.
 - **The time a read takes to clear latched bits.** The datasheet says a latching bit reads as the current state on the second
   read in succession. It gives no timing and does not say whether a read of register 17 or 1 clears all latches of that register at
   once. The map's `cor` mask assumes a read clears each latch-high bit it names. Route: a part measurement.
-- **The address the Octane and O2 boards use.** Observed as 1 on one Octane2 only (Address on the Octane above). Other Octane
-  revisions and the O2 are unknown, and so is the part's identity on any board. Route: a read of MII registers 2 and 3 at
+- **The address the Octane and O2 boards use.** Observed as 1 on one Octane2 and in three public Octane posts (Address on the
+  Octane above). Other Octane revisions and the O2 are unknown, and so is the Octane2 part's identity. Route: a read of MII registers 2 and 3 at
   that address through the IOC3 (or the O2's MACE) on a board, or a published boot log that prints them.
 
 ## Behaviour checklist
