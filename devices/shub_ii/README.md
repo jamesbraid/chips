@@ -818,7 +818,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at be23cad5e188 on 2026-12-21: 1 gaps fixed, 11 hardware-only, 6 model approximations listed below. Partial: inbound-dma.md was read only in sections 1 and 3 to 6, and the PROM node-record halfword 0x700 needs an IA-64 disassembly not yet done.
+Last read at 1130410d85e2 on 2026-12-21: 4 gaps fixed, 14 hardware-only, 11 model approximations listed below.
 
 - A block transfer finishes inside the control write and, with notify, stores 0 at the notification address; no busy state is visible between the start and the end.
 - The model refuses a control value other than zero fill (0x01, 0x11) or a notified copy (0x10), and a source, destination or notify address with bits 63:49 or 37:36 set.
@@ -826,3 +826,8 @@ Last read at be23cad5e188 on 2026-12-21: 1 gaps fixed, 11 hardware-only, 6 model
 - Every II register is a stored cell that resets to zero, including the inbound access words (the page infers all ones for the device mask) and the local access protection register (the header says all nodes allowed); only ILCSR bit 13 is forced.
 - A big window through a translation entry with the I/O bit set, and a window no widget answers, are refused; the page leaves both unknown.
 - An inbound PIC request is refused when its widget's bit in IIWA is clear; the device mask, CRB capture, marking and deallocation, and inbound ordering are not modelled, and every inbound write is coherent and immediate.
+- The direct-map register's add-512-MiB bit (bit 17) is ignored; the model takes only the 17-bit offset field. The PROM never sets it.
+- A translated-window entry that names a widget other than the direct map's is refused on the linked path, and the entry's flag bits (coherent, MSI, prefetch, barrier) have no effect; the page gives the target as entry bits 11:8.
+- A 64-bit direct address is refused if its target widget is 0 or bit 54, bits 53:48 or bit 47 is set, and its prefetch, precise and barrier attributes do nothing; the page lists bit 54 as defined and never set, leaves bits 53:48 unlisted and bit 47 unknown.
+- The II does not compare an inbound packet's destination widget with its own widget number (the model has one port), and a packet's node field (bits 46:36) picks the memory through the dma-memory link instead of having to equal the SHub's own NASID, which the model's manual says it must.
+- A transfer reaches the II as pieces of at most 8 bytes with no command word, transaction number, data size or byte-enable header, and a PCI read is never held back for want of a response buffer; the page says a read with none assigned retries forever.
