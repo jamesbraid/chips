@@ -360,5 +360,9 @@
    "slot_bytes": 4
   }
  },
+ "alias_folds": [
+  {"lo": "0x800000", "hi": "0x1000000", "sub": "0x800000",
+   "why": "the code reaches these registers through the node-indexed alias; the local alias is 8 MB below"}
+ ],
  "register_resets": "tools/configs/bedrock-resets.json"
 }

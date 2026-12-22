@@ -257,18 +257,20 @@ The same register can appear under three offsets, and none of them is a conflict
 
 - **Local and node-indexed aliases.** The kernel reaches a hub register through the local alias (`+0x1000000` plus the
   hub register offset, with the node implied) or through the node-indexed alias (`+0x1800000` plus the hub register
-  offset, with the node number shifted left 33 added). `generated/c/bedrock.h` keeps bits 23:0 only, so a node-indexed
-  register is listed 0x800000 above its local-alias offset and the `+0x1000000` base is not shown. Established for the
+  offset, with the node number shifted left 33 added). `generated/c/bedrock.h` lists each register once, at its local-alias
+  offset: the census offsets the code forms through the node-indexed alias are folded 0x800000 down, and the
+  `+0x1000000` base is not shown (the census tables here keep the unfolded offsets, so `0xe80100` below is `0x680100` in
+  the header). Established for the
   window literals and the shift (`check_ni_errors_nasid` in the IP35 `unix`, `0xc000000000058ba4`); the equivalence of
   the two alias offsets is inferred from the two pairs of accesses below.
 - **Network-interface error word.** Hub offset `0x680100` is NI_PORT_ERRORS in the public SN1 register header `hubni.h`
   (Linux v2.5.40; the offsets of NI_PORT_STATUS `0x680000`, NI_PORT_RESET `0x680008`, NI_RESET_ENABLE `0x680010`,
   NI_PORT_ERRORS `0x680100` and NI_PORT_ERROR_CLEAR `0x680120` were checked in that header, so the names are established
-  as the header's, and their role here is inferred). The kernel reaches it through the node-indexed alias, which is `0xe80100` in `bedrock.h` (`+0x1e80100`
-  here, rw); `0x680100` in `bedrock.h` would be its local alias. `check_ni_errors_nasid` reads it at `0xc000000000058bc4`, reads the clear
-  word `0x680120` (`0xe80120` in `bedrock.h`) and stores zero to it at `0xc000000000058bfc`, `0xc000000000058c8c` and
-  `0xc000000000058e54`. Nothing in the kernel stores to the local alias of that word (`0x680100` in `bedrock.h`), so the
-  header has no row there. The three words at `0x680108`, `0x680110` and `0x680118` of the local alias are read directly
+  as the header's, and their role here is inferred). The kernel reaches it through the node-indexed alias, which is `0xe80100` in the census (`+0x1e80100`
+  here, rw); `0x680100` would be its local alias. `check_ni_errors_nasid` reads it at `0xc000000000058bc4`, reads the clear
+  word `0x680120` (`0xe80120` in the census) and stores zero to it at `0xc000000000058bfc`, `0xc000000000058c8c` and
+  `0xc000000000058e54`. Nothing in the kernel stores to the local alias of that word (`0x680100`), so the
+  census has no row there; `bedrock.h` lists the word at `0x680100` after the fold. The three words at `0x680108`, `0x680110` and `0x680118` of the local alias are read directly
   (absolute addresses, `0xc000000000058de8` to `0xc000000000058e10`) and printed in the link-level error report; their
   roles are not read. Established for the accesses.
 - **What the kernel's network-interface error check does with them.** The check (`kernel.o` `0x18a24` to `0x18ebf`, the routine
@@ -296,7 +298,7 @@ The same register can appear under three offsets, and none of them is a conflict
   IP35 kernel taking a bus error on a one-node machine, or a read of `+0x680000` and `+0x680100` on one, would settle it. With port status bit 1 clear the clock-tick
   statistics read of `+0x680120` is skipped; the boot-time reads of `+0x680120` discard their value, so the reset values of
   `+0x680100` and `+0x680120` are not constrained by boot (the statistics paths were not re-read; inferred).
-- **Migration threshold.** `0xfc0040` in `bedrock.h` is `+0x1fc0040`, which by the alias rule above is hub register offset
+- **Migration threshold.** `0xfc0040` in the census is `+0x1fc0040`, which by the alias rule above is hub register offset
   `0x7c0040` (inferred), and `+0x40` of the block that starts at `+0x1fc0000`. `migr_effthreshold_diff_set` stores one doubleword
   there (`sd` at `0xc00000000032b5f0` in the IP35 `unix`) and the census has no load of it, so the kernel's access is
   write-only. Whether the hardware register reads back is unknown: no shipped software depends on it.
