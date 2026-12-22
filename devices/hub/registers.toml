@@ -2,8 +2,8 @@
 unit = "hub"
 prefix = "HUB"
 title = "Hub (Origin 2000 node controller)"
-doc = "Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred from the accessor routine names the shipped objects carry. Constants are masks and values the code applies; their meaning is not read. Reset values are unknown unless a register entry cites the source that states one."
-from = "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
+doc = "Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred, from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names); four rows take their names from the IRIX hardware-register description table (config name_audit). Constants are masks and values the code applies; their meaning is not read. Reset values are unknown unless a register entry cites the source that states one."
+from = "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names); four rows take their names from the IRIX hardware-register description table (config name_audit)"
 public_from = ["census:"]
 
 [c]
@@ -377,22 +377,26 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.per_hub_init]
+[registers.core_cacr]
 offset = 0x2000c8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "IRIX 6.5.7 source, the Hub hardware-register description table"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register CORE_CACR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8250"
 
-[registers.ifdr_fix_value]
+[registers.core_crqqd]
 offset = 0x2000d0
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "IRIX 6.5.7 source, the Hub hardware-register description table"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register CORE_CRQQD (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8268"
@@ -459,22 +463,26 @@ reset = 0xffffffffffffffff
 reset_grade = "established"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_IIDEM (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7968"
 
-[registers.piomap_alloc]
+[registers.ii_itte1]
 offset = 0x400160
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 5 sites, 4 routines"
+name_source = "public"
+name_cite = "IRIX 6.5.7 source, the Hub hardware-register description table"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a40"
 
-[registers.mlreset]
+[registers.ii_itte7]
 offset = 0x400190
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "IRIX 6.5.7 source, the Hub hardware-register description table"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE7 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7ad0"
@@ -496,12 +504,13 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.error_devenable]
+[registers.reg_4002c8]
 offset = 0x4002c8
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "ours"
 
 [registers.iio_prte_0]
 offset = 0x400308
@@ -677,7 +686,7 @@ grade = "established"
 from = "census: 1 sites, 1 routines"
 
 [constants]
-IFDR_FIX_VALUE_B_6_0 = { value = 0x7f, grade = "inferred" }
+CORE_CRQQD_B_6_0 = { value = 0x7f, grade = "inferred" }
 IIO_IBCN_V_2 = { value = 0x2, grade = "inferred" }
 IIO_ICRB_A_B_0 = { value = 0x1, grade = "inferred" }
 IIO_ICRB_A_B_2_0 = { value = 0x7, grade = "inferred" }
@@ -688,6 +697,10 @@ IIO_ICRB_B_B_4_0 = { value = 0x1f, grade = "inferred" }
 IIO_ICTO_V_FF = { value = 0xff, grade = "inferred" }
 IIO_ICTP_V_1000 = { value = 0x1000, grade = "inferred" }
 IIO_PRTE_0_B_7_0 = { value = 0xff, grade = "inferred" }
+II_ITTE1_B_3_0 = { value = 0xf, grade = "inferred" }
+II_ITTE1_B_4_0 = { value = 0x1f, grade = "inferred" }
+II_ITTE1_B_7_0 = { value = 0xff, grade = "inferred" }
+II_ITTE1_V_300 = { value = 0x300, grade = "inferred" }
 MD_MEM_ERROR_CLR_B_0 = { value = 0x1, grade = "inferred" }
 MD_MISC_ERROR_CLR_B_9_0 = { value = 0x3ff, grade = "inferred" }
 MD_UREG0_0_B_7_0 = { value = 0xff, grade = "inferred" }
@@ -734,10 +747,6 @@ MD_UREG1_0_V_CF = { value = 0xcf, grade = "inferred" }
 MD_UREG1_0_V_F = { value = 0xf, grade = "inferred" }
 MD_UREG1_0_V_F3 = { value = 0xf3, grade = "inferred" }
 MD_UREG1_0_V_FC = { value = 0xfc, grade = "inferred" }
-PIOMAP_ALLOC_B_3_0 = { value = 0xf, grade = "inferred" }
-PIOMAP_ALLOC_B_4_0 = { value = 0x1f, grade = "inferred" }
-PIOMAP_ALLOC_B_7_0 = { value = 0xff, grade = "inferred" }
-PIOMAP_ALLOC_V_300 = { value = 0x300, grade = "inferred" }
 PI_ERR_STACK_ADDR_A_B_8 = { value = 0x100, grade = "inferred" }
 PI_INT_PEND1_B_0 = { value = 0x1, grade = "inferred" }
 PI_PROF_EN_B_V_1 = { value = 0x1, grade = "inferred" }

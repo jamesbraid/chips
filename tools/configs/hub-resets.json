@@ -1,5 +1,5 @@
 {
- "ifdr_fix_value": {
+ "core_crqqd": {
   "from": "IRIX 6.5.7 source, the Hub hardware-register description table, register CORE_CRQQD (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8268",
   "value": 0
  },
@@ -7,7 +7,7 @@
   "from": "IRIX 6.5.7 source, the Hub hardware-register description table, register CORE_CRPQD (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8280",
   "value": 0
  },
- "piomap_alloc": {
+ "ii_itte1": {
   "from": "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a40",
   "value": 0
  },
@@ -51,7 +51,7 @@
   "from": "IRIX 6.5.7 source, the Hub hardware-register description table, register MD_UREG1_0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd77b8",
   "value": 0
  },
- "mlreset": {
+ "ii_itte7": {
   "from": "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE7 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7ad0",
   "value": 0
  },
@@ -63,7 +63,7 @@
   "from": "IRIX 6.5.7 source, the Hub hardware-register description table, register NI_SCRATCH_REG1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7fc8",
   "value": 0
  },
- "per_hub_init": {
+ "core_cacr": {
   "from": "IRIX 6.5.7 source, the Hub hardware-register description table, register CORE_CACR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8250",
   "value": 0
  },

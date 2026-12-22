@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "73b9ed9aa8abcb421078976fc4c3d73c6e7d00c57f5fcdea732c47c6b91ffe71",
+ "input_sha256": "d653116c99e92fc5bfb3ce155cefb604186c477ea33475216ea29e20ceaa1cd6",
  "schema": "defs-flat/1",
  "source": "devices/bedrock/registers.toml",
  "profile": "public",
@@ -9,7 +9,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "intr_dumpvec",
+   "name": "pi_cpu_protect",
    "offset": 0,
    "access": "rw",
    "width": 64,
@@ -23,7 +23,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_init_node",
+   "name": "pi_io_protect",
    "offset": 16,
    "access": "w",
    "width": 64,
@@ -37,7 +37,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "handle_cac_buserr",
+   "name": "pi_region_present",
    "offset": 24,
    "access": "rw",
    "width": 64,
@@ -51,7 +51,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_1bcf0",
+   "name": "pi_cpu_num",
    "offset": 32,
    "access": "rw",
    "width": 64,
@@ -65,7 +65,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "memory_iscalias",
+   "name": "pi_calias_size",
    "offset": 40,
    "access": "rw",
    "width": 64,
@@ -79,7 +79,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "per_hub_init",
+   "name": "pi_crb_scale_factor",
    "offset": 56,
    "access": "w",
    "width": 64,
@@ -93,7 +93,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_000040",
+   "name": "pi_cpu_present_a",
    "offset": 64,
    "access": "r",
    "width": 64,
@@ -107,7 +107,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_000048",
+   "name": "pi_cpu_present_b",
    "offset": 72,
    "access": "r",
    "width": 64,
@@ -121,7 +121,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init",
+   "name": "pi_cpu_enable_a",
    "offset": 80,
    "access": "r",
    "width": 64,
@@ -135,7 +135,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_58",
+   "name": "pi_cpu_enable_b",
    "offset": 88,
    "access": "r",
    "width": 64,
@@ -149,7 +149,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_20ee0",
+   "name": "pi_int_pend_mod",
    "offset": 144,
    "access": "w",
    "width": 64,
@@ -163,7 +163,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_200f0",
+   "name": "pi_int_pend0",
    "offset": 152,
    "access": "r",
    "width": 64,
@@ -177,7 +177,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_20250",
+   "name": "pi_int_pend1",
    "offset": 160,
    "access": "r",
    "width": 64,
@@ -191,7 +191,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "intr_clear_all",
+   "name": "pi_int_mask0_a",
    "offset": 168,
    "access": "w",
    "width": 64,
@@ -205,7 +205,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "intr_clear_all_b0",
+   "name": "pi_int_mask1_a",
    "offset": 176,
    "access": "w",
    "width": 64,
@@ -219,7 +219,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "intr_clear_all_b8",
+   "name": "pi_int_mask0_b",
    "offset": 184,
    "access": "w",
    "width": 64,
@@ -233,7 +233,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "do_intr_block_bit",
+   "name": "pi_int_mask1_b",
    "offset": 192,
    "access": "rw",
    "width": 64,
@@ -247,7 +247,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_activate",
+   "name": "pi_cc_pend_set_a",
    "offset": 200,
    "access": "w",
    "width": 64,
@@ -261,7 +261,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_activate_d0",
+   "name": "pi_cc_pend_set_b",
    "offset": 208,
    "access": "w",
    "width": 64,
@@ -275,7 +275,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_init_node_e8",
+   "name": "pi_cc_mask",
    "offset": 232,
    "access": "w",
    "width": 64,
@@ -289,7 +289,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_f0",
+   "name": "pi_int_pend1_remap",
    "offset": 240,
    "access": "rw",
    "width": 64,
@@ -303,7 +303,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "set_timer_intr",
+   "name": "pi_rt_compare_a",
    "offset": 264,
    "access": "w",
    "width": 64,
@@ -317,7 +317,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "set_timer_intr_110",
+   "name": "pi_rt_compare_b",
    "offset": 272,
    "access": "w",
    "width": 64,
@@ -331,7 +331,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "startkgclock",
+   "name": "pi_profile_compare",
    "offset": 280,
    "access": "w",
    "width": 64,
@@ -345,7 +345,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "acktmoclock",
+   "name": "pi_rt_int_pend_a",
    "offset": 288,
    "access": "w",
    "width": 64,
@@ -359,7 +359,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "acktmoclock_128",
+   "name": "pi_rt_int_pend_b",
    "offset": 296,
    "access": "w",
    "width": 64,
@@ -373,7 +373,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "ackkgclock",
+   "name": "pi_prof_int_pend_a",
    "offset": 304,
    "access": "w",
    "width": 64,
@@ -387,7 +387,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "ackkgclock_138",
+   "name": "pi_prof_int_pend_b",
    "offset": 312,
    "access": "w",
    "width": 64,
@@ -401,7 +401,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_rtc_init",
+   "name": "pi_rt_int_en_a",
    "offset": 320,
    "access": "w",
    "width": 64,
@@ -415,7 +415,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_rtc_init_148",
+   "name": "pi_rt_int_en_b",
    "offset": 328,
    "access": "w",
    "width": 64,
@@ -429,7 +429,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "startkgclock_150",
+   "name": "pi_prof_int_en_a",
    "offset": 336,
    "access": "w",
    "width": 64,
@@ -443,7 +443,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "startkgclock_158",
+   "name": "pi_prof_int_en_b",
    "offset": 344,
    "access": "w",
    "width": 64,
@@ -457,7 +457,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_eint_handler",
+   "name": "pi_err_int_pend",
    "offset": 1024,
    "access": "rw",
    "width": 64,
@@ -471,7 +471,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "err_int_block_mask",
+   "name": "pi_err_int_mask_a",
    "offset": 1032,
    "access": "rw",
    "width": 64,
@@ -485,7 +485,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "err_int_block_mask_410",
+   "name": "pi_err_int_mask_b",
    "offset": 1040,
    "access": "rw",
    "width": 64,
@@ -499,7 +499,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_spool_get_next",
+   "name": "pi_err_stack_addr_a",
    "offset": 1048,
    "access": "r",
    "width": 64,
@@ -513,7 +513,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_spool_get_next_420",
+   "name": "pi_err_stack_addr_b",
    "offset": 1056,
    "access": "r",
    "width": 64,
@@ -527,7 +527,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "show_hub_pi_err",
+   "name": "pi_err_stack_size",
    "offset": 1064,
    "access": "r",
    "width": 64,
@@ -541,7 +541,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_spool_get_next_430",
+   "name": "pi_err_status0_a",
    "offset": 1072,
    "access": "r",
    "width": 64,
@@ -555,7 +555,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear",
+   "name": "pi_err_status0_a_clr",
    "offset": 1080,
    "access": "w",
    "width": 64,
@@ -569,7 +569,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_spool_get_next_440",
+   "name": "pi_err_status1_a",
    "offset": 1088,
    "access": "r",
    "width": 64,
@@ -583,7 +583,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_spool_get_next_448",
+   "name": "pi_err_status1_a_clr",
    "offset": 1096,
    "access": "w",
    "width": 64,
@@ -597,7 +597,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_spool_get_next_450",
+   "name": "pi_err_status0_b",
    "offset": 1104,
    "access": "r",
    "width": 64,
@@ -611,7 +611,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_458",
+   "name": "pi_err_status0_b_clr",
    "offset": 1112,
    "access": "w",
    "width": 64,
@@ -625,7 +625,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_spool_get_next_460",
+   "name": "pi_err_status1_b",
    "offset": 1120,
    "access": "r",
    "width": 64,
@@ -639,7 +639,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_spool_get_next_468",
+   "name": "pi_err_status1_b_clr",
    "offset": 1128,
    "access": "w",
    "width": 64,
@@ -653,7 +653,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_eint_handler_4c8",
+   "name": "pi_spurious_hdr_0",
    "offset": 1224,
    "access": "rw",
    "width": 64,
@@ -667,7 +667,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubpi_eint_handler_4d0",
+   "name": "pi_spurious_hdr_1",
    "offset": 1232,
    "access": "rw",
    "width": 64,
@@ -681,7 +681,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "restore_hub_err",
+   "name": "pi_rt_counter",
    "offset": 196864,
    "access": "rw",
    "width": 64,
@@ -695,7 +695,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_init_node_200000",
+   "name": "pi1_cpu_protect",
    "offset": 2097152,
    "access": "w",
    "width": 64,
@@ -709,7 +709,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_init_node_200010",
+   "name": "pi1_io_protect",
    "offset": 2097168,
    "access": "w",
    "width": 64,
@@ -723,7 +723,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "mlreset",
+   "name": "pi1_region_present",
    "offset": 2097176,
    "access": "w",
    "width": 64,
@@ -737,7 +737,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "mlreset_200028",
+   "name": "pi1_calias_size",
    "offset": 2097192,
    "access": "w",
    "width": 64,
@@ -751,7 +751,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "per_hub_init_200038",
+   "name": "pi1_crb_scale_factor",
    "offset": 2097208,
    "access": "w",
    "width": 64,
@@ -765,7 +765,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200040",
+   "name": "pi1_cpu_present_a",
    "offset": 2097216,
    "access": "r",
    "width": 64,
@@ -779,7 +779,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200048",
+   "name": "pi1_cpu_present_b",
    "offset": 2097224,
    "access": "r",
    "width": 64,
@@ -793,7 +793,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200050",
+   "name": "pi1_cpu_enable_a",
    "offset": 2097232,
    "access": "r",
    "width": 64,
@@ -807,7 +807,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200058",
+   "name": "pi1_cpu_enable_b",
    "offset": 2097240,
    "access": "r",
    "width": 64,
@@ -821,7 +821,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_1bcf0_200090",
+   "name": "pi1_int_pend_mod",
    "offset": 2097296,
    "access": "w",
    "width": 64,
@@ -835,7 +835,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "intr_connect_level",
+   "name": "pi1_int_pend0",
    "offset": 2097304,
    "access": "r",
    "width": 64,
@@ -849,7 +849,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "intr_clear_all_2000a8",
+   "name": "pi1_int_mask0_a",
    "offset": 2097320,
    "access": "w",
    "width": 64,
@@ -863,7 +863,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "intr_clear_all_2000b0",
+   "name": "pi1_int_mask1_a",
    "offset": 2097328,
    "access": "w",
    "width": 64,
@@ -877,7 +877,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "intr_clear_all_2000b8",
+   "name": "pi1_int_mask0_b",
    "offset": 2097336,
    "access": "w",
    "width": 64,
@@ -891,7 +891,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "do_intr_block_bit_2000c0",
+   "name": "pi1_int_mask1_b",
    "offset": 2097344,
    "access": "rw",
    "width": 64,
@@ -905,7 +905,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_init_node_2000e8",
+   "name": "pi1_cc_mask",
    "offset": 2097384,
    "access": "w",
    "width": 64,
@@ -919,7 +919,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_2000f0",
+   "name": "pi1_int_pend1_remap",
    "offset": 2097392,
    "access": "rw",
    "width": 64,
@@ -933,7 +933,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "set_timer_intr_200108",
+   "name": "pi1_rt_compare_a",
    "offset": 2097416,
    "access": "w",
    "width": 64,
@@ -947,7 +947,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "set_timer_intr_200110",
+   "name": "pi1_rt_compare_b",
    "offset": 2097424,
    "access": "w",
    "width": 64,
@@ -961,7 +961,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_rtc_init_200140",
+   "name": "pi1_rt_int_en_a",
    "offset": 2097472,
    "access": "w",
    "width": 64,
@@ -975,7 +975,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_rtc_init_200148",
+   "name": "pi1_rt_int_en_b",
    "offset": 2097480,
    "access": "w",
    "width": 64,
@@ -989,7 +989,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_rtc_init_200150",
+   "name": "pi1_prof_int_en_a",
    "offset": 2097488,
    "access": "w",
    "width": 64,
@@ -1003,7 +1003,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_rtc_init_200158",
+   "name": "pi1_prof_int_en_b",
    "offset": 2097496,
    "access": "w",
    "width": 64,
@@ -1017,7 +1017,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_3ec6c",
+   "name": "pi1_err_int_pend",
    "offset": 2098176,
    "access": "rw",
    "width": 64,
@@ -1031,7 +1031,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200408",
+   "name": "pi1_err_int_mask_a",
    "offset": 2098184,
    "access": "rw",
    "width": 64,
@@ -1045,7 +1045,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200410",
+   "name": "pi1_err_int_mask_b",
    "offset": 2098192,
    "access": "rw",
    "width": 64,
@@ -1059,7 +1059,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200418",
+   "name": "pi1_err_stack_addr_a",
    "offset": 2098200,
    "access": "r",
    "width": 64,
@@ -1073,7 +1073,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200420",
+   "name": "pi1_err_stack_addr_b",
    "offset": 2098208,
    "access": "r",
    "width": 64,
@@ -1087,7 +1087,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "show_hub_pi_err_200428",
+   "name": "pi1_err_stack_size",
    "offset": 2098216,
    "access": "r",
    "width": 64,
@@ -1101,7 +1101,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_200438",
+   "name": "pi1_err_status0_a_clr",
    "offset": 2098232,
    "access": "w",
    "width": 64,
@@ -1115,7 +1115,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200448",
+   "name": "pi1_err_status1_a_clr",
    "offset": 2098248,
    "access": "w",
    "width": 64,
@@ -1129,7 +1129,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_200458",
+   "name": "pi1_err_status0_b_clr",
    "offset": 2098264,
    "access": "w",
    "width": 64,
@@ -1143,7 +1143,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_init_200468",
+   "name": "pi1_err_status1_b_clr",
    "offset": 2098280,
    "access": "w",
    "width": 64,
@@ -1157,7 +1157,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_2004c8",
+   "name": "pi1_spurious_hdr_0",
    "offset": 2098376,
    "access": "w",
    "width": 64,
@@ -1171,7 +1171,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_2004d0",
+   "name": "pi1_spurious_hdr_1",
    "offset": 2098384,
    "access": "w",
    "width": 64,
@@ -1185,7 +1185,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "md_perf_start_count",
+   "name": "reg_210000",
    "offset": 2162688,
    "access": "w",
    "width": 64,
@@ -1199,7 +1199,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubii_check_widget_disabled",
+   "name": "ii_widget_status",
    "offset": 4194312,
    "access": "r",
    "width": 64,
@@ -1213,7 +1213,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_widget_id",
+   "name": "ii_widget_control",
    "offset": 4194336,
    "access": "r",
    "width": 64,
@@ -1227,7 +1227,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_400110",
+   "name": "ii_outbound_widget_access",
    "offset": 4194576,
    "access": "rw",
    "width": 64,
@@ -1241,7 +1241,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_device_inquiry",
+   "name": "ii_inbound_widget_access",
    "offset": 4194584,
    "access": "r",
    "width": 64,
@@ -1255,7 +1255,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_widgetdev_enable",
+   "name": "ii_inbound_device_error_mask",
    "offset": 4194592,
    "access": "rw",
    "width": 64,
@@ -1269,7 +1269,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_400128",
+   "name": "ii_link_control",
    "offset": 4194600,
    "access": "rw",
    "width": 64,
@@ -1283,7 +1283,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "ii_llp_error_monitor",
+   "name": "ii_llp_log",
    "offset": 4194608,
    "access": "rw",
    "width": 64,
@@ -1297,7 +1297,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_400138",
+   "name": "ii_interrupt_destination",
    "offset": 4194616,
    "access": "rw",
    "width": 64,
@@ -1311,7 +1311,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_piomap_alloc",
+   "name": "ii_translation_table_entry_1",
    "offset": 4194656,
    "access": "rw",
    "width": 64,
@@ -1325,7 +1325,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "mlreset_400190",
+   "name": "ii_translation_table_entry_7",
    "offset": 4194704,
    "access": "w",
    "width": 64,
@@ -1339,7 +1339,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_400198",
+   "name": "ii_pio_request_buffer_w0",
    "offset": 4194712,
    "access": "rw",
    "width": 64,
@@ -1353,7 +1353,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "bte_error_handler",
+   "name": "ii_misc_error_mask",
    "offset": 4194792,
    "access": "rw",
    "width": 64,
@@ -1367,7 +1367,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_3d1d8",
+   "name": "ii_error_clear",
    "offset": 4194808,
    "access": "rw",
    "width": 64,
@@ -1381,7 +1381,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_3dbbc",
+   "name": "ii_bte_global_control",
    "offset": 4194816,
    "access": "rw",
    "width": 64,
@@ -1395,7 +1395,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "bte_error_handler_400220",
+   "name": "ii_incoming_error_header_1",
    "offset": 4194848,
    "access": "rw",
    "width": 64,
@@ -1409,7 +1409,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "bte_error_handler_400228",
+   "name": "ii_incoming_error_header_2",
    "offset": 4194856,
    "access": "w",
    "width": 64,
@@ -1423,7 +1423,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_devenable",
+   "name": "reg_4002c8",
    "offset": 4195016,
    "access": "r",
    "width": 64,
@@ -1437,7 +1437,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_widget_reset",
+   "name": "ii_pio_read_address",
    "offset": 4195080,
    "access": "rw",
    "width": 64,
@@ -1451,7 +1451,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_widget_reset_400388",
+   "name": "ii_pio_deallocation",
    "offset": 4195208,
    "access": "rw",
    "width": 64,
@@ -1465,7 +1465,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubiio_crb_free",
+   "name": "ii_crb_deallocation",
    "offset": 4195216,
    "access": "rw",
    "width": 64,
@@ -1479,7 +1479,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "per_hub_init_4003a8",
+   "name": "ii_request_buffer_management",
    "offset": 4195240,
    "access": "w",
    "width": 64,
@@ -1493,7 +1493,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "bte_crb_error_handler",
+   "name": "ii_request_buffer_control",
    "offset": 4195248,
    "access": "rw",
    "width": 64,
@@ -1507,7 +1507,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "per_hub_init_4003b8",
+   "name": "ii_crb_timeout",
    "offset": 4195256,
    "access": "w",
    "width": 64,
@@ -1521,7 +1521,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "per_hub_init_4003c0",
+   "name": "ii_crb_timeout_prescaler",
    "offset": 4195264,
    "access": "w",
    "width": 64,
@@ -1535,7 +1535,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubiio_crb_free_400400",
+   "name": "ii_crb_a",
    "offset": 4195328,
    "access": "rw",
    "width": 64,
@@ -1549,7 +1549,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubiio_crb_error_handler",
+   "name": "ii_crb_b",
    "offset": 4195336,
    "access": "r",
    "width": 64,
@@ -1563,7 +1563,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hubiio_crb_error_handler_400410",
+   "name": "ii_crb_c",
    "offset": 4195344,
    "access": "r",
    "width": 64,
@@ -1577,7 +1577,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "dump_crb",
+   "name": "ii_crb_d",
    "offset": 4195352,
    "access": "r",
    "width": 64,
@@ -1591,7 +1591,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "io_perf_start_count",
+   "name": "ii_performance_control",
    "offset": 4390912,
    "access": "rw",
    "width": 64,
@@ -1605,7 +1605,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "io_perf_start_count_430008",
+   "name": "ii_performance_profiling",
    "offset": 4390920,
    "access": "r",
    "width": 64,
@@ -1619,7 +1619,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_1bcf0_600000",
+   "name": "lb_rev_id",
    "offset": 6291456,
    "access": "r",
    "width": 64,
@@ -1633,7 +1633,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_init_node_604000",
+   "name": "lb_cpu_permission",
    "offset": 6307840,
    "access": "w",
    "width": 64,
@@ -1647,7 +1647,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_init_node_604010",
+   "name": "lb_io_permission",
    "offset": 6307856,
    "access": "w",
    "width": 64,
@@ -1661,7 +1661,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_1bcf0_604020",
+   "name": "lb_region_present",
    "offset": 6307872,
    "access": "rw",
    "width": 64,
@@ -1675,7 +1675,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_1bcf0_604028",
+   "name": "lb_nodes_absent",
    "offset": 6307880,
    "access": "r",
    "width": 64,
@@ -1689,7 +1689,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "nic_access_hub",
+   "name": "lb_microlan_ctl",
    "offset": 6307888,
    "access": "rw",
    "width": 64,
@@ -1703,7 +1703,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "bte_error_handler_604040",
+   "name": "lb_error_bits",
    "offset": 6307904,
    "access": "r",
    "width": 64,
@@ -1717,7 +1717,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_604048",
+   "name": "lb_error_mask_clr",
    "offset": 6307912,
    "access": "w",
    "width": 64,
@@ -1731,7 +1731,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_604050",
+   "name": "lb_error_hdr1",
    "offset": 6307920,
    "access": "w",
    "width": 64,
@@ -1745,7 +1745,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "bte_error_handler_604058",
+   "name": "lb_error_hdr2",
    "offset": 6307928,
    "access": "w",
    "width": 64,
@@ -1759,7 +1759,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "bte_error_handler_604060",
+   "name": "lb_error_data",
    "offset": 6307936,
    "access": "w",
    "width": 64,
@@ -1773,7 +1773,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_28e3c",
+   "name": "lb_rt_local_ctrl",
    "offset": 6308352,
    "access": "rw",
    "width": 64,
@@ -1787,7 +1787,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_608000",
+   "name": "lb_scratch0",
    "offset": 6324224,
    "access": "w",
    "width": 64,
@@ -1801,7 +1801,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_608008",
+   "name": "lb_scratch1",
    "offset": 6324232,
    "access": "rw",
    "width": 64,
@@ -1815,7 +1815,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_608010",
+   "name": "lb_scratch2",
    "offset": 6324240,
    "access": "rw",
    "width": 64,
@@ -1829,7 +1829,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "vector_write_node",
+   "name": "lb_vector_parms",
    "offset": 6340608,
    "access": "rw",
    "width": 64,
@@ -1843,7 +1843,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "vector_write_node_60c008",
+   "name": "lb_vector_route",
    "offset": 6340616,
    "access": "w",
    "width": 64,
@@ -1857,7 +1857,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "vector_write_node_60c010",
+   "name": "lb_vector_data",
    "offset": 6340624,
    "access": "w",
    "width": 64,
@@ -1871,7 +1871,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "vector_write_node_60c020",
+   "name": "lb_vector_status",
    "offset": 6340640,
    "access": "r",
    "width": 64,
@@ -1885,7 +1885,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "vector_read_node",
+   "name": "lb_vector_read_data",
    "offset": 6340656,
    "access": "rw",
    "width": 64,
@@ -1899,7 +1899,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "vector_write_node_60c038",
+   "name": "lb_vector_status_clear",
    "offset": 6340664,
    "access": "r",
    "width": 64,
@@ -1913,7 +1913,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_11984",
+   "name": "ni_port_status",
    "offset": 6815744,
    "access": "r",
    "width": 64,
@@ -1927,7 +1927,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_10c0",
+   "name": "ni_port_reset",
    "offset": 6815752,
    "access": "w",
    "width": 64,
@@ -1941,7 +1941,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_10c0_680010",
+   "name": "ni_reset_enable",
    "offset": 6815760,
    "access": "rw",
    "width": 64,
@@ -1955,7 +1955,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_18a24",
+   "name": "ni_port_errors",
    "offset": 6816000,
    "access": "rw",
    "width": 64,
@@ -1969,7 +1969,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_18a24_680108",
+   "name": "ni_port_header_a",
    "offset": 6816008,
    "access": "r",
    "width": 64,
@@ -1983,7 +1983,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_18a24_680110",
+   "name": "ni_port_header_b",
    "offset": 6816016,
    "access": "r",
    "width": 64,
@@ -1997,7 +1997,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_18a24_680118",
+   "name": "ni_port_sideband",
    "offset": 6816024,
    "access": "r",
    "width": 64,
@@ -2011,7 +2011,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "ni_llp_error_monitor",
+   "name": "ni_port_error_clear",
    "offset": 6816032,
    "access": "r",
    "width": 64,
@@ -2025,7 +2025,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_discovery",
+   "name": "ni_local_table",
    "offset": 6819840,
    "access": "r",
    "width": 64,
@@ -2039,7 +2039,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_discovery_681008",
+   "name": "ni_local_table_1",
    "offset": 6819848,
    "access": "r",
    "width": 64,
@@ -2053,7 +2053,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_discovery_681010",
+   "name": "ni_local_table_2",
    "offset": 6819856,
    "access": "r",
    "width": 64,
@@ -2067,7 +2067,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_discovery_681018",
+   "name": "ni_local_table_3",
    "offset": 6819864,
    "access": "r",
    "width": 64,
@@ -2081,7 +2081,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_discovery_682000",
+   "name": "ni_global_table",
    "offset": 6823936,
    "access": "r",
    "width": 64,
@@ -2095,7 +2095,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "part_discovery_682008",
+   "name": "reg_682008",
    "offset": 6823944,
    "access": "r",
    "width": 64,
@@ -2109,7 +2109,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_700120",
+   "name": "xb_poq0_error_clear",
    "offset": 7340320,
    "access": "w",
    "width": 64,
@@ -2123,7 +2123,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_1bcf0_780000",
+   "name": "md_current_cell",
    "offset": 7864320,
    "access": "rw",
    "width": 64,
@@ -2137,7 +2137,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "mdir_xlate_addr_mem",
+   "name": "md_memory_config",
    "offset": 7864328,
    "access": "rw",
    "width": 64,
@@ -2151,7 +2151,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "fetchop_flush",
+   "name": "md_fetchop_cache_status0",
    "offset": 7864352,
    "access": "r",
    "width": 64,
@@ -2165,7 +2165,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "fetchop_flush_780028",
+   "name": "md_fetchop_cache_status1",
    "offset": 7864360,
    "access": "r",
    "width": 64,
@@ -2179,7 +2179,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "log_md_errors",
+   "name": "md_misc_error0",
    "offset": 7864384,
    "access": "r",
    "width": 64,
@@ -2193,7 +2193,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_780058",
+   "name": "md_misc_error1_clr",
    "offset": 7864408,
    "access": "r",
    "width": 64,
@@ -2207,7 +2207,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_790010",
+   "name": "md_perf_counter0",
    "offset": 7929872,
    "access": "w",
    "width": 64,
@@ -2221,7 +2221,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_7a0000",
+   "name": "md_refresh_control",
    "offset": 7995392,
    "access": "r",
    "width": 64,
@@ -2235,7 +2235,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_7a0008",
+   "name": "md_junk_bus_timing",
    "offset": 7995400,
    "access": "rw",
    "width": 64,
@@ -2249,7 +2249,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "doacvec",
+   "name": "md_self_test_data",
    "offset": 7995448,
    "access": "rw",
    "width": 64,
@@ -2263,7 +2263,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "show_dir_state",
+   "name": "md_dir_config",
    "offset": 8126464,
    "access": "r",
    "width": 64,
@@ -2277,7 +2277,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "memerror_sbe_intr",
+   "name": "md_dir_error",
    "offset": 8126480,
    "access": "r",
    "width": 64,
@@ -2291,7 +2291,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_7c0018",
+   "name": "md_dir_error_clr",
    "offset": 8126488,
    "access": "r",
    "width": 64,
@@ -2305,7 +2305,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "hub_error_clear_7c0028",
+   "name": "md_protocol_error_clr",
    "offset": 8126504,
    "access": "r",
    "width": 64,
@@ -2319,7 +2319,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "migr_effthreshold_diff",
+   "name": "md_mig_diff_thresh",
    "offset": 8126528,
    "access": "w",
    "width": 64,
@@ -2333,7 +2333,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "sub_1242c",
+   "name": "md_outgoing_request_queue_size",
    "offset": 8126544,
    "access": "rw",
    "width": 64,
@@ -2347,7 +2347,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "memerror_sbe_intr_7e0010",
+   "name": "md_mem_error",
    "offset": 8257552,
    "access": "r",
    "width": 64,
@@ -2361,7 +2361,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "reg_7e0018",
+   "name": "md_mem_error_clr",
    "offset": 8257560,
    "access": "r",
    "width": 64,
@@ -2389,7 +2389,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "boot_space_nic_get_phase_bits",
+   "name": "boot_space_off_000078",
    "offset": 120,
    "access": "r",
    "width": 64,
@@ -2445,7 +2445,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "boot_space_cpuprom_detailed_inventory_info_add",
+   "name": "boot_space_off_0000a0",
    "offset": 160,
    "access": "r",
    "width": 32,
@@ -2459,7 +2459,7 @@
   {
    "unit": "bedrock",
    "kind": "register",
-   "name": "boot_space_cpuprom_detailed_inventory_info_add_a4",
+   "name": "boot_space_off_0000a4",
    "offset": 164,
    "access": "r",
    "width": 32,
@@ -2477,7 +2477,7 @@
    "value": 65535,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
@@ -2486,853 +2486,853 @@
    "value": 511,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "BTE_CRB_ERROR_HANDLER_V_800",
-   "value": 2048,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "BTE_ERROR_HANDLER_B_0",
+   "name": "II_CRB_A_B_0",
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "BTE_ERROR_HANDLER_B_4",
-   "value": 16,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "BTE_ERROR_HANDLER_B_4_0",
-   "value": 17,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "BTE_ERROR_HANDLER_B_8",
-   "value": 256,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "BTE_ERROR_HANDLER_V_101",
-   "value": 257,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "DOACVEC_B_0",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUBIIO_CRB_ERROR_HANDLER_B_1_0",
-   "value": 3,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUBIIO_CRB_FREE_400400_B_0",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUBIIO_CRB_FREE_400400_B_2_0",
+   "name": "II_CRB_A_B_2_0",
    "value": 7,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "HUBIIO_CRB_FREE_400400_B_3_0",
+   "name": "II_CRB_A_B_3_0",
    "value": 15,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "HUBIIO_CRB_FREE_400400_B_4_0",
+   "name": "II_CRB_A_B_4_0",
    "value": 31,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "HUBIIO_CRB_FREE_B_4",
-   "value": 16,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUBIIO_CRB_FREE_V_10",
-   "value": 16,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUBPI_EINT_HANDLER_4C8_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUB_ERROR_CLEAR_400138_V_1000000",
-   "value": 16777216,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUB_PIOMAP_ALLOC_B_3_0",
-   "value": 15,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUB_PIOMAP_ALLOC_B_4_0",
-   "value": 31,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUB_PIOMAP_ALLOC_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUB_PIOMAP_ALLOC_V_300",
-   "value": 768,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUB_WIDGET_ID_B_3_0",
-   "value": 15,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUB_WIDGET_RESET_400388_B_4",
-   "value": 16,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "HUB_WIDGET_RESET_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "II_LLP_ERROR_MONITOR_B_15_0",
-   "value": 65535,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "MDIR_XLATE_ADDR_MEM_B_1_0",
+   "name": "II_CRB_B_B_1_0",
    "value": 3,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "MEMORY_ISCALIAS_V_1",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "NIC_ACCESS_HUB_B_0",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "NIC_ACCESS_HUB_B_1",
-   "value": 2,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "NI_LLP_ERROR_MONITOR_B_3_0",
-   "value": 15,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "NI_LLP_ERROR_MONITOR_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "PER_HUB_INIT_4003A8_V_F0",
-   "value": 240,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "PER_HUB_INIT_4003B8_V_FF",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "PER_HUB_INIT_V_200000",
-   "value": 2097152,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_400110_V_FF01",
-   "value": 65281,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_400128_B_1",
-   "value": 2,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_400128_B_10_0",
-   "value": 2047,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_400128_B_13",
-   "value": 8192,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_400128_V_100",
-   "value": 256,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_608008_V_7F80000",
-   "value": 133693440,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_608010_B_8",
-   "value": 256,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_608010_V_7",
-   "value": 7,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_7A0000_B_11_0",
-   "value": 4095,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "REG_7E0018_B_0",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_1",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_2",
-   "value": 2,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_2A",
-   "value": 42,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_2B",
-   "value": 43,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_3",
-   "value": 3,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_35",
-   "value": 53,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_36",
-   "value": 54,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_4",
-   "value": 4,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_5",
-   "value": 5,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_5D",
-   "value": 93,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_5E",
-   "value": 94,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_5F",
-   "value": 95,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_60",
-   "value": 96,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_81",
-   "value": 129,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_83",
-   "value": 131,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_84",
-   "value": 132,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_A",
-   "value": 10,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_B",
-   "value": 11,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_B4",
-   "value": 180,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_C",
-   "value": 12,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_E",
-   "value": 14,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SET_TIMER_INTR_V_F",
-   "value": 15,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SHOW_DIR_STATE_B_0",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_10C0_680010_V_1",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_11984_B_0",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_11984_B_1",
-   "value": 2,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_11984_B_2_1",
-   "value": 6,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_1BCF0_200090_V_100",
-   "value": 256,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_1BCF0_200090_V_64",
-   "value": 100,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_1BCF0_600000_B_1_0",
-   "value": 3,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_1BCF0_600000_B_3_0",
-   "value": 15,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_1BCF0_600000_B_6_0",
-   "value": 127,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_1BCF0_600000_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_1BCF0_B_0",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_1BCF0_B_1",
-   "value": 2,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_1BCF0_V_CAFE",
-   "value": 51966,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_200F0_B_4",
+   "name": "II_CRB_DEALLOCATION_B_4",
    "value": 16,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "SUB_20250_B_0",
+   "name": "II_CRB_DEALLOCATION_V_10",
+   "value": 16,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_CRB_TIMEOUT_V_FF",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_ERROR_CLEAR_V_1",
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "SUB_20EE0_B_0",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_20EE0_V_100",
-   "value": 256,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_20EE0_V_40",
-   "value": 64,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_20EE0_V_64",
-   "value": 100,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_20EE0_V_6B",
-   "value": 107,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_20EE0_V_7",
-   "value": 7,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_28E3C_B_13_4",
-   "value": 16368,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_28E3C_B_9_0",
-   "value": 1023,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_3D1D8_V_1",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
-  },
-  {
-   "unit": "bedrock",
-   "kind": "constant",
-   "name": "SUB_3D1D8_V_10000",
+   "name": "II_ERROR_CLEAR_V_10000",
    "value": 65536,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "SUB_3D1D8_V_20000",
+   "name": "II_ERROR_CLEAR_V_20000",
    "value": 131072,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "SUB_3D1D8_V_FF0000",
+   "name": "II_ERROR_CLEAR_V_FF0000",
    "value": 16711680,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   },
   {
    "unit": "bedrock",
    "kind": "constant",
-   "name": "SUB_3D1D8_V_FFFF",
+   "name": "II_ERROR_CLEAR_V_FFFF",
    "value": 65535,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_INTERRUPT_DESTINATION_V_1000000",
+   "value": 16777216,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_LINK_CONTROL_B_1",
+   "value": 2,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_LINK_CONTROL_B_10_0",
+   "value": 2047,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_LINK_CONTROL_B_13",
+   "value": 8192,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_LINK_CONTROL_V_100",
+   "value": 256,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_LLP_LOG_B_15_0",
+   "value": 65535,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_MISC_ERROR_MASK_B_0",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_MISC_ERROR_MASK_B_4",
+   "value": 16,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_MISC_ERROR_MASK_B_4_0",
+   "value": 17,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_MISC_ERROR_MASK_B_8",
+   "value": 256,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_MISC_ERROR_MASK_V_101",
+   "value": 257,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_OUTBOUND_WIDGET_ACCESS_V_FF01",
+   "value": 65281,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_PIO_DEALLOCATION_B_4",
+   "value": 16,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_PIO_READ_ADDRESS_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_REQUEST_BUFFER_CONTROL_V_800",
+   "value": 2048,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_REQUEST_BUFFER_MANAGEMENT_V_F0",
+   "value": 240,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_TRANSLATION_TABLE_ENTRY_1_B_3_0",
+   "value": 15,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_TRANSLATION_TABLE_ENTRY_1_B_4_0",
+   "value": 31,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_TRANSLATION_TABLE_ENTRY_1_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_TRANSLATION_TABLE_ENTRY_1_V_300",
+   "value": 768,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "II_WIDGET_CONTROL_B_3_0",
+   "value": 15,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_MICROLAN_CTL_B_0",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_MICROLAN_CTL_B_1",
+   "value": 2,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_REV_ID_B_1_0",
+   "value": 3,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_REV_ID_B_3_0",
+   "value": 15,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_REV_ID_B_6_0",
+   "value": 127,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_REV_ID_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_RT_LOCAL_CTRL_B_13_4",
+   "value": 16368,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_RT_LOCAL_CTRL_B_9_0",
+   "value": 1023,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_SCRATCH1_V_7F80000",
+   "value": 133693440,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_SCRATCH2_B_8",
+   "value": 256,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "LB_SCRATCH2_V_7",
+   "value": 7,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "MD_DIR_CONFIG_B_0",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "MD_MEMORY_CONFIG_B_1_0",
+   "value": 3,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "MD_MEM_ERROR_CLR_B_0",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "MD_REFRESH_CONTROL_B_11_0",
+   "value": 4095,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "MD_SELF_TEST_DATA_B_0",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "NI_PORT_ERROR_CLEAR_B_3_0",
+   "value": 15,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "NI_PORT_ERROR_CLEAR_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "NI_PORT_STATUS_B_0",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "NI_PORT_STATUS_B_1",
+   "value": 2,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "NI_PORT_STATUS_B_2_1",
+   "value": 6,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "NI_RESET_ENABLE_V_1",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI1_INT_PEND_MOD_V_100",
+   "value": 256,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI1_INT_PEND_MOD_V_64",
+   "value": 100,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_CALIAS_SIZE_V_1",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_CPU_NUM_B_0",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_CPU_NUM_B_1",
+   "value": 2,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_CPU_NUM_V_CAFE",
+   "value": 51966,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_CRB_SCALE_FACTOR_V_200000",
+   "value": 2097152,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_INT_PEND0_B_4",
+   "value": 16,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_INT_PEND1_B_0",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_INT_PEND_MOD_B_0",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_INT_PEND_MOD_V_100",
+   "value": 256,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_INT_PEND_MOD_V_40",
+   "value": 64,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_INT_PEND_MOD_V_64",
+   "value": 100,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_INT_PEND_MOD_V_6B",
+   "value": 107,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_INT_PEND_MOD_V_7",
+   "value": 7,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_1",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_2",
+   "value": 2,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_2A",
+   "value": 42,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_2B",
+   "value": 43,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_3",
+   "value": 3,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_35",
+   "value": 53,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_36",
+   "value": 54,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_4",
+   "value": 4,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_5",
+   "value": 5,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_5D",
+   "value": 93,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_5E",
+   "value": 94,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_5F",
+   "value": 95,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_60",
+   "value": 96,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_81",
+   "value": 129,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_83",
+   "value": 131,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_84",
+   "value": 132,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_A",
+   "value": 10,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_B",
+   "value": 11,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_B4",
+   "value": 180,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_C",
+   "value": 12,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_E",
+   "value": 14,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_RT_COMPARE_A_V_F",
+   "value": 15,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
+  },
+  {
+   "unit": "bedrock",
+   "kind": "constant",
+   "name": "PI_SPURIOUS_HDR_0_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
   }
  ]
 }

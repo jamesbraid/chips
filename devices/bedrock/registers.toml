@@ -2,37 +2,39 @@
 unit = "bedrock"
 prefix = "BEDROCK"
 title = "Bedrock (node controller), Origin 3000 family"
-doc = "Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred from the accessor routine names the shipped objects carry. Constants are masks and values the code applies; their meaning is not read. Reset values are unknown unless a register entry cites the source that states one. Bedrock offsets: bits 23:0 of the window address the code forms; the window literals sit 0x1000000 above them, so add 0x1000000 for the offset the kernel uses. The code reaches some registers through the node-indexed alias (node number << 33, bit 23 set); those census offsets are folded onto the local alias, offset - 0x800000, where the same register is [I]. Example: the network-interface error word the code forms as 0xe80100 is 0x680100, where it reads its neighbours (0x680108 to 0x680120) directly."
-from = "census: loads and stores in the shipped binaries; names from the shipped diagnostic or monitor name, or the public Linux driver name where none is printed (config register_names)"
+name_source = "ours"
+name_cite = "each name is the one the sibling Bedrock unit gives the register at the same offset, else the offset"
+doc = "Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred, from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named. Constants are masks and values the code applies; their meaning is not read. Reset values are unknown unless a register entry cites the source that states one. Bedrock offsets: bits 23:0 of the window address the code forms; the window literals sit 0x1000000 above them, so add 0x1000000 for the offset the kernel uses. The code reaches some registers through the node-indexed alias (node number << 33, bit 23 set); those census offsets are folded onto the local alias, offset - 0x800000, where the same register is [I]. Example: the network-interface error word the code forms as 0xe80100 is 0x680100, where it reads its neighbours (0x680108 to 0x680120) directly."
+from = "census: loads and stores in the shipped binaries; names from the register at the same offset in the sibling Bedrock units (processor, I/O, local-block, network, memory and crossbar), or the offset itself where none is named"
 public_from = ["census:"]
 
 [c]
 offset_macro = "bare"
 
 [c.aliases]
-BEDROCK_CPUPROM_DETAILED_INVENTORY_INFO_ADD = "BEDROCK_BOOT_SPACE_CPUPROM_DETAILED_INVENTORY_INFO_ADD"
-BEDROCK_CPUPROM_DETAILED_INVENTORY_INFO_ADD_B_0 = "BEDROCK_SUB_20250_B_0"
-BEDROCK_NIC_GET_PHASE_BITS = "BEDROCK_BOOT_SPACE_NIC_GET_PHASE_BITS"
+BEDROCK_CPUPROM_DETAILED_INVENTORY_INFO_ADD = "BEDROCK_BOOT_SPACE_OFF_0000A0"
+BEDROCK_CPUPROM_DETAILED_INVENTORY_INFO_ADD_B_0 = "BEDROCK_PI_INT_PEND1_B_0"
+BEDROCK_NIC_GET_PHASE_BITS = "BEDROCK_BOOT_SPACE_OFF_000078"
 
 [spaces.bedrock_boot_space]
 doc = "Registers reached through the boot-space window."
 
 # ---- PROCESSOR_INTERFACE_0: interrupts, clocks, error masks, time counter [E, unit base]
-[registers.intr_dumpvec]
+[registers.pi_cpu_protect]
 offset = 0x0
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 19 sites, 16 routines"
 
-[registers.part_init_node]
+[registers.pi_io_protect]
 offset = 0x10
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.handle_cac_buserr]
+[registers.pi_region_present]
 offset = 0x18
 access = "rw"
 width = 64
@@ -42,7 +44,7 @@ reset = 0xffffffffffffffff
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_REGION_PRESENT at image offset 0x15ede8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.sub_1bcf0]
+[registers.pi_cpu_num]
 offset = 0x20
 access = "rw"
 width = 64
@@ -52,21 +54,21 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_CPU_NUM at image offset 0x15ee00 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.memory_iscalias]
+[registers.pi_calias_size]
 offset = 0x28
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines (rw); census: 2 sites, 2 routines (rw, indexed)"
 
-[registers.per_hub_init]
+[registers.pi_crb_scale_factor]
 offset = 0x38
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.reg_000040]
+[registers.pi_cpu_present_a]
 offset = 0x40
 access = "r"
 width = 64
@@ -76,35 +78,35 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_CPU_PRESENT_A at image offset 0x15ee60 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.reg_000048]
+[registers.pi_cpu_present_b]
 offset = 0x48
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines (r); census: 2 sites, 1 routines (r, indexed)"
 
-[registers.hub_error_init]
+[registers.pi_cpu_enable_a]
 offset = 0x50
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_init_58]
+[registers.pi_cpu_enable_b]
 offset = 0x58
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.sub_20ee0]
+[registers.pi_int_pend_mod]
 offset = 0x90
 access = "w"
 width = 64
 grade = "established"
 from = "census: 9 sites, 7 routines (w); census: 9 sites, 8 routines (w, indexed)"
 
-[registers.sub_200f0]
+[registers.pi_int_pend0]
 offset = 0x98
 access = "r"
 width = 64
@@ -114,7 +116,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_INT_PEND0 at image offset 0x15ef08 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.sub_20250]
+[registers.pi_int_pend1]
 offset = 0xa0
 access = "r"
 width = 64
@@ -124,63 +126,63 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_INT_PEND1 at image offset 0x15ef20 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.intr_clear_all]
+[registers.pi_int_mask0_a]
 offset = 0xa8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.intr_clear_all_b0]
+[registers.pi_int_mask1_a]
 offset = 0xb0
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.intr_clear_all_b8]
+[registers.pi_int_mask0_b]
 offset = 0xb8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.do_intr_block_bit]
+[registers.pi_int_mask1_b]
 offset = 0xc0
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 5 sites, 2 routines"
 
-[registers.part_activate]
+[registers.pi_cc_pend_set_a]
 offset = 0xc8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.part_activate_d0]
+[registers.pi_cc_pend_set_b]
 offset = 0xd0
 access = "w"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.part_init_node_e8]
+[registers.pi_cc_mask]
 offset = 0xe8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_init_f0]
+[registers.pi_int_pend1_remap]
 offset = 0xf0
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.set_timer_intr]
+[registers.pi_rt_compare_a]
 offset = 0x108
 access = "w"
 width = 64
@@ -190,14 +192,14 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_RT_COMPARE_A at image offset 0x15f028 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.set_timer_intr_110]
+[registers.pi_rt_compare_b]
 offset = 0x110
 access = "w"
 width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines"
 
-[registers.startkgclock]
+[registers.pi_profile_compare]
 offset = 0x118
 access = "w"
 width = 64
@@ -207,7 +209,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROFILE_COMPARE at image offset 0x15f058 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.acktmoclock]
+[registers.pi_rt_int_pend_a]
 offset = 0x120
 access = "w"
 width = 64
@@ -217,7 +219,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_RT_INT_PEND_A at image offset 0x15f070 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.acktmoclock_128]
+[registers.pi_rt_int_pend_b]
 offset = 0x128
 access = "w"
 width = 64
@@ -227,7 +229,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_RT_INT_PEND_B at image offset 0x15f088 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.ackkgclock]
+[registers.pi_prof_int_pend_a]
 offset = 0x130
 access = "w"
 width = 64
@@ -237,7 +239,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROF_INT_PEND_A at image offset 0x15f0a0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.ackkgclock_138]
+[registers.pi_prof_int_pend_b]
 offset = 0x138
 access = "w"
 width = 64
@@ -247,21 +249,21 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROF_INT_PEND_B at image offset 0x15f0b8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.hub_rtc_init]
+[registers.pi_rt_int_en_a]
 offset = 0x140
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_rtc_init_148]
+[registers.pi_rt_int_en_b]
 offset = 0x148
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.startkgclock_150]
+[registers.pi_prof_int_en_a]
 offset = 0x150
 access = "w"
 width = 64
@@ -271,7 +273,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROF_INT_EN_A at image offset 0x15f100 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.startkgclock_158]
+[registers.pi_prof_int_en_b]
 offset = 0x158
 access = "w"
 width = 64
@@ -281,14 +283,14 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_PROF_INT_EN_B at image offset 0x15f118 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.hubpi_eint_handler]
+[registers.pi_err_int_pend]
 offset = 0x400
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 14 sites, 4 routines (rw); census: 3 sites, 2 routines (rw, indexed)"
 
-[registers.err_int_block_mask]
+[registers.pi_err_int_mask_a]
 offset = 0x408
 access = "rw"
 width = 64
@@ -298,7 +300,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_ERR_INT_MASK_A at image offset 0x15f280 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.err_int_block_mask_410]
+[registers.pi_err_int_mask_b]
 offset = 0x410
 access = "rw"
 width = 64
@@ -308,7 +310,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_ERR_INT_MASK_B at image offset 0x15f298 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.hubpi_spool_get_next]
+[registers.pi_err_stack_addr_a]
 offset = 0x418
 access = "r"
 width = 64
@@ -318,7 +320,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_ERR_STACK_ADDR_A at image offset 0x15f2b0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.hubpi_spool_get_next_420]
+[registers.pi_err_stack_addr_b]
 offset = 0x420
 access = "r"
 width = 64
@@ -328,84 +330,84 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_ERR_STACK_ADDR_B at image offset 0x15f2c8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.show_hub_pi_err]
+[registers.pi_err_stack_size]
 offset = 0x428
 access = "r"
 width = 64
 grade = "established"
 from = "census: 6 sites, 3 routines"
 
-[registers.hubpi_spool_get_next_430]
+[registers.pi_err_status0_a]
 offset = 0x430
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_clear]
+[registers.pi_err_status0_a_clr]
 offset = 0x438
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hubpi_spool_get_next_440]
+[registers.pi_err_status1_a]
 offset = 0x440
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hubpi_spool_get_next_448]
+[registers.pi_err_status1_a_clr]
 offset = 0x448
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines (w); census: 1 sites, 1 routines (w, indexed)"
 
-[registers.hubpi_spool_get_next_450]
+[registers.pi_err_status0_b]
 offset = 0x450
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_clear_458]
+[registers.pi_err_status0_b_clr]
 offset = 0x458
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hubpi_spool_get_next_460]
+[registers.pi_err_status1_b]
 offset = 0x460
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hubpi_spool_get_next_468]
+[registers.pi_err_status1_b_clr]
 offset = 0x468
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines (w); census: 1 sites, 1 routines (w, indexed)"
 
-[registers.hubpi_eint_handler_4c8]
+[registers.pi_spurious_hdr_0]
 offset = 0x4c8
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines (rw); census: 1 sites, 1 routines (w, indexed)"
 
-[registers.hubpi_eint_handler_4d0]
+[registers.pi_spurious_hdr_1]
 offset = 0x4d0
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines (rw); census: 1 sites, 1 routines (w, indexed)"
 
-[registers.restore_hub_err]
+[registers.pi_rt_counter]
 offset = 0x30100
 access = "rw"
 width = 64
@@ -416,252 +418,252 @@ reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_RT_COUNTER at image offset 0x15f538 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
 # ---- PROCESSOR_INTERFACE_1: the second interface repeats the first [E, unit base]
-[registers.part_init_node_200000]
+[registers.pi1_cpu_protect]
 offset = 0x200000
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.part_init_node_200010]
+[registers.pi1_io_protect]
 offset = 0x200010
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.mlreset]
+[registers.pi1_region_present]
 offset = 0x200018
 access = "w"
 width = 64
 grade = "established"
 from = "census: 5 sites, 5 routines"
 
-[registers.mlreset_200028]
+[registers.pi1_calias_size]
 offset = 0x200028
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.per_hub_init_200038]
+[registers.pi1_crb_scale_factor]
 offset = 0x200038
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_init_200040]
+[registers.pi1_cpu_present_a]
 offset = 0x200040
 access = "r"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.hub_error_init_200048]
+[registers.pi1_cpu_present_b]
 offset = 0x200048
 access = "r"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.hub_error_init_200050]
+[registers.pi1_cpu_enable_a]
 offset = 0x200050
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_init_200058]
+[registers.pi1_cpu_enable_b]
 offset = 0x200058
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.sub_1bcf0_200090]
+[registers.pi1_int_pend_mod]
 offset = 0x200090
 access = "w"
 width = 64
 grade = "established"
 from = "census: 7 sites, 6 routines"
 
-[registers.intr_connect_level]
+[registers.pi1_int_pend0]
 offset = 0x200098
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.intr_clear_all_2000a8]
+[registers.pi1_int_mask0_a]
 offset = 0x2000a8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.intr_clear_all_2000b0]
+[registers.pi1_int_mask1_a]
 offset = 0x2000b0
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.intr_clear_all_2000b8]
+[registers.pi1_int_mask0_b]
 offset = 0x2000b8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.do_intr_block_bit_2000c0]
+[registers.pi1_int_mask1_b]
 offset = 0x2000c0
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 5 sites, 2 routines"
 
-[registers.part_init_node_2000e8]
+[registers.pi1_cc_mask]
 offset = 0x2000e8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_init_2000f0]
+[registers.pi1_int_pend1_remap]
 offset = 0x2000f0
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.set_timer_intr_200108]
+[registers.pi1_rt_compare_a]
 offset = 0x200108
 access = "w"
 width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines"
 
-[registers.set_timer_intr_200110]
+[registers.pi1_rt_compare_b]
 offset = 0x200110
 access = "w"
 width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines"
 
-[registers.hub_rtc_init_200140]
+[registers.pi1_rt_int_en_a]
 offset = 0x200140
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_rtc_init_200148]
+[registers.pi1_rt_int_en_b]
 offset = 0x200148
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_rtc_init_200150]
+[registers.pi1_prof_int_en_a]
 offset = 0x200150
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_rtc_init_200158]
+[registers.pi1_prof_int_en_b]
 offset = 0x200158
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.sub_3ec6c]
+[registers.pi1_err_int_pend]
 offset = 0x200400
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 2 routines"
 
-[registers.hub_error_init_200408]
+[registers.pi1_err_int_mask_a]
 offset = 0x200408
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 5 sites, 1 routines"
 
-[registers.hub_error_init_200410]
+[registers.pi1_err_int_mask_b]
 offset = 0x200410
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 5 sites, 1 routines"
 
-[registers.hub_error_init_200418]
+[registers.pi1_err_stack_addr_a]
 offset = 0x200418
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_init_200420]
+[registers.pi1_err_stack_addr_b]
 offset = 0x200420
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.show_hub_pi_err_200428]
+[registers.pi1_err_stack_size]
 offset = 0x200428
 access = "r"
 width = 64
 grade = "established"
 from = "census: 4 sites, 2 routines"
 
-[registers.hub_error_clear_200438]
+[registers.pi1_err_status0_a_clr]
 offset = 0x200438
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_init_200448]
+[registers.pi1_err_status1_a_clr]
 offset = 0x200448
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_clear_200458]
+[registers.pi1_err_status0_b_clr]
 offset = 0x200458
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_init_200468]
+[registers.pi1_err_status1_b_clr]
 offset = 0x200468
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_clear_2004c8]
+[registers.pi1_spurious_hdr_0]
 offset = 0x2004c8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_clear_2004d0]
+[registers.pi1_spurious_hdr_1]
 offset = 0x2004d0
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.md_perf_start_count]
+[registers.reg_210000]
 offset = 0x210000
 access = "w"
 width = 64
@@ -669,21 +671,21 @@ grade = "established"
 from = "census: 2 sites, 2 routines"
 
 # ---- IO_INTERFACE: widget, crossbar-buffer and error registers [E, unit base]
-[registers.hubii_check_widget_disabled]
+[registers.ii_widget_status]
 offset = 0x400008
 access = "r"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.hub_widget_id]
+[registers.ii_widget_control]
 offset = 0x400020
 access = "r"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.reg_400110]
+[registers.ii_outbound_widget_access]
 offset = 0x400110
 access = "rw"
 width = 64
@@ -693,21 +695,21 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_IOWA at image offset 0x15fa90 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.hub_device_inquiry]
+[registers.ii_inbound_widget_access]
 offset = 0x400118
 access = "r"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.hub_widgetdev_enable]
+[registers.ii_inbound_device_error_mask]
 offset = 0x400120
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 5 sites, 3 routines"
 
-[registers.reg_400128]
+[registers.ii_link_control]
 offset = 0x400128
 access = "rw"
 width = 64
@@ -717,7 +719,7 @@ reset = 0x3fc03ff040a
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_ILCSR at image offset 0x15fad8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.ii_llp_error_monitor]
+[registers.ii_llp_log]
 offset = 0x400130
 access = "rw"
 width = 64
@@ -727,42 +729,42 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_ILLR at image offset 0x15faf0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.hub_error_clear_400138]
+[registers.ii_interrupt_destination]
 offset = 0x400138
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 7 sites, 4 routines"
 
-[registers.hub_piomap_alloc]
+[registers.ii_translation_table_entry_1]
 offset = 0x400160
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 5 sites, 4 routines"
 
-[registers.mlreset_400190]
+[registers.ii_translation_table_entry_7]
 offset = 0x400190
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_clear_400198]
+[registers.ii_pio_request_buffer_w0]
 offset = 0x400198
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 7 sites, 4 routines"
 
-[registers.bte_error_handler]
+[registers.ii_misc_error_mask]
 offset = 0x4001e8
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 4 sites, 3 routines"
 
-[registers.sub_3d1d8]
+[registers.ii_error_clear]
 offset = 0x4001f8
 access = "rw"
 width = 64
@@ -772,119 +774,119 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_IECLR at image offset 0x15fd48 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.sub_3dbbc]
+[registers.ii_bte_global_control]
 offset = 0x400200
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 5 sites, 3 routines"
 
-[registers.bte_error_handler_400220]
+[registers.ii_incoming_error_header_1]
 offset = 0x400220
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.bte_error_handler_400228]
+[registers.ii_incoming_error_header_2]
 offset = 0x400228
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_devenable]
+[registers.reg_4002c8]
 offset = 0x4002c8
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_widget_reset]
+[registers.ii_pio_read_address]
 offset = 0x400308
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.hub_widget_reset_400388]
+[registers.ii_pio_deallocation]
 offset = 0x400388
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 2 routines"
 
-[registers.hubiio_crb_free]
+[registers.ii_crb_deallocation]
 offset = 0x400390
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 1 routines"
 
-[registers.per_hub_init_4003a8]
+[registers.ii_request_buffer_management]
 offset = 0x4003a8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.bte_crb_error_handler]
+[registers.ii_request_buffer_control]
 offset = 0x4003b0
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 7 sites, 1 routines"
 
-[registers.per_hub_init_4003b8]
+[registers.ii_crb_timeout]
 offset = 0x4003b8
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.per_hub_init_4003c0]
+[registers.ii_crb_timeout_prescaler]
 offset = 0x4003c0
 access = "w"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.hubiio_crb_free_400400]
+[registers.ii_crb_a]
 offset = 0x400400
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 8 sites, 6 routines"
 
-[registers.hubiio_crb_error_handler]
+[registers.ii_crb_b]
 offset = 0x400408
 access = "r"
 width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines"
 
-[registers.hubiio_crb_error_handler_400410]
+[registers.ii_crb_c]
 offset = 0x400410
 access = "r"
 width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines"
 
-[registers.dump_crb]
+[registers.ii_crb_d]
 offset = 0x400418
 access = "r"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.io_perf_start_count]
+[registers.ii_performance_control]
 offset = 0x430000
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 4 sites, 2 routines"
 
-[registers.io_perf_start_count_430008]
+[registers.ii_performance_profiling]
 offset = 0x430008
 access = "r"
 width = 64
@@ -892,7 +894,7 @@ grade = "established"
 from = "census: 2 sites, 2 routines"
 
 # ---- LOCAL_BLOCK: chip revision, partition, vector, scratch [E, unit base]
-[registers.sub_1bcf0_600000]
+[registers.lb_rev_id]
 offset = 0x600000
 access = "r"
 width = 64
@@ -902,21 +904,21 @@ reset = 0x23012049
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_REV_ID at image offset 0x161410 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.part_init_node_604000]
+[registers.lb_cpu_permission]
 offset = 0x604000
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.part_init_node_604010]
+[registers.lb_io_permission]
 offset = 0x604010
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.sub_1bcf0_604020]
+[registers.lb_region_present]
 offset = 0x604020
 access = "rw"
 width = 64
@@ -926,7 +928,7 @@ reset = 0xfffffffffffffff
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_REGION_PRESENT at image offset 0x161488 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.sub_1bcf0_604028]
+[registers.lb_nodes_absent]
 offset = 0x604028
 access = "r"
 width = 64
@@ -936,49 +938,49 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_NODES_ABSENT at image offset 0x1614a0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.nic_access_hub]
+[registers.lb_microlan_ctl]
 offset = 0x604030
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 6 sites, 1 routines"
 
-[registers.bte_error_handler_604040]
+[registers.lb_error_bits]
 offset = 0x604040
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_clear_604048]
+[registers.lb_error_mask_clr]
 offset = 0x604048
 access = "w"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.hub_error_clear_604050]
+[registers.lb_error_hdr1]
 offset = 0x604050
 access = "w"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.bte_error_handler_604058]
+[registers.lb_error_hdr2]
 offset = 0x604058
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.bte_error_handler_604060]
+[registers.lb_error_data]
 offset = 0x604060
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.sub_28e3c]
+[registers.lb_rt_local_ctrl]
 offset = 0x604200
 access = "rw"
 width = 64
@@ -988,7 +990,7 @@ reset = 0x100000640
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_RT_LOCAL_CTRL at image offset 0x161578 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.reg_608000]
+[registers.lb_scratch0]
 offset = 0x608000
 access = "w"
 width = 64
@@ -998,7 +1000,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_SCRATCH_REG0 at image offset 0x1615a8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.reg_608008]
+[registers.lb_scratch1]
 offset = 0x608008
 access = "rw"
 width = 64
@@ -1008,7 +1010,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_SCRATCH_REG1 at image offset 0x1615c0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.reg_608010]
+[registers.lb_scratch2]
 offset = 0x608010
 access = "rw"
 width = 64
@@ -1018,42 +1020,42 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry LB_SCRATCH_REG2 at image offset 0x1615d8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.vector_write_node]
+[registers.lb_vector_parms]
 offset = 0x60c000
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 6 sites, 2 routines"
 
-[registers.vector_write_node_60c008]
+[registers.lb_vector_route]
 offset = 0x60c008
 access = "w"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.vector_write_node_60c010]
+[registers.lb_vector_data]
 offset = 0x60c010
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.vector_write_node_60c020]
+[registers.lb_vector_status]
 offset = 0x60c020
 access = "r"
 width = 64
 grade = "established"
 from = "census: 4 sites, 2 routines"
 
-[registers.vector_read_node]
+[registers.lb_vector_read_data]
 offset = 0x60c030
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.vector_write_node_60c038]
+[registers.lb_vector_status_clear]
 offset = 0x60c038
 access = "r"
 width = 64
@@ -1061,7 +1063,7 @@ grade = "established"
 from = "census: 2 sites, 2 routines"
 
 # ---- NETWORK_INTERFACE: ports, router tables [E, unit base]
-[registers.sub_11984]
+[registers.ni_port_status]
 offset = 0x680000
 access = "r"
 width = 64
@@ -1071,14 +1073,14 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_STATUS at image offset 0x1606c0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.sub_10c0]
+[registers.ni_port_reset]
 offset = 0x680008
 access = "w"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.sub_10c0_680010]
+[registers.ni_reset_enable]
 offset = 0x680010
 access = "rw"
 width = 64
@@ -1088,28 +1090,28 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_RESET_ENABLE at image offset 0x1606f0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.sub_18a24]
+[registers.ni_port_errors]
 offset = 0x680100
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 8 sites, 4 routines"
 
-[registers.sub_18a24_680108]
+[registers.ni_port_header_a]
 offset = 0x680108
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.sub_18a24_680110]
+[registers.ni_port_header_b]
 offset = 0x680110
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.sub_18a24_680118]
+[registers.ni_port_sideband]
 offset = 0x680118
 access = "r"
 width = 64
@@ -1119,7 +1121,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_SIDEBAND at image offset 0x1607c8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.ni_llp_error_monitor]
+[registers.ni_port_error_clear]
 offset = 0x680120
 access = "r"
 width = 64
@@ -1129,7 +1131,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_ERROR_CLEAR at image offset 0x1607e0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.part_discovery]
+[registers.ni_local_table]
 offset = 0x681000
 access = "r"
 width = 64
@@ -1139,7 +1141,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_0 at image offset 0x1607f8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.part_discovery_681008]
+[registers.ni_local_table_1]
 offset = 0x681008
 access = "r"
 width = 64
@@ -1149,7 +1151,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_1 at image offset 0x160840 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.part_discovery_681010]
+[registers.ni_local_table_2]
 offset = 0x681010
 access = "r"
 width = 64
@@ -1159,7 +1161,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_2 at image offset 0x160858 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.part_discovery_681018]
+[registers.ni_local_table_3]
 offset = 0x681018
 access = "r"
 width = 64
@@ -1169,7 +1171,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_3 at image offset 0x160870 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.part_discovery_682000]
+[registers.ni_global_table]
 offset = 0x682000
 access = "r"
 width = 64
@@ -1179,7 +1181,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_GLOBAL_TABLE at image offset 0x160828 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.part_discovery_682008]
+[registers.reg_682008]
 offset = 0x682008
 access = "r"
 width = 64
@@ -1187,7 +1189,7 @@ grade = "established"
 from = "census: 1 sites, 1 routines"
 
 # ---- CROSSBAR: internal crossbar [E, unit base]
-[registers.hub_error_clear_700120]
+[registers.xb_poq0_error_clear]
 offset = 0x700120
 access = "w"
 width = 64
@@ -1195,7 +1197,7 @@ grade = "established"
 from = "census: 2 sites, 1 routines"
 
 # ---- MEMORY_DIRECTORY: memory and directory [E, unit base]
-[registers.sub_1bcf0_780000]
+[registers.md_current_cell]
 offset = 0x780000
 access = "rw"
 width = 64
@@ -1205,42 +1207,42 @@ reset = 0xffffffffffffffff
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_CURRENT_CELL at image offset 0x15f5e0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.mdir_xlate_addr_mem]
+[registers.md_memory_config]
 offset = 0x780008
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines (r); census: 4 sites, 3 routines (rw, indexed)"
 
-[registers.fetchop_flush]
+[registers.md_fetchop_cache_status0]
 offset = 0x780020
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.fetchop_flush_780028]
+[registers.md_fetchop_cache_status1]
 offset = 0x780028
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.log_md_errors]
+[registers.md_misc_error0]
 offset = 0x780040
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.hub_error_clear_780058]
+[registers.md_misc_error1_clr]
 offset = 0x780058
 access = "r"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.reg_790010]
+[registers.md_perf_counter0]
 offset = 0x790010
 access = "w"
 width = 64
@@ -1250,7 +1252,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_PERF_CNT0 at image offset 0x15f700 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.reg_7a0000]
+[registers.md_refresh_control]
 offset = 0x7a0000
 access = "r"
 width = 64
@@ -1260,7 +1262,7 @@ reset = 0x800
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_REFRESH_CONTROL at image offset 0x15f730 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.reg_7a0008]
+[registers.md_junk_bus_timing]
 offset = 0x7a0008
 access = "rw"
 width = 64
@@ -1270,7 +1272,7 @@ reset = 0xffffffffffff
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_JUNK_BUS_TIMING at image offset 0x15f748 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.doacvec]
+[registers.md_self_test_data]
 offset = 0x7a0038
 access = "rw"
 width = 64
@@ -1280,21 +1282,21 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_BIST_DATA at image offset 0x15f7d8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.show_dir_state]
+[registers.md_dir_config]
 offset = 0x7c0000
 access = "r"
 width = 64
 grade = "established"
 from = "census: 30 sites, 18 routines"
 
-[registers.memerror_sbe_intr]
+[registers.md_dir_error]
 offset = 0x7c0010
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.reg_7c0018]
+[registers.md_dir_error_clr]
 offset = 0x7c0018
 access = "r"
 width = 64
@@ -1304,35 +1306,35 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry MD_DIR_ERROR_CLR at image offset 0x15f868 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 
-[registers.hub_error_clear_7c0028]
+[registers.md_protocol_error_clr]
 offset = 0x7c0028
 access = "r"
 width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.migr_effthreshold_diff]
+[registers.md_mig_diff_thresh]
 offset = 0x7c0040
 access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.sub_1242c]
+[registers.md_outgoing_request_queue_size]
 offset = 0x7c0050
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.memerror_sbe_intr_7e0010]
+[registers.md_mem_error]
 offset = 0x7e0010
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
 
-[registers.reg_7e0018]
+[registers.md_mem_error_clr]
 offset = 0x7e0018
 access = "r"
 width = 64
@@ -1351,7 +1353,7 @@ grade = "established"
 from = "census: 2 sites, 1 routines"
 space = "bedrock_boot_space"
 
-[registers.boot_space_nic_get_phase_bits]
+[registers.boot_space_off_000078]
 offset = 0x78
 access = "r"
 width = 64
@@ -1383,7 +1385,7 @@ grade = "established"
 from = "census: 1 sites, 1 routines"
 space = "bedrock_boot_space"
 
-[registers.boot_space_cpuprom_detailed_inventory_info_add]
+[registers.boot_space_off_0000a0]
 offset = 0xa0
 access = "r"
 width = 32
@@ -1391,7 +1393,7 @@ grade = "established"
 from = "census: 2 sites, 2 routines"
 space = "bedrock_boot_space"
 
-[registers.boot_space_cpuprom_detailed_inventory_info_add_a4]
+[registers.boot_space_off_0000a4]
 offset = 0xa4
 access = "r"
 width = 32
@@ -1402,97 +1404,97 @@ space = "bedrock_boot_space"
 [constants]
 BOOT_SPACE_OFF_000064_B_15_0 = { value = 0xffff, grade = "inferred" }
 BOOT_SPACE_OFF_000064_B_8_0 = { value = 0x1ff, grade = "inferred" }
-BTE_CRB_ERROR_HANDLER_V_800 = { value = 0x800, grade = "inferred" }
-BTE_ERROR_HANDLER_B_0 = { value = 0x1, grade = "inferred" }
-BTE_ERROR_HANDLER_B_4 = { value = 0x10, grade = "inferred" }
-BTE_ERROR_HANDLER_B_4_0 = { value = 0x11, grade = "inferred" }
-BTE_ERROR_HANDLER_B_8 = { value = 0x100, grade = "inferred" }
-BTE_ERROR_HANDLER_V_101 = { value = 0x101, grade = "inferred" }
-DOACVEC_B_0 = { value = 0x1, grade = "inferred" }
-HUBIIO_CRB_ERROR_HANDLER_B_1_0 = { value = 0x3, grade = "inferred" }
-HUBIIO_CRB_FREE_400400_B_0 = { value = 0x1, grade = "inferred" }
-HUBIIO_CRB_FREE_400400_B_2_0 = { value = 0x7, grade = "inferred" }
-HUBIIO_CRB_FREE_400400_B_3_0 = { value = 0xf, grade = "inferred" }
-HUBIIO_CRB_FREE_400400_B_4_0 = { value = 0x1f, grade = "inferred" }
-HUBIIO_CRB_FREE_B_4 = { value = 0x10, grade = "inferred" }
-HUBIIO_CRB_FREE_V_10 = { value = 0x10, grade = "inferred" }
-HUBPI_EINT_HANDLER_4C8_B_7_0 = { value = 0xff, grade = "inferred" }
-HUB_ERROR_CLEAR_400138_V_1000000 = { value = 0x1000000, grade = "inferred" }
-HUB_PIOMAP_ALLOC_B_3_0 = { value = 0xf, grade = "inferred" }
-HUB_PIOMAP_ALLOC_B_4_0 = { value = 0x1f, grade = "inferred" }
-HUB_PIOMAP_ALLOC_B_7_0 = { value = 0xff, grade = "inferred" }
-HUB_PIOMAP_ALLOC_V_300 = { value = 0x300, grade = "inferred" }
-HUB_WIDGET_ID_B_3_0 = { value = 0xf, grade = "inferred" }
-HUB_WIDGET_RESET_400388_B_4 = { value = 0x10, grade = "inferred" }
-HUB_WIDGET_RESET_B_7_0 = { value = 0xff, grade = "inferred" }
-II_LLP_ERROR_MONITOR_B_15_0 = { value = 0xffff, grade = "inferred" }
-MDIR_XLATE_ADDR_MEM_B_1_0 = { value = 0x3, grade = "inferred" }
-MEMORY_ISCALIAS_V_1 = { value = 0x1, grade = "inferred" }
-NIC_ACCESS_HUB_B_0 = { value = 0x1, grade = "inferred" }
-NIC_ACCESS_HUB_B_1 = { value = 0x2, grade = "inferred" }
-NI_LLP_ERROR_MONITOR_B_3_0 = { value = 0xf, grade = "inferred" }
-NI_LLP_ERROR_MONITOR_B_7_0 = { value = 0xff, grade = "inferred" }
-PER_HUB_INIT_4003A8_V_F0 = { value = 0xf0, grade = "inferred" }
-PER_HUB_INIT_4003B8_V_FF = { value = 0xff, grade = "inferred" }
-PER_HUB_INIT_V_200000 = { value = 0x200000, grade = "inferred" }
-REG_400110_V_FF01 = { value = 0xff01, grade = "inferred" }
-REG_400128_B_1 = { value = 0x2, grade = "inferred" }
-REG_400128_B_10_0 = { value = 0x7ff, grade = "inferred" }
-REG_400128_B_13 = { value = 0x2000, grade = "inferred" }
-REG_400128_V_100 = { value = 0x100, grade = "inferred" }
-REG_608008_V_7F80000 = { value = 0x7f80000, grade = "inferred" }
-REG_608010_B_8 = { value = 0x100, grade = "inferred" }
-REG_608010_V_7 = { value = 0x7, grade = "inferred" }
-REG_7A0000_B_11_0 = { value = 0xfff, grade = "inferred" }
-REG_7E0018_B_0 = { value = 0x1, grade = "inferred" }
-SET_TIMER_INTR_V_1 = { value = 0x1, grade = "inferred" }
-SET_TIMER_INTR_V_2 = { value = 0x2, grade = "inferred" }
-SET_TIMER_INTR_V_2A = { value = 0x2a, grade = "inferred" }
-SET_TIMER_INTR_V_2B = { value = 0x2b, grade = "inferred" }
-SET_TIMER_INTR_V_3 = { value = 0x3, grade = "inferred" }
-SET_TIMER_INTR_V_35 = { value = 0x35, grade = "inferred" }
-SET_TIMER_INTR_V_36 = { value = 0x36, grade = "inferred" }
-SET_TIMER_INTR_V_4 = { value = 0x4, grade = "inferred" }
-SET_TIMER_INTR_V_5 = { value = 0x5, grade = "inferred" }
-SET_TIMER_INTR_V_5D = { value = 0x5d, grade = "inferred" }
-SET_TIMER_INTR_V_5E = { value = 0x5e, grade = "inferred" }
-SET_TIMER_INTR_V_5F = { value = 0x5f, grade = "inferred" }
-SET_TIMER_INTR_V_60 = { value = 0x60, grade = "inferred" }
-SET_TIMER_INTR_V_81 = { value = 0x81, grade = "inferred" }
-SET_TIMER_INTR_V_83 = { value = 0x83, grade = "inferred" }
-SET_TIMER_INTR_V_84 = { value = 0x84, grade = "inferred" }
-SET_TIMER_INTR_V_A = { value = 0xa, grade = "inferred" }
-SET_TIMER_INTR_V_B = { value = 0xb, grade = "inferred" }
-SET_TIMER_INTR_V_B4 = { value = 0xb4, grade = "inferred" }
-SET_TIMER_INTR_V_C = { value = 0xc, grade = "inferred" }
-SET_TIMER_INTR_V_E = { value = 0xe, grade = "inferred" }
-SET_TIMER_INTR_V_F = { value = 0xf, grade = "inferred" }
-SHOW_DIR_STATE_B_0 = { value = 0x1, grade = "inferred" }
-SUB_10C0_680010_V_1 = { value = 0x1, grade = "inferred" }
-SUB_11984_B_0 = { value = 0x1, grade = "inferred" }
-SUB_11984_B_1 = { value = 0x2, grade = "inferred" }
-SUB_11984_B_2_1 = { value = 0x6, grade = "inferred" }
-SUB_1BCF0_200090_V_100 = { value = 0x100, grade = "inferred" }
-SUB_1BCF0_200090_V_64 = { value = 0x64, grade = "inferred" }
-SUB_1BCF0_600000_B_1_0 = { value = 0x3, grade = "inferred" }
-SUB_1BCF0_600000_B_3_0 = { value = 0xf, grade = "inferred" }
-SUB_1BCF0_600000_B_6_0 = { value = 0x7f, grade = "inferred" }
-SUB_1BCF0_600000_B_7_0 = { value = 0xff, grade = "inferred" }
-SUB_1BCF0_B_0 = { value = 0x1, grade = "inferred" }
-SUB_1BCF0_B_1 = { value = 0x2, grade = "inferred" }
-SUB_1BCF0_V_CAFE = { value = 0xcafe, grade = "inferred" }
-SUB_200F0_B_4 = { value = 0x10, grade = "inferred" }
-SUB_20250_B_0 = { value = 0x1, grade = "inferred" }
-SUB_20EE0_B_0 = { value = 0x1, grade = "inferred" }
-SUB_20EE0_V_100 = { value = 0x100, grade = "inferred" }
-SUB_20EE0_V_40 = { value = 0x40, grade = "inferred" }
-SUB_20EE0_V_64 = { value = 0x64, grade = "inferred" }
-SUB_20EE0_V_6B = { value = 0x6b, grade = "inferred" }
-SUB_20EE0_V_7 = { value = 0x7, grade = "inferred" }
-SUB_28E3C_B_13_4 = { value = 0x3ff0, grade = "inferred" }
-SUB_28E3C_B_9_0 = { value = 0x3ff, grade = "inferred" }
-SUB_3D1D8_V_1 = { value = 0x1, grade = "inferred" }
-SUB_3D1D8_V_10000 = { value = 0x10000, grade = "inferred" }
-SUB_3D1D8_V_20000 = { value = 0x20000, grade = "inferred" }
-SUB_3D1D8_V_FF0000 = { value = 0xff0000, grade = "inferred" }
-SUB_3D1D8_V_FFFF = { value = 0xffff, grade = "inferred" }
+II_CRB_A_B_0 = { value = 0x1, grade = "inferred" }
+II_CRB_A_B_2_0 = { value = 0x7, grade = "inferred" }
+II_CRB_A_B_3_0 = { value = 0xf, grade = "inferred" }
+II_CRB_A_B_4_0 = { value = 0x1f, grade = "inferred" }
+II_CRB_B_B_1_0 = { value = 0x3, grade = "inferred" }
+II_CRB_DEALLOCATION_B_4 = { value = 0x10, grade = "inferred" }
+II_CRB_DEALLOCATION_V_10 = { value = 0x10, grade = "inferred" }
+II_CRB_TIMEOUT_V_FF = { value = 0xff, grade = "inferred" }
+II_ERROR_CLEAR_V_1 = { value = 0x1, grade = "inferred" }
+II_ERROR_CLEAR_V_10000 = { value = 0x10000, grade = "inferred" }
+II_ERROR_CLEAR_V_20000 = { value = 0x20000, grade = "inferred" }
+II_ERROR_CLEAR_V_FF0000 = { value = 0xff0000, grade = "inferred" }
+II_ERROR_CLEAR_V_FFFF = { value = 0xffff, grade = "inferred" }
+II_INTERRUPT_DESTINATION_V_1000000 = { value = 0x1000000, grade = "inferred" }
+II_LINK_CONTROL_B_1 = { value = 0x2, grade = "inferred" }
+II_LINK_CONTROL_B_10_0 = { value = 0x7ff, grade = "inferred" }
+II_LINK_CONTROL_B_13 = { value = 0x2000, grade = "inferred" }
+II_LINK_CONTROL_V_100 = { value = 0x100, grade = "inferred" }
+II_LLP_LOG_B_15_0 = { value = 0xffff, grade = "inferred" }
+II_MISC_ERROR_MASK_B_0 = { value = 0x1, grade = "inferred" }
+II_MISC_ERROR_MASK_B_4 = { value = 0x10, grade = "inferred" }
+II_MISC_ERROR_MASK_B_4_0 = { value = 0x11, grade = "inferred" }
+II_MISC_ERROR_MASK_B_8 = { value = 0x100, grade = "inferred" }
+II_MISC_ERROR_MASK_V_101 = { value = 0x101, grade = "inferred" }
+II_OUTBOUND_WIDGET_ACCESS_V_FF01 = { value = 0xff01, grade = "inferred" }
+II_PIO_DEALLOCATION_B_4 = { value = 0x10, grade = "inferred" }
+II_PIO_READ_ADDRESS_B_7_0 = { value = 0xff, grade = "inferred" }
+II_REQUEST_BUFFER_CONTROL_V_800 = { value = 0x800, grade = "inferred" }
+II_REQUEST_BUFFER_MANAGEMENT_V_F0 = { value = 0xf0, grade = "inferred" }
+II_TRANSLATION_TABLE_ENTRY_1_B_3_0 = { value = 0xf, grade = "inferred" }
+II_TRANSLATION_TABLE_ENTRY_1_B_4_0 = { value = 0x1f, grade = "inferred" }
+II_TRANSLATION_TABLE_ENTRY_1_B_7_0 = { value = 0xff, grade = "inferred" }
+II_TRANSLATION_TABLE_ENTRY_1_V_300 = { value = 0x300, grade = "inferred" }
+II_WIDGET_CONTROL_B_3_0 = { value = 0xf, grade = "inferred" }
+LB_MICROLAN_CTL_B_0 = { value = 0x1, grade = "inferred" }
+LB_MICROLAN_CTL_B_1 = { value = 0x2, grade = "inferred" }
+LB_REV_ID_B_1_0 = { value = 0x3, grade = "inferred" }
+LB_REV_ID_B_3_0 = { value = 0xf, grade = "inferred" }
+LB_REV_ID_B_6_0 = { value = 0x7f, grade = "inferred" }
+LB_REV_ID_B_7_0 = { value = 0xff, grade = "inferred" }
+LB_RT_LOCAL_CTRL_B_13_4 = { value = 0x3ff0, grade = "inferred" }
+LB_RT_LOCAL_CTRL_B_9_0 = { value = 0x3ff, grade = "inferred" }
+LB_SCRATCH1_V_7F80000 = { value = 0x7f80000, grade = "inferred" }
+LB_SCRATCH2_B_8 = { value = 0x100, grade = "inferred" }
+LB_SCRATCH2_V_7 = { value = 0x7, grade = "inferred" }
+MD_DIR_CONFIG_B_0 = { value = 0x1, grade = "inferred" }
+MD_MEMORY_CONFIG_B_1_0 = { value = 0x3, grade = "inferred" }
+MD_MEM_ERROR_CLR_B_0 = { value = 0x1, grade = "inferred" }
+MD_REFRESH_CONTROL_B_11_0 = { value = 0xfff, grade = "inferred" }
+MD_SELF_TEST_DATA_B_0 = { value = 0x1, grade = "inferred" }
+NI_PORT_ERROR_CLEAR_B_3_0 = { value = 0xf, grade = "inferred" }
+NI_PORT_ERROR_CLEAR_B_7_0 = { value = 0xff, grade = "inferred" }
+NI_PORT_STATUS_B_0 = { value = 0x1, grade = "inferred" }
+NI_PORT_STATUS_B_1 = { value = 0x2, grade = "inferred" }
+NI_PORT_STATUS_B_2_1 = { value = 0x6, grade = "inferred" }
+NI_RESET_ENABLE_V_1 = { value = 0x1, grade = "inferred" }
+PI1_INT_PEND_MOD_V_100 = { value = 0x100, grade = "inferred" }
+PI1_INT_PEND_MOD_V_64 = { value = 0x64, grade = "inferred" }
+PI_CALIAS_SIZE_V_1 = { value = 0x1, grade = "inferred" }
+PI_CPU_NUM_B_0 = { value = 0x1, grade = "inferred" }
+PI_CPU_NUM_B_1 = { value = 0x2, grade = "inferred" }
+PI_CPU_NUM_V_CAFE = { value = 0xcafe, grade = "inferred" }
+PI_CRB_SCALE_FACTOR_V_200000 = { value = 0x200000, grade = "inferred" }
+PI_INT_PEND0_B_4 = { value = 0x10, grade = "inferred" }
+PI_INT_PEND1_B_0 = { value = 0x1, grade = "inferred" }
+PI_INT_PEND_MOD_B_0 = { value = 0x1, grade = "inferred" }
+PI_INT_PEND_MOD_V_100 = { value = 0x100, grade = "inferred" }
+PI_INT_PEND_MOD_V_40 = { value = 0x40, grade = "inferred" }
+PI_INT_PEND_MOD_V_64 = { value = 0x64, grade = "inferred" }
+PI_INT_PEND_MOD_V_6B = { value = 0x6b, grade = "inferred" }
+PI_INT_PEND_MOD_V_7 = { value = 0x7, grade = "inferred" }
+PI_RT_COMPARE_A_V_1 = { value = 0x1, grade = "inferred" }
+PI_RT_COMPARE_A_V_2 = { value = 0x2, grade = "inferred" }
+PI_RT_COMPARE_A_V_2A = { value = 0x2a, grade = "inferred" }
+PI_RT_COMPARE_A_V_2B = { value = 0x2b, grade = "inferred" }
+PI_RT_COMPARE_A_V_3 = { value = 0x3, grade = "inferred" }
+PI_RT_COMPARE_A_V_35 = { value = 0x35, grade = "inferred" }
+PI_RT_COMPARE_A_V_36 = { value = 0x36, grade = "inferred" }
+PI_RT_COMPARE_A_V_4 = { value = 0x4, grade = "inferred" }
+PI_RT_COMPARE_A_V_5 = { value = 0x5, grade = "inferred" }
+PI_RT_COMPARE_A_V_5D = { value = 0x5d, grade = "inferred" }
+PI_RT_COMPARE_A_V_5E = { value = 0x5e, grade = "inferred" }
+PI_RT_COMPARE_A_V_5F = { value = 0x5f, grade = "inferred" }
+PI_RT_COMPARE_A_V_60 = { value = 0x60, grade = "inferred" }
+PI_RT_COMPARE_A_V_81 = { value = 0x81, grade = "inferred" }
+PI_RT_COMPARE_A_V_83 = { value = 0x83, grade = "inferred" }
+PI_RT_COMPARE_A_V_84 = { value = 0x84, grade = "inferred" }
+PI_RT_COMPARE_A_V_A = { value = 0xa, grade = "inferred" }
+PI_RT_COMPARE_A_V_B = { value = 0xb, grade = "inferred" }
+PI_RT_COMPARE_A_V_B4 = { value = 0xb4, grade = "inferred" }
+PI_RT_COMPARE_A_V_C = { value = 0xc, grade = "inferred" }
+PI_RT_COMPARE_A_V_E = { value = 0xe, grade = "inferred" }
+PI_RT_COMPARE_A_V_F = { value = 0xf, grade = "inferred" }
+PI_SPURIOUS_HDR_0_B_7_0 = { value = 0xff, grade = "inferred" }

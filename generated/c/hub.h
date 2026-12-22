@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6bf3fda6c1e7672aa1be30fb35d9b7dd0137dcc83b4f8e2f169659ff5265db35 */
+/* input sha256 41702e37a69a3fc8f1e1902f2216cd5de87c118938d0f3c2e30dac2e8f882925 */
 /* Hub (Origin 2000 node controller) */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -133,11 +133,11 @@
 /* md_misc_error_clr: r64, reset unknown; census: 2 sites, 2 routines */
 #define HUB_MD_MISC_ERROR_CLR                        0x200088 /* established */
 
-/* per_hub_init: w64, reset 0x0; census: 1 sites, 1 routines */
-#define HUB_PER_HUB_INIT                             0x2000c8 /* established */
+/* core_cacr: w64, reset 0x0; census: 1 sites, 1 routines */
+#define HUB_CORE_CACR                                0x2000c8 /* established */
 
-/* ifdr_fix_value: r64, reset 0x0; census: 1 sites, 1 routines */
-#define HUB_IFDR_FIX_VALUE                           0x2000d0 /* established */
+/* core_crqqd: r64, reset 0x0; census: 1 sites, 1 routines */
+#define HUB_CORE_CRQQD                               0x2000d0 /* established */
 
 /* reply_queue_depth: r64, reset 0x0; census: 1 sites, 1 routines */
 #define HUB_REPLY_QUEUE_DEPTH                        0x2000d8 /* established */
@@ -159,11 +159,11 @@
 /* iio_iidem: rw64, reset 0xffffffffffffffff; census: 5 sites, 3 routines */
 #define HUB_IIO_IIDEM                                0x400120 /* established */
 
-/* piomap_alloc: rw64, reset 0x0; census: 5 sites, 4 routines */
-#define HUB_PIOMAP_ALLOC                             0x400160 /* established */
+/* ii_itte1: rw64, reset 0x0; census: 5 sites, 4 routines */
+#define HUB_II_ITTE1                                 0x400160 /* established */
 
-/* mlreset: w64, reset 0x0; census: 1 sites, 1 routines */
-#define HUB_MLRESET                                  0x400190 /* established */
+/* ii_itte7: w64, reset 0x0; census: 1 sites, 1 routines */
+#define HUB_II_ITTE7                                 0x400190 /* established */
 
 /* iio_ioprb_0: rw64, reset 0x1; census: 7 sites, 4 routines */
 #define HUB_IIO_IOPRB_0                              0x400198 /* established */
@@ -171,8 +171,8 @@
 /* iio_ibcn: w64, reset unknown; census: 2 sites, 1 routines */
 #define HUB_IIO_IBCN                                 0x400200 /* established */
 
-/* error_devenable: r64, reset unknown; census: 1 sites, 1 routines */
-#define HUB_ERROR_DEVENABLE                          0x4002c8 /* established */
+/* reg_4002c8: r64, reset unknown; census: 1 sites, 1 routines */
+#define HUB_REG_4002C8                               0x4002c8 /* established */
 
 /* iio_prte_0: rw64, reset 0x0; census: 4 sites, 1 routines */
 #define HUB_IIO_PRTE_0                               0x400308 /* established */
@@ -241,7 +241,7 @@
 /* ni_local_table0: w64, reset unknown; census: 1 sites, 1 routines */
 #define HUB_NI_LOCAL_TABLE0                          0x638100 /* established */
 
-#define HUB_IFDR_FIX_VALUE_B_6_0                     0x7fu /* inferred */
+#define HUB_CORE_CRQQD_B_6_0                         0x7fu /* inferred */
 #define HUB_IIO_IBCN_V_2                             0x2u /* inferred */
 #define HUB_IIO_ICRB_A_B_0                           0x1u /* inferred */
 #define HUB_IIO_ICRB_A_B_2_0                         0x7u /* inferred */
@@ -252,6 +252,10 @@
 #define HUB_IIO_ICTO_V_FF                            0xffu /* inferred */
 #define HUB_IIO_ICTP_V_1000                          0x1000u /* inferred */
 #define HUB_IIO_PRTE_0_B_7_0                         0xffu /* inferred */
+#define HUB_II_ITTE1_B_3_0                           0xfu /* inferred */
+#define HUB_II_ITTE1_B_4_0                           0x1fu /* inferred */
+#define HUB_II_ITTE1_B_7_0                           0xffu /* inferred */
+#define HUB_II_ITTE1_V_300                           0x300u /* inferred */
 #define HUB_MD_MEM_ERROR_CLR_B_0                     0x1u /* inferred */
 #define HUB_MD_MISC_ERROR_CLR_B_9_0                  0x3ffu /* inferred */
 #define HUB_MD_UREG0_0_B_7_0                         0xffu /* inferred */
@@ -298,10 +302,6 @@
 #define HUB_MD_UREG1_0_V_F                           0xfu /* inferred */
 #define HUB_MD_UREG1_0_V_F3                          0xf3u /* inferred */
 #define HUB_MD_UREG1_0_V_FC                          0xfcu /* inferred */
-#define HUB_PIOMAP_ALLOC_B_3_0                       0xfu /* inferred */
-#define HUB_PIOMAP_ALLOC_B_4_0                       0x1fu /* inferred */
-#define HUB_PIOMAP_ALLOC_B_7_0                       0xffu /* inferred */
-#define HUB_PIOMAP_ALLOC_V_300                       0x300u /* inferred */
 #define HUB_PI_ERR_STACK_ADDR_A_B_8                  0x100u /* inferred */
 #define HUB_PI_INT_PEND1_B_0                         0x1u /* inferred */
 #define HUB_PI_PROF_EN_B_V_1                         0x1u /* inferred */

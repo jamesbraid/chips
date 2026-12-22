@@ -218,7 +218,16 @@
   "0x638000": "NI_META_TABLE0",
   "0x638100": "NI_LOCAL_TABLE0"
  },
- "name_source": "the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)",
+ "name_source": "the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names); four rows take their names from the IRIX hardware-register description table (config name_audit)",
+ "name_audit": {
+  "registers": {
+   "0x2000c8": {"name": "core_cacr", "source": "public", "cite": "IRIX 6.5.7 source, the Hub hardware-register description table"},
+   "0x2000d0": {"name": "core_crqqd", "source": "public", "cite": "IRIX 6.5.7 source, the Hub hardware-register description table"},
+   "0x400160": {"name": "ii_itte1", "source": "public", "cite": "IRIX 6.5.7 source, the Hub hardware-register description table"},
+   "0x400190": {"name": "ii_itte7", "source": "public", "cite": "IRIX 6.5.7 source, the Hub hardware-register description table"},
+   "0x4002c8": {"name": "reg_4002c8", "source": "ours"}
+  }
+ },
  "header_skip": [
   "0x0",
   "0x400428",
