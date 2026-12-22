@@ -6,7 +6,10 @@
 # `base_formula` is an expression over integer literals, `base`, `nasid`, `widget`, `|`, `+`, `<<` and parentheses (retools address_map.region_address
 # evaluates it). It gives the full address a processor issues, access-segment bits included, and writes a fixed widget as a constant; `widget` is
 # for a widget probed at run time. A rule no such expression holds goes in `base_note`; with no expression, `base_formula` is absent.
-# IP27 and IP35 rows are M mode (node number at bit 32 on IP27, bit 33 on IP35). `base` is an offset in the window and a unit's offsets are offsets in that same window; a unit that shares a window with another has a row nested in it, from its first register to the end of its last.
+# IP27 and IP35 rows are M mode (node number at bit 32 on IP27, bit 33 on IP35).
+# Where a unit's register is: on a physical row, at `base` plus the unit's offset. On a node-local row, `base_formula` names the window and a unit's offsets are offsets in that same window, so
+# the register at offset o is at the formula with base = o; a window that does not start at the formula's origin carries its start in the formula, and a unit that shares a window with another
+# has a row nested in it, from its first register to the end of its last.
 
 # ---- IP12 (R3000 Indigo, Personal IRIS) ----
 
@@ -1405,14 +1408,14 @@ from = "platforms/ip35/address-map.md#hub-special-space"
 platform = "ip35"
 name = "Hub special, local register window"
 space = "node-local"
-base_formula = "0x9000000000000000 | base"
-base = 0x10000000
+base_formula = "0x9000000000000000 | 0x10000000 | base"
+base = 0x0
 length = 0x8000000
 unit = "l1"
 kind = "registers"
 grade = "established"
 access_widths = [64]
-note = "Holds the L1 UART at +0x80, the per-processor LEDs and the board-identification register. Not a view of the PI registers (inferred)."
+note = "The window starts at +0x10000000 of Hub special space; l1 offsets count from there. Holds the L1 UART at +0x80, the per-processor LEDs and the board-identification register. Not a view of the PI registers (inferred)."
 from = "platforms/ip35/address-map.md#hub-special-space"
 
 [[region]]
@@ -1456,14 +1459,14 @@ from = "platforms/ip35/address-map.md#hub-special-space"
 platform = "ip35"
 name = "Hub special, remote register window of node n"
 space = "node-local"
-base_formula = "0x9000000000000000 | nasid << 33 | base"
-base = 0x30000000
+base_formula = "0x9000000000000000 | nasid << 33 | 0x30000000 | base"
+base = 0x0
 length = 0x8000000
 unit = "l1"
 kind = "registers"
 grade = "established"
 access_widths = [64]
-note = "The same blocks as the local register window."
+note = "The window starts at +0x30000000 of the node's Hub special space; l1 offsets count from there. The same blocks as the local register window."
 from = "platforms/ip35/address-map.md#hub-special-space"
 
 [[region]]
