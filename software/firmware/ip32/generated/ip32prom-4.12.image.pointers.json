@@ -198,5 +198,7 @@
 {"address":"0x8105e7cc","in_code":false,"segment":"firmware","sure":true,"target":"0x81039690","target_kind":"routine","target_row":"0x81039690","why":"entry 7 of 10 routine pointers 4 bytes apart from 0x8105e7b4","width":4},
 {"address":"0x8105e7d0","in_code":false,"segment":"firmware","sure":true,"target":"0x810399b8","target_kind":"routine","target_row":"0x810399b8","why":"entry 8 of 10 routine pointers 4 bytes apart from 0x8105e7b4","width":4},
 {"address":"0x8105e7d4","in_code":false,"segment":"firmware","sure":true,"target":"0x81039d08","target_kind":"routine","target_row":"0x81039d08","why":"entry 9 of 10 routine pointers 4 bytes apart from 0x8105e7b4","width":4},
-{"address":"0x8105e7d8","in_code":false,"segment":"firmware","sure":true,"target":"0x81039d28","target_kind":"routine","target_row":"0x81039d28","why":"entry 10 of 10 routine pointers 4 bytes apart from 0x8105e7b4","width":4}
+{"address":"0x8105e7d8","in_code":false,"segment":"firmware","sure":true,"target":"0x81039d28","target_kind":"routine","target_row":"0x81039d28","why":"entry 10 of 10 routine pointers 4 bytes apart from 0x8105e7b4","width":4},
+{"address":"0xbfc08a40","in_code":false,"segment":"post1","sure":false,"target":"0xa00042c0","target_kind":"routine","target_row":"0xbfc071a0","why":"value is a routine start; the next word is a pointer too, but that is a run of two and no code loads it","width":4},
+{"address":"0xbfc08a44","in_code":false,"segment":"post1","sure":false,"target":"0xa0005404","target_kind":"routine","target_row":"0xbfc082e4","why":"value is a routine start; the next word is a pointer too, but that is a run of two and no code loads it","width":4}
 ]
