@@ -1,0 +1,17 @@
+[
+{"address":"0xc00000001fc0fa4c","name":"xbow_lock","prototype":"int xbow_lock(__uint64_t a0, int a1, char * a2)"},
+{"address":"0xc00000001fc11740","name":"memory_init","prototype":"int memory_init(char * a0, __uint64_t a1, __uint64_t a2, int a3, int a4)"},
+{"address":"0xc00000001fc11c08","name":"kl_save_hw_state_all","prototype":"void kl_save_hw_state_all(void * a0)"},
+{"address":"0xc00000001fc14108","name":"promlog_compact","prototype":"int promlog_compact(void * a0)"},
+{"address":"0xc00000001fc1b134","name":"putsw","prototype":"void putsw(int a0)"},
+{"address":"0xc00000001fc2d98c","name":"exec_btrace","prototype":"void exec_btrace(void * a0, __uint64_t a1)"},
+{"address":"0xc00000001fc2f864","name":"unzip_errmsg","prototype":"char * unzip_errmsg(int a0)"},
+{"address":"0xc00000001fc2fd9c","name":"segldr_load","prototype":"int segldr_load(void * a0, int a1, __uint64_t a2, __uint64_t a3, __uint64_t a4, __uint64_t a5)"},
+{"address":"0xc00000001fc34b70","name":"hub_send_data_error_test","prototype":"int hub_send_data_error_test(int a0)"},
+{"address":"0xc00000001fc45208","name":"strncpy","prototype":"char * strncpy(char * a0, const char * a1, size_t a2)"},
+{"address":"0xc00000001fc49344","name":"init_klcfg_menet","prototype":"lboard_t * init_klcfg_menet(__uint64_t a0)"},
+{"address":"0xc00000001fc53208","name":"hub_xbow_link","prototype":"int hub_xbow_link(nasid_t a0)"},
+{"address":"0xc00000001fc634c0","name":"save_hub_ni_error","prototype":"void save_hub_ni_error(__uint64_t a0, void * a1)"},
+{"address":"0xc00000001fc679b8","name":"error_save_reset","prototype":"void error_save_reset(void)"},
+{"address":"0xc00000001fc680cc","name":"printf","prototype":"int printf(const char * a0, ...)"}
+]

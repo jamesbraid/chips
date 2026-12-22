@@ -1,0 +1,997 @@
+sha256 = "d74b4b7ef9c11c66692019db9af698104595be7a0573a86feae8a83441921318"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc07bf4"
+into = "0xc00000001fc079dc"
+why = "only code that reaches it is 0xc00000001fc079dc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc07c58"
+into = "0xc00000001fc079dc"
+why = "only code that reaches it is 0xc00000001fc079dc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc07cb4"
+into = "0xc00000001fc079dc"
+why = "only code that reaches it is 0xc00000001fc079dc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1265c"
+into = "0xc00000001fc125fc"
+why = "only code that reaches it is 0xc00000001fc125fc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1267c"
+into = "0xc00000001fc125fc"
+why = "only code that reaches it is 0xc00000001fc125fc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1269c"
+into = "0xc00000001fc125fc"
+why = "only code that reaches it is 0xc00000001fc125fc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc126bc"
+into = "0xc00000001fc125fc"
+why = "only code that reaches it is 0xc00000001fc125fc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc126dc"
+into = "0xc00000001fc125fc"
+why = "only code that reaches it is 0xc00000001fc125fc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc126fc"
+into = "0xc00000001fc125fc"
+why = "only code that reaches it is 0xc00000001fc125fc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1271c"
+into = "0xc00000001fc125fc"
+why = "only code that reaches it is 0xc00000001fc125fc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1273c"
+into = "0xc00000001fc125fc"
+why = "only code that reaches it is 0xc00000001fc125fc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b538"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b558"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b578"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b598"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b5b8"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b5d8"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b5f8"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b618"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b638"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b658"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b678"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b698"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b6b8"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b6d8"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc1b6f4"
+into = "0xc00000001fc1b4d8"
+why = "only code that reaches it is 0xc00000001fc1b4d8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc26f70"
+into = "0xc00000001fc26f34"
+why = "only code that reaches it is 0xc00000001fc26f34, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27ba8"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27bb4"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27bc0"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27bcc"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27bd8"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27be4"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27bf0"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27bfc"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27c08"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc27c14"
+into = "0xc00000001fc27b70"
+why = "only code that reaches it is 0xc00000001fc27b70, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc32ec0"
+into = "0xc00000001fc32eb8"
+why = "only code that reaches it is 0xc00000001fc32eb8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc331f0"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc33210"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc33230"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3324c"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3326c"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3328c"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc332ac"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc332cc"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc332ec"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3330c"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3332c"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3334c"
+into = "0xc00000001fc33190"
+why = "only code that reaches it is 0xc00000001fc33190, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc34b18"
+into = "0xc00000001fc34abc"
+why = "only code that reaches it is 0xc00000001fc34abc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc34b20"
+into = "0xc00000001fc34abc"
+why = "only code that reaches it is 0xc00000001fc34abc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc34b28"
+into = "0xc00000001fc34abc"
+why = "only code that reaches it is 0xc00000001fc34abc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc34b30"
+into = "0xc00000001fc34abc"
+why = "only code that reaches it is 0xc00000001fc34abc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc34b38"
+into = "0xc00000001fc34abc"
+why = "only code that reaches it is 0xc00000001fc34abc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc34b40"
+into = "0xc00000001fc34abc"
+why = "only code that reaches it is 0xc00000001fc34abc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc34b48"
+into = "0xc00000001fc34abc"
+why = "only code that reaches it is 0xc00000001fc34abc, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3ad90"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3adbc"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3add4"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3adec"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3ae04"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3ae1c"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3ae34"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3ae4c"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3ae64"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3ae7c"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3ae94"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3aeac"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3aec4"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3aef0"
+into = "0xc00000001fc3abf8"
+why = "only code that reaches it is 0xc00000001fc3abf8, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3f420"
+into = "0xc00000001fc3ee40"
+why = "only code that reaches it is 0xc00000001fc3ee40, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3f438"
+into = "0xc00000001fc3ee40"
+why = "only code that reaches it is 0xc00000001fc3ee40, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3f450"
+into = "0xc00000001fc3ee40"
+why = "only code that reaches it is 0xc00000001fc3ee40, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3f46c"
+into = "0xc00000001fc3ee40"
+why = "only code that reaches it is 0xc00000001fc3ee40, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3f480"
+into = "0xc00000001fc3ee40"
+why = "only code that reaches it is 0xc00000001fc3ee40, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3f49c"
+into = "0xc00000001fc3ee40"
+why = "only code that reaches it is 0xc00000001fc3ee40, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3f4bc"
+into = "0xc00000001fc3ee40"
+why = "only code that reaches it is 0xc00000001fc3ee40, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3f4d0"
+into = "0xc00000001fc3ee40"
+why = "only code that reaches it is 0xc00000001fc3ee40, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc3f4e4"
+into = "0xc00000001fc3ee40"
+why = "only code that reaches it is 0xc00000001fc3ee40, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc4ecd0"
+into = "0xc00000001fc4ec80"
+why = "only code that reaches it is 0xc00000001fc4ec80, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc4ecd8"
+into = "0xc00000001fc4ec80"
+why = "only code that reaches it is 0xc00000001fc4ec80, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc4ece0"
+into = "0xc00000001fc4ec80"
+why = "only code that reaches it is 0xc00000001fc4ec80, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc4ece8"
+into = "0xc00000001fc4ec80"
+why = "only code that reaches it is 0xc00000001fc4ec80, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc4ecf0"
+into = "0xc00000001fc4ec80"
+why = "only code that reaches it is 0xc00000001fc4ec80, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc63224"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc63230"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc6323c"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc63248"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc63254"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc63260"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc6326c"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc63278"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc63284"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc63290"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc6329c"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc632a8"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc632b4"
+into = "0xc00000001fc63114"
+why = "only code that reaches it is 0xc00000001fc63114, which ends where it starts"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fc66f3c"
+into = "0xc00000001fc66d8c"
+why = "the entry before it, 0xc00000001fc66d8c, branches into it and nothing else reaches it"
+
+[[merge]]
+segment = "ip35prom"
+address = "0xc00000001fd38a90"
+into = "0xc00000001fd38434"
+why = "only code that reaches it is 0xc00000001fd38434, which ends where it starts"
+
+[[cut]]
+segment = "ip35prom"
+address = "0xc00000001fc6b9d0"
+to = "0xc00000001fc6b9f8"
+why = "its code ends before 0xc00000001fc6b9f8, which is no instruction"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc01484"
+why = "nothing names it and its code runs on into the handler at 0xc00000001fc014b4, which the vector table jumps to"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc02098"
+why = "nothing names it and its code runs on into the handler at 0xc00000001fc020d0, which the vector table jumps to"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fc053f4"
+why = "nothing reaches it and no path through it returns, jumps or stops"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fc6ba80"
+why = "walking it reaches 0xc00000001fc6ba84, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fc6dfcc"
+why = "walking it reaches 0xc00000001fc6dfcc, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fc7f918"
+why = "walking it reaches 0xc00000001fc7f940, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fc8335c"
+why = "holds a string of the PROM text tables, not code"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fc83364"
+why = "walking it reaches 0xc00000001fc83368, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fc857a0"
+why = "walking it reaches 0xc00000001fc857a8, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcafe7c"
+why = "lies in the gzip-compressed base I/O monitor, which is data to this map"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcafe88"
+why = "walking it reaches 0xc00000001fcafea0, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcb3b70"
+why = "walking it reaches 0xc00000001fcb3b70, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcb7b9c"
+why = "walking it reaches 0xc00000001fcb7bb0, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcb8a48"
+why = "walking it reaches 0xc00000001fcb8a50, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcb8aa4"
+why = "walking it reaches 0xc00000001fcb8aac, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcb8ad4"
+why = "walking it reaches 0xc00000001fcb8ad4, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcbd6bc"
+why = "lies in the gzip-compressed base I/O monitor, which is data to this map"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcbd6c8"
+why = "lies in the gzip-compressed base I/O monitor, which is data to this map"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcbe870"
+why = "lies in the gzip-compressed base I/O monitor, which is data to this map"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcbe890"
+why = "walking it reaches 0xc00000001fcbe894, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcc200c"
+why = "walking it reaches 0xc00000001fcc2024, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcc7390"
+why = "walking it reaches 0xc00000001fccc1b8, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fccf4d8"
+why = "lies in the gzip-compressed base I/O monitor, which is data to this map"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fccf4e4"
+why = "walking it reaches 0xc00000001fccf4e8, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcd1674"
+why = "walking it reaches 0xc00000001fcd1690, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fce3b30"
+why = "walking it reaches 0xc00000001fcdb8b8, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fcfec58"
+why = "walking it reaches 0xc00000001fcfec70, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd03dc8"
+why = "walking it reaches 0xc00000001fd03dd4, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd07ec8"
+why = "walking it reaches 0xc00000001fd07efc, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd0a9f0"
+why = "walking it reaches 0xc00000001fcebe60, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd0aa14"
+why = "walking it reaches 0xc00000001fd0aa30, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd21c50"
+why = "walking it reaches 0xc00000001fd21c5c, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd27964"
+why = "walking it reaches 0xc00000001fd27978, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd38434"
+why = "nothing reaches it and no path through it returns, jumps or stops"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd3ed40"
+why = "walking it reaches 0xc00000001fd3ed44, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd41ef0"
+why = "walking it reaches 0xc00000001fd41fb8, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd4ebb0"
+why = "walking it reaches 0xc00000001fd4ec48, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd53964"
+why = "walking it reaches 0xc00000001fd53964, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd5aadc"
+why = "nothing reaches it and no path through it returns, jumps or stops"
+
+[[remove]]
+segment = "ip35prom"
+address = "0xc00000001fd5aae0"
+why = "walking it reaches 0xc00000001fd5aaf0, which is no instruction, and no code that runs calls it"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc00400"
+why = "jump target at 0x0 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc01398"
+why = "jump target at 0x8 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc014b4"
+why = "jump target at 0x10 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc014dc"
+why = "jump target at 0x48 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc014e4"
+why = "jump target at 0x20 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc01538"
+why = "jump target at 0x50 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc01540"
+why = "jump target at 0x18 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc01c3c"
+why = "inside the entry at 0xc00000001fc01bac; also reached from 0xc00000001fc00000"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc01cf0"
+why = "inside the entry at 0xc00000001fc01bac; also reached from 0xc00000001fc00000"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc01f64"
+why = "inside the entry at 0xc00000001fc01bac; also reached from 0xc00000001fc02098, 0xc00000001fc021c4, 0xc00000001fc022b8, 0xc00000001fc023ac, 0xc00000001fc024a0, 0xc00000001fc02594, 0xc00000001fc05594"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc01fec"
+why = "jump target at 0x28 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc020d0"
+why = "jump target at 0x380 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc02694"
+why = "jump target at 0x300 in the vector table, entered by the CPU rather than called"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc048d8"
+why = "inside the entry at 0xc00000001fc04854; also reached from 0xc00000001fc014d4"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc18e08"
+why = "inside the entry at 0xc00000001fc18d5c; also reached from 0xc00000001fc18f2c"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc18f2c"
+why = "inside the entry at 0xc00000001fc18d5c; also reached from 0xc00000001fc18f6c"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc194cc"
+why = "inside the entry at 0xc00000001fc18f6c; also reached from 0xc00000001fc1a48c"
+
+[[split]]
+segment = "ip35prom"
+address = "0xc00000001fc1a48c"
+why = "inside the entry at 0xc00000001fc18f6c; also reached from 0xc00000001fc1a540, 0xc00000001fc1a570"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc01228"
+why = "entered by fall-through from 0xc00000001fc00000 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc014b4"
+why = "entered by fall-through from 0xc00000001fc01484 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc01538"
+why = "entered by fall-through from 0xc00000001fc014e4 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc01580"
+why = "entered by fall-through from 0xc00000001fc01540 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc01bac"
+why = "reached only from 0xc00000001fc00000"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc01c3c"
+why = "inside the entry at 0xc00000001fc01bac; also reached from 0xc00000001fc00000"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc01cf0"
+why = "inside the entry at 0xc00000001fc01bac; also reached from 0xc00000001fc00000"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc01f64"
+why = "inside the entry at 0xc00000001fc01bac; also reached from 0xc00000001fc02098, 0xc00000001fc021c4, 0xc00000001fc022b8, 0xc00000001fc023ac, 0xc00000001fc024a0, 0xc00000001fc02594, 0xc00000001fc05594"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc01fec"
+why = "entered by fall-through from 0xc00000001fc01f64 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc020d0"
+why = "entered by fall-through from 0xc00000001fc02098 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc02694"
+why = "entered by fall-through from 0xc00000001fc02594 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc04854"
+why = "reached only from 0xc00000001fc014cc"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc048d8"
+why = "inside the entry at 0xc00000001fc04854; also reached from 0xc00000001fc014d4"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc05404"
+why = "entered by fall-through from 0xc00000001fc053f4 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc056f0"
+why = "entered by fall-through from 0xc00000001fc05608 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc05764"
+why = "entered by fall-through from 0xc00000001fc056f0 and also called or addressed"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc18e08"
+why = "inside the entry at 0xc00000001fc18d5c; also reached from 0xc00000001fc18f2c"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc18f2c"
+why = "inside the entry at 0xc00000001fc18d5c; also reached from 0xc00000001fc18f6c"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc194cc"
+why = "inside the entry at 0xc00000001fc18f6c; also reached from 0xc00000001fc1a48c"
+
+[[tail]]
+segment = "ip35prom"
+address = "0xc00000001fc1a48c"
+why = "inside the entry at 0xc00000001fc18f6c; also reached from 0xc00000001fc1a540, 0xc00000001fc1a570"
