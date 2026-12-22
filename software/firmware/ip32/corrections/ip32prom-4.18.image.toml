@@ -1,0 +1,95 @@
+sha256 = "11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c"
+
+[[trim]]
+segment = "firmware"
+address = "0x81004ed8"
+to = "0x81004edc"
+why = "nothing reaches it and its first 1 word(s) are stack given back or text, not code"
+
+[[trim]]
+segment = "firmware"
+address = "0x81004f10"
+to = "0x81004f14"
+why = "nothing reaches it and its first 1 word(s) are stack given back or text, not code"
+
+[[trim]]
+segment = "post1"
+address = "0xbfc05350"
+to = "0xbfc053a0"
+why = "nothing reaches it and its first 20 word(s) are stack given back or text, not code"
+
+[[trim]]
+segment = "post1"
+address = "0xbfc06d6c"
+to = "0xbfc06f48"
+why = "nothing reaches it and its first 119 word(s) are stack given back or text, not code"
+
+[[remove]]
+segment = "firmware"
+address = "0x81000280"
+why = "nothing reaches it and it restores $16, $17, $18, $19, $20, $21, $22, $23, $30, $31 without saving them"
+
+[[remove]]
+segment = "firmware"
+address = "0x81002aa0"
+why = "nothing reaches it and it restores $31 without saving them"
+
+[[remove]]
+segment = "firmware"
+address = "0x81002ae0"
+why = "nothing reaches it and it restores $31 without saving them"
+
+[[remove]]
+segment = "firmware"
+address = "0x81003100"
+why = "nothing reaches it and it restores $16, $17, $18, $19, $20, $21, $22, $23, $30, $31 without saving them"
+
+[[remove]]
+segment = "firmware"
+address = "0x81022fc0"
+why = "nothing reaches it and it restores $16, $17, $18, $19, $20, $21, $22, $23, $30, $31 without saving them"
+
+[[remove]]
+segment = "firmware"
+address = "0x8103a660"
+why = "nothing reaches it and it restores $31 without saving them"
+
+[[remove]]
+segment = "post1"
+address = "0xbfc06b70"
+why = "it holds only text"
+
+[[remove]]
+segment = "post1"
+address = "0xbfc06b8c"
+why = "nothing reaches it and no path through it returns, jumps or stops"
+
+[[remove]]
+segment = "post1"
+address = "0xbfc06be0"
+why = "nothing reaches it and no path through it returns, jumps or stops"
+
+[[remove]]
+segment = "post1"
+address = "0xbfc06c34"
+why = "nothing reaches it and no path through it returns, jumps or stops"
+
+[[remove]]
+segment = "post1"
+address = "0xbfc06d18"
+why = "nothing reaches it and no path through it returns, jumps or stops"
+
+[[remove]]
+segment = "sloader"
+address = "0xbfc00b60"
+why = "nothing reaches it and it restores $31 without saving them"
+
+[[split]]
+segment = "post1"
+address = "0xbfc05318"
+why = "inside the entry at 0xbfc0518c; also reached from 0xbfc05348"
+
+[[tail]]
+segment = "post1"
+address = "0xbfc05318"
+why = "inside the entry at 0xbfc0518c; also reached from 0xbfc05348"
