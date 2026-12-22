@@ -48,15 +48,23 @@ Sources:
 
 ## Address map
 
-| Block | Physical base | Grade |
-|---|---:|---|
-| MACE register window | `0x1f000000` | established ([mace] 181, primary address map) |
-| PCI host bridge control | `0x1f080000`, 512 KiB (`0x1f080000` to `0x1f0fffff`), six registers | established ([mace] 161, 181) |
-| Peripheral controller | `0x1f300000` | established ([mace] 181) |
-| External ISA I/O | `0x1f380000` | established ([mace] 181) |
-| Serial port 1 (COM 1) | `0x1f390000` | established ([mace] 133, ISA base plus `0x10000`) |
-| Serial port 2 (COM 2) | `0x1f398000` | established ([mace] 133, ISA base plus `0x18000`) |
-| Calendar clock | `0x1f3a0000` | established ([mace] 133, ISA base plus `0x20000`) |
+| Block | Physical base | Extent | Grade |
+|---|---:|---:|---|
+| MACE register window | `0x1f000000` | 4 MiB, eight 512 KiB blocks | established ([mace] 181, primary address map) |
+| PCI host bridge control | `0x1f080000` | 512 KiB (`0x1f080000` to `0x1f0fffff`), six registers | established ([mace] 161, 181) |
+| Peripheral controller | `0x1f300000` | 512 KiB | established ([mace] 181) |
+| Audio interface | `0x1f300000` | 64 KiB | established ([mace] 181, table 92) |
+| ISA DMA and control | `0x1f310000` | 64 KiB | established ([mace] 181, table 92) |
+| Keyboard and mouse | `0x1f320000` | 64 KiB, two banks of `0x20` bytes: keyboard at `+0x00`, mouse at `+0x20`, chosen by address bit 5 | established ([mace] 181, tables 92 and 93) |
+| I2C interface | `0x1f330000` | 64 KiB | established ([mace] 181, table 92) |
+| Count and compare timers | `0x1f340000` | 64 KiB | established ([mace] 181, table 92) |
+| External ISA I/O | `0x1f380000` | 512 KiB | established ([mace] 181) |
+| Serial port 1 (COM 1) | `0x1f390000` | 32 KiB | established ([mace] 133, table 68: ISA base plus `0x10000`, COM 2 at `+0x8000`) |
+| Serial port 2 (COM 2) | `0x1f398000` | 32 KiB | established ([mace] 133, table 68: ISA base plus `0x18000`, to the clock at `0x20000`) |
+| Calendar clock | `0x1f3a0000` | 64 KiB | established ([mace] 133, table 68: ISA base plus `0x20000`, to future expansion at `0x30000`) |
+
+Extents are the spacing of the specification's address tables. The chip repeats a register that exists to fill the whole
+block it decodes (printed page 181), so a block's extent is not the span its registers use.
 
 The MACE primary address map (printed page 181) gives the window base
 `0x1f000000`. [devices/mace_video_out/mace-video.md](../../devices/mace_video_out/mace-video.md) grades that base as

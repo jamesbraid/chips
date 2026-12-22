@@ -562,19 +562,21 @@ from = ["platforms/ip32/mace-base.md#cpu-apertures-onto-pci-memory", "devices/ma
 platform = "ip32"
 name = "aic7880 device 1 BAR1, CPU alias"
 base = 0x1a001000
+length = 0x1000
 unit = "aic7880"
 kind = "registers"
 grade = "inferred"
-from = ["platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space", "devices/aic7880/README.md#board-wiring"]
+from = ["platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space", "devices/aic7880/README.md#board-wiring", "devices/aic7880/README.md#register-window"]
 
 [[region]]
 platform = "ip32"
 name = "aic7880 device 2 BAR1, CPU alias"
 base = 0x1a002000
+length = 0x1000
 unit = "aic7880"
 kind = "registers"
 grade = "inferred"
-from = ["platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space", "devices/aic7880/README.md#board-wiring"]
+from = ["platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space", "devices/aic7880/README.md#board-wiring", "devices/aic7880/README.md#register-window"]
 
 [[region]]
 platform = "ip32"
@@ -642,10 +644,11 @@ from = ["devices/mace/README.md#mace"]
 platform = "ip32"
 name = "audio interface registers"
 base = 0x1f300000
+length = 0x10000
 unit = "mace_audio"
 kind = "registers"
 grade = "established"
-from = ["devices/mace_audio/registers.toml"]
+from = ["devices/mace_audio/registers.toml", "platforms/ip32/mace-base.md#address-map"]
 
 [[region]]
 platform = "ip32"
@@ -673,37 +676,41 @@ from = ["devices/mace_isa/README.md#register-layout", "devices/mace_serial_dma/r
 platform = "ip32"
 name = "PS/2 keyboard port bank"
 base = 0x1f320000
+length = 0x20
 unit = "mace_ps2"
 kind = "registers"
 grade = "established"
-from = ["devices/mace_ps2/registers.toml"]
+from = ["devices/mace_ps2/registers.toml", "platforms/ip32/mace-base.md#address-map"]
 
 [[region]]
 platform = "ip32"
 name = "PS/2 mouse port bank"
 base = 0x1f320020
+length = 0x20
 unit = "mace_ps2"
 kind = "registers"
 grade = "established"
-from = ["devices/mace_ps2/registers.toml"]
+from = ["devices/mace_ps2/registers.toml", "platforms/ip32/mace-base.md#address-map"]
 
 [[region]]
 platform = "ip32"
 name = "I2C block"
 base = 0x1f330000
+length = 0x10000
 unit = "mace_i2c"
 kind = "registers"
 grade = "established"
-from = ["devices/mace_i2c/registers.toml"]
+from = ["devices/mace_i2c/registers.toml", "platforms/ip32/mace-base.md#address-map"]
 
 [[region]]
 platform = "ip32"
 name = "timer block"
 base = 0x1f340000
+length = 0x10000
 unit = "mace_timer"
 kind = "registers"
 grade = "established"
-from = ["devices/mace_timer/registers.toml"]
+from = ["devices/mace_timer/registers.toml", "platforms/ip32/mace-base.md#address-map"]
 
 [[region]]
 platform = "ip32"
@@ -719,6 +726,7 @@ from = ["devices/mace/README.md#mace", "devices/mace_isa_ext/registers.toml"]
 platform = "ip32"
 name = "serial port 1 (COM 1)"
 base = 0x1f390000
+length = 0x8000
 unit = "mace_uart"
 kind = "registers"
 grade = "established"
@@ -728,6 +736,7 @@ from = ["platforms/ip32/mace-base.md#address-map", "devices/mace_uart/registers.
 platform = "ip32"
 name = "serial port 2 (COM 2)"
 base = 0x1f398000
+length = 0x8000
 unit = "mace_uart"
 kind = "registers"
 grade = "established"
@@ -737,10 +746,11 @@ from = ["platforms/ip32/mace-base.md#address-map", "devices/mace_uart/registers.
 platform = "ip32"
 name = "calendar clock window"
 base = 0x1f3a0000
+length = 0x10000
 unit = "none"
 kind = "registers"
 grade = "established"
-from = ["platforms/ip32/mace-base.md#rtc-frontend"]
+from = ["platforms/ip32/mace-base.md#rtc-frontend", "platforms/ip32/mace-base.md#address-map"]
 
 [[region]]
 platform = "ip32"
