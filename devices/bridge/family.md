@@ -465,7 +465,9 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   Device registers as above; read response buffers 0; error-interrupt view and multiple interrupt 0. Fields printed X are undefined after
   reset (OCR 6266 to 6267). Crossbar half: widget 0 control `0x80`; packet timeout `0xfffff`; interrupt destination upper `0x0008_0000`;
   arbitration reload 2; performance counter select = link 8; NIC data-valid 1; every reset fence all ones; lock 0; link control credit 2. The
-  widget-ID field reads `0xf` in both halves at reset and is reassigned later (OCR 6912). The earlier "complete crossbar-half table" in the
+  widget-ID field (bits 3:0 of the Bridge control register) resets to `0xf` (Table 42, printed pp. 134 and 135: one table for the PCI Bridge, with no
+  separate row for the second head; established). The crossbar half has no widget-ID field: its widget 0 control register holds only error-reporting
+  bits (Table 25, p. 76), and a widget learns its port from the source field of widget 0's status register (p. 27). The earlier "complete crossbar-half table" in the
   datasheet was blank in the copy read, so this list is what was legible. Against the Crossbow rev 12 values there is no difference in either respect: the rev 12 interrupt destination upper register also resets to target 8, so the whole register is `0x0008_0000` (spec p. 87, default 0x8 in bits 19:16), and its performance-counter link select is the same three bits at 22:20, defaulting to link 8 (spec pp. 91 and 92; a write changes only bits 22:20). Firmware-sourced, established: the stock IP35 PROM 6.210 `bridge_sanity` on each XBridge head expects
   Device(n) window bases 0, 2, 4, 5, 6, 7, 8, 9 (`0x1800_1000`, `0x1800_1002` and `0x1800_1004` to `0x1800_1009`); that devices 1 to 7 map to
   those seven values in order is inferred. Unknown: whether the bridge half compares an incoming destination with its widget-ID field (the
@@ -499,7 +501,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   register-transfer source.
   The link-reset pattern is stated two ways: the link reset register's page says it makes the LLP assert the remote link reset signal
   (p. 70), the reset chapter that it asserts SendWarmReset (p. 122). The same conflict stands for the Crossbow. A present link's
-  initialisation time after reset is not stated (unknown). At reset the widget-ID field reads `0xf` in both halves (OCR 6912) and the PCI
+  initialisation time after reset is not stated (unknown). At reset the Bridge control table gives the widget-ID field as `0xf` and the PCI
   reset pins read deasserted (`0xf`). In XBridge mode the crossbar delivers a packet to internal port `0xe` or `0xf` by its destination
   field; the specification gives a widget's own number only as the source ID in packets it originates, which is why widget 0's status
   register grew a source-port field.
@@ -579,7 +581,13 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   number on an Origin 300.
 - Super Bridge mode (isolated PCI expansion fixture): not a configuration of the Origin 300. The one clear fact is ownership of the
   one-wire pin: in that mode the bridge half attached to port F owns it, where in ordinary XBridge mode it is widget 0's register at
-  `0x70` (read from specification rev 0.5, not rechecked: inferred). Whether other revision-A clauses about the mode hold on revision-B silicon, and how resets propagate
+  `0x70` (established: specification rev 0.5, section 3.3, printed p. 45, re-read).
+  The same page says the two bridges "power up as 0xe and 0xf but can be changed". It does not say whether that is the reset value of each
+  head's widget-ID field or the port numbers the heads answer at, and Table 42 (pp. 134 and 135) gives one reset, `0xf`, for the PCI Bridge
+  without a per-head exception. Two readings stand: the field resets to `0xf` in both heads and `0xe`/`0xf` name the ports; or the head on port
+  `0xe` powers up with `0xe` in the field in this mode. Unknown which; a read of both heads' control registers after reset in Super Bridge
+  mode would settle it. In XBridge mode (the Origin 300 case) the crossbar routes by port number and the table's `0xf` is the only stated reset.
+  Whether other revision-A clauses about the mode hold on revision-B silicon, and how resets propagate
   across such a board's links, are unknown; a matching revision-B mode and head-register capture would settle them.
 - Origin 300 IO8 station address and identity: production `ef` takes its address from the IO8 board-information area obtained from the
   L1 controller, not from a one-wire part at the XBridge (see the IP35 IOC3 Ethernet address page); the Bridge-half NIC register `0xb0`

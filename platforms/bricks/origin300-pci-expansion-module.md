@@ -82,6 +82,22 @@ offsets plus a stride of `0x200000`. For the BIC at NASID 1 the remote physical 
 the register offset) are `0x201800040`, `0x201800048`, `0x201a00040` and `0x201a00048`. The guide says only that PI0, PI1 and MD are unused; it does not say the
 registers are inaccessible, so what a remote access reads is unknown (a revision-matched register capture or a board specification would settle it).
 
+**Established (address spaces of the two forms).** The remote form above is a 40-bit physical address in I/O space. An R10000-family processor
+takes the space from bits 58:57 of an uncached xkphys address, 1 for I/O, so a guest reaches `(1 << 33) + 0x1800000 + register` at
+`0x9200_0000_0000_0000` plus that value, and the 40-bit physical address carries no space bits of its own (OpenBSD `mips64/include/cpu.h`
+lines 92 to 113 and `sgi/include/mnode.h` lines 46 to 49; linux-ip35 `mach-ip35/spaces.h` lines 17 to 22). The node number is bits 39:33
+(seven bits, 8 GB a node; linux-ip35 `sn/sn1/addrs.h` lines 64 to 69). The window is widget 1 of the node's small windows, 16 MB each: the low
+8 MB of widget 1 (`0x1000000` to `0x17fffff`) is the position-independent alias of the node's own registers, and `0x1800000` and up is the
+node-named form (Linux `REMOTE_HUB_ADDR` and OpenBSD `IP27_RHUB_ADDR` both add `0x800000` to widget 1's base; PI1 adds `0x200000`, OpenBSD `hub.h`
+line 114). The form is the same on the Origin 200 apart from the node field width. None of the SN0 and SN1 headers read has a bit-41 or
+`0x2 << 40` prefix, or a physical address above bit 39.
+
+**Inferred (the QEMU form).** `0x20001800000` is `(2 << 40) + 0x1800000`: the model's machine-bus encoding, which puts the space above bit 39
+as the attribute plus one (Hub special `1 << 40`, I/O `2 << 40`, memory special `3 << 40`; QEMU `hw/mips/sgi/sn1-node.c`), with the node field
+already subtracted. It is not a guest-visible address and not a local alias: a guest cannot form it, and with a zero node field it would name
+node 0's registers, not the BIC's. The BIC's own registers are `(2 << 40) + (NASID << 33) + 0x1800000 + offset` in that encoding, or
+`0x9200_0000_0000_0000 + (NASID << 33) + 0x1800000 + offset` from a processor.
+
 **Inferred.** The BIC's board-identification word. The PROM compares bits 15:12 of the board-identification word with `0xc000` among its classes, and the kernel
 treats class `0xc` as the PE-brick class (see [the IP35 board-word page](../../software/firmware/ip35/ip35-board-word-and-config-block.md)). So the BIC's class field is read as `0xc` (bits 15:12), with the low bits unknown. The software inventory of a
 module with the BIC lists an I/O-only peer record with zero memory and no CPU entries; its exact discovery fields, NASID assignment and record storage address are
@@ -119,7 +135,9 @@ and U1 and U2 run in Super Bridge mode.
 - **Super Bridge mode** (section 3.3, p. 45). The internal crossbar is disabled, and no access to it
   is provided. Both PCI bridges connect to external ports. The bridges power up as `0xe` and `0xf`,
   and the spec says they can be changed. The widget number field is control bits 3:0 (see
-  [bridge-family.md](../../devices/bridge/family.md#xbridge)). The port that powers up as `0xf` has access to the
+  [bridge-family.md](../../devices/bridge/family.md#xbridge)), and the register chapter (Table 42, pp. 134 and 135) prints a reset of `0xf` once for
+  the PCI Bridge. The spec does not say whether the `0xe` bridge's field resets to `0xe` in this mode or the `0xe`/`0xf` are only the port
+  numbers (unknown; the family page names the read that settles it). The port that powers up as `0xf` has access to the
   NIC register, and the other bridge's NIC register is unused. Each bridge's LLP config register
   configures its own link.
 
