@@ -1,6 +1,6 @@
 # Firmware: PROM pages by family
 
-One directory per PROM family: what each PROM does from reset to the boot loader, read from the shipped images. Which held images have IRIX source, and how they match it, is in [source-coverage.md](source-coverage.md).
+One directory per PROM family: what each PROM does from reset to the boot loader, read from the shipped images. Which held images have IRIX source, and how they match it, is in [source-coverage.md](source-coverage.md). Which other shipped binaries carry symbol tables that can label PROM routines is in [symbol-sources.md](symbol-sources.md).
 
 ## Families
 
