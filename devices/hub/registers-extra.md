@@ -1,7 +1,7 @@
 <!-- generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 32bbddee2ec630ff67c7c84732c7e0d6c1af657e14dae5796703d353f9a96292 -->
+<!-- input sha256 b2e0bb7a4c2a4a95003deb2d1f2b2ce8c133d434e884172945a71f64e6d68019 -->
 
 # Hub block transfer engine registers and control bits outside the census
 
@@ -27,7 +27,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `iio_igfx_1` | 0x400148 | rw | 64 |  |  | unknown | inferred |  |
 | `iio_scratch_reg0` | 0x400150 | rw | 64 |  |  | 0x0 (established) | established |  |
 | `iio_scratch_reg1` | 0x400158 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `iio_itte` | 0x400160 | rw | 64 | 7 |  | 0x0 (established) | established |  |
+| `ii_itte2` | 0x400168 | rw | 64 | 5 |  | 0x0 (established) | established |  |
 | `iio_imem` | 0x4001e8 | rw | 64 |  |  | unknown | established | census: 4 sites, 3 routines |
 | `iio_ieclr` | 0x4001f8 | rw | 64 |  |  | unknown | established | census: 2 sites, 1 routines (w); census: 5 sites, 4 routines (rw, indexed) |
 | `iio_iibuserr` | 0x400208 | r | 64 |  |  | unknown | inferred | public Linux SN0 Hub I/O header: IIO_IIBUSERR (offset and name; the header lists it as 0x1400208 in the local I/O window, which is this offset past the 0x1000000 window base) |
@@ -171,11 +171,11 @@ Scratch register 0. The header names its bit uses for software only and gives a 
 
 Scratch register 1, the twin of register 0. The IRIX register table confirms the access. Only the bits in the header's IIO_SCRATCH_MASK, 0x0000000f00f11fff, exist; the rsvd mask is its complement. Established as the header's statement that not all bits are available; whether the missing bits read zero is not stated.
 
-### Register `iio_itte`
+### Register `ii_itte2`
 
-Big-window translation entry n, for n from 0 to 6. Entry 0 is at the register offset and each later entry is eight bytes further on. The IRIX register table confirms the access.
+Big-window translation entries 2 to 6 (header entries 1 to 5), eight bytes apart; entries 1 and 7 are ii_itte1 and ii_itte7 and have the same layout. The IRIX register table confirms the access.
 
-Array of 7 registers, stride 8.
+Array of 5 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

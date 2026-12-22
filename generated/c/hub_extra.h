@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 32bbddee2ec630ff67c7c84732c7e0d6c1af657e14dae5796703d353f9a96292 */
+/* input sha256 b2e0bb7a4c2a4a95003deb2d1f2b2ce8c133d434e884172945a71f64e6d68019 */
 /* Hub block transfer engine registers and control bits outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -248,23 +248,23 @@
 #define HUB_IIO_SCRATCH_REG1                         0x400158 /* established */
 
 /*
- * Big-window translation entry n, for n from 0 to 6. Entry 0 is at the register
- * offset and each later entry is eight bytes further on. The IRIX register
- * table confirms the access.
+ * Big-window translation entries 2 to 6 (header entries 1 to 5), eight bytes
+ * apart; entries 1 and 7 are ii_itte1 and ii_itte7 and have the same layout.
+ * The IRIX register table confirms the access.
  */
-/* iio_itte: rw64, reset 0x0 */
-#define HUB_IIO_ITTE                                 0x400160 /* established */
-#define HUB_IIO_ITTE_COUNT                           7
-#define HUB_IIO_ITTE_STRIDE                          8
-#define HUB_IIO_ITTE_IOSPACE_SHIFT                   12 /* established */
-#define HUB_IIO_ITTE_IOSPACE_MASK                    0x1ull
-#define HUB_IIO_ITTE_IOSPACE_INPLACE (HUB_IIO_ITTE_IOSPACE_MASK << HUB_IIO_ITTE_IOSPACE_SHIFT)
-#define HUB_IIO_ITTE_WIDGET_SHIFT                    8 /* established */
-#define HUB_IIO_ITTE_WIDGET_MASK                     0xfull
-#define HUB_IIO_ITTE_WIDGET_INPLACE (HUB_IIO_ITTE_WIDGET_MASK << HUB_IIO_ITTE_WIDGET_SHIFT)
-#define HUB_IIO_ITTE_SLICE_SHIFT                     0 /* established */
-#define HUB_IIO_ITTE_SLICE_MASK                      0x1full
-#define HUB_IIO_ITTE_SLICE_INPLACE (HUB_IIO_ITTE_SLICE_MASK << HUB_IIO_ITTE_SLICE_SHIFT)
+/* ii_itte2: rw64, reset 0x0 */
+#define HUB_II_ITTE2                                 0x400168 /* established */
+#define HUB_II_ITTE2_COUNT                           5
+#define HUB_II_ITTE2_STRIDE                          8
+#define HUB_II_ITTE2_IOSPACE_SHIFT                   12 /* established */
+#define HUB_II_ITTE2_IOSPACE_MASK                    0x1ull
+#define HUB_II_ITTE2_IOSPACE_INPLACE (HUB_II_ITTE2_IOSPACE_MASK << HUB_II_ITTE2_IOSPACE_SHIFT)
+#define HUB_II_ITTE2_WIDGET_SHIFT                    8 /* established */
+#define HUB_II_ITTE2_WIDGET_MASK                     0xfull
+#define HUB_II_ITTE2_WIDGET_INPLACE (HUB_II_ITTE2_WIDGET_MASK << HUB_II_ITTE2_WIDGET_SHIFT)
+#define HUB_II_ITTE2_SLICE_SHIFT                     0 /* established */
+#define HUB_II_ITTE2_SLICE_MASK                      0x1full
+#define HUB_II_ITTE2_SLICE_INPLACE (HUB_II_ITTE2_SLICE_MASK << HUB_II_ITTE2_SLICE_SHIFT)
 
 /* iio_imem: rw64, reset unknown; census: 4 sites, 3 routines */
 #define HUB_IIO_IMEM                                 0x4001e8 /* established */

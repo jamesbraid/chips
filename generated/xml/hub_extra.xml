@@ -2,7 +2,7 @@
 <!-- generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 32bbddee2ec630ff67c7c84732c7e0d6c1af657e14dae5796703d353f9a96292 -->
+<!-- input sha256 b2e0bb7a4c2a4a95003deb2d1f2b2ce8c133d434e884172945a71f64e6d68019 -->
 <genxml unit="hub_extra" prefix="HUB" title="Hub block transfer engine registers and control bits outside the census">
   <enum name="iio_lnk_stat">
     <value name="working" value="2" grade="established"/>
@@ -89,8 +89,8 @@
   <struct name="IIO_SCRATCH_REG1" size="8" grade="established" register="yes" offset="0x400158" access="rw" reset="0x0">
     <doc>Scratch register 1, the twin of register 0. The IRIX register table confirms the access. Only the bits in the header's IIO_SCRATCH_MASK, 0x0000000f00f11fff, exist; the rsvd mask is its complement. Established as the header's statement that not all bits are available; whether the missing bits read zero is not stated.</doc>
   </struct>
-  <struct name="IIO_ITTE" size="8" grade="established" register="yes" offset="0x400160" access="rw" count="7" stride="8" reset="0x0">
-    <doc>Big-window translation entry n, for n from 0 to 6. Entry 0 is at the register offset and each later entry is eight bytes further on. The IRIX register table confirms the access.</doc>
+  <struct name="II_ITTE2" size="8" grade="established" register="yes" offset="0x400168" access="rw" count="5" stride="8" reset="0x0">
+    <doc>Big-window translation entries 2 to 6 (header entries 1 to 5), eight bytes apart; entries 1 and 7 are ii_itte1 and ii_itte7 and have the same layout. The IRIX register table confirms the access.</doc>
     <field name="iospace" start="12" size="1" type="uint" grade="established"/>
     <field name="widget" start="8" size="4" type="uint" grade="established"/>
     <field name="slice" start="0" size="5" type="uint" grade="established"/>

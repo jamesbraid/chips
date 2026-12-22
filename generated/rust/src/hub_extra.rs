@@ -1,7 +1,7 @@
 // @generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 32bbddee2ec630ff67c7c84732c7e0d6c1af657e14dae5796703d353f9a96292
+// input sha256 b2e0bb7a4c2a4a95003deb2d1f2b2ce8c133d434e884172945a71f64e6d68019
 // Hub block transfer engine registers and control bits outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -514,11 +514,11 @@ pub mod iio_scratch_reg1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x400158;
 }
-/// Big-window translation entry n, for n from 0 to 6. Entry 0 is at the register offset and each later entry is eight bytes further on. The IRIX register (established)
-pub mod iio_itte {
+/// Big-window translation entries 2 to 6 (header entries 1 to 5), eight bytes apart; entries 1 and 7 are ii_itte1 and ii_itte7 and have the same layout.  (established)
+pub mod ii_itte2 {
     pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x400160;
-    pub const COUNT: u32 = 7;
+    pub const OFFSET: u64 = 0x400168;
+    pub const COUNT: u32 = 5;
     pub const STRIDE: u64 = 8;
     pub mod iospace { // bits 12:12, established
         pub const SHIFT: u32 = 12;

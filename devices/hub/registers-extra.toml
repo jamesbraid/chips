@@ -95,22 +95,21 @@ reset_grade = "established"
 reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILAPO (field reset values are the system reset initial values; the one field is write-special and its table value is the override key, so this is not a value a read returns)"
 doc = "Protection override register, named and placed by the public header. The header gives no behaviour, so none is imported. The IRIX register table confirms the access and lists the key (IIO_PROTECT_OVRRD_KEY) as the single field's value."
 
-# Big-window translation entries. The header numbers them 0 to 6 and says the hardware manuals
-# number them 1 to 7. Eight bytes apart. The census has an inferred name at the first offset and a
-# write-only entry at the seventh; both are left as the census states them.
-[registers.iio_itte]
-offset = 0x400160
-count = 7
+# Big-window translation entries 2 to 6 of the table's seven. The header numbers them 0 to 6 and says the hardware manuals
+# number them 1 to 7. The census names the first (ii_itte1) and the last (ii_itte7), so this array stops short of both.
+[registers.ii_itte2]
+offset = 0x400168
+count = 5
 access = "rw"
 width = 64
 grade = "established"
 reset = 0x0
 reset_grade = "established"
-reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, registers II_ITTE1 to II_ITTE7 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a40"
+reset_from = "IRIX 6.5.7 source, the Hub hardware-register description table, registers II_ITTE2 to II_ITTE6 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a40"
 from = "IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE2; public Linux SN0 Hub I/O header (pinned linux tree): IIO_NUM_ITTES, IIO_ITTE_BASE, IIO_ITTE"
-doc = "Big-window translation entry n, for n from 0 to 6. Entry 0 is at the register offset and each later entry is eight bytes further on. The IRIX register table confirms the access."
+doc = "Big-window translation entries 2 to 6 (header entries 1 to 5), eight bytes apart; entries 1 and 7 are ii_itte1 and ii_itte7 and have the same layout. The IRIX register table confirms the access."
 
-[registers.iio_itte.fields]
+[registers.ii_itte2.fields]
 slice = { bits = [4, 0], grade = "established", doc = "Slice field, bits 4:0 (IIO_ITTE_OFFSET_MASK in the public header)." }
 widget = { bits = [11, 8], grade = "established", doc = "Target widget number, bits 11:8 (IIO_ITTE_WIDGET_MASK, shift 8)." }
 iospace = { bits = [12, 12], grade = "established", doc = "I/O space bit, bit 12 (IIO_ITTE_IOSP). Set selects the widget's I/O space, clear its memory space." }
