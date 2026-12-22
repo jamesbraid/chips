@@ -28,51 +28,18 @@ What comes out the other end is headers you can build against, in C, Rust, Pytho
 | Altix 3000 (2003), then Altix 330, 350, 450, 3700 Bx2, 4700 and Prism | SN2 | SHub (called Super-Bedrock in the Altix manual), TIO, PIC, IOC4, router |
 | Altix UV (announced 2009) | UV | UV hub (generations UV1 to UV5) |
 
-Years are from Wikipedia ([O2](https://en.wikipedia.org/wiki/SGI_O2), [Octane](https://en.wikipedia.org/wiki/SGI_Octane),
-[Origin 2000](https://en.wikipedia.org/wiki/SGI_Origin_2000), [Origin 200](https://en.wikipedia.org/wiki/SGI_Origin_200),
-[Origin 3000](https://en.wikipedia.org/wiki/SGI_Origin_3000_and_Onyx_3000), [Fuel](https://en.wikipedia.org/wiki/SGI_Fuel),
-[Tezro](https://en.wikipedia.org/wiki/SGI_Tezro), [Altix](https://en.wikipedia.org/wiki/SGI_Altix),
-[Visual Workstation](https://en.wikipedia.org/wiki/SGI_Visual_Workstation), [Indigo](https://en.wikipedia.org/wiki/SGI_Indigo),
-[Indigo2](https://en.wikipedia.org/wiki/SGI_Indigo2), [Challenge](https://en.wikipedia.org/wiki/SGI_Challenge),
-[Onyx](https://en.wikipedia.org/wiki/SGI_Onyx), [Indy](https://en.wikipedia.org/wiki/SGI_Indy)). The board names (IP numbers) and codenames are in [references/sgi-codenames.md](references/sgi-codenames.md).
-
-## The main chips
-
-| Chip | What it is | Where |
-|---|---|---|
-| CRIME | O2 memory controller, CPU interface, interrupt controller, timer and 3D rendering engine | O2 |
-| MACE | O2 I/O ASIC: PCI, ISA, PS/2, 10/100 Ethernet, audio, video in and out, serial ports | O2 |
-| GBE | O2 graphics display back end (revision 2 is called Arsenic) | O2, Visual Workstation |
-| VICE | O2 video imaging and compression engine | O2 |
-| HEART | Octane memory controller, interrupt controller, timer and XIO port | Octane, Octane2 |
-| Hub | Origin 200, Origin 2000 and Onyx2 node controller: processor interface, memory and directory, I/O interface, NUMAlink (CrayLink) interface | Origin 200, 2000, Onyx2 |
-| Bedrock | Origin 3000 node controller, the Hub's successor, with two processor interfaces and an internal crossbar | Origin 3000, 300, 350, Fuel, Tezro |
-| SHub | Altix node controller (SHub 1 and SHub 2) | Altix, Prism |
-| Crossbow (Xbow) | XIO crossbar, widget 0 of the Crosstalk fabric; PXBOW is the PCI-X variant | Octane, Origin 2000 |
-| Bridge, XBridge, PIC, TIO | XIO-to-PCI bridges: Bridge (PCI), XBridge (PCI), PIC (PCI-X), TIO and its bridges (Altix I/O) | Octane to Altix |
-| IOC3, IOC4 | base I/O controllers: serial, Ethernet, keyboard and mouse, parallel, one-wire, GPIO | Octane, Origin, Fuel, Altix |
-| Router | CrayLink and NUMAlink routers | Origin, Onyx2, Origin 3000, Altix |
-| L1, L2, L3 | system controllers (brick, rack and console host) | Origin 3000, Altix |
-| MC, HPC1, HPC3, INT2 | memory controller, peripheral controllers and interrupt controller | Indigo, Indy, Indigo2 |
-| HAL1, HAL2 | audio of the Indigo and of the Indy and Indigo2 | Indigo, Indy, Indigo2 |
-| Cobalt, Lithium | Visual Workstation system ASIC and I/O ASIC | Visual Workstation |
-| UV hub | Altix UV node controller | Altix UV |
-
-Names come from the machines themselves (`hinv` and PROM banners), SGI manuals, the Linux, NetBSD and OpenBSD SGI ports,
-and the Wikipedia pages above; [references/sgi-codenames-sources.md](references/sgi-codenames-sources.md) lists where each
-name came from. Besides these, [devices/](devices/README.md) has pages for the CPUs (R5000, RM5271, RM7000A, and the
-R10000 family through R16000), the SCSI, Ethernet, USB, FireWire and audio controllers, clocks, NVRAM and flash parts, and the
-XIO option boards (MENET, MSCSI, DIVO, DMediaPro).
+The IP numbers and SGI's code names for everything are in [references/sgi-codenames.md](references/sgi-codenames.md).
+Besides the system chips, [devices/](devices/README.md) has the CPUs (R5000, RM5271, RM7000A and the R10000 family
+through R16000), the SCSI, Ethernet, USB, FireWire and audio controllers, clocks, NVRAM and flash, and the XIO option
+boards.
 
 ## Layout
 
-Every chip has a page under [devices/](devices/README.md). Machines and bricks are under
-[platforms/](platforms/README.md); the Altix and Prism machines are in [platforms/sn2/](platforms/sn2/README.md), where
-the SHub has a partial register map in [devices/shub/](devices/shub/README.md) (machine pages and cross-checks of the I/O
-chips against SGI's Linux code for the rest). Everest (Challenge and Onyx) has machine pages only so far: the CPU PROM and
-byte order, the address map, the IO4 and the IO4 PROM monitor, under [platforms/everest/](platforms/README.md#everest).
-Wire formats are under [formats/](formats/README.md), and the firmware and kernel code is under [software/](software/README.md).
-Every SGI name, by kind, and the IP number of each CPU board: [references/sgi-codenames.md](references/sgi-codenames.md).
+Every chip has a page under [devices/](devices/README.md), and machines and I/O bricks are under
+[platforms/](platforms/README.md). The Altix and Prism are in [platforms/sn2/](platforms/sn2/README.md), with a
+partial SHub map in [devices/shub/](devices/shub/README.md). Challenge and Onyx have machine pages only so far, under
+[platforms/everest/](platforms/README.md#everest). Wire formats are under [formats/](formats/README.md), and the
+firmware and kernel code under [software/](software/README.md).
 
 ## How they fit together
 
