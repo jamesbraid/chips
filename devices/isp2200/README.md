@@ -661,8 +661,8 @@ writes `0x4000`, mask parity, between RISC reset and release; NetBSD calls `0x40
 
 **Soft reset as IRIX expects it (established; register trace of a model run).** IRIX 6.5.30 writes `0x0004` to offsets `0x40`, `0x60` and `0x20`
 (NetBSD's DMA-engine control registers), writes CSR bit 0, then reads HCCR up to 50 times waiting for bit 6 to clear, with no HCCR write first. If bit 6
-stays set it retries the sequence once and abandons the adapter before its first mailbox command; if it reads 0 it goes on to HCCR reset and release,
-firmware download and attach. This shows what the driver expects, not what the part does. Two public hints point the same way (inferred): NetBSD names bit 6
+stays set it retries the sequence once and abandons the adapter before its first mailbox command; if it reads 0 it reads mailbox 0 (`0x10`) and then goes on to HCCR reset and release,
+firmware download and attach (the mailbox 0 read is **inferred**: the QEMU manual page `qlogic-isp2200` reports it from its reading of the IRIX 6.5.30 driver, which was not repeated here; what the read is for is unknown). This shows what the driver expects, not what the part does. Two public hints point the same way (inferred): NetBSD names bit 6
 "reset in progress" (`ispreg.h:781`) and Linux comments "Wait for RISC to recover from reset" (`qla_init.c:3210`). IRIX attaches real QL2200A boards, so a part
 whose bit 6 held until a release would not attach (the attaching releases using the same poll is itself inferred). What the RISC and mailboxes show once the bit
 clears is unknown, because every consumer resets and releases next. OpenBSD reads mailboxes 1 to 3 at attach before any reset and issues only a RISC release if

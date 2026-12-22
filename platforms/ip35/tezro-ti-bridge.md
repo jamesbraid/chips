@@ -168,6 +168,18 @@ Page numbers are the PCI2050 data manual's printed pages (SCPS053B, 2003 edition
   memory, I/O or configuration), so a 64-bit prefetchable window is not supported on the evidence held (inferred); whether
   the bridge forwards above 4 GiB is unknown. The IRIX bridge driver reads `0x24` back to test 64-bit support, so bits
   reading 0 steer it to the 32-bit path. Would settle it: a read of the real bridge's registers or a TI errata sheet.
+- **Forwarding is gated by the command register. Established (TI DS Table 4-2, p. 4-3).** Memory accesses on the primary bus reach the secondary bus only while
+  memory space enable (bit 1) is set, and I/O accesses only while I/O space enable (bit 0) is set; both reset to 0. With bus master enable (bit 2) clear the
+  bridge does not respond to any memory or I/O transaction on the secondary interface, since it cannot forward it to the primary bus. A cleared command register
+  (`0000h` is the reset value) therefore forwards nothing in either direction.
+- **Capability list on the original PCI2050. Established (TI DS pp. 4-4 and 4-14, printed).** The status register resets to `0290h`, so bit 4 (capabilities list) is
+  set, and the capability pointer at `0x34` is read-only and returns `DCh`, where the power-management register block sits. The earlier
+  bullet's "no interrupt terminal" is separate: interrupt pin (`0x3d`) returns 0 (TI DS p. 4-15).
+- **Extension registers from `0x40`. Established (TI DS chapter 5, pp. 5-1 to 5-6).** Configuration `0x40` to `0xff` holds the part's own registers: chip control
+  (`0x40`, reset `00h`), extended diagnostic (`0x41`, write-only; bit 0 sets bridge-control bit 6 and resets the part), arbiter control (`0x42`, reset `0200h`),
+  P_SERR event disable (`0x64`, reset `00h`) and the GPIO output data, output enable and input data registers (`0x65`, `0x66`, `0x67`).
+- **Arbiter control reset value. Established (TI DS Table 5-3, p. 5-3).** `0200h`: only bit 9, the bridge's own tier select, is set, which puts the bridge in the
+  high-priority tier of the two-tier rotational arbiter; all nine secondary request tier bits (bits 8 to 0) default to the low tier.
 - **Function probing in the IRIX bridge driver. Established as driver code.** For each responding device the driver
   reads the header-type byte at offset `0x0e`. Bit 7 set means probe functions 0 to 7 (each read of the vendor ID at
   `function << 8`); bit 7 clear means function 0 only. Header types other than 0 and 1 print an error and are skipped.

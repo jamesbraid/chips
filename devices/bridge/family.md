@@ -503,6 +503,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   reset pins read deasserted (`0xf`). In XBridge mode the crossbar delivers a packet to internal port `0xe` or `0xf` by its destination
   field; the specification gives a widget's own number only as the source ID in packets it originates, which is why widget 0's status
   register grew a source-port field.
+- Device window base bits (XBridge specification rev 0.5, Table 83, printed p. 178; page image read). A device window is memory space when its Device register bit 12 (`DEV_IO_MEM`) is set and I/O space when it is clear. In memory space `DEV_OFF` bits 9:0 supply PCI address bits 29:20 for devices 2 to 7, and bits 9:1 supply bits 29:21 for devices 0 and 1 (2 MB windows, base bit 0 ignored); the top two bits of `DEV_OFF` (11:10, PCI A31:30) are ignored and driven to 0. In I/O space bits 11:0 supply PCI bits 31:20 for devices 2 to 7 and bits 11:1 supply 31:21 for devices 0 and 1. Established (specification page). The table therefore also drops base bit 0 for devices 0 and 1 in I/O space.
 - Translation RAM, revision A: `0x1_0000` to `0x1_0fff` (4 KB), 512 eight-byte entries (OCR 9067), mapping 8 MB with 16 KB pages (pp. 25, 44,
   181, 187). The read view is the Bridge's carried-over one: upper word at `0x1_0004`, lower at `0x1_1004` (Table 134, p. 252). Revisions
   number from 1 = A (Table 38); the SN1 header names 1 `XBRIDGE_REV_A` and 2 `XBRIDGE_REV_B` (v2.5.40 lines 929 to 930). A public header

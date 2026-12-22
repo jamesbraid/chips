@@ -89,6 +89,14 @@ OpenBSD mode-page database lists the byte as IC, ABPF, CAP, DISC, SIZE, WCE, MF,
 command standard that defines the page is not held here, so no standard clause is cited. The control page `0x0a` and the
 all-pages request `0x3f` are the ones IRIX senses at open (see Short answer). Whether each drive model's page layout matches is unknown; an `fx` parameter listing from one would settle it.
 
+## Standard INQUIRY data layout
+
+A standard INQUIRY answer (EVPD clear, page code 0) has these fields: byte 0 holds the peripheral qualifier in bits 7:5 and the peripheral device type in bits 4:0; bytes 8 to 15
+the T10 vendor identification; bytes 16 to 31 the product identification; bytes 32 to 35 the product revision level; bytes 36 to 55 are vendor specific. The vendor, product and revision
+fields are left-aligned ASCII padded with spaces. **Established** (SCSI Primary Commands - 3, T10/08-309r1, standard INQUIRY data format table, p. 158 of the ISO-edited final draft; the
+page number is as the draft prints it and was not checked against the published standard). What bytes 36 to 55 held on the OEM drives SGI sold is **unknown**; a capture of one drive's standard INQUIRY data would settle it.
+The SGI-branded drives report vendor `SGI` and the OEM's own product text ([how the drive shows up](#how-the-drive-shows-up)).
+
 ## Reset values
 
 Unknown: the power-on value of WCE on each OEM drive model. The shipped default is inferred off (see Short answer),

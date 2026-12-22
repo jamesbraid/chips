@@ -49,6 +49,8 @@ chip, E and F, and four external widgets, `0x8`, `0x9`, `0xc` and `0xd`. U1 and 
 PCI heads, E and F, and each connects to two of U0's external widgets. The basis is the guide's
 wiring and a public owner inventory that lists six PCI widgets.
 
+**Established** for the one machine it shows (public owner inventory, Nekonomicon thread 11542): the module's six bus paths are XBridge widgets 8, 9, 12, 13, 14 and 15, under a BIC with part number `030-1740-001` revision F and a motherboard `030-1724-001` revision E, with 0 MB and no processors in the module. The inventory gives no ASIC revision for the BIC or the XBridges (board revisions F and E are not silicon revisions), so those are **unknown**.
+
 The widget-to-bus map below is **inferred** for this product. The Linux table is established, which this page rates as inference. The guide wiring and the owner inventory then
 place each widget on a head.
 

@@ -56,7 +56,7 @@
 | [hub/](hub/README.md) | Hub | Mode: no-spec (see references/documents/specs.md: no Hub specification is held). |
 | [hub_md/](hub_md/README.md) | Hub memory and directory | The Hub's memory and directory unit is its memory controller and the keeper of the coherence directory. |
 | [hub_ni/](hub_ni/README.md) | Hub network interface | The Hub network interface is the port onto CrayLink, the fabric that joins nodes. |
-| [hub_pi/](hub_pi/README.md) | Hub processor interface | The processor interface (PI) is the Hub block that faces the node's two processors. |
+| [hub_pi/](hub_pi/README.md) | Hub processor interface | The processor interface (PI) is the Hub block that faces the node's two processors: one PI serves both (established... |
 | [hub_windows/](hub_windows/README.md) | Hub register arrays (window views) | Not a chip: this unit lists runs of consecutive Hub registers as one array each, so that the end of a run is data. |
 | [i8255x/](i8255x/README.md) | Intel 8255x Ethernet controllers (82557, 82558, 82559, 82551; "eepro100", "e100", PRO/100) | The 8255x family is Intel's PCI 10/100 Ethernet controller line. |
 | [ice1724/](ice1724/README.md) | VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller | Also known as: Envy24HT, VT1724, the DM8's audio controller, the "Iris Audio Processor: version MAD" in hinv, the... |
@@ -113,6 +113,7 @@
 | [r14000/](r14000/README.md) | R14000 | This page covers the MIPS R14000 processor as the public sources describe it: the identity word, the Config... |
 | [r14000_perf_counters/](r14000_perf_counters/README.md) | R14000 performance counters | This page covers the CP0 register 25 performance counters that the MIPS R12000, R14000 and R16000 expose: the four... |
 | [r16000/](r16000/README.md) | R16000 processor | This page covers the MIPS R16000 as the public sources describe it: the identity word, how printed revisions relate... |
+| [r3000/](r3000/README.md) | R3000A processor and R3010 floating point unit (the Indigo IP12's CPU and FPU): CP0, TLB, caches, FCSR | Source: the IDT *R30xx Family Software Reference Manual*, revision 1.0 (1994), cited by printed chapter and page... |
 | [r5000/](r5000/README.md) | R5000: NEC VR5000 processor contract | This page covers the MIPS R5000 processor line as the NEC VR5000 and VR5000A user's manual and the MIPS overview... |
 | [r5000_cp0/](r5000_cp0/README.md) | R5000 CP0: Config, Status, PageMask, LLAddr and FCR31 fields | This unit holds the field positions and masks for the R5000 processor's Config, Status, PageMask, LLAddr and FCR31... |
 | [r5000_identity/](r5000_identity/README.md) | R5000 identity: PRId, FCR0, reset entries and cache geometry | This unit holds the constants for the R5000 processor's identity words, the values a cold reset and a warm entry... |
@@ -155,6 +156,7 @@
 | [uv_gru/](uv_gru/README.md) | UV global reference unit (GRU) | Also known as / searched as: UV GRU, global reference unit, `sgi-gru` driver, `gru_instructions.h`, GRU control... |
 | [vice/](vice/README.md) | VICE | Mode: spec-backed (see references/documents/specs.md). |
 | [vsc7174/](vsc7174/README.md) | Vitesse VSC 7174 four-port SATA controller | Mode: no-spec. |
+| [wacom_iv/](wacom_iv/README.md) | Wacom IV serial protocol: commands, packet and factory settings (UD-series tablets) | Source: the Wacom software interface manual for the UD, KT and SD tablet series (WTC-1002; page numbers below are... |
 | [wacom_penpartner/](wacom_penpartner/README.md) | Wacom PenPartner USB tablet: native report format | Source: the public Linux driver, `drivers/hid/wacom_wac.c` (`wacom_penpartner_irq`, `wacom_features_0x00`) and... |
 | [wd33c93/](wd33c93/README.md) | WD33C93 / WD33C93A SCSI controller on the Indigo | The SCSI controller of the Indigo, both the R3000 board (IP12) and the R4000 board (IP20), is a Western Digital... |
 | [xbow/](xbow/README.md) | Xbow (Crossbow) | Mode: spec-backed (see references/documents/specs.md: Crossbow ASIC Specification, revision 12.0; its register map... |

@@ -1,6 +1,6 @@
 # Hub processor interface
 
-The processor interface (PI) is the Hub block that faces the node's two processors. Its offsets sit
+The processor interface (PI) is the Hub block that faces the node's two processors: one PI serves both (established, Theory of Operations 007-3439-002, Figure 2-1). Its offsets sit
 below `0x200000` in the Hub register space, and the second processor's set repeats the first at the
 pairing offsets the header gives. The census in [devices/hub/README.md](../hub/README.md) reaches
 the interrupt, real-time counter, error and timer registers. The register list with grades is in

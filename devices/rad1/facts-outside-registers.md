@@ -378,6 +378,13 @@ Addresses are relocatable-object `.text` addresses, not linked kernel addresses.
   IRIX logs `RAD thread held off` when one reader pass finds 127 consecutive completed slots, about 32 ms
   (127 x 250 us = 31.75 ms; **inferred** from the two numbers above). A real Octane whose CPU stalled for more than
   that while the chip kept clocking would log the same alert (**inferred**; no hardware capture).
+- The same alert in the IRIX 6.5.13f IP30 kernel image (SHA-256 `4bea3b9fd0da5acc38e908079dc1d247c19f1fea84427a8db1aa6f90ddc0d59b`): a branch at
+  `0xa8000000200df20c` leads to the call that logs it, at `0xa8000000200df5a8`, followed by a stop and restart of the status DMA; the branch compares the slots the pass
+  consumed with one less than the ring size (127 of 128). The reader runs from a periodic kernel thread, not a RAD interrupt: the routine that starts the
+  thread passes an interval of 12500 at `0xa80000002033d4c8`, unit not checked. **Inferred**: read from a disassembly cited by the QEMU manual page `rad1-audio`; not re-read here.
+- The IRIX 6.5.13f IP30 kernel that links the Octane audio driver in (a different image from the one above; SHA-256 `417db52e4ec94249dff6fd023cc35f8324753ba6b8d9fdc34cfc385bfc820e56`)
+  has an audio mixer that takes each output's status-slot pointer as the hardware's place in the ring. Its zero-fill loop over the 16 KiB ADAT buffer is at
+  `0xa800000020334dcc` to `0xa800000020334e9c`; a zero pointer puts its index far outside the ring, as for the 6.5.30 input paths above. **Inferred**; same source and caveat.
 - Analog output registers: set A `0x4f8` (address low), `0x524` (high), `0x4fc` (length and control); set B `0x40c`,
   `0x410`, `0x414`; enable `0x58` bit 0 (idle shadow `0x20000000`, enabled `0x20000001`); position A at `0x2c`
   bits 31:18 (a 14-bit count, bits 17:0 take part in timestamp reconstruction); position B at `0x18` bits 17:4
@@ -434,6 +441,10 @@ result, so these show intent, not hardware readback or writable bits.
   subcode `0x4e0` (`0x518`/`0x4e4`), ADAT-input subcode `0x4d8` (`0x514`/`0x4dc`); analog output is `0x4f8`. The
   constructors for types 0 to 5 are at `0x2dc0` to `0x2fd0` and for types 6 and 7 at `0x408c` to `0x4124`; this
   construction path does not write the high or control words.
+- Digital input control words. The control-word rule above gives `0xfffff010` for the AES3 input (tag 2, 4096 bytes, 32 units) and `0xffffc020` for the ADAT input
+  (tag 4, 16384 bytes, 128 units). The IRIX 6.5.23f Octane2 kernel (SHA-256 `20886b9814cbe39e93b0bc7db4203f07f0dcbc94fcff68efbac11f0906c25b03`) is reported by the
+  QEMU manual page `rad1-audio` to program these two words, each with address high word `0x81000000`. **Inferred**: the arithmetic is established from the formula, the
+  6.5.23f use is that page's reading, not re-read here.
 - Clock-select stores: the offset comes from the `.rodata + 0x00` table `0xb4, 0xb0, 0xac, 0xa8` (relocation at
   `.srdata + 0x08`, indexed load and store `0x6c88` to `0x6cb0`), values limited by software to the low three bits.
   Board 12 builds generators 0 to 3 with table indices 0 to 3 (`0x4b64` to `0x4bbc`); its cases 4 and 5 disable

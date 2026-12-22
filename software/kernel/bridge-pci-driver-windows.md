@@ -42,6 +42,8 @@ Other sites test the revision nibble alone, as `(1 << (word & 0xf)) & mask`, wit
 
 There is no `pcibr_attach` in the IP30 kernel's symbol table: `xbridge_attach` is the attach routine for both parts (`xbridge_init` registers it, 0x18 to 0x40). The IP30 chain is `xbridge_attach` then the `pcibr_*` helpers above.
 
+A large memory BAR (a 128 MiB one, for example) does not fit a per-device small window, so it takes the 32-bit memory row: widget offset `0x4000_0000` plus its PCI address, which works only while the range ends at or below PCI address `0x4000_0000` (1 GiB). The only revision test on the memory rows is the one on the I/O row's line; a function with a memory BAR and no I/O BAR therefore maps on Bridge revision 3 as well as 4, **inferred** from the compares listed here (the small-window code at 0x1108 to 0x11f0 was not checked for revision tests).
+
 ## Swap controls, three places
 
 | Control | Bit | Set when | Effect | Grade |
@@ -166,6 +168,15 @@ data bits 31:0 of its doubleword and is reachable only by a doubleword packet wi
 packet type raises an address error exception. A `lw` at slot + 4 is that access. A `lw` at slot + 0 would enable bytes 7:4, not
 `0x0f`, so by the specification it is an address error, not a read of zero. Established as the specification's statement; the
 processor-visible effect (bus error versus returned data) was not observed and no shipped code issues such a read (unknown).
+
+## Slot scan: functions, sibling vertices and the identity entry (IRIX 6.5.30 `pcibr.o`)
+
+What the Bridge driver's slot scan does with a card that carries more than one function, as the QEMU manual page `sonic-hdsp` reads it at `pcibr.o` `0xb768`, `0xcfdc`, `0x904` and `0x580` (the shipped 6.5.30 object). **Inferred**: those readings are cited from that page and were not repeated here.
+
+- The scan reads function 0. Only when bit 7 of its header type is set does it probe functions 1 to 7, and it re-reads the header type for each function. A single-function header (`0x00`) ends the scan of that slot; a card that presents a PCI-to-PCI bridge on function 0 must therefore read `0x81`, not `0x01`, for a second function to be found.
+- Function 0 and function 1 become sibling hardware-graph vertices, named by the slot with the suffix letters `a` and `b`, not parent and child.
+- A driver registered for a function's vendor and device pair attaches to that function. On the boot-time scan the identity entry `/hw/.id/pci/<vendor><device>` (for example `/hw/.id/pci/126305DC`) is created for the function whether or not a driver attached. The scan is the same on IP30, IP27 and IP35, except that IP35's hot-plug slot start-up path creates neither the identity entry nor an unknown-device entry for a function with no driver or a failed attach. The registry code that makes the entry is another shipped object, not read here.
+- A generic PCI-to-PCI bridge driver, registered for every vendor and device, reads the base class and subclass of every function and returns without acting when the class is not a bridge. For a class `0x0604` function it reserves a bus number (16 for the first bridge), writes the primary, secondary and subordinate bus numbers, reads the vendor halfword of devices 0 to 31 on the secondary bus with type 1 cycles (`0xffff` is empty; an empty bus is a normal outcome) and assigns the bridge windows. Two or more functions behind a bridge with bus master enable set are refused unless the slot allows several masters, and the scan then initialises nothing behind it. Which answer a given slot gives is **unknown**; the driver is a shipped object whose hash the manual page does not record.
 
 ## Open
 

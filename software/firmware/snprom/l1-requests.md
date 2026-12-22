@@ -247,6 +247,10 @@ record (sysco pages above). Function addresses are in the SAL_B flash image.
   checked; node count at 6 to 9 (tag at 5); CPU count at 11 to 14 (tag at 10); then per node a presence word (tag at 15, value at 16
   to 19) and an enable word (tag at 20, value at 21 to 24), each tag/value pair 5 bytes. The arrays hold four words; the PROM
   indexes them by the node's slab (0 for one node).
+  **Four nodes (Altix 3700 Bx2 CR-brick).** The parser accepts a node count up to 4 and a CPU count up to 16, and the presence and enable
+  arrays hold four words, so slabs 0 to 3 are all indexable. A reply for four nodes is then 2 + 2 x 4 = 10 integers (node count, CPU count, four
+  presence and four enable words), 6 for two nodes. That the layout reaches four nodes is established from the parser; that a CR-brick's L1 answers with ten integers
+  in slab order is **inferred**, since no L1 program for four nodes has been read (the CR-brick's node count is on [the Bx2 page](../../../platforms/sn2/altix-3700-bx2.md)).
 - **Needs for one processor:** status 0; node count 1; CPU count 1; presence 1; enable 1. The bit tested is the processor's slice
   (`cr.lid` bits 26:23) in the ANDed word. A clear bit, or any status whose low bit is clear (the `-100` for a bad count is
   `0xffffff9c`), makes `main_early_disable` (`0xffad34a0`) show progress `0x87` and call the same park path as the die routine
