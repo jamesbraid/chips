@@ -1,24 +1,13 @@
 <!-- generated from devices/bedrock/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4f476c9d53087fc646a182b3e0884316e87c78fcf93ff42d11e43f7a0164850a -->
+<!-- input sha256 1ba1614541495e46ad7b1570d982f6526276bd631d950a4966359877232a0b8c -->
 
-# Hub and Bedrock network-controller registers outside the census
+# Bedrock constants outside the census
 
 Unit `bedrock_extra`, macro prefix `BEDROCK`.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
-
-## Registers
-
-| Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
-|---|---|---|---|---|---|---|---|---|
-| `node_region_mask` | 0x18 | r | 64 |  |  | unknown | established |  |
-| `mem_bank_config` | 0x780008 | rw | 64 |  |  | unknown | established |  |
-
-### Register `node_region_mask`
-
-### Register `mem_bank_config`
 
 ## Constants
 

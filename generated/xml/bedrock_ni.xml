@@ -2,7 +2,7 @@
 <!-- generated from devices/bedrock_ni/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7594b55861f7d28162cf273bdcba9b09b7117393b399162cb1d8306e4bcd90ba -->
+<!-- input sha256 f4aeda853297a257d5e046fe0cbc1feb965f2d59f31514b48f92fa0122e79640 -->
 <genxml unit="bedrock_ni" prefix="BEDROCK_NI" title="Bedrock network interface (NI) registers: field layouts, port error bits and routing tables" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts">
   <doc>Offsets are in the node's local alias, the same offsets the census names in devices/bedrock/registers.toml. Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 register headers, read directly from that tag, so they are established as header facts. Behaviour the headers give only in their comments is inferred. No Bedrock specification is held. The headers state no reset value. The reset values on each register come from the stock Origin 300 PROM's register table (established, not a hardware read); the headers name one more, the port parameters default, which is the same word.</doc>
   <struct name="PORT_STATUS" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x680000" access="r" reset="0x0">
@@ -65,8 +65,8 @@
     <field name="reply_inject_age" start="8" size="8" type="uint" grade="established"/>
     <field name="request_inject_age" start="0" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="PORT_ERRORS" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x680100" access="r" reset="0x0">
-    <doc>Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0 to it after reading the error clear register; what a write does is unknown.</doc>
+  <struct name="PORT_ERRORS" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x680100" access="rw" reset="0x0">
+    <doc>Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0 to it after reading the error clear register; what a write does is unknown. The census sees stores at 5 sites and loads at 3, so access is rw.</doc>
     <field name="link_reset_in" start="52" size="1" type="uint" grade="established"/>
     <field name="internal_long" start="48" size="4" type="uint" grade="established"/>
     <field name="internal_short" start="44" size="4" type="uint" grade="established"/>

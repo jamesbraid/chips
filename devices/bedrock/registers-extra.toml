@@ -1,24 +1,13 @@
 unit = "bedrock_extra"
 prefix = "BEDROCK"
-title = "Hub and Bedrock network-controller registers outside the census"
+title = "Bedrock constants outside the census"
 from = "shipped Origin 350 generation kernel I/O error handlers; published SN1 register header for the two timeout registers"
 public_from = ["census:", "shipped IRIX"]
 
 [c]
 offset_macro = "bare"
 
-[registers.node_region_mask]
-offset = 0x18
-access = "r"
-width = 64
-grade = "established"
-
-[registers.mem_bank_config]
-offset = 0x780008
-access = "rw"
-width = 64
-grade = "established"
-
+# Registers 0x18 and 0x780008 are region_present in bedrock_pi and memory_config in bedrock_md; the MEM_BANK_CONFIG masks below are bits of memory_config.
 [constants]
 II_CREDIT_TIMEOUT = { value = 0x4001e0, grade = "established", doc = "Bedrock layout, [I] Hub: bits 25:0 count 128-clock ticks while outbound credits are below 1 (direct) or 2 (crossbar), saturate, raise one interrupt; no consumer in anything held" }
 II_READ_RESP_PRESCALE_B_54_32 = { value = 0x7fffff00000000, grade = "established", doc = "Bedrock layout: read-response prescaler, bits 54:32; unit [U]" }

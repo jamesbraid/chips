@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7594b55861f7d28162cf273bdcba9b09b7117393b399162cb1d8306e4bcd90ba */
+/* input sha256 f4aeda853297a257d5e046fe0cbc1feb965f2d59f31514b48f92fa0122e79640 */
 /* Bedrock network interface (NI) registers: field layouts, port error bits and
  * routing tables */
 #ifndef BEDROCK_NI_GEN_H
@@ -195,8 +195,9 @@
  * interrupt (inferred from the comment). The header's comment says the
  * eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0
  * to it after reading the error clear register; what a write does is unknown.
+ * The census sees stores at 5 sites and loads at 3, so access is rw.
  */
-/* port_errors: r64, reset 0x0; Linux 2.5.40 SN1 register headers: names,
+/* port_errors: rw64, reset 0x0; Linux 2.5.40 SN1 register headers: names,
  * offsets and field layouts */
 #define BEDROCK_NI_PORT_ERRORS                       0x680100 /* established */
 #define BEDROCK_NI_PORT_ERRORS_LINK_RESET_IN_SHIFT   52 /* established */

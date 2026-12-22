@@ -2,7 +2,7 @@
 <!-- generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8b190b9e105333479f6795fa0ffec17627f6591c4cd28ec31450bc941c7b589d -->
+<!-- input sha256 5648a7304454539d8ce4b81597a3cb34dcf5f988dfcbaa24aaaa17d69f762e4b -->
 <genxml unit="bedrock_ii" prefix="BEDROCK_II" title="Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts">
   <doc>Offsets are hub-relative: the I/O interface is the block that starts 4 MiB into the node's register space. Field layouts come from the public Linux 2.5.40 SN1 headers, so they are established as header positions. Behaviour the headers describe only in comments is inferred. The reset values listed come from the stock Origin 300 PROM's register table (established, not a hardware read); a register with none listed has an unknown reset. Access directions the headers do not state are recorded as they are used by the public consumers. Where the header and a consumer disagree the field is listed with the disagreement in its doc.</doc>
   <struct name="WIDGET_ID" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x400000" access="r" reset="0x1c110049">
@@ -12,7 +12,7 @@
     <field name="manufacturer" start="1" size="11" type="uint" grade="established"/>
   </struct>
   <struct name="WIDGET_STATUS" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_WSTAT (name and offset), ii_wstat structure; shipped IRIX kernel I/O error handlers (read sites)" register="yes" offset="0x400008" access="r" reset="0x0">
-    <doc>Crosstalk widget status. The register's name and layout are from the header; the header gives no access type, so the census reads it as read-only and the register is graded inferred. The shipped kernel's I/O error handlers only read it, which agrees with r but does not show the register cannot be written. The reset is the power-on table value recorded for this offset in the census unit. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_WSTAT; the header's short name is WSTAT.</doc>
+    <doc>Crosstalk widget status. The register's name and layout are from the header; the header gives no access type, so the census reads it as read-only and the register is graded inferred. The shipped kernel's I/O error handlers only read it, which agrees with r but does not show the register cannot be written. The reset is the power-on table value for this offset. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_WSTAT; the header's short name is WSTAT.</doc>
     <field name="crazy" start="32" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_WSTAT (name and offset), ii_wstat structure"/>
     <field name="llp_tx_cnt" start="16" size="8" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_WSTAT (name and offset), ii_wstat structure"/>
     <field name="tx_mx_rty" start="9" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_WSTAT (name and offset), ii_wstat structure"/>
@@ -139,8 +139,8 @@
     <field name="read_response_prescale" start="32" size="23" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: ii_ixtt structure"/>
     <field name="tail_timeout" start="0" size="26" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: ii_ixtt structure"/>
   </struct>
-  <struct name="ERROR_CLEAR" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x4001f8" access="w" reset="0x0">
-    <doc>Write-one-to-clear. Clears the named bits elsewhere in the unit. The Itanium probe writes all ones; a bit written with one reads back as zero.</doc>
+  <struct name="ERROR_CLEAR" size="8" grade="established" from="Linux 2.5.40 SN1 register headers: names, offsets and field layouts" register="yes" offset="0x4001f8" access="rw" reset="0x0">
+    <doc>Write-one-to-clear. Clears the named bits elsewhere in the unit. The Itanium probe writes all ones; a bit written with one reads back as zero. The census sees stores at 8 sites and one indexed load, so access is rw.</doc>
     <field name="forwarded_pi1" start="31" size="1" type="uint" grade="established"/>
     <field name="forwarded_pi0" start="30" size="1" type="uint" grade="established"/>
     <field name="spurious_read_header" start="29" size="1" type="uint" grade="established"/>
@@ -188,8 +188,8 @@
     <field name="test_mask" start="20" size="8" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ILCT (name and offset), ii_ilct structure"/>
     <field name="test_seed" start="0" size="20" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_ILCT (name and offset), ii_ilct structure"/>
   </struct>
-  <struct name="INCOMING_ERROR_HEADER_1" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (read sites)" register="yes" offset="0x400220" access="r" reset="0x0">
-    <doc>Incoming error packet header, part 1. The register's name and layout are from the header; the header gives no access type. The shipped kernel's I/O error handlers only read it, so access is r; that is a reading of observed use, not a stated access, and the register stays graded inferred. The reset is the power-on table value recorded for this offset in the census unit. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIEPH1; the header's short name is IIEPH1.</doc>
+  <struct name="INCOMING_ERROR_HEADER_1" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (read sites)" register="yes" offset="0x400220" access="rw" reset="0x0">
+    <doc>Incoming error packet header, part 1. The register's name and layout are from the header; the header gives no access type. The shipped kernel's I/O error handlers read it and the block-transfer error handler stores to it, so access is rw; that is a reading of observed use, not a stated access, and the register stays graded inferred. The reset is the power-on table value for this offset. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIEPH1; the header's short name is IIEPH1.</doc>
     <field name="valid" start="44" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (print routine)"/>
     <field name="overrun" start="40" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (print routine)"/>
     <field name="err_type" start="32" size="4" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (print routine)"/>
@@ -197,8 +197,8 @@
     <field name="suppl" start="8" size="11" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (print routine)"/>
     <field name="command" start="0" size="7" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (print routine)"/>
   </struct>
-  <struct name="INCOMING_ERROR_HEADER_2" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O error handlers (read sites)" register="yes" offset="0x400228" access="r" reset="0x0">
-    <doc>Incoming error packet header, part 2. The register's name and layout are from the header; the header gives no access type. The shipped kernel's I/O error handlers only read it, so access is r; that is a reading of observed use, not a stated access, and the register stays graded inferred. The reset is the power-on table value recorded for this offset in the census unit. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIEPH2; the header's short name is IIEPH2.</doc>
+  <struct name="INCOMING_ERROR_HEADER_2" size="8" grade="inferred" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O error handlers (read sites)" register="yes" offset="0x400228" access="rw" reset="0x0">
+    <doc>Incoming error packet header, part 2. The register's name and layout are from the header; the header gives no access type. The shipped kernel's I/O error handlers reach it with one store in the block-transfer error handler and no load the census sees, so access is rw as a reading that covers both; that is a reading of observed use, not a stated access, and the register stays graded inferred. The reset is the power-on table value for this offset. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIEPH2; the header's short name is IIEPH2.</doc>
     <field name="tail" start="40" size="1" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O error handlers (print routine)"/>
     <field name="address" start="0" size="38" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O error handlers (print routine)"/>
   </struct>
@@ -266,8 +266,8 @@
     <doc>IO CRB timeout prescaler. The header states no access type, so rw is assumed. No field layout is recorded here. Field layout added from the header's structure; the rsvd mask is its members named reserved (header naming only).</doc>
     <field name="prescale" start="0" size="24" type="uint" grade="established" from="Linux 2.5.40 SN1 register headers: ii_ictp structure"/>
   </struct>
-  <struct name="CRB_A" size="8" grade="inferred" register="yes" offset="0x400400" access="r" count="15" stride="32" reset="0x0">
-    <doc>First word of the request-buffer table. Entry i (0 to 14) has three 64-bit words, crb_a, crb_b and crb_c, at these offsets plus 0x20 times i. The header names the fourth word of each entry, crb_d, as well; the field meanings of the entry words are not given by any source held here.</doc>
+  <struct name="CRB_A" size="8" grade="inferred" register="yes" offset="0x400400" access="rw" count="15" stride="32" reset="0x0">
+    <doc>First word of the request-buffer table. Entry i (0 to 14) has three 64-bit words, crb_a, crb_b and crb_c, at these offsets plus 0x20 times i. The header names the fourth word of each entry, crb_d, as well; the field meanings of the entry words are not given by any source held here. The census sees both loads and stores to the first word (the kernel routines that free a buffer and handle its errors store to it), so access is rw; the grade stays inferred because no source states it.</doc>
   </struct>
   <struct name="CRB_B" size="8" grade="inferred" register="yes" offset="0x400408" access="r" count="15" stride="32" reset="0x0">
   </struct>

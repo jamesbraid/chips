@@ -257,7 +257,7 @@ The same register can appear under three offsets, and none of them is a conflict
 
 - **Local and node-indexed aliases.** The kernel reaches a hub register through the local alias (`+0x1000000` plus the
   hub register offset, with the node implied) or through the node-indexed alias (`+0x1800000` plus the hub register
-  offset, with the node number shifted left 33 added). `generated/c/bedrock.h` lists each register once, at its local-alias
+  offset, with the node number shifted left 33 added). the generated register maps list each register once, at its local-alias
   offset: the census offsets the code forms through the node-indexed alias are folded 0x800000 down, and the
   `+0x1000000` base is not shown (the census tables here keep the unfolded offsets, so `0xe80100` below is `0x680100` in
   the header). Established for the
@@ -270,7 +270,7 @@ The same register can appear under three offsets, and none of them is a conflict
   here, rw); `0x680100` would be its local alias. `check_ni_errors_nasid` reads it at `0xc000000000058bc4`, reads the clear
   word `0x680120` (`0xe80120` in the census) and stores zero to it at `0xc000000000058bfc`, `0xc000000000058c8c` and
   `0xc000000000058e54`. Nothing in the kernel stores to the local alias of that word (`0x680100`), so the
-  census has no row there; `bedrock.h` lists the word at `0x680100` after the fold. The three words at `0x680108`, `0x680110` and `0x680118` of the local alias are read directly
+  census has no row there; the network-interface unit lists the word (`port_errors`) at `0x680100` after the fold. The three words at `0x680108`, `0x680110` and `0x680118` of the local alias are read directly
   (absolute addresses, `0xc000000000058de8` to `0xc000000000058e10`) and printed in the link-level error report; their
   roles are not read. Established for the accesses.
 - **What the kernel's network-interface error check does with them.** The check (`kernel.o` `0x18a24` to `0x18ebf`, the routine
@@ -935,10 +935,9 @@ Evidence and the PROM routines in full: [config-write-timing.md](../hub/config-w
 **Where reset values come from.** The shipped Origin 350 PROM 6.210 carries a table of every Bedrock register's fields with a system reset
 initial value per field (its entries start at image offset `0x15ede8`; the `reset_from` of each register names its entry). A register gets a
 reset in the units only when every non-reserved field has a value in that table, it is readable and no placeholder mode stands in for a real
-one; reserved fields read as zero. That gives 262 Bedrock registers a reset rated **established** (the shipped PROM states the value; that the silicon holds it is inferred, below): 46 in the shared unit, 63 in the processor
+one; reserved fields read as zero. That gives 216 Bedrock registers a reset rated **established** (the shipped PROM states the value; that the silicon holds it is inferred, below): 63 in the processor
 interface, 40 in the memory/directory unit, 36 in the I/O interface, 35 in the crossbar interface, 31 in the local block and 11 in the network
-interface (the extracted values and the entry each came from are kept in `tools/configs/bedrock-resets.json`, and each register's `reset_from` in
-the units' `registers.toml`). The table's layout is the vendor's register-description format, which has no
+interface (each register's `reset_from` in the units' `registers.toml` names the table entry it came from; the earlier figure of 262 also counted the shared census unit's resets, which repeated values the unit pages already carried). The table's layout is the vendor's register-description format, which has no
 public counterpart for the Bedrock, so no second source confirms the values; the Hub's table, which the public IRIX tree does state, matches the
 Origin 2000 PROM image. The registers that stay **unknown** are write-only triggers (NMI, inter-processor interrupt and pending-set registers),
 the error status and spool registers whose fields lack a value in the table, the performance and debug-select registers, and the spurious
@@ -947,7 +946,7 @@ Whether the table's value is what the silicon holds after a real reset is **infe
 
 **Which set a model takes.** The QEMU manual page for the Bedrock (`docs/system/mips/sgi/hardware/bedrock.rst`) says the public headers give
 almost no reset values and rates most of the model's *inferred*; it cites the PROM table for only a few individual registers and, for the processor interface, says the header states no reset value. The table is the better basis wherever
-it has a value: a model resets each of these 262 registers to the table value and keeps its own choice, rated *inferred*, only for the
+it has a value: a model resets each of these 216 registers to the table value and keeps its own choice, rated *inferred*, only for the
 registers the table leaves unknown. The table value is a firmware-supplied expectation, not a silicon read, so a measurement overrides it. Example of a
 difference: PI `+0x38` (request-buffer scale factor) is `0x64` in the table; the model resets it to 0.
 
@@ -987,6 +986,10 @@ read unless a route is named.
 ## Unit pages and answers
 
 The chip is described unit by unit. Each unit page carries its own behaviour checklist; this page holds what is shared.
+
+Each register is named once, by the unit below that models it. The shared `bedrock` register map keeps only the census rows no unit
+models (the second processor interface, three registers only the PROM reaches, and the boot-space rows); the census tables keep the
+site counts for every row, including the 131 that a unit page now names.
 
 | Unit | Page |
 |---|---|

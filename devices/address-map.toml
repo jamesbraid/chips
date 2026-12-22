@@ -1306,34 +1306,6 @@ from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/REA
 
 [[region]]
 platform = "ip35"
-name = "Hub registers, local alias: bedrock_extra node_region_mask"
-space = "node-local"
-base_formula = "0x9200000000000000 | 0x1 << 24 | base"
-base = 0x18
-length = 0x8
-unit = "bedrock_extra"
-kind = "registers"
-grade = "established"
-access_widths = [64]
-note = "The node_region_mask register of bedrock_extra, at the offset the unit gives, inside the whole-window row."
-from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
-
-[[region]]
-platform = "ip35"
-name = "Hub registers, local alias: bedrock_extra mem_bank_config"
-space = "node-local"
-base_formula = "0x9200000000000000 | 0x1 << 24 | base"
-base = 0x780008
-length = 0x8
-unit = "bedrock_extra"
-kind = "registers"
-grade = "established"
-access_widths = [64]
-note = "The mem_bank_config register of bedrock_extra, at the offset the unit gives, inside the whole-window row."
-from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
-
-[[region]]
-platform = "ip35"
 name = "Hub registers, node-addressed alias: bedrock_pi"
 space = "node-local"
 base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
@@ -1414,34 +1386,6 @@ kind = "registers"
 grade = "established"
 access_widths = [64]
 note = "The bedrock_md registers, at the offsets the unit gives, inside the whole-window row."
-from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
-
-[[region]]
-platform = "ip35"
-name = "Hub registers, node-addressed alias: bedrock_extra node_region_mask"
-space = "node-local"
-base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
-base = 0x18
-length = 0x8
-unit = "bedrock_extra"
-kind = "registers"
-grade = "established"
-access_widths = [64]
-note = "The node_region_mask register of bedrock_extra, at the offset the unit gives, inside the whole-window row."
-from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
-
-[[region]]
-platform = "ip35"
-name = "Hub registers, node-addressed alias: bedrock_extra mem_bank_config"
-space = "node-local"
-base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
-base = 0x780008
-length = 0x8
-unit = "bedrock_extra"
-kind = "registers"
-grade = "established"
-access_widths = [64]
-note = "The mem_bank_config register of bedrock_extra, at the offset the unit gives, inside the whole-window row."
 from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
 
 [[region]]

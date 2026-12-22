@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8b190b9e105333479f6795fa0ffec17627f6591c4cd28ec31450bc941c7b589d */
+/* input sha256 5648a7304454539d8ce4b81597a3cb34dcf5f988dfcbaa24aaaa17d69f762e4b */
 /* Bedrock I/O interface (II) registers: field layouts, block transfer engines
  * and reset values */
 #ifndef BEDROCK_II_GEN_H
@@ -36,10 +36,10 @@
  * the header gives no access type, so the census reads it as read-only and the
  * register is graded inferred. The shipped kernel's I/O error handlers only
  * read it, which agrees with r but does not show the register cannot be
- * written. The reset is the power-on table value recorded for this offset in
- * the census unit. The rsvd mask is the structure's members named reserved; it
- * is the header's naming only. The register name is ours, spelled out from the
- * header's description of IIO_WSTAT; the header's short name is WSTAT.
+ * written. The reset is the power-on table value for this offset. The rsvd mask
+ * is the structure's members named reserved; it is the header's naming only.
+ * The register name is ours, spelled out from the header's description of
+ * IIO_WSTAT; the header's short name is WSTAT.
  */
 /* widget_status: r64, reset 0x0; Linux 2.5.40 SN1 register headers: IIO_WSTAT
  * (name and offset), ii_wstat structure; shipped IRIX kernel I/O error handlers
@@ -481,9 +481,10 @@
 
 /*
  * Write-one-to-clear. Clears the named bits elsewhere in the unit. The Itanium
- * probe writes all ones; a bit written with one reads back as zero.
+ * probe writes all ones; a bit written with one reads back as zero. The census
+ * sees stores at 8 sites and one indexed load, so access is rw.
  */
-/* error_clear: w64, reset 0x0; Linux 2.5.40 SN1 register headers: names,
+/* error_clear: rw64, reset 0x0; Linux 2.5.40 SN1 register headers: names,
  * offsets and field layouts */
 #define BEDROCK_II_ERROR_CLEAR                       0x4001f8 /* established */
 #define BEDROCK_II_ERROR_CLEAR_FORWARDED_PI1_SHIFT   31 /* established */
@@ -642,14 +643,14 @@
 /*
  * Incoming error packet header, part 1. The register's name and layout are from
  * the header; the header gives no access type. The shipped kernel's I/O error
- * handlers only read it, so access is r; that is a reading of observed use, not
- * a stated access, and the register stays graded inferred. The reset is the
- * power-on table value recorded for this offset in the census unit. The rsvd
- * mask is the structure's members named reserved; it is the header's naming
- * only. The register name is ours, spelled out from the header's description of
- * IIO_IIEPH1; the header's short name is IIEPH1.
+ * handlers read it and the block-transfer error handler stores to it, so access
+ * is rw; that is a reading of observed use, not a stated access, and the
+ * register stays graded inferred. The reset is the power-on table value for
+ * this offset. The rsvd mask is the structure's members named reserved; it is
+ * the header's naming only. The register name is ours, spelled out from the
+ * header's description of IIO_IIEPH1; the header's short name is IIEPH1.
  */
-/* incoming_error_header_1: r64, reset 0x0; Linux 2.5.40 SN1 register headers:
+/* incoming_error_header_1: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
  * IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O
  * error handlers (read sites) */
 #define BEDROCK_II_INCOMING_ERROR_HEADER_1           0x400220 /* inferred */
@@ -675,14 +676,15 @@
 /*
  * Incoming error packet header, part 2. The register's name and layout are from
  * the header; the header gives no access type. The shipped kernel's I/O error
- * handlers only read it, so access is r; that is a reading of observed use, not
- * a stated access, and the register stays graded inferred. The reset is the
- * power-on table value recorded for this offset in the census unit. The rsvd
+ * handlers reach it with one store in the block-transfer error handler and no
+ * load the census sees, so access is rw as a reading that covers both; that is
+ * a reading of observed use, not a stated access, and the register stays graded
+ * inferred. The reset is the power-on table value for this offset. The rsvd
  * mask is the structure's members named reserved; it is the header's naming
  * only. The register name is ours, spelled out from the header's description of
  * IIO_IIEPH2; the header's short name is IIEPH2.
  */
-/* incoming_error_header_2: r64, reset 0x0; Linux 2.5.40 SN1 register headers:
+/* incoming_error_header_2: rw64, reset 0x0; Linux 2.5.40 SN1 register headers:
  * IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O
  * error handlers (read sites) */
 #define BEDROCK_II_INCOMING_ERROR_HEADER_2           0x400228 /* inferred */
@@ -909,9 +911,12 @@
  * First word of the request-buffer table. Entry i (0 to 14) has three 64-bit
  * words, crb_a, crb_b and crb_c, at these offsets plus 0x20 times i. The header
  * names the fourth word of each entry, crb_d, as well; the field meanings of
- * the entry words are not given by any source held here.
+ * the entry words are not given by any source held here. The census sees both
+ * loads and stores to the first word (the kernel routines that free a buffer
+ * and handle its errors store to it), so access is rw; the grade stays inferred
+ * because no source states it.
  */
-/* crb_a: r64, reset 0x0 */
+/* crb_a: rw64, reset 0x0 */
 #define BEDROCK_II_CRB_A                             0x400400 /* inferred */
 #define BEDROCK_II_CRB_A_COUNT                       15
 #define BEDROCK_II_CRB_A_STRIDE                      32

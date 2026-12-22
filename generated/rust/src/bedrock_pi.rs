@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_pi/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1b3990c7282de2471beb5b6f63c1bb3074075d3df3456aafe79deeff172cb968
+// input sha256 33d02eb978bb8623278af595a6a8a8d79227cbe56350698d7974e1dfd7e79a92
 // Bedrock processor interface (PI) registers: field layouts, interrupt banks, real-time clock, graphics credits and error capture
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -67,7 +67,7 @@ pub mod region_present {
         }
     }
 }
-/// Read by a processor to learn its own slot and interface. Bit 0 is the slot (0 for CPU A, 1 for CPU B); bit 1 is the interface (0 for PI0, 1 for PI1). (established)
+/// Read by a processor to learn its own slot and interface. Bit 0 is the slot (0 for CPU A, 1 for CPU B); bit 1 is the interface (0 for PI0, 1 for PI1).  (established)
 pub mod cpu_num {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x20;

@@ -139,13 +139,13 @@ reply_inject_age = { bits = [15, 8], grade = "established" }
 
 [registers.port_errors]
 offset = 0x680100
-access = "r"
+access = "rw"
 width = 64
 grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry NI_PORT_ERRORS at image offset 0x160780 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0 to it after reading the error clear register; what a write does is unknown."
+doc = "Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0 to it after reading the error clear register; what a write does is unknown. The census sees stores at 5 sites and loads at 3, so access is rw."
 
 [registers.port_errors.fields]
 sn_error_count = { bits = [7, 0], grade = "established", doc = "Sequence-number error count, eight bits." }

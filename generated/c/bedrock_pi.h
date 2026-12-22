@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1b3990c7282de2471beb5b6f63c1bb3074075d3df3456aafe79deeff172cb968 */
+/* input sha256 33d02eb978bb8623278af595a6a8a8d79227cbe56350698d7974e1dfd7e79a92 */
 /* Bedrock processor interface (PI) registers: field layouts, interrupt banks,
  * real-time clock, graphics credits and error capture */
 #ifndef BEDROCK_PI_GEN_H
@@ -62,9 +62,10 @@
 
 /*
  * Read by a processor to learn its own slot and interface. Bit 0 is the slot (0
- * for CPU A, 1 for CPU B); bit 1 is the interface (0 for PI0, 1 for PI1).
+ * for CPU A, 1 for CPU B); bit 1 is the interface (0 for PI0, 1 for PI1). The
+ * census also sees stores to it (the PROM writes it), so access is rw.
  */
-/* cpu_num: r64, reset 0x0; Linux 2.5.40 SN1 processor-interface register
+/* cpu_num: rw64, reset 0x0; Linux 2.5.40 SN1 processor-interface register
  * header: names, offsets and field layouts */
 #define BEDROCK_PI_CPU_NUM                           0x000020 /* established */
 #define BEDROCK_PI_CPU_NUM_CN_PI_ID_SHIFT            1 /* established */

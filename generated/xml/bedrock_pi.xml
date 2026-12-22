@@ -2,7 +2,7 @@
 <!-- generated from devices/bedrock_pi/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1b3990c7282de2471beb5b6f63c1bb3074075d3df3456aafe79deeff172cb968 -->
+<!-- input sha256 33d02eb978bb8623278af595a6a8a8d79227cbe56350698d7974e1dfd7e79a92 -->
 <genxml unit="bedrock_pi" prefix="BEDROCK_PI" title="Bedrock processor interface (PI) registers: field layouts, interrupt banks, real-time clock, graphics credits and error capture" from="Linux 2.5.40 SN1 processor-interface register header: names, offsets and field layouts">
   <doc>Offsets are hub-relative inside one processor interface. The second interface repeats the same layout 2 MiB higher in the node window (see the processor-interface page). Register names, offsets, widths and field positions come from the public Linux 2.5.40 SN1 processor-interface register header, so they are established as header facts. Behaviour the header gives only in its comments is inferred. Access modes the header does not state are assumed read and write and labelled so in the text. The header gives no reset value for any register. The reset values listed come from the stock Origin 300 PROM's register table (established, not a hardware read); a register with none listed has an unknown reset.</doc>
   <struct name="CPU_PROTECT" size="8" grade="established" from="Linux 2.5.40 SN1 processor-interface register header: names, offsets and field layouts" register="yes" offset="0x0" access="rw" reset="0xffffffffffffffff">
@@ -21,8 +21,8 @@
     <doc>One bit per region. Clear bits block speculative coherent reads to that region. A coherent read to an absent region gets an error reply and no error register changes. Partial reads and writes are not checked. Cached-alias accesses are not affected. The header says it is not reset by a soft reset.</doc>
     <field name="rp_region_present" start="0" size="64" type="uint" grade="established"/>
   </struct>
-  <struct name="CPU_NUM" size="8" grade="established" from="Linux 2.5.40 SN1 processor-interface register header: names, offsets and field layouts" register="yes" offset="0x20" access="r" reset="0x0">
-    <doc>Read by a processor to learn its own slot and interface. Bit 0 is the slot (0 for CPU A, 1 for CPU B); bit 1 is the interface (0 for PI0, 1 for PI1).</doc>
+  <struct name="CPU_NUM" size="8" grade="established" from="Linux 2.5.40 SN1 processor-interface register header: names, offsets and field layouts" register="yes" offset="0x20" access="rw" reset="0x0">
+    <doc>Read by a processor to learn its own slot and interface. Bit 0 is the slot (0 for CPU A, 1 for CPU B); bit 1 is the interface (0 for PI0, 1 for PI1). The census also sees stores to it (the PROM writes it), so access is rw.</doc>
     <field name="cn_pi_id" start="1" size="1" type="uint" grade="established"/>
     <field name="cn_cpu_num" start="0" size="1" type="uint" grade="established"/>
   </struct>

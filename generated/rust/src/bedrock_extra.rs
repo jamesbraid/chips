@@ -1,22 +1,12 @@
 // @generated from devices/bedrock/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 4f476c9d53087fc646a182b3e0884316e87c78fcf93ff42d11e43f7a0164850a
-// Hub and Bedrock network-controller registers outside the census
+// input sha256 1ba1614541495e46ad7b1570d982f6526276bd631d950a4966359877232a0b8c
+// Bedrock constants outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// (established)
-pub mod node_region_mask {
-    pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x18;
-}
-/// (established)
-pub mod mem_bank_config {
-    pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x780008;
-}
 pub const II_CREDIT_TIMEOUT: u32 = 0x4001e0; // established
 pub const II_READ_RESP_PRESCALE_B_54_32: u64 = 0x7fffff00000000; // established
 pub const II_READ_RESP_TIMEOUT_B_59_55: u64 = 0xf80000000000000; // established

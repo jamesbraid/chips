@@ -160,13 +160,13 @@ clear_precise = { bits = [12, 12], grade = "established" }
 
 [registers.error_clear]
 offset = 0x4001f8
-access = "w"
+access = "rw"
 width = 64
 grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_IECLR at image offset 0x15fd48 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Write-one-to-clear. Clears the named bits elsewhere in the unit. The Itanium probe writes all ones; a bit written with one reads back as zero."
+doc = "Write-one-to-clear. Clears the named bits elsewhere in the unit. The Itanium probe writes all ones; a bit written with one reads back as zero. The census sees stores at 8 sites and one indexed load, so access is rw."
 
 [registers.error_clear.fields]
 request_buffer_0 = { bits = [0, 0], grade = "established" }
@@ -376,7 +376,7 @@ level = { bits = [22, 16], grade = "established" }
 
 [registers.crb_a]
 offset = 0x400400
-access = "r"
+access = "rw"
 width = 64
 count = 15
 stride = 0x20
@@ -385,7 +385,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_ICRB0_A to II_ICRBE_A at image offset 0x15ff88 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 from = "IRIX software (source not cited), II_ICRB0_A (offset and name; the header states no access); Linux 2.5.40 SN1 register headers: offsets and stride only"
-doc = "First word of the request-buffer table. Entry i (0 to 14) has three 64-bit words, crb_a, crb_b and crb_c, at these offsets plus 0x20 times i. The header names the fourth word of each entry, crb_d, as well; the field meanings of the entry words are not given by any source held here."
+doc = "First word of the request-buffer table. Entry i (0 to 14) has three 64-bit words, crb_a, crb_b and crb_c, at these offsets plus 0x20 times i. The header names the fourth word of each entry, crb_d, as well; the field meanings of the entry words are not given by any source held here. The census sees both loads and stores to the first word (the kernel routines that free a buffer and handle its errors store to it), so access is rw; the grade stays inferred because no source states it."
 
 
 [registers.crb_b]
@@ -592,7 +592,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_WSTAT at image offset 0x15fa30 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 from = "Linux 2.5.40 SN1 register headers: IIO_WSTAT (name and offset), ii_wstat structure; shipped IRIX kernel I/O error handlers (read sites)"
-doc = "Crosstalk widget status. The register's name and layout are from the header; the header gives no access type, so the census reads it as read-only and the register is graded inferred. The shipped kernel's I/O error handlers only read it, which agrees with r but does not show the register cannot be written. The reset is the power-on table value recorded for this offset in the census unit. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_WSTAT; the header's short name is WSTAT."
+doc = "Crosstalk widget status. The register's name and layout are from the header; the header gives no access type, so the census reads it as read-only and the register is graded inferred. The shipped kernel's I/O error handlers only read it, which agrees with r but does not show the register cannot be written. The reset is the power-on table value for this offset. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_WSTAT; the header's short name is WSTAT."
 rsvd = 0xfffffffeff00fdc0
 
 [registers.widget_status.fields]
@@ -661,14 +661,14 @@ test_err_capture = { bits = [54, 54], grade = "established", from = "Linux 2.5.4
 
 [registers.incoming_error_header_1]
 offset = 0x400220
-access = "r"
+access = "rw"
 width = 64
 grade = "inferred"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_IIEPH1 at image offset 0x15fdc0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 from = "Linux 2.5.40 SN1 register headers: IIO_IIEPH1 (name and offset), ii_iieph1 structure; shipped IRIX kernel I/O error handlers (read sites)"
-doc = "Incoming error packet header, part 1. The register's name and layout are from the header; the header gives no access type. The shipped kernel's I/O error handlers only read it, so access is r; that is a reading of observed use, not a stated access, and the register stays graded inferred. The reset is the power-on table value recorded for this offset in the census unit. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIEPH1; the header's short name is IIEPH1."
+doc = "Incoming error packet header, part 1. The register's name and layout are from the header; the header gives no access type. The shipped kernel's I/O error handlers read it and the block-transfer error handler stores to it, so access is rw; that is a reading of observed use, not a stated access, and the register stays graded inferred. The reset is the power-on table value for this offset. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIEPH1; the header's short name is IIEPH1."
 rsvd = 0xffffeef080080080
 
 [registers.incoming_error_header_1.fields]
@@ -681,14 +681,14 @@ valid = { bits = [44, 44], grade = "established", from = "Linux 2.5.40 SN1 regis
 
 [registers.incoming_error_header_2]
 offset = 0x400228
-access = "r"
+access = "rw"
 width = 64
 grade = "inferred"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry II_IIEPH2 at image offset 0x15fdd8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
 from = "Linux 2.5.40 SN1 register headers: IIO_IIEPH2 (name and offset), ii_iieph2 structure; shipped IRIX kernel I/O error handlers (read sites)"
-doc = "Incoming error packet header, part 2. The register's name and layout are from the header; the header gives no access type. The shipped kernel's I/O error handlers only read it, so access is r; that is a reading of observed use, not a stated access, and the register stays graded inferred. The reset is the power-on table value recorded for this offset in the census unit. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIEPH2; the header's short name is IIEPH2."
+doc = "Incoming error packet header, part 2. The register's name and layout are from the header; the header gives no access type. The shipped kernel's I/O error handlers reach it with one store in the block-transfer error handler and no load the census sees, so access is rw as a reading that covers both; that is a reading of observed use, not a stated access, and the register stays graded inferred. The reset is the power-on table value for this offset. The rsvd mask is the structure's members named reserved; it is the header's naming only. The register name is ours, spelled out from the header's description of IIO_IIEPH2; the header's short name is IIEPH2."
 rsvd = 0xfffffec000000000
 
 [registers.incoming_error_header_2.fields]

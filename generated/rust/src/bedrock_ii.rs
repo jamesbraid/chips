@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_ii/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8b190b9e105333479f6795fa0ffec17627f6591c4cd28ec31450bc941c7b589d
+// input sha256 5648a7304454539d8ce4b81597a3cb34dcf5f988dfcbaa24aaaa17d69f762e4b
 // Bedrock I/O interface (II) registers: field layouts, block transfer engines and reset values
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -880,7 +880,7 @@ pub mod crosstalk_timeout_threshold {
         }
     }
 }
-/// Write-one-to-clear. Clears the named bits elsewhere in the unit. The Itanium probe writes all ones; a bit written with one reads back as zero. (established)
+/// Write-one-to-clear. Clears the named bits elsewhere in the unit. The Itanium probe writes all ones; a bit written with one reads back as zero. The cen (established)
 pub mod error_clear {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x4001f8;

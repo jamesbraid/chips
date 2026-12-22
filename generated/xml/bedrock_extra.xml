@@ -2,12 +2,8 @@
 <!-- generated from devices/bedrock/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4f476c9d53087fc646a182b3e0884316e87c78fcf93ff42d11e43f7a0164850a -->
-<genxml unit="bedrock_extra" prefix="BEDROCK" title="Hub and Bedrock network-controller registers outside the census">
-  <struct name="NODE_REGION_MASK" size="8" grade="established" register="yes" offset="0x18" access="r" reset="unknown">
-  </struct>
-  <struct name="MEM_BANK_CONFIG" size="8" grade="established" register="yes" offset="0x780008" access="rw" reset="unknown">
-  </struct>
+<!-- input sha256 1ba1614541495e46ad7b1570d982f6526276bd631d950a4966359877232a0b8c -->
+<genxml unit="bedrock_extra" prefix="BEDROCK" title="Bedrock constants outside the census">
   <constant name="II_CREDIT_TIMEOUT" value="0x4001e0" grade="established"/>
   <constant name="II_READ_RESP_PRESCALE_B_54_32" value="0x7fffff00000000" grade="established"/>
   <constant name="II_READ_RESP_TIMEOUT_B_59_55" value="0xf80000000000000" grade="established"/>

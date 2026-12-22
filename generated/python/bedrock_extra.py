@@ -1,13 +1,13 @@
 """generated from devices/bedrock/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 4f476c9d53087fc646a182b3e0884316e87c78fcf93ff42d11e43f7a0164850a
-Hub and Bedrock network-controller registers outside the census"""
+input sha256 1ba1614541495e46ad7b1570d982f6526276bd631d950a4966359877232a0b8c
+Bedrock constants outside the census"""
 
 UNIT = 'bedrock_extra'
-REGISTERS = {'node_region_mask': {'offset': 24, 'access': 'r', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'mem_bank_config': {'offset': 7864328, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
+REGISTERS = {}
 WORDS = {}
-FIELDS = {'node_region_mask': {}, 'mem_bank_config': {}}
+FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
 CONSTANTS = {'II_CREDIT_TIMEOUT': {'value': 4194784, 'count': 1, 'stride': 1}, 'II_READ_RESP_PRESCALE_B_54_32': {'value': 36028792723996672, 'count': 1, 'stride': 1}, 'II_READ_RESP_TIMEOUT_B_59_55': {'value': 1116892707587883008, 'count': 1, 'stride': 1}, 'II_TAIL_TIMEOUT': {'value': 4194800, 'count': 1, 'stride': 1}, 'MEM_BANK_CONFIG_BANK_SELECT': {'value': 12884901888, 'count': 1, 'stride': 1}, 'MEM_BANK_CONFIG_B_58_56': {'value': 504403158265495552, 'count': 1, 'stride': 1}, 'MEM_BANK_CONFIG_LANE_ENABLE': {'value': 3, 'count': 1, 'stride': 1}, 'MEM_BANK_CONFIG_LANE_SIZE': {'value': 240, 'count': 1, 'stride': 1}, 'NIC_ACCESS_HUB_PHYS_LOW': {'value': 31473712, 'count': 1, 'stride': 1}, 'NODE_SHIFT': {'value': 33, 'count': 1, 'stride': 1}, 'PI_ERROR_SPOOL_SIZE_BASE': {'value': 4096, 'count': 1, 'stride': 1}}

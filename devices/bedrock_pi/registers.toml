@@ -60,13 +60,13 @@ rp_region_present = { bits = [63, 0], grade = "established", doc = "One bit per 
 
 [registers.cpu_num]
 offset = 0x20
-access = "r"
+access = "rw"
 width = 64
 grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_CPU_NUM at image offset 0x15ee00 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Read by a processor to learn its own slot and interface. Bit 0 is the slot (0 for CPU A, 1 for CPU B); bit 1 is the interface (0 for PI0, 1 for PI1)."
+doc = "Read by a processor to learn its own slot and interface. Bit 0 is the slot (0 for CPU A, 1 for CPU B); bit 1 is the interface (0 for PI0, 1 for PI1). The census also sees stores to it (the PROM writes it), so access is rw."
 
 [registers.cpu_num.fields]
 cn_cpu_num = { bits = [0, 0], grade = "established", doc = "0 is CPU A, 1 is CPU B." }

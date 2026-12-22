@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_ni/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7594b55861f7d28162cf273bdcba9b09b7117393b399162cb1d8306e4bcd90ba -->
+<!-- input sha256 f4aeda853297a257d5e046fe0cbc1feb965f2d59f31514b48f92fa0122e79640 -->
 
 # Bedrock network interface (NI) registers: field layouts, port error bits and routing tables
 
@@ -24,7 +24,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `channel_test` | 0x680028 | rw | 64 |  |  | unknown | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `port_parms` | 0x680030 | rw | 64 |  |  | 0x7a3ff1bf0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `channel_age` | 0x680038 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `port_errors` | 0x680100 | r | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `port_errors` | 0x680100 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `port_header_a` | 0x680108 | r | 64 |  |  | unknown | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `port_header_b` | 0x680110 | r | 64 |  |  | unknown | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `port_sideband` | 0x680118 | r | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
@@ -126,7 +126,7 @@ Age at which request and reply packets enter the fabric. The header's comment sa
 
 ### Register `port_errors`
 
-Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0 to it after reading the error clear register; what a write does is unknown.
+Latched link-port and problem-message errors. The header's comment says reads do not change the register and bits 52 to 24 assert the network interface interrupt (inferred from the comment). The header's comment says the eight-bit counters do not wrap. The PROM and the shipped IRIX kernel write 0 to it after reading the error clear register; what a write does is unknown. The census sees stores at 5 sites and loads at 3, so access is rw.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
