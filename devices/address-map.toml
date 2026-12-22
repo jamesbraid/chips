@@ -2,6 +2,7 @@
 # No `length` means the page gives no extent. `unit` is a register-map unit name, or "none" when no register map covers the window.
 # `kind` is registers, ram, flash, rom, or bus for a slot or bus window. `space` is "physical" (default) or "node-local":
 # a node-local `base` is an offset that `base_formula` turns into a physical address. retools tools/defs/address-map-check reads this file.
+# `repo` names the sibling repository (tools/config/inventory-siblings.json) that holds the unit.
 
 # ---- IP12 (R3000 Indigo, Personal IRIS) ----
 
@@ -493,9 +494,34 @@ name = "CRIME registers"
 base = 0x14000000
 length = 0x2000000
 unit = "crime"
+repo = "crime"
 kind = "registers"
 grade = "established"
 from = ["devices/crime/README.md#addresses-and-widths", "devices/crime/README.md#dma-banks-and-descriptors"]
+
+[[region]]
+platform = "ip32"
+name = "rendering engine register window, five 4 KiB sets"
+base = 0x15000000
+length = 0x5000
+unit = "re"
+repo = "crime"
+kind = "registers"
+grade = "established"
+note = "Interface buffer at +0x0, TLB at +0x1000, pixel pipeline at +0x2000, memory transfer engine at +0x3000 and status at +0x4000 (CRIME 1.5 Specification, figure 7-3). Offsets in the unit are from this base (space re)."
+from = ["devices/crime/README.md#rendering-engine-registers-pixel-pipeline-first-group"]
+
+[[region]]
+platform = "ip32"
+name = "memory transfer engine registers, the fourth set of the rendering engine"
+base = 0x15003000
+length = 0x1000
+unit = "mte"
+repo = "crime"
+kind = "registers"
+grade = "established"
+note = "The unit's offsets are in space re, from the rendering engine base 0x15000000 (its first register is at offset 0x3000), not from this region's base."
+from = ["devices/crime/README.md#rendering-engine-registers-pixel-pipeline-first-group", "devices/crime/README.md#memory-transfer-engine-registers"]
 
 [[region]]
 platform = "ip32"
@@ -503,6 +529,7 @@ name = "GBE aperture, register block at its start"
 base = 0x16000000
 length = 0x1000000
 unit = "gbe"
+repo = "crime"
 kind = "registers"
 grade = "inferred"
 from = ["devices/gbe/README.md#display-register-map-published-specification"]
