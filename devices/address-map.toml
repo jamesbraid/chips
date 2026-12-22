@@ -6,7 +6,7 @@
 # `base_formula` is an expression over integer literals, `base`, `nasid`, `widget`, `|`, `+`, `<<` and parentheses (retools address_map.region_address
 # evaluates it). It gives the full address a processor issues, access-segment bits included, and writes a fixed widget as a constant; `widget` is
 # for a widget probed at run time. A rule no such expression holds goes in `base_note`; with no expression, `base_formula` is absent.
-# IP27 and IP35 rows are M mode (node number at bit 32 on IP27, bit 33 on IP35); a unit's offsets start at its region's `base`.
+# IP27 and IP35 rows are M mode (node number at bit 32 on IP27, bit 33 on IP35). `base` is an offset in the window and a unit's offsets are offsets in that same window; a unit that shares a window with another has a row nested in it, from its first register to the end of its last.
 
 # ---- IP12 (R3000 Indigo, Personal IRIS) ----
 
@@ -929,6 +929,383 @@ grade = "established"
 note = "A direct-connect widget answers at widget number 0; for a Crossbow that is its base widget number."
 from = ["devices/hub/io-interface.md#widget-numbers-on-a-direct-hub-to-bridge-link", "devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full"]
 
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_pi_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x0
+length = 0x4c0
+unit = "hub_pi_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The hub_pi_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_md_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x200000
+length = 0x20100
+unit = "hub_md_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The hub_md_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x400000
+length = 0x30010
+unit = "hub_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The hub_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_ni_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x600000
+length = 0x38180
+unit = "hub_ni_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The hub_ni_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_windows pi_gfx_window"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x300
+length = 0x50
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The pi_gfx_window register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_windows md_perf_cnt"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x210010
+length = 0x30
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The md_perf_cnt register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_windows md_ureg0"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x220000
+length = 0x40
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The md_ureg0 register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_windows md_ureg1"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x220080
+length = 0x80
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The md_ureg1 register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_windows iio_ioprb"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x400198
+length = 0x48
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The iio_ioprb register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_windows iio_prte"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x400308
+length = 0x40
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The iio_prte register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_windows ni_age"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x600500
+length = 0x40
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The ni_age register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_windows ni_meta_table"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x638000
+length = 0x100
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The ni_meta_table register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias: hub_windows ni_local_table"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x638100
+length = 0x80
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The ni_local_table register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_pi_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x0
+length = 0x4c0
+unit = "hub_pi_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The hub_pi_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_md_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x200000
+length = 0x20100
+unit = "hub_md_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The hub_md_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x400000
+length = 0x30010
+unit = "hub_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The hub_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_ni_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x600000
+length = 0x38180
+unit = "hub_ni_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The hub_ni_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_windows pi_gfx_window"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x300
+length = 0x50
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The pi_gfx_window register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_windows md_perf_cnt"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x210010
+length = 0x30
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The md_perf_cnt register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_windows md_ureg0"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x220000
+length = 0x40
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The md_ureg0 register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_windows md_ureg1"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x220080
+length = 0x80
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The md_ureg1 register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_windows iio_ioprb"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x400198
+length = 0x48
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The iio_ioprb register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_windows iio_prte"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x400308
+length = 0x40
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The iio_prte register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_windows ni_age"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x600500
+length = 0x40
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The ni_age register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_windows ni_meta_table"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x638000
+length = 0x100
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The ni_meta_table register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias: hub_windows ni_local_table"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x638100
+length = 0x80
+unit = "hub_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The ni_local_table register of hub_windows, at the offset the unit gives, inside the whole-window row."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Crossbow, widget 0: xbow_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x0 << 24 | base"
+base = 0x60
+length = 0x27c
+unit = "xbow_extra"
+kind = "registers"
+grade = "established"
+note = "The xbow_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["devices/hub/io-interface.md#widget-numbers-on-a-direct-hub-to-bridge-link", "devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full"]
+
 # ---- IP35 (Origin 300/3000 Bedrock, M mode): node number at bit 33 ----
 
 [[region]]
@@ -981,6 +1358,258 @@ kind = "registers"
 grade = "established"
 access_widths = [64]
 note = "The same registers as the local alias, reached by node number."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias: bedrock_pi"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x0
+length = 0x50218
+unit = "bedrock_pi"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_pi registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias: bedrock_ii"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x400000
+length = 0x30010
+unit = "bedrock_ii"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_ii registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias: bedrock_lb"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x600000
+length = 0xc040
+unit = "bedrock_lb"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_lb registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias: bedrock_ni"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x680000
+length = 0x2008
+unit = "bedrock_ni"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_ni registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias: bedrock_xb"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x700000
+length = 0x198
+unit = "bedrock_xb"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_xb registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias: bedrock_md"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x780000
+length = 0x60048
+unit = "bedrock_md"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_md registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias: bedrock_windows gfx_window"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x300
+length = 0x50
+unit = "bedrock_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The gfx_window register of bedrock_windows, at the offset the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias: bedrock_extra node_region_mask"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x18
+length = 0x8
+unit = "bedrock_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The node_region_mask register of bedrock_extra, at the offset the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias: bedrock_extra mem_bank_config"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x780008
+length = 0x8
+unit = "bedrock_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The mem_bank_config register of bedrock_extra, at the offset the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias: bedrock_pi"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x0
+length = 0x50218
+unit = "bedrock_pi"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_pi registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias: bedrock_ii"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x400000
+length = 0x30010
+unit = "bedrock_ii"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_ii registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias: bedrock_lb"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x600000
+length = 0xc040
+unit = "bedrock_lb"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_lb registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias: bedrock_ni"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x680000
+length = 0x2008
+unit = "bedrock_ni"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_ni registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias: bedrock_xb"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x700000
+length = 0x198
+unit = "bedrock_xb"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_xb registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias: bedrock_md"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x780000
+length = 0x60048
+unit = "bedrock_md"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The bedrock_md registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias: bedrock_windows gfx_window"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x300
+length = 0x50
+unit = "bedrock_windows"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The gfx_window register of bedrock_windows, at the offset the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias: bedrock_extra node_region_mask"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x18
+length = 0x8
+unit = "bedrock_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The node_region_mask register of bedrock_extra, at the offset the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias: bedrock_extra mem_bank_config"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x780008
+length = 0x8
+unit = "bedrock_extra"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The mem_bank_config register of bedrock_extra, at the offset the unit gives, inside the whole-window row."
 from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
 
 [[region]]
@@ -1134,6 +1763,19 @@ kind = "registers"
 grade = "established"
 note = "Observed on real Origin 300s: the crossbar is at widget 0 and the Hub enters it at port 0xa."
 from = "platforms/ip35/address-map.md#composing-an-xbridge-device-address"
+
+[[region]]
+platform = "ip35"
+name = "Crossbow, widget 0 (Origin 300 IO8): xbow_extra"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x0 << 24 | base"
+base = 0x60
+length = 0x27c
+unit = "xbow_extra"
+kind = "registers"
+grade = "established"
+note = "The xbow_extra registers, at the offsets the unit gives, inside the whole-window row."
+from = ["platforms/ip35/address-map.md#composing-an-xbridge-device-address"]
 
 [[region]]
 platform = "ip35"

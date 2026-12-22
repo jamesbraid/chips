@@ -1,11 +1,11 @@
 """generated from devices/bedrock/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 66f55031d6b9d645d30480ba1e0a6af5318d45684c099683530c5dd69e1b2d79
+input sha256 4f476c9d53087fc646a182b3e0884316e87c78fcf93ff42d11e43f7a0164850a
 Hub and Bedrock network-controller registers outside the census"""
 
 UNIT = 'bedrock_extra'
-REGISTERS = {'node_region_mask': {'offset': 16777240, 'access': 'r', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'mem_bank_config': {'offset': 33030152, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
+REGISTERS = {'node_region_mask': {'offset': 24, 'access': 'r', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'mem_bank_config': {'offset': 7864328, 'access': 'rw', 'width': 64, 'count': 1, 'stride': 8, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
 WORDS = {}
 FIELDS = {'node_region_mask': {}, 'mem_bank_config': {}}
 ENUMS = {}

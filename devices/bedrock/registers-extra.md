@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 66f55031d6b9d645d30480ba1e0a6af5318d45684c099683530c5dd69e1b2d79 -->
+<!-- input sha256 4f476c9d53087fc646a182b3e0884316e87c78fcf93ff42d11e43f7a0164850a -->
 
 # Hub and Bedrock network-controller registers outside the census
 
@@ -13,8 +13,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `node_region_mask` | 0x1000018 | r | 64 |  |  | unknown | established |  |
-| `mem_bank_config` | 0x1f80008 | rw | 64 |  |  | unknown | established |  |
+| `node_region_mask` | 0x18 | r | 64 |  |  | unknown | established |  |
+| `mem_bank_config` | 0x780008 | rw | 64 |  |  | unknown | established |  |
 
 ### Register `node_region_mask`
 

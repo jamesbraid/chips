@@ -8,13 +8,13 @@ public_from = ["census:", "shipped IRIX"]
 offset_macro = "bare"
 
 [registers.node_region_mask]
-offset = 0x1000018
+offset = 0x18
 access = "r"
 width = 64
 grade = "established"
 
 [registers.mem_bank_config]
-offset = 0x1f80008
+offset = 0x780008
 access = "rw"
 width = 64
 grade = "established"

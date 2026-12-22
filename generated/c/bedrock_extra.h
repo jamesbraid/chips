@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 66f55031d6b9d645d30480ba1e0a6af5318d45684c099683530c5dd69e1b2d79 */
+/* input sha256 4f476c9d53087fc646a182b3e0884316e87c78fcf93ff42d11e43f7a0164850a */
 /* Hub and Bedrock network-controller registers outside the census */
 #ifndef BEDROCK_GEN_H
 #define BEDROCK_GEN_H
@@ -11,10 +11,10 @@
 
 
 /* node_region_mask: r64, reset unknown */
-#define BEDROCK_NODE_REGION_MASK                     0x1000018 /* established */
+#define BEDROCK_NODE_REGION_MASK                     0x000018 /* established */
 
 /* mem_bank_config: rw64, reset unknown */
-#define BEDROCK_MEM_BANK_CONFIG                      0x1f80008 /* established */
+#define BEDROCK_MEM_BANK_CONFIG                      0x780008 /* established */
 
 #define BEDROCK_II_CREDIT_TIMEOUT                    0x4001e0u /* established */
 /* established */
