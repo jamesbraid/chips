@@ -2,7 +2,7 @@
 # No `length` means the page gives no extent. `unit` is a register-map unit name, or "none" when no register map covers the window.
 # `kind` is registers, ram, flash, rom, or bus for a slot or bus window. `space` is "physical" (default) or "node-local":
 # a node-local `base` is an offset that `base_formula` turns into a physical address. retools tools/defs/address-map-check reads this file.
-# `repo` names the sibling repository (tools/config/inventory-siblings.json) that holds the unit.
+# `repo` names the sibling repository (tools/config/inventory-siblings.json) that holds the unit. `access_widths` lists the bus widths in bits that software uses on the window.
 
 # ---- IP12 (R3000 Indigo, Personal IRIS) ----
 
@@ -216,6 +216,7 @@ length = 0x80
 unit = "dp8573a"
 kind = "registers"
 grade = "established"
+access_widths = [8, 32]
 from = "devices/dp8573a/README.md#window-and-byte-lane-established"
 
 [[region]]
@@ -405,6 +406,7 @@ length = 0x80
 unit = "dp8573a"
 kind = "registers"
 grade = "established"
+access_widths = [8, 32]
 from = "devices/dp8573a/README.md#window-and-byte-lane-established"
 
 [[region]]
@@ -497,6 +499,8 @@ unit = "crime"
 repo = "crime"
 kind = "registers"
 grade = "established"
+access_widths = [64]
+note = "The specification takes doubleword accesses only. PROM and diagnostic code also reads some registers with 32-bit loads; whether the chip accepts them is unknown, so 32 is left out."
 from = ["devices/crime/README.md#addresses-and-widths", "devices/crime/README.md#dma-banks-and-descriptors"]
 
 [[region]]
@@ -590,6 +594,8 @@ length = 0x80000
 unit = "mace_pci"
 kind = "registers"
 grade = "established"
+access_widths = [8, 16, 32]
+note = "Registers are 32-bit words. Linux also reads and writes configuration data (offset 0xcfc) in bytes and halfwords at swizzled lanes; the IRIX kernel and PROM use words. Whether the chip itself accepts narrow accesses is unknown."
 from = ["platforms/ip32/mace-base.md#address-map", "devices/mace_pci/registers.toml"]
 
 [[region]]
@@ -649,6 +655,8 @@ length = 0x10000
 unit = "mace_isa"
 kind = "registers"
 grade = "established"
+access_widths = [32, 64]
+note = "Registers are 64-bit. The stock PROM reaches the miscellaneous control register with 4-byte accesses at 0x1f310008 and 0x1f31000c; Linux and the BSDs use 8-byte accesses. Whether the chip accepts a 4-byte access is unknown."
 from = ["devices/mace_isa/README.md#register-layout", "devices/mace_isa/registers.toml"]
 
 [[region]]
