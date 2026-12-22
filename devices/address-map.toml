@@ -195,7 +195,7 @@ length = 0x40
 unit = "int2"
 kind = "registers"
 grade = "established"
-from = "devices/int2/README.md#register-window-software-expectation"
+from = "devices/int2/README.md#register-window-established"
 
 [[region]]
 platform = "ip12"
@@ -214,8 +214,8 @@ base = 0x1fb80e00
 length = 0x80
 unit = "dp8573a"
 kind = "registers"
-grade = "software expectation"
-from = "devices/dp8573a/README.md#window-and-byte-lane-software-expectation"
+grade = "established"
+from = "devices/dp8573a/README.md#window-and-byte-lane-established"
 
 [[region]]
 platform = "ip12"
@@ -384,7 +384,7 @@ length = 0x40
 unit = "int2"
 kind = "registers"
 grade = "established"
-from = "devices/int2/README.md#register-window-software-expectation"
+from = "devices/int2/README.md#register-window-established"
 
 [[region]]
 platform = "ip20"
@@ -403,8 +403,8 @@ base = 0x1fb80e00
 length = 0x80
 unit = "dp8573a"
 kind = "registers"
-grade = "software expectation"
-from = "devices/dp8573a/README.md#window-and-byte-lane-software-expectation"
+grade = "established"
+from = "devices/dp8573a/README.md#window-and-byte-lane-established"
 
 [[region]]
 platform = "ip20"
@@ -454,7 +454,7 @@ base = 0x1fb80000
 unit = "none"
 kind = "registers"
 grade = "established"
-from = ["devices/hal2/registers-extra.toml", "software/firmware/ip22/prom-environment.md#review-ip22-prom-environment-f3d2d71"]
+from = ["devices/hal2/registers-extra.toml", "software/firmware/ip22/prom-environment.md#checks-against-the-linux-headers-and-the-emulator"]
 
 [[region]]
 platform = "ip22"
@@ -463,7 +463,7 @@ base = 0x1fbd9800
 unit = "none"
 kind = "registers"
 grade = "established"
-from = "software/firmware/ip22/prom-environment.md#review-ip22-prom-environment-f3d2d71"
+from = "software/firmware/ip22/prom-environment.md#checks-against-the-linux-headers-and-the-emulator"
 
 [[region]]
 platform = "ip22"
