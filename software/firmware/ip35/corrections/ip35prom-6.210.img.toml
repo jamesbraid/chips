@@ -808,41 +808,6 @@ why = "walking it reaches 0xc00000001fd5aaf0, which is no instruction, and no co
 
 [[split]]
 segment = "ip35prom"
-address = "0xc00000001fc00400"
-why = "jump target at 0x0 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc01398"
-why = "jump target at 0x8 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc014b4"
-why = "jump target at 0x10 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc014dc"
-why = "jump target at 0x48 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc014e4"
-why = "jump target at 0x20 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc01538"
-why = "jump target at 0x50 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc01540"
-why = "jump target at 0x18 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
 address = "0xc00000001fc01c3c"
 why = "inside the entry at 0xc00000001fc01bac; also reached from 0xc00000001fc00000"
 
@@ -855,26 +820,6 @@ why = "inside the entry at 0xc00000001fc01bac; also reached from 0xc00000001fc00
 segment = "ip35prom"
 address = "0xc00000001fc01f64"
 why = "inside the entry at 0xc00000001fc01bac; also reached from 0xc00000001fc02098, 0xc00000001fc021c4, 0xc00000001fc022b8, 0xc00000001fc023ac, 0xc00000001fc024a0, 0xc00000001fc02594, 0xc00000001fc05594"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc01fec"
-why = "jump target at 0x28 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc020d0"
-why = "jump target at 0x380 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc02694"
-why = "jump target at 0x300 in the vector table, entered by the CPU rather than called"
-
-[[split]]
-segment = "ip35prom"
-address = "0xc00000001fc048d8"
-why = "inside the entry at 0xc00000001fc04854; also reached from 0xc00000001fc014d4"
 
 [[split]]
 segment = "ip35prom"

@@ -3,8 +3,8 @@ sha256 = "0dbd5d5f7027e380383ce81523e1f614d58343ca82e07ec48bb4740b287eba0e"
 [[merge]]
 segment = "ip27prom"
 address = "0xc00000001fc011a4"
-into = "0xc00000001fc00000"
-why = "only code that reaches it is 0xc00000001fc00000, which ends where it starts"
+into = "0xc00000001fc00800"
+why = "only code that reaches it is 0xc00000001fc00800, which ends where it starts"
 
 [[merge]]
 segment = "ip27prom"
@@ -1485,11 +1485,6 @@ why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00
 segment = "ip27prom"
 address = "0xc00000001fc02788"
 why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc02934, 0xc00000001fc02a60, 0xc00000001fc02b54, 0xc00000001fc02c48, 0xc00000001fc02d3c, 0xc00000001fc02e30, 0xc00000001fc052cc"
-
-[[split]]
-segment = "ip27prom"
-address = "0xc00000001fc04c34"
-why = "inside the entry at 0xc00000001fc04bd0; also reached from 0xc00000001fc01c2c"
 
 [[split]]
 segment = "ip27prom"
