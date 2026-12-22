@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "c53ff99d9ba6128d93a1a562ad495cf2e211c3ce6f6a2c77f4da77e6a9f236d6",
+ "input_sha256": "60c5773e45ec5e0d16715bfeeac9c25e54e39e21799ac0d00b8c2785c3a9c69a",
  "schema": "defs-flat/1",
  "source": "devices/hub_ni/registers-extra.toml",
  "profile": "public",
@@ -1331,6 +1331,15 @@
   },
   {
    "unit": "hub_ni_extra",
+   "kind": "field",
+   "name": "ni_meta_entry.exit_port",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "public Linux SN0 Hub network interface header: NMT_EXIT_PORT_MASK"
+  },
+  {
+   "unit": "hub_ni_extra",
    "kind": "register",
    "name": "ni_local_entry",
    "offset": 6521096,
@@ -1342,6 +1351,15 @@
    "reset": "unknown",
    "grade": "inferred",
    "from": "public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants)"
+  },
+  {
+   "unit": "hub_ni_extra",
+   "kind": "field",
+   "name": "ni_local_entry.exit_port",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "public Linux SN0 Hub network interface header: NLT_EXIT_PORT_MASK"
   },
   {
    "unit": "hub_ni_extra",

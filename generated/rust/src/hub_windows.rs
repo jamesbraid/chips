@@ -1,8 +1,8 @@
 // @generated from devices/hub_windows/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5ca2c64bd070f2e8be18738756e0e6370a9c3546ad4d41c46be9e7c6cc028183
-// Hub register arrays whose extent is a fact of its own
+// input sha256 bcc5d659a29662ec7e5730f2148de6abc55f3d4ff1a00b3e8cd68e2703cba80d
+// Hub register arrays for the runs without a name per entry
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
@@ -44,39 +44,25 @@ pub mod enums {
     }
 }
 
-/// The graphics registers of both processor slots as one window: page, credit counter, bias, interrupt counter and interrupt comparator for slot A, then  (established)
-pub mod pi_gfx_window {
+/// Memory/directory performance counters 1 to 5 as one array, with the layout of counter 0 (md_perf_cnt0 in the hub memory unit). The header gives no acc (inferred)
+pub mod md_perf_cnt1 {
     pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x300;
-    pub const COUNT: u32 = 10;
+    pub const OFFSET: u64 = 0x210018;
+    pub const COUNT: u32 = 5;
     pub const STRIDE: u64 = 8;
 }
-/// The six memory/directory performance counters as one array. The header gives no access type, so rw is an assumption. (inferred)
-pub mod md_perf_cnt {
+/// Microcontroller and UART 0 registers 2 to 7 as one array; registers 0 and 1 are listed under their own names in the hub unit. The header gives no acce (inferred)
+pub mod md_ureg0_2 {
     pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x210010;
+    pub const OFFSET: u64 = 0x220010;
     pub const COUNT: u32 = 6;
     pub const STRIDE: u64 = 8;
 }
-/// The eight microcontroller and UART 0 registers as one array. The same storage is listed one by one where the census reaches it. The header gives no ac (inferred)
-pub mod md_ureg0 {
+/// The I/O partial-request buffer entries 8 to f as one array, eight bytes apart. Entry 0 is iio_ioprb_0 in the hub unit and has the same layout. The hea (inferred)
+pub mod iio_ioprb_8 {
     pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x220000;
+    pub const OFFSET: u64 = 0x4001a0;
     pub const COUNT: u32 = 8;
-    pub const STRIDE: u64 = 8;
-}
-/// The sixteen microcontroller and UART 1 registers as one array. They are also listed one by one under their own names; this is the same storage seen as (established)
-pub mod md_ureg1 {
-    pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x220080;
-    pub const COUNT: u32 = 16;
-    pub const STRIDE: u64 = 8;
-}
-/// The nine I/O partial-request buffer entries (0, then 8 to f) as one array; entry 0 sits at the first offset and entries 8 to f follow, eight bytes apa (inferred)
-pub mod iio_ioprb {
-    pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x400198;
-    pub const COUNT: u32 = 9;
     pub const STRIDE: u64 = 8;
     pub mod error { // bits 48:48, established
         pub const SHIFT: u32 = 48;
@@ -151,11 +137,11 @@ pub mod iio_ioprb {
         }
     }
 }
-/// The eight PIO read address table entries as one array. The header gives no access type, so rw is an assumption. (inferred)
-pub mod iio_prte {
+/// PIO read address table entries 1 to 7 as one array. Entry 0 is iio_prte_0 in the hub unit and has the same layout. The header gives no access type, so (inferred)
+pub mod iio_prte_1 {
     pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x400308;
-    pub const COUNT: u32 = 8;
+    pub const OFFSET: u64 = 0x400310;
+    pub const COUNT: u32 = 7;
     pub const STRIDE: u64 = 8;
     pub mod valid { // bits 56:56, established
         pub const SHIFT: u32 = 56;
@@ -190,47 +176,6 @@ pub mod iio_prte {
     pub mod addr { // bits 40:3, established
         pub const SHIFT: u32 = 3;
         pub const MASK: u64 = 0x3fffffffff;
-        pub const fn get(v: u64) -> u64 {
-            (v >> SHIFT) & MASK
-        }
-        pub const fn set(v: u64, x: u64) -> u64 {
-            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
-        }
-    }
-}
-/// The eight network age-control registers as one array: CPU 0 memory, CPU 0 PIO, CPU 1 memory, CPU 1 PIO, GBR memory, GBR PIO, I/O memory, I/O PIO, in t (inferred)
-pub mod ni_age {
-    pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x600500;
-    pub const COUNT: u32 = 8;
-    pub const STRIDE: u64 = 8;
-}
-/// The 32-entry meta routing table as one array, replacing the split of the first entry and the other 31. Each entry holds the exit port. The header give (inferred)
-pub mod ni_meta_table {
-    pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x638000;
-    pub const COUNT: u32 = 32;
-    pub const STRIDE: u64 = 8;
-    pub mod exit_port { // bits 3:0, established
-        pub const SHIFT: u32 = 0;
-        pub const MASK: u64 = 0xf;
-        pub const fn get(v: u64) -> u64 {
-            (v >> SHIFT) & MASK
-        }
-        pub const fn set(v: u64, x: u64) -> u64 {
-            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
-        }
-    }
-}
-/// The 16-entry local routing table as one array, replacing the split of the first entry and the other 15. Each entry holds the exit port. The header giv (inferred)
-pub mod ni_local_table {
-    pub const WIDTH: u32 = 64;
-    pub const OFFSET: u64 = 0x638100;
-    pub const COUNT: u32 = 16;
-    pub const STRIDE: u64 = 8;
-    pub mod exit_port { // bits 3:0, established
-        pub const SHIFT: u32 = 0;
-        pub const MASK: u64 = 0xf;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }

@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_ni/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c53ff99d9ba6128d93a1a562ad495cf2e211c3ce6f6a2c77f4da77e6a9f236d6 -->
+<!-- input sha256 60c5773e45ec5e0d16715bfeeac9c25e54e39e21799ac0d00b8c2785c3a9c69a -->
 <genxml unit="hub_ni_extra" prefix="HUB" title="Hub network interface field layouts, port and vector fields, and register offsets outside the census" from="public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants)">
   <enum name="ni_node_mode">
     <value name="more_memory" value="0" grade="established"/>
@@ -177,10 +177,12 @@
     <field name="sequence_error_count" start="0" size="8" type="uint" grade="established" from="public Linux SN0 Hub network interface header: NPE_* masks and shifts"/>
   </struct>
   <struct name="NI_META_ENTRY" size="8" grade="inferred" from="public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants)" register="yes" offset="0x638008" access="rw" count="31" stride="8" reset="unknown">
-    <doc>Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field.</doc>
+    <doc>Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits) and it names no other field; entry 0 has the same layout.</doc>
+    <field name="exit_port" start="0" size="4" type="uint" grade="established" from="public Linux SN0 Hub network interface header: NMT_EXIT_PORT_MASK"/>
   </struct>
   <struct name="NI_LOCAL_ENTRY" size="8" grade="inferred" from="public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants)" register="yes" offset="0x638108" access="rw" count="15" stride="8" reset="unknown">
-    <doc>Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field.</doc>
+    <doc>Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits) and it names no other field; entry 0 has the same layout.</doc>
+    <field name="exit_port" start="0" size="4" type="uint" grade="established" from="public Linux SN0 Hub network interface header: NLT_EXIT_PORT_MASK"/>
   </struct>
   <constant name="NI_BASE" value="0x600000" grade="established"/>
   <constant name="NI_BASE_TABLES" value="0x630000" grade="established"/>

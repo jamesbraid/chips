@@ -33,10 +33,6 @@ prose_offsets = false
 group = "hub_windows.h"
 prose_offsets = false
 
-[units.bedrock_windows]
-group = "bedrock_windows.h"
-prose_offsets = false
-
 [units.ioc3]
 group = "ioc3.h"
 prose_offsets = false
@@ -290,10 +286,6 @@ rust_file = "hub"
 constants = ["NODE_SIZE_BITS_M_MODE", "NODE_SIZE_BITS_N_MODE", "NASID_SHIFT_M_MODE", "NASID_SHIFT_N_MODE", "NASID_BITS_M_MODE", "NASID_BITS_N_MODE", "NASID_LOCAL_BITS", "BWIN_SIZE_BITS_M_MODE", "BWIN_SIZE_BITS_N_MODE", "BWIN_INDEX_BITS", "SWIN_SIZE_BITS", "HUB_REGISTER_WIDGET", "HUB_REGISTER_WINDOW_SIZE"]
 
 [gen.export.units.bedrock]
-base = 0x0
-rust_file = "bedrock"
-
-[gen.export.units.bedrock_windows]
 base = 0x0
 rust_file = "bedrock"
 

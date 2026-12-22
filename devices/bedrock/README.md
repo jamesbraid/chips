@@ -996,7 +996,6 @@ The chip is described unit by unit. Each unit page carries its own behaviour che
 | NI, network interface | [devices/bedrock_ni](../bedrock_ni/README.md) |
 | LB, local block | [devices/bedrock_lb](../bedrock_lb/README.md) |
 | XB, internal crossbar | [devices/bedrock_xb](../bedrock_xb/README.md) |
-| arrays seen as one window | [devices/bedrock_windows](../bedrock_windows/README.md) |
 
 ### Revision differences
 

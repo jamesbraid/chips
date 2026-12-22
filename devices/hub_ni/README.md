@@ -48,9 +48,8 @@ are graded inferred as values software writes. No reset here is a hardware read.
   block-transfer engine controls and the I/O memory and PIO controls, which this unit adds at their
   header offsets.
 - **Routing tables.** The header gives 32 meta entries and 16 local entries, each eight bytes apart.
-  The census names entry 0 of each. The header's exit-port mask is four bits (`0xf`, see
-  [hub_windows](../hub_windows/registers.md)) and it names no other field, so entries 1 to 31 and 1 to 15 are added as arrays of
-  64-bit registers with no field list.
+  The census names entry 0 of each. The header's exit-port mask is four bits (`0xf`) and it names no other field, so entries 1 to 31 and 1 to 15 are added as arrays of
+  64-bit registers whose one field is the exit port.
 - **Other offsets the census does not reach.** The return vector, the PIO protection bits and their
   override register, and the port parameters register are added at their header offsets. The override
   register's unlock value is not in the header and is not imported.

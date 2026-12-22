@@ -179,7 +179,10 @@ count = 31
 access = "rw"
 width = 64
 grade = "inferred"
-doc = "Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field."
+doc = "Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits) and it names no other field; entry 0 has the same layout."
+
+[registers.ni_meta_entry.fields]
+exit_port = { bits = [3, 0], grade = "established", doc = "Exit port, four bits (NMT_EXIT_PORT_MASK 0xf).", from = "public Linux SN0 Hub network interface header: NMT_EXIT_PORT_MASK" }
 
 [registers.ni_local_entry]
 offset = 0x638108
@@ -187,7 +190,10 @@ count = 15
 access = "rw"
 width = 64
 grade = "inferred"
-doc = "Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field."
+doc = "Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits) and it names no other field; entry 0 has the same layout."
+
+[registers.ni_local_entry.fields]
+exit_port = { bits = [3, 0], grade = "established", doc = "Exit port, four bits (NLT_EXIT_PORT_MASK 0xf).", from = "public Linux SN0 Hub network interface header: NLT_EXIT_PORT_MASK" }
 
 # ---- NI: network interface (status, port, vector, routing tables)
 [registers.ni_status_rev_id]

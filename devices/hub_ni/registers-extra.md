@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_ni/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c53ff99d9ba6128d93a1a562ad495cf2e211c3ce6f6a2c77f4da77e6a9f236d6 -->
+<!-- input sha256 60c5773e45ec5e0d16715bfeeac9c25e54e39e21799ac0d00b8c2785c3a9c69a -->
 
 # Hub network interface field layouts, port and vector fields, and register offsets outside the census
 
@@ -260,15 +260,23 @@ Layout of the port error register, ni_port_error, and of its clearing alias, ni_
 
 ### Register `ni_meta_entry`
 
-Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field.
+Meta routing table entries 1 to 31, eight bytes apart from the census entry ni_meta_table0. The header gives the stride and the count of 32 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits) and it names no other field; entry 0 has the same layout.
 
 Array of 31 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3:0 | `exit_port` | established |  | public Linux SN0 Hub network interface header: NMT_EXIT_PORT_MASK | Exit port, four bits (NMT_EXIT_PORT_MASK 0xf). |
+
 ### Register `ni_local_entry`
 
-Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits, see hub_windows) and it names no other field.
+Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. Access is assumed read and write. The header's exit-port mask is 0xf (four bits) and it names no other field; entry 0 has the same layout.
 
 Array of 15 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3:0 | `exit_port` | established |  | public Linux SN0 Hub network interface header: NLT_EXIT_PORT_MASK | Exit port, four bits (NLT_EXIT_PORT_MASK 0xf). |
 
 ## Enums
 

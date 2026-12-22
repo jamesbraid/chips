@@ -1,7 +1,7 @@
 // @generated from devices/hub_ni/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 c53ff99d9ba6128d93a1a562ad495cf2e211c3ce6f6a2c77f4da77e6a9f236d6
+// input sha256 60c5773e45ec5e0d16715bfeeac9c25e54e39e21799ac0d00b8c2785c3a9c69a
 // Hub network interface field layouts, port and vector fields, and register offsets outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1086,6 +1086,16 @@ pub mod ni_meta_entry {
     pub const OFFSET: u64 = 0x638008;
     pub const COUNT: u32 = 31;
     pub const STRIDE: u64 = 8;
+    pub mod exit_port { // bits 3:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Local routing table entries 1 to 15, eight bytes apart from the census entry ni_local_table0. The header gives the stride and the count of 16 entries. (inferred)
 pub mod ni_local_entry {
@@ -1093,6 +1103,16 @@ pub mod ni_local_entry {
     pub const OFFSET: u64 = 0x638108;
     pub const COUNT: u32 = 15;
     pub const STRIDE: u64 = 8;
+    pub mod exit_port { // bits 3:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 pub const NI_BASE: u32 = 0x600000; // established
 pub const NI_BASE_TABLES: u32 = 0x630000; // established

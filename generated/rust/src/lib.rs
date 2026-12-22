@@ -1,7 +1,7 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 75f0bc240dce05e69b4badd9ab510813c99ea878fecc7d7ac03f9a1bd5ce2492
+// input sha256 8495cf53a4cdf7dd11c6d8e70924a5400a5ca938c412d64b9278bb43518831bc
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod ad1843;
@@ -16,7 +16,6 @@ pub mod bedrock_lb;
 pub mod bedrock_md;
 pub mod bedrock_ni;
 pub mod bedrock_pi;
-pub mod bedrock_windows;
 pub mod bedrock_xb;
 pub mod bridge;
 pub mod bridge_extra;

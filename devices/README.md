@@ -19,7 +19,6 @@
 | [bedrock_md/](bedrock_md/README.md) | Bedrock memory and directory (MD) | The memory and directory unit is the Bedrock's memory controller and coherence directory. |
 | [bedrock_ni/](bedrock_ni/README.md) | Bedrock network interface (NI) | The network interface is the Bedrock's NUMAlink port. |
 | [bedrock_pi/](bedrock_pi/README.md) | Bedrock processor interface (PI) | The processor interface is the Bedrock unit a processor touches first and most. |
-| [bedrock_windows/](bedrock_windows/README.md) | Bedrock register arrays (window views) | Not a chip: this unit lists runs of consecutive Bedrock registers as one array each, so that the end of a run is data. |
 | [bedrock_xb/](bedrock_xb/README.md) | Bedrock internal crossbar (XB) | The crossbar is the switch inside the Bedrock node controller that connects its units to one another. |
 | [bridge/](bridge/README.md) | Bridge and XBridge | Mode: spec-backed (the census is compared with the address maps of the Bridge and XBridge specifications, which... |
 | [cad-duo-pci-card/](cad-duo-pci-card/README.md) | Cad Duo PCI card (030-1155-002) | Also known as: CadDuo, CADduo, the SGI Cad Duo PCI Card, the `PCI_ENET` board in `hinv -vm` listings, the IOC3... |
