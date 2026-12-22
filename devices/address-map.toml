@@ -3,6 +3,10 @@
 # `kind` is registers, ram, flash, rom, or bus for a slot or bus window. `space` is "physical" (default) or "node-local":
 # a node-local `base` is an offset that `base_formula` turns into a physical address. retools tools/defs/address-map-check reads this file.
 # `repo` names the sibling repository (tools/config/inventory-siblings.json) that holds the unit. `access_widths` lists the bus widths in bits that software uses on the window.
+# `base_formula` is an expression over integer literals, `base`, `nasid`, `widget`, `|`, `+`, `<<` and parentheses (retools address_map.region_address
+# evaluates it). It gives the full address a processor issues, access-segment bits included, and writes a fixed widget as a constant; `widget` is
+# for a widget probed at run time. A rule no such expression holds goes in `base_note`; with no expression, `base_formula` is absent.
+# IP27 and IP35 rows are M mode (node number at bit 32 on IP27, bit 33 on IP35); a unit's offsets start at its region's `base`.
 
 # ---- IP12 (R3000 Indigo, Personal IRIS) ----
 
@@ -792,14 +796,457 @@ kind = "ram"
 grade = "established"
 from = ["devices/crime/README.md#dma-banks-and-descriptors"]
 
+# ---- IP27 (Origin 200/2000 Hub, M mode): `base` is an offset in the window the formula names ----
+
+[[region]]
+platform = "ip27"
+name = "main memory, cached space, one node's 4 GB slice"
+space = "node-local"
+base_formula = "0xa800000000000000 | nasid << 32 | base"
+base = 0x0
+length = 0x100000000
+unit = "none"
+kind = "ram"
+grade = "established"
+note = "Node field 0 means node 0, except below the cached-alias size, where it means the reader's own node."
+from = ["platforms/ip27/address-decode-nodeless-and-aliases.md#the-five-bases-and-the-compatibility-segments", "platforms/ip27/address-decode-nodeless-and-aliases.md#the-windows-and-which-of-them-mean-my-own-node"]
+
+[[region]]
+platform = "ip27"
+name = "main memory, uncached space, one node's 4 GB slice"
+space = "node-local"
+base_formula = "0x9600000000000000 | nasid << 32 | base"
+base = 0x0
+length = 0x100000000
+unit = "none"
+kind = "ram"
+grade = "established"
+note = "The kernel reaches KLCONFIG here."
+from = ["platforms/ip27/address-decode-nodeless-and-aliases.md#the-five-bases-and-the-compatibility-segments", "platforms/ip27/node-ids-and-assignment.md#short-answers-to-questions-about-node-id-inputs-prom-globals-and-table-addresses"]
+
+[[region]]
+platform = "ip27"
+name = "Hub special, uncached alias of the reader's own low memory"
+space = "node-local"
+base_formula = "0x9000000000000000 | base"
+base = 0x0
+length = 0x10000000
+unit = "none"
+kind = "ram"
+grade = "established"
+note = "Node-less: the node field is not part of the address."
+from = "platforms/ip27/address-decode-nodeless-and-aliases.md#the-windows-and-which-of-them-mean-my-own-node"
+
+[[region]]
+platform = "ip27"
+name = "Hub special, local boot flash"
+space = "node-local"
+base_formula = "0x9000000000000000 | base"
+base = 0x10000000
+length = 0x10000000
+unit = "none"
+kind = "flash"
+grade = "established"
+note = "Node-less. The flash is 1 MB and wraps inside the window."
+from = "platforms/ip27/address-decode-nodeless-and-aliases.md#the-windows-and-which-of-them-mean-my-own-node"
+
+[[region]]
+platform = "ip27"
+name = "Hub special, remote boot flash of node n"
+space = "node-local"
+base_formula = "0x9000000000000000 | nasid << 32 | base"
+base = 0x30000000
+length = 0x10000000
+unit = "none"
+kind = "flash"
+grade = "established"
+from = "platforms/ip27/address-decode-nodeless-and-aliases.md#the-windows-and-which-of-them-mean-my-own-node"
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, local alias (IAlias)"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x0
+length = 0x800000
+unit = "hub"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "Not checked for a node number, so it reaches the reader's own Hub whatever number it holds. PI at 0x0, MD at 0x200000, II at 0x400000, NI at 0x600000."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Hub registers, node-addressed alias"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x1 << 24 | 0x800000 | base"
+base = 0x0
+length = 0x800000
+unit = "hub"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The same registers as the local alias, checked against the node number, so another node can use it."
+from = ["devices/hub/README.md#addresses-established", "devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it"]
+
+[[region]]
+platform = "ip27"
+name = "Crosstalk small window of a widget probed at run time"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | widget << 24 | base"
+base = 0x0
+length = 0x1000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "One 16 MB window per widget number; widget 1 is the Hub's own registers."
+from = ["platforms/ip27/graphics-pipe-in-the-kernel.md#answer", "devices/bridge/routing-and-diagnostics.md#processor-access-to-bridge-widget-faces"]
+
+[[region]]
+platform = "ip27"
+name = "Bridge on a direct Hub link (Origin 200), widget 8"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x8 << 24 | base"
+base = 0x0
+length = 0x1000000
+unit = "bridge"
+kind = "registers"
+grade = "established"
+note = "Widget 8 is the PROM's choice for a Bridge with no crossbar. Type 0 configuration is at 0x20000 and device windows from 0x200000."
+from = ["devices/hub/io-interface.md#widget-numbers-on-a-direct-hub-to-bridge-link", "platforms/ip27/address-decode-nodeless-and-aliases.md#worked-address-check-the-origin-200-console-base", "devices/bridge/routing-and-diagnostics.md#processor-access-to-bridge-widget-faces"]
+
+[[region]]
+platform = "ip27"
+name = "Crossbow, widget 0"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 32 | 0x0 << 24 | base"
+base = 0x0
+length = 0x300
+unit = "xbow"
+kind = "registers"
+grade = "established"
+note = "A direct-connect widget answers at widget number 0; for a Crossbow that is its base widget number."
+from = ["devices/hub/io-interface.md#widget-numbers-on-a-direct-hub-to-bridge-link", "devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full"]
+
+# ---- IP35 (Origin 300/3000 Bedrock, M mode): node number at bit 33 ----
+
+[[region]]
+platform = "ip35"
+name = "main memory, cached space"
+space = "node-local"
+base_formula = "0xa800000000000000 | nasid << 33 | base"
+base = 0x0
+unit = "none"
+kind = "ram"
+grade = "established"
+note = "Node 1's cached base is 0xa800000200000000. Each node's extent is not stated."
+from = ["platforms/ip35/address-map.md#processor-side-address-spaces", "platforms/ip35/address-map.md#the-node-number-in-the-physical-address"]
+
+[[region]]
+platform = "ip35"
+name = "main memory, uncached space"
+space = "node-local"
+base_formula = "0x9600000000000000 | nasid << 33 | base"
+base = 0x0
+unit = "none"
+kind = "ram"
+grade = "established"
+note = "The firmware prints KLCONFIG at 0x9600000000030000 for node 0."
+from = ["platforms/ip35/address-map.md#processor-side-address-spaces", "platforms/ip35/address-map.md#the-node-number-in-the-physical-address", "platforms/ip35/slice-low-memory.md"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, local alias"
+space = "node-local"
+base_formula = "0x9200000000000000 | 0x1 << 24 | base"
+base = 0x0
+length = 0x800000
+unit = "bedrock"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "Units inside: PI 0 at 0x0, PI 1 at 0x200000, II at 0x400000, LB at 0x600000, NI at 0x680000, XB at 0x700000, MD at 0x780000. The bedrock_pi, bedrock_ii, bedrock_lb, bedrock_ni, bedrock_md and bedrock_xb units use the same hub-relative offsets. The few 4-byte reads are in the boot window."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub registers, node-addressed alias"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x1 << 24 | 0x800000 | base"
+base = 0x0
+length = 0x800000
+unit = "bedrock"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The same registers as the local alias, reached by node number."
+from = ["platforms/ip35/address-map.md#hub-register-space", "devices/bedrock/README.md#window-and-how-it-is-reached"]
+
+[[region]]
+platform = "ip35"
+name = "Hub special, uncached alias of the reader's own low memory"
+space = "node-local"
+base_formula = "0x9000000000000000 | base"
+base = 0x0
+length = 0x10000000
+unit = "none"
+kind = "ram"
+grade = "established"
+note = "Text inherited from the Origin 200 headers; no IP35 software uses it."
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Hub special, local register window"
+space = "node-local"
+base_formula = "0x9000000000000000 | base"
+base = 0x10000000
+length = 0x8000000
+unit = "l1"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "Holds the L1 UART at +0x80, the per-processor LEDs and the board-identification register. Not a view of the PI registers (inferred)."
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Hub special, local per-processor LED, slices 0 to 3"
+space = "node-local"
+base_formula = "0x9000000000000000 | base"
+base = 0x100000c0
+length = 0x20
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Hub special, local board-identification register"
+space = "node-local"
+base_formula = "0x9000000000000000 | base"
+base = 0x14000000
+unit = "none"
+kind = "registers"
+grade = "established"
+note = "Bits 15:12 are the product code, the low byte a configuration selector."
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Hub special, local boot window"
+space = "node-local"
+base_formula = "0x9000000000000000 | base"
+base = 0x18000000
+length = 0x8000000
+unit = "none"
+kind = "flash"
+grade = "established"
+note = "Two PROM positions at a 32 MB stride; the second is at +0x2000000."
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Hub special, remote register window of node n"
+space = "node-local"
+base_formula = "0x9000000000000000 | nasid << 33 | base"
+base = 0x30000000
+length = 0x8000000
+unit = "l1"
+kind = "registers"
+grade = "established"
+access_widths = [64]
+note = "The same blocks as the local register window."
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Hub special, remote unidentified 16-doubleword device"
+space = "node-local"
+base_formula = "0x9000000000000000 | nasid << 33 | base"
+base = 0x30000000
+length = 0x80
+unit = "none"
+kind = "registers"
+grade = "established"
+note = "The PROM stores memory-controller setup values here; its role is inferred as DIMM mode-register commands."
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Hub special, remote per-processor LED, slices 0 to 3"
+space = "node-local"
+base_formula = "0x9000000000000000 | nasid << 33 | base"
+base = 0x300000c0
+length = 0x20
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Hub special, remote board-identification register of node n"
+space = "node-local"
+base_formula = "0x9000000000000000 | nasid << 33 | base"
+base = 0x34000000
+unit = "none"
+kind = "registers"
+grade = "established"
+note = "OpenBSD reads bits 15:12 of node 0's word as the product code."
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Hub special, remote boot window of node n"
+space = "node-local"
+base_formula = "0x9000000000000000 | nasid << 33 | base"
+base = 0x38000000
+length = 0x8000000
+unit = "none"
+kind = "flash"
+grade = "established"
+from = "platforms/ip35/address-map.md#hub-special-space"
+
+[[region]]
+platform = "ip35"
+name = "Crosstalk small window of a widget probed at run time"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | widget << 24 | base"
+base = 0x0
+length = 0x1000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "One 16 MB window per widget number; widget 1 is the Hub's own registers."
+from = ["platforms/ip27/graphics-pipe-in-the-kernel.md#answer", "platforms/ip35/graphics-widget-attach.md#2-the-widget-register-base-the-attach-computes"]
+
+[[region]]
+platform = "ip35"
+name = "Crossbow, widget 0 (Origin 300 IO8)"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0x0 << 24 | base"
+base = 0x0
+unit = "xbow"
+kind = "registers"
+grade = "established"
+note = "Observed on real Origin 300s: the crossbar is at widget 0 and the Hub enters it at port 0xa."
+from = "platforms/ip35/address-map.md#composing-an-xbridge-device-address"
+
+[[region]]
+platform = "ip35"
+name = "XBridge PCI bridge, widget 0xe (Origin 300 IO8)"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0xe << 24 | base"
+base = 0x0
+length = 0x1000000
+unit = "xbridge"
+kind = "registers"
+grade = "established"
+from = "platforms/ip35/address-map.md#composing-an-xbridge-device-address"
+
+[[region]]
+platform = "ip35"
+name = "XBridge PCI bridge, widget 0xf (Origin 300 IO8)"
+space = "node-local"
+base_formula = "0x9200000000000000 | nasid << 33 | 0xf << 24 | base"
+base = 0x0
+length = 0x1000000
+unit = "xbridge"
+kind = "registers"
+grade = "established"
+from = "platforms/ip35/address-map.md#composing-an-xbridge-device-address"
+
+[[region]]
+platform = "ip35"
+name = "Crosstalk big window 0"
+space = "node-local"
+base_formula = "0x9200000020000000 | nasid << 33 | 0x0 << 29 | base"
+base = 0x0
+length = 0x20000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "512 MB of the target widget's memory space, chosen by I/O translation entry 0 (window n is at 0x9200000001c00000 + (nasid << 33) + 0x160 + 8n)."
+from = "platforms/ip35/pic-alias-big-window.md#answer"
+
+[[region]]
+platform = "ip35"
+name = "Crosstalk big window 1"
+space = "node-local"
+base_formula = "0x9200000020000000 | nasid << 33 | 0x1 << 29 | base"
+base = 0x0
+length = 0x20000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "512 MB of the target widget's memory space, chosen by I/O translation entry 1 (window n is at 0x9200000001c00000 + (nasid << 33) + 0x160 + 8n)."
+from = "platforms/ip35/pic-alias-big-window.md#answer"
+
+[[region]]
+platform = "ip35"
+name = "Crosstalk big window 2"
+space = "node-local"
+base_formula = "0x9200000020000000 | nasid << 33 | 0x2 << 29 | base"
+base = 0x0
+length = 0x20000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "512 MB of the target widget's memory space, chosen by I/O translation entry 2 (window n is at 0x9200000001c00000 + (nasid << 33) + 0x160 + 8n)."
+from = "platforms/ip35/pic-alias-big-window.md#answer"
+
+[[region]]
+platform = "ip35"
+name = "Crosstalk big window 3"
+space = "node-local"
+base_formula = "0x9200000020000000 | nasid << 33 | 0x3 << 29 | base"
+base = 0x0
+length = 0x20000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "512 MB of the target widget's memory space, chosen by I/O translation entry 3 (window n is at 0x9200000001c00000 + (nasid << 33) + 0x160 + 8n)."
+from = "platforms/ip35/pic-alias-big-window.md#answer"
+
+[[region]]
+platform = "ip35"
+name = "Crosstalk big window 4"
+space = "node-local"
+base_formula = "0x9200000020000000 | nasid << 33 | 0x4 << 29 | base"
+base = 0x0
+length = 0x20000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "512 MB of the target widget's memory space, chosen by I/O translation entry 4 (window n is at 0x9200000001c00000 + (nasid << 33) + 0x160 + 8n)."
+from = "platforms/ip35/pic-alias-big-window.md#answer"
+
+[[region]]
+platform = "ip35"
+name = "Crosstalk big window 5"
+space = "node-local"
+base_formula = "0x9200000020000000 | nasid << 33 | 0x5 << 29 | base"
+base = 0x0
+length = 0x20000000
+unit = "none"
+kind = "bus"
+grade = "established"
+note = "512 MB of the target widget's memory space, chosen by I/O translation entry 5 (window n is at 0x9200000001c00000 + (nasid << 33) + 0x160 + 8n)."
+from = "platforms/ip35/pic-alias-big-window.md#answer"
+
 # ---- SHub 2 (Altix, SN2): `base` is a register offset in the node-local space, as the SHub 2 pages write it ----
+# The expression is the local window; the global window needs V, read at run time, and is in `base_note`.
 # Offsets are the PROM name table's 32-bit values. A chip access adds the window base, local or the node's global one.
 
 [[region]]
 platform = "sn2-shub2"
 name = "SH2_MMRBIST_BASE, BIST address word"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x20080
 length = 0x8
 unit = "shub2"
@@ -811,7 +1258,8 @@ from = "devices/shub/shub2-memctl-init.md#6-the-memory-test-command-in-full-step
 platform = "sn2-shub2"
 name = "SH2_MMRBIST_ERR"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x80
 length = 0x8
 unit = "shub2"
@@ -823,7 +1271,8 @@ from = "devices/shub/shub2-memctl-init.md#6-the-memory-test-command-in-full-step
 platform = "sn2-shub2"
 name = "SH2_MMRBIST_CTL, BIST command word"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x20088
 length = 0x8
 unit = "shub2"
@@ -835,7 +1284,8 @@ from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-
 platform = "sn2-shub2"
 name = "BIST port DQLP (XBIST/YBIST H and L, error words, mask)"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x38000
 length = 0x848
 unit = "shub2"
@@ -847,7 +1297,8 @@ from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-
 platform = "sn2-shub2"
 name = "BIST port DQLS (XBIST/YBIST H and L, error words, mask)"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x48000
 length = 0x848
 unit = "shub2"
@@ -859,7 +1310,8 @@ from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-
 platform = "sn2-shub2"
 name = "BIST port DQRP (XBIST/YBIST H and L, error words, mask)"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x58000
 length = 0x848
 unit = "shub2"
@@ -871,7 +1323,8 @@ from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-
 platform = "sn2-shub2"
 name = "BIST port DQRS (XBIST/YBIST H and L, error words, mask)"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x68000
 length = 0x848
 unit = "shub2"
@@ -883,7 +1336,8 @@ from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-
 platform = "sn2-shub2"
 name = "block transfer engines 0 to 3 (CSR, source, destination, notify), span from engine 0 to the last word of engine 3"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x30040000
 length = 0x30188
 unit = "shub2"
@@ -895,7 +1349,8 @@ from = "devices/shub/README.md#block-transfer-engines-on-shub-2"
 platform = "sn2-shub2"
 name = "directory access, port DQLP"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x31000
 length = 0x8
 unit = "shub2"
@@ -907,7 +1362,8 @@ from = "devices/shub/shub2-to-shell.md#3-switch-to-ram-and-the-restore-0xff4d442
 platform = "sn2-shub2"
 name = "directory access, port DQRP"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x51000
 length = 0x8
 unit = "shub2"
@@ -919,7 +1375,8 @@ from = "devices/shub/shub2-to-shell.md#3-switch-to-ram-and-the-restore-0xff4d442
 platform = "sn2-shub2"
 name = "memory and directory registers, port DQLP, 0x3_0100 to 0x3_0370"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x30100
 length = 0x278
 unit = "shub2"
@@ -931,7 +1388,8 @@ from = "devices/shub/shub2-to-shell.md#9-ready-to-model-rows-for-reaching-shell-
 platform = "sn2-shub2"
 name = "memory and directory registers, port DQRP, 0x5_0100 to 0x5_0370"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x50100
 length = 0x278
 unit = "shub2"
@@ -943,7 +1401,8 @@ from = "devices/shub/shub2-to-shell.md#9-ready-to-model-rows-for-reaching-shell-
 platform = "sn2-shub2"
 name = "memory bank registers, 0x1_0000 to 0x1_00f8"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x10000
 length = 0x100
 unit = "shub2"
@@ -955,7 +1414,8 @@ from = "devices/shub/shub2-to-shell.md#9-ready-to-model-rows-for-reaching-shell-
 platform = "sn2-shub2"
 name = "NODE_PRESENT_TABLE, 128 registers"
 space = "node-local"
-base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base_formula = "0x2_0000_0000 + base"
+base_note = "Local window. Node n's global window is 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000, so no expression holds it."
 base = 0x10061400
 length = 0x400
 unit = "shub2"
