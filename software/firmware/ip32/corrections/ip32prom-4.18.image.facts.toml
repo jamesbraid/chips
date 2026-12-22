@@ -1,0 +1,8148 @@
+sha256 = "11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00000"
+name = "sloader_main"
+confidence = 70
+why = "reset path; calls TLB and cache setup, cache tag init, then get_flash_version"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc008f0"
+name = "init_cache_tags"
+confidence = 70
+why = "per-CPU cache index-store-tag loops, then fills a stack range with address patterns"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00a80"
+prototype = "void get_flash_version(char * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00b70"
+name = "serial_download"
+confidence = 70
+why = "inits serial, reads records in a retry loop, prints count summaries"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00c48"
+name = "store_be32"
+confidence = 70
+why = "stores the four bytes of a word to memory, most significant byte first"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00c70"
+name = "noop_hook_bfc00c70"
+confidence = 40
+why = "bare return; only the call sites suggest a purpose (same name as the routine at 0x810232bc)"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00c78"
+name = "set_ctrl_flag"
+confidence = 40
+why = "sets or clears bit 0 of a control word at 0xbf31000c by argument"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00ccc"
+name = "read_hex_record"
+confidence = 70
+why = "parses hex digits after a colon into a record buffer, Intel HEX style"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00f08"
+name = "copy_image_block"
+confidence = 40
+why = "copies a block from a source table, prints a dot per block, newline every 64"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01054"
+name = "fill_record_buffer"
+confidence = 40
+why = "picks a buffer mode from a state byte and fills it via copy_image_block"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01168"
+prototype = "int initSerial(void)"
+basis = "source"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01398"
+name = "poll_serial_input"
+confidence = 70
+why = "returns error codes for line status bits, otherwise the received byte"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01408"
+name = "sloader_putc"
+confidence = 70
+why = "waits for transmitter empty, then writes one byte to the UART"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01454"
+name = "sloader_puts"
+confidence = 70
+why = "writes a NUL-terminated string one byte at a time through sloader_putc"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc014a0"
+name = "print_decimal"
+confidence = 70
+why = "recursive unsigned decimal print using divide by ten"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc014f8"
+name = "set_serial_flag"
+confidence = 40
+why = "sets or clears bit 0 of a flag byte by argument"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc0152c"
+name = "noop_flush"
+confidence = 40
+why = "bare return; no body to read"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01534"
+name = "sloader_strlen"
+confidence = 70
+why = "counts bytes up to the NUL; strlen itself is already in the map"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01564"
+name = "sloader_strncmp"
+confidence = 70
+why = "compares up to n bytes, returns the first byte difference or zero"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc015f0"
+name = "call_dispatch_2"
+confidence = 40
+why = "calls the routine at 0xbfc00100 with code 2 and a zero argument"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc0161c"
+name = "call_dispatch_3"
+confidence = 40
+why = "calls the routine at 0xbfc00100 with code 3 and a zero argument"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01648"
+name = "call_dispatch_4"
+confidence = 40
+why = "calls the routine at 0xbfc00100 with code 4 and a zero argument"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01674"
+name = "call_dispatch_5"
+confidence = 40
+why = "calls the routine at 0xbfc00100 with code 5 and a zero argument"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc016a0"
+name = "call_dispatch_6"
+confidence = 40
+why = "calls the routine at 0xbfc00100 with code 6 and a zero argument"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc016d0"
+name = "find_shdr_by_name"
+confidence = 70
+why = "walks SHDR blocks, matching the name string at offset 20"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01750"
+name = "find_verified_shdr"
+confidence = 70
+why = "finds a named SHDR block whose payload checksum verifies"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc017b8"
+name = "next_shdr_block"
+confidence = 70
+why = "steps to the next block that passes the SHDR check"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01874"
+name = "verify_record_sum"
+confidence = 70
+why = "sums the words after the 64-byte header; true when the sum is zero"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc018f4"
+name = "check_shdr_block"
+confidence = 70
+why = "checks alignment and the SHDR magic at offset 8, then the header sum"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc019b0"
+name = "init_tlb_and_caches"
+confidence = 70
+why = "wires TLB entries and clears primary and secondary caches by CPU type"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc01d98"
+name = "reinit_caches_saved"
+confidence = 40
+why = "saves at and t0-t4, calls the cache and TLB setup, restores them"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04448"
+name = "post1_entry"
+confidence = 70
+why = "sizes memory, copies code to RAM, checks it, then jumps to a caller address"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc046a0"
+name = "region_overlaps_reserved"
+confidence = 40
+why = "checks alignment, then tests overlap with two fixed address ranges"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc046f8"
+name = "flush_cache_range"
+confidence = 70
+why = "writes back and invalidates D-cache lines over a kseg0 range"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04780"
+name = "empty_stub_bfc04780"
+confidence = 40
+why = "bare return; no body to read (same name as the routine at 0x8100e324)"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04790"
+name = "print_dec_unsigned"
+confidence = 70
+why = "unsigned decimal printer with zero padding, divides by ten"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc048f8"
+name = "print_dec_signed"
+confidence = 70
+why = "signed decimal printer; writes a minus sign for negative values"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04a9c"
+name = "print_hex_value"
+confidence = 70
+why = "prints hex digits four bits at a time, with width and padding"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04bdc"
+name = "print_octal_value"
+confidence = 70
+why = "prints octal digits three bits at a time"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04ce0"
+name = "print_binary_value"
+confidence = 70
+why = "prints the low bits of a value one bit at a time"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04d74"
+name = "save_varargs"
+confidence = 70
+why = "spills the four argument registers into the caller's frame"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04d90"
+name = "io_delay"
+confidence = 70
+why = "counted busy loop; called after Super I/O and UART writes"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04dd4"
+name = "probe_uart_scratch"
+confidence = 70
+why = "returns 1 if the UART scratch register reads back 0xde"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04df8"
+name = "init_uart"
+confidence = 70
+why = "programs divisor, line format, modem control, then runs the scratch test"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04e90"
+name = "uart_read_avail"
+confidence = 70
+why = "returns -1 unless data is ready, else drains the receive register"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04ee4"
+name = "uart_getc_wait"
+confidence = 70
+why = "waits for received data, returns it with the top bit cleared"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04f40"
+name = "uart_putc"
+confidence = 70
+why = "waits for transmit empty, then stores the byte at 0xbfd00000 plus its value"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04fc0"
+name = "copy_dwords"
+confidence = 70
+why = "copies doublewords from a source range to a destination"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04fe0"
+name = "read_c0_entryhi"
+confidence = 90
+why = "reads CP0 EntryHi"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc04ff0"
+name = "read_c0_entrylo1"
+confidence = 90
+why = "reads CP0 EntryLo1"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05000"
+name = "read_c0_entrylo0"
+confidence = 90
+why = "reads CP0 EntryLo0"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05010"
+name = "tlb_read_index"
+confidence = 70
+why = "sets Index from its argument and executes tlbr"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05028"
+name = "write_c0_pagemask"
+confidence = 90
+why = "writes CP0 PageMask"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05038"
+name = "load_tlb_regs"
+confidence = 70
+why = "writes EntryHi, EntryLo0 and EntryLo1 from its arguments, no tlbwi"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05054"
+name = "tlb_write_indexed"
+confidence = 70
+why = "sets Index from its argument and executes tlbwi"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05070"
+name = "copy_dword_uncached"
+confidence = 40
+why = "loads a doubleword via the kseg0 alias, stores it through kseg1"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05098"
+name = "invalidate_icache_index"
+confidence = 70
+why = "I-cache index invalidate (cache op 0) on the argument"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc050ac"
+name = "flush_dcache_line"
+confidence = 70
+why = "D-cache hit writeback invalidate on one line"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc050bc"
+name = "invalidate_cache_line"
+confidence = 70
+why = "D and secondary hit invalidate, only for the R5000-class CPU ids"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05110"
+name = "run_memory_test"
+confidence = 70
+why = "saves registers, runs the memory pattern test, restores them"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc0518c"
+name = "memory_pattern_test"
+confidence = 70
+why = "walking-bit and address patterns over a RAM range; mismatch goes to error"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05318"
+name = "blink_error_led"
+confidence = 70
+why = "sets control bits 0x30, waits, clears them, and loops forever"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05348"
+name = "jump_stub"
+confidence = 40
+why = "single branch to 0xbfc05318 and nothing else"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc053a0"
+name = "run_parallel_tests"
+confidence = 70
+why = "runs a pattern test, then two loopback tests, writing codes to 0xbf310008"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05464"
+name = "parallel_pattern_test"
+confidence = 70
+why = "writes three patterns to one register, reads back, returns a match bitmask"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05574"
+prototype = "int ParallelPortLoopbackTest(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc058b0"
+name = "wait_timer_ticks"
+confidence = 70
+why = "polls the 64-bit timer at 0xbf340000 until a0 ticks have passed"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05900"
+name = "spin_timer_ticks"
+confidence = 70
+why = "same timer wait as wait_timer_ticks, with no callers in the listing"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05934"
+name = "print_mem_result"
+confidence = 70
+why = "passes eight words of its record to a printf-style call"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05998"
+name = "scan_mem_slots"
+confidence = 40
+why = "loops four times over helpers whose names are unknown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05a2c"
+name = "map_mem_tlb"
+confidence = 70
+why = "builds EntryLo pairs with flags 0x17 in a four-step loop from the size arg"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc05ad4"
+prototype = "unsigned int SizeMEM(void)"
+basis = "source"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc060a0"
+name = "clear_low_page"
+confidence = 40
+why = "zeroes 4 KB in 8-byte steps through a helper; return value 1 is unexplained"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc060f8"
+prototype = "int CopyPOST1(int a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc061f0"
+name = "fill_dma_chunks"
+confidence = 40
+why = "programs a register block in chunks up to 128 KB; target not identified"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06390"
+name = "get_bank_size"
+confidence = 40
+why = "reads a 7-bit field from a table word and returns it scaled"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06400"
+name = "poll_engine_idle"
+confidence = 70
+why = "polls a status word until bit 25 clears, with 1 us waits between reads"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06490"
+name = "build_page_words"
+confidence = 40
+why = "walks 4 KB pages in a range writing 64-bit words, returns a bitmask"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc065f8"
+name = "wait_fifo_room"
+confidence = 70
+why = "waits until a 64-entry count leaves at least a0 free slots"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc066b0"
+name = "crime_usec_wait"
+confidence = 70
+why = "multiplies the arg by 66 and polls the CRIME timer at 0xb4000038"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc066f0"
+name = "store_pair64"
+confidence = 70
+why = "stores its two word args as one 64-bit value at a pointer"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06708"
+name = "crime_read_id"
+confidence = 40
+why = "reads the CRIME register at 0xb4000000 and returns its low nibble"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06720"
+name = "return_zero_bfc06720"
+confidence = 70
+why = "body only sets the return value to zero (same name as the routine at 0x810074d0)"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06728"
+name = "noop_stub_bfc06728"
+confidence = 70
+why = "body is only a return (same name as the routine at 0x810074d8)"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06730"
+name = "probe_stub"
+confidence = 70
+why = "returns 0 without touching hardware; caller branches on it"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06740"
+name = "flush_tlb_and_caches"
+confidence = 70
+why = "per-CPU-type loop invalidating TLB entries and cache lines, branching on PRId"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06b28"
+name = "flush_tlb_caches_saved"
+confidence = 70
+why = "saves registers, runs the flush routine, restores the registers"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06f48"
+name = "call_kseg1_entry"
+confidence = 40
+why = "mostly data words; one prologue then a jalr to 0xa000542c"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000000"
+name = "firmware_start"
+confidence = 70
+why = "clears bss, sets the stack, calls early_init with its two args"
+
+[[routine]]
+segment = "firmware"
+address = "0x810002b0"
+prototype = "void main_intr(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100033c"
+name = "sloader_call_7"
+confidence = 70
+why = "calls the sloader entry at 0xbfc00100 with service 7"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000370"
+name = "early_init"
+confidence = 70
+why = "runs the early init calls in order and asserts on a bad argument"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000488"
+name = "empty_hook_a"
+confidence = 70
+why = "body is only a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000490"
+name = "empty_hook_b"
+confidence = 70
+why = "body is only a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000498"
+prototype = "void finit2(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000504"
+name = "finish_arc_setup"
+confidence = 70
+why = "calls set_arc_vectors, then pongui_cleanup"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000530"
+name = "set_arc_vectors"
+confidence = 70
+why = "stores five handler pointers in the ARC vector table at 0xa0001020"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000578"
+prototype = "void EnterInteractiveMode(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810005a4"
+prototype = "void Halt(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810005d0"
+prototype = "void PowerDown(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810005fc"
+prototype = "void Restart(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000628"
+prototype = "void Reboot(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000654"
+prototype = "void halt(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810006d4"
+name = "powerdown_wrap"
+confidence = 70
+why = "passes its argument straight to cpu_powerdown"
+
+[[routine]]
+segment = "firmware"
+address = "0x810006f4"
+prototype = "void restart(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000768"
+prototype = "void reboot(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000820"
+name = "sloader_call_seven"
+confidence = 70
+why = "same sloader call as sloader_call_7, service 7"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000848"
+name = "run_boot_action"
+confidence = 70
+why = "switches on argument 0-7 to startup, halt, restart and reboot paths"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000910"
+prototype = "int audio_probe(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000934"
+prototype = "void audio_install(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100098c"
+name = "empty_hook_c"
+confidence = 70
+why = "body is only a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000d6c"
+prototype = "char * grab_mem(unsigned long a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000d90"
+prototype = "void maketune(void * a0, int a1, int * a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81000e08"
+prototype = "void randfill(float * a0, int a1, float a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001368"
+prototype = "void pluck(void * a0, int * a1, float * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001590"
+prototype = "int init_codec(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001964"
+prototype = "int mvp_preset_input(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001a10"
+prototype = "int mvp_preset_output(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001a98"
+prototype = "int mvp_preset_genlock(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001b44"
+name = "empty_hook_d"
+confidence = 70
+why = "body is only a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001b4c"
+name = "empty_hook_e"
+confidence = 70
+why = "body is only a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001b54"
+name = "empty_hook_f"
+confidence = 70
+why = "body is only a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001b5c"
+name = "mvpi2c_wait_idle"
+confidence = 70
+why = "polls the MVP I2C status with a timeout, returns 8 on timeout"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001be0"
+name = "mvpi2c_wait_ack"
+confidence = 40
+why = "polls status bit 0x20 with a timeout; meaning of the bit unknown"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001ce0"
+name = "mvpi2c_send_byte"
+confidence = 40
+why = "stores a value to an MVP I2C register through a helper, then waits"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001df4"
+prototype = "int mvpi2c_read_reg(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81001fd0"
+name = "mvpi2c_write_reg"
+confidence = 70
+why = "writes an address byte and data with retries, checking status between"
+
+[[routine]]
+segment = "firmware"
+address = "0x810020cc"
+name = "mvpi2c_write_byte"
+confidence = 40
+why = "wraps mvpi2c_write_reg with a retry loop and a second write"
+
+[[routine]]
+segment = "firmware"
+address = "0x810021c8"
+name = "mvp_write_table"
+confidence = 70
+why = "walks a table of register entries and writes each through the I2C helpers"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100237c"
+prototype = "void * mvp_i2c_reg(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002404"
+prototype = "int mvp_probe(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100245c"
+name = "mvp_init_devices"
+confidence = 70
+why = "programs MVP registers through device addresses 0x61 and 0x0e"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002534"
+name = "write_video_block"
+confidence = 40
+why = "writes eight 64-bit values at fixed offsets in a 96-byte block"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002708"
+prototype = "void initVideo(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002a68"
+name = "savecfg_crash"
+confidence = 70
+why = "prints a CRASH message for cpu_savecfg, then spins"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002ab0"
+name = "mp_fault_none"
+confidence = 70
+why = "returns 0, which mp_show_fault reads as no fault"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002af0"
+name = "empty_hook_g"
+confidence = 70
+why = "body is only a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002b00"
+name = "empty_hook_h"
+confidence = 70
+why = "saves and restores ra only, no other effect"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002b18"
+name = "empty_hook_i"
+confidence = 70
+why = "saves and restores ra only, no other effect"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002b30"
+name = "init_free_list"
+confidence = 40
+why = "links 4 KB buffers into a chain in one memory window"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002bac"
+prototype = "void * getTile(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002bdc"
+prototype = "void freeTile(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002c80"
+name = "errputc_raw"
+confidence = 70
+why = "masks its arg to a byte and passes it to the serial output routine"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002ca4"
+prototype = "void cpu_acpanic(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002cd8"
+prototype = "char * cpu_get_disp_str(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002ce4"
+name = "serial_console_name"
+confidence = 70
+why = "returns the address of the string serial(0)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002cf0"
+prototype = "char * cpu_get_kbd_str(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002cfc"
+prototype = "char * cpu_get_mouse(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002d08"
+prototype = "void cpu_get_eaddr(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002d28"
+prototype = "char htoa(short a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002d68"
+prototype = "void cpu_get_eaddr_str(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002e24"
+prototype = "void cpu_hardreset(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002e50"
+prototype = "void cpu_softreset(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002e7c"
+name = "empty_hook_j"
+confidence = 70
+why = "body is only a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002e84"
+name = "io_chip_init"
+confidence = 70
+why = "clears and sets bits in device registers, then sets flag 16996 to 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x81002f60"
+prototype = "void cpu_powerdown(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003130"
+name = "io_chip_shutdown"
+confidence = 70
+why = "clears device register bits, then powers down if the flag is set"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003360"
+prototype = "ULONG GetRelativeTime(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003450"
+name = "store_word_bytes"
+confidence = 40
+why = "stores four bytes of a word with a count and a verify delay; purpose unclear"
+
+[[routine]]
+segment = "firmware"
+address = "0x810034e0"
+name = "empty_hook_k"
+confidence = 70
+why = "body is only a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x810034e8"
+name = "set_ctrl_bit0"
+confidence = 70
+why = "sets or clears bit 0 of the 64-bit word at 0xbf310008"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003524"
+prototype = "int log2(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100354c"
+name = "ecc_update_check"
+confidence = 70
+why = "recomputes check bits from a data byte and writes them back"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003660"
+prototype = "void setCPUSpecifics(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003730"
+prototype = "void setFPUSpecifics(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810037fc"
+prototype = "void setMemorySpecifics(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003828"
+prototype = "void setCacheSpecifics(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810039fc"
+prototype = "void * cpu_makecfgroot(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003a54"
+prototype = "void IP32_cpu_install(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003ce4"
+name = "get_ram_base"
+confidence = 70
+why = "returns constant 0; the caller uses it as the RAM start address"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003cec"
+name = "crime_memory_size"
+confidence = 70
+why = "reads CRIME memory registers from 0xb4000208 and sums the bank sizes"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003e4c"
+name = "md_add_ram"
+confidence = 70
+why = "sizes RAM, sets aside the first 8 KB, adds the rest as memory descriptors"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003ebc"
+prototype = "void alloc_memdesc(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003f5c"
+prototype = "void __assert(const char * a0, const char * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81003fa4"
+prototype = "char * getversion(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810040c0"
+name = "cache_init_by_cpu"
+confidence = 70
+why = "clears cache globals, then dispatches to a setup by PRId implementation; asserts in cache_mi.c"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004230"
+prototype = "void print_cache_config(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810043fc"
+name = "dma_cache_sync"
+confidence = 70
+why = "per-line cache ops over a range; copies partial edge bytes uncached on cache hits"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004694"
+name = "cache_wb_inval"
+confidence = 70
+why = "range loops over D and S cache ops; its assert string names __cache_wb_inval"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100481c"
+name = "dcache_range_op"
+confidence = 40
+why = "D and S range loops like cache_wb_inval with other op slots; purpose not clear"
+
+[[routine]]
+segment = "firmware"
+address = "0x810049a4"
+name = "icache_range_inval"
+confidence = 40
+why = "I-cache range loop then an S-cache loop; op slots not decoded, name is a guess"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004b2c"
+name = "cache_range_all_levels"
+confidence = 40
+why = "I, D and S range loops with three op slots; op meanings not decoded"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004d18"
+prototype = "void FlushAllCaches(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004d40"
+name = "cache_probe_thunk"
+confidence = 70
+why = "calls the function pointer stored at 0x810600f4 with no arguments"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004d70"
+name = "read64_halves"
+confidence = 70
+why = "loads a 64-bit word through a pointer and returns its high and low halves"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004d9c"
+name = "crime_revision"
+confidence = 70
+why = "reads the CRIME ID register at 0xb4000000 and returns its low four bits"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004dac"
+prototype = "void flushbus(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004dcc"
+name = "read_cp0_lladdr"
+confidence = 90
+why = "a single mfc0 from c0_lladdr, returned in v0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004de0"
+name = "read_cp0_config"
+confidence = 90
+why = "a single mfc0 from c0_config, returned in v0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004df0"
+name = "write_cp0_config"
+confidence = 90
+why = "a single mtc0 of the argument into c0_config"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004e04"
+name = "cpu_prid_normalize"
+confidence = 70
+why = "returns PRId; implementation 0x28 is remapped to 0x23 with the revision kept"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004e98"
+name = "clear_hw_bits"
+confidence = 70
+why = "read-modify-write of the 64-bit register at 0xbf310008; sets 0x30, clears argument bits"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004edc"
+name = "set_hw_bits"
+confidence = 70
+why = "ORs the argument into the 64-bit register at 0xbf310008"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004f14"
+name = "crime_counter_delta"
+confidence = 70
+why = "reads the 64-bit CRIME counter at 0xb4000038 before and after a spin loop"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004f40"
+name = "calibrate_cpu_count"
+confidence = 70
+why = "averages CP0 Count over four CRIME counter intervals and stores the CRIME count"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004fe0"
+prototype = "void deassert(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810050b8"
+prototype = "void ds2502_read(char * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005170"
+name = "ds2502_read_block"
+confidence = 70
+why = "zeroes the buffer, then samples the 1-wire line bit by bit for each byte"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005280"
+name = "ds2502_read_rom"
+confidence = 70
+why = "sends ROM command 0x33, checks family code 0x09, then CRC-checks the serial"
+
+[[routine]]
+segment = "firmware"
+address = "0x810053d4"
+name = "ds2502_read_mem"
+confidence = 70
+why = "sends read-memory command 0xf0 with an address, reads bytes, checks CRC"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005674"
+prototype = "void ds2502_get_eaddr(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005770"
+name = "cache_init_maybe_sc"
+confidence = 70
+why = "sets cache sizes and hooks; skips secondary-cache sizing when config bit 17 is set"
+
+[[routine]]
+segment = "firmware"
+address = "0x810058a0"
+name = "cache_flush_l1"
+confidence = 70
+why = "index-invalidates primary I and D caches, run from an uncached alias"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005950"
+name = "dcache_tag_match"
+confidence = 70
+why = "index-loads D-cache tags of both ways and compares them with the address"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005a40"
+name = "cache_flush_all"
+confidence = 70
+why = "index-flushes primary I and D caches and the secondary cache, from an uncached alias"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005b14"
+name = "cache_decode_config"
+confidence = 70
+why = "splits c0_config bits into I and D cache sizes and line sizes"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005b98"
+name = "scache_init"
+confidence = 70
+why = "sizes and index-invalidates the secondary cache; returns early if config bit 17 is set"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005c8c"
+name = "copy_cache_ops"
+confidence = 70
+why = "copies a0 words from a ROM table into the cache op table at 0x81060078"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005cc0"
+name = "cache_init_with_sc"
+confidence = 70
+why = "cache setup for a CPU with a secondary cache; installs the flush and probe hooks"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005d48"
+name = "cache_tag_match_sc"
+confidence = 70
+why = "like dcache_tag_match, also checks the secondary tags when the S size is nonzero"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005e20"
+name = "cache_op_noop"
+confidence = 70
+why = "returns at once; the default entry for unused cache op slots"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005e28"
+name = "icache_index_inval"
+confidence = 70
+why = "aligns the address to the I line, then cache op 0x00 (index invalidate I)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005e50"
+name = "icache_load_tag"
+confidence = 70
+why = "aligns to the I line, then cache op 0x04 (index load tag I)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005e78"
+name = "icache_store_tag"
+confidence = 70
+why = "aligns to the I line, then cache op 0x08 (index store tag I)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005ea0"
+name = "icache_hit_inval"
+confidence = 70
+why = "aligns to the I line, then cache op 0x10 (hit invalidate I)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005ec8"
+name = "icache_fill"
+confidence = 70
+why = "aligns to the I line, then cache op 0x14 (fill I)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005ef0"
+name = "icache_fill_alt"
+confidence = 40
+why = "identical encoding to the routine above; role cannot be separated"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005f18"
+name = "dcache_index_wb_inv"
+confidence = 70
+why = "aligns to the D line, then cache op 0x01 (index writeback invalidate D)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005f40"
+name = "dcache_load_tag"
+confidence = 70
+why = "aligns to the D line, then cache op 0x05 (index load tag D)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005f68"
+name = "dcache_store_tag"
+confidence = 70
+why = "aligns to the D line, then cache op 0x09 (index store tag D)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005f90"
+name = "dcache_create_dirty"
+confidence = 70
+why = "aligns to the D line, then cache op 0x0d (create dirty exclusive D)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005fb8"
+name = "dcache_hit_inval"
+confidence = 70
+why = "aligns to the D line, then cache op 0x11 (hit invalidate D)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81005fe0"
+name = "dcache_hit_wb_inv"
+confidence = 70
+why = "aligns to the D line, then cache op 0x15 (hit writeback invalidate D)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006008"
+name = "dcache_hit_wb_inv_alt"
+confidence = 40
+why = "identical encoding to the routine above; role cannot be separated"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006030"
+name = "scache_index_wb_inv"
+confidence = 70
+why = "aligns to the S line, then cache op 0x03 (index writeback invalidate S)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006058"
+name = "scache_load_tag"
+confidence = 70
+why = "aligns to the S line, then cache op 0x07 (index load tag S)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006080"
+name = "scache_store_tag"
+confidence = 70
+why = "aligns to the S line, then cache op 0x0b (index store tag S)"
+
+[[routine]]
+segment = "firmware"
+address = "0x810060a8"
+name = "scache_create_dirty"
+confidence = 70
+why = "aligns to the S line, then cache op 0x0f (create dirty exclusive S)"
+
+[[routine]]
+segment = "firmware"
+address = "0x810060d0"
+name = "scache_hit_inval"
+confidence = 70
+why = "aligns to the S line, then cache op 0x13 (hit invalidate S)"
+
+[[routine]]
+segment = "firmware"
+address = "0x810060f8"
+name = "scache_hit_wb_inv"
+confidence = 70
+why = "aligns to the S line, then cache op 0x17 (hit writeback invalidate S)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006120"
+name = "scache_hit_wb_inv_alt"
+confidence = 40
+why = "identical encoding to the routine above; role cannot be separated"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006148"
+name = "scache_op_1f"
+confidence = 40
+why = "secondary-cache op 0x1f; the op meaning is not decoded"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006170"
+name = "cache_init_no_sc"
+confidence = 70
+why = "cache sizes and hooks for a CPU without a secondary cache"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006240"
+prototype = "void us_delay(unsigned int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006280"
+name = "store64_halves"
+confidence = 70
+why = "joins two 32-bit halves into one 64-bit word and stores it at a2"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006298"
+name = "crime_revision_copy"
+confidence = 40
+why = "same CRIME ID read as crime_revision; a second copy in the image"
+
+[[routine]]
+segment = "firmware"
+address = "0x810062b0"
+name = "cache_init_r10k"
+confidence = 40
+why = "decodes config fields in a different layout and installs a 30-word op table"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006518"
+name = "cache_flush_by_index"
+confidence = 70
+why = "index loops over I, D and S at half-size ranges, run from an uncached alias"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006628"
+name = "icache_inval_pair"
+confidence = 40
+why = "two I-cache invalidates at a0 and a0+1; the offset use is unclear"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006640"
+name = "icache_fill_block"
+confidence = 70
+why = "copies words into I-cache data via TagLo, writes the tag, runs from uncached alias"
+
+[[routine]]
+segment = "firmware"
+address = "0x810066f0"
+name = "icache_fill_line"
+confidence = 70
+why = "single cache op 0x14 (I-cache Fill) on address a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x810066f8"
+name = "icache_writeback_line"
+confidence = 70
+why = "single cache op 0x18 (Hit_Writeback) on I-cache at a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006700"
+name = "icache_store_data"
+confidence = 70
+why = "single cache op 0x1c (Index_Store_Data) on I-cache at a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006708"
+name = "cache_noop_stub"
+confidence = 70
+why = "only a return; no cache operation in the body"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006710"
+name = "dcache_flush_index"
+confidence = 70
+why = "two D-cache index writeback-invalidate ops around address a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006728"
+name = "dcache_init_tag"
+confidence = 70
+why = "writeback-invalidates D lines, then stores a tag built from a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006774"
+name = "dcache_flush_if_present"
+confidence = 70
+why = "reads D tags for a0 and writes back-invalidates a matching line"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006808"
+name = "dcache_writeback_line"
+confidence = 70
+why = "single D-cache Hit_Writeback op on address a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006810"
+name = "dcache_store_data"
+confidence = 70
+why = "single D-cache Index_Store_Data op at a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006818"
+name = "scache_flush_index"
+confidence = 70
+why = "two secondary-cache index writeback-invalidate ops at a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006830"
+name = "scache_init_tag"
+confidence = 70
+why = "calls dcache_init_tag, then stores a secondary-cache tag from a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006898"
+name = "scache_flush_line"
+confidence = 70
+why = "secondary-cache Hit_Writeback_Inv op on a0, then a conditional load"
+
+[[routine]]
+segment = "firmware"
+address = "0x810068d4"
+name = "scache_writeback_line"
+confidence = 70
+why = "single secondary-cache Hit_Writeback op on address a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x810068dc"
+name = "scache_store_data"
+confidence = 70
+why = "single secondary-cache Index_Store_Data op at a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x810068e4"
+name = "cache_holds_addr"
+confidence = 70
+why = "loads D and secondary tags for a0, returns 1 on a match"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006a40"
+name = "cpu_sync"
+confidence = 70
+why = "a single sync instruction and a return"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006a4c"
+name = "icache_invalidate_aliases"
+confidence = 70
+why = "I-cache index invalidate of a0 and its xor-ed alias addresses"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006aac"
+name = "dcache_flush_aliases"
+confidence = 70
+why = "D-cache index writeback-invalidate of a0 and its xor-ed alias addresses"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006b0c"
+name = "init_caches"
+confidence = 70
+why = "reads c0_config, sizes and clears the caches, stores table words"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006d78"
+name = "flush_all_caches"
+confidence = 70
+why = "index-invalidates I lines and writebacks D lines over the whole cache"
+
+[[routine]]
+segment = "firmware"
+address = "0x81006e24"
+name = "dcache_holds_addr"
+confidence = 70
+why = "loads D tags for a0 and its alias addresses, returns 1 on match"
+
+[[routine]]
+segment = "firmware"
+address = "0x81007010"
+name = "dma_queue_range"
+confidence = 40
+why = "splits a range into pages, polls a FIFO, writes descriptors; purpose unclear"
+
+[[routine]]
+segment = "firmware"
+address = "0x810071b0"
+name = "fifo_free_space"
+confidence = 40
+why = "returns a count from a status word, or a large constant on probe result"
+
+[[routine]]
+segment = "firmware"
+address = "0x81007220"
+name = "fifo_wait_idle"
+confidence = 40
+why = "polls a status word with 1 us delays; the loop test is hard to read"
+
+[[routine]]
+segment = "firmware"
+address = "0x810072b0"
+name = "dma_queue_chunks"
+confidence = 40
+why = "walks pages of a range, waits for FIFO room, calls flush_cache per chunk"
+
+[[routine]]
+segment = "firmware"
+address = "0x81007418"
+name = "fifo_wait_room"
+confidence = 70
+why = "polls FIFO count with 1 us delays until a0 slots are free"
+
+[[routine]]
+segment = "firmware"
+address = "0x810074d0"
+name = "return_zero"
+confidence = 70
+why = "returns zero and does nothing else"
+
+[[routine]]
+segment = "firmware"
+address = "0x810074d8"
+name = "noop_stub"
+confidence = 70
+why = "only a return; empty body"
+
+[[routine]]
+segment = "firmware"
+address = "0x810074e0"
+name = "return_zero_stub"
+confidence = 70
+why = "returns zero; its one caller branches on that result"
+
+[[routine]]
+segment = "firmware"
+address = "0x810074f0"
+prototype = "void ec_reset(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81007518"
+prototype = "int ec_mdio_rd(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810075b4"
+prototype = "int ec_mdio_wr(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81007650"
+prototype = "void ec_mdio_rmw(void * a0, int a1, int a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810076a0"
+prototype = "int ec_mdio_probe(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81007834"
+prototype = "int ec_phy_speed(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81007c2c"
+prototype = "int ec_init(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100803c"
+prototype = "int ec_txdone(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810083a8"
+prototype = "int ec_put(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81008658"
+prototype = "int ec_output(void * a0, void * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810087d0"
+prototype = "int ec_ioctl(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81008838"
+prototype = "void e_frwrd_pkt(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810088ec"
+prototype = "int ec_receive(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81008cd4"
+prototype = "void ec_poll(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81008d4c"
+prototype = "int mace_ec_open(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81008ea0"
+prototype = "void mace_ec_close(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81008fac"
+prototype = "int mace_ec_init(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009010"
+name = "zero_check"
+confidence = 70
+why = "returns 1 when a0 is zero, -1 otherwise"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009028"
+prototype = "void setDmaSpecifics(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009074"
+prototype = "int getPhyInfo(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810090a4"
+prototype = "void setPhySpecifics(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009198"
+prototype = "void setNetSpecifics(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009248"
+prototype = "void mace_ec_install(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009328"
+prototype = "int mace_ec_regs(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009330"
+prototype = "int mace_ec_mclfifo(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810094c0"
+prototype = "int mace_ec_loop(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810094c8"
+prototype = "int mace_ec_test(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009560"
+prototype = "int n16c550Open(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810095e4"
+prototype = "void _ttypoll(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009658"
+prototype = "int n16c550Ioctl(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009788"
+prototype = "int _ttystrategy(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009900"
+prototype = "int n16c550Init(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810099b8"
+name = "n16c550_unit_check"
+confidence = 40
+why = "calls a helper on the unit entry, stores its result, sets status 3 on zero"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009a18"
+prototype = "int n16c550_strat(COMPONENT * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009ae0"
+prototype = "void getBaud(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009cb4"
+prototype = "void configurePort(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009de0"
+prototype = "int nextBaud(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009e6c"
+prototype = "char * checkSerialBaudRate(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009f18"
+prototype = "int mapBaud(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81009f58"
+prototype = "int consgetc(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100a120"
+name = "n16c550_putc"
+confidence = 70
+why = "waits for THRE in the 16C550 line status, then writes the byte"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100a2a0"
+prototype = "void set_memory(void * a0, int a1, long a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100a34c"
+prototype = "int fill(int a0, char ** a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100a560"
+prototype = "int _setenv(char * a0, char * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100a710"
+prototype = "void init_env(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100a7e4"
+prototype = "char * extractEVV(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100a854"
+prototype = "char * extractEVN(char * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100a928"
+prototype = "char * persistentEVN(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100aa38"
+prototype = "int persistentEV(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100aa64"
+prototype = "int updateFlashEV(int a0, char * a1, char * a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100ac80"
+prototype = "void reconstruct_envstrs(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100ad5c"
+prototype = "void initialize_envstrs(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100aec8"
+prototype = "int resetenv(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b0ec"
+name = "copy_bounded_block"
+confidence = 70
+why = "clamps length to 324, bcopy, returns the unused count"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b138"
+prototype = "int setenv_cmd(int a0, char ** a1, char ** a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b2c4"
+prototype = "int unsetenv_cmd(int a0, char ** a1, char ** a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b350"
+prototype = "void printenv(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b3b4"
+prototype = "int printenv_cmd(int a0, char ** a1, char ** a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b4c4"
+name = "env_assert_fail"
+confidence = 70
+why = "calls __assert with env.c line 843"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b4f8"
+name = "env_assert_fail_b"
+confidence = 70
+why = "calls __assert with env.c line 853"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b5b8"
+prototype = "int dump(int a0, char ** a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b9c0"
+prototype = "int sign_extend(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100b9f4"
+prototype = "int bc(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100bb3c"
+prototype = "void dprint(unsigned long long a0, int a1, int a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100be10"
+prototype = "int fms(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100be40"
+prototype = "void mem_error(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100be70"
+name = "run_install_list"
+confidence = 70
+why = "probes config and tape, runs each queued install callback, releases the node"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100bf24"
+prototype = "LONG RegisterDriverStrategy(COMPONENT * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100bf30"
+name = "register_install"
+confidence = 70
+why = "allocates a node and links it onto the install list; string names RegisterInstall"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100bfb8"
+prototype = "COMPONENT * GetPeer(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100bfc0"
+prototype = "COMPONENT * GetChild(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100bfdc"
+prototype = "COMPONENT * GetParent(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100bfe4"
+prototype = "LONG GetConfigurationData(void * a0, COMPONENT * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100c030"
+prototype = "COMPONENT * AddChild(COMPONENT * a0, COMPONENT * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100c2a4"
+prototype = "LONG DeleteComponent(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100c3a0"
+prototype = "LONG SaveConfiguration(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100c4a0"
+prototype = "void crmInitGraphicsBase(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100c584"
+prototype = "int matchEDIDTiming(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100c6cc"
+prototype = "void initDisplay(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100c860"
+prototype = "void initCrime(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100cb38"
+prototype = "void initFramebuffer(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100d1ac"
+prototype = "void initGammaMap(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100d2e0"
+name = "crm_reset_if_lost"
+confidence = 70
+why = "writes a test pattern to a CRIME register, hard-resets if it did not stick"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100d358"
+prototype = "void initCursor(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100d430"
+prototype = "void initTiming(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100dabc"
+prototype = "void turnOnGbe(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100db6c"
+prototype = "void turnOffGbeDma(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100dd4c"
+prototype = "void waitForBlanking(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100dde4"
+prototype = "void initGraphics(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100df48"
+prototype = "void initConsole(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100dfc4"
+name = "clear_uncached_block"
+confidence = 40
+why = "zeroes 64 KB of uncached space at 0xa0d50000, 16 bytes per loop"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100dffc"
+name = "write_cp0_count"
+confidence = 70
+why = "writes c0_count"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e008"
+name = "write_cp0_compare"
+confidence = 70
+why = "writes c0_compare"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e014"
+name = "read_cp0_config_8100e014"
+confidence = 70
+why = "reads c0_config into v0 (same name as the routine at 0x81004de0)"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e024"
+name = "read_cp0_prid"
+confidence = 70
+why = "reads c0_prid into v0"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e05c"
+name = "store_packed_pair"
+confidence = 70
+why = "stores a2 as the high word and a3 as the low word at a0"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e080"
+name = "read_watchlo_guarded"
+confidence = 70
+why = "reads c0_watchlo unless the CPU id is one of four skipped ids"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e0e0"
+name = "read_watchhi_guarded"
+confidence = 70
+why = "reads c0_watchhi unless the CPU id is one of four skipped ids"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e140"
+name = "write_watchlo_guarded"
+confidence = 70
+why = "clears bit 2 of a0 and writes c0_watchlo, same CPU guard"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e1c0"
+name = "write_watchhi_guarded"
+confidence = 70
+why = "masks a0 to 8 bits and writes c0_watchhi, same CPU guard"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e240"
+name = "init_irq_table"
+confidence = 70
+why = "fills 16 handler slots with one default, clears the enable mask"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e304"
+name = "enter_interactive_mode"
+confidence = 70
+why = "calls EnterInteractiveMode and returns"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e324"
+name = "empty_stub"
+confidence = 70
+why = "only a return; empty body"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e32c"
+name = "enable_irq"
+confidence = 70
+why = "for slots 1 to 19 sets an enable bit in the mask, else returns 7"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e36c"
+name = "any_irq_pending"
+confidence = 70
+why = "returns 1 when the lowest-set-bit helper finds a set bit in the mask"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e39c"
+name = "dispatch_irq"
+confidence = 70
+why = "clears the mask bit for slot a0, then calls the slot's handler"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e3f0"
+name = "ffs"
+confidence = 90
+why = "one-based index of lowest set bit, 0 for zero"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e430"
+prototype = "int format_date(TIMEINFO * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e888"
+prototype = "void set_date_for_mfg(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100e900"
+prototype = "LONG Open(CHAR * a0, OPENMODE a1, ULONG * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100ecc0"
+prototype = "LONG Read(ULONG a0, void * a1, ULONG a2, ULONG * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100ef64"
+prototype = "LONG Write(ULONG a0, void * a1, ULONG a2, ULONG * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f0b8"
+prototype = "LONG Close(ULONG a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f180"
+prototype = "LONG Seek(ULONG a0, void * a1, SEEKMODE a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f23c"
+prototype = "LONG GetDirectoryEntry(ULONG a0, DIRECTORYENTRY * a1, ULONG a2, ULONG * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f2fc"
+prototype = "TIMEINFO * GetTime(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f324"
+name = "Read_8100f324"
+prototype = "LONG Read_8100f324(ULONG a0, void * a1, ULONG a2, ULONG * a3)"
+basis = "source"
+confidence = 50
+why = "(same name as the routine at 0x8100ecc0)"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f3c4"
+prototype = "SYSTEMID * GetSystemId(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f3d0"
+prototype = "LONG GetReadStatus(ULONG a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f490"
+prototype = "LONG Mount(CHAR * a0, MOUNTOPERATION a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f530"
+prototype = "LONG SetEnvironmentVariable(CHAR * a0, CHAR * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f550"
+prototype = "CHAR * GetEnvironmentVariable(CHAR * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f570"
+prototype = "LONG GetFileInformation(ULONG a0, FILEINFORMATION * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f614"
+prototype = "LONG SetFileInformation(ULONG a0, ULONG a1, ULONG a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f848"
+prototype = "char * next(char * a0, char ** a1, ULONG * a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f900"
+prototype = "int checkpseudo(char * a0, void * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100f9c0"
+prototype = "void * walk(void * a0, CONFIGTYPE a1, ULONG a2, char * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100fb40"
+prototype = "COMPONENT * GetComponent(CHAR * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100fec0"
+name = "run_init_list"
+confidence = 70
+why = "calls each function in a zero-terminated table, then clears a flag"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100ff1c"
+prototype = "int fs_register(void * a0, char * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8100ffbc"
+name = "remove_named_node"
+confidence = 70
+why = "unlinks the list node whose name matches a0, then releases it"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010070"
+name = "find_open_driver"
+confidence = 70
+why = "maps device type to class bits, calls the first matching driver entry"
+
+[[routine]]
+segment = "firmware"
+address = "0x810101e0"
+prototype = "int crime_i2cMonitorProbe(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010348"
+prototype = "int crime_i2cValidEdid(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810103d4"
+prototype = "int crime_i2cFpProbe(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010564"
+prototype = "int crime_DualChannelProbe(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010594"
+prototype = "int i2cfp_PortRead(void * a0, int a1, unsigned char * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810105f0"
+prototype = "int i2cfp_PortWrite(void * a0, int a1, unsigned char a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010648"
+prototype = "int i2cfp_PanelID(void * a0, unsigned char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010694"
+prototype = "int i2c_start(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810106ec"
+name = "i2c_reset_lines"
+confidence = 40
+why = "writes control words 0, 1, 3 with 10 us delays between"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010744"
+name = "i2cfp_send_cmd_byte"
+confidence = 70
+why = "start check, byte sent with ack check, then stop; returns the result"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101079c"
+prototype = "int i2c_stop(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010804"
+prototype = "int i2cfp_stop(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101085c"
+prototype = "int i2c_sync_clk(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010930"
+prototype = "int i2cfp_sync_clk(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810109cc"
+prototype = "int i2c_sendbyte(void * a0, unsigned char a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010d18"
+name = "i2cfp_send_byte_ack"
+confidence = 70
+why = "clocks eight bits out, polls for ack, restarts up to four times"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010eb4"
+prototype = "int i2c_recvbyte(void * a0, unsigned char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81010fb8"
+prototype = "int i2cfp_sendbyte(void * a0, unsigned char a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810111c4"
+prototype = "int i2c7of9_PanelOn(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101120c"
+prototype = "int i2cfp_PanelOff(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011230"
+name = "i2cfp_clear_flag"
+confidence = 70
+why = "reads device 0x70, clears bit 2, writes it back"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011274"
+name = "i2cfp_step_up"
+confidence = 70
+why = "writes device 0x70 per step; shared level counter rises to 100"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011370"
+name = "i2cfp_step_down"
+confidence = 70
+why = "like i2cfp_step_up, the shared level counter falls toward zero"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011468"
+name = "i2cfp_set_reg0"
+confidence = 70
+why = "writes register 0 of device 0x82 and saves the value"
+
+[[routine]]
+segment = "firmware"
+address = "0x810114d8"
+name = "i2cfp_set_reg1"
+confidence = 70
+why = "writes register 1 of device 0x82 and saves the value"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011548"
+name = "i2cfp_set_reg2"
+confidence = 70
+why = "writes register 2 of device 0x82 and saves the value"
+
+[[routine]]
+segment = "firmware"
+address = "0x810115b8"
+name = "i2cfp_set_reg3"
+confidence = 70
+why = "writes register 3 of device 0x82 and saves the value"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011628"
+name = "i2cfp_set_reg8"
+confidence = 70
+why = "sets a flag from bit 5, then writes register 8 of device 0x82"
+
+[[routine]]
+segment = "firmware"
+address = "0x810116b4"
+name = "i2cfp_set_enable"
+confidence = 40
+why = "writes 0xef or 0xe7 to device 0x70 and stores a flag"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011704"
+prototype = "int crime_i2cfp_command(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011974"
+name = "event_dispatch_match"
+confidence = 40
+why = "walks a global list; a matching entry's callback runs when bit 0 is set"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011a74"
+name = "match_reg_entry"
+confidence = 70
+why = "compares two three-word entries; -1 in the last word matches any"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011ac8"
+prototype = "void * find_reg(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81011bb4"
+name = "complement_low2"
+confidence = 70
+why = "returns the argument with its low two bits complemented"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101221c"
+name = "event_remove"
+confidence = 40
+why = "walks a global list, frees a matching entry's data and unlinks it"
+
+[[routine]]
+segment = "firmware"
+address = "0x810122e4"
+name = "event_add_once"
+confidence = 40
+why = "allocates an 8-byte entry when the key is not already listed"
+
+[[routine]]
+segment = "firmware"
+address = "0x81012344"
+name = "event_unlink_sub"
+confidence = 40
+why = "finds a list entry by key, then unlinks a sub-entry matching a1"
+
+[[routine]]
+segment = "firmware"
+address = "0x810123f0"
+prototype = "void init_prom_menu(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81012528"
+prototype = "int menu_boot_sys(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810125a8"
+prototype = "int menu_doinstall(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81012678"
+name = "menu_boot_ide_clear"
+confidence = 70
+why = "clears a menu global, then calls menu_boot_ide"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101269c"
+prototype = "int menu_boot_ide(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81012988"
+prototype = "int menu_manualmode(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810129f4"
+prototype = "int menu_recovery(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81012ac4"
+prototype = "int menu_kbdlayout(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81012ec0"
+prototype = "void boot_failed(int a0, char * a1, char * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81012ff8"
+prototype = "void giveup(char * a0, unsigned long a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810130c4"
+prototype = "void dev2eng(COMPONENT * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81013304"
+prototype = "int netpreop(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81013628"
+prototype = "int insertpostop(char * a0, COMPONENT * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810136c4"
+name = "set_jmp_arg"
+confidence = 40
+why = "stores a0 on the stack and a1 in a global; no return value"
+
+[[routine]]
+segment = "firmware"
+address = "0x810136d4"
+prototype = "int gui_sa_getsource(char * a0, char * a1, char * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81013ed8"
+name = "longjmp_saved_ctx"
+confidence = 70
+why = "calls longjmp on a saved context with value 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x81013f00"
+prototype = "int sa_getsource(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014588"
+name = "walk_device_tree"
+confidence = 70
+why = "recurses child and peer nodes; a match calls dev2eng and appendRadioList"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014638"
+prototype = "char * gets(char * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101466c"
+name = "run_netinstall"
+confidence = 70
+why = "sets netinst host and file from arguments, then calls Execute"
+
+[[routine]]
+segment = "firmware"
+address = "0x810147e8"
+name = "print_install_note"
+confidence = 40
+why = "prints one of two messages by a global flag"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014830"
+prototype = "void load_init(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014858"
+prototype = "LONG Load(CHAR * a0, ULONG a1, ULONG * a2, ULONG * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014928"
+prototype = "LONG load_abs(CHAR * a0, ULONG * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101499c"
+prototype = "LONG Invoke(ULONG a0, ULONG a1, LONG a2, CHAR ** a3, CHAR ** a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014c48"
+name = "invoke_shim"
+confidence = 40
+why = "passes its fifth stack argument on to Invoke"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014c6c"
+prototype = "LONG Execute(CHAR * a0, LONG a1, CHAR ** a2, CHAR ** a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014db8"
+prototype = "LONG exec_abs(CHAR * a0, LONG a1, CHAR ** a2, CHAR ** a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014de0"
+prototype = "int elf_list_init(ULONG a0, ULONG a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81014e24"
+name = "loadbin1"
+confidence = 70
+why = "reads the magic, loads an ELF or other binary; error string says loadbin1"
+
+[[routine]]
+segment = "firmware"
+address = "0x81015818"
+name = "load_and_relocate"
+confidence = 70
+why = "loads an ELF image, applies relocations, prints the entry address"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101594c"
+name = "loadit"
+confidence = 70
+why = "searches the default device and path, then calls loadbin1"
+
+[[routine]]
+segment = "firmware"
+address = "0x81015b08"
+name = "scan_reset_devices"
+confidence = 40
+why = "scans devices, sets a block size, calls a helper, closes non-console"
+
+[[routine]]
+segment = "firmware"
+address = "0x81015b64"
+name = "load_list_add"
+confidence = 70
+why = "adds a page-aligned range to the load list, allocating a descriptor"
+
+[[routine]]
+segment = "firmware"
+address = "0x81015cc4"
+name = "load_list_remove"
+confidence = 70
+why = "removes a load-list node and frees its memory descriptor"
+
+[[routine]]
+segment = "firmware"
+address = "0x81015e80"
+prototype = "int _memopen(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81015f50"
+name = "mem_region_xfer"
+confidence = 70
+why = "clips a transfer to the region limit, then copies in pieces"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016014"
+name = "bus_copy"
+confidence = 70
+why = "copies bytes, halfwords or words, flushing the bus after each store"
+
+[[routine]]
+segment = "firmware"
+address = "0x810161ec"
+prototype = "void * find_at(LONG a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016230"
+name = "mem_strategy"
+confidence = 70
+why = "switch on an op code: reads, writes, opens and closes memory"
+
+[[routine]]
+segment = "firmware"
+address = "0x810162cc"
+prototype = "void * allocsubchannel(int a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810163a0"
+name = "call_on_fresh_stack"
+confidence = 70
+why = "flushes caches, then calls a pointer argument on a fresh stack"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016410"
+prototype = "MEMORYDESCRIPTOR * GetMemoryDescriptor(MEMORYDESCRIPTOR * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016448"
+prototype = "void md_init(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016684"
+name = "md_return_pages"
+confidence = 70
+why = "merges a freed page run into an adjacent free descriptor"
+
+[[routine]]
+segment = "firmware"
+address = "0x810167a8"
+name = "alloc_memory_region"
+confidence = 70
+why = "rounds a size up to whole pages and takes a region from the page arena; three arguments, not the one of free"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016950"
+prototype = "void _init_saio(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016a90"
+prototype = "int count_type(COMPONENT * a0, CONFIGTYPE a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016b48"
+name = "count_root_types"
+confidence = 40
+why = "bumps a counter, then counts root children by type"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016b84"
+prototype = "void _init_stdio(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016d30"
+prototype = "void init_consenv(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016e3c"
+name = "clear_file_table"
+confidence = 70
+why = "bzeroes an 80-byte table of 20 pointers"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016e64"
+prototype = "CHAR * getbuffer(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016e9c"
+prototype = "void _free_iobbuf(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016ebc"
+prototype = "LONG ioctl(ULONG a0, LONG a1, LONG a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81016fe0"
+prototype = "void _scandevs(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810170b4"
+name = "alloc_file_slot"
+confidence = 70
+why = "takes a free slot in the 20-entry table and allocates 100 bytes"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017148"
+prototype = "void * get_eiob(ULONG a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017170"
+name = "free_file_slot"
+confidence = 70
+why = "frees a slot's buffer and clears its table entry"
+
+[[routine]]
+segment = "firmware"
+address = "0x810171c0"
+prototype = "int isatty(ULONG a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017220"
+prototype = "int console_is_gfx(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101729c"
+name = "flush_if_cached"
+confidence = 70
+why = "flushes the cache for kseg0 addresses only"
+
+[[routine]]
+segment = "firmware"
+address = "0x810172d8"
+prototype = "void _init_bootenv(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810174d0"
+prototype = "int sgivers(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810174d8"
+name = "write_handoff_hdr"
+confidence = 40
+why = "writes a SCRA signature and fields at 0xa0001000"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017514"
+name = "install_exc_handler"
+confidence = 70
+why = "copies vector code to 0xa0001800 and 0xa0001c00, fills a handler table"
+
+[[routine]]
+segment = "firmware"
+address = "0x810175c0"
+name = "exc_common_entry"
+confidence = 70
+why = "saves CPU state on exception, handles breakpoints, then dispatches"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017ab8"
+name = "exc_restore_context"
+confidence = 70
+why = "reloads saved registers and CP0 state, then returns to the saved PC"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017dd0"
+prototype = "void nested_exception_spin(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017de0"
+prototype = "void delay(long a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017e1c"
+prototype = "int cpufreq(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017e50"
+name = "init_unit_slot"
+confidence = 40
+why = "records a unit number in four tables and sets a flag"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017ea0"
+name = "match_key_code"
+confidence = 40
+why = "searches a key table; queues events for matching codes"
+
+[[routine]]
+segment = "firmware"
+address = "0x81017f1c"
+prototype = "void _ttyinput(void * a0, char a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810180a0"
+name = "install_key_hook"
+confidence = 40
+why = "stores the key table pointer; installs a hook into an empty slot"
+
+[[routine]]
+segment = "firmware"
+address = "0x810180d8"
+prototype = "int _circ_getc(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101813c"
+prototype = "void _circ_putc(int a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810181ac"
+name = "circ_count"
+confidence = 70
+why = "returns bytes between head and tail of a 1024-byte ring"
+
+[[routine]]
+segment = "firmware"
+address = "0x810181d0"
+prototype = "void businfo(LONG a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810181e0"
+prototype = "void setup_gpdas(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101830c"
+name = "noop_stub_8101830c"
+confidence = 40
+why = "empty body; returns at once (same name as the routine at 0x810074d8)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81018314"
+name = "noop_store_arg"
+confidence = 40
+why = "stores its argument on the stack and returns"
+
+[[routine]]
+segment = "firmware"
+address = "0x81018320"
+prototype = "void clear_nofault(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101836c"
+name = "set_cpu_word"
+confidence = 40
+why = "stores a0 in a per-CPU word; index from get_sp"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101839c"
+name = "dispatch_interrupts"
+confidence = 70
+why = "tests each interrupt bit in the saved masks, calls its handler"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101867c"
+prototype = "int RemoveHandler(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101883c"
+prototype = "void _exception_handler(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810188cc"
+prototype = "void mp_show_fault(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81018d70"
+name = "show_cur_fault"
+confidence = 40
+why = "passes the current CPU index from get_sp to mp_show_fault"
+
+[[routine]]
+segment = "firmware"
+address = "0x81018d98"
+prototype = "void dump_saved_uregs(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81018fe0"
+prototype = "void desc_err(unsigned a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810192cc"
+prototype = "int adp78attach(void * a0, void * a1, COMPONENT * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81019484"
+prototype = "int adp78detach(void * a0, void * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810194b4"
+prototype = "int adp78error(void * a0, void * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810194e4"
+name = "allocsubchannel_810194e4"
+prototype = "void * allocsubchannel_810194e4(int a0, int a1, int a2)"
+basis = "source"
+confidence = 50
+why = "(same name as the routine at 0x810162cc)"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101963c"
+prototype = "void freesubchannel(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81019750"
+prototype = "void doscsi(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81019868"
+name = "adp78_reset_unit"
+confidence = 70
+why = "hard-resets the adapter in table slot a0 when one is present"
+
+[[routine]]
+segment = "firmware"
+address = "0x810198a0"
+name = "adp78_unit_present"
+confidence = 40
+why = "returns 1 if a unit slot or a second flag table entry is set"
+
+[[routine]]
+segment = "firmware"
+address = "0x810198e4"
+name = "adp78_unit_enabled"
+confidence = 40
+why = "returns 1 if a unit's table entry equals 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x81019914"
+name = "stub_keep_args"
+confidence = 40
+why = "stores its two arguments on the stack and returns"
+
+[[routine]]
+segment = "firmware"
+address = "0x81019920"
+name = "stub_keep_args2"
+confidence = 40
+why = "stores its two arguments on the stack and returns"
+
+[[routine]]
+segment = "firmware"
+address = "0x81019ac4"
+prototype = "void adp_cdrom_modeselect(int a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81019c44"
+prototype = "int adp_poll_status(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81019e74"
+prototype = "void PH_ScbCompleted(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101a0c0"
+name = "pci_device_field"
+confidence = 70
+why = "masks bits 11 to 15 and shifts them down"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101a0cc"
+name = "prev_slot"
+confidence = 40
+why = "returns its argument minus one"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101a0d4"
+prototype = "int init_adapter(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101a268"
+prototype = "void init_pci_cfg_regs(char * a0, unsigned int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101a2c4"
+prototype = "int init_cfp_struct(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101a424"
+prototype = "void init_cfp_struct_user(int a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101a674"
+prototype = "void init_scb(void * a0, void * a1, void * a2, void * a3, int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101a6d4"
+prototype = "void fill_scb(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101a7ec"
+prototype = "int fill_sglist(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101aae0"
+prototype = "int convert_hastatus(unsigned char a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ab50"
+prototype = "void dump_hastat(unsigned char a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101abc0"
+prototype = "void dump_cdb(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ac30"
+prototype = "unsigned short PH_init_him(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ae5c"
+name = "ph_load_verify_image"
+confidence = 70
+why = "writes a 1696-byte table through one port, then reads it back and compares"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101af78"
+name = "ph_set_ctl_flag"
+confidence = 70
+why = "reads the register at offset 132, ORs in bit 0x2, writes it back"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101afb0"
+name = "ph_clear_ctl_flag"
+confidence = 70
+why = "reads the same register, clears bit 0x2, writes it back"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101afe8"
+prototype = "unsigned char Ph_NonInit(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b014"
+name = "ph_default_handler"
+confidence = 70
+why = "stores three args, returns zero, makes no calls; reached through a pointer"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b028"
+name = "ph_stub_void"
+confidence = 70
+why = "stores its one argument and returns; no calls"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b030"
+prototype = "void Ph_ext_scsi_bus_reset(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b0d4"
+prototype = "void Ph_ResetChannel(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b2a0"
+prototype = "void Ph_CheckLength(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b424"
+prototype = "void Ph_CdbAbort(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b550"
+prototype = "void Ph_ResetSCSI(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b654"
+prototype = "void Ph_BadSeq(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b6e0"
+prototype = "void Ph_CheckCondition(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101b860"
+prototype = "unsigned char Ph_TargetAbort(void * a0, void * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ba20"
+name = "ph_target_abort_stub"
+confidence = 70
+why = "stores two args, returns zero; only caller is Ph_TargetAbort"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ba30"
+name = "ph_stub_return_zero"
+confidence = 70
+why = "stores three args, returns zero; no calls"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ba44"
+name = "ph_stub_void_arg"
+confidence = 70
+why = "stores one argument, no calls, no return value"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ba4c"
+prototype = "void Ph_SendMsgo(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101bc64"
+prototype = "void Ph_SetNeedNego(unsigned char a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101bcd0"
+prototype = "void Ph_Negotiate(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101bf20"
+name = "ph_sync_period_code"
+confidence = 70
+why = "range ladder maps one byte at offset 75 to codes 0 to 112"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101bff4"
+prototype = "void Ph_SyncNego(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101c194"
+prototype = "void Ph_WideNego(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101c378"
+prototype = "void Ph_ExtMsgi(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ca30"
+prototype = "unsigned char Ph_ExtMsgo(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101cc5c"
+prototype = "void Ph_HandleMsgi(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101cd8c"
+prototype = "void Ph_IntSelto(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101cea4"
+name = "ph_set_mode_field"
+confidence = 70
+why = "sets bit 0x4 of register 132 around a write of bits 0x18 in register 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101cf3c"
+prototype = "void Ph_IntFree(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d048"
+name = "ph_ack_abn_intr"
+confidence = 40
+why = "after a status wait, clears bit 0x20 of the register at offset 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d088"
+name = "ph_wait_phase"
+confidence = 70
+why = "polls status registers, writes offset 15, returns the 0xe0 bits"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d198"
+name = "memset"
+confidence = 90
+why = "stores byte a1 into a0 for a2 bytes; memset loop"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d1cc"
+prototype = "void Ph_Pause(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d270"
+prototype = "void Ph_UnPause(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d2b8"
+name = "ph_set_ctl_wait"
+confidence = 40
+why = "writes a control byte at offset 132, then polls offsets 132 and 146"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d370"
+prototype = "unsigned char Ph_ReadIntstat(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d3d4"
+name = "ph_mark_slot"
+confidence = 40
+why = "sets bit 0x80 in a slot byte unless it is already set or 127"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d458"
+name = "ph_clear_sync_target"
+confidence = 70
+why = "when negotiation state is 1, clears the target's bit in one of two masks"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d538"
+prototype = "void Ph_LogFast20Map(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d700"
+prototype = "void Ph_OptimaEnque(unsigned char a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d870"
+name = "ph_init_slot_desc"
+confidence = 40
+why = "clears two areas, stores a 0x1fffffff-masked address, calls 0x8101d904"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101d904"
+name = "ph_slot_xfer_setup"
+confidence = 40
+why = "clears two areas, pops a counted FIFO at offset 152, writes slot registers"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101da4c"
+prototype = "void Ph_OptimaCmdComplete(void * a0, unsigned char a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101db64"
+prototype = "void Ph_OptimaRequestSense(void * a0, unsigned char a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101dc9c"
+name = "ph_stub_void_pair"
+confidence = 70
+why = "stores two arguments and returns; no calls"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101dca8"
+name = "ph_set_target_regs"
+confidence = 70
+why = "writes a1 to register 147 and 0xff to register 188"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101dce8"
+name = "ph_set_slot_regs"
+confidence = 70
+why = "looks up slot a1 at offset 56, passes its id nibble to 0x8101dca8"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101dd28"
+name = "ph_stub_void_one"
+confidence = 70
+why = "stores its one argument and returns; no calls"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101dd30"
+prototype = "void Ph_set_scratchmem(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101deec"
+name = "ph_stub_return_one"
+confidence = 70
+why = "stores two arguments and returns one"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101e028"
+prototype = "int Ph_OptimaAbortActive(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101e3c0"
+prototype = "void scsiinstall_adapter(void * a0, char * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101e630"
+prototype = "void scsiinstall(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ebd0"
+name = "kbd_ioctl_init"
+confidence = 40
+why = "when a global flag is set resets the queue and keyboard, else sets status 13"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ec98"
+name = "kbd_clear_leds"
+confidence = 70
+why = "zeroes LED state and sends the LED command with no bits set"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ecec"
+name = "kbd_enable_scan"
+confidence = 70
+why = "sends 0xF4 to the port picked by a1, sets flag 0x8 in the device"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ed84"
+prototype = "int _kbdread(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ef3c"
+prototype = "int kbdgetc(int a0, char * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f03c"
+name = "kbd_select_dev"
+confidence = 40
+why = "branches on device id 29698 or 29709; may loop in _scandevs"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f0f8"
+name = "kbd_query_state"
+confidence = 40
+why = "arg 1 returns error 3; otherwise stores a result from 0x810181ac"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f160"
+name = "kbd_control"
+confidence = 70
+why = "switch on command number 0 to 16 into keyboard helpers"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f250"
+name = "kbd_poll_input"
+confidence = 40
+why = "reads controller status and data ports, sends mouse bytes to 0x810200f0"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f438"
+name = "kbd_translate_key"
+confidence = 70
+why = "maps a scancode through layout and shift or lock state into output bytes"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f6b4"
+prototype = "int reset_pcms(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f740"
+prototype = "int reset_kbd(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f808"
+name = "kbd_init_typematic"
+confidence = 70
+why = "sends set-typematic 0xF3 with arg 0x28, then enables scanning"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f8a4"
+name = "kbd_init_scanset"
+confidence = 70
+why = "sends scan-set 3 select and a command list, then enables scanning"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f93c"
+name = "kbd_set_leds"
+confidence = 70
+why = "sends the LED command 0xED, then the masked LED bits"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101f97c"
+name = "kbd_poll_port"
+confidence = 70
+why = "polls one port's status with a timeout, feeds data to kbd_translate_key"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101fa9c"
+name = "kbd_write_byte"
+confidence = 70
+why = "waits for the port, writes a byte through a store helper, then delays"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101fb78"
+name = "kbd_send_cmd"
+confidence = 70
+why = "sends a byte, retries on 0xFE, returns the reply"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101fd44"
+name = "kbd_drain_port"
+confidence = 70
+why = "reads output bytes until none are pending or the poll count ends"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101fe70"
+prototype = "int pckbd_install(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8101ffb8"
+prototype = "void pckm_setupmap(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810200c0"
+name = "pckm_reset_state"
+confidence = 70
+why = "zeroes a 12-byte state block and stores 7 in a status byte"
+
+[[routine]]
+segment = "firmware"
+address = "0x810200f0"
+name = "pckm_add_byte"
+confidence = 70
+why = "appends a byte to a 3-byte packet, decodes it when full"
+
+[[routine]]
+segment = "firmware"
+address = "0x810201a4"
+name = "eiob_poll_done"
+confidence = 40
+why = "gets the current I/O block; if flag 0x80 is set, calls its done hook"
+
+[[routine]]
+segment = "firmware"
+address = "0x810201f4"
+prototype = "void _init_mouse(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020290"
+prototype = "void initGfxGuiEarly(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810202fc"
+prototype = "int doEarlyGui(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020350"
+prototype = "void pongui_setup(char * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102040c"
+prototype = "void pongui_cleanup(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020450"
+prototype = "int _ifinit(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810204d8"
+prototype = "void * _if_tbl_alloc(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020518"
+prototype = "void _if_tbl_init(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020608"
+prototype = "int _ifopen(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102072c"
+name = "_if_run_hook"
+confidence = 40
+why = "calls one driver hook guarded by a busy counter, then clears state"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102078c"
+prototype = "int _ifstrategy(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810209bc"
+name = "_if_unit_lookup"
+confidence = 70
+why = "indexes a 12-byte table by a 16-bit unit field; error 3 when empty"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020a0c"
+prototype = "int _ifioctl(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020b54"
+prototype = "int _ifclose(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020bf0"
+prototype = "char * ether_sprintf(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020c9c"
+prototype = "int _if_strat(COMPONENT * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020d60"
+name = "_saio_clear_table"
+confidence = 70
+why = "bzeroes a 60-byte table; only caller is _init_saio"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020e08"
+name = "_find_port_entry"
+confidence = 70
+why = "returns the in-use table entry whose port equals the argument"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020e6c"
+prototype = "void _free_socket(unsigned int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020f1c"
+prototype = "int _so_append(void * a0, void * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020fd4"
+prototype = "void * _so_remove(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81020ff0"
+prototype = "void _ip_input(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81021200"
+prototype = "int _ip_output(void * a0, void * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81021350"
+prototype = "void _udp_input(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81021520"
+prototype = "int _udp_output(void * a0, void * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810217f0"
+name = "doload_cleanup"
+confidence = 70
+why = "frees four load buffers; fails with code 7 if a count remains"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102187c"
+prototype = "char * read_section(void * a0, long a1, char * a2, long a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810218e8"
+prototype = "void doload_map(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81021b48"
+prototype = "void doload_read(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81021d88"
+prototype = "void doload_relocate(void * a0, char * a1, void * a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810222d8"
+prototype = "void doload_dorelocs(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022414"
+name = "doload_image"
+confidence = 70
+why = "sets a setjmp point, reads and relocates an image, returns its size"
+
+[[routine]]
+segment = "firmware"
+address = "0x810224dc"
+name = "doload_fail"
+confidence = 70
+why = "prints a load error and longjmps out of the loader"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022534"
+name = "doload_alloc"
+confidence = 70
+why = "allocates a DMA buffer, fails with code 9 if none"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022578"
+name = "doload_read_exact"
+confidence = 70
+why = "reads a block, fails unless the full count came back"
+
+[[routine]]
+segment = "firmware"
+address = "0x810225c4"
+prototype = "void prt_class(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102272c"
+prototype = "void prt_lderr(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022850"
+prototype = "void prt_section(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022a20"
+prototype = "char * stdname(char * a0, char * a1, int a2, int a3, int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022a98"
+prototype = "int copyout(void * a0, void * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022abc"
+name = "dk_queue_append"
+confidence = 70
+why = "appends a request to the end of a singly linked list"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022b00"
+prototype = "void iodone(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022b3c"
+name = "kern_malloc"
+confidence = 70
+why = "passes its size argument to malloc and returns the pointer"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022b5c"
+prototype = "void kern_free(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022b80"
+name = "read_cp0_status"
+confidence = 90
+why = "returns the CP0 status register"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022b90"
+name = "swap_cp0_status"
+confidence = 70
+why = "writes a new CP0 status and returns the old value"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022ba8"
+name = "read_cp0_config_81022ba8"
+confidence = 90
+why = "returns the CP0 config register (same name as the routine at 0x81004de0)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022bbc"
+name = "read_cp0_cause"
+confidence = 90
+why = "returns the CP0 cause register"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022bd0"
+name = "swap_cp0_cause"
+confidence = 70
+why = "writes a new CP0 cause and returns the old value"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022be8"
+name = "cpu_prid_fixup"
+confidence = 40
+why = "reads PRId, rewrites its low byte when the implementation byte is 0x28"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022c28"
+name = "swap_fpcsr"
+confidence = 70
+why = "writes a new FP control register and returns the old one"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022c40"
+name = "putc_byte"
+confidence = 40
+why = "masks its argument to a byte and passes it to 0x8100a120"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022c64"
+name = "config_tree_error"
+confidence = 70
+why = "prints a cannot-malloc message with its component name, then an incomplete-tree message"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022c98"
+name = "video_class_name"
+confidence = 70
+why = "returns the constant string video()"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022ca4"
+prototype = "char * cpu_get_serial(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022cb0"
+name = "keyboard_class_name"
+confidence = 70
+why = "returns the constant string keyboard()"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022cbc"
+name = "pointer_class_name"
+confidence = 70
+why = "returns the constant string pointer()"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022cc8"
+name = "read_eaddr_once"
+confidence = 70
+why = "runs a one-time init if its flag is clear, then ds2502_get_eaddr"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022d00"
+name = "nibble_to_hex"
+confidence = 90
+why = "adds 48 below 10 and 87 above, returns the hex digit"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022d30"
+name = "format_eaddr"
+confidence = 70
+why = "reads the DS2502 address and writes it as colon-separated hex"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022ddc"
+name = "hard_reset_or_panic"
+confidence = 70
+why = "calls crm_hardreset, panics with its message if it returns"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022e08"
+name = "soft_reset_or_panic"
+confidence = 70
+why = "calls crm_softreset, panics with its message if it returns"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022e34"
+name = "noop_stub_81022e34"
+confidence = 70
+why = "body is a bare return (same name as the routine at 0x810074d8)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022e3c"
+name = "init_power_regs"
+confidence = 40
+why = "sets bits in three device registers and a flag, with flushes"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022eb8"
+name = "cpu_powerdown_81022eb8"
+prototype = "void cpu_powerdown_81022eb8(int a0)"
+basis = "source"
+confidence = 50
+why = "(same name as the routine at 0x81002f60)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81022ff0"
+name = "check_power_switch"
+confidence = 70
+why = "calls cpu_powerdown when two status bits are set"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102308c"
+name = "calc_cpu_clock"
+confidence = 40
+why = "divides a constant by a counter and picks a nearest table value"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102324c"
+name = "write_word_verify"
+confidence = 70
+why = "writes four bytes of a word, re-reads each to verify"
+
+[[routine]]
+segment = "firmware"
+address = "0x810232bc"
+name = "noop_hook"
+confidence = 70
+why = "body is a bare return"
+
+[[routine]]
+segment = "firmware"
+address = "0x810232c4"
+name = "set_ctrl_bit0_810232c4"
+confidence = 70
+why = "sets or clears bit 0 of a 64-bit register, then flushes (same name as the routine at 0x810034e8)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023330"
+name = "ceil_log2"
+confidence = 90
+why = "returns smallest n with 2^n >= argument"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023358"
+name = "crc8_update_bit"
+confidence = 70
+why = "one bit step of the Dallas/Maxim CRC-8 with polynomial 0x8c"
+
+[[routine]]
+segment = "firmware"
+address = "0x810233ac"
+name = "set_cpu_name"
+confidence = 70
+why = "maps the PRId processor ID to a CPU name string"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023478"
+name = "set_fpu_name"
+confidence = 70
+why = "maps the PRId processor ID to an FPU name string"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023540"
+name = "set_memory_pages"
+confidence = 70
+why = "stores memory size shifted right 12 in the node field"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023574"
+name = "set_cache_info"
+confidence = 70
+why = "packs log2 cache sizes from globals into the node field"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023664"
+name = "create_root_node"
+confidence = 70
+why = "AddChild under NULL named root, asserts non-null"
+
+[[routine]]
+segment = "firmware"
+address = "0x810236bc"
+name = "add_cpu_nodes"
+confidence = 70
+why = "adds cpu, fpu, cache and memory children to the config tree"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023888"
+name = "return_zero_81023888"
+confidence = 70
+why = "returns 0 (same name as the routine at 0x810074d0)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023890"
+name = "crm_memory_size"
+confidence = 70
+why = "sums memory bank sizes read from CRIME registers at 0xb4000200"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023ad4"
+name = "init_memory_map"
+confidence = 70
+why = "sizes memory, then deallocates page ranges into the memory map"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023bac"
+name = "dump_four_words"
+confidence = 70
+why = "formats four words as hex with sprintf, then errputs"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023c04"
+name = "assert_panic"
+confidence = 70
+why = "formats an assertion message with sprintf, then panics"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023c4c"
+name = "set_ctrl_field"
+confidence = 70
+why = "replaces bits 4-5 of a 64-bit register's high word, then flushes"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023ca0"
+prototype = "int is_protected_adrs(unsigned long a0, unsigned long a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023cd4"
+name = "find_version_segment"
+confidence = 70
+why = "walks segments to the one named version and checks its marker"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023e30"
+name = "pci_init_bridge"
+confidence = 70
+why = "writes three PCI bridge registers, called from pci_startup"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023e58"
+prototype = "int jumper_off(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023e90"
+prototype = "void _init_alarm(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023e9c"
+prototype = "unsigned int alarm(unsigned a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023f0c"
+name = "check_scan_timeout"
+confidence = 70
+why = "compares relative time with a deadline, then reports once passed"
+
+[[routine]]
+segment = "firmware"
+address = "0x81023f60"
+prototype = "void _save_exceptions(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024108"
+name = "install_exception_vectors"
+confidence = 70
+why = "copies handler stubs into the exception vector addresses, flushes cache"
+
+[[routine]]
+segment = "firmware"
+address = "0x810242b8"
+name = "init_trap_vectors"
+confidence = 70
+why = "clears a channel table and copies handler stubs into the vectors"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024440"
+name = "get_vector_entry"
+confidence = 70
+why = "maps an exception vector address to its saved entry, else -1"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024570"
+prototype = "void PH_ScbSend(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810245d0"
+prototype = "unsigned char PH_IntHandler(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024688"
+prototype = "unsigned char PH_IntHandler_abn(void * a0, unsigned char a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024a5c"
+name = "ph_scb_setup"
+confidence = 40
+why = "writes two fields of a SCSI control block"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024a70"
+name = "ph_scb_dispatch"
+confidence = 70
+why = "sets state 64, calls the host hook at offset 224"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024aa8"
+name = "ph_queue_msg_byte"
+confidence = 70
+why = "appends a message byte to a buffer, then updates command state"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024b00"
+prototype = "void Ph_PostCommand(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024b84"
+name = "ph_complete_scb"
+confidence = 70
+why = "copies state byte to status, then calls PH_ScbCompleted"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024bb0"
+name = "ph_scb_done"
+confidence = 70
+why = "passes its arguments to ph_complete_scb"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024bd0"
+name = "ph_finish_cmd"
+confidence = 70
+why = "queues no message byte, then completes the command"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024c08"
+prototype = "void Ph_HardReset(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024c90"
+prototype = "void Ph_init_hsp_struct(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024dd0"
+name = "ph_msg_from_nibble"
+confidence = 40
+why = "uses the high nibble as an index into a per-target table"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024e50"
+name = "return_16"
+confidence = 70
+why = "returns the constant 16"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024e60"
+name = "ph_set_state"
+confidence = 70
+why = "sets the command state byte from flags at offsets 40 and 27"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024eac"
+name = "ph_dispatch_state"
+confidence = 70
+why = "switches on the state byte and calls host hooks"
+
+[[routine]]
+segment = "firmware"
+address = "0x81024fa0"
+prototype = "int get(int a0, char ** a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810250c0"
+prototype = "int put(int a0, char ** a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810251d0"
+name = "clear_saio_vars"
+confidence = 70
+why = "zeroes three globals, called from _init_saio"
+
+[[routine]]
+segment = "firmware"
+address = "0x810251ec"
+prototype = "void * _m_get(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025314"
+prototype = "void _m_freem(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810253f0"
+prototype = "void * findFlashSegmentHdr(void * a0, char * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025470"
+prototype = "void * findFlashSegment(void * a0, char * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810254d8"
+prototype = "void * nextSegment(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025594"
+prototype = "int validBody(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025614"
+prototype = "int validHdr(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810256d0"
+name = "complement_low2_810256d0"
+confidence = 70
+why = "maps the low two bits of a byte to 3 minus their value (same name as the routine at 0x81011bb4)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025748"
+prototype = "int osm_swizzle(unsigned char * a0, unsigned int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025860"
+name = "read_byte"
+confidence = 90
+why = "returns the byte at a pointer"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025868"
+name = "write_byte"
+confidence = 90
+why = "stores a byte at a pointer"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025874"
+name = "read_word"
+confidence = 90
+why = "returns the word at a pointer"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102587c"
+name = "write_word"
+confidence = 90
+why = "stores a word at a pointer"
+
+[[routine]]
+segment = "firmware"
+address = "0x810258a0"
+name = "set_prom_password"
+confidence = 70
+why = "prompts twice for a new password, encodes it, stores passwd_key"
+
+[[routine]]
+segment = "firmware"
+address = "0x810259d0"
+prototype = "int passwd_cmd(int a0, char ** a1, char ** a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025a4c"
+name = "check_password_chars"
+confidence = 40
+why = "returns 1 on a byte outside a to z, else 0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025b00"
+name = "check_prom_password"
+confidence = 70
+why = "prompts for the PROM password unless the bypass jumper is set"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025cf8"
+name = "encode_password"
+confidence = 70
+why = "XORs up to eight password bytes with a key, expands to 16"
+
+[[routine]]
+segment = "firmware"
+address = "0x81025edc"
+name = "read_input_line"
+confidence = 70
+why = "polls console keys, handles backspace and enter, echoes to a field"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026060"
+name = "handle_exception_kind"
+confidence = 40
+why = "calls backtrace for one exception kind, clears a field for another"
+
+[[routine]]
+segment = "firmware"
+address = "0x810260a8"
+prototype = "int nullsetup(void * a0, void * a1, char * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026150"
+prototype = "void cpu_set_tod(TIMEINFO * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102627c"
+prototype = "void cpu_get_tod(TIMEINFO * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810263d8"
+name = "date_to_epoch"
+confidence = 70
+why = "sums month and year lengths into seconds since 1970"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102650c"
+name = "epoch_weekday"
+confidence = 40
+why = "reduces a seconds count by year lengths, returns a value mod 7"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026610"
+prototype = "unsigned short fromBcd(unsigned a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026630"
+name = "to_bcd"
+confidence = 70
+why = "divides by ten into BCD nibbles; returns 153 for values of 100 or more"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026670"
+prototype = "int clockAccess(int a0, unsigned char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026784"
+prototype = "void resetClock(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026800"
+name = "get_tod_discard"
+confidence = 70
+why = "calls cpu_get_tod into a local and always returns zero"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026830"
+prototype = "void _init_arp(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102685c"
+prototype = "void arpclose(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810268c8"
+name = "arp_abort"
+confidence = 40
+why = "longjmp with value 1 from the ARP section; buffer not identified"
+
+[[routine]]
+segment = "firmware"
+address = "0x810268f0"
+prototype = "void arpwhohas(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026ba8"
+prototype = "void _arpresolve(void * a0, void * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81026e50"
+prototype = "void _arpinput(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102714c"
+prototype = "void arptfree(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027154"
+prototype = "void * arptnew(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027280"
+name = "stub_return_one"
+confidence = 40
+why = "returns the constant 1; callers unknown, may be a table entry"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027288"
+prototype = "void timeout(void * a0, void * a1, int a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810272c8"
+name = "dk_dispatch"
+confidence = 70
+why = "switches on the request code and forwards to open, close, strategy or ioctl"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027380"
+name = "dk_make_minor"
+confidence = 70
+why = "packs softc fields into a device number with shifts and masks"
+
+[[routine]]
+segment = "firmware"
+address = "0x810273a4"
+name = "dk_open"
+confidence = 70
+why = "builds the device number, calls dkscopen, stores the status"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027404"
+name = "dk_close"
+confidence = 70
+why = "builds the device number, calls dkscclose, stores the status"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027450"
+prototype = "int dkscstrategy(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027578"
+name = "dk_ioctl"
+confidence = 70
+why = "builds the device number, calls dkscioctl, stores the status"
+
+[[routine]]
+segment = "firmware"
+address = "0x810275c8"
+name = "dk_bytes_left"
+confidence = 70
+why = "unit size minus position times block size; status 3 when none left"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027664"
+prototype = "void dksyncmode(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810276c8"
+prototype = "void dkscinit(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027840"
+prototype = "void dk_unalloc_softc(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81027884"
+prototype = "void dkfreeall(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810283ac"
+name = "dkscstrategy_810283ac"
+confidence = 50
+why = "(same name as the routine at 0x81027450)"
+
+[[routine]]
+segment = "firmware"
+address = "0x81028774"
+prototype = "void dk_intr(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81028948"
+prototype = "void dk_checkintr(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81028adc"
+prototype = "void dk_intrend(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029414"
+prototype = "void drive_acquire(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810294c4"
+prototype = "void drive_release(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029550"
+prototype = "int dk_chkready(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102985c"
+name = "dk_install"
+confidence = 40
+why = "forwards its arguments unchanged to drvrinfo_install; context only"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102987c"
+name = "dk_do_scsi"
+confidence = 70
+why = "forwards its argument to doscsi, the SCSI command entry"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102989c"
+prototype = "int dk_oktoclose(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102992c"
+name = "dk_cmd_seq"
+confidence = 40
+why = "runs dk_cmd with a 6000 timeout, bumps a per-unit counter on success"
+
+[[routine]]
+segment = "firmware"
+address = "0x810299b0"
+prototype = "int scipfw_download(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029b4c"
+prototype = "int scsi_dma(void * a0, void * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029c40"
+name = "noop_stub_a"
+confidence = 70
+why = "stores its argument on the stack and returns; no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029c48"
+name = "noop_stub2"
+confidence = 70
+why = "stores two arguments on the stack and returns; no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029c54"
+name = "noop_stub_b"
+confidence = 70
+why = "stores its argument on the stack and returns; no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029c7c"
+name = "sema_init_arg2"
+confidence = 70
+why = "calls init_sema on its second argument; the first is ignored"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029ca0"
+name = "bootp_init"
+confidence = 70
+why = "clears the bootp slot table and registers the bootp filesystem"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029cd8"
+prototype = "int bootp_strat(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029de4"
+name = "bootp_init_slots"
+confidence = 70
+why = "zeroes a 192-byte table and sets the first word of each 48-byte slot to -1"
+
+[[routine]]
+segment = "firmware"
+address = "0x81029e30"
+prototype = "int _bootp_open(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102a988"
+prototype = "int _bootp_read(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ac80"
+prototype = "int _bootp_close(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102adfc"
+name = "bootp_abort"
+confidence = 70
+why = "longjmp to the bootp context buffer with value 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ae24"
+prototype = "int bootp_transaction(void * a0, void * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102afbc"
+prototype = "int bootp_ok(void * a0, void * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102b0d4"
+prototype = "int tftpconnect(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102b374"
+prototype = "int tftpread(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102b48c"
+prototype = "int tftprecv(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102b630"
+prototype = "int tftp_ok(void * a0, void * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102b930"
+prototype = "void tftpack(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102b9fc"
+prototype = "void tftpabort(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ba80"
+prototype = "int get_rand(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102bb54"
+name = "bootp_pos_check"
+confidence = 40
+why = "compares a unit position with the request; status 3 when they differ"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102bbc0"
+name = "bootp_set_desc"
+confidence = 40
+why = "fills a 68-byte descriptor from a name and copies it to the unit"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102bcc0"
+prototype = "int is_tpd(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102bd60"
+prototype = "int tpd_match(char * a0, void * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102bed8"
+prototype = "void tpd_list(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102bf48"
+prototype = "void swap_tp_dir(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102bfb0"
+name = "elf_read_at"
+confidence = 70
+why = "seeks and reads a file range into memory; reopens for backward seeks"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102c1c8"
+name = "elf_read_alloc"
+confidence = 70
+why = "allocates a DMA buffer, then reads the ELF range into it"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102c228"
+name = "elf_load_phdrs"
+confidence = 70
+why = "walks program headers, range-checks and reads each segment, prints entry"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102c5b4"
+name = "elf_scan_sections"
+confidence = 40
+why = "walks section headers, matching names with strcmp against a fixed list"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102c714"
+name = "elf_load_relocatable"
+confidence = 70
+why = "loads an ELF32 relocatable: sizes the image, allocates, reads and relocates sections"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102d308"
+name = "elf_load_file"
+confidence = 70
+why = "reads the ELF header and dispatches to the exec or relocatable loader"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102d5d0"
+name = "elf_abort"
+confidence = 70
+why = "longjmps to a fixed buffer with the error code as value"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102d5f8"
+name = "elf_find_lo16"
+confidence = 70
+why = "scans relocations for the next R_MIPS_LO16 with the same symbol"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102d71c"
+name = "jal_cross_region"
+confidence = 70
+why = "returns 1 when a jump target lies in another 256MB region"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102d83c"
+name = "elf_put_bytes"
+confidence = 40
+why = "copies a byte pattern chosen by a size class; bad class aborts"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102d92c"
+name = "elf_sym_value"
+confidence = 70
+why = "section base plus st_value for object and function symbols; aborts otherwise"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102da28"
+name = "elf_add_value"
+confidence = 40
+why = "adds a sign-extended value to a global accumulator, chosen by type"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102da98"
+name = "elf_apply_reloc"
+confidence = 70
+why = "switches on relocation type and patches the target word; bad type aborts"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102dc4c"
+name = "elf_relocate_section"
+confidence = 70
+why = "loops over one section's relocations under setjmp, applying each"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102e310"
+prototype = "int dvh_install(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102e340"
+prototype = "int _sdvh_strat(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102e42c"
+prototype = "int _sdvh_checkfs(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102e4e0"
+prototype = "int _sdvh_open(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102e73c"
+prototype = "int _sdvh_getdirent(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102e8b0"
+prototype = "int _sdvh_read(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102eb98"
+prototype = "int _sdvh_write(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ee10"
+prototype = "int _sdvh_grs(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ee4c"
+prototype = "int _sdvh_close(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ee80"
+prototype = "int _sdvh_getfileinfo(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ef30"
+prototype = "int tpd_install(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ef60"
+prototype = "int _tpd_strat(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f050"
+prototype = "void * _get_tpdinfo(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f0e0"
+prototype = "void _free_tpdinfo(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f118"
+prototype = "int _tpd_checkfs(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f200"
+prototype = "int _tpd_open(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f344"
+prototype = "int _tpd_getdirent(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f4e4"
+prototype = "int _tpd_read(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f768"
+prototype = "int _tpd_grs(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f7a8"
+prototype = "int _tpd_close(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f7e4"
+prototype = "int _tpd_getfileinfo(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f8a0"
+name = "call_device_op"
+confidence = 40
+why = "loads an object from 0xa0001020 and calls its slot at offset 72"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102f8d0"
+prototype = "void crmConfigInstall(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102fae0"
+name = "crime_probe"
+confidence = 70
+why = "reads chip ID at 0xb4000004 against 0xa1, then runs graphics init"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102fb70"
+prototype = "int htp_gfx_init(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102fca4"
+name = "putc_crlf"
+confidence = 70
+why = "writes a carriage return before a newline, then the byte"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102fce0"
+prototype = "int _init_htp(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102fd64"
+name = "gfx_write"
+confidence = 70
+why = "calls tx_write and maps a nonzero result to 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102fd90"
+name = "gfx_clear_state"
+confidence = 70
+why = "clears the graphics state word and returns zero"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102fda4"
+prototype = "int _gfxopen(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102fdf0"
+prototype = "int _gfxReopen(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ff04"
+name = "gfx_ack_flag"
+confidence = 70
+why = "clears the state word if it is 1, returns zero"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ff2c"
+name = "gfx_write_flush"
+confidence = 40
+why = "calls ioctl 29709, then writes a buffer; error 20 when not open"
+
+[[routine]]
+segment = "firmware"
+address = "0x8102ff8c"
+name = "gfx_set_device"
+confidence = 40
+why = "switches on device codes 26369, 26370, 29700 and sets each up"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103003c"
+name = "gfx_dispatch"
+confidence = 70
+why = "switches on the request code and calls the gfx handlers"
+
+[[routine]]
+segment = "firmware"
+address = "0x810300e0"
+prototype = "int txhexcolor(unsigned char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81030170"
+prototype = "int txGetenv_col(char * a0, int * a1, int * a2, int * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810301e4"
+prototype = "int txMaxcontrast(int a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81030270"
+prototype = "void txMap(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81030890"
+prototype = "void txInit(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810309a0"
+prototype = "void txConfig(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81030bd0"
+prototype = "void txReset(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81030d5c"
+prototype = "void txOutline(void * a0, int a1, int a2, int a3, int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81030e14"
+prototype = "void txShdOutline(void * a0, int a1, int a2, int a3, int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810312ac"
+prototype = "void txPaint(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810317c4"
+name = "tx_shift_lines"
+confidence = 40
+why = "moves row pointers between two indexes by one slot and marks them dirty"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103188c"
+name = "tx_scroll_rows"
+confidence = 40
+why = "calls a device op over a row range and marks rows dirty"
+
+[[routine]]
+segment = "firmware"
+address = "0x81031a28"
+name = "tx_index"
+confidence = 70
+why = "moves the cursor down one row, scrolling at the bottom margin"
+
+[[routine]]
+segment = "firmware"
+address = "0x81031ab8"
+name = "tx_put_char"
+confidence = 70
+why = "writes one character at the cursor and wraps at the right margin"
+
+[[routine]]
+segment = "firmware"
+address = "0x81031dfc"
+name = "tx_get_short"
+confidence = 40
+why = "returns a 16-bit entry at an index, 0 when the index is out of range"
+
+[[routine]]
+segment = "firmware"
+address = "0x81031e28"
+name = "tx_set_region"
+confidence = 70
+why = "sets the top and bottom rows of the scroll region with clamping"
+
+[[routine]]
+segment = "firmware"
+address = "0x81031ea4"
+name = "tx_csi_dispatch"
+confidence = 70
+why = "runs the CSI command named by its final byte, such as cursor moves and erases"
+
+[[routine]]
+segment = "firmware"
+address = "0x810325f0"
+name = "tx_reverse_index"
+confidence = 70
+why = "moves the cursor up one row, scrolling at the top margin"
+
+[[routine]]
+segment = "firmware"
+address = "0x81032650"
+name = "tx_esc_dispatch"
+confidence = 70
+why = "runs an ESC command: index D or reverse index M"
+
+[[routine]]
+segment = "firmware"
+address = "0x810326b0"
+name = "tx_control_char"
+confidence = 70
+why = "runs a C0 control character such as bell, backspace or line feed"
+
+[[routine]]
+segment = "firmware"
+address = "0x81032834"
+name = "tx_init_tables"
+confidence = 40
+why = "fills a table of geometry and offset words in the terminal state"
+
+[[routine]]
+segment = "firmware"
+address = "0x810328e8"
+name = "tx_setup_screen"
+confidence = 70
+why = "sets up the GUI and terminal tables, background, then first paint"
+
+[[routine]]
+segment = "firmware"
+address = "0x810329b8"
+name = "tx_write"
+confidence = 70
+why = "feeds a byte buffer through the terminal state machine"
+
+[[routine]]
+segment = "firmware"
+address = "0x81032c00"
+name = "tx_get_rows"
+confidence = 70
+why = "returns the 16-bit row limit field from the terminal state"
+
+[[routine]]
+segment = "firmware"
+address = "0x81032c10"
+name = "gfx_store_word"
+confidence = 40
+why = "stores its argument in a global word and returns"
+
+[[routine]]
+segment = "firmware"
+address = "0x81032c1c"
+name = "set_loader_word"
+confidence = 40
+why = "stores its one argument into a global word; no other use visible"
+
+[[routine]]
+segment = "firmware"
+address = "0x81032c28"
+name = "get_loader_word"
+confidence = 40
+why = "returns a global word; callers not visible in the listing"
+
+[[routine]]
+segment = "firmware"
+address = "0x81032c40"
+prototype = "int poweroff_cmd(int a0, char ** a1, char ** a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81032e00"
+prototype = "int load_elf_struct(char * a0, ULONG * a1, int a2, int a3, void * a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81033018"
+prototype = "int malloc_load_elf_struct(char * a0, ULONG * a1, int a2, int a3, void ** a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81033078"
+prototype = "LONG loadelfELFSIZE_noreloc(char * a0, ULONG a1, ULONG * a2, void * a3, void * a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810335e0"
+name = "elf_find_named_section"
+confidence = 40
+why = "walks 24-byte section records, strcmp against three names, records addresses"
+
+[[routine]]
+segment = "firmware"
+address = "0x810346d0"
+name = "load_abort"
+confidence = 70
+why = "calls longjmp on the load's jump buffer with the given error code"
+
+[[routine]]
+segment = "firmware"
+address = "0x810346f8"
+name = "find_lo16_partner"
+confidence = 70
+why = "scans later 16-byte records for an R_MIPS_LO16 with the same value"
+
+[[routine]]
+segment = "firmware"
+address = "0x81034818"
+name = "range_crosses_segment"
+confidence = 40
+why = "compares high address bits of two 64-bit ends; returns 1 on mismatch"
+
+[[routine]]
+segment = "firmware"
+address = "0x81034870"
+name = "read_reloc_bytes"
+confidence = 70
+why = "copies bytes from the image into a value slot chosen by size; logs table errors"
+
+[[routine]]
+segment = "firmware"
+address = "0x81034974"
+name = "write_reloc_bytes"
+confidence = 70
+why = "copies a value slot back into the image, same size switch as read_reloc_bytes"
+
+[[routine]]
+segment = "firmware"
+address = "0x81034a70"
+name = "eval_reloc_term"
+confidence = 40
+why = "sums a record's value and addend from tables, selected by relocation kind"
+
+[[routine]]
+segment = "firmware"
+address = "0x81034ba8"
+name = "reloc_stack_op"
+confidence = 40
+why = "switch on twelve op codes that update a 64-bit accumulator from an operand"
+
+[[routine]]
+segment = "firmware"
+address = "0x81034c30"
+name = "apply_mips_reloc"
+confidence = 70
+why = "switch on the twelve MIPS relocation types; HI16 looks up its LO16 partner"
+
+[[routine]]
+segment = "firmware"
+address = "0x81034e90"
+name = "relocate_section"
+confidence = 70
+why = "walks a section's relocation records under setjmp and dispatches each one"
+
+[[routine]]
+segment = "firmware"
+address = "0x810353a8"
+name = "encode_reloc_field"
+confidence = 70
+why = "masks a computed value into the instruction field for each relocation type"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035810"
+name = "return_one"
+confidence = 70
+why = "returns 1 with no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035818"
+name = "ct_unit_key"
+confidence = 70
+why = "packs two unit record fields into a key with bit 0 set"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035838"
+name = "ct_seek_position"
+confidence = 40
+why = "computes a tape position from a block count and issues a command"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035950"
+name = "ct_open"
+confidence = 70
+why = "open entry: validates the request, looks up the unit, calls tpscopen"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035ad4"
+name = "ct_close"
+confidence = 70
+why = "close entry: clears the open state, calls tpscclose"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035b3c"
+name = "ct_transfer"
+confidence = 70
+why = "sets up a read or write request for the unit and calls ctstrategy"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035c54"
+name = "ct_stage_block"
+confidence = 40
+why = "mallocs a buffer, transfers one block through it, frees it"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035d6c"
+name = "ct_dispatch"
+confidence = 70
+why = "switch on the request code; calls open, close, transfer and init"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035e1c"
+prototype = "int tpsctapetype(char * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81035f0c"
+name = "ct_clear_units"
+confidence = 70
+why = "zeroes the 640-byte unit table and resets the current unit"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103636c"
+prototype = "int ctchkstate(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810365f8"
+prototype = "int tpscclose(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103699c"
+prototype = "void ctstrategy(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037034"
+prototype = "void ctcmd(void * a0, void * a1, unsigned int a2, int a3, unsigned int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037348"
+name = "ct_cmd_inquiry"
+confidence = 70
+why = "builds a SCSI INQUIRY (opcode 0x12) command block with buffer and length"
+
+[[routine]]
+segment = "firmware"
+address = "0x810375d4"
+name = "ct_cmd_test_unit_ready"
+confidence = 70
+why = "builds TEST UNIT READY (opcode 0); completion checks a ready flag"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037660"
+name = "ct_cmd_mode_sense"
+confidence = 70
+why = "builds MODE SENSE (opcode 0x1a) with page and allocation length"
+
+[[routine]]
+segment = "firmware"
+address = "0x810377a8"
+name = "ct_cmd_rewind"
+confidence = 70
+why = "builds REWIND (opcode 1); completion calls ctloaded to check the tape"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037868"
+name = "ct_cmd_space"
+confidence = 70
+why = "builds SPACE (opcode 0x11); completion sets filemark and end-of-data flags"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103794c"
+name = "ct_cmd_read_write"
+confidence = 70
+why = "builds READ or WRITE (opcode 8 or 10) with count as bytes over block size"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037abc"
+name = "ct_cmd_write_filemarks"
+confidence = 70
+why = "builds WRITE FILEMARKS (opcode 0x10) with a count field"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037b54"
+name = "ct_cmd_load_unload"
+confidence = 70
+why = "builds LOAD UNLOAD (opcode 0x1b) with load and retension bits"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037c08"
+prototype = "int ctreqsense(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037cac"
+name = "ct_cmd_prevent_removal"
+confidence = 70
+why = "builds PREVENT ALLOW MEDIUM REMOVAL (opcode 0x1e) with a flag byte"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037ce8"
+name = "ct_cmd_read_block_limits"
+confidence = 70
+why = "builds READ BLOCK LIMITS (opcode 5); completion decodes max and min lengths"
+
+[[routine]]
+segment = "firmware"
+address = "0x81037da8"
+prototype = "void ctdrivesense(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81038478"
+prototype = "int ctresidOK(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810384b4"
+prototype = "int ctchkerr(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039020"
+prototype = "int ctloaded(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039150"
+name = "ct_check_blocksize"
+confidence = 70
+why = "reports via ctreport when the tape block size exceeds the request"
+
+[[routine]]
+segment = "firmware"
+address = "0x810391a8"
+prototype = "void ct_shortili(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039208"
+prototype = "void ctreport(void * a0, char * a1, ...)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039268"
+prototype = "void swapbytes(void * a0, unsigned a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810393e0"
+prototype = "void _errputs(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103948c"
+prototype = "void _errputc(char a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810394d0"
+prototype = "int writeFlashSegment(void * a0, void * a1, char * a2, char * a3, long * a4, int a5)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810396f0"
+prototype = "int rewriteFlashSegment(void * a0, void * a1, long * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039930"
+name = "tune_command"
+confidence = 40
+why = "argc/argv handler: optional atoi argument, plays a tune, returns 0"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039a80"
+prototype = "int reboot_cmd(int a0, char ** a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039ac0"
+prototype = "void startup(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039bd0"
+prototype = "void CrmTpBlankscreen(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039c88"
+prototype = "void CrmTpColor(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039cb4"
+prototype = "void CrmTpMapColor(void * a0, int a1, int a2, int a3, int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039d88"
+prototype = "void CrmTpSboxfi(void * a0, int a1, int a2, int a3, int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039e6c"
+prototype = "void CrmTpPnt2i(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039f18"
+prototype = "void CrmTpCmov2i(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81039f30"
+prototype = "void CrmTpDrawbitmap(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a258"
+prototype = "void CrmTpBmove(void * a0, int a1, int a2, int a3, int a4, int a5, int a6)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a5a8"
+prototype = "void CrmTpInit(void * a0, int * a1, int * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a5c8"
+prototype = "void CrmTpMovec(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a620"
+name = "noop_stub_a620"
+confidence = 70
+why = "returns zero with no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a628"
+name = "cpu_savecfg_stub"
+confidence = 70
+why = "prints a CRASH message from its string, then spins forever"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a670"
+name = "noop_stub_a670"
+confidence = 70
+why = "returns zero with no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a680"
+name = "noop_stub_a680"
+confidence = 70
+why = "returns zero with no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a688"
+name = "noop_stub_a688"
+confidence = 70
+why = "returns zero with no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a690"
+name = "noop_stub_a690"
+confidence = 70
+why = "returns zero with no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a698"
+name = "noop_stub_a698"
+confidence = 70
+why = "returns zero with no other work"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a6a0"
+name = "close_all_files"
+confidence = 70
+why = "calls Close on descriptors 0 to 19"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a6e0"
+prototype = "void getack_andexit(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a76c"
+prototype = "void panic(char * a0, ...)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a7f0"
+prototype = "int isgraphic(ULONG a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a818"
+prototype = "void close_noncons(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a868"
+prototype = "unsigned long get_tod(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103a964"
+prototype = "int _count_CPUs(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103aa38"
+prototype = "void prcuroff(ULONG a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103aa80"
+prototype = "void init_str(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103aa94"
+prototype = "void replace_str(char * a0, char * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103aaec"
+prototype = "void delete_str(char * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ab0c"
+prototype = "void _delete_str(char * a0, void * a1, char * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ac18"
+prototype = "char * find_str(char * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103acd4"
+prototype = "int new_str1(char * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103add0"
+prototype = "int new_str2(char * a0, char * a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103aefc"
+prototype = "int set_str(char * a0, int a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103afe4"
+name = "list_remove_slot"
+confidence = 40
+why = "shifts a NULL-ended pointer array down over one slot; 1 when out of range"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b034"
+prototype = "void initargv(long * a0, char *** a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b0e4"
+name = "init_str_list"
+confidence = 70
+why = "calls init_str on a string, then new_str1 for each entry of a list"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b150"
+prototype = "void _init_malloc(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b434"
+name = "sbrk"
+confidence = 70
+why = "bumps the heap pointer by an aligned size; fails past the limit"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b484"
+name = "free"
+prototype = "void free(void *a0)"
+basis = "source"
+confidence = 70
+why = "checks the arena magic of the block before the pointer and returns it to the free list; the matcher named it backtrace"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b5d0"
+name = "calloc"
+confidence = 70
+why = "forwards its two arguments to kern_calloc unchanged"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b714"
+name = "release_block"
+confidence = 70
+why = "passes its pointer to 0x8103b484, the release routine callers use after malloc"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b734"
+prototype = "char * dmabuf_malloc(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b75c"
+prototype = "void dmabuf_free(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b780"
+prototype = "void * _popupDialog(char * a0, int * a1, int a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103b954"
+prototype = "int _popupPoll(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ba24"
+prototype = "int popupAlignDialog(char * a0, void * a1, int * a2, int a3, int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103bac8"
+prototype = "int popupDialog(char * a0, int * a1, int a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103bb04"
+prototype = "int popupGets(char * a0, void * a1, char * a2, char * a3, int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103bbe8"
+name = "dialog_dispatch"
+confidence = 40
+why = "mode 1 draws the dialog; mode 2 deletes child objects and frees the block"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103bc94"
+name = "dialog_button_pos"
+confidence = 40
+why = "subtracts item sizes from the dialog height up to a given index"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103bd9c"
+name = "dialog_mark_slot"
+confidence = 40
+why = "sets a flag bit on the object and records the matching child slot index"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103bde0"
+prototype = "void * addDialogButton(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103bec8"
+prototype = "void * createDialog(char * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103c068"
+name = "draw_dialog"
+confidence = 70
+why = "draws the dialog frame, its radio items and child objects"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103c2d0"
+name = "draw_bevel_lines"
+confidence = 70
+why = "draws a bevelled edge as a series of coloured lines"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103c500"
+prototype = "void resizeDialog(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103c5fc"
+prototype = "void * addDialogTextField(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103c6c0"
+name = "draw_frame_or_free"
+confidence = 40
+why = "mode 1 calls draw_bevel_frame; mode 2 frees the block"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103c70c"
+prototype = "void * createCanvas(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103c7a8"
+name = "draw_radio_item"
+confidence = 40
+why = "draws a filled box in colour 39 from the record's four fields"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103c818"
+name = "draw_bevel_frame"
+confidence = 70
+why = "draws a three-colour bevel frame from a rectangle record"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103caa0"
+prototype = "void initGfxGui(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cb9c"
+prototype = "int noLogo(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cbb4"
+name = "set_redraw_pending"
+confidence = 70
+why = "sets bit 0x20000 in the GUI context flags word"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cbd0"
+name = "mouse_set_position"
+confidence = 40
+why = "stores coordinates in mouse state, then calls a move hook"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cc24"
+prototype = "void cleanList(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cc80"
+prototype = "void cleanGfxGui(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cce0"
+prototype = "void addObject(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cd04"
+prototype = "void deleteObject(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ce0c"
+prototype = "void moveObject(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cec4"
+prototype = "void centerObject(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cf2c"
+prototype = "void setRedrawUnder(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cf3c"
+name = "rect_edge_hit"
+confidence = 40
+why = "tests a line against a rectangle's bounds using its four fields"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103cff0"
+name = "rect_contains_point"
+confidence = 70
+why = "true when the point lies inside the rectangle's bounds"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d040"
+name = "rect_covered"
+confidence = 40
+why = "runs the edge and point tests on an object's rectangle"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d148"
+name = "gui_cursor_move"
+confidence = 40
+why = "moves x,y by deltas, clamps to bounds, calls a hook at +36"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d464"
+prototype = "void drawObject(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d48c"
+prototype = "void guiRefresh(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d4e4"
+prototype = "int gfxHeight(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d4f4"
+prototype = "int gfxWidth(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d510"
+name = "gui_obj_dispatch"
+confidence = 70
+why = "mode 1 calls the draw routine, mode 4 calls a hook at +40"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d580"
+prototype = "void * createButton(int a0, int a1, int a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d61c"
+prototype = "void addButtonText(void * a0, const char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d67c"
+prototype = "void addButtonImage(void * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d684"
+name = "gui_obj_set_data"
+confidence = 40
+why = "stores its second argument at offset 56 of the first"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d68c"
+prototype = "void setDefaultButton(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d71c"
+prototype = "void invalidateButton(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d760"
+prototype = "void stickButton(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103d798"
+name = "gui_draw_button"
+confidence = 70
+why = "shaded frame in four steps, then label via gui_draw_string"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103dc90"
+name = "gfx_rect_call"
+confidence = 40
+why = "builds a rect of 16-pixel units and calls a device op at +24"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103dd10"
+name = "cmd_checksum"
+confidence = 70
+why = "parses a range, prints a 16-bit rotating checksum of it"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103dec0"
+prototype = "void command_parser(void * a0, char * a1, int a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e0d4"
+prototype = "int _argvize(char * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e30c"
+prototype = "void * lookup_cmd(void * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e390"
+prototype = "void usage(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e3bc"
+prototype = "int help(int a0, char ** a1, char ** a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e4c8"
+prototype = "int parse_range(char * a0, int a1, void * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e610"
+name = "return_zero_8103e610"
+confidence = 70
+why = "returns 0 with no side effects, used as a hook (same name as the routine at 0x810074d0)"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e620"
+name = "add64_carry"
+confidence = 70
+why = "adds two 64-bit values as hi/lo word pairs with carry"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e6bc"
+name = "pos64_add_u32"
+confidence = 70
+why = "widens a 32-bit count to 64 bits and adds it; Read and Write call it"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e6f0"
+prototype = "void longtolarge(long a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e70c"
+name = "set_u64_from_u32"
+confidence = 70
+why = "stores a 32-bit value as the low word, zero high word"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e720"
+prototype = "unsigned _xdigit(char a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e778"
+prototype = "char * atob(const char * a0, int * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e948"
+prototype = "char * atob_ptr(const char * a0, void * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103e968"
+name = "atob_checked"
+confidence = 70
+why = "parses digits with base prefixes; prints overflow warning"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ec00"
+prototype = "int atoi(const char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ec24"
+prototype = "void atohex(const char * a0, int * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ecbc"
+name = "atob_hex_prefix"
+confidence = 40
+why = "checks for a 0x/0X prefix, else builds one, then parses"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ed54"
+name = "atohex_arg"
+confidence = 40
+why = "wraps atohex and discards its result"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ed80"
+prototype = "void moveTextPoint(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ed94"
+name = "gui_obj_event"
+confidence = 40
+why = "mode 1 calls gui_draw_label, mode 2 calls backtrace twice"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103edf0"
+prototype = "void * createText(char * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103eec4"
+name = "gui_draw_label"
+confidence = 70
+why = "calls two gfx ops on the object then gui_draw_string on its text"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103ef3c"
+prototype = "int textWidth(const char * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103efc4"
+prototype = "int fontHeight(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103efe8"
+name = "gui_draw_string"
+confidence = 70
+why = "loops over a NUL-terminated string, drawing each character"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103f054"
+name = "text_width_limit"
+confidence = 70
+why = "sums per-character widths until a limit is reached"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103f0e8"
+prototype = "void textSize(const char * a0, int * a1, int * a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103f1e8"
+name = "gui_draw_wrapped"
+confidence = 70
+why = "splits text on newlines, centres lines using textWidth"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103f350"
+prototype = "char * expand(char * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103f644"
+name = "expand_braced_name"
+confidence = 70
+why = "copies text inside braces, resolving names through get_quote"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103f734"
+prototype = "char * get_quote(char ** a0, char a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103f7f8"
+prototype = "void parse_error(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103f830"
+prototype = "MEMORYDESCRIPTOR * mem_getblock(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103f954"
+prototype = "void mem_list(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103fb00"
+prototype = "int hinv(int a0, char ** a1, char ** a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103fc50"
+prototype = "void prcfgdata(COMPONENT * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8103fe44"
+prototype = "void prcomponent(COMPONENT * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810401b8"
+prototype = "void irixprcomponent(COMPONENT * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040778"
+prototype = "void hinv_walk(COMPONENT * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040810"
+prototype = "int setenv(char * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040830"
+prototype = "int syssetenv(char * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040850"
+prototype = "char * getenv(const char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810408b4"
+prototype = "char * nvmatch(const char * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040974"
+name = "env_lookup_default"
+confidence = 40
+why = "looks up a string through 0x8103b0e4 and stores the result"
+
+[[routine]]
+segment = "firmware"
+address = "0x810409b4"
+name = "strlist_reset"
+confidence = 70
+why = "frees each string in an array and resets the count"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040a48"
+name = "env_find_entry"
+confidence = 70
+why = "scans a table with nvmatch and returns the matching index"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040ad0"
+name = "return_nothing"
+confidence = 70
+why = "a bare return with no body"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040ae0"
+prototype = "void bcopy(char * a0, char * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040edc"
+name = "cksum_partial"
+confidence = 70
+why = "sums 16-bit words of a buffer into an accumulator, folding carries"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040f54"
+name = "bswap16"
+confidence = 70
+why = "swaps the two bytes of a 16-bit value"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040f6c"
+name = "bswap32"
+confidence = 70
+why = "reverses the four bytes of a 32-bit value"
+
+[[routine]]
+segment = "firmware"
+address = "0x81040fdc"
+name = "bswap16_buf"
+confidence = 70
+why = "loop swapping the bytes of each halfword in a buffer"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104100c"
+name = "get_ra"
+confidence = 70
+why = "returns the return-address register"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041014"
+name = "read_sp"
+confidence = 70
+why = "returns the stack pointer"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041028"
+name = "panic_break"
+confidence = 70
+why = "loads a message address into a0 and executes break 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104103c"
+name = "bcopy_swapped"
+confidence = 70
+why = "swaps its first two arguments and calls bcopy"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041060"
+name = "textfield_dispatch"
+confidence = 70
+why = "mode 1 calls textfield_paint, other modes call backtrace"
+
+[[routine]]
+segment = "firmware"
+address = "0x810410c8"
+prototype = "int getTextFieldHeight(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104110c"
+prototype = "void * createTextField(int a0, int a1, int a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810411c4"
+prototype = "void setTextFieldBuffer(void * a0, char * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810411e8"
+prototype = "void setTextFieldString(void * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041260"
+name = "textfield_redraw"
+confidence = 70
+why = "redraws text field glyph rows and caret from line buffer"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041568"
+prototype = "int putcTextField(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041750"
+name = "textfield_draw_caret"
+confidence = 70
+why = "draws the caret line at the cursor column of a text field"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041830"
+name = "textfield_paint"
+confidence = 70
+why = "draws the field frame then calls textfield_redraw and caret draw"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041ae0"
+name = "clz64"
+confidence = 70
+why = "counts leading zero bits of a 64-bit value given as two words"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041b44"
+name = "udivmod64"
+confidence = 70
+why = "shift-subtract unsigned divide, stores quotient and remainder via pointers"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041cc0"
+name = "__divdi3"
+confidence = 70
+why = "signed 64-bit divide: sign fixup and call to udivmod64, returns quotient"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041e70"
+name = "__udivdi3"
+confidence = 70
+why = "unsigned 64-bit divide, returns the quotient from udivmod64"
+
+[[routine]]
+segment = "firmware"
+address = "0x81041f94"
+name = "__moddi3"
+confidence = 70
+why = "signed 64-bit remainder with sign fixup, returns remainder"
+
+[[routine]]
+segment = "firmware"
+address = "0x81042138"
+name = "__umoddi3"
+confidence = 70
+why = "unsigned 64-bit remainder, returns remainder from udivmod64"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104225c"
+name = "floormod64"
+confidence = 70
+why = "signed remainder, adds the divisor when signs of result and divisor differ"
+
+[[routine]]
+segment = "firmware"
+address = "0x810422d0"
+prototype = "void menu_parser(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810423d8"
+name = "set_scratch_word"
+confidence = 40
+why = "stores a1+48 into a global word and a0 onto the stack"
+
+[[routine]]
+segment = "firmware"
+address = "0x810423ec"
+prototype = "void display_menu(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81042648"
+prototype = "void * get_menu_choice(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81042870"
+prototype = "int pause(int a0, char * a1, char * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81042a0c"
+name = "restart_longjmp"
+confidence = 70
+why = "longjmps to a saved environment with value 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x81042d40"
+name = "radiolist_dispatch"
+confidence = 70
+why = "mode 1 calls drawRadioList, mode 2 calls resetRadioList and frees"
+
+[[routine]]
+segment = "firmware"
+address = "0x81042da0"
+name = "radio_item_event"
+confidence = 70
+why = "mode 1 draws one radio item, mode 4 walks the list drawing each"
+
+[[routine]]
+segment = "firmware"
+address = "0x81042e14"
+prototype = "void * createRadioList(int a0, int a1, int a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81042ed0"
+prototype = "void * appendRadioList(void * a0, char * a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81042fe0"
+prototype = "void resetRadioList(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81043064"
+prototype = "void * setRadioListSelection(void * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810430a4"
+prototype = "void * getRadioListSelection(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810430ac"
+prototype = "void drawRadioList(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81043184"
+name = "radio_item_draw"
+confidence = 70
+why = "draws 12-pixel glyph icons for a radio item via gfx rect calls"
+
+[[routine]]
+segment = "firmware"
+address = "0x81043560"
+prototype = "void setTpButtonAction(void * a0, int a1, int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81043620"
+prototype = "void start_spinner(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104365c"
+prototype = "void spinner(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810436ec"
+prototype = "void end_spinner(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81043720"
+prototype = "int getchar(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81043768"
+prototype = "int getc(ULONG a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810439b0"
+name = "read_user_line"
+confidence = 70
+why = "reads a line of up to 128 bytes through ttygets"
+
+[[routine]]
+segment = "firmware"
+address = "0x810439d4"
+prototype = "int putchar(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81043b3c"
+prototype = "int fputflush(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81043e80"
+prototype = "void fputchar(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104417c"
+prototype = "int puts(const char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81044274"
+prototype = "void putstr(void * a0, const char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810442dc"
+name = "printf"
+prototype = "int printf(const char *a0, ...)"
+basis = "source"
+confidence = 70
+why = "the routine formats and writes to the console with a format string and variadic arguments; the matcher named it vprintf"
+
+[[routine]]
+segment = "firmware"
+address = "0x81044454"
+name = "vprintf"
+prototype = "int vprintf(const char *a0, char *a1)"
+basis = "source"
+confidence = 70
+why = "takes the format and an argument pointer and formats to the console; the matcher named it printf"
+
+[[routine]]
+segment = "firmware"
+address = "0x810445c4"
+prototype = "void poke(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81044634"
+prototype = "int sprintf(char * a0, const char * a1, ...)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810446b8"
+prototype = "void _init_ttyputc(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810446c4"
+name = "cpu_printf"
+confidence = 70
+why = "formats into a per-CPU 128-byte buffer via vprf, then flushes"
+
+[[routine]]
+segment = "firmware"
+address = "0x810451ac"
+prototype = "void sputs(void * a0, char * a1, int a2, int a3, char a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810452c4"
+prototype = "void showchar(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810453d0"
+prototype = "int vsprintf(char * a0, const char * a1, char * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045484"
+prototype = "int _min(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810454a0"
+prototype = "int _max(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810454bc"
+name = "set_wide_flag"
+confidence = 40
+why = "sets a global flag to 1 when the argument is 8, else 0"
+
+[[routine]]
+segment = "firmware"
+address = "0x810454e4"
+name = "get_wide_width"
+confidence = 40
+why = "returns 8 or 4 depending on the flag set by set_wide_flag"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045510"
+name = "reboot_81045510"
+prototype = "void reboot_81045510(void)"
+basis = "source"
+confidence = 50
+why = "(same name as the routine at 0x81000768)"
+
+[[routine]]
+segment = "firmware"
+address = "0x810455d0"
+prototype = "char * getcomponent(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045644"
+prototype = "char * walk_path(COMPONENT * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810456e4"
+prototype = "char * getpath(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045730"
+prototype = "void p_offset(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045744"
+name = "print_menu_header"
+confidence = 70
+why = "prints a banner string if graphics, then calls p_offset"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104577c"
+prototype = "void p_cursoff(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810457ac"
+prototype = "void p_curson(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810457dc"
+prototype = "void p_clear(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045814"
+prototype = "void p_textmode(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104584c"
+prototype = "void p_printf(const char * a0, ...)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810458f0"
+prototype = "void p_center(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045900"
+prototype = "void p_ljust(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104590c"
+prototype = "void p_puts(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810459f0"
+name = "jump_saved_env"
+confidence = 70
+why = "longjmps to a second saved environment with value 1"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045a20"
+prototype = "int autoboot(int a0, char * a1, char * a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045d80"
+prototype = "void cmn_err(int a0, char * a1, ...)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045dd0"
+name = "run_interactive"
+confidence = 70
+why = "calls EnterInteractiveMode with its arguments"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045e00"
+name = "shl64"
+confidence = 70
+why = "shifts a 64-bit value left by a count taken from a 64-bit argument"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045e94"
+name = "shr64"
+confidence = 70
+why = "logical shift right of a 64-bit value by a count"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045f28"
+name = "sar64"
+confidence = 70
+why = "arithmetic shift right of a 64-bit value, sign-filling high word"
+
+[[routine]]
+segment = "firmware"
+address = "0x81045fe0"
+prototype = "int tolower(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046014"
+prototype = "int strcasecmp(char * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810460c0"
+prototype = "int strncasecmp(char * a0, char * a1, unsigned a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810461a0"
+prototype = "void drawShadedBackground(void * a0, int a1, int a2, int a3, int a4)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104629c"
+name = "font_draw_char"
+confidence = 70
+why = "looks up glyph metrics, calls a draw op, returns the advance width"
+
+[[routine]]
+segment = "firmware"
+address = "0x810463b0"
+prototype = "int doGui(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046414"
+prototype = "void setGuiMode(int a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046494"
+prototype = "int isGuiMode(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046550"
+prototype = "char * arcs_strerror(long a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810465b0"
+prototype = "void perror(long a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046600"
+name = "skip_sgi_prefix"
+confidence = 70
+why = "strncmp against SGI and returns the string after the prefix"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046658"
+prototype = "char * fixupname(COMPONENT * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046740"
+prototype = "char * inv_findtape(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046ab8"
+prototype = "COMPONENT * find_type(COMPONENT * a0, CONFIGTYPE a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046b4c"
+name = "count_matching_nodes"
+confidence = 70
+why = "recursive child and peer walk counting matching node types"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046be0"
+prototype = "char * strcat(char * a0, const char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046c90"
+prototype = "char * strcpy(char * a0, const char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046cf4"
+name = "strdup"
+confidence = 90
+why = "strlen, malloc of length plus one, then strcpy"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046d3c"
+name = "strstr"
+confidence = 90
+why = "scans for the needle string, returns the first match or the haystack"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046e00"
+prototype = "char * atobu(const char * a0, unsigned * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046e98"
+name = "atobu_wrapper"
+confidence = 70
+why = "saves ra and passes its arguments straight to atobu"
+
+[[routine]]
+segment = "firmware"
+address = "0x81046eb8"
+prototype = "char * atobu_L(const char * a0, unsigned long long * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104700c"
+prototype = "int _get_numcpus(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047034"
+prototype = "void _init_libsc_private(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047090"
+prototype = "int sa_get_response(char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810471f8"
+prototype = "int token(char * a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810472b0"
+name = "noop_stub_810472b0"
+confidence = 70
+why = "a bare return with no body (same name as the routine at 0x810074d8)"
+
+[[routine]]
+segment = "firmware"
+address = "0x810472c0"
+name = "call_saved_hook"
+confidence = 70
+why = "loads a function pointer from a global and jumps to it"
+
+[[routine]]
+segment = "firmware"
+address = "0x810472d0"
+prototype = "int strncmp(const char * a0, const char * a1, unsigned int a2)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047454"
+prototype = "char * index(const char * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104747c"
+prototype = "char * rindex(const char * a0, int a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810474a0"
+prototype = "int single(int a0, char ** a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047570"
+prototype = "char * make_bootfile(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047740"
+prototype = "char * env_get_var(char ** a0, char * a1)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810478c0"
+name = "exec_argv"
+confidence = 40
+why = "builds an argv-style string list and passes it to Invoke"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047a00"
+prototype = "int boot(int a0, char ** a1, char ** a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047cc0"
+prototype = "void booterr(long a0, void * a1, char * a2, int a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047db0"
+name = "find_rb_for_cpus"
+confidence = 40
+why = "counts CPUs, then looks up the rb entry for that count"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047dd8"
+name = "rb_checksum_ok"
+confidence = 70
+why = "finds the rb entry, checksums it and compares with stored word"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047e30"
+prototype = "void rbclrbs(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047e80"
+prototype = "void init_rb(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047f24"
+name = "rb_alloc_link"
+confidence = 70
+why = "mallocs a 552-byte block and links it at the list head"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047f70"
+prototype = "void rbsetbs(int a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047fb8"
+name = "rb_find_by_key"
+confidence = 70
+why = "walks the rb list and returns the entry whose key matches"
+
+[[routine]]
+segment = "firmware"
+address = "0x81047ff4"
+prototype = "int checksum_rb(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81048000"
+name = "word_sum_512"
+confidence = 70
+why = "sums 128 32-bit words starting at its argument"
+
+[[routine]]
+segment = "firmware"
+address = "0x81048030"
+name = "vh_set_checksum"
+confidence = 70
+why = "byte-swaps volume header fields, then stores the negated word sum"
+
+[[routine]]
+segment = "firmware"
+address = "0x810480e8"
+prototype = "int is_vh(void * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81048160"
+name = "__muldi3"
+confidence = 70
+why = "low 64 bits of a 64-bit product from four 32-bit partial products"
+
+[[routine]]
+segment = "firmware"
+address = "0x810481a0"
+name = "udivmod64_fast"
+confidence = 70
+why = "divu-based 64-bit divide used when operands fit 32 bits"
+
+[[routine]]
+segment = "firmware"
+address = "0x810482b0"
+name = "udivmod64_fp"
+confidence = 70
+why = "64-bit divide done in double precision, then exact correction"
+
+[[routine]]
+segment = "firmware"
+address = "0x81048400"
+prototype = "int ls(int a0, char ** a1, char ** a2, void * a3)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810486c0"
+name = "gui_draw_rect_list"
+confidence = 70
+why = "walks 24-byte rect records, calling a gfx op and gfx_rect_call"
+
+[[routine]]
+segment = "firmware"
+address = "0x81048780"
+name = "gfx_draw_bitmap"
+confidence = 70
+why = "walks bitmap bytes row by row, calling a gfx op per run"
+
+[[routine]]
+segment = "firmware"
+address = "0x8104887c"
+prototype = "unsigned char * nextImage(unsigned char * a0)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x810488d8"
+name = "draw_bg_rects"
+confidence = 70
+why = "walks a 0xff-terminated index list, filling a rect per entry"
+
+[[routine]]
+segment = "firmware"
+address = "0x81048a10"
+prototype = "void drawBackground(void)"
+basis = "source"
+
+[[routine]]
+segment = "firmware"
+address = "0x81048d30"
+prototype = "char * makepath(void)"
+basis = "source"

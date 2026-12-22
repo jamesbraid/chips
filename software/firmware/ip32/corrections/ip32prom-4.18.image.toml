@@ -1,5 +1,59 @@
 sha256 = "11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c"
 
+[[add]]
+segment = "post1"
+address = "0xbfc04448"
+size = "0x258"
+why = "the entry the post1 header branches to; the sweep never saw it because nothing calls it"
+
+[[add]]
+segment = "post1"
+address = "0xbfc046a0"
+size = "0x58"
+why = "called by a bal inside the entry before it, which the sweep does not follow"
+
+[[add]]
+segment = "post1"
+address = "0xbfc046f8"
+size = "0x88"
+why = "code with a prologue-free start that no call reaches; ends at its own return"
+
+[[add]]
+segment = "post1"
+address = "0xbfc04780"
+size = "0x8"
+why = "a two-word routine that returns at once; its address is built by the entry routine"
+
+[[add]]
+segment = "post1"
+address = "0xbfc04790"
+size = "0x168"
+why = "has a prologue and a return of its own and nothing in the unit calls it"
+
+[[add]]
+segment = "post1"
+address = "0xbfc048f8"
+size = "0x1a4"
+why = "has a prologue and a return of its own and nothing in the unit calls it"
+
+[[add]]
+segment = "post1"
+address = "0xbfc04a9c"
+size = "0x140"
+why = "has a prologue and a return of its own and nothing in the unit calls it"
+
+[[add]]
+segment = "post1"
+address = "0xbfc04bdc"
+size = "0x104"
+why = "has a prologue and a return of its own and nothing in the unit calls it"
+
+[[add]]
+segment = "post1"
+address = "0xbfc04ce0"
+size = "0x94"
+why = "has a prologue and a return of its own and nothing in the unit calls it"
+
 [[trim]]
 segment = "firmware"
 address = "0x81004ed8"

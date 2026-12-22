@@ -1,6 +1,6 @@
 {
 "assets":[],
-"identity":{"byte_order":"big","catalog":{"board":"ip32","kind":"shipped","name":"prom/ip32prom-4.18.image","part":"","rev":"","sha256":"11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c","size":431872,"version":"4.18"},"container":"installer>ip32-flash","family":"ip32","file":"ip32prom-4.18.image","sha256":"11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c","size":431872,"transforms":[]},
+"identity":{"byte_order":"big","catalog":{"board":"ip32","kind":"shipped","name":"ip32prom-4.18.image","part":"","rev":"","sha256":"11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c","size":431872,"version":"4.18"},"container":"installer>ip32-flash","family":"ip32","file":"ip32prom-4.18.image","sha256":"11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c","size":431872,"transforms":[]},
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
