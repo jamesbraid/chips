@@ -1,0 +1,1599 @@
+sha256 = "0dbd5d5f7027e380383ce81523e1f614d58343ca82e07ec48bb4740b287eba0e"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc011a4"
+into = "0xc00000001fc00000"
+why = "only code that reaches it is 0xc00000001fc00000, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc03e08"
+into = "0xc00000001fc03e04"
+why = "only code that reaches it is 0xc00000001fc03e04, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc16524"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc16544"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc16564"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc16584"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc165a4"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc165c0"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc165e0"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc16600"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc16620"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc16640"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc16660"
+into = "0xc00000001fc164c4"
+why = "only code that reaches it is 0xc00000001fc164c4, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18a50"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18a5c"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18a68"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18a74"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18a80"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18a8c"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18a98"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18aa4"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18ab0"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc18abc"
+into = "0xc00000001fc18a18"
+why = "only code that reaches it is 0xc00000001fc18a18, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc1c0d8"
+into = "0xc00000001fc1c09c"
+why = "only code that reaches it is 0xc00000001fc1c09c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc1c0e4"
+into = "0xc00000001fc1c09c"
+why = "only code that reaches it is 0xc00000001fc1c09c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc1c0f0"
+into = "0xc00000001fc1c09c"
+why = "only code that reaches it is 0xc00000001fc1c09c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc1c0fc"
+into = "0xc00000001fc1c09c"
+why = "only code that reaches it is 0xc00000001fc1c09c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc1c108"
+into = "0xc00000001fc1c09c"
+why = "only code that reaches it is 0xc00000001fc1c09c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc1c114"
+into = "0xc00000001fc1c09c"
+why = "only code that reaches it is 0xc00000001fc1c09c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc1c120"
+into = "0xc00000001fc1c09c"
+why = "only code that reaches it is 0xc00000001fc1c09c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc24040"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2404c"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc24058"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc24064"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc24070"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2407c"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc24088"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc24094"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc240a0"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc240ac"
+into = "0xc00000001fc24008"
+why = "only code that reaches it is 0xc00000001fc24008, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc250f4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25108"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2511c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25130"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25144"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25158"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25168"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2517c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25190"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc251a4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc251b8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc251cc"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc251e0"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc251f4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25208"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2521c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25230"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25244"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25258"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2526c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25280"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25294"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc252a8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc252bc"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc252d0"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc252e4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc252f8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2530c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25320"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25334"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25348"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2535c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25370"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25384"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25398"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc253ac"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc253c0"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc253d4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc253e8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc253fc"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25410"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25424"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25438"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2544c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25460"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25474"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25488"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2549c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc254b0"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc254c4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc254d8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc254ec"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25500"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25514"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25528"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2553c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25550"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25564"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25578"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2558c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc255a0"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc255b4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc255c8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc255dc"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc255f0"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25604"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25618"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2562c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25640"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25654"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25668"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2567c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25690"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc256a4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc256b8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc256cc"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc256e0"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc256f4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25708"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2571c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25730"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25744"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25758"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2576c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25780"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25794"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc257a8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc257bc"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc257d0"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc257e4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc257f8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2580c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25820"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25834"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25848"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2585c"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25870"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25884"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25898"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc258ac"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc258c0"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc258d4"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc258e8"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc258fc"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25910"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25924"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc25938"
+into = "0xc00000001fc2444c"
+why = "only code that reaches it is 0xc00000001fc2444c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2dee0"
+into = "0xc00000001fc2de9c"
+why = "only code that reaches it is 0xc00000001fc2de9c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2dee8"
+into = "0xc00000001fc2de9c"
+why = "only code that reaches it is 0xc00000001fc2de9c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2def0"
+into = "0xc00000001fc2de9c"
+why = "only code that reaches it is 0xc00000001fc2de9c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2def8"
+into = "0xc00000001fc2de9c"
+why = "only code that reaches it is 0xc00000001fc2de9c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2df00"
+into = "0xc00000001fc2de9c"
+why = "only code that reaches it is 0xc00000001fc2de9c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2df08"
+into = "0xc00000001fc2de9c"
+why = "only code that reaches it is 0xc00000001fc2de9c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc2df10"
+into = "0xc00000001fc2de9c"
+why = "only code that reaches it is 0xc00000001fc2de9c, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30dc0"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30de4"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30df8"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30e0c"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30e20"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30e34"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30e48"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30e5c"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30e70"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30e84"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30e98"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30eac"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30ed0"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc30ef0"
+into = "0xc00000001fc30c10"
+why = "only code that reaches it is 0xc00000001fc30c10, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32b68"
+into = "0xc00000001fc32b04"
+why = "only code that reaches it is 0xc00000001fc32b04, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32b70"
+into = "0xc00000001fc32b04"
+why = "only code that reaches it is 0xc00000001fc32b04, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32b78"
+into = "0xc00000001fc32b04"
+why = "only code that reaches it is 0xc00000001fc32b04, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32b80"
+into = "0xc00000001fc32b04"
+why = "only code that reaches it is 0xc00000001fc32b04, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32ba8"
+into = "0xc00000001fc32b04"
+why = "only code that reaches it is 0xc00000001fc32b04, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32bdc"
+into = "0xc00000001fc32bb0"
+why = "only code that reaches it is 0xc00000001fc32bb0, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32bfc"
+into = "0xc00000001fc32bb0"
+why = "only code that reaches it is 0xc00000001fc32bb0, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32c1c"
+into = "0xc00000001fc32bb0"
+why = "only code that reaches it is 0xc00000001fc32bb0, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32c3c"
+into = "0xc00000001fc32bb0"
+why = "only code that reaches it is 0xc00000001fc32bb0, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32c5c"
+into = "0xc00000001fc32bb0"
+why = "only code that reaches it is 0xc00000001fc32bb0, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32c7c"
+into = "0xc00000001fc32bb0"
+why = "only code that reaches it is 0xc00000001fc32bb0, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc32c9c"
+into = "0xc00000001fc32bb0"
+why = "only code that reaches it is 0xc00000001fc32bb0, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34b04"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34b1c"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34b34"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34b50"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34b64"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34b80"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34ba0"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34bb4"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34bc8"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34be0"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34bf8"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34c10"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34c28"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34c40"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34c58"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34c70"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34c88"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34ca0"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34cb8"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34cd0"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34ce8"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34d00"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34d18"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34d30"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34d48"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34d60"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34d78"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34d94"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34db4"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34dd4"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34df4"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34e14"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34e34"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34e50"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc34e70"
+into = "0xc00000001fc34520"
+why = "only code that reaches it is 0xc00000001fc34520, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3ab78"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3ab84"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3ab90"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3ab9c"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3aba8"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3abb4"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3abc0"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3abcc"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3abd8"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3abe4"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3abf0"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3abfc"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3ac08"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[merge]]
+segment = "ip27prom"
+address = "0xc00000001fc3ac14"
+into = "0xc00000001fc3ab30"
+why = "only code that reaches it is 0xc00000001fc3ab30, which ends where it starts"
+
+[[cut]]
+segment = "ip27prom"
+address = "0xc00000001fc03df4"
+to = "0xc00000001fc03e04"
+why = "the delay slot of its last jump is the first word of the entry at 0xc00000001fc03e04"
+
+[[cut]]
+segment = "ip27prom"
+address = "0xc00000001fc5af80"
+to = "0xc00000001fc5afa8"
+why = "its code ends before 0xc00000001fc5afa8, which is no instruction"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc0512c"
+why = "nothing reaches it and no path through it returns, jumps or stops"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc55914"
+why = "nothing reaches it and no path through it returns, jumps or stops"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc6eac8"
+why = "walking it reaches 0xc00000001fc6ead0, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc6ebb8"
+why = "walking it reaches 0xc00000001fc6ebbc, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc6ebd8"
+why = "walking it reaches 0xc00000001fc6ebdc, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc6ebf8"
+why = "walking it reaches 0xc00000001fc6ebfc, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc6ec18"
+why = "walking it reaches 0xc00000001fc6ec1c, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc6ec3c"
+why = "walking it reaches 0xc00000001fc6ec3c, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc6ec60"
+why = "walking it reaches 0xc00000001fc6ec64, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc7cd60"
+why = "walking it reaches 0xc00000001fc7cd64, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc82390"
+why = "walking it reaches 0xc00000001fc82394, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc8e870"
+why = "walking it reaches 0xc00000001fc8e8b4, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fc9f730"
+why = "walking it reaches 0xc00000001fc9f748, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fcaec24"
+why = "walking it reaches 0xc00000001fcaec2c, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fcc4a04"
+why = "walking it reaches 0xc00000001fcc4a10, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fcc6184"
+why = "walking it reaches 0xc00000001fcc6190, which is no instruction, and no code that runs calls it"
+
+[[remove]]
+segment = "ip27prom"
+address = "0xc00000001fcc61fc"
+why = "walking it reaches 0xc00000001fcc6200, which is no instruction, and no code that runs calls it"
+
+[[split]]
+segment = "ip27prom"
+address = "0xc00000001fc02420"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
+
+[[split]]
+segment = "ip27prom"
+address = "0xc00000001fc02510"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
+
+[[split]]
+segment = "ip27prom"
+address = "0xc00000001fc02788"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc02934, 0xc00000001fc02a60, 0xc00000001fc02b54, 0xc00000001fc02c48, 0xc00000001fc02d3c, 0xc00000001fc02e30, 0xc00000001fc052cc"
+
+[[split]]
+segment = "ip27prom"
+address = "0xc00000001fc04c34"
+why = "inside the entry at 0xc00000001fc04bd0; also reached from 0xc00000001fc01c2c"
+
+[[split]]
+segment = "ip27prom"
+address = "0xc00000001fc16d20"
+why = "inside the entry at 0xc00000001fc16c74; also reached from 0xc00000001fc16e44"
+
+[[split]]
+segment = "ip27prom"
+address = "0xc00000001fc16e44"
+why = "inside the entry at 0xc00000001fc16c74; also reached from 0xc00000001fc16e84"
+
+[[split]]
+segment = "ip27prom"
+address = "0xc00000001fc173e8"
+why = "inside the entry at 0xc00000001fc16e84; also reached from 0xc00000001fc183a8"
+
+[[split]]
+segment = "ip27prom"
+address = "0xc00000001fc183a8"
+why = "inside the entry at 0xc00000001fc16e84; also reached from 0xc00000001fc1845c, 0xc00000001fc1848c"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc01a58"
+why = "entered by fall-through from 0xc00000001fc011a4 and also called or addressed"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc02334"
+why = "reached only from 0xc00000001fc00000"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc02420"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc02510"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc00000"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc02788"
+why = "inside the entry at 0xc00000001fc023f0; also reached from 0xc00000001fc02934, 0xc00000001fc02a60, 0xc00000001fc02b54, 0xc00000001fc02c48, 0xc00000001fc02d3c, 0xc00000001fc02e30, 0xc00000001fc052cc"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc04bd0"
+why = "reached only from 0xc00000001fc01c24"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc04c34"
+why = "inside the entry at 0xc00000001fc04bd0; also reached from 0xc00000001fc01c2c"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc0513c"
+why = "entered by fall-through from 0xc00000001fc0512c and also called or addressed"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc05464"
+why = "entered by fall-through from 0xc00000001fc05340 and also called or addressed"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc054d8"
+why = "entered by fall-through from 0xc00000001fc05464 and also called or addressed"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc16d20"
+why = "inside the entry at 0xc00000001fc16c74; also reached from 0xc00000001fc16e44"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc16e44"
+why = "inside the entry at 0xc00000001fc16c74; also reached from 0xc00000001fc16e84"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc173e8"
+why = "inside the entry at 0xc00000001fc16e84; also reached from 0xc00000001fc183a8"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc183a8"
+why = "inside the entry at 0xc00000001fc16e84; also reached from 0xc00000001fc1845c, 0xc00000001fc1848c"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc55918"
+why = "entered by fall-through from 0xc00000001fc55914 and also called or addressed"
+
+[[rename]]
+segment = "ip27prom"
+address = "0xc00000001fc5a7a0"
+name = "node_vec_read"
+why = "finds the route to a node and calls the vector register read with block, entry, register and an out pointer"
+
+[[rename]]
+segment = "ip27prom"
+address = "0xc00000001fc5a854"
+name = "node_vec_write"
+why = "same shape as the routine before it, but ends in the vector register write and takes the value, not an out pointer"
