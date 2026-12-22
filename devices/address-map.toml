@@ -475,6 +475,237 @@ grade = "established"
 from = "devices/hal2/registers.toml"
 
 # ---- IP32 (O2) ----
+# Block bases are the register-map origin: each unit's offsets are relative to its base.
+
+[[region]]
+platform = "ip32"
+name = "main memory, low window"
+base = 0x0
+length = 0x10000000
+unit = "none"
+kind = "ram"
+grade = "established"
+from = ["devices/crime/README.md#dma-banks-and-descriptors"]
+
+[[region]]
+platform = "ip32"
+name = "CRIME registers"
+base = 0x14000000
+length = 0x2000000
+unit = "crime"
+kind = "registers"
+grade = "established"
+from = ["devices/crime/README.md#addresses-and-widths", "devices/crime/README.md#dma-banks-and-descriptors"]
+
+[[region]]
+platform = "ip32"
+name = "GBE aperture, register block at its start"
+base = 0x16000000
+length = 0x1000000
+unit = "gbe"
+kind = "registers"
+grade = "inferred"
+from = ["devices/gbe/README.md#display-register-map-published-specification"]
+
+[[region]]
+platform = "ip32"
+name = "VICE register window"
+base = 0x17000000
+length = 0x10000
+unit = "vice"
+kind = "registers"
+grade = "established"
+from = ["devices/vice/README.md#behaviour-summary"]
+
+[[region]]
+platform = "ip32"
+name = "PCI memory alias, low CPU window"
+base = 0x1a000000
+length = 0x2000000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = ["platforms/ip32/mace-base.md#cpu-apertures-onto-pci-memory", "devices/mace_pci/README.md#cpu-windows-onto-pci"]
+
+[[region]]
+platform = "ip32"
+name = "aic7880 device 1 BAR1, CPU alias"
+base = 0x1a001000
+unit = "aic7880"
+kind = "registers"
+grade = "inferred"
+from = ["platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space", "devices/aic7880/README.md#board-wiring"]
+
+[[region]]
+platform = "ip32"
+name = "aic7880 device 2 BAR1, CPU alias"
+base = 0x1a002000
+unit = "aic7880"
+kind = "registers"
+grade = "inferred"
+from = ["platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space", "devices/aic7880/README.md#board-wiring"]
+
+[[region]]
+platform = "ip32"
+name = "MACE register window"
+base = 0x1f000000
+length = 0x400000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = ["devices/mace/README.md#mace", "platforms/ip32/mace-base.md#address-map"]
+
+[[region]]
+platform = "ip32"
+name = "PCI host bridge control block"
+base = 0x1f080000
+length = 0x80000
+unit = "mace_pci"
+kind = "registers"
+grade = "established"
+from = ["platforms/ip32/mace-base.md#address-map", "devices/mace_pci/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "video input channel 1 block"
+base = 0x1f100000
+length = 0x80000
+unit = "mace_video_in"
+kind = "registers"
+grade = "established"
+from = ["devices/mace/README.md#mace", "devices/mace_video_in/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "video output channel block"
+base = 0x1f200000
+length = 0x80000
+unit = "mace_video_out"
+kind = "registers"
+grade = "established"
+from = ["devices/mace/README.md#mace", "devices/mace_video_out/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "Ethernet block"
+base = 0x1f280000
+length = 0x80000
+unit = "mace_ethernet"
+kind = "registers"
+grade = "established"
+from = ["devices/mace/README.md#mace", "devices/mace_ethernet/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "peripheral controller block"
+base = 0x1f300000
+length = 0x80000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = ["devices/mace/README.md#mace"]
+
+[[region]]
+platform = "ip32"
+name = "audio interface registers"
+base = 0x1f300000
+unit = "mace_audio"
+kind = "registers"
+grade = "established"
+from = ["devices/mace_audio/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "ISA DMA and control block"
+base = 0x1f310000
+length = 0x10000
+unit = "mace_isa"
+kind = "registers"
+grade = "established"
+from = ["devices/mace_isa/README.md#register-layout", "devices/mace_isa/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "serial port 1 DMA block"
+base = 0x1f318000
+length = 0x4000
+unit = "mace_serial_dma"
+kind = "registers"
+grade = "established"
+from = ["devices/mace_isa/README.md#register-layout", "devices/mace_serial_dma/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "PS/2 keyboard port bank"
+base = 0x1f320000
+unit = "mace_ps2"
+kind = "registers"
+grade = "established"
+from = ["devices/mace_ps2/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "PS/2 mouse port bank"
+base = 0x1f320020
+unit = "mace_ps2"
+kind = "registers"
+grade = "established"
+from = ["devices/mace_ps2/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "I2C block"
+base = 0x1f330000
+unit = "mace_i2c"
+kind = "registers"
+grade = "established"
+from = ["devices/mace_i2c/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "timer block"
+base = 0x1f340000
+unit = "mace_timer"
+kind = "registers"
+grade = "established"
+from = ["devices/mace_timer/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "external ISA I/O block"
+base = 0x1f380000
+length = 0x80000
+unit = "mace_isa_ext"
+kind = "registers"
+grade = "established"
+from = ["devices/mace/README.md#mace", "devices/mace_isa_ext/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "serial port 1 (COM 1)"
+base = 0x1f390000
+unit = "mace_uart"
+kind = "registers"
+grade = "established"
+from = ["platforms/ip32/mace-base.md#address-map", "devices/mace_uart/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "serial port 2 (COM 2)"
+base = 0x1f398000
+unit = "mace_uart"
+kind = "registers"
+grade = "established"
+from = ["platforms/ip32/mace-base.md#address-map", "devices/mace_uart/registers.toml"]
+
+[[region]]
+platform = "ip32"
+name = "calendar clock window"
+base = 0x1f3a0000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = ["platforms/ip32/mace-base.md#rtc-frontend"]
 
 [[region]]
 platform = "ip32"
@@ -485,6 +716,36 @@ unit = "none"
 kind = "rom"
 grade = "established"
 from = "software/firmware/ip32/prom-rom.md#decode-established-crime-p-3-4-mace-p-133"
+
+[[region]]
+platform = "ip32"
+name = "high memory alias"
+base = 0x20000000
+length = 0x20000000
+unit = "none"
+kind = "ram"
+grade = "inferred"
+from = ["devices/crime/README.md#dma-banks-and-descriptors"]
+
+[[region]]
+platform = "ip32"
+name = "full memory"
+base = 0x40000000
+length = 0x40000000
+unit = "none"
+kind = "ram"
+grade = "established"
+from = ["devices/crime/README.md#dma-banks-and-descriptors"]
+
+[[region]]
+platform = "ip32"
+name = "ECC-suppressed memory alias"
+base = 0x80000000
+length = 0x40000000
+unit = "none"
+kind = "ram"
+grade = "established"
+from = ["devices/crime/README.md#dma-banks-and-descriptors"]
 
 # ---- SHub 2 (Altix, SN2): `base` is a register offset in the node-local space, as the SHub 2 pages write it ----
 # Offsets are the PROM name table's 32-bit values. A chip access adds the window base, local or the node's global one.
