@@ -1597,3 +1597,8 @@ segment = "ip27prom"
 address = "0xc00000001fc5a854"
 name = "node_vec_write"
 why = "same shape as the routine before it, but ends in the vector register write and takes the value, not an out pointer"
+
+[[tail]]
+segment = "ip27prom"
+address = "0xc00000001fc16e84"
+why = "no caller and no prologue; it runs in the frame of the routine at 0xc00000001fc16c74, which dispatches into it through a jump table"

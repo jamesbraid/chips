@@ -6,54 +6,6 @@ address = "0xbfc04448"
 size = "0x258"
 why = "the entry the post1 header branches to; the sweep never saw it because nothing calls it"
 
-[[add]]
-segment = "post1"
-address = "0xbfc046a0"
-size = "0x58"
-why = "called by a bal inside the entry before it, which the sweep does not follow"
-
-[[add]]
-segment = "post1"
-address = "0xbfc046f8"
-size = "0x88"
-why = "code with a prologue-free start that no call reaches; ends at its own return"
-
-[[add]]
-segment = "post1"
-address = "0xbfc04780"
-size = "0x8"
-why = "a two-word routine that returns at once; its address is built by the entry routine"
-
-[[add]]
-segment = "post1"
-address = "0xbfc04790"
-size = "0x168"
-why = "has a prologue and a return of its own and nothing in the unit calls it"
-
-[[add]]
-segment = "post1"
-address = "0xbfc048f8"
-size = "0x1a4"
-why = "has a prologue and a return of its own and nothing in the unit calls it"
-
-[[add]]
-segment = "post1"
-address = "0xbfc04a9c"
-size = "0x140"
-why = "has a prologue and a return of its own and nothing in the unit calls it"
-
-[[add]]
-segment = "post1"
-address = "0xbfc04bdc"
-size = "0x104"
-why = "has a prologue and a return of its own and nothing in the unit calls it"
-
-[[add]]
-segment = "post1"
-address = "0xbfc04ce0"
-size = "0x94"
-why = "has a prologue and a return of its own and nothing in the unit calls it"
-
 [[trim]]
 segment = "firmware"
 address = "0x81004ed8"
@@ -75,8 +27,8 @@ why = "nothing reaches it and its first 20 word(s) are stack given back or text,
 [[trim]]
 segment = "post1"
 address = "0xbfc06d6c"
-to = "0xbfc06f48"
-why = "nothing reaches it and its first 119 word(s) are stack given back or text, not code"
+to = "0xbfc06fd0"
+why = "nothing reaches it and its first 157 word(s) are text and a table of words, not code"
 
 [[remove]]
 segment = "firmware"
@@ -143,7 +95,367 @@ segment = "post1"
 address = "0xbfc05318"
 why = "inside the entry at 0xbfc0518c; also reached from 0xbfc05348"
 
+[[split]]
+segment = "post1"
+address = "0xbfc07290"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07464"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07858"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc079a0"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07a20"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07b88"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07d2c"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07e6c"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07f70"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08004"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08020"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08054"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08088"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc080bc"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc080f0"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08124"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08158"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc0818c"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc081c0"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc081f4"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08228"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc0825c"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc083d4"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc083fc"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc0848c"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc085bc"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08648"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08764"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc08888"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "post1"
+address = "0xbfc089c4"
+why = "a routine with its own prologue inside the entry that began in a table of words; nothing in the unit calls it"
+
+[[split]]
+segment = "sloader"
+address = "0xbfc00754"
+why = "inside the entry at 0xbfc00000; also reached from 0xbfc007e8"
+
 [[tail]]
 segment = "post1"
 address = "0xbfc05318"
 why = "inside the entry at 0xbfc0518c; also reached from 0xbfc05348"
+
+[[tail]]
+segment = "sloader"
+address = "0xbfc00754"
+why = "inside the entry at 0xbfc00000; also reached from 0xbfc007e8"
+
+[[tail]]
+segment = "sloader"
+address = "0xbfc007e8"
+why = "reached only from 0xbfc00000"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07050"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07080"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc070a4"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc070d4"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc070e4"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc070ec"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc0710c"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc0712c"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07138"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07144"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07150"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc0715c"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07168"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07174"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07180"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07190"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc071a0"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc071b0"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc071c0"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc071d0"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc071e0"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc071e8"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc071f0"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc071f8"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07208"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07218"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07220"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07228"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07230"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07238"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07240"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07248"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07250"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07258"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07260"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07268"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07274"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc0727c"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"
+
+[[split]]
+segment = "post1"
+address = "0xbfc07284"
+why = "a leaf routine with no prologue inside the entry that began in a table of words; each ends in jr ra"

@@ -605,13 +605,6 @@ confidence = 70
 why = "saves registers, runs the flush routine, restores the registers"
 
 [[routine]]
-segment = "post1"
-address = "0xbfc06f48"
-name = "call_kseg1_entry"
-confidence = 40
-why = "mostly data words; one prologue then a jalr to 0xa000542c"
-
-[[routine]]
 segment = "firmware"
 address = "0x81000000"
 name = "firmware_start"
@@ -3316,13 +3309,6 @@ address = "0x810175c0"
 name = "exc_common_entry"
 confidence = 70
 why = "saves CPU state on exception, handles breakpoints, then dispatches"
-
-[[routine]]
-segment = "firmware"
-address = "0x81017ab8"
-name = "exc_restore_context"
-confidence = 70
-why = "reloads saved registers and CP0 state, then returns to the saved PC"
 
 [[routine]]
 segment = "firmware"
@@ -8146,3 +8132,528 @@ segment = "firmware"
 address = "0x81048d30"
 prototype = "char * makepath(void)"
 basis = "source"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00754"
+name = "blink_led_forever"
+confidence = 70
+why = "sets a led bit, calls the toggle and delay routine and branches back to itself"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc00770"
+name = "toggle_led_and_delay"
+confidence = 70
+why = "flips two bits of the control word at 0xbf310008 and spins a long countdown"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc0079c"
+name = "fill_and_check_range"
+confidence = 40
+why = "writes a word over a range up to sp and reads it back, then returns"
+
+[[routine]]
+segment = "sloader"
+address = "0xbfc007e8"
+name = "sloader_main_jump_to_image"
+confidence = 70
+why = "checks for a signature word at 0x80000400 and jumps to the address stored after it, else blinks"
+
+[[routine]]
+segment = "firmware"
+address = "0x81004e6c"
+name = "toggle_led_and_delay_firmware"
+confidence = 70
+why = "the same bit flip and countdown as the boot loader routine, called by crm_hardreset"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc06fd0"
+name = "call_kseg1_entry"
+confidence = 70
+why = "saves the registers, calls the fixed uncached entry 0xa000542c with jalr and restores them"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07050"
+name = "prid_impl_to_class_code"
+confidence = 40
+why = "reads the PRId implementation byte and returns 0x23 for 0x23, else 0x30"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07080"
+name = "clear_status_ie"
+confidence = 70
+why = "clears the interrupt enable bit of Status"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc070a4"
+name = "set_status_im_and_ie"
+confidence = 70
+why = "replaces Status interrupt mask bits 15:8 with the argument and sets the interrupt enable bit"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc070d4"
+name = "store_ra_and_hang"
+confidence = 70
+why = "stores the return address at 0xa0000000 in a loop that never exits"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc070e4"
+name = "return_stub"
+confidence = 70
+why = "jr ra with an empty delay slot"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc070ec"
+name = "read_config_icache_size"
+confidence = 70
+why = "Config bits 11:9 give 0x1000 shifted left by that value"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc0710c"
+name = "read_config_dcache_size"
+confidence = 70
+why = "Config bits 8:6 give 0x1000 shifted left by that value"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc0712c"
+name = "write_cp0_config_post1"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07138"
+name = "read_cp0_config_post1"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07144"
+name = "write_cp0_epc"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07150"
+name = "read_cp0_epc"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc0715c"
+name = "read_cp0_cacheerr"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07168"
+name = "read_cp0_status_post1"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07174"
+name = "read_cp0_cause_post1"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07180"
+name = "write_cp0_index"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07190"
+name = "write_cp0_index_from_v0"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc071a0"
+name = "write_cp0_entrylo0"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc071b0"
+name = "write_cp0_entrylo1"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc071c0"
+name = "write_cp0_entryhi"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc071d0"
+name = "write_cp0_pagemask"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc071e0"
+name = "tlb_probe"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc071e8"
+name = "tlb_read"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc071f0"
+name = "tlb_write_indexed_post1"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc071f8"
+name = "write_cp0_taglo"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07208"
+name = "read_cp0_taglo"
+confidence = 90
+why = "a single coprocessor 0 register move or TLB op and return"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07218"
+name = "cache_hit_invalidate_d"
+confidence = 90
+why = "executes cache op 0x11 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07220"
+name = "cache_hit_writeback_inv_d"
+confidence = 90
+why = "executes cache op 0x15 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07228"
+name = "cache_hit_writeback_d"
+confidence = 90
+why = "executes cache op 0x19 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07230"
+name = "cache_index_store_data_d"
+confidence = 90
+why = "executes cache op 0x1d on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07238"
+name = "cache_index_writeback_inv_d"
+confidence = 90
+why = "executes cache op 0x1 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07240"
+name = "cache_index_load_tag_d"
+confidence = 90
+why = "executes cache op 0x5 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07248"
+name = "cache_index_store_tag_d"
+confidence = 90
+why = "executes cache op 0x9 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07250"
+name = "cache_create_dirty_excl_d"
+confidence = 90
+why = "executes cache op 0xd on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07258"
+name = "cache_fill_i"
+confidence = 90
+why = "executes cache op 0x14 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07260"
+name = "cache_index_invalidate_i"
+confidence = 90
+why = "executes cache op 0x0 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07268"
+name = "cache_index_writeback_inv_sd"
+confidence = 90
+why = "executes cache op 0x3 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07274"
+name = "cache_hit_writeback_inv_sd"
+confidence = 90
+why = "executes cache op 0x17 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc0727c"
+name = "cache_index_load_tag_sd"
+confidence = 90
+why = "executes cache op 0x7 on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07284"
+name = "cache_index_store_tag_sd"
+confidence = 90
+why = "executes cache op 0xb on the address in a0 and returns"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07290"
+name = "run_bf31_timed_sequence"
+confidence = 40
+why = "writes 0x20 and 0x30 to 0xbf310008 around 1-second waits; the device behind 0xbf31 is unclear"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07464"
+name = "uart_init_port"
+confidence = 70
+why = "16550-style init at 0xbf39 base (LCR 0x80 divisor latch, FIFO, MCR); arg 1 or 2 picks the port"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07858"
+name = "init_bfd0_device_regs"
+confidence = 40
+why = "writes a register sequence at 0xbfd0 with 0x20 waits, then polls status 0x503 and reads a byte"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc079a0"
+name = "uart_tx_byte"
+confidence = 70
+why = "polls LSR at 0xbfd00503 for the empty bit (0x20), then stores the byte"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07a20"
+name = "print_unsigned_decimal"
+confidence = 70
+why = "divides by 10 through a digit table, pads the field, emits each digit through a putc call"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07b88"
+name = "print_signed_decimal"
+confidence = 70
+why = "emits a minus or space sign for the value, then decimal digits from a digit table via putc"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07d2c"
+name = "print_hex_padded"
+confidence = 70
+why = "prints hex nibbles from a digit table, suppressing leading zeros"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07e6c"
+name = "print_octal"
+confidence = 70
+why = "prints 3-bit groups from a digit table, shifting by 3, suppressing leading zeros"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc07f70"
+name = "print_binary"
+confidence = 70
+why = "prints one bit per step from a digit table, highest bit first"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08004"
+name = "spill_varargs_regs"
+confidence = 70
+why = "stores a0-a3 into the caller save area and returns; a varargs prologue"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08020"
+name = "post_report_ok_01"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08054"
+name = "post_report_ok_02"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08088"
+name = "post_report_ok_03"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc080bc"
+name = "post_report_ok_04"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc080f0"
+name = "post_report_ok_05"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08124"
+name = "post_report_ok_06"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08158"
+name = "post_report_ok_07"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc0818c"
+name = "post_report_ok_08"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc081c0"
+name = "post_report_ok_09"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc081f4"
+name = "post_report_ok_10"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08228"
+name = "post_report_ok_11"
+confidence = 70
+why = "calls a print-string routine on two fixed messages, then returns 1 (pass); strings not shown"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc0825c"
+name = "init_mem_controller"
+confidence = 40
+why = "zeroes a block of registers at 0xb4000xxx, runs memory-bank setup, then a clear loop"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc083d4"
+name = "post_report_fail"
+confidence = 70
+why = "prints one fixed message through a print-string call, then returns -1 (failure)"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc083fc"
+name = "run_post_test_table"
+confidence = 70
+why = "prints a header, calls each entry of a pointer table until one returns -1, prints footer, returns 1"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc0848c"
+name = "write_xor_pattern_lines"
+confidence = 40
+why = "prints a message, then writes address-derived words XORed with a pattern across cache-line blocks"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc085bc"
+name = "cache_range_op"
+confidence = 40
+why = "prints a message, calls a helper with the arg block, then runs a per-line op over a range"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08648"
+name = "write_pattern_repeat"
+confidence = 40
+why = "prints a message, stores four address-derived pattern doublewords per pass, repeated count times"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08764"
+name = "check_cache_line_pattern"
+confidence = 40
+why = "walks cache lines through tag reads and compares doublewords against a pattern and its complement"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc08888"
+name = "check_cache_line_tags"
+confidence = 40
+why = "reads the cache tag per line, checks tag bits against an expected value, then compares data"
+
+[[routine]]
+segment = "post1"
+address = "0xbfc089c4"
+name = "cache_test_driver"
+confidence = 40
+why = "prints a banner, loops over cache lines calling sub_bfc08acc and compares 8-byte patterns"

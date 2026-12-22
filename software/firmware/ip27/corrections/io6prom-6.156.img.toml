@@ -2176,3 +2176,89 @@ why = "inside the entry at 0xc000000011c788ec; also reached from 0xc000000011c78
 segment = "io6prom"
 address = "0xc000000011c83884"
 why = "reached only from 0xc000000011c838a0"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c661f0"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c66200"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c66210"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c66220"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c66240"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c6625c"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c66274"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c66288"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c662a0"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c662bc"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c662cc"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c662dc"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c662f0"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c66304"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c6631c"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[tail]]
+segment = "io6prom"
+address = "0xc000000011c66330"
+why = "a case stub of a switch: no caller, no prologue, and it reads the frame of the routine it belongs to"
+
+[[cut]]
+segment = "io6prom"
+address = "0xc000000011c85008"
+to = "0xc000000011c85030"
+why = "the stack-pointer vector jump ends at its delay slot; what follows is a table of words, not code"
