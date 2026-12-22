@@ -1758,11 +1758,12 @@ name = "Crossbow, widget 0 (Origin 300 IO8)"
 space = "node-local"
 base_formula = "0x9200000000000000 | nasid << 33 | 0x0 << 24 | base"
 base = 0x0
+length = 0x300
 unit = "xbow"
 kind = "registers"
 grade = "established"
-note = "Observed on real Origin 300s: the crossbar is at widget 0 and the Hub enters it at port 0xa."
-from = "platforms/ip35/address-map.md#composing-an-xbridge-device-address"
+note = "Observed on real Origin 300s: the crossbar is at widget 0 and the Hub enters it at port 0xa. The 768-byte extent is what xbow_attach maps; the Crossbow page reads that routine's object from the IP27, IP30 and IP35 boot directories."
+from = ["platforms/ip35/address-map.md#composing-an-xbridge-device-address", "devices/xbow/README.md#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full"]
 
 [[region]]
 platform = "ip35"
