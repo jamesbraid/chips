@@ -16,8 +16,8 @@ figures the datasheet states. This page holds what the unit does not: bank and u
 driver sequences, the interrupt and power paths, the RAM-clear rules and what is still unknown.
 
 Each fact carries one of the labels used across this repository. **Established** means the
-vendor datasheet states it. What IRIX does (kernel or public source) is also **established**. **Inferred** means a public driver or a
-reasoned reading of one does it, or the fact rests on a driver's use of a byte. **Unknown** means
+vendor datasheet states it, or a cited line of IRIX, OpenBSD or Linux source does it. **Inferred** means a
+reasoned reading beyond the cited lines, or a fact that rests on how a driver uses a byte. **Unknown** means
 not settled, with the route that would settle it. No fact here was measured on a board.
 
 ## Sources
@@ -332,7 +332,7 @@ a 64-bit word ("Year base and century as IRIX reads them"). Whether the IOC3 sel
 
 **Established:** the countdown chain updates the time once per second, 500 ms after the oscillator is enabled with DV2 clear (page 11); UIP is high shortly before an update and the
 time is stable for at least 244 microseconds after UIP reads 0 (page 11); SET inhibits the update (page 12); tREC after power-up is 150 ms in the typical column of the timing table (pages 5 and 29) and the RAM-clear lock-out is "a minimum recovery time" tREC (page 20); whether 150 ms is a minimum
-or a typical value is open (question 9). **Established:** the order is SET first, bank switch second, INCR poll third, data fourth, then restore bank and clear SET (Linux), or poll UIP in bank 1
+or a typical value is open (question 9). **Inferred:** the Linux order is SET first, bank switch second, INCR poll third, data fourth, then restore bank and clear SET, or poll UIP in bank 1
 with no SET on the read path (OpenBSD); both are listed in "Banks and the update cycle" and "Driver probe (Linux, in order)". The bank bit must be written in the same register
 access that preserves the other Register A bits.
 
@@ -435,3 +435,13 @@ No vendor source tree was used for this page.
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 2 gaps fixed, 7 hardware-only, 5 model approximations listed below. Partial: the Maxim datasheet, the IRIX, PROM, Linux and OpenBSD line cites, and the MACE specification pages were not re-checked against their sources in this read; the page's own cross-references were.
+
+- Power-up bank: the model starts with DV0 clear (bank 0), where the datasheet gives no value.
+- RAM clear: the model sets all 242 user bytes to ones on RCLR, following the page 5 and 20 wording and not the extended-RAM exception.
+- Kickstart: the model drives KF from the KS pin and treats it as the Octane power button.
+- Day of week: the model numbers Sunday as 1, as IRIX writes it.
+- Recovery time: the model uses 150 ms for tREC.
