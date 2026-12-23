@@ -95,6 +95,10 @@ Sources and ratings by column:
     **inferred**). Register map: [../ics1890/](../ics1890/README.md).
   - Origin 2000 BaseIO: an MC34440 PHY drawn on the board block diagram of the Origin and Onyx2 theory of operations
     (007-3439-002, figure of the BaseIO board; carried); no capture names its address. **Unknown:** the address; would be settled by a published boot capture of an Origin 2000 BaseIO.
+  - CadDuo (030-1155-, a PCI card): **unknown.** No boot log of a machine with the card fitted names its PHY. A parts
+    seller lists the card with 10/100 Ethernet ([SGI Depot parts list](http://sgidepot.co.uk/sgidepot/partsspares.html), a
+    seller's claim, **inferred**). Would be settled by an OpenBSD or Linux boot log with a CadDuo attached, showing the PHY
+    line under its `iec`.
   - DP83840A registers (National Semiconductor datasheet, version A, section 4.0 Registers, printed page 41): `0x00` basic mode
     control, `0x01` basic mode status, `0x02`/`0x03` PHY identifier, `0x04` advertisement, `0x05` link partner ability, `0x06`
     auto-negotiation expansion, `0x12` disconnect counter, `0x13` false carrier counter, `0x15` receive error counter, `0x16`

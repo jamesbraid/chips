@@ -36,6 +36,9 @@ host-side routine reader and a plain Capstone listing; the shipped IP35 PROM 6.2
   at device 1, the IOC3 at 4 and the OHCI at 5, and widget 14 with two Broadcom BCM5701 gigabit adapters at devices 1
   and 2. The log lists node 0's crossbar only, so widget 14 is the compute module's own head, not a
   PCI expansion module's. The two BCM5701 are therefore option cards in head E's two slots (established, with the guide's slot count).
+- A 2014 OpenBSD boot of a two-module Origin 300 ("Origin 300 with NUMA link", OpenBSD sgi list, 2014-02-12, MARC thread
+  139223952727384) attaches no device to `pci1`, widget 14, so no card in its option slots attached. No capture read here shows an
+  IOC3 card in head E. That boot has two compute modules, so it says nothing more about a single base module.
 - IRIX inventories of base modules (two published `hinv -vm` listings, a 2-processor and a 4-processor IP45) list an
   "IO8 Board" at `/hw/module/.../Ibrick/xtalk/14` and at `xtalk/15`. The 2-processor listing also shows two QLogic 12160
   adapters both labelled "PCI slot 1" and an extra pair of SCSI controllers beside the onboard pair. Head F's
