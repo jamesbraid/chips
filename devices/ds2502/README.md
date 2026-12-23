@@ -18,7 +18,7 @@ software uses the part. **Unknown** means the sources do not settle it.
 ## Sources
 
 - **Maxim DS2502 1Kb Add-Only Memory datasheet**, document 19-5075, revision 12/11. The timing table and the ROM,
-  memory and status sections are the basis of the constants. A later verification pass re-read it in full. The 64-bit ROM
+  memory and status sections are the basis of the constants. The 64-bit ROM
   and its CRC are on pages 3 and 4, the status bytes on page 5, Read Memory on page 10, Write Status on page 12, the ROM
   commands on pages 14 to 17, the timing figures on page 18 and the timing table on page 21.
 - **SGI MACE I/O ASIC Specification**, chip revision 2.0, July 16, 1996
@@ -52,7 +52,7 @@ code, six serial bytes, CRC-8), the 128-byte data field (four 32-byte pages at `
 eight-byte status field and the one-byte scratchpad. The three-byte command frame carries a 16-bit address, low byte first. For
 Write Memory the part keeps only the low seven bits and forces the upper nine to zero before it computes the echoed CRC-8 (datasheet
 page 11), so an address above `0x007f` folds into the memory and the master's CRC no longer matches. The datasheet says this under
-Write Memory only; it does not say the read commands or the status field fold the same way (the QEMU model folds the read commands and not the status field).
+Write Memory only; it does not say the read commands or the status field fold the same way.
 
 - **Status byte 0.** Bits 3:0 are the write-protect bits of pages 3:0, bits 7:4 a bitmap of used pages that Figure 5 labels reserved
   for TMEX (the datasheet gives them no behaviour).
@@ -72,7 +72,7 @@ Write Memory only; it does not say the read commands or the status field fold th
   bytes of a Read Status from its starting byte through the factory byte 7 (all eight when it starts at address 0). After a successful Write Memory or Write Status byte the part preloads the CRC
   generator with the low byte of the incremented address rather than clearing it, and the next echoed CRC covers that byte and the
   new data byte (datasheet pages 11 to 13). The shift-right form `0x8c` is not printed in the datasheet: it is arithmetic on the polynomial
-  (**inferred**), and the O2 PROM's CRC routine uses it (platforms page above).
+  (**inferred**), and the O2 PROM's CRC routine uses it (the IP32 PROM page linked at the top; not re-read for this page).
 - **CRC-16.** The datasheet says only that a 16-bit CRC is typically stored with each page and points to an application note that
   is not held (page 10). The public Linux `w1_ds250x` driver checks a CRC-16 with polynomial x^16 + x^15 + x^2 + 1, initial value
   zero and residue `0xb001`, but only in its DS2505 read path (Read Extended Memory, `0xa5`); its DS2502 path uses Read Data/Generate
@@ -127,8 +127,6 @@ Write Status are datasheet-only.
   factory-programmed; would be settled by a part measurement (hardware residue, needs agreement first).
 - Unknown: address folding outside Write Memory. The datasheet says an address above `0x7f` loses its nine top bits and the echoed CRC then disagrees, under Write Memory only (page 11); it
   does not say the read commands fold the same way or what an out-of-range Read Status or Write Status address does; would be settled by a part measurement (hardware residue, needs agreement first).
-- Model note: the QEMU model masks the start address of Read Memory and Read Data with CRC to seven bits, as the datasheet says for Write Memory; for the read commands that is inferred, not a datasheet fact. For Read Status
-  the model keeps the address as sent and has no defined answer past `0x0007`.
 - Unknown: what a Read Memory, Read Data with CRC or Read Status command returns when its starting address lies outside data `0x0000` to
   `0x007f` or status `0x0000` to `0x0007`. The datasheet locates the data and status bytes there but its read prose does not say; would be
   settled by a part measurement (hardware residue, needs agreement first).
@@ -144,7 +142,7 @@ Write Status are datasheet-only.
   board-level description that names the part.
 - **Where the riser part sits: unknown.** NetBSD's comment says that on some machines the DS2502 that holds the
   serial and MAC is on the PCI riser board, and that without that board the firmware has no good address. The comment
-  is a driver author's report without a board revision or a read-out. Labelled **inferred** as established.
+  is a driver author's report without a board revision or a read-out. Labelled **inferred**.
 - **Software reads the firmware variable (established for the code, inferred for the hardware).** The Linux IP32 setup
   and NetBSD's MACE driver both take the address from the firmware `eaddr` variable. Neither driver shows which
   device the firmware reads that variable from. Labelled **unknown** for the device.
@@ -163,7 +161,7 @@ physical O2 are unknown (same section).
 ## Bit and byte order
 
 **Established** (pages 3, 10 and 18): every field goes out least significant bit first; addresses are two bytes, low byte first; the ROM is family code, then the six serial bytes least significant
-byte first, then the CRC; the CRC-8 is sent least significant bit first. There is no multi-byte data value in the memory. **Established:** the O2 PROM's CRC routine uses the shift-right
+byte first, then the CRC; the CRC-8 is sent least significant bit first. There is no multi-byte data value in the memory. **Inferred:** the O2 PROM's CRC routine uses the shift-right
 form `0x8c` of the same polynomial ("CRC rules").
 
 ## Error behaviour
@@ -236,3 +234,13 @@ power-on.
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 4 gaps fixed, 7 hardware-only, 5 model approximations listed below. Partial: the Maxim datasheet, Application Note 114 (not held), the MACE specification, the NetBSD, Linux and OpenBSD cites, the Linux `w1_ds250x` driver and the `readings/` files were not re-checked against their sources in this read; the page's own cross-references were.
+
+- Read addresses: the model masks the start address of Read Memory and Read Data with CRC to seven bits, where the page leaves read folding unknown.
+- Status reads: the model keeps the Read Status address as sent and returns ones past `0x0007`.
+- Status bytes 5 and 6: the model reads them as ones, the blank value the page infers.
+- Programming: the model refuses Write Memory and Write Status, so the part is read-only.
+- Family code: the model reports `0x09` only, with no `0x89` variant.
