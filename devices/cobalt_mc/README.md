@@ -30,7 +30,7 @@ Unknown: every reset value. The PROM and the HAL write each register before read
 
 ## Bring-up sequence
 
-Established (PROM 1.0002 to 1.1005 and `halborg.dll` 1.3): the main module clears ECC enable by read-modify-write before it sizes memory; the self-test probes each 128 MiB bank slot with write and read-back patterns, polling the delay counter between probe writes, and stores a code in the slot's bank register (3 a full module, 2 aliasing or partial, 0 empty); the HAL later clears the ECC control and sets bit 0 together with bit 0 of the CPU block's control register. Readings: [boot-path.md](../../software/firmware/visws/boot-path.md#memory-controller-and-graphics-memory), [prom-console-path.md](../../software/firmware/visws/prom-console-path.md#ram-probe).
+Established (PROM 1.0002 to 1.1005 and `halborg.dll` 1.3): the main module clears ECC enable by read-modify-write before it sizes memory; the self-test probes each 128 MiB bank slot with write and read-back patterns, polling the delay counter between probe writes, and stores a code in the slot's bank register (3 a full module, 2 aliasing or partial, 0 empty, never for slot 0, which gets 2 or 3); the HAL later clears the ECC control and sets bit 0 together with bit 0 of the CPU block's control register. Readings: [boot-path.md](../../software/firmware/visws/boot-path.md#memory-controller-and-graphics-memory), [prom-console-path.md](../../software/firmware/visws/prom-console-path.md#ram-probe).
 
 ## Interrupts
 
@@ -106,3 +106,12 @@ Banks of six DIMMs, two on the 320 and four on the 540: published (Owner's Guide
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 1 gaps fixed, 4 hardware-only, 4 model approximations listed below. Partial: the PROM self-test's decode routine and the HAL's error handler were checked against the cited readings, not re-read; the nt-hal and prom-console-path pages were not read in full.
+
+- The model never reports a memory error: `0x00` and `0x18` are storage, address and syndrome read zero, and neither memory-error line asserts.
+- The model's `0x48` reads `0x00010000` and ignores writes; its other bits are unknown.
+- The model's period register reads `0x00100000` and the delay counter counts down at 100 MHz of guest time; the real period, rate and direction are unknown.
+- Bank registers are preset to 3 below the configured RAM size and 0 above it; reset values are unknown, so the preset is a model choice.
