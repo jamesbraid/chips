@@ -11,7 +11,7 @@ Also called: Dallas Watchdog Timekeeper, "the Indy clock", "the Indigo2 clock", 
 
 The first sections describe the IP22 and IP28 DS1286; the next section covers the Origin 200/2000 DS1386 and M48T35, which have their own year rules.
 
-Labels follow the repository's [AGENTS.md](../../AGENTS.md). On this page **established** is kept for what a data sheet page states, and **established** tags what a shipped binary, the public IRIX source or a public driver does (the repository would call a routine read in full established; here it describes the software, not the chip). **Inferred**
+Labels follow the repository's [AGENTS.md](../../AGENTS.md). Here **established** has two scopes. For the chip it is a fact the data sheet states. For the software it is a fact a shipped binary, public IRIX source or a public driver shows, and says what the software does, not what the chip does. **Inferred**
 means a reasoned reading. **Unknown** means the sources do not settle it, with the route that would. Only the data sheet sections
 (register map, reset values, behaviour, error behaviour, timing) are established; every reading of IRIX, the PROMs or Linux is established.
 
@@ -288,3 +288,12 @@ inference); would be settled by an IP22 or IP24 schematic.
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 1 gaps fixed, 5 hardware-only, 4 model approximations listed below. Partial: the data sheet, the IRIX, PROM and Linux routine offsets and the Linux driver were not re-checked against their sources in this read; the page's own cross-references were.
+
+- Power-up contents: the model starts the time fields at zero with EOSC set, where the page calls a new part's contents unknown.
+- Year byte above 99: the model reads BCD 0xa0 as 100, as the IRIX code does, and does not wrap it.
+- Board part: the model is a DS1286 on IP22 and IP28, with no RAM past register 63.
+- INTA, INTB and SQW: the model leaves all three unconnected.
