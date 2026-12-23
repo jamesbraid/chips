@@ -29,7 +29,7 @@ Three DACs, each fed by its own data pin (SDTI1 to SDTI3), give six channels. PW
 
 ## Audio data and arithmetic
 
-Established (datasheet pp. 10 to 14). Same five input formats as the AK4381 (16-bit LSB, 20-bit LSB, 24-bit MSB justified default, 24-bit I2S, 24-bit LSB), MSB first, two's complement, latched on the rising edge of BICK. The attenuator is logarithmic, 0.5 dB per step, and is independent of the soft-mute; The ATT registers act as FFH while RSTN is 0 and return to the written value when RSTN returns to 1 (there is no read path, so this is visible only on the analog output). This differs from the AK4381, whose attenuator is linear in amplitude (`20 log10(ATT / 255)`): a table that maps a level to attenuator data for one part does not suit the other. The IRIX driver's level table `mad_revo_logtolin` is on [the ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path); which converter registers it feeds is not decoded.
+Established (datasheet pp. 10 to 14). Same five input formats as the AK4381 (16-bit LSB, 20-bit LSB, 24-bit MSB justified default, 24-bit I2S, 24-bit LSB), MSB first, two's complement, latched on the rising edge of BICK. The attenuator is logarithmic, 0.5 dB per step, and is independent of the soft-mute. The ATT registers act as FFH while RSTN is 0 and return to the written value when RSTN returns to 1 (there is no read path, so this is visible only on the analog output). This differs from the AK4381, whose attenuator is linear in amplitude (`20 log10(ATT / 255)`): a table that maps a level to attenuator data for one part does not suit the other. The IRIX driver's level table `mad_revo_logtolin` is on [the ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path); which converter registers it feeds is not decoded. SMUTE attenuates the output to minus infinity over 1024 LRCK cycles and ramps it back to 0 dB over the same time on release; a clear inside that window cuts the ramp short (established, datasheet p. 14).
 
 ## Reset values
 
@@ -99,3 +99,11 @@ Established ([ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 1 gaps fixed, 5 hardware-only, 3 model approximations listed below. Partial: the IRIX bring-up values and the rate-dependent register 2 writes were taken from the page, not re-decoded from the driver; the RSTN and DZF timing figures were checked only against the datasheet text.
+
+- A write to register 0BH to 1FH is logged as a guest error and dropped; the datasheet says only not to write them.
+- A frame other than 16 clocks, a frame with the read bit clear, or a chip address other than 11 is refused and counted; the datasheet says only that read and that chip address are not supported.
+- The converter's analog behaviour (attenuation, soft mute, the mute line on GPIO 22, the rate fields) is not modelled; samples pass to the host unchanged.
