@@ -1994,11 +1994,6 @@ why = "only code that reaches it is 0xc000000011c6c714, which ends where it star
 
 [[remove]]
 segment = "io6prom"
-address = "0xc000000011c00000"
-why = "walking it reaches 0xc000000011c00004, which is no instruction, and no code that runs calls it"
-
-[[remove]]
-segment = "io6prom"
 address = "0xc000000011c83858"
 why = "nothing reaches it and it restores $31 without saving them"
 

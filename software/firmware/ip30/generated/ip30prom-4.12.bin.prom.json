@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0xd50d2","load":null,"name":"image","offset":"0x0","parent":null,"regions":[],"sha256":"f1b70d62a006172c041fb53b3e1796f1846288cf00b437d3e5be696abc2a1974","stored_length":"0xd50d2"}
+{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0xd50d2","load":null,"name":"image","offset":"0x0","parent":null,"regions":[{"address":"0xbfc00000","grade":"inferred","kind":"vectors","length":"0x3c0","name":"vectors","offset":"0x0"},{"address":"0xbfc003c0","grade":"inferred","kind":"code","length":"0x172d8","name":"code","offset":"0x3c0"},{"address":"0xbfc17698","grade":"inferred","kind":"data","length":"0x28","name":"data","offset":"0x17698"},{"address":"0xbfc176c0","grade":"inferred","kind":"code","length":"0x3f550","name":"code2","offset":"0x176c0"},{"address":"0xbfc56c10","grade":"inferred","kind":"data","length":"0x30","name":"data2","offset":"0x56c10"},{"address":"0xbfc56c40","grade":"inferred","kind":"code","length":"0x7e492","name":"code3","offset":"0x56c40"}],"sha256":"f1b70d62a006172c041fb53b3e1796f1846288cf00b437d3e5be696abc2a1974","stored_length":"0xd50d2"}
 ],
 "strings":[
 {"address":{"address":"0xbfc19070","offset":"0x19070","segment":"image"},"grade":"established","kind":"banner","text":"SGI Version 6.5 Rev 4.8 IP30 Nov 15, 2001"},

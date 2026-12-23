@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"none","entry":"0xc00000001fc00000","file":"segments/ip27prom.bin","flags":"0x10","format":"flat","id":null,"length":"0xdafa0","load":"0xc00000001fc00000","name":"ip27prom","offset":"0x1000","parent":null,"regions":[],"sha256":"98f1d7a4400e1674525085969ce1de3c6318dee4e93e0898cfa0bafb63730c40","stored_length":"0xdafa0"}
+{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"none","entry":"0xc00000001fc00000","file":"segments/ip27prom.bin","flags":"0x10","format":"flat","id":null,"length":"0xdafa0","load":"0xc00000001fc00000","name":"ip27prom","offset":"0x1000","parent":null,"regions":[{"address":"0xc00000001fc00000","grade":"inferred","kind":"vectors","length":"0x60","name":"vectors","offset":"0x0"},{"address":"0xc00000001fc00060","grade":"inferred","kind":"data","length":"0xa0","name":"data","offset":"0x60"},{"address":"0xc00000001fc00100","grade":"inferred","kind":"vectors","length":"0x300","name":"vectors2","offset":"0x100"},{"address":"0xc00000001fc00400","grade":"inferred","kind":"data","length":"0x400","name":"data2","offset":"0x400"},{"address":"0xc00000001fc00800","grade":"inferred","kind":"code","length":"0xda7a0","name":"code","offset":"0x800"}],"sha256":"98f1d7a4400e1674525085969ce1de3c6318dee4e93e0898cfa0bafb63730c40","stored_length":"0xdafa0"}
 ],
 "strings":[
 {"address":{"address":"0xc00000001fcce3a8","offset":"0xce3a8","segment":"ip27prom"},"grade":"established","kind":"banner","text":"SGI Version 6.12  built 08:52:03 PM Jun 12, 1998"}

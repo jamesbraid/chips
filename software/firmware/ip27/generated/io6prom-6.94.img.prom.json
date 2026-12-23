@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"gzip","entry":"0xc000000011c00140","file":"segments/io6prom.bin","flags":"0x13","format":"flat","id":null,"length":"0xba9ae","load":"0xc000000011c00000","name":"io6prom","offset":"0x1000","parent":null,"regions":[],"sha256":"d6695243c8778563a94fe01df7afa79d9c00df12201e98bc0ded8d382fab134d","stored_length":"0x575bd"}
+{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"gzip","entry":"0xc000000011c00140","file":"segments/io6prom.bin","flags":"0x13","format":"flat","id":null,"length":"0xba9ae","load":"0xc000000011c00000","name":"io6prom","offset":"0x1000","parent":null,"regions":[{"address":"0xc000000011c00000","grade":"inferred","kind":"data","length":"0x140","name":"data","offset":"0x0"},{"address":"0xc000000011c00140","grade":"inferred","kind":"code","length":"0xba86e","name":"code","offset":"0x140"}],"sha256":"d6695243c8778563a94fe01df7afa79d9c00df12201e98bc0ded8d382fab134d","stored_length":"0x575bd"}
 ],
 "strings":[
 {"address":{"address":"0xc000000011c88397","offset":"0x88397","segment":"io6prom"},"grade":"established","kind":"banner","text":"PROM Monitor %s (%s%s)"},

@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"build":109,"checks":[{"ok":true,"rule":"halfword-sum"}],"compression":"none","entry":"0x81800000","file":"segments/ip19.bin","format":"flat","id":null,"length":"0x5a440","load":"0x81800000","name":"ip19","offset":"0x18","parent":null,"regions":[],"sha256":"f1ca1b8d2915485f9b47034109e3b920ebb803023f7fb65c24ab4ddbe642177b","stored_length":"0x5a440"}
+{"build":109,"checks":[{"ok":true,"rule":"halfword-sum"}],"compression":"none","entry":"0x81800000","file":"segments/ip19.bin","format":"flat","id":null,"length":"0x5a440","load":"0x81800000","name":"ip19","offset":"0x18","parent":null,"regions":[{"address":"0x81800000","grade":"inferred","kind":"code","length":"0x42100","name":"code","offset":"0x0"},{"address":"0x81842100","grade":"inferred","kind":"data","length":"0x18340","name":"data","offset":"0x42100"}],"sha256":"f1ca1b8d2915485f9b47034109e3b920ebb803023f7fb65c24ab4ddbe642177b","stored_length":"0x5a440"}
 ],
 "strings":[
 {"address":{"address":"0x818429fc","offset":"0x429fc","segment":"ip19"},"grade":"established","kind":"banner","text":"PROM Monitor %s (BE)"},

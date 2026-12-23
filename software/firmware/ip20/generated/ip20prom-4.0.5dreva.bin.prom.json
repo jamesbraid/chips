@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0x80000","load":null,"name":"image","offset":"0x0","parent":null,"regions":[],"sha256":"e6e1f1ed90d5979ef5829f823c2a4ff65ea24c3273a2b065a8b71abeba97f82f","stored_length":"0x80000"}
+{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0x80000","load":null,"name":"image","offset":"0x0","parent":null,"regions":[{"address":"0xbfc00000","grade":"inferred","kind":"vectors","length":"0x3c0","name":"vectors","offset":"0x0"},{"address":"0xbfc003c0","grade":"inferred","kind":"code","length":"0xa740","name":"code","offset":"0x3c0"},{"address":"0xbfc0ab00","grade":"inferred","kind":"data","length":"0x80","name":"data","offset":"0xab00"},{"address":"0xbfc0ab80","grade":"inferred","kind":"code","length":"0x34","name":"code2","offset":"0xab80"},{"address":"0xbfc0abb4","grade":"inferred","kind":"data","length":"0x7c","name":"data2","offset":"0xabb4"},{"address":"0xbfc0ac30","grade":"inferred","kind":"code","length":"0x753d0","name":"code3","offset":"0xac30"}],"sha256":"e6e1f1ed90d5979ef5829f823c2a4ff65ea24c3273a2b065a8b71abeba97f82f","stored_length":"0x80000"}
 ],
 "strings":[
 {"address":{"address":"0xbfc43254","offset":"0x43254","segment":"image"},"grade":"established","kind":"banner","text":"PROM Monitor %s (BE)"},

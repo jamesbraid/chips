@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"build":115,"checks":[{"ok":true,"rule":"halfword-sum"}],"compression":"none","entry":"0x81800000","file":"segments/ip19.bin","format":"flat","id":null,"length":"0x5e450","load":"0x81800000","name":"ip19","offset":"0x18","parent":null,"regions":[],"sha256":"bf849c7c8095fd6c7daa4b2c9bac6e221deaf39f59c24808eaf1dc36846f014c","stored_length":"0x5e450"}
+{"build":115,"checks":[{"ok":true,"rule":"halfword-sum"}],"compression":"none","entry":"0x81800000","file":"segments/ip19.bin","format":"flat","id":null,"length":"0x5e450","load":"0x81800000","name":"ip19","offset":"0x18","parent":null,"regions":[{"address":"0x81800000","grade":"inferred","kind":"code","length":"0x5e450","name":"code","offset":"0x0"}],"sha256":"bf849c7c8095fd6c7daa4b2c9bac6e221deaf39f59c24808eaf1dc36846f014c","stored_length":"0x5e450"}
 ],
 "strings":[
 {"address":{"address":"0x81844514","offset":"0x44514","segment":"ip19"},"grade":"established","kind":"banner","text":"PROM Monitor %s (BE)"},

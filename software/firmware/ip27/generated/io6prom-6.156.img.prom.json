@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"gzip","entry":"0xc000000011c00140","file":"segments/io6prom.bin","flags":"0x13","format":"flat","id":null,"length":"0xbcd1e","load":"0xc000000011c00000","name":"io6prom","offset":"0x1000","parent":null,"regions":[],"sha256":"bf341a71821541233cb96459f6b99f6f4ecd2cf90f7e9321d918686ee6c25047","stored_length":"0x5830a"}
+{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"gzip","entry":"0xc000000011c00140","file":"segments/io6prom.bin","flags":"0x13","format":"flat","id":null,"length":"0xbcd1e","load":"0xc000000011c00000","name":"io6prom","offset":"0x1000","parent":null,"regions":[{"address":"0xc000000011c00000","grade":"inferred","kind":"data","length":"0x140","name":"data","offset":"0x0"},{"address":"0xc000000011c00140","grade":"inferred","kind":"code","length":"0x83718","name":"code","offset":"0x140"},{"address":"0xc000000011c83858","grade":"inferred","kind":"data","length":"0x2c","name":"data2","offset":"0x83858"},{"address":"0xc000000011c83884","grade":"inferred","kind":"code","length":"0x17ac","name":"code2","offset":"0x83884"},{"address":"0xc000000011c85030","grade":"inferred","kind":"data","length":"0x37cee","name":"data3","offset":"0x85030"}],"sha256":"bf341a71821541233cb96459f6b99f6f4ecd2cf90f7e9321d918686ee6c25047","stored_length":"0x5830a"}
 ],
 "strings":[
 {"address":{"address":"0xc000000011c89e9f","offset":"0x89e9f","segment":"io6prom"},"grade":"established","kind":"banner","text":"PROM Monitor %s (%s%s)"},

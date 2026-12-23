@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"none","entry":"0xc00000001fc00000","file":"segments/ip27prom.bin","flags":"0x10","format":"flat","id":null,"length":"0xddd40","load":"0xc00000001fc00000","name":"ip27prom","offset":"0x1000","parent":null,"regions":[],"sha256":"57f7429c7464f5c3c710d6c5c6c0415c9d9a86ee30dc17e1b77c254bfa01b917","stored_length":"0xddd40"}
+{"checks":[{"ok":true,"rule":"promgen64-byte-sum"}],"compression":"none","entry":"0xc00000001fc00000","file":"segments/ip27prom.bin","flags":"0x10","format":"flat","id":null,"length":"0xddd40","load":"0xc00000001fc00000","name":"ip27prom","offset":"0x1000","parent":null,"regions":[{"address":"0xc00000001fc00000","grade":"inferred","kind":"vectors","length":"0x60","name":"vectors","offset":"0x0"},{"address":"0xc00000001fc00060","grade":"inferred","kind":"data","length":"0xa0","name":"data","offset":"0x60"},{"address":"0xc00000001fc00100","grade":"inferred","kind":"vectors","length":"0x300","name":"vectors2","offset":"0x100"},{"address":"0xc00000001fc00400","grade":"inferred","kind":"data","length":"0x400","name":"data2","offset":"0x400"},{"address":"0xc00000001fc00800","grade":"inferred","kind":"code","length":"0xdd540","name":"code","offset":"0x800"}],"sha256":"57f7429c7464f5c3c710d6c5c6c0415c9d9a86ee30dc17e1b77c254bfa01b917","stored_length":"0xddd40"}
 ],
 "strings":[
 {"address":{"address":"0xc00000001fcd0fb0","offset":"0xd0fb0","segment":"ip27prom"},"grade":"established","kind":"banner","text":"SGI Version 6.31  built 10:00:31 PM Jun 11, 1999"}

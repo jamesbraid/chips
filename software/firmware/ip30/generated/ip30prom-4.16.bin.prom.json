@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0xd68f8","load":null,"name":"image","offset":"0x0","parent":null,"regions":[],"sha256":"395e70ca7d0d8f5a3c38ea5b906c211beea4787afc541a7d27dd05f4ecbf1d33","stored_length":"0xd68f8"}
+{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0xd68f8","load":null,"name":"image","offset":"0x0","parent":null,"regions":[{"address":"0xbfc00000","grade":"inferred","kind":"vectors","length":"0x3c0","name":"vectors","offset":"0x0"},{"address":"0xbfc003c0","grade":"inferred","kind":"code","length":"0x6c1cc","name":"code","offset":"0x3c0"},{"address":"0xbfc6c58c","grade":"inferred","kind":"data","length":"0x34","name":"data","offset":"0x6c58c"},{"address":"0xbfc6c5c0","grade":"inferred","kind":"code","length":"0x6a338","name":"code2","offset":"0x6c5c0"}],"sha256":"395e70ca7d0d8f5a3c38ea5b906c211beea4787afc541a7d27dd05f4ecbf1d33","stored_length":"0xd68f8"}
 ],
 "strings":[
 {"address":{"address":"0xbfc190b8","offset":"0x190b8","segment":"image"},"grade":"established","kind":"banner","text":"SGI Version 6.5 Rev 4.9 IP30 May 22, 2003"},
