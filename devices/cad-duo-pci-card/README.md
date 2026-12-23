@@ -34,7 +34,7 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 - **Established.** The card's keyboard and mouse interrupt leaves the card on PCI pin INTB. OpenBSD's IOC3 driver takes
   an add-in IOC3's SuperIO interrupt from INTB and an on-board IOC3's from INTD. That fits the BaseIO page, which puts
-  the system-board IOC3's SuperIO sources on pin D. Source: OpenBSD `sys/arch/sgi/pci/ioc.c` at the `references/code/openbsd` pin (`7011342f6a72`), lines 406-422: the super-I/O interrupt uses pin D when the IOC3 is on board and pin B otherwise, when the Ethernet interrupt takes pin A. Established. The earlier commit `2df91d80c104` was not re-read.
+  the system-board IOC3's SuperIO sources on pin D. Source: OpenBSD `sys/arch/sgi/pci/ioc.c` at the `references/code/openbsd` pin (`7011342f6a72`), lines 406-422: the super-I/O interrupt uses pin D when the IOC3 is on board and pin B otherwise, when the Ethernet interrupt takes pin A. The earlier commit `2df91d80c104` was not re-read.
 - **Established (IRIX routine).** IRIX's `ioc3_intb_needed` returns 1 for any subdevice mask with a bit
   outside bits 0 and 2 (see the IOC3 page). Mask `0x09` has bit 3 set, so IRIX asks for the second interrupt line.
 - **Established (Bridge drivers).** Three Bridge drivers route a slot's INTA and INTC to Bridge interrupt pin `slot` and its INTB and INTD to pin `slot ^ 4`: OpenBSD `sys/arch/sgi/xbow/xbridge.c` (`xbridge_intr_map`, even interrupt pins to `device ^ 4`), Linux `arch/mips/pci/pci-xtalk-bridge.c` (`int_mapping[slot][1] = slot ^ 4` on IP27) and the Linux 2.5.0 SN Bridge driver (`arch/ia64/sn/io/pcibr.c`). Together with the INTB rule above, a Cad Duo's Ethernet is expected on pin `slot` and its keyboard and mouse on pin `slot ^ 4`.
@@ -96,3 +96,11 @@ Checklist: complete
 - The card's physical connectors, silkscreen and bill of materials. Would be settled by a photograph of the card or SGI's parts list for 030-1155.
 - Whether SGI listed the card for the Origin 300 or Origin 3000. The Origin 3000 Technical Configuration guide's supported PCI card table (007-4311-002, Table 4-7, p. 51) has no card of this kind. The Origin 300 user's guide (007-4365-002, p. 45) points to SGI's online support list, which is not in the Library. Would be settled by that list.
 - The card's PHY part and MII address. See [the PHY by board list](../ioc3/boards.md#pci-revision-and-the-phy). Would be settled by an OpenBSD or Linux boot log of a machine with the card attached.
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 1 gaps fixed, 6 hardware-only, 3 model approximations listed below. Partial: the linked IOC3, BaseIO, v12-nic and IP35 IO9 pages were checked at the anchors this page cites, not read in full.
+
+- The Cad Duo's PCI subsystem ID is unknown here; the QEMU IOC3 model gives any ID its table does not name the Cad Duo population.
+- Which Bridge input a card's INTB reaches is unknown; the model takes it to be pin `slot ^ 4`, the software convention, with the wire inferred.
+- An `sgi-ioc3` placed on an Origin 300 head E with `board-part=030-1155-002` is a model configuration; no Origin 300 Cad Duo has been observed, and the head E input map is itself an approximation.
