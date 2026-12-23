@@ -84,3 +84,7 @@ Unknown: how the DM8 wires DIF, TTL, PDN and the line and microphone inputs, and
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 0 gaps fixed, 3 hardware-only, 0 model approximations listed below. Partial: the datasheet was not re-read in this pass; the timing and arithmetic figures are as the page gives them.
