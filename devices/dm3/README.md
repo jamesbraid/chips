@@ -16,11 +16,11 @@ has not seen a binary can model the board. Every fact carries a grade; every gap
 
 | Grade | Meaning |
 |---|---|
-| **established** | stated by a published document (title, number, revision, printed page), or by the PROM or kernel text read in full |
-| **established** | read in full from a shipped IRIX binary: what that software requires or does. It does not say what the hardware does. The `registers.toml` file grades these `established`, because the repository's scale has no separate word; its `doc` strings say which kind each is |
+| **established** (document) | stated by a published document (title, number, revision, printed page), or by the PROM or kernel text read in full |
+| **established** (binary) | read in full from a shipped IRIX binary: what that software requires or does. It does not say what the hardware does. The `registers.toml` file grades these `established`, because the repository's scale has no separate word; its `doc` strings say which kind each is |
 | **inferred** | reasoned; the reasoning is given |
 | **unknown** | not settled; the route that would settle it is in [questions.md](questions.md) |
-| **established** | printed by a published `hinv` or PROM-console capture from a real machine, for that machine only. Used only for captures |
+| **established** (capture) | printed by a published `hinv` or PROM-console capture from a real machine, for that machine only. Used only for captures |
 
 Reset values: no shipped software reads a reset value of any DM3 register, and none is known. A read taken after
 firmware or driver initialisation is not a reset value.
@@ -158,7 +158,7 @@ software constrains it.
 
 | Area | State |
 |---|---|
-| Assemblies and hinv text | established or established ([placement.md](placement.md)) |
+| Assemblies and hinv text | established for the `030-1927` assemblies from captures; `030-1928-004` unknown ([placement.md](placement.md)) |
 | Widget part `0xc102` and manufacturer 682 | established: the immediates the driver registers against; the identification register's own readback and its revision are unknown ([questions.md](questions.md) A3) |
 | Placement on Tezro tower | established widget 13 on the interface board's second XIO port; established that a second XIO slot exists and the DM3 goes there |
 | Placement on Onyx 350 | established widget 12 behind the module's PIC; the riser slot is established by the guide |
@@ -190,3 +190,10 @@ software constrains it.
 
 Checklist: complete
 
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 3 gaps fixed, 9 hardware-only, 3 model approximations listed below. Partial: the placement, interrupts, dma, video-paths, firmware-load and vbob pages were checked at the anchors this page cites, not read in full; the driver disassembly claims in section 2 were not re-traced.
+
+- The model presents the DM3 as a `030-1927-003` rev B part, the one sourced Tezro capture; the board's assembly and revision on Origin 3000 hosts are unknown.
+- The model's Origin 3000 compute node reads brick type 0 from the L1 controller, which is inferred from the board-record text; no held capture shows what an Origin 3000 C-brick returns.
+- The model's video path and FPGA behaviour are the software's expectations only; the hardware behaviour of the video path and the colour converters is unknown.
