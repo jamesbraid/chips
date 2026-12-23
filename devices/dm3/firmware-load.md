@@ -206,8 +206,19 @@ The GIF ident is **not** read at attach: no access to the GIF window occurs in `
 - The library fetches the text with the get-NIC ioctl into a 1024-byte buffer, extracts the `Part` value (up to 31 characters
   to the next `;`), and takes `strtol(value + 4)` and `strtol(value + 9)` as the middle and last dash groups. Nothing else is looked up.
   A missing `Part` leaves both 0, which selects the `_fast` image and the "not 1653" branch.
-- The PROM reads the same port (the 64-bit slot at `+0x98`) and stores the name text in its board record
-  ([placement.md](placement.md) section 1.1).
+- The PROM reads the same port and stores the name text in its board record
+  ([placement.md](placement.md) section 1.1). In the IP35 6.210 PROM the accessor at `0x1fc061fc` does a 32-bit store
+  of `(pulse << 10) | (sample << 2)` to widget offset `0x98`, then 32-bit loads of the same address until bit 1 (done)
+  is set. The loop at `0x1fc06218` to `0x1fc06220` has no limit, so a port whose done bit never sets hangs the PROM at
+  "Discovering local IO". It then waits the delay (call at `0x1fc06228`) and returns bit 0. There is no doubleword access.
+  Established from the image. The reset step passes pulse `0x208`, sample `0x41` and delay `0x1f4` (`0x1fc2ab74` to
+  `0x1fc2ab80`), which are 520, 65 and 500, the one-wire reset and presence timings in microseconds (units **inferred**).
+  The routine at `0x1fc2aa04` then clocks in 64 bits and checks them against a CRC-8 table, returning 3 on a mismatch
+  (`0x1fc2aa64` to `0x1fc2aaf8`): that is the part's 64-bit ROM. So the part answers as the [DS2502](../ds2502/README.md)
+  does (**inferred**: same command flow, part not identified). The field layout is the kernel's (`xg_nic` above).
+- The kernel uses offset `0x9c` and the PROM uses `0x98`. To a big-endian host these are the high and low words of the
+  doubleword at `0x98`. Whether the board decodes both as the one register is **unknown**. Both programs ship for
+  this board, which suggests it ignores address bit 2 here (**inferred**). A capture of a read at each offset settles it.
 - The diagnostic searches for `Part:030-1653-` and `Revision:`, stores both in globals nothing reads, and its scripts
   expect the order `Part`, `Name`, `Serial`, `Revision`, `Group`.
 - **What the DM3 must return:** text containing `Name:XT-DIGVID`; a `Part:` value of the form `030-NNNN-00N` with decimal groups
