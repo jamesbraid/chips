@@ -100,3 +100,11 @@ Established (public Linux Revolution 7.1 table and the IRIX driver, see [the ICE
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 0 gaps fixed, 5 hardware-only, 3 model approximations listed below. Partial: the IRIX and Linux register sequences were taken from the page, not re-decoded; the claim that the two drivers agree at all 15 rates was not checked.
+
+- A write to register 05H to 1FH is logged as a guest error and dropped; the datasheet says only not to write them.
+- A frame other than 16 clocks, a frame with the read bit clear, or a chip address other than 01 is refused and counted; the datasheet says only that read and that chip address are not supported.
+- The converter's analog behaviour (attenuation, soft mute, the mute line on GPIO 22, the rate fields) is not modelled; samples pass to the host unchanged.
