@@ -13,7 +13,7 @@ do not settle it, with the route that would. No fact here was measured on a boar
 ## Sources
 
 - **Analog Devices/Maxim DS1744 nonvolatile timekeeping SRAM datasheet**, document 19-5502, revision
-  6/13, 16 pages. A later verification pass re-read it in full. Page numbers are the datasheet's own
+  6/13, 16 pages. Page numbers are the datasheet's own
   "n of 16" numbers: the package and pin list are on pages 1 to 3, the clock reads on page 4 and the register
   map (Table 2) on page 6.
 
@@ -122,7 +122,7 @@ tops ("Sibling parts"). Which package is on an IO9 is unknown.
 is software's: IRIX 6.5.30 and OpenBSD use 1968 on the IP35 byte bus, the PROM monitor 1970 ([year base](../ioc4/bytebus-clock.md#year-base)).
 **Inferred** (arithmetic): the part adds a leap day whenever the two-digit year divides by 4 and software leaves the century byte alone, so only a base divisible by 4 keeps the part's leap years on the real ones.
 1968 is, and 1970 is not, so 1968 is the base that suits the part, and a clock set by IRIX reads two years late in the PROM monitor.
-A model of the IO9 should count from 1968 for an OS and expect the PROM to read it as 1970; neither number is a property of the chip.
+Neither number is a property of the chip.
 
 ## Errata and driver workarounds
 
@@ -160,3 +160,12 @@ known to be connected.
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 2 gaps fixed, 6 hardware-only, 4 model approximations listed below. Partial: the Analog Devices datasheet, the IO9 page, the IOC4 byte-bus page and the IRIX and OpenBSD cites were not re-checked against their sources in this read; the page's own cross-references were.
+
+- Package: the model presents the 32 KiB part as a DS1744 in a 28-pin package, since the IO9 package is unknown.
+- Decode: the model connects all fifteen address inputs to the byte bus with no aliases inside the 32 KiB span.
+- Fresh part: the model starts with OSC set and the clock registers at zero.
+- Year base: the model counts from 1968 for IRIX and OpenBSD and reads the PROM view as 1970.
