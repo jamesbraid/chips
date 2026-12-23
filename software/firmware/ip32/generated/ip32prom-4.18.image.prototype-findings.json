@@ -1,0 +1,6 @@
+[
+{"address":"0x81000578","derived":"int EnterInteractiveMode(void)","name":"EnterInteractiveMode","segment":"firmware","source":"void EnterInteractiveMode(void)"},
+{"address":"0x81003f5c","derived":"int __assert(const char * a0, const char * a1, int a2)","name":"__assert","segment":"firmware","source":"void __assert(const char * a0, const char * a1, int a2)"},
+{"address":"0x8103a6e0","derived":"int getack_andexit(void)","name":"getack_andexit","segment":"firmware","source":"void getack_andexit(void)"},
+{"address":"0x8103a76c","derived":"int panic(char * a0, ...)","name":"panic","segment":"firmware","source":"void panic(char * a0, ...)"}
+]
