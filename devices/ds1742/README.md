@@ -1,15 +1,14 @@
 # DS1742W nonvolatile timekeeping RAM (Fuel IP34 board)
 
 Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family the Linux driver calls MK48T35), "the Dallas Timekeeping RAM" on the board marking.
-Owner notes also call it "the Fuel L1 NVRAM" or "the L1 clock chip"; that role is inferred, and the sources disagree about it ("Fuel use (inferred)").
+Some sources also call it "the Fuel L1 NVRAM" or "the L1 clock chip"; that role is inferred, and the sources disagree about it ("Fuel use (inferred)").
 
 The DS1742W is a 3.3 V, 2,048-byte battery-backed SRAM with a clock, identified on a revision B Fuel
 board by its package marking. Which Fuel function it serves, the L1's storage or the system clock, is not settled. The register facts the sources state are in `devices/ds1742/registers.toml`, and
 the generated reference is `devices/ds1742/registers.md`. This page holds what that unit does not carry.
 
 Each fact carries one label. **Established** means the manufacturer specification states it, as the
-source records it; the data sheet relied on is Maxim (now Analog Devices) DS1742/DS1742W, 19-6715 revision 6/13, held in the Library at root `origami-docs`, path `library/cache/io-chip/analog-devices-ds1742-datasheet.pdf`; what a driver or shipped software does is **established**. **Inferred** means a public driver, a board marking or a reasoned reading of one
-supports it. **Unknown** means the sources do not settle it, with the route that would. No fact here
+source records it; the data sheet relied on is Maxim (now Analog Devices) DS1742/DS1742W, 19-6715 revision 6/13, held in the Library at root `origami-docs`, path `library/cache/io-chip/analog-devices-ds1742-datasheet.pdf`; what a shipped binary or a cited driver line does is **established**. **Inferred** means a reasoned reading beyond the cited lines, or a board marking. **Unknown** means the sources do not settle it, with the route that would. No fact here
 was measured on a board.
 
 ## Sources
@@ -184,3 +183,12 @@ Fuel: the DS1742W-120 package is marked on the IP34 board; public evidence calls
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 2 gaps fixed, 8 hardware-only, 4 model approximations listed below. Partial: the Maxim datasheet, the Hartley article, the IRIXNet thread, the OpenBSD and IRIX 6.5.30 line cites and the board photographs were not re-checked against their sources in this read; the page's own cross-references were.
+
+- Role: the model maps the part as the system clock at IOC3 byte-bus select 0, as OpenBSD reads it, not as the L1's storage.
+- Decode: the model answers the 2 KiB window and mirrors it every 0x800 bytes.
+- Fresh part: the model starts with OSC set and BF set, where the page leaves the first contents unknown.
+- Day of week: the model does not advance the day register with the date.
