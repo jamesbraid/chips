@@ -116,3 +116,6 @@ Every 16-bit value the X module puts in a command payload is sent as its high by
 
 Checklist: complete
 
+## Cold read
+
+Last read at 333d1a3a9f61 on 2026-12-23: 0 gaps fixed, 5 hardware-only, 0 model approximations listed below. Partial: the placement, guest-software, registers and questions pages it links were not read in full; the odsy DM5 page and the kernel and X-module readings were not re-traced.
