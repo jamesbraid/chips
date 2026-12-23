@@ -2051,7 +2051,7 @@
 {"address":{"address":"0x81005950","segment":"firmware"},"confidence":70,"grade":"inferred","kind":"function","method":"facts","name":"dcache_tag_match","name_kind":"own","size":"0xe4"},
 {"address":{"address":"0x81005a40","segment":"firmware"},"confidence":70,"grade":"inferred","kind":"function","method":"facts","name":"cache_flush_all","name_kind":"own","size":"0xd4"},
 {"address":{"address":"0x81005b14","segment":"firmware"},"confidence":70,"grade":"inferred","kind":"function","method":"facts","name":"cache_decode_config","name_kind":"own","prototype":"void cache_decode_config(int a0)","size":"0x84"},
-{"address":{"address":"0x81005b98","segment":"firmware"},"confidence":70,"grade":"inferred","kind":"function","method":"facts","name":"scache_init","name_kind":"own","prototype":"void scache_init(int a0)","size":"0xf4"},
+{"address":{"address":"0x81005b98","segment":"firmware"},"confidence":70,"grade":"inferred","kind":"function","method":"facts","name":"secondary_cache_init","name_kind":"own","prototype":"void secondary_cache_init(int a0)","size":"0xf4"},
 {"address":{"address":"0x81005c8c","segment":"firmware"},"confidence":70,"grade":"inferred","kind":"function","method":"facts","name":"copy_cache_ops","name_kind":"own","prototype":"void copy_cache_ops(int a0)","size":"0x34"},
 {"address":{"address":"0x81005cc0","segment":"firmware"},"confidence":70,"grade":"inferred","kind":"function","method":"facts","name":"cache_init_with_sc","name_kind":"own","size":"0x88"},
 {"address":{"address":"0x81005d48","segment":"firmware"},"confidence":70,"grade":"inferred","kind":"function","method":"facts","name":"cache_tag_match_sc","name_kind":"own","size":"0xd8"},

@@ -1380,7 +1380,7 @@ why = "splits c0_config bits into I and D cache sizes and line sizes"
 [[routine]]
 segment = "firmware"
 address = "0x81005b98"
-name = "scache_init"
+name = "secondary_cache_init"
 confidence = 70
 why = "sizes and index-invalidates the secondary cache; returns early if config bit 17 is set"
 
