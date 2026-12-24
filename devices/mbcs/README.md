@@ -31,8 +31,8 @@ can both write an algorithm-defined register, whose write capability "overlaps t
 probably in or beside the debug region, but their offset is **unknown**; the driver never touches them.
 
 Local RAM: the guide gives five physical SRAMs (8 MiB each on the blade) behind three logical or five physical ports and says the offset field of an algorithm's RAM address moved to bits 23:14
-in release 2.1 (pages 37 and 38). The driver's DMA local address has a 21-bit offset and a 2-bit RAM select, and the driver chooses the select from the byte offset (below 2 MiB, 4 MiB, 6 MiB, else 3). Its character device
-is limited to 1 MiB, so the select is always 0 through the driver. The guide's sample bench uses select 0, 1 and 2 for SRAM 0, 1 and 2 (see its section below); whether that mapping is fixed for every bitstream, and what select 3 is, is **unknown**.
+in release 2.1 (pages 37 and 38). The driver's DMA local address has a 21-bit offset and a 2-bit RAM select, and the driver chooses the select from the byte offset (below 2 MiB, 4 MiB, 6 MiB, else 3). The character device's 1 MiB size is only its end of file for seeking (`SEEK_END` counts from it, and `SEEK_DATA` and `SEEK_HOLE` stop at it): `mbcs_sram_llseek` allows seeks up to the
+largest file offset and read and write check no bound (`mbcs.c`, read in the `linux-mips` tree at c9bace5bce3e; `generic_file_llseek_size` in `fs/read_write.c`), so user space reaches all four selects (established). The guide's sample bench uses select 0, 1 and 2 for SRAM 0, 1 and 2 (see its section below); whether that mapping is fixed for every bitstream, and what select 3 is, is **unknown**.
 
 ## How software drives it (established, driver)
 
@@ -50,8 +50,8 @@ The driver's register-write macro stores, then loads the same address into an un
    handler, which reads `status` and tests `rd_dma_done` (bit 42), `wr_dma_done` (45) and `alg_done` (48). For each it reads `control`, sets the matching clear bit (`rd_dma_clr` 39, `wr_dma_clr` 40, `alg_done_clr` 51) and writes it back.
    The driver's attach clears with `alg_clr` (41), the handler with `alg_done_clr` (51): both are bits of `control`. The guide's sample test bench sets bits 39, 40 and 41 together in a step it calls the DMA clear, and never sets 51. So the bench uses `alg_clr` (41) as an end-of-run clear beside the two DMA clears, and the driver uses it at attach. What either bit does beyond that is **unknown** (no held text describes bit 41 or bit 51).
 
-Driver quirks an emulator will meet: the host-to-RAM path clears the write-DMA completion flag instead of the read flag, so after the first read-DMA completion its wait returns at once (a driver bug, observable as a model that completes late);
-the probe ignores the result of the interrupt allocation; the user mapping is one page of the start region, so `status` and `control` are reachable from user space.
+Driver quirks an emulator will meet (established, `mbcs.c`, `linux-mips` tree at c9bace5bce3e): the host-to-RAM path (`do_mbcs_sram_dmaread`) zeroes the write-DMA completion flag but waits on the read flag, which only the interrupt handler ever sets, so after the first read-DMA completion the wait returns at once, while a slower DMA is still running;
+`mbcs_probe` ignores the result of the interrupt allocation; the user mapping is one page of the start region, so `status` and `control` are reachable from user space.
 
 ## Resets, run control, clocks and completion ordering (published design guide)
 
@@ -108,4 +108,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 2 hardware-only, 0 model approximations listed below. Partial: whether the driver's write-DMA flag clear quirk and its ignored interrupt-allocation result hold (mbcs.c was not opened; a Library text search for its symbols returned no hits).
+Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 2 hardware-only, 0 model approximations listed below.

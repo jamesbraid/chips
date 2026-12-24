@@ -501,7 +501,7 @@ DEBUG_START = { value = 0x100000, grade = "established", doc = "Start of the deb
 RAM0_START = { value = 0x200000, grade = "established", doc = "Start of local RAM 0 in the window." }
 RAM1_START = { value = 0x400000, grade = "established", doc = "Start of local RAM 1 in the window." }
 RAM2_START = { value = 0x600000, grade = "established", doc = "Start of local RAM 2 in the window." }
-SRAM_SIZE = { value = 0x100000, grade = "established", doc = "Size the driver gives the character device for seeking (1 MiB). It is the driver's limit, not a stated RAM size." }
+SRAM_SIZE = { value = 0x100000, grade = "established", doc = "Size the driver gives the character device (1 MiB), used only as the end of file for SEEK_END, SEEK_DATA and SEEK_HOLE; it bounds no SEEK_SET, SEEK_CUR, read or write, and is not a stated RAM size." }
 CACHELINE_SIZE = { value = 128, grade = "established", doc = "Unit of the DMA length fields: the driver rounds a byte count up to 128-byte units." }
 REQ_TOUT_MASK = { value = 0xffffff, grade = "established", doc = "Value the driver writes to the time-out field (all 24 bits)." }
 ERR_INT_EN_DRIVER = { value = 0x3ffffff7e00ff, grade = "established", doc = "Value the driver writes to err_int_en. Its comment says only bit 23 (the PIO request address invalid error) is turned off; the constant also leaves bit 16 clear. Bits 8 to 15 are not defined conditions." }
