@@ -21,7 +21,7 @@ when the chip type is 3 or the part number is `0xe000` or `0xe010`: the `tiocp` 
   relocation against either: the routines were compiled out of this build or belong to a kernel for another platform. A
   search of every IP27 and IP35 object, member and firmware image for the strings `tio_`, `Tio_`, `TIO_` and `tiocp`
   finds `tiocp.h` as a header name in the debug line tables of `kernel.o`, `pcibr.o`, `pciio_ppb.o` and `xbridge.o` in
-  both builds, and of `pic.o` and the USB driver in the IP35 build (the IP27 set has `usrpci.o` in the same position). A header the compiled code includes; its contents are not in the binaries.
+  both builds, and of `pic.o` and the USB driver in the IP35 build (the IP27 set has `usrpci.o` in the same position). The header is named as an included file; its contents are not in the binaries.
 - **The software enumeration names it.** The debug type information of `space.o` (a member of `os.a` in both the IP27 and
   IP35 boot sets) defines an enumeration `pciio_asic_type_e` with the values UNKNOWN 0, MACE 1, BRIDGE 2, XBRIDGE 3, PIC 4
   and TIOCP 5. This is the PCI I/O layer's own numbering, not the halfword at record +114 that the accessors test (0 to 3),
@@ -30,7 +30,7 @@ when the chip type is 3 or the part number is `0xe000` or `0xe010`: the `tiocp` 
 - **TIOCP in the shared accessors.** The `pcireg_*` routines of `pcibr.o` branch on the halfword at record +114 (3 selects the
   fourth chip) and, for a raw pointer, on part `0xe000` or `0xe010` with manufacturer id 36. Every such branch uses the
   same 64-bit layout as PIC. The census differs from the PIC rows in one register: `+0x48`
-  (`pcireg_llp_cfg_get` and `pcireg_llp_cfg_set`) is reached only on the PIC path. In `pcireg_llp_cfg_get`
+  (`pcireg_llp_cfg_get`) is reached only on the PIC path; `pcireg_llp_cfg_set` was not read. In `pcireg_llp_cfg_get`
   (`pcibr.o` `0x10bb4`, read in full) a record with chip type 3 branches to a `panic` call (at `0x10d18`), and so does a
   raw pointer whose part number is `0xe000` or `0xe010` with manufacturer 36. The IP35 object's message for that panic reads
   "pcireg_llp_cfg_get(): undefined register" (string in `.rodata`, reached through the object's small-data pointer; the other
@@ -72,7 +72,7 @@ The PIC has the write request RAM too, at the same offsets, and no read response
 **What the provider adds** (S = SGI Linux v5.3; the PIC differences are in the PIC section):
 
 - **Window layout differs from the PIC.** Seven type-0 configuration windows from `+0x21000` (the first window below is the unused host device),
-  device I/O windows of 1 MiB from `+0x200000` and the same again with flush from `+0xa00000`; device n uses window 2n for n below 2 and n + 2 otherwise.
+  device I/O windows from `+0x200000` and the same again with flush from `+0xa00000`. The Linux header gives six 1 MiB spaces, with device n on window 2n for n below 2 and n + 2 otherwise. The SHub 2 PROM's record gives 2 MiB ranges for windows 0 and 1 (`0x200000..0x5fffff`), 1 MiB for windows 2 and 3, and puts device 3 on the shared memory window ([attach page](prom-attach.md), [the bus record](prom-attach.md#the-bus-record-established)). Which size the bridge decodes, and which window device 3 answers on, are **unknown**.
   The PIC has eight configuration windows from `+0x20000` and no device I/O windows.
 - **DMA addresses.** A 64-bit direct address carries a command type in bits 61:60 (1 memory, 3 message-signalled interrupt) where the PIC carries a
   target widget in bits 63:60. The DMA view of memory is `PHYS_TO_TIODMA`, not the PIC's.
@@ -94,17 +94,17 @@ the rest of every register is **unknown**. The PIC page's layouts are a sibling'
   any other value after every translation-entry update, as its way of waiting for the stores to complete. The per-device write request flush
   register (`+0x240` and up) is documented as reading zero; its value is discarded, the read itself is the effect.
 - **Errors (established for the software side; unknown for the bridge).** Linux requests the shared bridge-error vector `0x33`; its handler makes one firmware call (`SN_SAL_IOIF_ERROR_INTERRUPT`) with the persistent segment and bus numbers and panics on a negative result. The SHub 2 firmware's own handler reads `cp_int_status` (`+0x100`) and reports bits 8 to 63 by name, for example PCI-to-Crosstalk read request timeout, PCI retry count exhausted, device-select timeout and parity errors ([PROM error path](prom-attach.md#the-error-path-in-1054-established)). So a model learns of a PCI-X or crossbar error through `cp_int_status` and the error interrupt. What the bridge does to the failing transaction (the data a failed read returns, whether a write is dropped, which of the capture registers `cp_err_lower`, `cp_err_cmdword`, `cp_pci_err_lower` and `cp_aux_err` it fills) is **unknown**: neither the header nor the firmware strings say, and a TIOCP register specification or the 5.04 firmware's error decoder, which formats those registers, would settle it.
-- **Names borrowed from the PIC page.** The `ATE.pio` and `bar` names come from the PIC page, not from a TIOCP source.
+- **Names.** The ATE `pio` name is the v5.3 header's (its comment marks `PCI32_ATE_PIO` TIOCP ASIC ONLY); the PIC page calls the same bit coherent. The code does not expand `bar`.
 - **Reset values: unknown for every register.** No source read states one. The provider writes the interrupt address, enable and force
   registers and the control page-size bit at attach, which shows nothing about reset state.
 - **Field names exist in a shipped binary, positions not read.** The SAL runtime in the 4.43 and 5.04 PROM images carries a TIOCP attach routine
-  and a register and field name pool with a `TIO_CP_` prefix (about 180 names; established as strings, 5.04 image checked). It names fields
+  and a register and field name pool with a `TIO_CP_` prefix (about 180 names; established as strings, 4.43 and 5.04 images checked). It names fields
   the Linux header does not: in the control register `NS`, `RO`, `BUS_NUM`, `DEV_NUM`, `FUN_NUM`, three parity enables, `RST_PIN_N`, `MEM_SWAP`,
   `PAGE_SIZE`, `CRED_LIMIT` and `SYS_END`; in each device register `EN_ERROR_LOCK`, `EN_PAGE_CHK`, `FORCE_PCI_PAR`, `EN_VIRTUAL`, `DIR_WRT_GEN`,
   `DEV_SIZE`, `REAL_TIME`, `SWAP_DIRECT`, `PREFETCH`, `PRECISE`, `BARRIER`, `CTALK_ARB`, `DEV_SWAP`, `DEV_IO_MEM` and `DEV_OFF`; and a
   status register with `TX_REQ_CREDIT_CNT`, `TX_RSP_CREDIT_CNT`, `PCI_X_SPEED`, `PCI_X_ACTIVE`, `RX_REQ_CREDIT_CNT`. The names confirm the
-  Linux bits (page size, swap direction, prefetch, precise, barrier). A count of names starting `TIO_CP_` gives 178 in each of the 4.43 and 5.04 images, against the 189 `TIO_CP` names counted below for 5.04 (the counting rule behind each figure is not recorded). The grouping of field names under registers follows pool order. Where each field sits is **unknown**. The pool is plain NUL-separated text at image offset `0x21a576` (address `0xffc1a576`) in the 5.04
-  image, 189 `TIO_CP` names, with each register name followed by its field names in order and no width, shift or other byte between them; no static pointer to the
+  Linux bits (page size, swap direction, prefetch, precise, barrier). The 4.43 image and the 5.04 image (the SHub 1 `shub1snprom.bin` of snprom 10.54, sha256 `51ccf9ad...`) each hold 178 distinct names starting `TIO_CP_` and 189 starting `TIO_CP`; the other 11 belong to other register families (`TIO_CPU_ACCESS`, `TIO_CPU_PERM`, `TIO_CP0`, `TIO_CP1`). The grouping of field names under registers follows pool order. Where each field sits is **unknown**. The pool is plain NUL-separated text at image offset `0x21a576` (address `0xffc1a576`) in the 5.04
+  image, where the first `TIO_CP` string is `TIO_CPU_PERM0` (the first `TIO_CP_` name is at `0x21f628`), with each register name followed by its field names in order and no width, shift or other byte between them; no static pointer to the
   name pool was found in the image, so the decoder tables are built by code that was not read. Route: read the error decoder that formats
   `TIO_CP_CONTROL` and `TIO_CP_DEVICE_0` (Ghidra export of the 5.04 image; a function-finding pass is needed because the analysis did not
   create the TIOCP attach routine).
@@ -124,7 +124,7 @@ Read in full from `sn_dma_flush` in `pcibr_dma.c` (v5.3; the same test is in v2.
 
 ## Which product carries a TIOCP
 
-- **Part numbers (established as established).** The 5.04 PROM's bridge classifier (Ghidra, `0xffab3f40`, read in full) reads the
+- **Part numbers (established).** The 5.04 PROM's bridge classifier (Ghidra, `0xffab3f40`, read in full) reads the
   32-bit identification word, requires manufacturer 36 in bits 11:1, and returns bridge type 2 for parts `0xd102` and `0xd112` and **type 3 for parts
   `0xe000` and `0xe010`**. Linux numbers the PIC 2 and the TIOCP 3 and says its values "must agree with what prom thinks they are". With the IRIX
   accessors that makes `0xe000` and `0xe010` the TIOCP in every shipped reader. That the silicon part field holds those numbers is still no measurement.
@@ -144,8 +144,10 @@ The SGI driver guides' rules (PIO writes are posted, a PIO read does not flush p
 - Which Altix model carries a TIOCP. The Altix PROM handles one (its widget-to-bus routine is read; boards stay unknown); IRIX does not. SGI's Linux 5.3 platform tree names no product for the
   TIOCP (every `tiocp` hit under `arch/ia64/sn` is code; searched 2026-12-17). A published hardware
   overview of the Altix-class generation would name the models ([question](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product)).
-- The `+0x14000` manual-parity translation RAM and the `+0x18000` and `+0x1c000` write-request and read-response RAMs
-  exist only in the public header. No IRIX accessor reaches them. They are now named registers of the extra unit.
+- The `+0x14000` manual-parity translation RAM and the `+0x1c000` read-response RAM exist only in the public header.
+  No IRIX accessor reaches them, and the attach page records no PROM access to them. The `+0x18000` write-request
+  banks are not an IRIX accessor either, but the SHub 2 PROM zeroes them at attach ([attach page](prom-attach.md), step 5).
+  All are named registers of the extra unit.
 
 ## Behaviour checklist
 
@@ -167,3 +169,20 @@ The SGI driver guides' rules (PIO writes are posted, a PIO read does not flush p
 | board wiring | Unknown: which slot, bus and interrupt pin of each board that carries a TIOCP goes to which bridge pin is not in any held source (user guides 007-4823-003, 007-4660-002, 007-4579-001 and 007-4857-003 contain no mention of a TIO or TIOCP, pdftotext search 2026-12-13); would be settled by a board schematic or a hinv and klconfig capture of an Altix 4700 IO blade |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 7 hardware-only, 12 model approximations listed below. Partial: (1) no TIOCP model exists at sgi-origami `d21ddde88792` (`docs/system/ia64/tio.rst`), so the bullets below are choices a model would have to make, not the behaviour of one; (2) the generated registers.md title ("as the Origin 3000 family Bridge driver reaches it") and the `pci_err_upper` note in registers-extra.md ("census register `pci_bus_addr`", where the census name is `pci_bus_addr_addr`) disagree with this page; both files come from TOML sources and were not regenerated.
+
+- Empty config slot reads all ones with no fault; the fault-catch path (`0xff4f6910`) is unread.
+- Every register's reset value is zero; no source states one.
+- The TIO revision (0, or 2 and up) is a free choice; it decides `cp_control` bit 30 (revision 2 ends with it clear) and the function scan width. Revision-1 hardware behaviour is unknown.
+- The identity word answers part `0xe000` (`0xe010` is also accepted); the silicon part field is unmeasured.
+- PCI mode (`+0x8` bit 33 clear), not PCI-X.
+- `cp_force_pin` is a one-shot re-send, not a held line; its real effect is unknown.
+- A write of 1 to a `+0x110` status bit clears it (inferred from the error handler; no source states it).
+- What a failing transaction returns or drops, and which capture registers it fills, are unknown.
+- An interrupt writes the vector (bits 63:56 of `cp_int_addr[n]`) to the address in bits 53:0; any other message data is unknown.
+- Device-direct windows are 1 MiB spaces (Linux header) or 2 MiB ranges for windows 0 and 1 (PROM record); the choice is open.
+- `+0x48` and `+0x80000` are absent: reads return zero and writes are ignored.
+- `+0x14000`, the write-request banks at `+0x18000`, `+0x18800` and `+0x19000` and the read-response RAM at `+0x1c000` are plain 8-byte storage.
