@@ -192,6 +192,27 @@ What the hardware does to the XG block on a widget reset is **unknown**; on SN12
 The GIF ident is **not** read at attach: no access to the GIF window occurs in `xtdigvid_attach`, `xtdigvid_init_board` or
 `xtdigvid_init_xg`. What `gif_ident` returns before the GIF is configured is **unknown**.
 
+## The PROM's early store to offset `0x800024`
+
+The IP35 PROM writes this offset on the DM3 before any FPGA is loaded, and it is not meant for the GIF. It is the
+PROM's widget-control setup, which treats every widget on a PIC crossbar as if it might have a second register half
+8 MiB up, as a PIC does for its second bus.
+
+In PROM 6.210 (`ip35prom-6.210.img`, image addresses) the port walker `0x1fc4c5e4` calls `0x1fc4bdb4` for each usable
+link that is not the host's, before it reads the link's part number. That calls `0x1fc4d20c` with flags
+`0x0f003200`. The routine stores `(flags & ~0xf) | link` to the widget's `+0x24` and, when the crossbar's own part is
+`0xd100`, stores the same word to `+0x800024` (the delay slot at `0x1fc4d2f0`). For the DM3 on link 13 the word is
+`0x0f00320d`. The routine reads back only `+0x24`. Established from the image.
+
+A Tezro boot on the QEMU model (`sgi-origami` 53be8d70afb7) shows the same pattern: a store to `+0x800024` of widget 12
+(the V12, which has nothing there) and then one to widget 13 (the DM3). Matching these to the walker is **inferred**;
+the trace records neither the program counter nor the value, and the PROM version of that run was not checked.
+
+So the board need not answer this store, and dropping it while the GIF is unconfigured loses nothing the PROM uses
+(**inferred**). If the GIF is still configured when the PROM runs again, the same offset is `pipe_start_addr2` of
+pipe 0 and takes the word; that software rewrites the register before using it is **inferred**, not checked. What a
+real DM3 does with the store is **unknown**.
+
 ## 7. The identity text
 
 - The kernel builds the board's `_nic` text from the one-wire part's two 32-byte pages as
