@@ -43,7 +43,7 @@ Origin 350, Tezro, Fuel, Onyx 350, SN1 node.
 | Interface 1 head and widget interrupts | each interface has its own pending banks. A pending bit set by hardware stays until software clears it with a modify write of the bit number (bit 8 clear) to that interface's `PI+0x90`; the PROM's bridge test clears interface 1's through the `+0x200000` alias ([bridge interrupt stores](../../software/firmware/ip35/prom-bridge-interrupt-stores.md)) | established for the clearing store, inferred that the bit stays latched |
 | What clears a VPro graphics interrupt at the Bedrock | the same modify write clears bank 0 bit 1 (processor A) or 2 (B), which hardware sets; which register the VPro driver writes at the board side to drop its request is not read here | established (generic), unknown (board side) |
 | What the Bedrock keeps after a failed widget read, and the timed-out CRB register at `0x480` | for a refused write: bit 4 or 5 (timeout) or 6 or 7 (error reply) of the error pending register at `0x400` (not of pending bank 0) for the issuing side, plus error status 0 and 1 (`0x430`/`0x440` for A, `0x450`/`0x460` for B) if their valid bit is clear; for a read that times out: type 3 in status 0 and the in-memory spool, with no pending bit of its own (inferred); see [Bedrock errors](../bedrock/README.md). `0x480` and `0x488` are `PI_CRB_TIMEOUT_A` and `_B`: bits 3:0 the read request buffer timeout and bits 11:4 the write request buffer timeout, reset 0 (PROM register table), and the header says writing ones forces a timeout. No shipped kernel or PROM routine reads them (none appears in the access census), so whether a refused widget read sets any bit there is unknown, settled by reading `0x480` after a read that no widget answers on hardware | pending bits and status registers established (print code); read timeout latch inferred; `0x480` effect unknown |
-| Per-page migration interrupt | bank 0 bit 3 (`ip_page_migration`) is the migration pending bit; counters live in the memory controller: [Bedrock MD](../bedrock_md/README.md#page-migration) | established (shipped IRIX 6.5.30 header) |
+| Per-page migration interrupt | bank 0 bit 3 (`page_migration`) is the migration pending bit; counters live in the memory controller: [Bedrock MD](../bedrock_md/README.md#page-migration) | established (shipped IRIX 6.5.30 header) |
 
 ## Access and reset
 
@@ -54,6 +54,8 @@ Origin 350, Tezro, Fuel, Onyx 350, SN1 node.
 - Access is stated for some registers, such as "read/write" in the protection and enable comments, and is not stated for
   many others. Where the header is silent, the register is recorded as read and write and its description says so.
   Registers the header describes as read only are recorded read only.
+- Reset values: the only ones on record are the PROM 6.210 register table's, for the registers that have a reset in the
+  [register reference](registers.md#registers). They are software expectations, not hardware reads. Every other reset is unknown.
 
 ## Processor identity and presence
 
@@ -87,8 +89,8 @@ Origin 350, Tezro, Fuel, Onyx 350, SN1 node.
   an absent region gets an error reply, and no error register changes. Partial accesses are not checked, and cached-alias
   accesses are not affected. These sentences are the header's comment. IRIX writes the region set to both interfaces without forcing bit 0, and reads the
   register only in its cached bus-error handler, to say that a faulting address lay in an absent region ([platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md)).
-- The cached-alias size is a four-bit code. The header says every cached-alias space in a system must use the same size,
-  and it does not say what each code means.
+- The cached-alias size is a four-bit code. The header says every cached-alias space in a system must use the same size.
+  `hubpi_next.h` beside it names the codes: 0 for no alias, 1 to 15 for 4 KB doubling to 64 MB (established from the header).
   IRIX's range check decodes code `c` (nonzero) as `0x1000 << (c - 1)` bytes and stores 2 (8 KiB) on both interfaces of every node;
   the PROM stores 1. The uncached alias, which gives each slice its own low memory, is described in
   [platforms/ip35/slice-low-memory.md](../../platforms/ip35/slice-low-memory.md).
@@ -337,8 +339,9 @@ Offsets in this list are offsets inside those modules. Board-register items (Ody
   is set (`0x114`). If the count exceeds the total (`0x16c`) it logs "Credits stuck above maximum". Failure is "gfx credits
   below bias": raise priority, detach, tear down, reset flow, reattach. The KONA equivalent has the same shape with 1000
   polls.
-- Init writes 20000 to both interrupt compares (`0x128` and `0x150`, through the node-named window) on PI0 and PI1 of every
-  node and zeroes credit mode (`0xe8`, `0x108`).
+- Init writes 20000 to both interrupt compares (registers `0x320` and `0x348`; module offsets `0x128` and `0x150`) on PI0
+  and PI1 of every node and zeroes credit mode (register `0x20068`; module offsets `0xe8` and `0x108`), through the
+  node-named window.
 - Interrupt plumbing: the connect routine attaches pending0 bit 1 + slot (kernel `0xc000000000060d88`) to the delayed
   high-water prehandler. Detach clears bit 1 + slot through the local pending-modify register and reads pending0
   (`0x758`). The map entry is written at attach (`0x648`: slot, interface = slice bit 1, node, widget) and zeroed at detach
@@ -438,3 +441,26 @@ flow-control interrupt. None of these is held or requested.
 | board wiring | [Byte order, revisions and wiring](#byte-order-revisions-and-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 1831d0057cd3 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 18 model approximations listed below.
+
+- CPU present is set from the fitted population at power-on, not by a first transaction. Partial: whether silicon sets it on a first transaction and clears it at reset.
+- CPU enable powers on set for fitted slots and clear for empty ones. Partial: whether strapping, reset or the module controller drives the power-on value.
+- Cached-alias size starts at 0 and is kept across resets; the request-buffer timeout at `0x30` is set to 0 by every reset. The page calls both unknown. Partial: their power-on values and what a reset does to the timeout.
+- Error pending, error stack address and error stack size reset to 0 and are kept across resets. Partial: their power-on values.
+- The error stack address does not advance, nothing is spooled, and error status records are never saved. Partial: which faults fill them and the increment rule.
+- NACK counts never move, because the model never negatively acknowledges. Partial: the NACK trigger and the count-clear rule.
+- Performance counters store writes but never count, the control word selects nothing, and bank 1 bit 58 is never raised. Partial: the event list, mode encodings and counter width.
+- The protection override uses the local block key and sets region 0. Partial: the pattern the header leaves out and which region it sets.
+- The graphics credit counter counts one per store and wraps modulo 4096; a store that leaves it below the bias sets the pending bit and holds the next counted store until the interrupt is taken or credits return (at most 1 s); the interrupt counter runs at 1.25 MHz. Partial: the trigger edge, wrap, signedness, which bit and how long the hold lasts, and the interrupt counter clock.
+- NMI pulses only on a store with bit 0 set; other values are logged and dropped. Partial: whether a store latches, whether zero retracts, and whether a disabled processor takes it.
+- The real-time compare line drives Cause IP4 (level 4, as IRIX uses it), not the level 5 some header comments give. Partial: which level the compare is wired to.
+- Node-wide sources, including the UART bit 4, reach both interfaces. Partial: whether silicon raises one interface or both.
+- Bank 1 bit 63 (system shutdown) is never set. Partial: its source.
+- Offsets 0x80 and 0x88 read zero and drop writes, and so do debug select, force-bad-check-bit, reply level, spool compare and error injection. Partial: whether those registers exist on a MIPS-facing interface and what they hold.
+- Only aligned 64-bit accesses are accepted, plus 32-bit reads of the real-time counter halves; other widths fail. Partial: how silicon handles sub-doubleword accesses.
+- A processor on interface 1 reaches its own interface through the local form by an overlay. Partial: whether the local form always resolves to the requester's own interface.
+- A read of CPU number with no issuing processor (qtest, another node) returns slot A.
+- Writes to CPU number and CPU present log an unimplemented-write message and change nothing.
