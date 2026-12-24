@@ -51,6 +51,14 @@ How the L1 gets there (established unless said): each blade's probe registers it
 
 To settle the inferred values: watch the router `SCRATCH0` write after the identity calls (`0xff470670`) in a capture from a 4700. Bits 45:42 are the slot and 35:32 the slab.
 
+## The discovery reads
+
+The accesses are on other pages and are the same on a 4700:
+
+- the local port test (`0xff4690b0`; the `shub2_port_status: ... Hub got HW err accessing rtr` line of a one-node run is its failure message for a port with no link) on [the shell page](../../../devices/shub/shub2-to-shell.md) and [the neighbour page](../../../devices/shub/shub2-numalink-neighbour.md);
+- the vector engine and its reply types on [the neighbour page](../../../devices/shub/shub2-numalink-neighbour.md#step-2-the-vector-engine-established);
+- the router chip word, set-up writes, mailbox, insert and outcomes on [the router-discovery page](../../../devices/shub/shub2-router-discovery.md), with the minimum for N nodes in its section 8a.
+
 ## What the nodes exchange after discovery
 
 Order in `main` (established): discovery (`0xff450350`), `nl4r_mip_clear` (`0xff44d500`), the global barrier (`0xff44d070`), numbering (`0xff455e80`, progress `0x1d`), distribution (`0xff467320`), the global barrier again, then `0xff4db670`, which prints "Flushing caches and changing nasid...". Every node runs these on its own, on its first slice (inferred: the test is `0xff423920`, which was not read here).

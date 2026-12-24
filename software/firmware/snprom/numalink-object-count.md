@@ -95,7 +95,7 @@ PROM treat the router as advertised and skip its own set-up for it, so it is a d
   inferred for the PROM's answer.
 - The Altix 450 guide labels its two router boards "Slab 0" and "Slab 1", and the 4700 IRU's router boards are slots 10 and 11
   ([altix-4700-iru.md](../../../platforms/sn2/altix-4700-iru.md#chassis)), printed labels; that the L1 reports them in the PROM's slab and slot answers is
-  inferred. These are SHub 2 generation machines; the Bx2 is SHub 1.
+  inferred. These are SHub 2 generation machines; the Bx2 is SHub 1. The four routers of a 4700 IRU and what its L1 firmware answers for them are on [the multi-node page](multi-node.md#router-identity-on-the-iru).
 
 **Not traced.** What the later stages do with two routers that differ only in slab (the router board records the hardware-configuration build keys by
 geoid, `0xffaa98c0`) was not read, so whether such a pair goes through board walk and routing programming cleanly is not established here.
