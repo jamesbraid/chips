@@ -62,7 +62,7 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
 
 - Vendor `0x1000`, device `0x0050`. The device id is `MPI_MANUFACTPAGE_DEVID_SAS1064` (`lsi/mpi_cnfg.h@c339f4010dea`,
   line 580) and the first row of `mptsas_pci_table` (`mptsas.c`, line 5380). The 1068 is `0x0054` and the PCI Express
-  parts `0x0056` (1064E) and `0x0058` (1068E); `0x005c` is a 1064A. Established.
+  parts `0x0056` (1064E) and `0x0058` (1068E); `0x005c` is a 1064A. Established. `0x005a`, `0x005e` and `0x0062` are the 1066E, 1066 and 1078 (`lsi/mpi_cnfg.h`, lines 583, 584 and 588); the PROM's driver binds them too ([binding row](../../software/firmware/snprom/efi-lsisas.md#2-what-stops-the-child-handle)). Established.
 - The driver matches on the ids only (subsystem `PCI_ANY_ID`) and never reads the class code. A model should still
   report the SCSI storage class. The PROM's PCI test expects class `0x010000` (SCSI, interface byte 0) and the LSI vendor id `0x1000` as the subsystem vendor (established; see the PROM table below). The class and subsystem the real part reports are unknown; an `lspci -nnvv` of a 330 would settle them.
 - Revision: `mpt_get_product_name` names the part by revision, 0x00 to 0x03 as A1 to A4 and any other value plain
@@ -70,8 +70,8 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
   unknown to us, so the revision of the 330's part is **unknown**. Any value is acceptable to the driver.
 - Memory BAR: `mpt_mapresources` requests only memory BARs (`pci_select_bars(IORESOURCE_MEM)`), walks the resources in
   index order, and maps the first memory resource it finds with `ioremap(start, len)` (`mpt_mapresources`, `mptbase.c`, line 1636).
-  An empty or absent memory BAR fails the probe with `-EINVAL`. On a 1064 the lowest-numbered memory BAR is the system
-  interface register block; the highest register the driver touches is RequestHiPriFifo at `0x48`, so the BAR must cover at least `0x4c` bytes.
+  An empty or absent memory BAR fails the probe with `-EINVAL`. On a 1064 the lowest-numbered memory BAR holds the system
+  interface register block (inferred: the driver maps that BAR and reads the registers there); the highest register the driver touches is RequestHiPriFifo at `0x48`, so the BAR must cover at least `0x4c` bytes.
   Its real size and the presence of a second memory BAR (diagnostic memory) are **unknown**. The driver uses a second
   one only through the diagnostic read/write registers below.
 - I/O BAR: remembered for the download-boot path (`pio_mem_phys`) and otherwise unused. Because the 1064 and 1068 share
@@ -151,7 +151,7 @@ no port reports initiator protocol (`mptsas.c`, `mptsas_probe`).
 4. The reply comes back 16 bits at a time: for each half-word the IOC sets `IntStatus` bit 0 and puts the value in
    Doorbell bits 15:0; the driver reads it and writes `IntStatus = 0`. The first half-word pair gives `MsgLength`
    (reply size in 32-bit words, byte 2 of the reply). After the last half-word the driver waits for one more
-   `IntStatus` bit 0, and clears it. That final event is the IOC closing the handshake.
+   `IntStatus` bit 0, and clears it. That final event is the IOC closing the handshake. Unknown: whether that write clears bit 0 on the chip or the chip manages the bit itself; the driver shows only that it writes, and `DB14-000274-xx` (not held) would settle it.
 
 A model that skips the final event hits `Handshake reply failure!`.
 
@@ -436,3 +436,22 @@ Checklist: complete
 The LSISAS1064 technical manual `DB14-000274-xx` is the document that would settle the PCI configuration, BAR and
 register questions above; it is not held and was not found. The one LSI document read, the card guide `DB15-000333-02`,
 says nothing about register contents. Not yet independently reviewed.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 14 model approximations listed below. Partial: whether the chip clears `IntStatus` bit 0 when the driver writes `IntStatus` during a reply.
+
+- NumberOfPorts 8; the page has 1, established by the 330 console.
+- SAS IO Unit page 0 NumPhys 8; the page has four phys, established.
+- FWVersion 0x01329200; the page has 0x00040200, established.
+- GlobalCredits 128; the page has at least 203, established from MaxQ=203.
+- The disk is an SSP target; the page has a SATA disk over STP, established.
+- ProductID 0x2102; unknown on the page.
+- PCI revision 0x04; unknown on the page.
+- Subsystem device id 0xffff; unknown on the page.
+- BAR sizes: memory BAR 1 0x4000, I/O BAR 0 256 bytes, memory BAR 2 0x10000; unknown on the page.
+- MsgVersion 0x0105, MaxChainDepth 0x22, BlockSize 13 dwords, ReplyQueueDepth 128, RequestFrameSize 128, high-priority queue bit clear; unknown on the page.
+- PCI-X status dword at 0x6c bit 17 clear, so the PROM diagnostic reports not configured at 133 MHz; the page says the PROM expects the bit set and the real value is unknown.
+- Interrupt mask masked after reset; the page says the reset value is unknown.
+- IOC Page 0 TotalNVStore 0x1000 and BIOS Page 1 NumberOfDevices 8; unknown on the page. The PROM's code needs only a non-zero TotalNVStore and a NumberOfDevices no smaller than the disk count.
+- IntStatus write during a reply clears nothing in the model; the chip's rule is unknown.
