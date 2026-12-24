@@ -272,9 +272,9 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 9 gaps fixed, 10 hardware-only, 24 model approximations listed below. Partial: the `ta_dlys` doc in [registers.shub2.md](registers.shub2.md) says `0x2033241` where the PROM writes `0x20332411` (the source edit needs the generated tree rebuilt); what PAL_B does with its `0x7fc400000` and `0x7fff00000` immediates; whether `0xffa31290` runs before the console start.
+Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 10 hardware-only, 24 model approximations listed below.
 
-Model approximations (QEMU `sgi-origami` 632d1149b12c). SHub 1:
+Model approximations (QEMU `sgi-origami` d21ddde88792). SHub 1:
 
 - `shub_id` resets to NASID 0, revision 3; the chip word takes its revision from it.
 - `SH_SCRATCH1` and its alias are one word, first writer wins.
