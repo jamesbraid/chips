@@ -40,7 +40,7 @@ Census: [census/](census/census.md) (`census.tsv`, `census-sites.tsv`, `fields.t
 The base is the 64-bit literal `0x9000000030000000` plus the node number shifted left 33 (the halfword at +0 of the port
 record, `dsll32` by 1). The scan lists the offsets from that base. Every access is a 64-bit load or store of the low byte
 (`ld`/`sd` with `andi 0xff` after a read), at an 8-byte stride; the bytes behave like a 16550 register file indexed 0 to 5
-(inferred from the tests below; the 16550 names are the public part's, a hypothesis for this chip). IRIX reaches the file only through this node-indexed address. Whether the same offset in the local special-space form (`+0x10000080` in place of `+0x30000080`, an alias a model may choose to decode) also reaches the UART is unknown; no held code uses it, and a read of that offset on a physical Origin 300 or 350 would settle it.
+(inferred from the tests below; the 16550 names are the public part's, a hypothesis for this chip). IRIX reaches the file only through this node-indexed address. Whether the same offset in the local special-space form (`+0x10000080` in place of `+0x30000080`, an alias a model may choose to decode) also reaches the UART is unknown; IRIX does not use it, the QEMU manual page `l1.rst` reports that the Origin 300 field diagnostic monitor writes its console there when booted headless (seen in a model run only), and no held source settles it; a Bedrock register map that names the special-space alias would.
 
 Grades in the tables of this page are **established** and **inferred** (see [AGENTS.md](../../AGENTS.md)): **established** means the offset or code, access width and use are read in the cited routine; **inferred** means a role taken from a routine name, from the 16550 hypothesis or from a sibling; what the shipped IRIX code or a public header expects is established as software behaviour, not read from hardware; "established for the access, inferred for the role" splits the two. **Public-header agreement** means the public Linux header gives the same name and value (a cross-check, not a source). "Established for the code, the header names the role" in the request table means the code is read from the call and the role is the header's.
 
@@ -120,8 +120,8 @@ of the pending-modify register (0x90) and `PI_INT_PEND0` (0x98); this page keeps
 ## Request codes sent to the brick controller (IP35, `l1_command.o`)
 
 Every request is built by `sc_construct_msg` and sent through `sc_command_kern`. The census reads the request code
-(sixth argument) and task (fifth argument) at each of 29 call sites; the target address at each `sc_open` is
-`0x0ffff000` in 21 calls and `0x4ffff000` in two (the I/O brick path). The other seven (`sc_command_interp`, `iobrick_rack_bay_type_get`, `iobrick_sc_version` and the four `peer_iobrick_` routines) pass an address the scan could not resolve. `elsc_display_line`'s request is also computed, as the line number plus 4100. The public header encodes the
+(sixth argument) and task (fifth argument) at each of 28 call sites; the target address at each of the 30 `sc_open` calls is
+`0x0ffff000` in 21 and `0x4ffff000` in two (the I/O brick path). The other seven (`sc_command_interp`, `iobrick_rack_bay_type_get`, `iobrick_sc_version` and the four `peer_iobrick_` routines) pass an address the scan could not resolve. `elsc_display_line`'s request is also computed, as the line number plus 4100. The public header encodes the
 address as type, rack, bay and task fields with type 0 for an L1 and 4 for an attached I/O brick: `0x4ffff000` has type 4,
 and `0x0ffff000` has type 0 with both rack and bay fields set to all ones, which the header calls "local" (inferred).
 All sites use task 6 except `sc_command_interp`, which uses task 3; the header names task 3 the command interpreter and
@@ -198,7 +198,7 @@ The host-protocol questions (L2 routing, console baud, no-argument requests) are
 | Section | Answer |
 |---|---|
 | register map | [Node-local UART](#node-local-uart-ip35-l1o), [router-side UART](#router-side-uart-ip35-rtr_uart_-in-l1o) and [registers](registers.md#registers) |
-| reset values | Unknown: no code reads a register before writing it, so no reset value is established (see [what this census covers](#what-this-census-covers-and-what-it-does-not)); would be settled by identifying the UART part on the L1 board and reading its datasheet (the 16550 roles are inferred, the part is not identified) or a read of an unwritten register on a brick (needs the owner's approval) |
+| reset values | Unknown: no code reads a register before writing it, so no reset value is established (see [what this census covers](#what-this-census-covers-and-what-it-does-not)); would be settled by naming the UART part and reading its datasheet (the 16550 roles are inferred; no held source names the part) |
 | bring-up sequence | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-established) and [what a model of the link needs](host-link.md#what-a-model-of-the-link-needs) |
 | interrupts | [Node-local UART](#node-local-uart-ip35-l1o) (interrupt identity, `+0x800090` clear and `+0x800098` pending) and [the SN2 host path](host-link.md#the-sn2-host-path) |
 | DMA and descriptor formats | [Framing](host-link.md#framing), [message body](host-link.md#message-body) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-established); the UART has no DMA, the packets are byte-wise |
@@ -209,7 +209,24 @@ The host-protocol questions (L2 routing, console baud, no-argument requests) are
 | software expectations | [What a model of the link needs](host-link.md#what-a-model-of-the-link-needs) and [request codes sent to the brick controller](#request-codes-sent-to-the-brick-controller-ip35-l1_commando) |
 | pixel formats and arithmetic | Not applicable: a system-controller UART and message protocol with no pixel data |
 | algorithms | [Packet framing and the CRC-16](#packet-framing-established-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full) |
-| errata and driver workarounds | Unknown: no read source names an erratum or a workaround for the UART or the protocol; would be settled by an SGI L1 firmware release-note document (none held: a Library search 2026-12-13 for L1 release notes found only a forum thread on the Origin 300 update procedure) |
+| errata and driver workarounds | Unknown: no read source names an erratum or a workaround for the UART or the protocol; would be settled by an SGI L1 firmware release-note document (none held: Library searches on 2026-12-13 and 2026-12-24 for L1 release notes found no such document, the second with a backend down) |
 | board wiring | [Console and L1-to-L2 connectors of the IP53 family](console-connectors.md) and [where the UART is](host-link.md#where-the-uart-is) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 4 hardware-only, 12 model approximations listed below. Partial: whether IRIX `brl1_receive` accepts a flag directly after a flag (not decoded at `0x1348`, see [host-link.md](host-link.md#framing)).
+
+- UART reset values: the model zeroes LCR, IER, MCR, scratch and divisor and reads LSR `0x60`, MSR `0x10`, identity `0x01` (page: unknown).
+- Line status is always `0x60` plus data-ready: no FIFO depth, no error bits, so the `uart_getc` `-2` path never runs.
+- Receive buffer is 4096 bytes and a full buffer drops the frame (page: hardware FIFO depth unknown).
+- The divisor is stored but not used: no character time, transmit is immediate, no baud effect.
+- Identity reads only `0x01`, `0x02` and `0x04`; line-status, modem-status and FIFO-timeout causes are not modelled.
+- Modem status at `+0xb0` always reads clear-to-send set (page: IRIX never reads it).
+- The UART also answers at the local special-space alias `+0x10000080` (page: unknown whether silicon does).
+- Interrupt output goes to Bedrock pending bank 0 bit 4 on both processor interfaces (QEMU manual page: no source says which interface silicon targets).
+- Requests `0x2002` to `0x2004` (PCI operations A to C) return `-100` on the IP35 L1 model; the page says shipped firmware serves them.
+- Request `0x3` with no configured brick identity returns `-104`; no page in this repository documents such an error reply (the firmware takes the type from board records or a configuration selector, [brick-type-reply.md](brick-type-reply.md)).
+- Request `0xa` (port speed) answers `0` (400 MHz) unless the machine sets `port-speed-first`; the firmware computes it from stored settings bits whose factory values are unknown ([link rate check](../../software/firmware/ip35/prom-io-link-rate-check.md#what-the-l1-side-does-with-request-0xa-established-for-l1-firmware-1440)).
+- The routed (IRouter) `brick` reply on the IP53 family names only types `0x37`, `0x39` and `0x51` (the console command also names `0x38`); [text-commands.md](text-commands.md) lists 29 names.
