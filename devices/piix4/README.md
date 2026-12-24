@@ -7,11 +7,10 @@ January 2002. Page numbers below are printed pages, which equal file pages. The 
 where they differ. Registers: [registers.md](registers.md) (120 registers). The QEMU model's manual page is `docs/system/i386/sgi/piix4.rst` on the `sgi-origami` branch of the QEMU repository; it rates this chip's facts for the emulator and, on the points below, follows this page. Also called the PIIX4, the 82371AB, the southbridge, the ISA bridge or the "PIIX4 clock" (its RTC). Search names: F3 / function 3 INTPN and PIRQA#, RTC extended index (RTCEI) bit 7 and the NMI enable alias. The board is in
 [platforms/visws](../../platforms/visws/README.md).
 
-**Grades.** *Established*: a datasheet or update page states it (cited). What the shipped firmware or Windows NT HAL does, in a
-routine read in full, is **established**: what shipped software requires, not a measurement of the chip and not
-established. *Inferred*: a reasoned reading. *Unknown*: nothing held settles it. The registers file carries only these
-three; the words "established" appear here and in each register's text. A reset value is a datasheet default;
-none was read from a board.
+**Grades.** *Established*: a datasheet or update page states it (cited), or the shipped firmware or Windows NT HAL does it in
+a routine read in full; the second kind says what shipped software requires and is not a measurement of the chip.
+*Inferred*: a reasoned reading. *Unknown*: nothing held settles it. The registers file carries the same three. A reset
+value is a datasheet default; none was read from a board.
 
 ## What it is on this machine
 
@@ -139,7 +138,7 @@ Read in PROM 1.1005 (self-test module `test+`, boot block, main module `1.1005@`
 ## Short answers: the VisWS real-time clock and the USB controller
 
 - **Which chip is the VisWS real-time clock?** The PIIX4's own integrated clock (function 0, 256 bytes of clock RAM behind ports `0x70`/`0x71` with RTCCFG bit 0 set), not an external clock chip; the NS87307 Super I/O's clock behind the same ports (RTCCFG bit 0 clear) is not what the HAL and the PROM's time-of-day code read. Inferred from which clock the shipped software uses, see "The clock that keeps the time for software is the PIIX4's" above.
-- **Why does the PROM self-test report "Real-time clock is not running" in some boots?** The test reads seconds and minutes once, later reads them again with no wait for a clock edge, and fails if both are equal; the boot passes only when a second boundary falls between the two reads, so the failure is a race between the guest's start-up speed and the clock. The mechanism is established from the self-test's code (the clock-check row; see [the PROM console path](../../software/firmware/visws/prom-console-path.md#rtc-row)). That the part is not at fault is inferred. The count of failed boots (5 of 11 on one model) has no record in this repository, so it is not settled here.
+- **Why does the PROM self-test report "Real-time clock is not running" in some boots?** The test reads seconds and minutes once, later reads them again with no wait for a clock edge, and fails if both are equal; the boot passes only when a second boundary falls between the two reads, so the failure is a race between the guest's start-up speed and the clock. The mechanism is established from the self-test's code (the clock-check row; see [the PROM console path](../../software/firmware/visws/prom-console-path.md#rtc-row)). That the part is not at fault is inferred. How often it happens depends on timing: the check passed in 3 of 30 runs on the QEMU model, where the two reads are about 0.25 s apart (QEMU `docs/system/i386/sgi/visual-workstation.rst` at `d21ddde88792`); that is a model figure, and the elapsed time on a real machine is unknown, to be settled by timing the two reads on one.
 - **UHCI (function 2) and the XP USB delay.** The controller has two root ports and the NT 4.0 and 2000 input driver enumerates root ports only ([USB input driver](../../software/visws/ethernet-and-usb-input.md#2-sgiusb00sys-and-the-pointer)). Why Windows XP takes 9 to 17 minutes to enumerate the input path in a model run is **unknown**: no held source covers XP's USB stack on this board. It would be settled by a trace of the guest's frame list and port-status reads during enumeration (which root-hub requests wait on a status change that never arrives) or by the XP USB stack's own debug output.
 
 ## Register map
@@ -212,7 +211,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 7 gaps fixed, 11 hardware-only, 14 model approximations listed below. Partial: the count of 5 of 11 failed boots (no record in this repository).
+Last read at d24b4d56c5cb on 2026-12-24: 9 gaps fixed, 11 hardware-only, 14 model approximations listed below.
 
 - Index port read (0x72): the model returns ones in bits 6:0 and the NMI-disable state in bit 7; the value of bits 6:0 on a read is unknown.
 - Extended index after reset: the model sets 0; bits 6:0 have no reset value in the register file (unknown).
