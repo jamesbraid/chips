@@ -219,6 +219,69 @@ model behaviour, not hardware evidence.
 - The delay from a converter enable to its first conversion: the source selects
   one and gives no published figure (unknown).
 
+## PROM start-up codec writes
+
+What the PROM 4.18 chime does to the codec before it plays, in order (established, the shipped image
+`prom/ip32prom-4.18.image`: the chime routine `0x81000994` calls the codec set-up at `0x81001590`, which reads with
+`0x810017f4` and writes with `0x81001878`; data sheet meanings from [ad1843]). "Command" is the 64-bit value stored in
+the codec command register `0x1f300008`, the register number shifted left 17 bits, ORed with the value; bit 16 marks a read.
+Saved values come from the PROM's table of codec reset values at `0x81054330`.
+
+| Step | Access | Value | Wait after |
+|---|---|---|---|
+| 1 | control `0x1f300000` | `1` (codec reset) | 1 µs |
+| 2 | control | `0` | none |
+| 3 | read register 0: command `0x010000`, then read `0x1f300018` | | 168 µs between the two |
+| | while bit 15 (INIT) is set | two more reads, 500 and 300 µs later, then give up | |
+| 4 | register 26 (command `0x340595`) | `0x0595`: 16-bit formats, 16.384 MHz serial clock, ADC lock | 84 + 294 µs |
+| 5 | register 28 (`0x384400`) | `0x4400`: converter power-down cleared | 64 + 480000 µs |
+| 6 | read register 0 | if bit 14 (PDNO) is set, one more read 100 ms later, then give up | |
+| 7 | register 25 (`0x324000`) | `0x4000`: DAC mix mode | 64 µs |
+| 8 | register 27 (`0x3603d3`) | `0x03d3`: both DACs, ADCs, analog section, analog mix, headphone driver | 64 µs |
+| 9 | register 4 (`0x080808`), only with a nonzero `audiopass` variable | `0x0808` | 64 µs |
+| 10 | register 28 (`0x387c00`) | `0x7c00`: clock generators 1 to 3 on | 64 µs |
+| 11 | register 15 (`0x1e0d0a`) | `0x0d0a`: DAC1 on generator 1 | 64 µs |
+| 12 | register 17 (`0x2284d0`) | `0x84d0`: generator 1 at 34000 Hz | 64 µs |
+| 13 | register 9 (`0x120000` OR the value) | `n << 8` OR `n`, `n = 17 - volume / 17`: DAC1 gain, both mutes clear | 64 µs |
+| 14 | register 10 (`0x140000` OR the value) | the same value | 64 µs |
+| 15 | register 8 (`0x108800`) | `0x8800`: the reset table's `0x8860` with bits 6:5 cleared | 64 µs |
+
+- **Yes, the PROM clears the speaker and headphone mutes.** Register 8 bit 6 is MNOM, the mono (speaker) output mute, and
+  bit 5 is HPOM, the headphone mute; 1 mutes (established, [ad1843] page 33). Step 15 writes both as 0, after the converters
+  are out of power-down, so the write is accepted. No later PROM codec write exists, and the command keeps repeating while the
+  tune plays.
+- The routine writes nothing to the codec when the codec-present bit is clear or `volume` parses to 0, and stops early when
+  step 3 or 6 gives up.
+- It never writes the interrupt mask register. After step 15 it programs the ring base, resets playback channel 1, waits 1 ms,
+  enables DMA and feeds the ring.
+- Step 3 has the IRIX driver's delays and limits, but the PROM sends the read command before each read, where the IRIX
+  driver's first read sends none. The first answer is taken 168 µs after the command, sooner than the 400 µs lower bound
+  for INIT, so it can be a stale word ([the revision read](#the-revision-hinv-prints)).
+
+## The revision hinv prints
+
+IRIX 6.5.30 reads the number once, in `a3_probe` of `a3_dd.o` (established, the object, `0x10` to `0xe8`): it checks
+the codec-present bit, holds the codec reset bit for 1 µs, releases it, writes the command `0x10000` (read register 0),
+waits 168 µs, reads the response register `0x1f300018` and passes bits 3:0 to `add_to_inventory`. `hinv` prints them as
+`version A3 revision N`. There is no INIT poll, PDNO poll or calibration wait before this read; `a3_init_codec` runs later
+and does not update the inventory.
+
+- The data sheet calls bits 3:0 of register 0 the revision, `0001` for the first version of the part (established, [ad1843]
+  page 28). No revision `0000` is defined, so a printed 0 is not a value the codec reported for register 0 (inferred).
+- A master-mode codec has its serial interface down while initialising, which lasts usually 400 to 800 µs after reset release
+  (established, [ad1843] pages 28 and 54). At 168 µs the response register therefore still holds the last word received before
+  the reset (inferred: the specification gives the codec reset bit no effect on that register, table 27). So N depends on
+  history and timing, not only on the silicon (inferred).
+- After a PROM chime the last command is the register 8 write of `0x8800`, which repeats, so the word is `0x8800` and N is 0
+  (inferred). The register resets to 0 (table 30), which also gives 0 when nothing has read the codec since system reset.
+- N is 1 if the codec has answered by 168 µs, or if the word left over is an earlier register 0 read (`0x4001` or `0xc001`)
+  (inferred). Which of these happens on the machines that print 1 is unknown; reading `0x1f300018` just before the reset,
+  or a logic analyser on the serial link, would settle it.
+- OpenBSD waits 800 µs after reset release before reading register 0 and prints revision 1 on the one public capture
+  (established, `mavb.c`, and [the AD1843 page](../ad1843/README.md)).
+- For a model (inferred): keep the response register across a codec reset, send nothing from the codec while INIT is set, and
+  do not special-case the revision. A boot after the PROM chime then prints 0 and a driver that waits reads 1.
+
 ## Sample rates
 
 - Selector 0 is a fixed 48 kHz clock. Selectors 1 to 3 are generators 1 to 3
@@ -580,9 +643,10 @@ sample while an enabled ADC-to-DAC mix continues independently.
 samples to a real codec.
 
 **Board.** A 24.576 MHz-marked component sits near the codec on the AV1 (030-0728-004 revision C) and AV2 (030-1223 revision B) boards in retained photographs
-(established); this establishes population and markings, not the nets or the codec revision register. One ordering disagreement is unresolved: the page records IRIX
-waiting for the INIT flag (register 0 bit 15) to clear before writing register 26, while emulator runs of the PROM and IRIX (not hardware) write register 26 about 100
-to 170 us after reset release and replace it 380 to 480 us later. Settled by reading the PROM start-up routine for an INIT poll before its first register 26 write.
+(established); this establishes population and markings, not the nets or the codec revision register. The PROM and the IRIX driver both poll the INIT flag (register 0 bit 15) before writing register 26, yet emulator runs of
+both (not hardware) write it about 100 to 170 us after reset release and replace it 380 to 480 us later. Each takes its first
+poll from the response register before a real codec can have answered (168 us after the command in the PROM, 84 us after
+reset release with no new command in IRIX), so an early pass is a stale word, not a ready codec (inferred).
 
 ## Open questions
 
