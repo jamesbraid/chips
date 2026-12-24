@@ -40,7 +40,7 @@ No raw Config word from a running RM5271 O2 is held, so every Config field below
 |---|---|---|
 | SysClock is 100 MHz, supplied on the module by a crystal and a PLL chip. The pipeline clock is 300 MHz, multiplier times 3. | inferred. The 100 MHz is a first-hand third-party report (the article's author re-programmed the module); times 3 follows by division. Repository grade: unknown, a report alone | the 600 MHz article (SGI Depot, 2003-11-16) |
 | The mode stream bits that carry the multiplier are 5, 6, 7 and 20 (bit 12 enables the external cache). For times 3 the data sheet's code is bits 7:5 = `001` with bit 20 = 0. The data sheet defines a 256-bit stream with bits 255:22 reserved, so bit 25 (which the 600 MHz article says enables the RM7000C's on-chip secondary) has no meaning on the RM5271; the article also calls the stream 32 bits. | DS Table 4 established for the encoding; the stream value inferred | DS p. 12; the 600 MHz article |
-| A 4.5 multiplier from a 66.67 MHz clock | not supported. 66.67 MHz is CRIME's own 1X clock and the CRIME timer rate, not a processor clock; see [the conflict on the platform page](../../platforms/ip32/cpu-modules.md#sysclock-divisors-against-the-6667-mhz-o2-clock) | CRIME 1.5 pp. 2-8, 5-12 |
+| A 4.5 multiplier from a 66.67 MHz clock | unknown: no source supports it. 66.67 MHz is CRIME's own 1X clock and the CRIME timer rate, not a processor clock; see [the conflict on the platform page](../../platforms/ip32/cpu-modules.md#sysclock-divisors-against-the-6667-mhz-o2-clock) | CRIME 1.5 pp. 2-8, 5-12 |
 | The stream comes from a Xilinx XC1765E-class serial PROM in an eight-lead small-outline package, soldered | unknown: one owner's report, no capture; a photograph of the part with its markings legible would settle it | the 600 MHz article; see also [cpu-module-connector.md](../../platforms/ip32/cpu-module-connector.md) |
 | The 300 MHz module's secondary cache runs at 100 MHz | unknown: one user's statement quoted in a reply, no capture. It agrees with 300 MHz divided by 3 | comp.sys.sgi.hardware, `hq5Lc.4952$iK.795@newsread2.news.atl.earthlink.net` (2004-07-20) |
 | Voltages: VccInt 2.5 V and VccIO 3.3 V | established for the part (data sheet first page). That the module makes the core voltage with its own regulator is unknown: one owner's report | DS p. 1; the 600 MHz article |
@@ -54,7 +54,7 @@ No raw Config word from a running RM5271 O2 is held, so every Config field below
 | L2: external, direct mapped, 32-byte line, block write-through, 1 MB on the module. The data sheet's text says 512 KB or 2 MB and its Table 3 says 512 KB, 1 MB or 2 MB. | 1 MB established as printed (at least twelve distinct listings; the OpenBSD log says "300MHz RM5200 processor with 1MB of L2 cache"; O2+ data sheet 3104a). The data sheet conflict is resolved for the module by that | DS pp. 1, 8, 9 |
 | No tertiary cache | established for the part | DS pp. 1, 8 |
 | TLB: 48 pairs, 4 KB to 16 MB pages. IRIX sets 48 entries for `0x28`. | established (data sheet); established (kernel) | DS pp. 1, 6; the crime repository's `software/kernel/r5000.md` |
-| Table 3's index and tag bit ranges (virtual 11:0, physical 31:12, secondary 20:0 and 53:19) | inconsistent with the same data sheet (a 16 KB way needs 14 index bits, 53 exceeds a 36-bit address). Do not use. | DS pp. 7, 9 |
+| Table 3's index and tag bit ranges (virtual 11:0, physical 31:12, secondary 20:0 and 53:19) | established that it is inconsistent with the same data sheet (a 16 KB way needs 14 index bits, 53 exceeds a 36-bit address); the correct ranges are unknown. Do not use. | DS pp. 7, 9 |
 
 ## Modules, options and software
 
@@ -88,6 +88,7 @@ No raw Config word from a running RM5271 O2 is held, so every Config field below
 | A pending interrupt ends standby whatever Status IE and IM hold. The sheet says "any interrupt", names the pins that stay live in standby (Int[5:0]*, NMI*, ExtReq*, Reset*, ColdReset*) and attaches no Status condition; it also says WAIT "enables interrupts", and whether that sets IE is unknown (a WAIT run on a part with IE clear would settle it) | inferred; the IM-masked case rests on the plain reading alone | DS pp. 11, 12 |
 | With IE clear and the line's IM bit set, execution resumes after WAIT: OpenBSD idles an RM52xx by clearing IE, executing `sync`, WAIT, and then restoring Status. Linux picks its interrupts-enabled wait routine for this family, so it does not depend on this. The IRIX 6.5.22 IP32 kernel writes the Status it read on entry back before its one WAIT; whether IE is set in it was not traced | inferred (from software, OpenBSD's) | OpenBSD `sys/arch/mips64/mips64/cpu.c:394-401`, `context.S:80-100`; Linux `arch/mips/kernel/idle.c` (`check_wait`); 6.5.22 miniroot `unix.IP32` at `0x80005c28` |
 | IEEE 754 single and double precision, 32 64-bit floating-point registers, precise floating-point exceptions. Latency and repeat tables are in Table 2 | established | DS p. 4 |
+| FCR31 field layout and reset value | unknown. The sheet names IEEE 754 operations and precise exceptions but gives no FCR31 bits. The R5000 page's FCR31 layout is NEC text and is not evidence for this part. Would be settled by the RM5200 Family User Manual (not held) or a raw FCR31 read after reset | DS p. 4 |
 | Status and Cause carry extra bits for locking set A of the instruction cache and for a dedicated interrupt vector, but the data sheet gives no positions. Drivers use Status 23 (instruction lock) and 24 (data lock) and Cause 23 for the vector, with the vector at the base plus `0x200`. NetBSD's names for them are labelled "QED 52xx". Whether any O2 software sets the lock or vector bits is unknown. Searched on 2026-12-17: the stock PROM's early set-up writes Status the constant `0x34410080` (bits 23 and 24 clear) and zeroes Cause ([prom-r5000.md](../../software/firmware/ip32/prom-r5000.md)), and the IRIX 6.5.7 source defines no name for Status bits 23 or 24 or Cause bit 23, so it has no named write to them. Later PROM code and the 6.5.30 IP32 kernel binary were not scanned; a scan of both for writes to Status bits 23 and 24 and Cause bit 23 would settle it. Until a guest sets one, a model has no data-sheet layout to implement: leaving them read-only and unmodelled is inferred, and a write that tries to set one should stay observable | established that the bits exist; inferred for their positions (driver code) and, from the driver names, that the lock bits lock set A | DS pp. 1, 7, 11; NetBSD `sys/arch/mips/include/cpuregs.h:284-285`; Linux `arch/mips/kernel/traps.c:2039-2047,2223-2230`, `arch/mips/include/asm/mipsregs.h:569` |
 
 ## Address translation
@@ -104,7 +105,7 @@ No raw Config word from a running RM5271 O2 is held, so every Config field below
 
 Figure 3 of the data sheet (DS p. 5) lists these registers: Index 0, Random 1, EntryLo0 2, EntryLo1 3, Context 4, PageMask 5, Wired 6, BadVAddr 8, Count 9, EntryHi 10, Compare 11, Status 12, Cause 13, EPC 14, PRId 15, Config 16, LLAddr 17, XContext 20, ECC 26, CacheErr 27, TagLo 28, TagHi 29 and ErrorEPC 30. Established.
 
-- The figure shows no Watch registers and no performance counter. Whether the part has registers 18 and 19 is unknown; absence from a figure is not a statement of absence. The stock PROM writes zero to both and, for implementation `0x28`, skips every read of them (see [prom-r5000.md](../../software/firmware/ip32/prom-r5000.md#watch-registers-on-the-r5000-route); established). So an emulator can accept those writes and raise no Watch exception without changing any software step on an O2. Would be settled by the RM5200 family manual.
+- The figure shows no Watch registers and no performance counter. Whether the part has registers 18 and 19 is unknown, as is whether it has Config select 1 (the MIPS32 Config1); absence from a figure is not a statement of absence. The stock PROM writes zero to registers 18 and 19 and, for implementation `0x28`, skips every read of them (see [prom-r5000.md](../../software/firmware/ip32/prom-r5000.md#watch-registers-on-the-r5000-route); established). So an emulator can accept those writes and raise no Watch exception without changing any software step on an O2. Would be settled by the RM5200 family manual.
 - The data sheet gives no field layouts for Status, Cause, Config, PRId, ECC or CacheErr and no reset values. PRId, FCR0 and the Config cache fields have the printed or driver-derived values in the tables above, and ECC and CacheErr layouts are unknown.
 
 ## Boot-time mode stream
@@ -210,15 +211,20 @@ The strap word and Config of the factory module. Searched on 2026-12-24: the DS 
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 6 hardware-only, 10 model approximations listed below.
+Last read at b2da868a4cdb on 2026-12-24: 3 gaps fixed, 7 hardware-only, 15 model approximations listed below.
 
-- PRId and FCR0 `0x000028a0` with bits 31:16 zero (page: bits 31:16 unknown).
-- Config reset image IC 3, DC 3, IB and DB 1, SS 1, SC 0, SB 1, K0 2, EM and EB set, from the R5000 map (page: reset Config unknown; SB and K0 not defined for this part).
-- Count at half the pipeline clock (page: hardware rate unknown).
-- Status bits 24:23 and Cause bit 23 read zero with writes logged; the vector stays at 0x180 and IV is never set (drivers expect base plus 0x200 when Cause 23 is set; page: layout unknown).
-- WAIT with IE clear resumes without setting IE or taking the interrupt (page: whether WAIT sets IE is unknown), and a line with IM clear leaves the CPU halted (page: inferred that any pending interrupt ends standby).
-- SPECIAL2 words other than MAD, MADU and MUL, MSUB and CLZ included, raise Reserved Instruction (page: trap behaviour unknown).
-- CACHE operations have no effect and Index Load Tag returns zero (page: full CACHE list and tag formats unknown).
-- Primary and secondary caches act as coherent RAM, so a cached store is seen by an uncached read at once (contradicts the page: data cache write-back per page, secondary write-through with a four-entry write buffer).
-- WatchLo and WatchHi accept writes and raise no exception (page: whether registers 18 and 19 exist is unknown).
-- Warm reset and NMI follow the R5000 rules: registers are kept and Status.SR is set, for NMI too (page: architectural reset values unknown).
+- PRId and FCR0 `0x000028a0` with bits 31:16 zero; page: bits 31:16 unknown. Partial: PRId bits 31:16 need a full-width word from an O2 module.
+- Config reset image IC 3, DC 3, IB and DB 1, SS 1, SC 0, SB 1, K0 2, bit 16 and EM, EB set; page: reset Config unknown, SB and K0 undefined for this part. Partial: the raw Config word after cold reset.
+- Count at half the pipeline clock (CCRes 2); page: hardware rate unknown. Partial: the Count rate as hardware.
+- Timer interrupt drives Cause IP7, the R5000 bit; page: the Cause bit is not stated and mode stream bit 11 is not read.
+- Status bits 24:23 and Cause bit 23 read zero with writes logged; the vector stays at 0x180 and IV is never set; page: layout unknown.
+- Status, Cause, FCR31 and LLAddr write masks copied from the R5000 definition (Status 0xF653FFFF, Cause 0x300); page gives no layout for them.
+- WAIT with IE clear resumes without taking the interrupt; page: whether WAIT sets IE is unknown. Partial: whether WAIT sets IE, by a run with IE clear.
+- WAIT with the line's IM bit clear leaves the CPU halted; page (inferred) says any pending interrupt ends standby. Partial: whether a masked line ends standby.
+- SPECIAL2 words other than MAD, MADU and MUL, MSUB and CLZ included, raise Reserved Instruction; page: trap behaviour unknown.
+- CACHE operations have no effect and Index Load Tag reads zero; page: full CACHE list and tag formats unknown. Partial: tag formats and the full CACHE list.
+- Primary and secondary caches act as coherent RAM, so a cached store is seen by an uncached read at once; contradicts the page (write-back data cache per page, secondary write-through with a four-entry write buffer).
+- WatchLo and WatchHi accept writes and raise no exception; page: whether registers 18 and 19 exist is unknown.
+- A guest access to Config select 1 raises Reserved Instruction, because a nonzero select needs MIPS32; the definition's Config1 value (FP, WR, MMU 47) is internal metadata only; page: not in Figure 3, existence unknown.
+- Warm reset keeps registers (cfg warm_reset_preserves_registers); page: architectural reset values unknown.
+- No mode stream is read: pipeline clock, EC and EP come from the machine and the caller; page: stream encoding established, the factory stream word unknown (only the multiplier has an inferred reading).
