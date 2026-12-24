@@ -1267,7 +1267,7 @@ So for a two-vertical (frame) request: `0x21` (C = 1), `0x01` (F = 1), then a **
 
 ### 22.2b VideoOctane capture wait and the tenth-iteration stop check
 
-**Unknown: whether the VideoOctane capture path (Smoke 5.0 on the Octane with Galileo, not DIVO) calls the same wait routine, uses its own wait with the same 1.1-period timeout and first-miss abort, and which stop-check callback runs every tenth iteration at `0x10f2f580`.** Only the DIVO wait routine, `DivoVideoCaptureSubSystemWait` (section 22.3), has been read. The address `0x10f2f580` lies just after that routine's last timeout site (`0x10f2f57c`), which is why it looks like part of it; the callback there was not identified. It would be settled by disassembling the Smoke 5.0 product binary from the install disk around `0x10f2f580` and from the `VideoOctane` capture entry points to their wait. The Smoke 5.0 binary exists only inside installed guest disk images and no extracted copy was available (the extracted Smoke 4 builds have different addresses), so this stays U.
+**Unknown: whether the VideoOctane capture path (Smoke 5.0 on the Octane with Galileo, not DIVO) calls the same wait routine, uses its own wait with the same 1.1-period timeout and first-miss abort, and which stop-check callback runs every tenth iteration at `0x10f2f580`.** Only the DIVO wait routine, `DivoVideoCaptureSubSystemWait` (section 22.3), has been read. The address `0x10f2f580` lies just after that routine's last timeout site (`0x10f2f57c`), which is why it looks like part of it; the callback there was not identified. It would be settled by disassembling the Smoke 5.0 product binary from the install disk around `0x10f2f580` and from the `VideoOctane` capture entry points to their wait. The Smoke 5.0 binary exists only inside installed guest disk images and no extracted copy was available (the extracted Smoke 4 builds have different addresses), so this stays U. Since read: `VtrInputClipDivo` calls this routine for every `VideoDevice` value but 3, and the stop check is callback 0x10b82e10 ([23.5](#235-the-capture-loop-and-what-it-blocks-on)); which value Galileo has is still U.
 
 ### 22.3 What Smoke counts as a dropped frame
 
@@ -1275,7 +1275,7 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
 
 | Where | Condition | Grade |
 |---|---|---|
-| 0x10f2ed04 to 0x10f2f57c | **No VL event within the wait.** Each frame wait calls `select` on the VL event descriptor with a timeout of **1,100,000 / frame rate microseconds** (`GetVideoFrameRate`; the constant is the float at 0x11ca07e4). That is 1.1 frame periods: **36.7 ms at 29.97 fps, 44 ms at 25 fps**. If `select` does not return 1 (timeout) the counter is incremented | E |
+| 0x10f2ed04 to 0x10f2f57c | **No VL event within the wait.** Each frame wait calls `select` on the VL event descriptor with a timeout of **1,100,000 / frame rate microseconds** (`GetVideoFrameRate`; the constant is the float at 0x11ca07e4). That is 1.1 frame periods: **36.7 ms at 29.97 fps, 44 ms at 25 fps**. A timeout increments the counter only until the first `select` that returns 1; after that a timeout falls through to a blocking `vlNextEvent` ([23.5](#235-the-capture-loop-and-what-it-blocks-on)) | E |
 | 0x10f2ed54 (reason 9, `VLSequenceLost`) | counter + 1 when the sequence flags are set (otherwise the queue is flushed) | E |
 | 0x10f2ed8c (reason 6, `VLSyncLost`) | counter + 1 | E |
 | 0x10f2eda8 (reason 12, `VLTransferFailed`) | counter + 1 after freeing the buffer | E |
@@ -1283,7 +1283,7 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
 
 **The printed text:** the Smoke log line is `%d : Dropped frame %d,  resuming at TC %s` (string at 0x1181adc0), written by `Log` from `VtrInputClipDivo` (0x10b80260) when the capture wait returns early and the loop resumes; `VtrInputClipDivo` also zeroes the counter at the start of each take (0x10b7f4b8) and reads it at the end (0x10b7fffc). `dropped_frame = %d,count = %d` (0x11847ab8) is a debug line in other code. A catalogue message with the text "Frame dropped" was not found in the binary; it may be held in a message file. U for that wording.
 
-**What this means for the model:** a field-counter step or an MSC gap does not by itself count. What counts is **time between VL events**: any gap longer than 1.1 frame periods on the VL descriptor is one dropped frame. Events that wake the `select` are the ones `mgv` posts: `VLTransferComplete` (one per finished request), and the others above; the vertical-retrace events are masked out by Smoke (20.5). A cadence of one request per three fields (50 ms) would make every wait time out at 36.7 ms, so the counter rises on each request; at two fields per request (33.4 ms) none does. The tolerance that remains is 3.3 ms (NTSC) or 4 ms (PAL) of jitter per frame, so a slowed guest must keep the real time between completions below those limits, or slow the frame rate Smoke is told (`GetVideoFrameRate`) so that the timeout scales with it.
+**What this means for the model:** a field-counter step or an MSC gap does not by itself count, and neither does a late event once the first one has arrived ([23.5](#235-the-capture-loop-and-what-it-blocks-on)). Events that wake the `select` are the ones `mgv` posts: `VLTransferComplete` (one per finished request), and the others above; the vertical-retrace events are masked out by Smoke (20.5).
 
 ## 23. Timecode-timed capture with a deck: what Smoke waits for
 
@@ -1324,18 +1324,53 @@ Same binary. Two senders exist, and only one is active at a time.
 
 | Sender | When | Pace | Rating |
 |---|---|---|---|
-| Capture thread | `VtrInputClipDivo` stops the poll task with `VtrLocationProcess(1)` (0x10b7f07c) and restarts it at 0x10b80334 | In the capture loop, one request per `VLTransferComplete` event: `MsecSleep(vtrPreGetLocationDelay)` then `VtrSendLocationRequest` (0x10f2eeac to 0x10f2eeb8), and `VtrGetLocationValue` reads the reply later in the same iteration (0x10f2f100). The delay is a zero-initialised variable unless the configuration sets it. In the status waits of 23.1 the loop alternates location and status requests | E; delay value U |
+| Capture thread | `VtrInputClipDivo` stops the poll task with `VtrLocationProcess(1)` (0x10b7f07c) and restarts it at 0x10b80334 | In the capture loop, at most one request per `VLTransferComplete` event, some events taking `STATUS SENSE` instead ([23.6](#236-one-location-request-per-event-unless-the-timecode-jumps)): `MsecSleep(vtrPreGetLocationDelay)` then `VtrSendLocationRequest` (0x10f2eeac to 0x10f2eeb8), and `VtrGetLocationValue` reads the reply later in the same iteration (0x10f2f100). The delay is a zero-initialised variable unless the configuration sets it. In the status waits of 23.1 the loop alternates location and status requests | E; delay value U |
 | Poll task (body 0x10b8d9b0) | otherwise | `MsecSleep(1000/fps)` = 33 ms (0x10b8db8c), `STATUS SENSE`, `MsecSleep(10)` (0x10b8ddd4), `CURRENT TIME SENSE`, then `MsecSleep(100)` more when the status has LOCAL, NO_CASSETTE, STOP or STILL (mask 0x483, 0x10b8e06c to 0x10b8e09c) | E |
 
 While the task runs, the other callers' send does nothing and their receive returns the task's last timecode (driver table at 0x11a70848, entries +0xa8 = 0x10b8e820 and +0xac = 0x10b8e910). E.
 
-So the replies per second during a take are the capture loop's iterations per second. Nothing in the serial path limits them to 3 to 15; a loop that runs that slowly is waiting for events or doing its buffer work (I, which of the two is U). The idle poll's 26 ms and 156 ms gaps are the task's two sleeps with 10 ms scheduling ticks (I).
+So the location replies per second during a take are the capture loop's events per second, less the events it spends on `STATUS SENSE` ([23.6](#236-one-location-request-per-event-unless-the-timecode-jumps)). The idle poll's 26 ms and 156 ms gaps are the task's two sleeps with 10 ms scheduling ticks (I).
 
 The task can also count timecode itself: in `PLAY` with servo lock, and when a flag set from `VideoTiming == 0` at port setup (0x10b8a924) is on, it advances the last timecode one frame every 33 ms for a second's worth of frames between polls (0x10b8dca0 to 0x10b8ddb0). E. The NTSC model run shows no one-second gap between `STATUS SENSE` and `CURRENT TIME SENSE` in play, so the flag was off there (I).
 
 **Serial setup** (0x10b8aa40, after `open` with `O_RDWR`, no `O_NDELAY`): all stream modules are popped, 38400 baud 8 data bits odd parity, `VMIN` 0 and `VTIME` 1 (100 ms), ioctl 0x7a02 (`SIOC_RS422`) with 1, and ioctl 0x7a03 (`SIOC_ITIMER`, the driver's input hold time) with 0 unless the environment variable `DL_VTR_ITIMER_VALUE` is set. E. A command flushes input (`TCFLSH`), writes, and reads the reply before the next command (0x10b8ff20, 0x10b90150, 0x10b90720). With `VTIME` set, a read returns as soon as bytes arrive; the remaining bytes are read at once, and only a 100 ms silence or an error sleeps 100 ms and fails the command. The 1 ms and 3 ms sleeps in the other receive paths (0x10b904f0, 0x10b903a0) apply only when the port flag set at open is zero. E; that the flag means a STREAMS device, which an IRIX serial port is, is I (the same flag gates popping the stream modules).
 
-**To confirm in a model run:** run `par -s -SS -p <smoke pid>` in the guest during a take and compare the times of the serial `write` and `read` calls with the VL event reads and `nanosleep`. Replies read within a few milliseconds of their request, with long gaps between requests, put the delay in the capture loop.
+### 23.5 The capture loop and what it blocks on
+
+`DivoVideoCaptureSubSystemWait` (0x10f2eaf0) is one loop from 0x10f2ec28 to 0x10f2f68c. `VtrInputClipDivo` calls it at 0x10b7fc8c whenever `VideoDevice` is not 3. One pass handles one VL event: `select` on the VL event descriptor only, then one `vlNextEvent`. It never calls `vlPending`, never drains the queue and never discards a `VLTransferComplete`, so events that arrive during a slow pass wait in the VL queue and are handled one per pass. E.
+
+| Blocking call, in loop order | At | Waits for, and timeout | Rating |
+|---|---|---|---|
+| `select`, VL descriptor only | 0x10f2ece8 | an event, 1,100,000 / frame rate microseconds (36.7 ms at 29.97). After any `select` has returned 1, a timeout is ignored. Before that it depends on a stack word the routine never writes | E; the word's first value U |
+| `vlNextEvent` | 0x10f2ed1c | the next event, no timeout | E |
+| `MsecSleep(vtrPreGetLocationDelay)` | 0x10f2eeac | with the delay at 0, `nanosleep` of zero then `sginap(0)` (`MsecSleep` is 0x114c2990) | E; that nothing sets the delay is U |
+| send `CURRENT TIME SENSE`, or `STATUS SENSE` | 0x10f2eeb8, 0x10f2ee7c | a process-local semaphore (uncontended with the poll task stopped), input flush and `write` | E (calls), I (uncontended) |
+| `dmBufferMapData` | 0x10f2eed4 | no timeout | E |
+| picture draw and buffer swap (callback 0x10b83090) | 0x10f2f0c0 | `VideoMemoryDrawPicture` of the captured frame and `xgSwapbuffers`, every pass (with 12-bit video the swap is every other MSC). The draw is skipped when `DL_XTHD_NOSHOW` is set. Time spent in the graphics pipe has no timeout | E (calls), U (duration) |
+| read the reply | 0x10f2f100 (location), 0x10f2f0e0 (status) | serial `read` with `VTIME` 1: 100 ms of silence, then a 100 ms sleep and failure (0x10b90720) | E |
+| wait for the line-move task, after the In point only | 0x10f2efe4 and 0x10f2f238 | `MsecSleep(1)` up to 1000 times each, until the task "Input Divo Move Line" (0x10f2e5b0) clears the buffer pointer at 0x11ca0234; that task itself polls with `MsecSleep(1)` and waits for a free memory buffer | E; the real length of a 1 ms sleep on IRIX is I (up to a 10 ms tick) |
+
+Every tenth pass also runs a stop check (callback 0x10b82e10, a pointer-press poll), which does not wait.
+
+### 23.6 One location request per event unless the timecode jumps
+
+Each pass for reason 11 (`VLTransferComplete`, and reason 8) adds 1.0 to a predicted timecode (0x10f2ee08 to 0x10f2ee24). After reading a location reply, if the capture position `d` (below) is under -3 or 3 and over, the loop compares the reply with the prediction (0x10f2f13c to 0x10f2f19c). If they differ by 0.001 frame or more, the prediction is reset to the reply and a flag is set, and **the next event sends `STATUS SENSE` in place of `CURRENT TIME SENSE`** (0x10f2ee70 to 0x10f2eea0, read back at 0x10f2f0c8 to 0x10f2f0ec). E.
+
+So a location is asked for on every event only while the deck's timecode advances exactly one frame per event handled. A late pass, two events handled back to back or a lost event makes the reply differ, and costs the following event's location request. The limit is one request in two, about 15 a second at 30 events a second, when every reply differs. Nothing else in the loop skips a request: it does not wait for a reply across events, because each reply is read in the pass that sent its request. E.
+
+**On real hardware**, with 30 completions a second, a 2.4 ms reply and a deck running from the same video reference, every reply should match and the rate should be about 30 a second. I: nothing was measured on hardware.
+
+**In the model** the deck logs of 2026-12-23 (`evidence/discreet-deck-smoke50-20261223`, older runs than the ones that prompted this reading) follow the rule. Counted from 0.2 s to 6 s after each `PLAY`, over commands less than 200 ms apart, 991 of 1117 replies that had jumped were followed by `STATUS SENSE`, and 1224 of 1315 replies that had advanced by one frame per command were followed by `CURRENT TIME SENSE`. The window includes some status waits of 23.1, which alternate anyway. Why passes come late or bunched in the model is U; the draw and swap, the zero-length sleeps and event delivery are the candidates.
+
+### 23.7 The In point is an exact frame match
+
+`d` is the latest location reply minus the trigger In timecode, truncated to a frame, minus `VtrGetPlayDelay` (callback 0x10b825a0, called at 0x10f2f33c on each pass while fewer than 10 frames have been kept). Capture starts only on a pass where `d` is 0 (0x10f2f354 to 0x10f2f3a4); with field-mode video the low bit of the buffer's MSC must also match a value taken at entry. A positive `d` before the start logs "Failed to sync with frame reference" (0x10f2f3d0 to 0x10f2f400). The prediction of 23.6 is never used for this test, and no UST/MSC interpolation is done. E.
+
+On a `STATUS SENSE` pass the location is the previous one. Those passes stop while `d` is between -3 and 2, so the approach to the In point gets one location request per event, and a single reply that jumps from -1 to +1 misses it. E.
+
+### 23.8 What a par trace would settle
+
+`par -s -SS -i -o <file> -p <smoke pid>` in the guest during a take. For the capture process, take the time between returns of the event read and split it into: `select`, the `ioctl` behind `vlNextEvent`, `nanosleep` and `sginap`, the serial `ioctl`, `write` and `read`, and the graphics calls of the draw and swap. Passes longer than 33 ms show which call makes the reply jump; `select` returning at once on consecutive passes shows a backlog. After the In point add the `nanosleep` calls waiting on the line-move task. A second run with `DL_XTHD_NOSHOW=1` in Smoke's environment tests the draw and swap without a trace.
 
 ## Not done
 
