@@ -14,6 +14,11 @@ one-wire and serial drivers) or a published capture, and a driver is established
   after arming, and an expiry raises the receive-timeout interrupt; the driver then drains the ring and re-arms. **Established**
   as established (driver order); the exact hardware restart rule is **unknown**, settled by the IOC3 specification or a
   bus trace of an idle line.
+- **Zero hold time.** When a program asks the IRIX 6.5.7 serial driver for no input buffering (`SIOC_ITIMER` 0, as Smoke 5.0
+  does on its deck port), the driver's receive-timeout routine (`ioc3_rx_timeout` in `sio_ioc3.c`) programs a threshold of one
+  ring entry and a timer reload of 0. A ring entry holds four bytes, so a shorter reply reaches memory only through the timer
+  or a drain command: a model has to drain promptly with a reload of 0, not treat the timer as off. **Established** for what
+  the driver writes; what the chip does with a zero reload is **unknown** (the IOC3 specification would settle it).
 - **Ethernet receive timer.** Same idea, different register; its tick is **unknown**, see [ethernet.md](ethernet.md).
 
 ## PS/2 keyboard and mouse

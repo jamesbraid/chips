@@ -1308,7 +1308,7 @@ Status bit names come from `VtrPrintStatus` (0x10b6f1e0). The Sony reply parser 
 
 When the last allowed retry fails the take ends (0x10b7fa54); the model run showed "VTR : Edit aborted" then, and that link is I. The on-screen "VTR INPUT : Frame %d dropped. Retry %d." is `VTR_INPUT_RETRY`, printed at the start of every retried attempt (0x10b7f6c0 to 0x10b7f6d8) whatever caused it, so it is not evidence of a dropped video frame. E.
 
-In the model run the deck stand-in reported `PLAY` with servo lock and Data-1 bit 7 clear. Smoke sent `SHUTTLE FWD 00` and started the next attempt 11 to 13 s after each `PLAY`, about 6 to 7 s past a 01:14:00:00 In point reached after a 5 s preroll. That the ignored 10 s STANDBY wait followed by the immediate STANDBY check is the cause is I: the timing and the status bytes fit, and no run with the bit set has been made.
+In the first model run the deck stand-in reported `PLAY` with servo lock and Data-1 bit 7 clear. Smoke sent `SHUTTLE FWD 00` and started the next attempt 11 to 13 s after each `PLAY`, about 6 to 7 s past a 01:14:00:00 In point reached after a 5 s preroll. A rerun that keeps the bit set in play got a take through (seventh of seven), so the STANDBY wait was the cause of the first run's failure (E for the model run).
 
 ### 23.2 What the model must supply
 
@@ -1316,7 +1316,26 @@ The deck, not Galileo: `STATUS SENSE` Data-1 bit 7 set in `PLAY`, with PLAY (Dat
 
 ### 23.3 The In point itself
 
-Once those waits pass, `DivoVideoCaptureSubSystemWait` (0x10f2eaf0) starts keeping buffers when a callback (0x10b825a0) returns 0 for: deck location from the latest `CURRENT TIME SENSE` reply, minus the trigger In timecode, minus `VtrGetPlayDelay`. A negative value waits. A positive value before the start logs "Failed to sync with frame reference" and counts a dropped frame (0x10f2f3d0 to 0x10f2f400). E. So the location replies, sampled once per captured buffer, must reach the exact In frame without stepping over it (I). Whether the model's deck replies and Galileo's field rate stay close enough for that is U: no run has got this far.
+Once those waits pass, `DivoVideoCaptureSubSystemWait` (0x10f2eaf0) starts keeping buffers when a callback (0x10b825a0) returns 0 for: deck location from the latest `CURRENT TIME SENSE` reply, minus the trigger In timecode, minus `VtrGetPlayDelay`. A negative value waits. A positive value before the start logs "Failed to sync with frame reference" and counts a dropped frame (0x10f2f3d0 to 0x10f2f400). E. So one reply must fall on the exact In frame: if two successive replies straddle it, the take is retried (I). Model runs have captured on some takes and failed on most.
+
+### 23.4 What paces CURRENT TIME SENSE
+
+Same binary. Two senders exist, and only one is active at a time.
+
+| Sender | When | Pace | Rating |
+|---|---|---|---|
+| Capture thread | `VtrInputClipDivo` stops the poll task with `VtrLocationProcess(1)` (0x10b7f07c) and restarts it at 0x10b80334 | In the capture loop, one request per `VLTransferComplete` event: `MsecSleep(vtrPreGetLocationDelay)` then `VtrSendLocationRequest` (0x10f2eeac to 0x10f2eeb8), and `VtrGetLocationValue` reads the reply later in the same iteration (0x10f2f100). The delay is a zero-initialised variable unless the configuration sets it. In the status waits of 23.1 the loop alternates location and status requests | E; delay value U |
+| Poll task (body 0x10b8d9b0) | otherwise | `MsecSleep(1000/fps)` = 33 ms (0x10b8db8c), `STATUS SENSE`, `MsecSleep(10)` (0x10b8ddd4), `CURRENT TIME SENSE`, then `MsecSleep(100)` more when the status has LOCAL, NO_CASSETTE, STOP or STILL (mask 0x483, 0x10b8e06c to 0x10b8e09c) | E |
+
+While the task runs, the other callers' send does nothing and their receive returns the task's last timecode (driver table at 0x11a70848, entries +0xa8 = 0x10b8e820 and +0xac = 0x10b8e910). E.
+
+So the replies per second during a take are the capture loop's iterations per second. Nothing in the serial path limits them to 3 to 15; a loop that runs that slowly is waiting for events or doing its buffer work (I, which of the two is U). The idle poll's 26 ms and 156 ms gaps are the task's two sleeps with 10 ms scheduling ticks (I).
+
+The task can also count timecode itself: in `PLAY` with servo lock, and when a flag set from `VideoTiming == 0` at port setup (0x10b8a924) is on, it advances the last timecode one frame every 33 ms for a second's worth of frames between polls (0x10b8dca0 to 0x10b8ddb0). E. The NTSC model run shows no one-second gap between `STATUS SENSE` and `CURRENT TIME SENSE` in play, so the flag was off there (I).
+
+**Serial setup** (0x10b8aa40, after `open` with `O_RDWR`, no `O_NDELAY`): all stream modules are popped, 38400 baud 8 data bits odd parity, `VMIN` 0 and `VTIME` 1 (100 ms), ioctl 0x7a02 (`SIOC_RS422`) with 1, and ioctl 0x7a03 (`SIOC_ITIMER`, the driver's input hold time) with 0 unless the environment variable `DL_VTR_ITIMER_VALUE` is set. E. A command flushes input (`TCFLSH`), writes, and reads the reply before the next command (0x10b8ff20, 0x10b90150, 0x10b90720). With `VTIME` set, a read returns as soon as bytes arrive; the remaining bytes are read at once, and only a 100 ms silence or an error sleeps 100 ms and fails the command. The 1 ms and 3 ms sleeps in the other receive paths (0x10b904f0, 0x10b903a0) apply only when the port flag set at open is zero. E; that the flag means a STREAMS device, which an IRIX serial port is, is I (the same flag gates popping the stream modules).
+
+**To confirm in a model run:** run `par -s -SS -p <smoke pid>` in the guest during a take and compare the times of the serial `write` and `read` calls with the VL event reads and `nanosleep`. Replies read within a few milliseconds of their request, with long gaps between requests, put the delay in the capture loop.
 
 ## Not done
 
