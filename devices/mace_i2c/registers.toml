@@ -19,10 +19,10 @@ doc = """
 Bus configuration and reset, bits 5:0 (established, printed pages 150 and 151, tables 76 and 79). Bits 0 to 3 are read/write and reset to zero. Bits 4 and 5 are read-only input levels with no fixed reset value, so the register has no single reset value and the generated reset column reads unknown (table 79 marks bits 4 and 5 X; bits 3:0 are zero after reset). The shipped IRIX video driver's configuration helper reads it and writes it back with the bits selected by its mask replaced, only the low four bits; it writes 1 to request a bus reset."""
 
 [registers.config.fields]
-reset = { bits = [0, 0], grade = "established", doc = "One resets the interface's internal state machines; zero releases the reset (printed page 151); resets to zero, table 79)." }
-fast_mode = { bits = [1, 1], grade = "established", doc = "One selects the 400 kHz data rate; zero selects the default 100 kHz (printed page 151); resets to zero, table 79)." }
-data_pin_override = { bits = [2, 2], grade = "established", doc = "One pulls the external data line low; zero has no effect (printed page 151); resets to zero, table 79)." }
-clock_pin_override = { bits = [3, 3], grade = "established", doc = "One pulls the external clock line low; zero has no effect (printed page 151); resets to zero, table 79)." }
+reset = { bits = [0, 0], grade = "established", doc = "One resets the interface's internal state machines; zero releases the reset (printed page 151; resets to zero, table 79)." }
+fast_mode = { bits = [1, 1], grade = "established", doc = "One selects the 400 kHz data rate; zero selects the default 100 kHz (printed page 151; resets to zero, table 79)." }
+data_pin_override = { bits = [2, 2], grade = "established", doc = "One pulls the external data line low; zero has no effect (printed page 151; resets to zero, table 79)." }
+clock_pin_override = { bits = [3, 3], grade = "established", doc = "One pulls the external clock line low; zero has no effect (printed page 151; resets to zero, table 79)." }
 data_in = { bits = [4, 4], grade = "established", doc = "Read-only. The current level of the data line. Reset not fixed (printed page 151)." }
 clock_in = { bits = [5, 5], grade = "established", doc = "Read-only. The current level of the clock line. Reset not fixed (printed page 151)." }
 
@@ -32,7 +32,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = """
-Labelled reserved in the register table, with the note that it aliases the configuration register above. Bits 5:0 only (established, printed page 150, table 76). The table gives no access type; rw here follows the alias note (inferred), and no write behaviour is specified (unknown; settled on a part by writing the alias and reading it and the configuration register back). This section records no access to it. Reset is the configuration register's, not given separately."""
+Labelled reserved in the register table, typed RW, bits 5:0, with the note that it aliases the configuration register above (established, printed page 150, table 76). Its reset is the configuration register's. No held software accesses it."""
 
 [registers.control]
 offset = 0x10
@@ -67,7 +67,7 @@ name_source = "public"
 name_cite = "Linux asm/ip32/mace.h struct mace_i2c data; MACE I/O ASIC Specification, chip revision 2.0, table 76 (Data)"
 from = "census: 5 sites, 1 routines"
 doc = """
-Bus data, bits 7:0, reset to zero (established, printed page 150, table 78). The register text says a write starts a write cycle when control bit 1 is one, and a read starts a new read cycle. Control bit 1 is one for read in table 77 (printed page 150), so the two tables disagree about the write case. The disagreement is not resolved here (see devices/mace_video_out/mace-video.md). The shipped IRIX video driver's read and write routines store the chip address byte and the register number byte through it and read it back after the transfer."""
+Bus data, bits 7:0, reset to zero (established, printed page 150, table 78). The register text says a write starts a write cycle when control bit 1 is one, and a read starts a new read cycle. Control bit 1 is one for read in table 77 (printed page 150), so the two tables disagree about the write case. The VINO specification has the same sentence and the same control table, and IRIX sends every byte with bit 1 clear, so the control table's sense is used; what a data write with bit 1 set does on silicon is unknown. The shipped IRIX video driver's read and write routines store the chip address byte and the register number byte through it and read it back after the transfer."""
 
 [registers.data.fields]
 byte = { bits = [7, 0], grade = "established" }
