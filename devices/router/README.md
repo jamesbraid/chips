@@ -133,9 +133,12 @@ Linux v2.5.0, and they match; the other macros were not compared. The machine-re
 - **Port block (E).** The header computes the base of link `L` (1 to 8) as `((L+1) & 0xe) << 15 | ((L+1) & 1) << 11`,
   the same expression the IP35 census inferred from the kernel.
 - **Local routing table (established for positions, unknown for meaning).** At the port base plus `0x200`, 128 entries of 8 bytes,
-  entry `x` at `+8x`. Each entry holds eight 3-bit fields; field `L` sits at bits `4(L-1)+2` down to `4(L-1)`, so
-  field 1 is bits 2:0 and field 8 is bits 30:28. The header gives no meaning for a field value, and bits 31 to 63
-  have no name.
+  entry `x` at `+8x`. Each entry holds eight fields in 4-bit slots; field `L` sits at bits `4(L-1)+2` down to `4(L-1)` (the header's 3-bit
+  width), so field 1 is bits 2:0 and field 8 is bits 30:28. The header gives no meaning for a field value, and bits 31 to
+  63 have no name. The IP35 PROM 6.210 does not write eight fields: each entry it writes is one value 0 to 15 in bits 3:0
+  (`0xf` marks an unset one; [router table distribution](../../platforms/ip35/metarouter-route-and-roles.md#router-table-distribution-e)),
+  which three bits cannot hold. The width the silicon uses is Unknown: a router register document or a read of a
+  programmed table would settle it ([router_sn1 registers](../router_sn1/registers.md)).
 - **Global routing table (established for the PROM's use, unknown for the header).** At the port base plus `0x100`. The header names
   the base but gives neither an entry count nor an entry layout. The IP35 PROM 6.210 writes 16 words at
   `P(L)+0x100+8i`, one per destination meta number (destination node number >> 7), each a single 0 to 15 value in its
@@ -194,3 +197,17 @@ Behaviour that is not a register is in [behaviour.md](behaviour.md).
 | board wiring | [router_origin2000 boards](../router_origin2000/README.md#boards) and [Revision, byte order and wiring](behaviour.md#revision-byte-order-and-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 7 hardware-only, 9 model approximations listed below.
+
+- IP35 cold reset clears every register and table to zero; the page calls all IP35 reset values unknown.
+- IP35 protection configuration and remote reset mask reset to zero, bits 63:8 of the mask are not stored.
+- No interrupt is raised toward a Hub on any port error; the page leaves whether a Router has such a pin unknown.
+- IP27 model refuses table directions 6 to 15; the page calls the chip's response unknown.
+- IP27 model refuses every lookup when force-local and meta-identifier-valid are both clear; the page calls that case unknown.
+- IP27 model holds an unwritten table entry as invalid: a read gives zero and a lookup that selects it is refused; the page calls reset contents undefined.
+- IP35 model's ordinary profile keeps only bits 3:0 of each local and global table entry, where the header names eight 3-bit fields per entry; the page calls the silicon's width unknown.
+- IP35 model clears every register, table and image when it goes offline (unpowered or held in reset); the page states nothing about this, and the QEMU manual page calls what such a chip keeps unknown.
+- IP35 model does not route through the meta table ("meta routing is not modelled"), so the 16-entry meta table is stored and never used to route.

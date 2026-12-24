@@ -24,7 +24,7 @@ by a Router register document or a read of the registers on an idle router befor
 ## Link state
 
 Each port comes up when its peer does: link-working sets, reset-failed stays clear, and eight-bit mode reflects the width
-negotiated at the port's last link reset. The kernel reads reset-failed set as a port that never came out of reset and both
+negotiated at the port's last link reset ([port link reset and forced eight-bit mode](../router_origin2000/register-map.md#port-link-reset-and-forced-eight-bit-mode)). The kernel reads reset-failed set as a port that never came out of reset and both
 bits clear as a port that came up and then dropped; which an unconnected port reports is not fixed by any source. Every
 reader of a Router's status register learns the arrival port from bits 48:46, which the chip fills per request; the PROM
 uses that field to learn the topology and to pick the per-port error register of the link it just crossed. A port shuts
@@ -39,8 +39,8 @@ polling, and the kernel polls every router every 2 seconds. Nothing read raises 
   settle it.
 - Each port's status/error register and its clearing alias are one register at two addresses. The plain address inspects
   (write-one-to-clear in the register table); a read of the alias inspects and clears. The PROM's diagnostic path also
-  writes zero to the alias, expecting it to clear the counters. That establishes established at the alias only,
-  not that nonzero writes store at either address or that zero clears the plain register.
+  writes zero to the alias, expecting it to clear the counters. That zero write is established for the alias only;
+  it does not show that nonzero writes store at either address or that zero clears the plain register.
 - The kernel's periodic poll reads each port's histogram and clearing alias every 2 seconds.
 
 ## Reset fences
@@ -66,12 +66,14 @@ next chip's turn count, which replaces d in the outgoing header. Firmware initia
 fields only where a later router needs a direction, so a one-router path ends successfully with the selected entry still
 `0xffffff`. Values 6 to 15 consumed at a router are unsupported and the chip's response to them is unknown, as is the
 meaning of the meta-identifier-valid bit when clear. One PROM routine that clears tables writes an 18-bit pattern and has
-no caller; table fields are 4 bits wide everywhere on the boot path.
+no caller; table fields are 4 bits wide everywhere on the boot path. The bit split above is the IP27 router's (32 meta
+entries, 16 local). The IP35 PROM indexes its 16-entry global table (inferred to be the header's meta table) by node number
+>> 7 and its 128-entry local table by the low seven bits ([routing tables](README.md#routing-tables-and-remote-reset-mask-public-header-only)).
 
 ## Parameters
 
-The PROM's table distribution rewrites the age wrap to `0x20` on every router (on a system of more than 64 Hubs: age wrap
-`0xfe`, tail-timeout wrap `0xafe`, bypass disabled). The kernel then sets age wrap `0x20`, tail-timeout wrap `0xafe` and
+The PROM's table distribution rewrites the age wrap to `0x20` on every router, except on a system of more than 64 Hubs,
+where it writes age wrap `0xfe`, tail-timeout wrap `0xafe` and bypass disabled. The kernel then sets age wrap `0x20`, tail-timeout wrap `0xafe` and
 enables bypass unless a MetaRouter is present or a tunable disables it. Diagnostic-parameter send-data-error bits are
 toggled only by the PROM's heavy-mode and manufacturing diagnostics to inject one LLP error. Force-eight-bit bits 17:12 and
 the port resets are used together by the PROM's power-fail workaround on partitioned systems and by IRIX at boot and
@@ -91,7 +93,7 @@ reply fails at once). The boot path per Hub:
    read the NIC through the one-wire register, store it, unlock), take the arrival port from status bits 48:46, revision from
    bits 7:4 and MetaRouter flag and slot from bits 11:8, save the six status/error registers, check the link with 64 reads of
    scratch 0 (fail if a check-bit count grew by more than 5), read the protection configuration, mark fenced ports, and
-   queue each up port for probing. A path is at most 15 hops.
+   queue each up port for probing. A path is at most 15 hops: the vector register's sixteen nybbles must end in a zero one, and the PROM refuses to probe further ([register map](../router_origin2000/register-map.md#facts-the-public-sections-lack), from IRIX source).
 3. Global master: assign node numbers and meta identifiers, compute shortest paths, then for each router read global
    parameters, set the age wrap, lock, set scratch 0 bits 59:56 and bit 60, set force-local, meta-valid and meta identifier
    in the protection configuration, and write all 16 local and 32 meta entries (24-bit values with `0xf` in unrouted
