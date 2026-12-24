@@ -1,7 +1,7 @@
 // @generated from devices/cobalt_mc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a22191f969b44b38b8cba4ab4dd43ad9fc5f0663a4874c1d79b4db95ea7ef6a7
+// input sha256 cb696310f1364ee0fef06d85706db2eae78d81727892c78ceadb580e3a312ff0
 // Cobalt memory controller of the SGI Visual Workstation 320 and 540: ECC control, error reporting and the bank registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -157,7 +157,7 @@ pub mod error_status {
         }
     }
 }
-/// Memory error address, printed by the HAL as the address of the error. The PROM self-test reads it after a failed read-back and adds the failing byte l (established)
+/// Memory error address, printed by the HAL as the address of the error. The PROM self-test reads it after a non-zero error status and adds the failing b (established)
 pub mod error_address {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x28;

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a22191f969b44b38b8cba4ab4dd43ad9fc5f0663a4874c1d79b4db95ea7ef6a7 */
+/* input sha256 cb696310f1364ee0fef06d85706db2eae78d81727892c78ceadb580e3a312ff0 */
 /* Cobalt memory controller of the SGI Visual Workstation 320 and 540: ECC
  * control, error reporting and the bank registers */
 #ifndef COBALT_MC_GEN_H
@@ -18,9 +18,9 @@
  * read-modify-write before it sizes memory; none depends on a value read before
  * the first write. The NT HAL clears it at start-up and sets bit 0, together
  * with the CPU block's control bit 0, to turn ECC checking on (halborg.dll 1.3,
- * HalpEccControl). Other bits are not touched by any software read. One PROM
- * routine the automatic self-test does not reach writes 2 (bit 1 only) before a
- * test store; the meaning of bit 1 is unknown.
+ * HalpEccControl). Other bits are not touched by any software read. The PROM
+ * self-test's ECC RAM Bus row opens by writing 2 (bit 1 only) before a test
+ * store, then writes 1; the meaning of bit 1 is unknown.
  */
 /* ecc_control: rw32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
  * (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings;
@@ -103,8 +103,8 @@
 
 /*
  * Memory error address, printed by the HAL as the address of the error. The
- * PROM self-test reads it after a failed read-back and adds the failing byte
- * lane's offset (README, Error behaviour).
+ * PROM self-test reads it after a non-zero error status and adds the failing
+ * byte lane's offset (README, Error behaviour).
  */
 /* error_address: r32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
  * (Recovery CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings;
@@ -152,11 +152,12 @@
  * back its own pattern), 2 (the blocks alias, a 32 MiB-class module, or a
  * partial result) or 0 (nothing there; slot 0 is never stored as 0). It reads
  * all sixteen back into CMOS, and the main module counts only slots at 3 as 128
- * MiB banks. The registers must read back what was written. Whether any bit has
- * a hardware meaning beyond those three codes is unknown: a reading of bit 0 as
- * populated, bit 1 as 128 MiB and bit 2 as absent or bad does not fit the
- * stored code 2, so only the codes are stated. The write side is inferred; the
- * read side is established as a value the main module compares.
+ * MiB banks. The registers must read back what was written. The main module
+ * reads the bits one by one (bit 2 absent or bad, else bit 0 populated, bit 1
+ * 128 MiB rather than 32 MiB), so the stored code 2 reads as not populated
+ * (1.0006@0xf02d60, 1.1005@0x1102cc0); whether the chip itself gives any bit a
+ * meaning is unknown. The write side is inferred; the read side is established
+ * as a value the main module compares.
  */
 /* bank: rw32, space mc, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3 (Recovery
  * CD-1 v1.1) and SGI PROM images 1.0002 to 1.1005, read as listings; see
