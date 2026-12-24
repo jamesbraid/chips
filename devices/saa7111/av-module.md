@@ -29,11 +29,13 @@ The driver writes the column for the timing in force, in ascending register orde
 
 ## Accesses after start-up
 
+Apart from the genlock pulse, the driver skips a write that would not change the last value written.
+
 | Access | When | Address |
 |---|---|---|
 | `0x02` and `0x09`: composite clears bits 2:0 of `0x02` and bit 7 of `0x09`; S-video sets them | input selection | `0x4a24` |
 | bus read of status `0x1f`, up to 4 times 1 ms apart, until `HLCK` (bit 6) is clear; `FIDT` (bit 5) set means 60 Hz | timing sense | `0x47bc` |
-| `0x0e` with `CDTO` (bit 7) set, written only if it differs from the last value written | genlock pulse | `0x48ec` |
+| `0x0e` with `CDTO` (bit 7) set, written every time | genlock pulse | `0x48ec` |
 | whole table again for the new timing, with the selected input's `0x02` and `0x09` bits | timing change | `0x4e40` |
 
 The same registers are also reachable field by field through the driver's control interface ([controls](../../platforms/ip32/media-modules.md#user-controls)).
