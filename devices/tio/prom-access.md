@@ -4,7 +4,7 @@ Question. Which TIO registers does the SHub 2 PROM read or write, in what order,
 PROM to finish with a TIO present? This page records the PROM side. The kernel side is on [the TIO page](README.md),
 [TIOCA](../tioca/README.md), [TIOCE](../tioce/README.md) and [TIOCP](../tiocp/README.md).
 
-**Not re-derived in this repository.** The SHub 2 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub2snprom.bin` (sha256 above, SAL 1.54), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xff400000` and compare the cited addresses.
+**Not re-derived in this repository.** The SHub 2 PROM image named below is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub2snprom.bin` (SAL 1.54; checksum in [the holdings list](../../references/irix-files.md#sn2-firmware-and-kernels)), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xff400000` and compare the cited addresses.
 
 **Images and method.** Read in full: `shub2snprom.bin` of snprom 10.54 (SAL 1.54, flat at `0xff400000`, SAL_B at `0xff401000`).
 Compared by constants and by the one table named below: `shub2snprom.bin` of snprom 10.40 (SAL 1.40) and `ip65prom.bin` of

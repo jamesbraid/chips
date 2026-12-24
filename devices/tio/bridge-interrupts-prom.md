@@ -6,7 +6,7 @@ Question. For a bridge behind a TIO (TIOCP, TIOCA, TIOCE), what does the SHub 2 
 
 **Method.** Whole image decompiled in Ghidra with the IA-64 module; the routines below were read in full and the constants, widths and branch conditions re-checked in an `ia64-linux-gnu-objdump` listing of the same bytes. Nothing was run and no hardware was read.
 
-**Grades.** *established*: read in the listing. *established*: what the PROM needs. *inferred*: reasoned. *unknown*: not settled.
+**Grades.** *established*: read in the listing, or what the PROM needs. *inferred*: reasoned. *unknown*: not settled.
 
 **Not the allocators.** Slot `+0x28` of the TIOCP, TIOCA and TIOCE bridge-type tables holds `0xff556670`, `0xff59fe30` and `0xff5b0290` (strings `pcibr_piotrans_addr`, `tioca_piotrans_addr` and `tioce_piotrans_addr`). These translate programmed-I/O addresses and are not interrupt code. The interrupt allocators are in the hub provider tables below.
 

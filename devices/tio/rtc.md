@@ -6,7 +6,7 @@ Question. What is the counter at `0x901c_0000 | NASID << 38` (the Prism TIO's cl
 
 **Not re-derived in this repository.** The SHub 1 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin` (sha256 above), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xffa00000` and compare the cited addresses.
 
-**Grades.** *established*: read in the listing or the source. *established*: what the PROM or Linux needs, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route.
+**Grades.** *established*: read in the listing or the source, or what the PROM or Linux needs, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route.
 
 ## Answer in short
 

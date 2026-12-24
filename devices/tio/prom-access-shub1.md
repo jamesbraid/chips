@@ -13,7 +13,7 @@ SAL 4.65 (snprom 10.15) and SAL 4.90 (10.40): those images were not in the works
 `ca_discover` and `tioca_space_to_xtalk` the same code and `tioca_attach` the same up to the closest-node loop; the register rows below
 are therefore 5.04 rows, and 4.65 is inferred to match.
 
-**Not re-derived in this repository.** The SHub 1 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin` (sha256 above), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xffa00000` and compare the cited addresses.
+**Not re-derived in this repository.** The SHub 1 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub1snprom.bin` (sha256 above), but apart from the bridge interrupt address (section 2), the two calls of the node-number method and the header-type and capability-list reads (section 4), no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xffa00000` and compare the cited addresses.
 
 Kernel side: the public linux-sn2 tree (`arch/ia64/sn/pci/tioca_provider.c`, `include/asm/sn/tioca.h`, `tioca_provider.h`,
 `pcibus_provider_defs.h`, `addrs.h`, `sn_sal.h`, branch `master-epic-sn2`) and the 2.6.5-7.308 reading on
@@ -153,7 +153,8 @@ at `0xffb750c6` clears bit 0 of the PROM's own descriptor field at `+60`, not a 
   slots, i = 0 to 7. For each the PROM reads `0x9000_1080 + 0x100 i` (target: bits 63:50 NASID, bits 19:4 the 16-bit pid) and `0x9000_1800 + 0x80 i` (non-zero means
   in use). An in-use slot with the same target is shared (a count at node object `+0xc50 + 4 i` is incremented). Otherwise the lowest free slot gets
   `0x9000_1080 + 0x100 i` := `NASID << 50 | pid << 4` and `0x9000_1800 + 0x80 i` := 1. The address it returns for a bridge to write to is the TIO register `0x9000_1000 +
-  0x100 i` (in the TIO's `NASID << 40` coretalk form). Free on release: `0x9000_1800 + 0x80 i` := 0, then `0x9000_1080 + 0x100 i` := 0. This is the four-immediate set the SHub 2 10.11
+  0x100 i` (in the TIO's `NASID << 40` coretalk form, with bit 38 set for chiplet 1: `0xffb79626` to `0xffb7968c` ORs `1 << 38`, `NASID << 40` and `0x40_9000_1000 + (i << 8)`, the same form as the
+  [SHub 2 image](bridge-interrupts-prom.md#the-address-one-slot-of-the-tios-own-interrupt-block-established)). Free on release: `0x9000_1800 + 0x80 i` := 0, then `0x9000_1080 + 0x100 i` := 0. This is the four-immediate set the SHub 2 10.11
   image had. Grade: established (offsets, widths, field positions), inferred (that a write to `0x9000_1000 + 0x100 i` raises the interrupt; the vector comes from the written data, as in the
   kernel's `vector << 56` destination form).
 
@@ -243,7 +244,7 @@ config address `window | 0x101_0000 | func << 8 | reg` (bus 0; `0xffb7b520`); a 
   prints "unexpected ca_pcierr_type" and goes on; then `0xb0` := 0, `0x58` := 1, `0xb8` := 0 and the read value is forced to all ones. An absent function therefore
   tolerates either a master abort with `int_status[0]` set, or a plain `0xffff` read with no error.
 - A vendor ID of `0xffff` is skipped; 0 prints "bogus vendor id" and a debug dump.
-- Whether the PROM also reads the header type (configuration offset `0x0e`) and writes the interrupt line (`0x3c`) as single bytes is **unknown** here: this page lists no 1-byte configuration access. Route: read the listing of `tioca_pci_init` (`0xffb7a680`) for byte loads and stores to those two offsets.
+- The PROM reads the header type (configuration offset `0x0e`) with a direct 1-byte load and tests bit 7 for a multifunction device (`adds r14=14` at `0xffb7a896`, `ld1.acq` at `0xffb7a8b0`), and walks the capability list with 1-byte loads from offset `0x34` (`0xffb7ada0` to `0xffb7ae20`; established, listing). Whether it writes the interrupt line (`0x3c`) is **unknown**: no direct store to that offset is in `tioca_pci_init` (`0xffb7a680` to `0xffb7b250`). Route: resolve the addresses of its indirect byte stores (`st1`) and of the configuration writes it makes through calls.
 
 Then BAR sizing and placement (writes `0xffffffff`, reads the size, writes the assigned address; pools memory `0xc0000` size `0x40000`, memory `0x100000` size
 `0xfff00000`, I/O `0x1000` size `0xefff`), the expansion ROM likewise, command register (offset 4) := 7 and status (offset 6) := 0 when every BAR fit.
@@ -285,7 +286,7 @@ Revision and closest NASID sit where Linux's `struct tioca_common` expects `ca_r
 | # | Row | Needed answer | Grade |
 |---|---|---|---|
 | 1 | TIO identity word, `GLOBAL(N, 0x1_0000_0000)` | 8-byte read, bits 27:12 `0x4422`, bits 31:28 a revision (the PROM brackets revisions 1 and 2; Linux's PV910244 flush workaround applies to revision 1 only; a model wanting 3 or more avoids them) | established (access), established (`0x4422`), unknown (real revision) |
-| 2 | `0x9006_0e80` | read/write 64 bits; PROM sets bits 45:32 and 53:48 (two RMWs); bits 31:28 = the revision in row 1 | established |
+| 2 | `0x9006_0e80` | read/write 64 bits; PROM sets bits 45:32 and 53:48 in one read-modify-write ([section 1](#1-identity-and-tio_node_id-established)); bits 31:28 = the revision in row 1 | established |
 | 3 | route and tables of section 2: `0xd002_4000/4800/5000/0000/0800/1000`, `0xd000_0020`, `0xd003_0490/0500/04b0/04c0/0520` | plain 8-byte storage | established (access) |
 | 3a | `0xd000_0010` and `0xd000_2010` (`TIO_NI0_LLP_RESET_EN`, `TIO_NI1_LLP_RESET_EN`) | 8-byte read/write storage; the reset value is unknown (a model reading 1 before the first store is a hypothesis, nothing in the PROM needs it); the partition-fence step stores 0 or 1 to each, once, never read back ([section 14](#14-erecting-partition-fences-with-a-tio-on-the-ring)). Without them the PROM stops at "Erecting partition fences" | established (access), unknown (reset) |
 | 4 | `0x9006_0700`, `0x901c_0000` (a clock counter: it must advance after a store, [section 15.1](#151-the-clock-check-and-clock-is-bad-established-harmless)), `0x901d_0080` (bits 58, 57, 40 set by the PROM; read back), `0x9006_0000/0280/0800/0a00 + 0x80 i`, `0xb000_8880/88a0 + 8 i` | plain storage, except `0x901c_0000` | established |
@@ -302,6 +303,9 @@ Revision and closest NASID sit where Linux's `struct tioca_common` expects `ca_r
 | 15 | TIOCA `0x38 0x40 0x48 0x78` (`0x38`/`0x40` from `tioca_intr_alloc`, `0x48`/`0x78` from the error-interrupt init) | stores accepted | established |
 | 15a | TIO interrupt slots `0x9000_1080 + 0x100 i`, `0x9000_1800 + 0x80 i`, i = 0 to 7 (reads at all eight on every allocation; zero reads mean free) and trigger `0x9000_1000 + 0x100 i` | 8-byte read/write storage; a write to the trigger register is what a bridge's interrupt address targets | established (access), inferred (trigger) |
 | 16 | I/O window `base + 0x300_0000` | reads and writes through `tioca_pio_safe` with the rev 1 or 2 `0xb000_8100` bracket | established |
+| 17 | port blocks `0xd000_0000 + 0x2000 n`, n = 0, 1: `+0x00`, `+0x48`, `+0x1040 + 0x10 i` | a linked port reads 9 in bits 3:0 of `+0x00` and non-zero bits 22:16 in the four `+0x1040` words; `+0x48` bit 35 clears when written 0 ([section 9](#9-tio_port_status-what-a-tios-two-numalink-ports-must-answer)) | established (access), inferred (meaning) |
+| 18 | `0x901d_0000`, lock pair `0x901d_0180` (release) and `0x901d_0188` (status) | `0x901d_0000` read/write; status bit 0 reads 0 when free ([section 13](#13-the-0x901d_0188-spin-lock-and-the-timeouts-that-carry-on)) | established (access), unknown (hardware) |
+| 19 | word link `0x9003_8000`, `8080`, `8100`, `8180` | needed for the PROM to count the TIO: the identity requests must be answered ([word-link page](word-link-shub1.md#register-contract)) | established (code) |
 
 What does not appear on any row (no store or load found in the functions read): `0xe8` `agp_dma_addr_extn`, `0xe0` `pci_dma_addr_extn`, `0x28` and `0x200` (the GART), `0x30`
 (`gfx_detach`). The kernel sets the GART ones. Nothing in the PROM or in Linux sets `0xe8` ([section 7.5](#75-agp_dma_addr_extn-0xe8-no-writer-in-the-prom-inferred-negative-unknown-who-sets-it)); who does is unknown.
