@@ -3,7 +3,7 @@
 ## Identification (read this first)
 
 **The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board.** Grade: controller **established**; "an M-Audio
-Revolution 7.1 under an SGI name" **inferred** (strong). Other names: DM8, "Iris Audio Processor: version MAD" (the `mad` driver), the ICE1724 (Envy24HT) audio controller, an M-Audio Revolution 7.1 under an SGI name, and the audio card seen in Tezro and Origin 350 captures behind the PCI-to-PCI bridge. Chip detail: [devices/ice1724](../ice1724/README.md). The evidence, in order of weight:
+Revolution 7.1 under an SGI name" **inferred** (strong). Other names: DM8, "Iris Audio Processor: version MAD" (the `mad` driver), the ICE1724 (Envy24HT) audio controller, an M-Audio Revolution 7.1 under an SGI name, and the audio function in Tezro tower captures, placed behind the PCI-to-PCI bridge (inferred, [Tezro bridge](../../platforms/ip35/tezro-ti-bridge.md)). Chip detail: [devices/ice1724](../ice1724/README.md). The evidence, in order of weight:
 
 1. **Established.** The IRIX 6.5.30 driver for it, `mad_dd.o` (IP35 build, SHA-256
    `905a72a73b0351378bc32c265ddae66b4f9f696b31e0eb9d65993acba78c1518`), registers for PCI vendor `0x1412`, device `0x1724` in
@@ -62,7 +62,7 @@ Machine support, graded separately:
 | Origin 350 / Onyx 350 / Onyx4 | tested hosts in 007-4077-001 p. 1 | established (SGI statement) |
 | Tezro rackmount | media options list names "DMediaPro DM8 Audio I/O PCI option", 007-4643-003, p. 34; the slot diagram (Figure 3-3) marks "Bus 2, slot 1" with "(optional audio)" under it, p. 42 | established (SGI statement) |
 | Tezro tower | options list "8-channel Digital Audio I/O board", 007-4564-001, p. 42. The text does not say DM8. | inferred that this is the DM8 (eight channels, same era) |
-| Fuel | the hardware guide (007-4480-001, pp. 39 and 42) lists a "Digital Audio I/O board"; it does not name DM8. A Fuel owner's hinv with `Iris Audio Processor: version MAD revision 1, number 1` and the post's subject "DM8 audio card" (Usenet message-id `V1UGh.52430$Da4.30732@newsfe6-gui.ntli.net`) | the user report is evidence a DM8 works on a Fuel; **not** an SGI support statement. Grade: **inferred** that a DM8 ran in a Fuel (one user's own hinv and post subject; the MAD revision 1 line is the one the DM8 note gives for the board, but the line names the audio processor, not the card); SGI support: **unknown** |
+| Fuel | the hardware guide (007-4480-001, pp. 39 and 42) lists a "Digital Audio I/O board"; it does not name DM8. A Fuel owner's hinv with `Iris Audio Processor: version MAD revision 1, number 1` and the post's subject "DM8 audio card" (Usenet message-id `V1UGh.52430$Da4.30732@newsfe6-gui.ntli.net`) | 13 of 36 published Fuel hinv captures show MAD revision 1 (the table in [audio-drivers.md](../../software/kernel/audio-drivers.md), **established** as a count), and one [real Fuel's inventory](../../platforms/ip34/fuel-board.md#pci-option-slots) shows it for an owner-fitted M-Audio Revolution 7.1. **Inferred** that a DM8 ran in a Fuel (the post above; the MAD line names the audio processor, not the card); SGI support: **unknown** |
 | Octane/Octane2 | `mad_dd.o` is in the IP30 build; the DM8 note does not list it | unknown: the driver carries a probe, nothing says SGI supported the board there. No MAD line appears in 29 Octane and 3 Octane2 captures of the published hinv corpus (the table in [audio-drivers.md](../../software/kernel/audio-drivers.md)), which shows no use but is not evidence of absence. The held Octane (007-3435-004) and Octane2 (007-4207-002, 2000 to 2002) owner's guides predate the board (2004) and name no digital-audio option board, so their silence does not decide it. Settling test: an Octane or Octane2 option list dated after 2004 (none held), or a capture from an owner who installed one |
 
 ## What the IRIX driver expects (`mad_dd.o`, IP35 build)
@@ -73,14 +73,14 @@ Register-level tables and byte-lane rule: [devices/ice1724](../ice1724/README.md
   PCI priority 1, then `mad_create_subsys`.
 - **Revision.** Config byte `0x08` is placed in the hinv entry (revision 1 expected, see above).
 - **Setup order** (`mad_create_subsys`): register the error handler, create the hardware-graph character device (the object's strings include `MAD%d`, `audio` and `mad_subsys`), add the inventory entry, read the EEPROM and copy it to the controller (or `0x40` to the configuration
-  byte if no EEPROM), read the configuration (`0x414`), then for the Revolution path run `mad_init_revolution` and
-  `mad_set_rate(48000)`; otherwise write four AC'97 registers.
+  byte if no EEPROM), read the configuration (`0x414`), then run `mad_init_revolution` (Revolution path) or write four AC'97 registers
+  (otherwise), and on both paths call `mad_set_rate(48000)` (`0x368`..`0x3e4`).
 - **Interrupts.** None. No interrupt allocation or connection is imported by the object. Position is polled.
 - **DMA.** Three streams. Analog capture at BAR1 `0x20`/`0x24`, multichannel analog playback at `0x10`/`0x14`, digital output at
   `0x40`/`0x44`; start/stop through BAR1 `0x18` with a software shadow. Capture samples are shifted right by 8 after reading.
   A buffer is translated with the Bridge's DMA address call; address limits are not established.
 - **Rates.** `mad_set_rate` (`0x2268`) clamps and maps to a code in BAR1 `0x01`, sets the "128x" bit in BAR1 `0x02` for 120 kHz and
-  above, pulses BAR1 `0x05` bit 7, and reprograms both converters with speed-dependent registers.
+  above, pulses BAR1 `0x05` bit 7, and reprograms both converters with speed-dependent registers. The rate code is always written; the rest, converter writes included, runs only when CCS05 bit 7 (the I2S converter flag, EEPROM byte 7) is set (`0x22bc`, `0x22e4`), with the converters muted around it and the earlier mute state restored after.
 - **Clocks.** One crystal master clock, named "Internal Clock" (`CrystalMclk`), one clock generator. No external clock sync
   appears (**inferred** from the absence of other master-clock strings; the driver has strings for none).
 - **Interfaces** (strings at `0x6f10`..`0x7020`): Analog In (Line In, Microphone), Analog Out (Line Out), AES Out (AES Output).
@@ -89,7 +89,8 @@ Register-level tables and byte-lane rule: [devices/ice1724](../ice1724/README.md
 - **Timestamps.** The driver has no hardware time counter: `mad_enable_ust`, `mad_disable_ust`, `mad_reset_ust` and
   `mad_set_ust_offset` are 8-byte stubs, and `mad_get_hw_mscust` (`0x1340`) returns a software frame count plus a host time.
 - **Errors.** `mad_error_handler` (`0x4d0`) prints "DMA Write/Read Error" or "PIO Write/read error" with the PCI address.
-- **Mute.** `mad_gpio_mute` (GPIO 22); soft mute through converter register 1 (`mad_i2s_mute`, `0x2a88`).
+- **Mute.** `mad_gpio_mute` (GPIO 22); soft mute through converter register 1 (`mad_i2s_mute`, `0x2a88`, read in full): it sets or clears bit 0 of chip 1 register 1 and bit 1 of chip 2 register 1 from shadow bytes and writes both through `mad_gpio_write_spi_register`. After `mad_init_revolution` and the first `mad_set_rate`, chip 1 register 1 therefore holds `0x02` (de-emphasis off, unmuted) at 48 kHz and chip 2 register 1 `0x01` (un-reset, unmuted).
+- **Digital output.** `mad_read_configuration` sets the driver's digital-output flag from CCS07 bit 0 (`0x478`..`0x49c`), and `mad_start_subsys` (`0x650`) and `mad_create_interfaces` (`0xa44`) create the digital output only when it is set. CCS07 is EEPROM byte 9; with no EEPROM it keeps its datasheet reset `0x01`, so the flag is set.
 
 ## Chips on the board
 
@@ -113,7 +114,7 @@ and the controller's clock and DMA rules. Applied to this board:
 - **Inferred.** The input converter, if it is the AK5380, samples only from 4 to 96 kHz. Records at 176.4 and 192 kHz would then have no
   valid converter data, although the controller runs every stream at one rate.
 - **Inferred.** The DM8 has no S/PDIF output connector, so the transmitter is probably not fitted, though the IRIX driver exposes a digital
-  output stream. The datasheet's presence bit in CCS07 would settle it on a real board.
+  output stream whenever CCS07 bit 0 is set. The datasheet's presence bit in CCS07 would settle it on a real board.
 - **Unknown.** The XIN1 crystal. The datasheet allows 24.576 or 49.152 MHz on XIN1 (CCS04 bits 7:6) and 22.5792 MHz on XIN2. The IRIX driver copies the system
   configuration byte (CCS04) from EEPROM byte 6, so the board's EEPROM decides it; the driver's no-EEPROM default writes `0x40` (`mad_create_subsys` `0x34c`), which selects
   49.152 MHz. The driver's setting of the 128x bit for 120 kHz and above (`0x22f4`) does not discriminate: the datasheet forces it at 176.4 kHz on either crystal, and 192 kHz needs either the 49.152 MHz crystal or the 128x clock with 24.576 MHz, so both crystals fit. The QEMU model's stand-in EEPROM selects 49.152 MHz; neither choice has board evidence.
@@ -132,7 +133,7 @@ and the controller's clock and DMA rules. Applied to this board:
 | ICE1724 soft-reset effect on this chip (the sibling part's datasheet differs) | A measurement on a DM8; no published source for this chip |
 | Converter register field meanings | Answered on [the AK4381](../ak4381/README.md#register-map) and [AK4355](../ak4355/README.md#register-map) pages from the held AKM datasheets (MS0152-E-00 and MS0063-E-01). What stays open is whether the DM8 fits those parts at all, rated inferred above |
 | SGI part number, and whether SGI changed anything | SGI parts lists, or a board photograph |
-| Whether the Fuel and Octane support are real (driver present, board unlisted) | a Fuel or Octane hinv capture that shows the MAD line; the Fuel one exists as a user report |
+| Whether SGI supports the board on Fuel and Octane (driver present, board unlisted) | an SGI option list naming the DM8 for either; for Octane also a hinv capture that shows the MAD line. Fuel captures with the line exist (13 of 36), but the line does not name the card |
 | The AC'97 path's board | none in these media; could be an earlier or other-OEM board |
 
 ## Behaviour checklist
@@ -160,8 +161,8 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 333d1a3a9f61 on 2026-12-23: 2 gaps fixed, 8 hardware-only, 3 model approximations listed below. Partial: the linked ICE1724, AK4381, AK4355 and AK5380 pages and the Tezro and Fuel questions were checked at the anchors this page cites, not read in full.
+Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 8 hardware-only, 3 model approximations listed below.
 
-- The EEPROM image is a 19-byte stand-in the model writes with subsystem `0x1412:0x3630`, size and version bytes `0x13 0x02`, and byte 6 `0x43`; no board image is held.
+- The EEPROM image is a 19-byte stand-in the model writes with subsystem `0x1412:0x3630`, size and version bytes `0x13 0x02`, byte 6 `0x43` and byte 9 (CCS07) `0x01`, so IRIX creates a digital output the board has no listed connector for; no board image is held.
 - With no EEPROM answering, the model presents subsystem device `0x1724` and the driver takes the AC'97 path; the page leaves the no-EEPROM subsystem unknown.
 - The model's stand-in EEPROM selects the 49.152 MHz XIN1 crystal; the board's crystal is unknown.
