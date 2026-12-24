@@ -112,7 +112,7 @@ The L1 firmware image shipped with IRIX 6.5.30 (version 1.44.0, build stamp 2006
 `0xffe00000`) registers a local endpoint for **task 15 (`0xf`)** at `0xffe71842`, in the routine that also creates a queue
 named `SCAN_QUE` and a task named `SCAN_TSK` (entry `0xffe718cc`). So the kernel's `| 0xf` is a task number in the L1's table
 of local tasks (the table `packet_deliver` indexes for tasks 1 to 24); the other local tasks registered by the image are 1 to 6,
-10 to 12 and 14 to 20, each from its own init routine. The task's loop (`0xffe718cc` to `0xffe71bb4`):
+10 to 12, 14 and 16 to 20, each from its own init routine. The task's loop (`0xffe718cc` to `0xffe71bb4`):
 
 - Takes one packet at a time from `SCAN_QUE`. A packet must carry exactly one argument (byte at packet +0x20 equal to 1), of
   argument type 1 (low three bits of the byte at +0x24); otherwise it logs "Invalid Scan packet received" and drops it with
@@ -139,7 +139,7 @@ command with operation `0x88`, length 197 bits and a counter 0 to 7 (bit-reverse
 - It dispatches on the operation byte, bits 31:24 of header word 0 minus `0x80`, through a 20-entry table at `0xffe72a60`: `0x80` to `0xffe72a88`, `0x81` `0xffe72aba`,
   `0x82` `0xffe72aec`, `0x83` `0xffe72cc4`, `0x84` `0xffe72ef6`, `0x85` `0xffe73094`, `0x86` `0xffe731a0`, `0x87` `0xffe73296`, `0x88` `0xffe73316`, `0x89` `0xffe72b22`,
   `0x91` `0xffe72b8a`, `0x92` `0xffe72e04`, `0x93` `0xffe73324`; `0x8a` to `0x90` and anything above `0x93` copy the message "Invalid command specified in scan packet." into the error buffer and fail.
-  The kernel sends `0x80`, `0x83`, `0x84` and `0x88` only; the arms of the other operations were not read (route: disassemble the arm addresses listed here in the L1 1.44.0 package 1 image of the IST 3.24 disc, and the same dispatcher in 1.24.8 and 1.32.15 for the revision comparison, which so far rests on sysco's similarity scores alone).
+  The kernel sends only `0x88` (through `read_rr_reg`); the wrappers that build `0x80`, `0x83` and `0x84` have no caller in the held objects; the arms of the other operations were not read (route: disassemble the arm addresses listed here in the L1 1.44.0 package 1 image of the IST 3.24 disc, and the same dispatcher in 1.24.8 and 1.32.15 for the revision comparison, which so far rests on sysco's similarity scores alone).
 - Header word 2 bit 29 selects byte-swapping of the payload words on the way in and out (the field the kernel's `l3_bigend` sets, above) and bit 27 and bit 31 are passed on as flags.
 - On exit it stores 1 in bits 15:8 of header word 0 on success and 0 on failure, and the reply carries the same block, so the kernel's status byte is that result.
 - Operation `0x88` (the kernel's `read_rr_reg`) runs a routine whose failure texts all begin `Read_Router_Hist:` (`scan_init failed`, `reset failed`, `Illegal brick type`, `jmstr_scan IR failed`,
@@ -257,7 +257,7 @@ embedded Linux ([../l2/README.md](../l2/README.md)). The MMSC reaches the host o
 ## Open
 
 - **`l1_command.o` and task `0xf`: answered, established.** `l1_command.o` sends nothing to task `0xf`. Its 28 `sc_construct_msg` calls pass task 6 (27 sites) or task 3 (one, `sc_command_interp`; the table is `devices/l1/census/task-sites.tsv`), and none of its 30 `sc_open` source addresses carries a task field (`0x0ffff000`, `0x4ffff000`, or type, rack and bay fields shifted in with the low 12 bits zero). No immediate `0xf` is used as a task anywhere in the object. So the scan service is reached only through `jtagio.a`, as above. Read from a relocation-annotated disassembly of the object; the other IP35 kernel objects were not searched for a second sender.
-- **What the router selector chooses, the scan-chain state codes 0, 1 and 16, the physical chain wiring and the reset and idle values of the chain: unknown.** A router scan description (boundary-scan file or datasheet) would settle the selector, wiring and idle values; a read on a live router brick would too, and needs the repository owner's approval. The state codes are the kernel's own bookkeeping byte; the L1 arms for operations `0x83` (`0xffe72cc4`) and `0x84` (`0xffe72ef6`), which receive it, are not read, and reading them is the software route.
+- **What the router selector chooses, the scan-chain state codes 0, 1 and 16, the physical chain wiring and the reset and idle values of the chain: unknown.** A router scan description (boundary-scan file or datasheet) would settle the selector, wiring and idle values; a read on a live router brick would too, and needs the repository owner's approval. Which six bits of payload word 0 the L1's 6-bit data scan takes is also not established: the `0x88` routine (`0xffe72654`, called from the arm at `0xffe73316`) hands the whole word, byte-swapped when header word 2 bit 29 is set, to the shifter at `0xffe761b8`, as it does the `0x48000000` and `0xc8000000` instruction constants, so the six most significant bits are likely (inferred); reading the shifter's bit order would settle it. The state codes are the kernel's own bookkeeping byte; the L1 arms for operations `0x83` (`0xffe72cc4`) and `0x84` (`0xffe72ef6`), which receive it, are not read, and reading them is the software route.
 - **The L2 controller's part in the path: unknown.** The held `mmscfw.bin` is the Origin 2000 rack controller, not the Origin 3000 L2; an Origin 3000 L2 firmware image would settle it.
 
 ## Behaviour checklist
@@ -265,7 +265,7 @@ embedded Linux ([../l2/README.md](../l2/README.md)). The MMSC reaches the host o
 | Section | Answer |
 |---|---|
 | register map | [The command record](#the-command-record) and [reading one register](#reading-one-register-read_rr_reg-established): the tunnel has no register offsets, only selectors, opcodes and framing constants |
-| reset values | Not applicable: the page covers a message protocol, not a chip with registers; the router registers it reads are on [the router page](../router/README.md). The scan chain's own reset and idle values are unknown ([Open](#open)) |
+| reset values | Unknown: the scan chain's reset and idle values and which router registers the selector reaches; would be settled by a router boundary-scan description or datasheet ([Open](#open)). Router registers as such are on [the router page](../router/README.md) |
 | bring-up sequence | [Call chain](#call-chain-established) and [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) |
 | interrupts | [IRouter framing](#irouter-framing-established-from-the-writer-and-reader): the receive call and its time-out; no interrupt line is involved on the host side |
 | DMA and descriptor formats | [IRouter framing](#irouter-framing-established-from-the-writer-and-reader) (frame header, packet count, 1056-byte nodes) and [the command record](#the-command-record) |
@@ -280,3 +280,10 @@ embedded Linux ([../l2/README.md](../l2/README.md)). The MMSC reaches the host o
 | board wiring | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) (the L1 may share the scan chain with an RJ45 probe connector: inferred from an error message, see there) and the L1 link in [the L1 page](../l1/README.md) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 0 hardware-only, 2 model approximations listed below. Partial: whether the public `asm-ia64/sn/ksys/l1.h` names tasks 1 to 6 only, with no task `0xf` (library copies were found but could not be opened, and the pinned linux-2.5.40 submodule is empty in this checkout), and whether the sysco scan-interface notes give the TMS strings the L1 shifter uses (sysco is not checked out here).
+
+- Task 15 (the L1 scan service): the sgi-origami L1 manual page says the model drops tasks 2, 15, 16 and 19 with no reply, but this page says task 15 replies with the request block, so `read_rr_reg` would see no status byte.
+- General request `0x0011` (scan record): the QEMU model returns minus 106 with status 1, but this page says the L1 runs the `0x88` command and returns 64 bytes.
