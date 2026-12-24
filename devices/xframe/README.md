@@ -6,7 +6,7 @@ This page holds what the constants table cannot: the product boundary, the inter
 
 ## What the contract rests on
 
-- **Public Linux and OpenBSD drivers** for the register names, the descriptor layout, the interrupt masks and the link-state test. Anything taken only from these is established, graded inferred. The drivers show what software expects of the card. They do not prove what the silicon does.
+- **Public Linux and OpenBSD drivers** for the register names, the descriptor layout, the interrupt masks and the link-state test. Anything taken only from these is graded inferred, not established. The drivers show what software expects of the card. They do not prove what the silicon does.
 - **The IRIX 6.5.30 xg driver object**, read by disassembly. It is the only Xframe driver in the IRIX 6.5.29 and 6.5.30 software sets examined here. Its install rule restricts it to the IP35 board class, and the IP27 kernel builds examined carry no Xframe driver. Its writes and its bring-up sequence are software expectations. The watchdog and the interrupt acknowledgement it implies are graded inferred, because the held analysis describes them as behaviour rather than as a read of the whole code path.
 - **The SGI 10-Gigabit Ethernet Network Adapter User's Guide**, 007-4669-003. Printed page 1 lists the supported systems and printed page 2 gives the feature list, including the DMA channel count. Its register layout is not held. The Neterion programming manual is not held either.
 
@@ -17,7 +17,7 @@ Established is not a measurement. Where the held sources disagree, or stop short
 - The card is a PCI and PCI-X add-in card. The public drivers match it by device ID alone, with no platform check (inferred).
 - The card is universal-voltage and PCI 2.3 compatible, so it can sit in a 5 V slot and negotiate conventional PCI (established for the universal 3.3 V and 5 V signalling and PCI 2.3 compliance by the guide, printed p. 2; the PCI-X negotiation is inferred from the drivers).
 - The guide (007-4669-003, printed p. 1) lists these supported systems: Altix XE, Altix 4700, 450, 3000 and 350, Prism, Origin 350, Onyx 4 and 350, Origin 3000 with an IX or PX brick, Onyx 3000 and Tezro (established). Origin 200 and Origin 2000 are not on the list (established as an absence from that list).
-- No IRIX source for the xg driver is held. The IRIX source trees held (6.5.5 and 6.5.7, 1999 and 2000) predate the card by years (the guide's first revision is dated May 2004 by one earlier record; not re-checked against the guide's front matter), and a name search finds no xg, Xframe or Neterion driver in them. So the contract cannot rest on IRIX source; it rests on the public drivers, the guide, and the driver object (established, from the object's disassembly).
+- No IRIX source for the xg driver is held. The IRIX source trees held (6.5.5 and 6.5.7, 1999 and 2000) predate the card by years (the guide's first revision is dated May 2004, by the record of revision in 007-4669-003), and a name search finds no xg, Xframe or Neterion driver in them. So the contract cannot rest on IRIX source; it rests on the public drivers, the guide, and the driver object (established, from the object's disassembly).
 - The IRIX xg driver object's probe table has two entries, each with vendor `0x17d5` and the subsystem pair `0x10a9`, `0x8020` stored after the device ID: device `0x5731` and device `0x5831` (established, from the table at the start of the object's data section). That pair is the subsystem IDs the driver expects. The routine that registers the driver reads only the vendor and device words (established). What the SGI card actually reports as its subsystem IDs is unknown; no held source shows a read of the card (see the bullet below and [What is unknown](#what-is-unknown)).
 - PCI identity (inferred, from the public drivers; the constants table lists the vendor and the two device IDs as `PCI_VENDOR_NETERION`, `PCI_DEVICE_XFRAME_I` and `PCI_DEVICE_XFRAME_II`). Vendor `0x17d5`, Neterion (formerly S2io). Device `0x5831` is the Xframe I in its single-function form (Linux `PCI_DEVICE_ID_S2IO_UNI`, OpenBSD `PCI_PRODUCT_NETERION_XFRAME`); Linux also matches `0x5731` for the Xframe I's alternate (`WIN`) form. The Xframe II is `0x5832` (`0x5732` alternate). The SGI card's own device ID is not held, so `0x5831` is the expectation for an SGI Xframe I, not a read of one.
 - Subsystem vendor `0x10a9` is SGI's public PCI vendor ID (Linux `PCI_VENDOR_ID_SGI`). That the SGI card reports it as its subsystem vendor, rather than a Neterion ID, is not established by any held source (unknown). A configuration-space dump of the card would settle it.
@@ -30,7 +30,7 @@ Established is not a measurement. Where the held sources disagree, or stop short
 
 1. On entry it takes its lock. If the interface is running it writes all ones to the general interrupt mask at offset `0x8` (masks every source).
 2. It reads the general interrupt status at offset `0x0`. A zero value means the interrupt is not this card's, and it goes straight to step 5.
-3. It acknowledges receive and transmit traffic by writing ones back to the two traffic status words (`0x8f0` receive, `0x8e0` transmit). It checks the top bit of the general status for the ECC source. A fatal error leaves the card masked.
+3. It acknowledges receive and transmit traffic by writing ones back to the two traffic status words (`0x8f0` receive, `0x8e0` transmit). If bit 30 of the general status is set (the public Linux header's `GEN_INTR_RXDMA`; established, the test at text offset `0x1ae24` of the 6.5.30 IP35 `if_xg.o`), it reads and writes back the error words at `0x1828` (the header's ring-controller errors, ECC among them) and `0x1840` (its PCI-X errors for the ring controller). A fatal error there leaves the card masked. The separate test of bit 63 (`GEN_INTR_TXPIC`, see below) leads to `TXPIC_INT_REG`.
 4. It services the transmit and receive rings, at most two passes.
 5. It writes zero to the general interrupt mask, which unmasks every source.
 
@@ -107,7 +107,7 @@ The GPIO leaf layout comes from the public Linux header (inferred): the GPIO int
 
 **Jumbo frames and the ring.** There is no separate jumbo ring. The IRIX driver keeps one receive ring by default (`rx_ring_num` default 1, up to 8) and, when the MTU is above 1500, switches that ring to the five-buffer form by setting ring mode 2 (`RING_MODE_5`) in the receive ring control register. For MTU 1500 or less it uses the one-buffer form (established, from the driver's configuration routine). A jumbo buffer is about 9746 bytes (an MTU of 9000 plus the buffers' fixed extras), taken from a 16 KB cluster.
 
-**Five-buffer mode and header split.** A five-buffer descriptor is 64 bytes: the control word holding the buffer 3 and 4 sizes and the host index comes first, then the control words with the buffer 0, 1 and 2 sizes, then five buffer pointers (inferred, from the OpenBSD and Linux layouts; the IRIX driver builds the same words). The IRIX driver posts a jumbo receive buffer as follows (established, from the driver's buffer-posting routine):
+**Five-buffer mode and header split.** A five-buffer descriptor is 64 bytes: the control word holding the buffer 3 and 4 sizes and the host index comes first, then the ownership and status word, then one control word with all three of the buffer 0, 1 and 2 sizes (OpenBSD gives them bits 63:48, 47:32 and 31:16; Linux's three-buffer macros give buffer 0 only bits 55:48), then five buffer pointers (inferred, from the OpenBSD and Linux layouts; the IRIX driver builds the same words). The IRIX driver posts a jumbo receive buffer as follows (established, from the driver's buffer-posting routine):
 
 | Buffer | Size | Where it points |
 |---|---|---|
@@ -209,7 +209,7 @@ Unknown for every register except what the drivers write first. Two public hints
 
 ## Error behaviour
 
-- The general interrupt status carries an ECC source in its top bit; the IRIX handler leaves the card masked on a fatal error ([Interrupts](#interrupts)). Established, from the IRIX object.
+- On general-status bit 30 the IRIX handler reads the receive ring controller's error words, ECC errors among them, and leaves the card masked on a fatal one ([Interrupts](#interrupts)). Established, from the IRIX object; the error-bit names are the public Linux header's (inferred).
 - A transmit descriptor completes with a transfer code, and the receive descriptor's status carries checksum and classification bits; no shipped capture shows a non-zero transfer code, and what the silicon reports for each failure is unknown ([Receive path](#receive-path)).
 - The watchdog resets the card after about fifteen seconds without any interrupt ([Watchdog in the IRIX driver](#watchdog-in-the-irix-driver)).
 - Unknown: the layout of error and drop counters in the statistics block. The programming manual would settle it.
@@ -288,3 +288,28 @@ Checklist: complete
 - Whether the SGI card reports `0x10a9` as its subsystem vendor.
 - The statistics block layout and byte order.
 - The card's own placement of bytes under the IRIX byte-swapper value.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 6 hardware-only, 18 model approximations listed below.
+
+- Scheduled-timer source is TXPIC bit 59; the page's best reading is bit 21.
+- Scheduled period fixed at 2 s; the page leaves the period unknown.
+- INTx line is level-sensitive and drops on a GENERAL mask write; the page leaves both unknown.
+- TXPIC latch clears on read and on write; the page leaves the clear rule unknown.
+- Reset values set masks to all ones and RMAC_MAX_PYLD_LEN to 1500; the page leaves every reset unknown.
+- Link-up sets GPIO bit 61 and the MAC latch (link-down sets bit 62); the page does not know which source carries link.
+- A read of the MAC latch clears it while its mask is set; the page is silent on masked reads.
+- Multicast mask polarity follows Linux; the page leaves polarity unknown.
+- Statistics period takes `0x208d5` clicks as one second and clamps the periodic refresh to 100 ms to 10 s; the page leaves the unit unknown.
+- Setting only one of the flip and swap bits 15 and 14 (as the IRIX value does) logs unimplemented and the swap bit alone picks the byte order; the page leaves flip-without-swap unknown.
+- Frames are byte-stream unless the frame swap bits are set; the page leaves the card's byte placement unknown.
+- Coalescing timer tick is 481 ns; the page gives no timer unit.
+- Five-buffer receive puts every IPv4 header in buffer 1, and tagged or unparsed frames in buffers 0 and 2; the page calls both inferred or unknown.
+- First fragments get no transport bit or verdict, and a zero UDP checksum gets no verdict; the page leaves both unknown.
+- Transmit completions never report failure, and failed receives use transfer codes 2 and 7; the page leaves failure reporting unknown.
+- Segmentation rewrites each segment's headers and checksums; the page leaves the silicon's rewrite unknown.
+- Receive refill is found by polling every 5 ms; the page leaves the refill notice unknown.
+- XGXS, MDIO, GPIO control and DTX registers read zero and drop writes; the page leaves their internal effect unknown.
+
+Hardware-only items (6): INTx pin behaviour across a mask write; scheduled-source read-clear; the card's subsystem ID and revision from a configuration dump; the five-buffer checksum and classification a real card reports; the statistics block's byte order as the card writes it; reset values read before the driver writes.
