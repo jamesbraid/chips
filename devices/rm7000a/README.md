@@ -71,7 +71,7 @@ The family manual states the Config layout (see [Family manual facts](#family-ma
 | The RM7000 upgrade needs IRIX 6.5.12 or later installed first. The shipped IP32 PROM tests for `0x27` from 4.14 on. | established (installation instructions); inferred for the PROM survey | 007-3998-003 p. 1; [prom-r5000.md](../../software/firmware/ip32/prom-r5000.md) |
 | An owner reports 300 MHz RM7000 O2 modules ("hinv correctly outputs the CPU type (300MHz RM7000)", called pre-production in a reply) | unknown: user statements, no pasted print and no raw words; not a factory offering | comp.sys.sgi.marketplace `bssrdu$10pas$1@ID-22005.news.uni-berlin.de` (2003-12-30) |
 | Bash and the Gentoo init scripts failed with illegal instruction, bus error and breakpoint traps on this module under Linux 2.6; a maintainer's explanation is the RM7000's fetch of several instructions and an exception for opcodes it dislikes even when not executed | established (the owners' reports) for the explanation | `4687DCE2.8070302@gentoo.org`; linux-mips list `20070704192208.GA7873@linux-mips.org` |
-| Count at half the pipeline clock | established (Linux, NetBSD, IRIX calibration). The family manual says Count runs at the pipeline frequency, so the rate is unknown as hardware; see [Count and Compare](#family-manual-facts) | as the RM5271 page |
+| Count at half the pipeline clock | inferred from software (Linux, NetBSD and IRIX calibration). The family manual says Count runs at the pipeline frequency, so the hardware rate is unknown; see [Count and Compare](#family-manual-facts) | as the RM5271 page |
 | Errata for the RM7000A | unknown. Drivers cite errata 31 and 38 (Linux `arch/mips/mm/c-r4k.c:909-935`, OpenBSD `sys/arch/mips64/mips64/context.S:80-100`); the documents are not held | established |
 
 ### Driver expectations for CACHE codes, interrupt control and hazards
@@ -233,6 +233,7 @@ A5 Table 16 (pp. 44, 45) and UM Table 10.2 (pp. 113-114) give a 256-bit serial s
 | 24 | JTLB size: 0 is 48 pairs, 1 is 64 | established |
 | 25 | on-chip secondary cache: 0 disable, 1 enable | established |
 | 26 | 1 enables two outstanding reads with out-of-order return | established |
+| 19:18 | reserved, must be zero | established (A5 Table 16) |
 | 23:21 | reserved zero; the RM5271's external bus width bit 21 is gone | established |
 | 255:27 | reserved zero | established |
 
@@ -245,7 +246,7 @@ The module's stream and Config word are unknown. In particular SI has no establi
 | Primary instruction cache 16 KB, four-way, 32-byte lines, 24-bit physical tag plus control bits, valid bit and parity, word parity on data, per-line locking | established | A5 pp. 11, 14, 25, 26 |
 | Primary data cache 16 KB, four-way, 32-byte lines, byte parity, non-blocking with two outstanding misses, write-back, write-through or bypass per page | established | A5 pp. 14, 26, 27 |
 | On-chip secondary 256 KB, four-way, block write-back, 32-byte lines, doubleword parity, index physical bits 15:0, tag physical bits 35:16, not inclusive of the primaries (orphan lines allowed) | established | A5 pp. 28, 30 |
-| External tertiary: direct-mapped, block write-through, byte parity, 512 KB to 8 MB, index physical bits 22:0, tag 35:19, on TcLine[17:0] plus control pins, enabled by stream bit 12; "operates identical to the secondary cache of the RM527x" with larger sizes | established | A5 pp. 29, 30 |
+| External tertiary: direct-mapped, block write-through, byte parity, 512 KB to 8 MB, index physical bits 22:0, tag 35:19, on TcLine[17:0] plus control pins, enabled by stream bit 12; "operates identical to the secondary cache of the RM527x" with larger sizes. 22:0 is the index of an 8 MB cache; smaller sizes using fewer bits is inferred | established | A5 pp. 29, 30 |
 | Primary cache tables give index virtual bits 11:0 and tag physical 35:12, consistent with 4 KiB per way (the RM5271 sheet's table is not) | established | A5 p. 30 |
 | Primary caches are "virtually indexed and physically tagged" with an effective physical index and so no virtual aliases. Issue 1 calls the data cache physically indexed | established for Issue 5; Issue 1 words the data cache differently, and both describe alias-free behaviour with 4 KiB per way | A5 pp. 25, 26; R1 pp. 21, 22 |
 | Lock controls: ECC register bits 25 (secondary), 26 (data), 27 (instruction) lock enable, bit 28 set select (0 is set A, 1 is B). Only sets A and B lock | established | A5 p. 31 (Table 7); UM p. 76 |
@@ -303,3 +304,21 @@ Checklist: complete
 ## Unknown
 
 The factory strap word and Config (settled by reading the module's mode PROM, or a Config print on a running RM7000A O2; the model needs EP, SE, TE, SI and the multiplier from it); the module's board revision and the suffix of its part number; an IRIX hinv for a 350 MHz module; the Count rate as hardware (the family manual and the Linux measurement disagree); which of the manual's two reset statements binds (see [Family manual facts](#family-manual-facts)); how Config and Info read on the RM7000A at revision 3.x against the manual's revision 2.x. The RM7000 family manual (revision 2.0) is a private copy outside this repository (see [Sources](#sources)); the tables transcribed from it settle the CP0, CACHE and imprecise-error layouts for the family; a manual for the RM7000A itself was not found in the Library on 2026-12-13.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 5 hardware-only, 13 model approximations listed below.
+
+- Config reset image: K0 reads 3 and EC reads 0, where the page calls both unknown.
+- Info (CP0 register 7) reads zero, while the family manual summary on this page gives the fixed set counts and SS 0010 for revision 2 and later.
+- Cause IV (bit 24) and IP15:8 read zero; the page gives IP[15:0] at bits 23:8 as established.
+- CFC0 and CTC0 on registers 18, 19, 20, 26 and 27 store every bit with no effect from IntControl, the priorities or the spacing; other numbers raise Reserved Instruction, and the page leaves reserved-register access unknown.
+- Watch1, Watch2, WatchMask, PerfCtrl and PerfCount store values but raise no watch or counter exception and count nothing; the page gives the watch exception and counter behaviour as established.
+- Watch1, Watch2, WatchMask, PerfCtrl, PerfCount and the control set reset to zero; the page leaves these reset values unknown.
+- Cold and warm reset register values come from the R5000 definition; the page leaves them unknown, and the family manual's pseudo-code and prose disagree.
+- Count advances at half the clock input; the page rates the half-rate Count inferred from software and the hardware rate unknown.
+- WAIT honours IM and resumes with IE clear; the page lists the wake sources but not whether a masked line wakes.
+- CACHE operations are no-ops and Index Load Tag returns no stored tag, so Linux's tertiary tag probe would misdetect; the page gives the CACHE operations from the family manual.
+- The secondary and tertiary caches are coherent RAM, with no write-back, tag or non-inclusion behaviour; the page gives their organisation as established.
+- MSUB, MSUBU, CLZ and CLO raise Reserved Instruction; the page names none of them, so whether the part has them is unknown.
+- MAD and MADU use SPECIAL2 functions 0 and 1, an encoding the page rates inferred. Partial: whether binutils `mips.h` grants RM7000 the INSN_4650 flag, which the model's notes say it does and the page's "R4650 family only" omits; not checked here.
