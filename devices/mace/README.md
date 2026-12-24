@@ -116,7 +116,7 @@ name source (a public NetBSD, Linux or specification spelling), and the rest, wi
 width in the census are what the instructions do (established wherever a site exists); the units give the
 specification's access and width where it prints them and keep the census direction in each register's `from`.
 
-Totals over the 70 rows: **27 established, 43 inferred, 0 unknown.** Two of the 27 (the Ethernet FIFO rows) carry an inferred note on what the code uses them for, and the register itself is the established part.
+Totals over the 70 rows: **28 established, 42 inferred, 0 unknown.** Two of the 28 (the Ethernet FIFO rows) carry an inferred note on what the code uses them for, and the register itself is the established part.
 
 The grade letters here are this repository's labels. An established row says what a shipped binary was read to do; in the QEMU manual-page scheme that is a *software expectation* about the chip, and only a row resting on a specification table or a capture is *established* there.
 
@@ -141,7 +141,7 @@ The grade letters here are this repository's labels. An established row says wha
 | `0x280100` to `0x2801f8` | Ethernet receive message-cluster FIFO data port (table 37 names it "MCL Receive FIFO", 32 aliases of one port; it is not an internal RAM) | 4 | rw | `ide` only | one word written at `+4`. The specification defines this 256-byte range as 32 aliases of one FIFO data port: bits 31:12 the 4 KB-aligned cluster base address, bits 11:0 read as zero, and the same location repeated, so the offset is not an index (MACE specification rev 2.0, table 37 p. 70, section 4.2.8 and table 46 p. 75). The word at `+4` is the low half of the doubleword on the big-endian bus, which is the data port's 32-bit field (established for the register). The self-test above pushes `((n * 23) xor 0x55555) << 12` for n = 0 to 15 and later requires the pops to return `((n * 47) xor 0x55555) << 12`; the two step sizes differ, so a plain first-in first-out replay matches only entry 0. Whether a PIO read of the data port pops, and what it returns, is therefore unknown from this routine (settled by an Ethernet block capture of 16 pushes then reads, or by reading the specification's description of PIO reads, which says only that software may read the FIFO, section 4.2.8) | established (register), inferred (the diagnostic's purpose) |
 | `0x300000` | audio control and status (`AUD_CNTRL_STAT`) | 8 | rw | `a3_probe` (read in full), `a3_start_dma`, `a3_update_subsys`, `a3_start_subsys`, `a3_init_codec`, `a3_do_volume` | bit 1 is "codec present" (the probe gives up when it is clear); write 1, delay 1 us, write 0 | established |
 | `0x300008` | codec status control (`AUD_CODEC_REG`) | 8 | rw | `a3_probe`, `do_write_codec_reg` (read in full) | the probe writes `0x10000`; a codec register write stores `(reg << 17) \| (value & 0xffff)` | established |
-| `0x300010` | codec status input mask (`AUD_CODEC_INTR_MASK`) | 8 | rw | `write_codec_reg`, dump | the driver zeroes it around each codec register write and restores a saved halfword (template 0), so the codec-response interrupt stays masked; the mask role itself is from the name | inferred |
+| `0x300010` | codec status input mask (`AUD_CODEC_INTR_MASK`) | 8 | rw | `write_codec_reg`, dump | the driver zeroes it around each codec register write and restores a saved halfword (template 0), so the codec-response interrupt stays masked; the mask role is the specification's (table 26, p. 62: value to mask the read value with for interrupts) | established |
 | `0x300018` | codec status input (`AUD_CODEC_READ`) | 8 | r | `a3_probe` (read in full), `do_read_codec_reg` | the probe keeps bits 3:0 for a hardware-inventory entry; a read returns bits 15:0 | established |
 | `0x300020`-`0x300078` | audio channel 1 to 3 control, read, write and depth (12 rows) | 8 | r | `a3_idbg_dump_hw` (read in full) | printed under the driver's names `AUD_CH1_CNTRL` to `AUD_CH3_DEPTH`; nothing writes them by constant, but the driver stores the channel register addresses in its device records and writes the control, read-pointer and write-pointer registers through them | inferred (12) |
 | `0x304018` | none: 16 KB above the audio block start | 4 | rw | `pioflush` (`if_me.o`, read in full) | after a write-buffer flush: write 0, write 0, read; a dummy access that pushes earlier writes out | established; not in the specification |
@@ -257,7 +257,7 @@ with serial DMA off.
 | The per-UART pending and mask registers are the 16550's own, IIR (register 2) and IER (register 1); with DMA off the part behaves as a National 16550 | established (*established*) | MACE specification 5.2.1 |
 | In DMA mode IRIX enables only the modem-status interrupt: `mh16550_notification` (`0xba4`) sets and clears IER bit 3 (`0x08`) and writes nothing else to IER (the one other store to register 1, `mh16550_config` `0x6b8`, is the divisor-high latch, between LCR `0x80` at `0x694` and its restore at `0x6dc`); `mh16550_handle_intr` reads MSR (register 6) and never IIR. The specification asks for exactly that | software expectation (*software expectation*) | `sio_ti16550.o` `0xc40`, `0xc8c`, `0x1158`..`0x12b8`; MACE specification 5.2.1 |
 | The PROM console is polled: initialisation writes IER 0, MCR 3, FCR 7 | software expectation (*software expectation*) | PROM 4.18 `0x81009cb4`, [console page](../../software/firmware/ip32/prom-firmware-console.md) |
-| Whether MCR bit 3 (OUT2) gates the UART's line into ISA bit 20 or 26 | unknown (*unknown*); settled by a serial interrupt test on hardware with MCR bit 3 clear and then set, or an O2 schematic showing which output pin of the part feeds the MACE input. The part is the TI TL16PIR552 (see [mace_uart](../mace_uart/README.md)), whose data sheet makes MCR bit 3 enable the part's interrupt output. IRIX never sets it (the only MCR writes are `set_DTR_RTS` `0xcc8`, bits 0 and 1, and `mh16550_enable_hfc` `0x4e0`, bit 5); Linux's 8250 core raises it before enabling interrupts (`serial8250_do_startup` in `8250_port.c`, v5.3 line 2294, "Most PC uarts need OUT2 raised to enable interrupts"). A driver should set it. | `sio_ti16550.o`; public Linux |
+| Whether MCR bit 3 (OUT2) gates the UART's line into ISA bit 20 or 26 | unknown (*unknown*); settled by a serial interrupt test on hardware with MCR bit 3 clear and then set, or an O2 schematic showing which output pin of the part feeds the MACE input. The data sheet of the TI TL16PIR552 (inferred to be the part; see [mace_uart](../mace_uart/README.md)) makes MCR bit 3 enable the part's interrupt output. IRIX never sets it (the only MCR writes are `set_DTR_RTS` `0xcc8`, bits 0 and 1, and `mh16550_enable_hfc` `0x4e0`, bit 5); Linux's 8250 core raises it before enabling interrupts (`serial8250_do_startup` in `8250_port.c`, v5.3 line 2294, "Most PC uarts need OUT2 raised to enable interrupts"). A driver should set it. | `sio_ti16550.o`; public Linux |
 | The bit follows the UART's request and drops when the UART's cause is cleared; no software writes the status bit for it | inferred (*inferred*): Linux treats bits 20 and 26 as level interrupts and acks nothing in MACE; IRIX writes only status bit 16 (`plpintr`), never bits 20 or 26 | `ip32-irq.c`; `mace_intr` `0x40c` |
 
 Baud clock. The data sheet block diagram feeds both UARTs from a 22 MHz input through a per-port prescaler: the 6-bit value at the scratch
@@ -461,7 +461,7 @@ binaries show only which bits are read and cleared), the rest are open or partia
 ## Reset expectations
 
 The specification gives reset values bit by bit (compared only). No binary reads a register to check a reset value:
-`pckm_attach`'s read of `0x310000` and `a3_probe`'s read of `0x300000` read live state. The binaries give no reset value (unknown from software; settled by the specification values below, which are not observed ones). The specification does give them for the two registers read live: audio reset control and status (`0x300000`) resets with bit 0 (codec reset) set to 1 and bits 24:1 clear, bit 1 being a read-only line that reports whether a codec clock is present (table 27 p. 62; the shipped drivers read it set before they write the register, which is at odds with a reset of 0 and is discussed on [the audio page](../mace_audio/mace-audio.md#bring-up-sequence)); the peripheral ring base and reset register (`0x310000`) resets with bit 0 (reset of the external serial and parallel controller) set to 1, bits 14:1 reading zero and the base address field zero (table 53 p. 123). Those are specification values, not observed ones; bit 4 of `0x310000`, which `pckm_attach` tests, is reserved in that table. The kernel writes the PCI error flags to 0 and the control register as a full word at start-up and
+`pckm_attach`'s read of `0x310000` and `a3_probe`'s read of `0x300000` read live state. The binaries give no reset value (unknown from software; settled by the specification values below, which are not observed ones). The specification does give them for the two registers read live: audio reset control and status (`0x300000`) resets with bit 0 (codec reset) set to 1 and bits 24:1 clear, bit 1 being a read-only line that reports whether a codec clock is present (table 27 p. 62; the shipped drivers read it set before they write the register, which is at odds with a reset of 0 and is discussed on [the audio page](../mace_audio/mace-audio.md#bring-up-sequence)); the peripheral ring base and reset register (`0x310000`) resets with bit 0 (reset of the external serial and parallel controller) set to 1, bits 14:1 reading zero and the base address field zero (table 53 p. 123). Those are specification values, not observed ones; bit 4 of `0x310000`, which `pckm_attach` tests, is reserved in that table. The miscellaneous control (`0x310008`) resets to `0x20`: bit 5 (green LED disabled) set, bits 0 to 8 otherwise clear (table 54, p. 124). The interrupt status table (`0x310010`, p. 125) has no reset column, and the specification gives no reset for the timer compare registers (p. 147). **Unknown:** the power-on values of both, settled by a read taken before firmware writes them, which only hardware gives. The kernel writes the PCI error flags to 0 and the control register as a full word at start-up and
 reads the control register again only for bit 11.
 
 ## Routines in the IP32 build
@@ -564,7 +564,7 @@ word `SHDR`, a length word at +4 (`0x4000`, `0x400`, `0x4d44`, `0x5fffc`, `0x388
 a version string at +0x2c ("1.0" for the first three, "4.18" for `firmware` and `version`) and a per-segment check word at +0x34
 (`0x8cb4693c`, `0x131811ae`, `0xc516c9e5`, `0x82b4a297`, `0x012d56b7`; the public decompiler calls these checksums, not verified here). Only the
 `firmware` record carries two more words, the load address `0x81000000` at +0x38 and the code length `0x48e70` (298608 bytes) at
-+0x3c; the code starts at +0x40, file offset `0x9348`. This first subsection is plain code: all 74,635 words from `0x9348` for 298608 bytes
++0x3c; the code starts at +0x40, file offset `0x9348`. This first subsection is plain code: all 74,652 words from `0x9348` for 298608 bytes
 decode as instructions and all 4,989 `jal` and `j` targets lie inside `0x81000000` to `0x81048e70`. The rest of the segment (file
 offset `0x521b8` on, up to the next record) holds the strings and tables, as further subsections with their own headers that
 were not decoded here (the public decompiler documents three subsections with separate load addresses); the message text
@@ -579,7 +579,7 @@ length and "branch over SHDR" structure).
 
 ## Bring-up sequence
 
-The specification (printed pages 121 to 125, 161 to 165 and 181) gives no start-up procedure: every block's reset state is in its own unit, and the one block with a reset line left asserted is the external ISA controller (ring base bit 0 resets to 1).
+The specification (printed pages 121 to 125, 161 to 165 and 181) gives no start-up procedure: every block's reset state is in its own unit, and the reset lines that start asserted include the external ISA controller (ring base bit 0, table 53, p. 123) and the audio codec (control bit 0, table 27, p. 62).
 
 Established, IRIX 6.5.30 kernel and standalone code (read in full):
 
@@ -640,3 +640,17 @@ Checklist: complete
 See questions/README.md and [devices/mace/coverage.md](coverage.md): the IP32 PROM census entry, the Ethernet,
 serial and video blocks reached by pointer, the failure behaviour above, `0x310000` bit 4 and the PS/2 revision 0 handling,
 and the calendar-clock RAM stride (base register `0x0e` and size 114 established, stride conflicts with the specification).
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 5 hardware-only, 9 model approximations listed below.
+
+- `0x310000` bit 4 (`mace_rev`): the PS/2 model has no revision input, and the model drops writes to bit 4 (writable bits `0xffff8001`), so it always reads 0. Partial: whether bit 4 is a revision strap.
+- `0x310010` power-on: the model reads `0x1400` (PS/2 poll flags, bits 10 and 12), where the QEMU manual's register table gives 0. Partial: the real power-on value, since page 125 prints no reset.
+- PCI error flags: the model sets bits 31 and 19 on a master abort (plus 20 for a configuration cycle) and 27 on a bad-size access, and a zero write clears only 31 (with 19) and 27. Page 162 makes bits 23 to 31 and 4 clearable by a zero write; of those the model never sets 4, 23 to 26 or 28 to 30.
+- Calendar user RAM: the model steps 256 bytes per register (DS1685 model), while this page leaves the step of `read_dallas_nvram` unknown. Partial: whether the hardware decodes the one-byte step.
+- Serial MCR bit 3: the model's UART interrupt output ignores MCR bit 3, and this page leaves whether bit 3 gates ISA bit 20 or 26 unknown. Partial: that gating.
+- Timer compare registers (`0x340008` to `0x340018`): the model resets them to 0, and the page gives no reset. Partial: their power-on values.
+- Parallel port and ECP (`0x380000`, `0x388000`): absent in the model, so reads return 0 and log `LOG_UNIMP`, and the `ecplp.o` paths do not run.
+- Video blocks (`0x100000` to `0x200000`): absent in the model, so `0x200058`, which `mvpprobe` reads, returns 0.
+- I2C (`0x330000`): absent from every machine (test-only model), so the `_mvpi2c_*` paths do not run.
