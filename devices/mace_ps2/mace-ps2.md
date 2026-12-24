@@ -140,19 +140,22 @@ how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard 
 - The status register's reset table gives clock enabled a reset of one, and
   transmit empty a reset of zero. It leaves the clock level unfixed
   (established, [mace] 142).
-- The specification's reset table and the driver's expectation disagree
-  about the transmit-empty bit after reset. The design source printed in the
-  specification defaults it to 1 and its comment shows the earlier value 0
-  (see [Design source in the specification](#design-source-in-the-specification)),
-  which agrees with the drivers, so the table's 0 is most likely stale
-  (inferred). A status read right after reset on a part would settle it.
+- Transmit empty reads 1 after reset (inferred), against the table's 0. The design source printed in the
+  specification defaults it to 1, with a comment showing the earlier value 0
+  (see [Design source in the specification](#design-source-in-the-specification)), and the drivers expect 1,
+  so the table is most likely stale. The PROM's sends do not depend on it: before each one it polls for the bit
+  at most 0x5162 times and then sends anyway (established, PROM 4.18 wait routine `0x8101f97c`, called from the
+  send routine `0x8101fa9c`; see the
+  [PROM 4.18 keyboard driver](../../software/firmware/ip32/prom-firmware-keyboard.md#send-and-retry-established)).
+  A status read right after power-on on a part would confirm it.
 - The receive buffer and its status alias reset to zero (established, [mace] 140).
   The status table resets status bit 1, which the alias mirrors at bit 9, to
   one (established, [mace] 142). The two tables conflict on bit 9 after reset.
   Which level the silicon takes is unknown (the design source has no alias); the same status read would settle it.
-- The reset behaviour of the external device clock line at power-up is
-  unknown. A scope on the clock line from power-on, with status read as early as the PROM allows
-  and before any control write, would settle it.
+- Status bit 0 has no lasting power-up value: the design source's status default covers it, but the source then
+  reloads it from the clock input pin through flip-flops on every chip clock ([mace] 143 to 144; inferred for the
+  chip). It reads the line. Unknown: which level an idle line reads, since that depends on the polarity of the board's buffer; a
+  status read on an O2 with a keyboard attached and idle, before any control write, would settle it.
 
 ## Design source in the specification
 
@@ -180,9 +183,13 @@ disagrees with table 70. Read in full, it answers several questions the tables l
   (receive-interrupt enable and receive-full) and their OR. All are levels, so the transmit cause clears by writing
   the transmit buffer and the receive cause by reading the receive buffer. No timeout counter exists in the source;
   the "timeout" in the table's transmit-enable text has no counterpart there (inferred).
-- Clock gating: the clock output is dropped whenever clock-inhibit is set, whenever inhibit-after-transmit is set and no
-  frame is being sent, and, under a condition on the data line the source does not explain, while the receive buffer
-  is full and no frame is being sent. This agrees with the text that the device is held off until the buffer is cleared.
+- Clock gating: the source's internal clock-enable term is the inverse of (control bit 4, or receive buffer full with
+  no frame being sent and a condition, not explained, on the data line or the term's own value, or inhibit-after-transmit with no frame
+  being sent), and status bit 1 is the inverse of that term ([mace] 144). The source still calls bit 4 "clock
+  inhibit"; only its default was changed to 1. Taken literally, the receive start needs the term true, so nothing
+  would be received with bit 4 set, although the table and the drivers receive that way. The printed equation
+  therefore does not match the shipped behaviour (inferred); do not take clock-gating polarity from it. The table's
+  sense of bit 4 (1 enables) wins.
 - Control bit 7: an I/O mode that switches the pins to software control (bit 0 drives the clock output, bit 1 the data
   output, status bit 1 reads the data input) and keeps the state machine idle. The register table defines bits 5:0
   only; whether the shipped chip keeps the mode is unknown (a manufacturer test feature; a write of `0x80` on a part,
@@ -282,7 +289,9 @@ programmed I/O.
   and any bus error.
 - Whether the shipped chip clears the parity and framing flags only at the next frame, as the design source does.
   A received bad frame on a part, then reads of status with the line idle, would settle it.
-- The reset level of the transmit-empty bit at power-up (see Reset).
+- Whether a part reads transmit-empty as 1 at power-up, as the design source does, or 0, as the reset table prints
+  (see Reset). A status read before any control write would settle it.
+- Which level status bit 0 reads with the clock line idle (see Reset).
 - Revision-specific reset behaviour of the port. Would be settled by status and control reads straight
   after reset on a first-revision O2, or a MACE 1.0 specification (not held).
 - How software tells the two causes apart: the peripheral status register has one request bit per port, so it reads the

@@ -35,13 +35,12 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 11 hardware-only, 17 model approximations listed below. Partial: the power-up levels of status bits 0 (clock level) and 3 (transmit-empty).
+Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 12 hardware-only, 16 model approximations listed below.
 
-- Status bit 0 (clock level) reads 1 whenever the clock is permitted; the page leaves the external clock level's reset unfixed.
+- Status bit 0 (clock level) reads 1 whenever the clock is permitted and 0 otherwise; the chip samples the line, whose idle level is unknown.
 - Status bit 1 follows the gated clock (clock enable set, reset clear, no inhibit, receive buffer empty); the register text ties it to control bit 4 alone.
 - Transmit-in-progress and reception-in-progress (status bits 2 and 5) are never set, since there is no shift timing.
 - No serial timing: a frame moves as one byte, with no clock period and no 100 us settling.
-- Transmit-empty reads 1 after reset; the table says 0.
 - Transmit-empty returns to 1 as soon as a frame is sent; the design source waits for the device's line-control bit first.
 - Control bit 1 (transmit enable) stays set after a send.
 - A frame arriving while the receive buffer is full or a byte is waiting to send is refused, and the device keeps it.
