@@ -157,7 +157,7 @@ read-modify-write on the UDMA word.
 Which bits store, from the SiI0680A data sheet (9.1.23, 9.1.31 to 9.1.38, 9.7.33 to 9.7.38; pp. 57, 59 to 62, 89 to 94;
 established for revision 01, inferred for the 330's revision 2). Channel 1 repeats channel 0 at `+0x10`:
 
-- `0xa0` (byte): bit 0 cable (read-only), bit 1 buffered-command-active (read-only), bit 2 channel reset and bit 3 channel
+- `0xa0` (byte, 9.7.33 p. 89): bit 0 cable (read-only), bit 1 buffered-command-active (read-only), bit 2 channel reset and bit 3 channel
   tri-state (read-write), bits 7:4 read 0.
 - `0xa1` (byte): bit 7 reads 0; bit 6 watchdog interrupt enable and bit 5 watchdog enable are stored; bit 4 is the
   watchdog-timeout latch, cleared by writing 1; bit 3 is the drive's interrupt line as it is now (read-only, so a write
@@ -183,6 +183,8 @@ register has a BAR 5 alias: the data sheet gives each of `0x80` to `0xbf` one (`
 - Task file: eight standard ATA registers per channel, control at offset 2 of BAR 1 or BAR 3. In BAR 5 the channel 0 task
   file is at `+0x80` and the control byte at `+0x8a`; channel 1 at `+0xc0` and `+0xca` (`init_mmio_iops_siimage`;
   `pata_sil680.c` lines 381 to 388 set the same addresses when it uses MMIO, which it tries only on the Cell). The 330 used these.
+  The data register takes 8, 16 and 32-bit accesses, by byte enables (9.7.25, p. 85, which 9.2.1, p. 63, names for BAR 0; established for the SiI0680A). Unknown: how much drive data an 8-bit access consumes; would be settled by a register trace of a real part.
+  Unknown: whether a write of device control (offset 2 of BAR 1 or 3) with nIEN or SRST acts on the channel as the standard IDE core does; the data sheet names the Device Control register (9.3.1, p. 64; 9.7.27, p. 86) but describes none of its bits, and gives the channel reset as config `0xa0` bit 2 (9.7.33, p. 89); would be settled by a register trace of a real part.
 - Command write: `sil680_sff_exec_command` writes the command register then reads the bus-master command byte, to
   flush the posted write. The read must not have side effects.
 - Bus-master DMA: standard PCI IDE: command, status, PRD table pointer per channel (offsets `0x00`, `0x02`, `0x04`
@@ -276,7 +278,7 @@ SiI0680A at chip revision `01`; inferred for the 330's revision 2 part.
 - **Reset values:** Device and Vendor ID `0x0680_1095`; Class Code and Revision `0x0101_8501`, with the class code set
   by the JP strap (`010185h` for ATA mode, `010400h` for RAID mode) or loaded from an external flash or EEPROM, and the
   revision hardwired `01h`; BAR 0 to 4 `0x0000_0001` (I/O space), BAR 5 `0x0000_0000` and only enabled when the `BA5_EN`
-  input is one (memory space, bits 7:0 hardwired zero, so at least 256 bytes; the data sheet's initialisation sequence, section 11, gives BAR 5 a 256-byte range, which makes 256 bytes the size, established); subsystem `0680h` with vendor `1095h`,
+  input is one (memory space, bits 31:8 writable and bits 7:0 hardwired zero, so 256 bytes; the data sheet's initialisation sequence, section 11, gives BAR 5 a 256-byte range, which makes 256 bytes the size, established); subsystem `0680h` with vendor `1095h`,
   loadable from the external memory or programmable through configuration register `40h` bit 0; capabilities pointer
   `60h`; the configuration timing, mode and system registers reset as listed under "Reset values" (section 9.1, pp. 48 to 62).
 - **BAR layout:** BAR 0 and 2 are the channel 0 and channel 1 task-file I/O bases (8 bytes), BAR 1 and 3 the control
@@ -308,7 +310,7 @@ reset as follows (data sheet, established for revision 01; the 330's revision 2 
 |---|---|
 | `0x80`, `0x84` | `0x22` (both devices in "normal DMA" mode) |
 | `0x88` | `0`; bit 16 (`0x8a` bit 0, BA5 enable) reflects the `BA5_EN` pin and clock select (`0x8a` bits 5:4) is `00`, 100 MHz |
-| `0xa0`, `0xb0` | `0x6515_0100`: timing word `0x6515`, byte `0xa1` bit 0 set. The same register's field text says bits 8:4 read 0, so the sheet disagrees with itself on that bit; unknown which holds, and no driver depends on it (it would be settled by a config read of a real part before any driver write). `0xa0` bit 0 follows the cable pin and `0xa1` bit 3 the drive's interrupt line, both idle (0) at reset |
+| `0xa0`, `0xb0` | `0x6515_0100` (9.1.31, p. 59): timing word `0x6515`, byte `0xa1` bit 0 set. The field list at 9.7.33 (p. 89) gives bits 08:04 as reserved and read zero, so the sheet disagrees with itself on that bit; unknown which holds, and no driver depends on it (it would be settled by a config read of a real part before any driver write). `0xa0` bit 0 follows the cable pin and `0xa1` bit 3 the drive's interrupt line, both idle (0) at reset |
 | `0xa4`, `0xb4` | `0x62dd_62dd` |
 | `0xa8`, `0xb8` | `0x4392_4392` |
 | `0xac`, `0xbc` | `0x4009_4009` |
@@ -393,3 +395,25 @@ Checklist: complete
 | DMA mode of the DVD-ROM, whether the secondary channel has a device | the rest of the same boot log; `dmesg` of a 330 |
 
 Not yet independently reviewed.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 2 hardware-only, 17 model approximations listed below. Partial: the Linux line citations (`pata_sil680.c@c339f4010dea`, `siimage.c@4d856f72c10e`) and data sheet pages other than 9.1.31 and 9.7.33 were not checked.
+
+- Class `0x0101`, prog-if `0x85` and subsystem `1095:0680` are the data sheet resets, used for the 330 (unknown there).
+- BAR 5 is not built, so the model has no 256-byte memory BAR; the 330 used BAR 5.
+- `0x8a` bit 0 (BA5 enable) stores writes; there is no BA5_EN pin behind it.
+- `0xa0`/`0xb0` reset to `0x65150000`, so `0xa1` bit 0 resets to 0. Whether the part resets it to 1 is unknown: the reset value (9.1.31, 9.7.33) and the field list (9.7.33) disagree.
+- `0xa0`/`0xb0` store every written bit; cable (bit 0) and buffered-command (bit 1) should be read-only, and bits 7:4 read 0 (9.7.33, p. 89). Channel reset (bit 2) and tri-state (bit 3) do nothing.
+- `0xa1`/`0xb1` bit 2 (virtual DMA interrupt) reads 0 and never sets.
+- `0xa1`/`0xb1` bit 4 (watchdog timeout latch) never sets; writes are dropped.
+- `0x80`/`0x84` store all bits; the page says only bits 5:4 and 1:0 store.
+- `0xac`/`0xbc` store bits 24:23 and 8:7, which the page says read 0.
+- `0x8a` bits 7:6 (interrupt block) have no effect; their effect on bit 3 is unknown.
+- BAR 4 bytes 1 and 3 read 0 and drop writes; byte 1 holds channel software data on the part.
+- BAR 4 command bit 3 is stored, but the transfer direction comes from the ATA command.
+- Task-file access is not terminated (target-abort) while the BAR 4 start bit is set.
+- 8 and 32-bit accesses to the task-file data register are logged and ignored (reads give ones); the part accepts both (9.7.25).
+- nIEN and SRST at the control block follow the standard IDE core; SRST is untested.
+- No capability list: no power-management capability at `0x60`, no `0x70` to `0x7c` alias, no `0x90` to `0x9c` flash and EEPROM registers.
+- `0x0c` (cache line size) stores 255, which the part would read back as 63.
