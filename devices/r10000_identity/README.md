@@ -165,7 +165,7 @@ One row per distinct tuple seen in published `hinv` listings (owners' posts and 
 
 One owner-reported 195 MHz revision 2.7 Octane shows PM10 `030-0888-004` revision B, IP30 `030-0887-003` revision F, HEART D, Crossbow 1.2 and 256 MiB of memory; a separate terminal inventory reports one 195 MHz revision 2.7 CPU and 128 MiB without naming the boards. Neither report contains a raw CP0 read. Established as printed.
 
-- Secondary-cache size is a machine option, not a part property: R14000 2.4 appears with 2 MB at 500 MHz and 4 MB at 600 MHz; R12000 2.3 prints 1 MB in the O2, 2 MB in the Octane and 4 or 8 MB in the Origin 200 and Origin 2000.
+- Secondary-cache size is a machine option, not a part property: R14000 2.4 appears with 2 MB at 500 MHz and 4 MB at 600 MHz; R12000 2.3 prints 1 MB in the O2, 2 MB in the Octane, 4 MB in the Origin 200 and 4 or 8 MB in the Origin 2000.
 - Revision 3.0 prints for both 800 MHz R16000 parts (8 MB, IP53) and the 1 GHz part, and 2.2 prints for 800 MHz parts with 4 and 8 MB. Clock and cache do not determine the revision. The Tezro R16000 populations are on [the R16000 page](../r16000/README.md).
 
 ## Raw register prints per part
@@ -309,7 +309,7 @@ Sources: NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth e
 |---|---|
 | register map | [Identity word (CP0 PRId)](#identity-word-cp0-prid), [Secondary cache fields in Config](#secondary-cache-fields-in-config) and [Config0 fields per part](#config0-fields-per-part); constants in [registers.md](registers.md) |
 | reset values | [Reset and bring-up use of the identity words](#reset-and-bring-up-use-of-the-identity-words) |
-| bring-up sequence | [Reset and bring-up use of the identity words](#reset-and-bring-up-use-of-the-identity-words) |
+| bring-up sequence | [What IRIX 6.5.30 on IP32 expects](#what-irix-6530-on-ip32-expects-of-the-r10000-family-established) (early start-up) and [the O2 PROM set-up](#r12000-and-r12000a-modules-in-the-o2) |
 | interrupts | Not applicable: PRId, FIR and the Config size fields are read-only descriptors of the part and raise no interrupt; the syndrome register that IRIX polls on A parts is on [the R12000A page](../r12000a_variant/README.md#interrupts) |
 | DMA and descriptor formats | Not applicable: the identity registers describe the processor; there is no bus master or descriptor |
 | byte order | [Config0 fields per part](#config0-fields-per-part) (BE, bit 15, is the mode-word endianness bit; its value per module is unknown) |
@@ -320,6 +320,17 @@ Sources: NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth e
 | pixel formats and arithmetic | Not applicable: identity words, no pixels or arithmetic; FP arithmetic differences are on [the R12000A page](../r12000a_variant/README.md#floating-point-arithmetic) |
 | algorithms | [Identity word (CP0 PRId)](#identity-word-cp0-prid): the revision rule that separates the R14000 from the R16000, and the `hinv` key and lookup in [the hinv section](#how-irix-hinv-turns-the-identity-words-into-text-established-irix-6530-sbinhinv) |
 | errata and driver workarounds | [Errata and revision-specific behaviour](#errata-and-revision-specific-behaviour) |
-| board wiring | [Machine and part matrix](#machine-and-part-matrix) and [O2 CPU modules](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table); the mode word each module drives is unknown, see the unknowns |
+| board wiring | Not applicable: the identity words have no pins or interrupt routing. What each module's mode ROM drives into Config is unknown (see [Unknown, and what would settle it](#unknown-and-what-would-settle-it) and [the O2 CPU module connector](../../platforms/ip32/cpu-module-connector.md)); module rows are in [Machine and part matrix](#machine-and-part-matrix) and [O2 CPU modules](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 7 hardware-only, 6 model approximations listed below. Partial: the 2019 Octane message `060345a6-bef2-ec17-e264-eccda29f5c8b@gentoo.org` was not re-read (the Library's mail backend was unreachable on 2026-12-24), and the 2017 Oops postings have no recorded identifiers.
+
+- R14000 PRId `0x0f24` is the second-hand Octane word, and the bare R14000 model uses it.
+- Without a board mode word the R14000 model reads Config0 SS 2 (2 MB) and SB 0 (64-byte line) while its secondary cache uses 128-byte lines; the page reports SB 1 on an Octane R14000 2.4.
+- R16000 FIR is `0x0900` as a model choice; the page calls it unknown.
+- The R16000 model requires a board mode word with SS 3 to 5 and SB 1 (4 to 16 MB, 128-byte lines); the page calls SB unknown on the R16000.
+- Partial LWR keeps the upper word on all four modelled parts, a model choice; the page calls the result unknown.
+- Bare R10000 Config0 sets EC and SC to 3; the page calls that a fallback, and the Origin 200 board word decodes to SC 2.
