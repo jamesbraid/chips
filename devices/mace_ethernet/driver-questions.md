@@ -41,8 +41,7 @@ Sources:
   reinitialises (established, their interrupt handlers). None sets bit 23.
 - For a model, stopping on abort only when bit 23 is set is the one reading under
   which the bit does anything (inferred). No shipped software tells the two
-  apart. A real O2 transmitting into forced collisions with bit 23 clear, then
-  reading DMA control, would settle it.
+  apart, so the software and documents held do not settle it.
 
 ## Receive threshold polarity
 
@@ -154,6 +153,5 @@ set (inferred).
   write, with the MACE source ID, in the Memory Error Status register and raises
   its memory error interrupt ([crime] 145 and 152 to 153, Table 6-16;
   established for CRIME 1.5).
-- Whether a failed receive write stops or disturbs receive DMA is **unknown**. An
-  O2 given a cluster address outside installed memory, then read for Ethernet
-  status, DMA control and CRIME's error status, would settle it.
+- Whether a failed receive write stops or disturbs receive DMA is **unknown**.
+  No document or driver read here says.
