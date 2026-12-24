@@ -152,6 +152,13 @@ ports match the eight links of Figure 5-2 with `T` as router A and `B` as router
 The one L1 answers both routers: same rack, bay and type, slot 0, slab 4 for router A and 5 for router B. The port table names no
 far end for the routers' external ports (A, F, G, H), so it is not a cable map.
 
+## Console and reset, as the L1 does them
+
+**Established** (L1 1.62.1; sysco `software/firmware/l1/arm-vortix-console-reset-1.62.1.md`). A started L1 sits at its own command
+processor; Ctrl-D enters console mode, Ctrl-T leaves it and Enter returns. In console mode it prints the output of all four nodes
+in arrival order with no node tag, and otherwise discards it. A brick reset holds the SHubs and then the two routers, and releases
+the routers and then the SHubs; the L1 itself is not reset and keeps its console state.
+
 ## L1 identity and PROM handling (firmware reading)
 
 - **Type letter `@`, inferred.** The controller firmware (L1 1.34.2 to 1.62.1; sysco `software/firmware/l1/arm-brick-identity-1.62.1.md`) has one brick
