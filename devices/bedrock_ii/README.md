@@ -10,8 +10,9 @@ No Bedrock specification is held. The sources are the SN1 register headers in th
 public Linux ia64 consumers, OpenBSD's SGI crossbar code, the out-of-tree Linux MIPS IP35 port, and two SGI
 manuals (the Origin 3000 System Architecture, 108-0240-002, for the unit's role, and the Origin 300 field
 diagnostics, 108-0264-004, for its vocabulary). IRIX 6.5.30 kernel behaviour and the stock IP35 PROM 6.210 come
-from disassembly, which is established and not a hardware read. The register offsets were checked against the
-Linux 2.5.40 header (`include/asm-ia64/sn/sn1/hubio.h` in the `references/code/linux-2.5.40` pin); the disassembly statements
+from disassembly, which is established and not a hardware read. All 135 register offsets in the generated reference,
+array elements included, match the `#define` values of the Linux 2.5.40 header (established:
+`include/asm-ia64/sn/sn1/hubio.h` at commit `7570df54ef8c`, the `references/code/linux-2.5.40` pin). The disassembly statements
 below were not re-read since they were written and are unverified. The widget part numbers `0xc104` and `0xc105`, the window
 base `0x1c00000` and the request-buffer field meanings are not recorded, because their only basis was a note of another
 project, not a binary read here. Route for those: read the IP35 kernel's I/O error scan and widget probe in full.
@@ -373,7 +374,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 11 hardware-only, 18 model approximations listed below. Partial: whether the register offsets match `hubio.h` at the pinned tag (the `references/code/linux-2.5.40` pin directory is empty in this clone).
+Last read at d24b4d56c5cb on 2026-12-24: 1 gaps fixed, 11 hardware-only, 19 model approximations listed below.
 
 - Widget identification reset: model `0x2c110049` (revision 2); page table word `0x1c110049` (revision 1). Contradicts the page.
 - Link control reset: model `0x3fc03ff640a` with bits 14 and 13 set; page table word `0x3fc03ff040a` with bit 13 clear. Contradicts the page.
@@ -390,6 +391,7 @@ Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 11 hardware-only, 18 mode
 - Refused inbound request: model logs and fails with a transaction error; the page says the response is unknown.
 - Inbound device check through the shared window: model refuses when any candidate widget is denied; the page says the device bit's source is unknown without a device number.
 - Inbound requests with crosstalk bit 47 set: model decodes the node in bits 46:39 and accepts only the two interrupt-pending writes; the page does not decode these requests.
+- Inbound device error mask writes: model implements write-one-to-set; the page says which behaviour the hardware has is unknown.
 - Error state: model keeps no error bits and never clears an enable after an error; the page describes error clear and hub shutdown behaviour.
 - Link with the peer bridge off: model drives bits 13 and 14 low while the line is low; the page only infers that bit 13 reads zero and gives no value for bit 14.
 - Widget control host port: model sets 0xb on the Origin 350, Onyx 350 and Onyx4 machines; [the host port page](../../software/firmware/ip35/prom-host-xio-port.md) has it from one Onyx 350 capture and only infers it for the other two.
