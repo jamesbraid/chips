@@ -32,7 +32,7 @@ probably in or beside the debug region, but their offset is **unknown**; the dri
 
 Local RAM: the guide gives five physical SRAMs (8 MiB each on the blade) behind three logical or five physical ports and says the offset field of an algorithm's RAM address moved to bits 23:14
 in release 2.1 (pages 37 and 38). The driver's DMA local address has a 21-bit offset and a 2-bit RAM select, and the driver chooses the select from the byte offset (below 2 MiB, 4 MiB, 6 MiB, else 3). Its character device
-is limited to 1 MiB, so the select is always 0 through the driver. Which RAM select is which RAM, and what select 3 is, is **unknown**.
+is limited to 1 MiB, so the select is always 0 through the driver. The guide's sample bench uses select 0, 1 and 2 for SRAM 0, 1 and 2 (see its section below); whether that mapping is fixed for every bitstream, and what select 3 is, is **unknown**.
 
 ## How software drives it (established, driver)
 
@@ -48,7 +48,7 @@ The driver's register-write macro stores, then loads the same address into an un
 4. **Algorithm run (sysfs file written with 1).** Write `alg_amo_dest`, `alg_int_dest` and `alg_step` (the step count, zero unless set), then read `control`, set `alg_done_int_en` and `alg_go`, write it back, and wait.
 5. **Completion.** Each of the three engines has its own interrupt destination, programmed with the address and vector the firmware call returned (bits 55:0 address, 63:56 vector). All three share one
    handler, which reads `status` and tests `rd_dma_done` (bit 42), `wr_dma_done` (45) and `alg_done` (48). For each it reads `control`, sets the matching clear bit (`rd_dma_clr` 39, `wr_dma_clr` 40, `alg_done_clr` 51) and writes it back.
-   The driver's attach clears with `alg_clr` (41), the handler with `alg_done_clr` (51): both are bits of `control`. The guide's sample test bench sets bits 39, 40 and 41 together in a step it calls the DMA clear, and never sets 51, so `alg_clr` is established of an end-of-run clear beside the two DMA clears; what either bit does beyond that is **unknown** (no held text describes bit 41 or bit 51).
+   The driver's attach clears with `alg_clr` (41), the handler with `alg_done_clr` (51): both are bits of `control`. The guide's sample test bench sets bits 39, 40 and 41 together in a step it calls the DMA clear, and never sets 51. So the bench uses `alg_clr` (41) as an end-of-run clear beside the two DMA clears, and the driver uses it at attach. What either bit does beyond that is **unknown** (no held text describes bit 41 or bit 51).
 
 Driver quirks an emulator will meet: the host-to-RAM path clears the write-DMA completion flag instead of the read flag, so after the first read-DMA completion its wait returns at once (a driver bug, observable as a model that completes late);
 the probe ignores the result of the interrupt allocation; the user mapping is one page of the start region, so `status` and `control` are reachable from user space.
@@ -105,3 +105,7 @@ A figure in the guide (Figure 1-5, printed page 12) labels the blade's NUMAlink 
 | board wiring | [RASC packaging](../../platforms/sn2/rasc.md#packaging-established-guide) and [TIOCX port](../tiocx/README.md#what-the-driver-establishes) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 2 hardware-only, 0 model approximations listed below. Partial: whether the driver's write-DMA flag clear quirk and its ignored interrupt-allocation result hold (mbcs.c was not opened; a Library text search for its symbols returned no hits).
