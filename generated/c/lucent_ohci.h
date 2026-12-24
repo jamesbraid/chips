@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 fcbe8331d172f81f8a1e544dd1e2264d1f8d750ce28727ef5865244cc2ab1e66 */
+/* input sha256 80561ba1118342194e25095ff73ce2ccf0d92f63b614c749b4d2524e02da57b0 */
 /* AT&T/Lucent 11C1:5802 two-port OHCI USB host controller (Origin 300 IO-8),
  * the register and identity facts the held sources establish */
 #ifndef LUCENT_OHCI_GEN_H
@@ -96,11 +96,12 @@
 /*
  * Root hub descriptor B. The specification gives the device-removable and
  * port-power-control fields as driver written, one bit per port starting at bit
- * 1 of each half, and says a hardware reset does not reset the root hub. The
- * board test's USBRESET check requires the port bits to survive a USBRESET
- * followed by a controller reset. The specification's prose points the other
- * way about USBRESET, and its reset column permits keeping the fields, so the
- * survival is inferred from the test alone.
+ * 1 of each half, and says a hardware reset resets the root hub (section
+ * 7.1.2), while a HostControllerReset does not (section 7.1.3). The board
+ * test's USBRESET check requires the port bits to survive a USBRESET followed
+ * by a controller reset. The specification's prose points the other way about
+ * USBRESET, and its reset column permits keeping the fields, so the survival is
+ * inferred from the test alone.
  */
 /* hc_rh_descriptor_b: rw32, reset 0x60000 */
 #define LUCENT_OHCI_HC_RH_DESCRIPTOR_B_OFFSET        0x4cu /* established */

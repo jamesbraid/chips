@@ -1,7 +1,7 @@
 """generated from devices/lucent_ohci/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 fcbe8331d172f81f8a1e544dd1e2264d1f8d750ce28727ef5865244cc2ab1e66
+input sha256 80561ba1118342194e25095ff73ce2ccf0d92f63b614c749b4d2524e02da57b0
 AT&T/Lucent 11C1:5802 two-port OHCI USB host controller (Origin 300 IO-8), the register and identity facts the held sources establish"""
 
 UNIT = 'lucent_ohci'

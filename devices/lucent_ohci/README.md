@@ -26,7 +26,7 @@ host-controller and optional inventory tests for IP45. The published manuals giv
 the IO-8 board test but not its USB register sequence or expected values, so those stay software expectations from its disassembly.
 
 - **Placement** (established). Widget 15 (XBridge head F), bus 0, PCI device 5, function 0, on the Origin 300 and, in one Fuel inventory, on the Fuel. Two OpenBSD boots of an Origin 300 print `"AT&T/Lucent USB 2-port" rev 0x10: irq 5, version 1.0, legacy support`, so the PCI revision is `0x10` (revision C in the USS-312 data sheet's Revision ID table), the OHCI revision is 1.0 and the legacy-support bit is set. Both boots print `irq 5` (established); the number is the bridge interrupt input OpenBSD derives from the device number, so that input is established (see Interrupts). Details, the connectors and the other machines: [platforms/ip35/usb-ohci.md](../../platforms/ip35/usb-ohci.md). The Fuel Hardware User's Guide (007-4480-001, appendix A) names the part a USS-312 behind a 32-bit, 33 MHz PCI interface.
-- **IRIX register set-up** (established, [the driver page](../../software/kernel/ip35/usb-ohci-driver.md)). `HcRhDescriptorA` is written `0x900` (per-port power switching, per-port over-current reporting, power-on-to-power-good time zero; the USS-312 reset word above is `0x10000902`, so the mode bits are written as they reset and the time is cleared) and `HcRhDescriptorB` `0xffff0000`. Every port's power is cleared, then set one port at a time. `FSLargestDataPacket` is set from the frame interval by the specification's formula, which this part's reset value of zero (Table 40) needs.
+- **IRIX register set-up** (established, [the driver page](../../software/kernel/ip35/usb-ohci-driver.md)). `HcRhDescriptorA` is written `0x900` (per-port power switching, per-port over-current reporting, power-on-to-power-good time zero; the USS-312 reset word above is `0x10000902`, so the mode bits are written as they reset and the time is cleared) and `HcRhDescriptorB` `0xffff0000`. Every port's power is cleared, then set one port at a time. `FSLargestDataPacket` is set from the frame interval by the specification's formula (OpenHCI 1.0a section 5.4), which this part's reset value of zero (Table 40) needs.
 - **Bridge workaround** (established, from the code). IRIX raises the bridge's PCI retry hold field (bits 20:16 of the bus timeout register) to 4 and replaces the 23-bit read-response prescale field of the Hub's crosstalk timeout register (bits 54:32 of `II_IXTT`, [bedrock_ii](../bedrock_ii/registers.md), reset all ones) with `0x4e20` when it finds `11c1:5801` or `11c1:5802` on a bus. OpenBSD does only the retry hold part, with the comment that the USS-302 and USS-312 need a larger retry hold. Both fields are bridge-side and Hub-side timers, not part registers, and IRIX prints the new values on its console. Why the part needs them is **unknown**: no held document gives the cause, and the public IRIX 6.5.7 tree holds no XBridge driver. A bus trace of programmed reads to the part with the Bridge default retry hold (1) would settle it.
 - **Byte order** (established for the flags, inferred effect). Registers are accessed as 32-bit words through base address register 0 with the bridge's word-values setting. The communication area, endpoint descriptors and transfer descriptors are mapped with no endian flag; control and interrupt packet data is byte-stream memory; no mapping call was found for bulk or isochronous buffers. If the bridge leaves its swap bits clear, a part driven this way sees a big-endian host's descriptor words as their numeric values (inferred).
 
@@ -50,8 +50,8 @@ enabled, follows the low-strap case (inferred).
 - **Interrupt enable.** The USS-312 data sheet (Table 31) gives every field, the master enable included, a reset of zero (established), and the OpenHCI 1.0a reset table (section 7.1.5) agrees. One sentence in the HcInterruptDisable text (section 7.1.6) says the master enable "is set after a hardware or software reset"; the two reset tables and the board test, which reads zero after a host-controller reset issued through the command register (established), outweigh that sentence, so the register resets to zero. The test's mask table narrows the masks of four fields, and which bits the part keeps there is unknown.
 - **Frame interval.** The specification gives the frame interval field and the toggle the reset values `0x2edf` and zero.
   It marks the largest data packet size field TBD, leaving it to the part. The USS-312 data sheet (Table 40, "FS Largest Data Packet" reset `0h`, read and write by the driver) gives that field
-  a reset of zero (established), so the word resets to `0x00002edf`. The board test also requires zero. Linux instead programs `0x2778` into the field, which is the specification's formula
-  (6 x (interval - 210) / 7, rounded down) applied to the interval `0x2edf` = 11999: 6 x 11789 / 7 = 10104 = `0x2778` (established, public driver).
+  a reset of zero (established), so the word resets to `0x00002edf`. The board test also requires zero. The specification leaves the value to the driver (section 7.3.1). Linux instead programs `0x2778`, which is the specification's formula
+  (6 x (interval - 210) / 7, rounded down; section 5.4, printed p. 85) applied to the interval `0x2edf` = 11999: 6 x 11789 / 7 = 10104 = `0x2778` (established, public driver).
 - **Frame number.** The specification makes this register read-only to the driver, written only by the controller, with
   reset zero, and a HostControllerReset clears it again (OpenHCI 1.0a section 7.1.3, established). The board test writes `0xffff` to it while the controller is not operational and again during a USB reset,
   and requires the read-back under mask `0x0000ffff`. The board test's register table gives the full 16-bit field that
@@ -67,8 +67,7 @@ enabled, follows the low-strap case (inferred).
   and the top of PowerOnToPowerGoodTime. The IO-7 board test for the same PCI function checks the same HcFmNumber field. Both tables
   therefore suggest the part keeps a driver's HcFmNumber write while not operational (inferred from the diagnostics alone).
 - **Descriptor B across USBRESET** (established). The reset check writes `0x3ffff` to HcRhDescriptorB, commands USBRESET through
-  HcControl, resets the controller and requires `0x00020006`: the two DeviceRemovable port bits and the one PortPowerControlMask bit that
-  the two-port write leaves. The specification's reset column calls the descriptor registers "Power-On Reset" (sections 7.4.1, 7.4.2),
+  HcControl, resets the controller and requires `0x00020006`: the two DeviceRemovable port bits (1 and 2) and PortPowerControlMask bit 17 (port 1). The write sets bits 0 to 17, so reserved bit 16 drops out and port 2's bit 18 was never set; the readback is the written value under the two-port mask, not the reset word. The specification's reset column calls the descriptor registers "Power-On Reset" (sections 7.4.1, 7.4.2),
   which permits this; its prose on USBRESET (section 5.1.2.1) and HcControl (section 7.1.2) says the root hub is reset. The USS-312 data sheet has one reset column per register and none for USBRESET, so it does not settle the point (Table 46).
 - **Port power reset check** (established). After USBRESET, a controller reset and USBOPERATIONAL the test requires both
   HcRhPortStatus registers to read zero, so port power must be off after that reset. The diagnostic's own mask for descriptor A is `0x03001b00`: bits 25 and 24 of PowerOnToPowerGoodTime, plus
@@ -82,7 +81,7 @@ enabled, follows the low-strap case (inferred).
   (established for the value) and prints the mask's bit range as 17:16, which cannot hold `0006h`. OpenHCI 1.0a section 7.4.2 puts the mask at
   bits 31:16, port n at bit 16 + n, so the reset word is `0x00060000`, masking both ports (the placement is inferred). The
   device-removable and port-power-control fields are driver-written, one bit per port
-  starting at bit 1 of each half. A hardware reset does not reset the root hub, per the specification. The board
+  starting at bit 1 of each half. A hardware reset does reset the root hub (HcControl, section 7.1.2: the hardware reset enters USBRESET and resets the root hub); a HostControllerReset does not (section 7.1.3). The board
   test's USBRESET check requires the port bits to survive a USBRESET followed by a controller reset. The specification's
   prose points the other way for USBRESET, though its reset column permits keeping the fields. Survival through USBRESET
   is therefore inferred from the test alone.
@@ -94,7 +93,7 @@ status registers to read zero. It then writes `0x00060000` to root hub descripto
 power control, and `0x00000100` to root hub descriptor A, which selects per-port power switching. It switches each port
 off and on with clear and set port power commands 400 ms apart and checks each one powered and the other not. It ends
 with a USBRESET and a controller reset and requires both ports unpowered. This sequence is read from the disassembly
-of the board test, not traced. Every step is inferred as established.
+of the board test, not traced. Each step is established as what the test does; what it means for the part is inferred.
 
 The specification's switching rules (OpenHCI 1.0a sections 7.4.1 to 7.4.4, established) decide which power command reaches a port.
 With NoPowerSwitching set, ports are always powered and PortPowerStatus always reads one. With it clear and PowerSwitchingMode
@@ -115,7 +114,7 @@ The IO-8 board test (`io8bt`) section of *sMDK-based Field Diagnostics for SGI O
 configuration and reset checks, the USB section and a concurrent run of all IO-8 activity: section 0 covers PCI configuration-space
 access, PCI reset, device-reset propagation and device-to-device reads and writes, section 2 USB and section 4 all activity at once (established, the published manual). Its device mask selects USB as
 device 5. A skipped section, a timeout or a missing attachment is not a pass. The USB section's expected values are not in
-any published document, so they are held here only as the inferred expectations above.
+any published document. The test's checks are established as what its disassembly does; what they require of the part is the inferred expectations above.
 
 ## Register map
 
@@ -136,8 +135,7 @@ bit clears it, and HcInterruptEnable and HcInterruptDisable set and clear enable
 sections 6.5 and 7.1.4 to 7.1.6). The function's interrupt pin register reads `0x01`, INTA (USS-312 Table 3, established). On the Origin 300 it is at PCI device 5 of the
 head F XBridge and reaches bridge interrupt input 5: the number OpenBSD derives from the pin and device number and prints as "irq 5" on
 every capture, and IRIX uses the same rule ([the placement page](../../platforms/ip35/usb-ohci.md), established; delivery
-through input 5 is shown only on the OPTi Fuel). A controller reset leaves HcInterruptStatus at zero, RootHubStatusChange included
-(Table 30 reset `0b`, established); the specification sets that event only on a change to a root-hub status or port status bit
+through input 5 is shown only on the OPTi Fuel). The OpenHCI reset table (section 7.1.4, printed p. 114) gives every HcInterruptStatus field a reset of `0b`, RootHubStatusChange included (established; the USS-312 data sheet's Table 30 agrees), and a HostControllerReset resets most operational registers (section 7.1.3), so a controller reset leaves the register at zero (inferred). The specification sets that event only on a change to a root-hub status or port status bit
 (section 6.5.7), and a reset takes the registers to their reset values rather than changing them, so no event is raised by reset
 (inferred).
 
@@ -187,7 +185,7 @@ checks are under Operational registers and Root-hub port power.
 Frame timing is a 1 ms frame whose interval comes from HcFmInterval (reset `0x2edf` in the interval field, see
 Operational registers), and the done-queue head is written back at the end of a frame when the writeback event is
 enabled (OpenHCI 1.0a sections 6.3 and 6.5.2; established). The board test waits 20 ms after a move to USBOPERATIONAL
-before reading the port status registers, and 400 ms between the port power commands (established). The Origin 300 BaseIO PROM also writes HcControl to USBOPERATIONAL, waits about 1 ms and reads HcFmNumber expecting it to have advanced, and its handling of a zero read has dereferenced a null object and stopped the boot (established, from the PROM's behaviour); the counter therefore has to track the controller's own clock, not a lagging timer callback (inferred).
+before reading the port status registers, and 400 ms between the port power commands (established). The Origin 300 BaseIO PROM also writes HcControl to USBOPERATIONAL, waits about 1 ms and reads HcFmNumber expecting it to have advanced (inferred from software). In a run of the QEMU model where the read returned zero, the PROM took a TLB refill at EPC `0xc000000013073098`, BadVAddr `0x18`, and the boot stopped (QEMU `sgi-origami` commit `8169ef3c383a`; seen on the model, not on hardware). The counter therefore has to track the controller's own clock, not a lagging timer callback (inferred).
 
 ## Revision differences
 
@@ -204,8 +202,7 @@ read-response prescale (see "Where it sits and what software does to it"). The U
 
 The part is at widget 15 (XBridge head F), bus 0, PCI device 5, on the Origin 300 IO-8 and in one Fuel inventory;
 the board-level slot map is on [the Origin 300 head E and IO-8 option slots page](../../platforms/ip35/origin300-head-e-option-slots.md).
-Its interrupt pin register is INTA (datasheet Table 3, established) and the bridge input is the software expectation under
-Interrupts; the two ports' connector wiring is not in a held source, unknown, and would be settled by the IO-8 board schematic. A read
+Its interrupt pin register is INTA (datasheet Table 3, established) and the bridge input is the number OpenBSD derives from the pin and device number (established as that derivation; delivery through input 5 is shown only on the OPTi Fuel, see Interrupts); the two ports' connector wiring is not in a held source, unknown, and would be settled by the IO-8 board schematic. A read
 of the Bridge interrupt-pin routing for device 5 would turn the input from established into a measurement.
 
 ## Behaviour checklist
@@ -242,3 +239,17 @@ Checklist: complete
 - Why the part needs the larger retry hold and the smaller Hub read-response prescale IRIX sets (the fields themselves are identified above).
 - Whether the IO-8 firmware's own USB driver repeats the IRIX set-up (the stand-alone driver inside the I/O PROM was not read; see the route in the subsystem item above).
 - Whether the two-port count holds on every board that carries the part.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 7 hardware-only, 9 model approximations listed below.
+
+- Subsystem IDs read `0xffff:0xffff`; the page infers the datasheet pair `0x11c1:0x5802` unless firmware rewrote them.
+- PCI Status reads `0x0200`, the PMIENABLE-low case; the IO-8 strap is unknown.
+- An unrecoverable error sets Detected Parity in PCI Status; the part's status bits on that error are unknown.
+- HcFmNumber keeps a driver write while not operational (inferred); a write while operational is dropped, which the page calls unknown.
+- USBRESET returns HcRhDescriptorA to `0x10000902`; the QEMU manual page calls that unknown on the part.
+- With NoPowerSwitching set, no power command reaches a port; the specification does not say.
+- Over-current reporting is not modelled, though the error section says over-current shows in port status.
+- HcFmNumber advances on register reads as well as by the timer; the page says the counter tracks the controller's clock (inferred).
+- The model's comment says the IO-8 test dropped four masks the part does not keep; the page calls which bits it keeps unknown, and the model keeps the core's bits.
