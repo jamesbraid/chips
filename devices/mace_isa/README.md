@@ -26,6 +26,10 @@ facts are software expectations from their public source.
   take the address from a driver record (open question in questions/README.md). No constant address in `0x1f312000` to
   `0x1f313fff` was found in the IRIX 6.5.30 IP32 boot objects (`.o` files), `ide.IP32`, `symmon.IP32`, the 6.5.22 `unix.IP32` or the
   4.18 PROM image (inferred; a pointer built at run time would be missed). The held MACE specification lists the range only as "DP-RAM Programmed IO access" (table 52, printed page 122) and its only other DP-RAM text concerns the Ethernet block (printed pages 84 and 86), so it does not settle this.
+  **Contents after reset: unknown.** The specification prints no reset value for the range and calls the Ethernet's
+  DP-RAM a separate store. A rescan of `ecplp.o`, `mace.o`, `kernel.o` and `ide.IP32` for `lui`/`ori` pairs that build an
+  address from `0x1f312000` to `0x1f313fff` found none (established for those four objects, not for a computed address).
+  Settling route: a read of the range after reset on a part, which needs the owner's approval.
 
 ## Reset values
 
@@ -106,6 +110,21 @@ facts are software expectations from their public source.
   context, IRIX `plp_dmaxfr` and Linux `parport_ip32_dma_stop` both add one to it (inferred from software that it reads as
   bytes left minus one), while IRIX `plp_tmout` (`0x11a0`) subtracts it unchanged from the length when it copies out
   received data. Which the part does is unknown; a diagnostic read of a stalled transfer of known length would settle it.
+- Status bits 17 and 18 (context A and B exhausted) clear by a write of one, a read, or the next context: **unknown**.
+  The bits are read-only (printed page 125), and the parallel pages (132 and 133) give no clearing rule. The write-one
+  rule on printed page 72 belongs to the Ethernet status register and the read-clear rule on page 36 to the video
+  channel status register. IRIX `plpintr` (`ecplp.o` `0xf80`) writes this register once, with bit 16 cleared and the rest
+  written back as read, so it never writes a one to 17 or 18 on purpose. It clears the finished context's bit in its
+  software copy of the mask and calls `mace_mask_update`; `plp_dmaxfr` sets that bit again after it writes the next
+  context (`0x1f30` to `0x1f50`). Inferred from that order: the status bit is down when the context is refilled. A read
+  of the status register after a context completes and before its refill, on a part, would settle it.
+- After a context reset, the first context software writes is A (**established from software**, not from the
+  specification). `plp_reset_dmacntxts` (`ecplp.o` `0x2300`) sets the next and the current context index to 0; the
+  enable does not reset the index. In both directions `plp_io` (`0x15ac`) sets the DMA enable bit before it calls
+  `plp_dmaxfr`, which writes context A at
+  `0xbf314000`, then B at `0xbf314008`, alternating. The specification's example (printed pages 134 and 135) writes A
+  and B before setting the enable bit. Unknown: which context the engine takes first when both are valid; a capture of
+  the first context transferred on a part would settle it.
 
 ## Byte order
 
@@ -121,7 +140,10 @@ facts are software expectations from their public source.
 - The specification defines only 64-bit access ([mace] 122). Shipped software also uses 4-byte accesses, with the high
   word at `+0` and the low word at `+4`: the PROM reads bit 1 at `0x1f31000c`, and `ide.IP32` writes the ring base as two
   words (`0xa00e25fc`) and reads it back the same way (`0xa00ff5f0`) (inferred from software; that real O2s run this code
-  as intended is inferred). What a byte or halfword access does is unknown; a hardware capture would settle it.
+  as intended is inferred). What a byte or halfword access does is unknown; a hardware capture would settle it. The
+  sites re-read for this answer are 64-bit or 4-byte: the LED routine `set_leds` in `kernel.o` (`0x10eac`) uses `ld` and
+  `sd` on `0x1f310008`; the flash-write sites in `ide.IP32` (`0xa00efb50` to `0xa00efb9c`) call two helpers that were not
+  read. The other sites were not re-read, so this does not rule out a narrow access elsewhere.
 - The status table types bits other than 16, 22 and 28 read-only ([mace] 125), so a write should not change them
   (inferred). IRIX `plpintr` and Linux's edge-source acknowledge write the whole word back with one bit cleared, so both
   expect the other bits' read values to be harmless to write and a written zero to clear bit 16 (inferred from software,
