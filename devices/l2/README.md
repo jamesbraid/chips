@@ -99,12 +99,12 @@ What a model of the L2 needs for an Altix 3700, 3700 Bx2, 4700 or 450, graded an
 | pixel formats and arithmetic | Not applicable: a rack controller with no pixel data |
 | algorithms | [What it is](#what-it-is) (power-up ordering of bricks and console selection rules) |
 | errata and driver workarounds | [Hardware and firmware as shipped](#hardware-and-firmware-as-shipped-quoted-from-sysco) (the console baud conflict between the manual and the board block) and [open](#open) |
-| board wiring | [What it is](#what-it-is) lists the external ports (four USB downstream, Ethernet, console, modem, display). The internal devices and their address windows are in sysco `platforms/l2/board-contract.md`. Unknown: which processor pins carry the serial lines and how the two USB controllers' interrupts reach the processor (that page's U9 and U21); decoding the port and interrupt-controller writes against the MPC860 manual, or a board schematic, would settle them |
+| board wiring | [What it is](#what-it-is) lists the external ports (four USB downstream, Ethernet, console, modem, display). The internal devices and their address windows are in sysco `platforms/l2/board-contract.md`. Unknown: which processor pins carry the serial lines and how the two USB controllers' interrupts reach the processor (that page's U9 and U21); would be settled by decoding the port and interrupt-controller writes against the MPC860 manual, or by a board schematic |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 7 gaps fixed, 2 hardware-only, 1 model approximations listed below.
+Last read at d68e666e7f31 on 2026-12-24: 7 gaps fixed, 2 hardware-only, 1 model approximations listed below.
 
 - QEMU has no L2 device of its own. The MIPS L1 models offer an `l2` chardev link that a companion process, including the shipped L2 programs under `qemu-ppc`, can serve (`docs/system/mips/sgi/hardware/l1-l2-link.rst`); the Altix machines model no L2 (`docs/system/ia64/altix3000.rst`, `altix330.rst`).
