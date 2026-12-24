@@ -37,10 +37,9 @@ the driver's literals; names in the second column are mine, chosen from what the
 | `0x07e08000`, `0x07e08004` | read through firmware | read by the video library at start (section 5): bit 7 of the first word selects a board variant | SE (reads), I (variant) |
 | any offset below the window size | 16, 32, 64-bit read | diagnostic ioctls read a word at a caller-supplied offset directly (`DIVO_IOCTL_DIAG_READ_*`) | SE |
 
-The driver also reads and writes the **PCI configuration window** of each LINC (a 256-byte piomap): dword `0x10` is
-read for the memory window base, dword `0x04` is OR-ed with `0x6` (memory space and bus master enable), and dword
-`0x14` is read as the mailbox consumer index (section 3). SE for all three accesses; I for calling `0x14` the consumer
-index (the position is BAR1 in standard configuration space, and the code treats it as the firmware's progress).
+The driver also uses the **PCI configuration window** of each LINC (a 256-byte piomap): dword `0x10` is read for the
+memory window base and dword `0x04` is OR-ed with `0x6` (memory space and bus master enable). SE. The mailbox consumer
+index is not in configuration space: it is dword `0x14` of the status block in host memory (section 3).
 
 ## 2. LINC control, status and the interrupt line
 
@@ -65,15 +64,16 @@ raise it again only for a new packet (section 6). An unexpected extra assertion 
 ## 3. The mailbox
 
 Host to board commands go through a 32-entry ring of 64-bit words. Slot n lives at window offset
-`0x04400000 + n * 0x10000`. The driver keeps the next write index in software; before a store it reads the board's
-consumer index (PCI configuration dword `0x14`) and treats the ring as full when the next write index equals it, then
-polls up to 200 times at 5 ms and fails the call with "firmware not updating". Read as the index of the **last consumed**
-slot, the rule is consistent: with everything consumed the register equals the last slot written, which is never the
-next one, and it equals the next one only when the board is 31 slots behind. A stand-in that drains the ring at once
-therefore makes the register read n after the store to slot n. SE for the compare, I for the direction convention.
-
-The same value also arrives as an interrupt packet (type `0x01000000`, the index in word 1; type `0x04000000` carries
-two words), which the host copies to its own shadow and wakes the writer. A stand-in should do both.
+`0x04400000 + n * 0x10000`. The driver keeps the next write index and a copy of the board's consumer index, both set to
+31 on every release from reset (`divo_do_reset`, `divo_ioctl.o` `0x26e0`..`0x26e8`). It treats the ring as full when the
+next write index equals the copy, then re-reads the index and polls up to 200 times at 5 ms before failing the call with
+"firmware not updating". The index it re-reads is dword `0x14` of the status block at the start of the host's 16 KiB packet
+buffer (section 6), not PCI configuration space (`divo_update_video_status`, `divo_ioctl.o` `0x2bec`, its only reader).
+The firmware writes that block from a periodic thread (`divofw` `0x80007010`): clock at `0x00`, stream count at `0x08`, a
+sequence number at `0x10` and at `0x14` the word of its mailbox state that the driver takes as the consumer index. Read as
+the index of the **last consumed** slot the full rule is consistent: the ring is full when the board is 31 slots behind.
+SE for both sides, I for the direction convention. No packet updates the driver's copy (section 6), so a stand-in must
+write dword `0x14`.
 
 Word layout (bit 63 is the top). The opcode is the top six bits:
 
@@ -138,12 +138,13 @@ The board's firmware reads bit 0 of `[0x05000004]` once at start: 1 makes the pi
 ## 6. The packet buffer and the interrupt packets
 
 At attach the driver allocates 16 KiB per pipe, DMA-mapped (one `pciio_dmatrans_addr` call, flags `0x40060`). The first
-8 KiB is a descriptor area, the second 8 KiB is the **packet ring**: 64 entries of 128 bytes. At every release from
+8 KiB holds the status block (section 3), the second 8 KiB is the **packet ring**: 64 entries of 128 bytes. At every release from
 reset the driver writes `0xffffffff` to the dword at entry offset `0x78` and `0` to the dword at `0x7c` of every entry,
 and announces the buffer and ring size with the mailbox words in section 3. An entry is **valid when its dword at
 `0x7c` is non-zero** (the board writes it last). The handler consumes from the entry after its saved index, clears the
 dword, processes the packet, stops at the first invalid entry or after 64 entries, then sends opcode `0x0b` with the
-index. Word 0 of the entry is the type. The saved index before the first packet is not given here, and it sets the first entry read. **Unknown**: its initial value; would be settled by the ring setup in the 2.4 IP27 `divo_intr.o` and `divo_init.o`.
+index. Word 0 of the entry is the type. Every release from reset sets the saved index to 63 (`divo_do_reset`, `divo_ioctl.o`
+`0x2748`), so the first entry read is entry 0. SE.
 
 | Type (word 0) | What the host does | Rating |
 |---|---|---|
@@ -151,10 +152,10 @@ index. Word 0 of the entry is the type. The saved index before the first packet 
 | `0x80` | firmware error report: word 1 is a code; codes `0x1f` to `0x31` go through a jump table, any other value is posted as an event | SE |
 | `0x800` | call the audio-library hook registered by `divo_al` (board index, packet) | SE |
 | `0x8000`, `0x80000000` | an image transfer finished: word 1 (below 2) selects the channel; the host copies the packet and runs the DMA bookkeeping | SE |
-| `0x10000`, `0x20000` | field skip and repeat packet (the only use the firmware makes of these types); one reading takes them as the **synchronous reply** to an opcode-`0x10` read (word 1 the value, word 2 the status), but the firmware answers reads with `0x04000000` instead. Whether the driver also accepts these as a read reply is unresolved: [video-in.md](video-in.md) section 5 reads the handler as a clock and count update, and section 8 gives the route | SE for the driver's handling of the two packets (two readings, not reconciled); established (firmware) for what it sends |
-| `0x01000000` | mailbox consumer index in word 1 | SE |
+| `0x10000`, `0x20000` | a clock and stream count update: words 1, 2 the clock and 3, 4 the count, then the clock-pair waiters are woken. It does not wake a register read (`evaluate_int_packet`, `divo_intr.o` `0x3e0`). The firmware sends these types as the field skip and repeat packet | SE |
+| `0x01000000` | a synchronous reply: word 1 is the value, the return code is 0 and the caller waiting in ioctl `0x6476731f` is woken (`divo_intr.o` `0x310`..`0x338`). The firmware sends it only from the handler of mailbox opcode `0x13` (`0x80003cc8`), with the command's low dword in word 1; no listed driver or library path issues that opcode | SE |
 | `0x02000000` | firmware console text starting at byte 4; logged as a message | SE |
-| `0x04000000` | mailbox consumer index in word 1, word 2 stored beside it and a waiting synchronous caller woken; this is the type the firmware sends as the reply to a register read (value in word 1, return code in word 2, [video-in.md](video-in.md) section 5) | SE (driver), established (firmware) |
+| `0x04000000` | the synchronous reply to a register read: word 1 the value, word 2 the return code, and the waiting caller is woken (`divo_intr.o` `0x678`; firmware `0x80003ca8`..`0x80003cb4`) | SE |
 | `0x08000000` | block send complete: word 2 is the scratch slot (0 to 3) to release | SE (use), I (name from the adjacent error text) |
 | `0x10000000` | video descriptor complete: word 1 below 2 | SE (use), I (name) |
 | `0x20000000` | video packer load complete: word 1 is the slot to release | SE (use), I (name) |
