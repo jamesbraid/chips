@@ -22,7 +22,7 @@ Two kinds of statement are mixed here and kept apart:
 | What the driver treats as "no such target" | Completion code `INCOMPLETE` (1) with state-flags bit `GOT_TARGET` (0x200) clear and status-flags bit `0x40` set | Established (driver expectation) |
 | What the chip posts for an absent target | Not captured. Most likely that same entry. Another entry also works, because the driver drops the target on any failed INQUIRY | Inferred |
 | Is `GOT_BUS` (0x100) tested | No. The driver never reads it | Established |
-| Is `0x40` the bit the driver tests | Yes. The driver's name for it is the selection-timeout status flag | Established |
+| Is `0x40` the bit the driver tests | Yes. The driver header names it a timeout flag, and the driver reports it as a selection timeout | Established |
 | Is `0x40` set only for missing targets | Unknown for the chip. The driver reads it only in the `INCOMPLETE` path | Unknown |
 | Does a target scan need a mailbox command | No. The driver sends an INQUIRY to each target number and keeps those that answer | Established |
 | Does IRIX program a parameter that changes timeout reporting | No. `0x45` and `0x4a` are sent, but neither concerns it | Established |
@@ -72,8 +72,8 @@ State flags: `GOT_BUS` 0x100, `GOT_TARGET` 0x200, `SENT_CDB` 0x400, `TRANSFERRED
 Status flags: `DISCONNECT` 0x01, `SYNCHRONOUS` 0x02, `PARITY_ERROR` 0x04, `BUS_RESET` 0x08,
 `DEVICE_RESET` 0x10, `ABORTED` 0x20, `TIMEOUT` 0x40, `NEGOTIATION` 0x80.
 
-The driver header names the 0x40 status flag as the selection-timeout bit. The NetBSD header names the
-same value `RQSTF_TIMEOUT`. The Linux driver never reads the status flags.
+The driver header names the 0x40 status flag as a timeout, and the driver reads it as the selection-timeout
+bit. The NetBSD header names the same value `RQSTF_TIMEOUT`. The Linux driver never reads the status flags.
 
 ## What the driver does with each completion
 
@@ -212,7 +212,7 @@ are the mailbox opcodes.
 | 3 | `0x34` | SET_CLOCK_RATE | 60 on the 1040 |
 | 4 | `0x53` | INIT_RESPONSE_QUEUE_64 | depth 256, queue address, out pointer |
 | 5 | `0x52` | INIT_REQUEST_QUEUE_64 | same |
-| 6 | `0x18` | BUS_RESET | only when reset-on-boot applies (default on for this machine family), mailbox 1 = reset delay, mailbox 2 = channel |
+| 6 | `0x18` | BUS_RESET | only when reset-on-boot applies (default on for IP27, off for IP30), mailbox 1 = reset delay, mailbox 2 = channel |
 | 7 | `0x30` | SET_INITIATOR_SCSI_ID | channel in bit 7, id in low bits |
 | 8 | `0x31` | SET_SELECTION_TIMEOUT | 250; mailbox 2 is the second channel's value, uninitialised on a one-channel part |
 | 9 | `0x32` | SET_RETRY_COUNT | count 0, delay 0 |

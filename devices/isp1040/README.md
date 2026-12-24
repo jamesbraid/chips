@@ -191,8 +191,9 @@ source.
   is not used by any driver read here.
 - **After a mismatch** the driver reads the RAM back one word at a time with `0x05` (mailbox 1 address in,
   mailbox 2 data out) and prints "Firmware Data Mismatch" at the first difference.
-- **LOAD_RAM and DUMP_RAM.** The PROM issues them only in the scsi-DMA power-on diagnostic, not in normal
-  bring-up. `0x01` loads 0x7000 words (the 28K-word SRAM above the 4K-word internal ROM) at RISC address
+- **LOAD_RAM and DUMP_RAM.** The IP27 PROM issues them only in the scsi-DMA power-on diagnostic, not in normal
+  bring-up (the Octane build also downloads its firmware with `0x01`, as under "IP30 build" below). In the
+  diagnostic `0x01` loads 0x7000 words (the 28K-word SRAM above the 4K-word internal ROM) at RISC address
   `0x1000` from a host buffer; `0x03` dumps 64 words from RISC address `0x7f00` into the same buffer; the
   diagnostic compares the dump with the 6-word test pattern. Mailbox layout: 1 RISC address, 2 host
   address bits 31:16, 3 bits 15:0, 4 word count. The diagnostic sets burst size to 128 bytes first, a
@@ -332,7 +333,7 @@ compensates for data, not for descriptors, whose structure is declared in the ho
 Marks: established means a standard, a vendor document, the IRIX source or public drivers that the IRIX source confirms state it; inferred follows from drivers that agree with no source stating it, or from a reasoned reading; unknown has no source held. The unit and the chip's reaction are separate questions from what the drivers send.
 
 - **Selection timeout `0x0031`.** Opcode and operand words are established by three agreeing drivers (Linux `qla1280.c` lines 2281-2284,
-  NetBSD `isp.c` lines 1264-1268, OpenBSD `qlw.c` lines 353-355). The unit of mailbox 1 is inferred to be milliseconds (Linux, NetBSD and
+  NetBSD `isp.c` lines 1264-1268, OpenBSD `qlw.c` lines 353-355). The chip's unit for mailbox 1 is inferred to be milliseconds (Linux, NetBSD and
   OpenBSD agree on 250 as the default and the SCSI-2 recommended selection time-out delay is 250 ms, clause 5.7.17 of ANSI X3.131-1994;
   the selection abort time is 200 microseconds). The set of accepted values is inferred from Sun's `isp(7D)` page, which lists a discrete
   set that includes 250; whether that is a firmware restriction is unknown. The chip's default when never programmed is unknown: every
@@ -406,9 +407,9 @@ Marks: established means a standard, a vendor document, the IRIX source or publi
   two drivers, and the conditions that set it are not stated.
 - A command to an absent target is expected to complete incomplete with got-target clear (inferred from how
   the drivers classify it; no capture is held). Linux reports `DID_BAD_TARGET` when got-bus is set and `DID_NO_CONNECT` when it is clear,
-  and NetBSD reports a selection timeout. Status flag `0x0040` is named only by
-  the NetBSD header, and that driver reads it for a transport error, not for a missing target. IRIX's
-  `ql` driver treats flag `0x0040` as the absent-target test. Whether the firmware sets it for an absent
+  and NetBSD reports a selection timeout. Status flag `0x0040` is a timeout flag in both the IRIX
+  and the NetBSD headers. NetBSD reads it for a transport error, not for a missing target, while IRIX's
+  `ql` driver treats it as the absent-target test. Whether the firmware sets it for an absent
   target is not established (inferred, no capture); the detail, the init mailbox sequence and the
   residual rules are in [completions.md](completions.md).
 - Asynchronous event `0x8001` reports a bus reset. Linux reads the bus number from bit 0 of mailbox 6.
@@ -450,7 +451,7 @@ manual rescan of that controller, which is what an administrator sees.
 
 Established, from Linux `qla1280` (the ISP1040 is device `0x1020` there) and the IRIX `ql` driver's interrupt path; no manual for the part states it.
 
-- Interface status (`0x0a`) bit 2 is the RISC interrupt (IRIX source) and bit 1 the global interrupt pending (NetBSD names it; Linux calls it the PCI interrupt). A handler reads it first and does nothing when neither is set. Linux reads it twice and debounces it.
+- Interface status (`0x0a`) bit 2 is the RISC interrupt (IRIX source) and bit 1 the global interrupt pending (inferred: NetBSD names it and Linux calls it the PCI interrupt; no IRIX driver reads it). A handler reads it first and does nothing when neither is set. Linux reads it twice and debounces it.
 - Semaphore (`0x0c`) bit 0 says the interrupt carries a mailbox result. When set, the handler reads mailboxes 0 to 2 (and 3, 4, 6, 7 unless mailbox 0 is `0x8020`, a command completion), writes 0 to the semaphore to release the mailboxes and writes host command `0x7000` to clear the RISC interrupt. When clear, only the host command `0x7000` is written and the response ring is walked.
 - Mailbox 0 values at or above `0x8000` are asynchronous events: `0x8001` bus reset, `0x8002` system error, `0x8003` request transfer error, `0x8004` response transfer error, `0x8005` request queue wake-up, `0x8006` execution timeout reset, `0x8007` bus device reset, `0x800e` bus mode change, `0x8020` command completion (mailbox 1 and 2 carry a handle). Values below `0x8000` are the completion status of a mailbox command (`0x4000` good).
 - Mailbox 5 carries the response queue in-pointer on every interrupt; the driver walks its ring up to that index and writes its out-pointer back to the same register. An index at or above the ring size is ignored.
@@ -509,3 +510,18 @@ Checklist: complete
   the PROM-side expectation is in "DMA addresses and byte order" above, from source, not from a shipped
   image's trace.
 - Interrupt-status bits beyond the three named under [Interrupts](#interrupts) and the registers' own table.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 6 hardware-only, 10 model approximations listed below.
+
+- The model resets bus configuration 1, bus control, semaphore, NVRAM, host command and the mailboxes outside the 1 to 4 signature to zero; this page leaves those reset values unknown.
+- The model's chip selection timeout is 250 ms until a guest programs it; the page says the chip's default is unknown.
+- An absent-target answer carries bus-acquired and the 0x0040 status flag; the page leaves both unknown for the chip.
+- The model completes a selection at exactly the programmed timeout, and a zero timeout answers at once; the page gives neither.
+- A bus reset holds new SCSI activity for mailbox 1 seconds and posts nothing at the end; the page leaves the hold unknown.
+- A command still in selection gets a reset completion when a bus reset hits; the page marks this inferred.
+- Opcode 0x3a is stored and completes, and the stored delay is never applied (a bus reset holds for its own mailbox 1); the page leaves the chip's use of 0x3a unknown.
+- About-firmware replies 1.0.0; the page gives no version the chip reports.
+- Semaphore bit 1 is plain storage that the model never sets by itself; the page leaves its meaning unknown.
+- The model answers a mailbox command within the host command write, so mailbox 0 goes straight from the opcode to the status; the page leaves unknown whether a real chip clears it in between.
