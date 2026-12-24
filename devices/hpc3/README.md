@@ -33,7 +33,7 @@ registers, which repeat the device's byte or halfword across the word (HPC3 spec
 | `0x1fba0000`-`0x1fbaffff` | FIFO RAM ports: PBUS `0x1fba0000`, SCSI 0 `0x1fba8000`, SCSI 1 `0x1fbaa000`, Ethernet receive `0x1fbac000` (read), Ethernet transmit `0x1fbae000` (write) |
 | `0x1fbb0000` | general registers: DMA interrupt status, GIO64 misc (`0x1fbb0004`), EEPROM data (`0x1fbb0008`), bus error status (`0x1fbb0010`) |
 | `0x1fbc0000`, `0x1fbc8000`, `0x1fbd0000` | SCSI 0, SCSI 1 and Ethernet device registers (SCSI window `0x400` words, Ethernet `0x500`) |
-| `0x1fbd8000`-`0x1fbdffff` | PBUS device registers: ten PIO windows (`0x400` apart, windows 8 and 9 repeated to fill the space), DMA timing words `cfgdma` (`0x1fbdc000` + `0x200` n), PIO timing words `cfgpio` (`0x1fbdd000` + `0x100` n), PROM write enable (`0x1fbde000`), PROM chip-select swap (`0x1fbde800`), one general output bit (`0x1fbdf000`) |
+| `0x1fbd8000`-`0x1fbdffff` | PBUS device registers: ten PIO windows (`0x400` apart; the spec's map repeats windows 8 and 9 (spec p. 35), but its text says channels 2 to 7 are repeated (spec p. 52), so the repeated set is **unknown** until a hardware access through the repeated range), DMA timing words `cfgdma` (`0x1fbdc000` + `0x200` n), PIO timing words `cfgpio` (`0x1fbdd000` + `0x100` n), PROM write enable (`0x1fbde000`), PROM chip-select swap (`0x1fbde800`), one general output bit (`0x1fbdf000`; the spec's range is `0x1fbdf000` to `0x1fbdffff` (spec p. 36), and the IRIX header's `0x1fbdf800` is inside it) |
 | `0x1fbe0000`-`0x1fbfffff` | battery-backed RAM window (32K words) |
 | `0x1fc00000`-`0x1fffffff` | boot PROM: PROM 0 `0x1fc00000`, PROM 1 `0x1fe00000` (2 MiB each) |
 | `0x1fb00000`-`0x1fb7ffff` | a second HPC3's I/O space, with the same layout and no PROM |
@@ -66,7 +66,7 @@ reaches it (HPC3 spec p. 52).
 | Register | Fields |
 |---|---|
 | `cfgdma(i)` | 0 `rd_d3`, 4:1 `rd_d4`, 8:5 `rd_d5`, 9 `wr_d3`, 13:10 `wr_d4`, 17:14 `wr_d5`, 18 `ds_16`, 19 `even_high`, 21 `real_time`, 26:22 `burst_count`, 27 `drq_live`. Full decode and the word audio uses: [hal2 HPC3 registers](../hal2/registers-extra.md) |
-| `cfgpio(i)` | 0 `rd_p2`, 4:1 `rd_p3`, 8:5 `rd_p4`, 9 `wr_p2`, 13:10 `wr_p3`, 17:14 `wr_p4`, 18 `ds_16`, 19 `even_high`. A count field of 0 means 16 cycles for P3, P4, D4 and D5 |
+| `cfgpio(i)` | 0 `rd_p2`, 4:1 `rd_p3`, 8:5 `rd_p4`, 9 `wr_p2`, 13:10 `wr_p3`, 17:14 `wr_p4`, 18 `ds_16`, 19 `even_high`. A count field of 0 means 16 cycles for P3 and P4 (spec p. 53), and for D4 and D5 in `cfgdma` (spec p. 52) |
 | `ctrl(i)` write | 1 `little`, 2 `receive`, 3 `flush`, 4 `ch_act`, 5 `ch_act_ld` (1 lets the write change `ch_act`), 6 `real_time`, 15:8 `highwater` (in halfwords), 21:16 `fifo_beg`, 29:24 `fifo_end` (FIFO rows 0 to 47) |
 | `ctrl(i)` read | 0 `interrupt` (cleared by reading), 1 `ch_act`; the read and write meanings are unrelated |
 | `prom_we` | bit 0 enables writes to both PROMs; resets to 0 |
@@ -97,7 +97,7 @@ The Ethernet-only registers at `0x1fb98000`, `0x1fb9a000` and `0x1fb9a004` that 
   and reads both halves of the DMA interrupt status in its DMA interrupt handler. On a board with a second HPC3 it writes that chip's PBUS
   window 0 configuration, its interrupt configuration and the Ethernet misc register (value 1 resets that Ethernet).
 - **Established** (IP22 5.3 Rev E PROM, `0xbfc00964` to `0xbfc00e08`, all four routines read in full; they run once, after the RPSS wait and before memory sizing; word stores unless stated):
-  - `0xbfc00964`: GIO64 misc (`0x1fbb0004`) read, `des_endian` cleared, `en_real_time` set. Then it tests bit 7 of the word at `0x1fbd9900` (the IRIX header names it the 33 MHz GIO flag) and picks the timing words by it. Both SCSI PIO configurations (`0x1fb91014`, `0x1fb93014`) get `0x42cd` (flag set) or `0x4288`. `cfgpio` 4, 5, 0, 1, 2, 3 get `0x4e27`, `0x44e27`, `0x48a45`, `0x88e47`, `0x11289`, `0xc4a25`, and `cfgpio` 6 gets `0x988d` (flag set) or `0x946d`. `cfgdma` 1 to 4 (`0x1fbdc200`, `0x1fbdc400`, `0x1fbdc600`, `0x1fbdc800`) all get `0x08248844`. It also stores `0x17` to the front-panel word `0x1fbd9870`.
+  - `0xbfc00964`: GIO64 misc (`0x1fbb0004`) read, `des_endian` cleared, `en_real_time` set. Then it tests bit 7 of the word at `0x1fbd9900` (the IRIX header names it the 33 MHz GIO flag) and picks the timing words by it. Both SCSI PIO configurations (`0x1fb91014`, `0x1fb93014`) get `0x42cd` (flag set) or `0x4288`. `cfgpio` 4, 5, 0, 1, 2, 3 get `0x4e27`, `0x44e27`, `0x48a45`, `0x88e47`, `0x11289`, `0xc4a25`, and `cfgpio` 6 gets `0x988d` (flag set) or `0x946d`. `cfgdma` 1 to 4 (`0x1fbdc200`, `0x1fbdc400`, `0x1fbdc600`, `0x1fbdc800`) all get `0x08248844`. It also stores `0x17` to `0x1fbd9870`, which the IRIX header names `HPC3_WRITE1`, a reset word; the front panel is `0x1fbd9850`.
   - `0xbfc00b2c`: skipped when bit 15 of the word at `0x1fbd8020` is set. Otherwise stores to PIO window 0 (`0x1fbd8010` `0x18`; `0x1fbd8040` `0x10a`, `0x1fbd8030` `0x1304`, poll `0x1fbd8010` bit 0 clear; `0x1fbd8040` 1, `0x1fbd8030` `0x2104`, poll; `0x1fbd8040` 1, `0x1fbd8050` `0xffff`, `0x1fbd8030` `0x2108`, poll), then to window 1 (`0x1fbd84a0` 4, `0x1fbd84a8` to `0x1fbd8500` zero, `0x1fbd848c` 9, `0x1fbd8484` 0, `0x1fbd8488` `0x83`). Windows 0 and 1 are the audio chip's control and AES receiver blocks ([hal2](../hal2/README.md)), so these are not HPC3 registers.
   - `0xbfc00d4c`: zero to both SCSI channel controls (`0x1fb91004`, `0x1fb93004`), which clears `ch_reset`; then on each WD33C93 (`0x1fbc0003`/`0x1fbc0007`, `0x1fbc8003`/`0x1fbc8007`) a byte store of `0x17` to the address port, a read and a zero store at the data port.
   - `0xbfc00cb4`: on the interrupt controller block (`0x1fbd9880` when bit 5 of the system ID word at `0x1fbd9858` is set, else `0x1fbd9000`): byte `0x1e` to `+0x1f`, zero to `+7`, `+0xf`, `+0x17`, `+0x1b`; when bit 5 is clear also `0x02`, `0x42`, `0x82` to `+0x3f` and `3` to `+0x23`. Then `0x30` to `0x1fbd9878` and `3` to `0x1fbd9850`.
@@ -206,8 +206,8 @@ All **established** from the specification's own list (HPC3 spec pp. 10, 37, 59)
 1. **SCSI receive loses the last byte of a chain.** HPC3 refuses the final byte (or bytes in 16-bit mode) of a received chain. Add one extra
    descriptor with a byte count of 0 at the end of every receive chain.
 2. **The DMA interrupt status reads in two pieces.** Read bits 4:0 at `0x1fbb0000` and bits 9:5 at `0x1fbb000c` (above). The misfeature list
-   gives different addresses and a 5:0 and 9:6 split, which contradicts the register description and what IRIX does; the register description
-   and IRIX agree and are used here. That the misfeature list is a typo is **inferred**: it names one address for both pieces (`0x1fb80000`, which is PBUS channel 0's buffer pointer), so it cannot be a usable description. A hardware read of `0x1fbb0000` and `0x1fbb000c` with known channels pending would settle it.
+   gives one address, `0x1fb80000`, for both pieces and a 5:0 and 9:6 split (spec p. 59), which contradicts the register description (spec p. 37) and what IRIX does; the register description
+   and IRIX agree and are used here. That the misfeature list is a typo is **inferred**: `0x1fb80000` is PBUS channel 0's buffer pointer, so it cannot be a usable description. A hardware read of `0x1fbb0000` and `0x1fbb000c` with known channels pending would settle it.
 3. **Descriptor pointers read wrong after a PIO write.** A read of `cbp` or `nbdp` of any channel must follow a read of another HPC3 register,
    back to back with no interrupt between.
 4. **No bit tells whether HPC3 raised the bus-error interrupt.** Service HPC3 last on a shared line.
@@ -252,3 +252,7 @@ All **established** from the specification's own list (HPC3 spec pp. 10, 37, 59)
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 4 hardware-only, 0 model approximations listed below.
