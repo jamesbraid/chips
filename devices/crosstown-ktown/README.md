@@ -288,9 +288,12 @@ kernel's widget probe and the PROM's link bring-up were not traced for this page
   statistics that the InfiniteReality diagnostics read. `irsaudit` (6.5.30 `0x1b50f0`) prints
   "XTalk LLP Statistics" with the operating LLP size ("8-bit" or "16-bit") and the sequence-number and
   check-bit error counts, and its strings show a clear-and-check test of the transmit, receive and
-  retry counters. The register offsets (status word at `0x0c`, control word at `0x24`, error log at
-  `0xa4`) come from the diagnostic register table transcribed in the graphics RE repository for the pipe;
-  they were not re-read here. These report the cable link as the pipe sees it.
+  retry counters. The diagnostic register table in `kpm` (6.5.30 `usr/gfx/KONA/bin/kpm`) puts the link status word
+  (`XG_XT_STAT`, LLP-size field bit 5) at XG offset `0x0c`, the widget control word (`XG_XT_CTRL`) at `0x24` and the
+  link sequence-number and check-bit error counts (`XG_XT_LLP_LOG`) at `0xa4` (established, `kpm` records at
+  `0x100b30e8`, `0x100b32c8` and `0x100b4510`; field meanings are inferred from the names; see the kona repository,
+  `devices/xg/registers.toml` at e67353d0). That `irsaudit` prints its statistics from these registers is inferred
+  from the matching fields. These report the cable link as the pipe sees it.
 - **Established:** the XTOWN or KTOWN identity memory is the only per-board state this page found a driver read (the one-wire records above).
 - **Unknown:** whether the XC chip has any software-visible state (a lock status, an error latch, a
   loopback bit). Nothing shipped reads one. The test is below.
@@ -393,7 +396,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 9 gaps fixed, 6 hardware-only, 4 model approximations listed below. Partial: the "NUMAlink 3 cable" quote from 007-4365-002 p8 (the Library search was degraded and did not return that guide's page, so the quote is unchecked); the XG status, control and error-log offsets (0x0c, 0x24, 0xa4) cited to the graphics RE repository (that repository is not in this checkout, so the offsets are unchecked).
+Last read at d24b4d56c5cb on 2026-12-24: 10 gaps fixed, 6 hardware-only, 4 model approximations listed below.
 
 - The Ktown one-wire record sits after the geometry board's record on the pipe chain (`onyx2-rack.yaml`, `ir-graphics-module.yaml`); the page leaves chain order unknown.
 - The G-brick Ktown2 presents no board record (`g-brick.yaml`); the page's Onyx 3000 capture shows KTOWN2 030-1593 rev H.
