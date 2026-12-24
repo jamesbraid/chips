@@ -35,9 +35,9 @@
 | [dm8/](dm8/README.md) | DMediaPro DM8 PCI audio option | The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board. |
 | [dp83843/](dp83843/README.md) | DP83840A and DP83843 Ethernet transceivers | The Ethernet controller on the Origin 200 and Origin 300 base I/O boards reaches its 10/100 Mb/s transceiver only... |
 | [dp8573a/](dp8573a/README.md) | DP8573A: the Indigo's real-time clock and battery-backed RAM | The Indigo (IP12 with a DP8572A per its schematic; IP20 with an unknown marking, driven as a DP8573A) keeps its time... |
-| [ds1286/](ds1286/README.md) | DS1286 Timekeeper (Indy, Indigo2) | The IP22 and IP28 boards keep their time of day in a Dallas DS1286 Timekeeper: a clock and a calendar, an alarm, a... |
+| [ds1286/](ds1286/README.md) | DS1286 Timekeeper (Indy, Indigo2) | The IP22, IP24 and IP28 boards keep their time of day in a Dallas Timekeeper: a clock and a calendar, an alarm, a... |
 | [ds1685/](ds1685/README.md) | DS1685/DS1687 real-time clock and battery-backed RAM | Note: the Origin 200/2000 BaseIO does not carry a DS1685 or DS1687; its time-of-day part is a DS1386 or M48T35 on... |
-| [ds1742/](ds1742/README.md) | DS1742W nonvolatile timekeeping RAM (Fuel IP34 board) | Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family the Linux driver calls MK48T35), "the... |
+| [ds1742/](ds1742/README.md) | DS1742W nonvolatile timekeeping RAM (Fuel IP34 board) | Also called: DS1742, DS1742W-120, M48T35-class Timekeeper RAM (the family OpenBSD's constants call MK48T35), "the... |
 | [ds1744/](ds1744/README.md) | DS1744 nonvolatile timekeeping SRAM | Also called: DS1744P, DS1744W, the M48T35-class Timekeeper, "the IO9 NVRAM", "the IO9 clock", "the Origin 350, Onyx... |
 | [ds2502/](ds2502/README.md) | DS2502 one-wire identity part | Also called: DS2502, DS2502-class, "number in a can" (NIC), the 1-Wire or MicroLAN ID chip, "the O2 identity part"... |
 | [dual-serial-pci-card/](dual-serial-pci-card/README.md) | Dual-serial PCI card (030-1657) | SGI's dual-serial PCI card carries one IOC3 wired for serial ports A and B and nothing else. |
@@ -156,7 +156,7 @@
 | [vice/](vice/README.md) | VICE | Mode: spec-backed (see references/documents/specs.md). |
 | [vsc7174/](vsc7174/README.md) | Vitesse VSC 7174 four-port SATA controller | Mode: no-spec. |
 | [wacom_iv/](wacom_iv/README.md) | Wacom IV serial protocol: commands, packet and factory settings (UD-series tablets) | Source: the Wacom software interface manual for the UD, KT and SD tablet series (WTC-1002; page numbers below are... |
-| [wacom_penpartner/](wacom_penpartner/README.md) | Wacom PenPartner USB tablet: native report format | Source: the public Linux driver, `drivers/hid/wacom_wac.c` (`wacom_penpartner_irq`, `wacom_features_0x00`) and... |
+| [wacom_penpartner/](wacom_penpartner/README.md) | Wacom PenPartner USB tablet: native report format | Source: the public Linux driver at commit `db2ddb871435`, `drivers/hid/wacom_wac.c` (`wacom_penpartner_irq`... |
 | [wd33c93/](wd33c93/README.md) | WD33C93 / WD33C93A SCSI controller on the Indigo | The SCSI controller of the Indigo, both the R3000 board (IP12) and the R4000 board (IP20), is a Western Digital... |
 | [xbow/](xbow/README.md) | Xbow (Crossbow) | Mode: spec-backed (see references/documents/specs.md: Crossbow ASIC Specification, revision 12.0; its register map... |
 | [xframe/](xframe/README.md) | Neterion Xframe 10-Gigabit Ethernet controller | The Neterion Xframe (the Xframe I, formerly S2io) is a 10-gigabit Ethernet controller on PCI and PCI-X add-in cards. |
