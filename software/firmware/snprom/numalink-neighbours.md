@@ -882,8 +882,26 @@ The NL3 table has no entry at slot `0x328`: the NL4 `nl4r_init_global` is not ca
 `0x208` to `0x258` are shared with the SHub table by address; the vector branch of the UART routines uses
 the register map of slot `0x268`, so an NL3 router's controller UART is at `0x240` to `0x278` (eight registers, index 0 to
 7; the framing layer `0xffa8d720`, `0xffa8d870`, `0xffa8daa0`, `0xffa8dff0` and `0xffa8e290` uses indexes 0 to 3, as for NL4,
-and `0xffa918c0`, `0xffa91c20`, `0xffa91d60` and `0xffa91f90` use others, not decoded). The UART index numbering above is as the code passes it. Which index is transmit data, status,
-receive data and receive status for NL3 is **inferred** from the NL4 mapping and not read.
+and `0xffa918c0`, `0xffa91c20`, `0xffa91d60` and `0xffa91f90` use others, not decoded).
+
+The framing layer is shared and reaches every chip through slot `0x268`, so its use of each index holds for NL3
+(**established** from the SHub 1 image; a Bx2 or 3700 runs the same code):
+
+| Index | NL3 offset | Use | Read at |
+|---|---|---|---|
+| 0 | `0x240` | transmit data, one 8-byte word | `0xffa8d7d0` to `0xffa8d84c` |
+| 1 | `0x248` | transmit status; the writer waits while bit 0 is set | `0xffa8d8f0` to `0xffa8da4c` |
+| 2 | `0x250` | receive data, one 8-byte word | `0xffa8dbc6` to `0xffa8dc0c`, `0xffa8e0bc` |
+| 3 | `0x258` | receive status; bit 0 set means a word is waiting, and writing 0 takes it | `0xffa8db0c`, `0xffa8de96` to `0xffa8deec` |
+
+`sc_nl3r_sim_data` reads `0x50000` once and builds its record from the low 24 bits `v` (**established**, `0xffa912d0`):
+word 0 is `(v >> 2) + 1`, word 1 is 16, 18, 26 or 28 as `v & 3` is 0 to 3, and the other words are constants (114 at
+bytes 8 and 12, 0 at 16 and 20, -1 at 24, 2048 at 28). A failed read returns the error and fills nothing. What the
+register is in silicon is **unknown**.
+
+The Origin 300 router has the same part number, and [its page](../../../devices/router_sn1/README.md) gives the layout of
+`+0x8` and `+0x88`, the route-table positions with their 4-bit values, and revision 1 as the value software reports
+there. That these hold for a 3700 R-brick's router is **inferred** from the part number; no 3700 register read is held.
 
 **First contact, slot `0x1c0` (`0xffa63bb0`), in order.**
 
@@ -958,7 +976,7 @@ rest), not a router register access; as [the router README](../../../devices/rou
   in the operator command, `+0x88`, the two tables at `+0x100` and `+0x200`), `0x50000` and the controller UART at `0x240`.
   V0 and V1 are bits of the node's own tables, not router state.
 - **Unknown without a capture or hardware.** The width and effect of any of those registers; what read-to-clear the `+0x88`
-  and `+0x8` reads have; what an NL3 router returns at `0x50000`; which UART index is which; reset values (no read before
+  and `+0x8` reads have; what an NL3 router returns at `0x50000`; reset values (no read before
   a write was looked for in the NL3 routines beyond the ones above). **Not read:** the bodies of `0xffa80dd0`, `0xffa80f90`,
   `0xffa81170` and `0xffaac160` beyond their call lists, the two operator commands `0xffb089f0` and `0xffb08ad0`, the UART
   routines `0xffa918c0` to `0xffa91f90` and the validator's use of its second column.
@@ -993,8 +1011,8 @@ rest), not a router register access; as [the router README](../../../devices/rou
 - The meaning of `SCRATCH1` bits 16 and 46 to 53, and of the debug-word fields behind bits 18 and 19: no reader found. Bits 18 to
   20 are read (OR-ed over the non-claimed nodes into `cpu_bits` 14, 15 and 13 by `0xffa44ba0`); what those `cpu_bits` do is open.
 - NUMAlink 3 router ([section above](#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one)):
-  the effect and width of every register the PROM touches, which UART index is which, and what `0x50000` returns; route: a
-  register capture from a matching R-brick, or the sysco repository's router L1 side. Whether a 3700 R-brick reports
+  the effect and width of every register the PROM touches and what `0x50000` returns; route: a register capture from a
+  matching R-brick or a router specification. Whether a 3700 R-brick reports
   `0x3017`: route: one read of its register 0.
 
 ## Checked against the image: routers, barriers and the mailbox
