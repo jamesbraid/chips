@@ -262,6 +262,8 @@ Evidence, in order of weight:
 
 **Still unknown.** Whether the shipped Indy and Indigo2 MUX parts match the held revision 1.2 text (it is the specification for the machines the MC specification is written for; the PROM programs the MC's `MUX_HWM` field, so a MUX of that interface is present); how the MC turns a request into CAS lanes under a little-endian CPU; and what a wrong-view register access returns (7.1).
 
+Checked 2026-12-24 against the held Library: text searches for the R5000 `BigEndian` pin, `EndBit`, `ModeIn` and the MC EEROM returned no document that describes an R5000 module's mode source or its pin wiring. The IRIX kernel and symmon hits were file-name and snippet matches only (`sys/mc.h`, `ml/IP22.c`, the symmon IP22 sizes file), and their contents were not read for this note. Both R5000 points stay **unknown**, as above. The stock flip, which toggles word 0 bits 15 and 10 for every processor, is not a route to a little-endian R5000 until the module's own EndBit position is known.
+
 ## What remains unknown
 
 - Whether the shipped little-endian repair path works on the Indy and Indigo2 MC (the wrong-view EEROM access above). Settling it needs a run of the PROM on a machine whose EEROM was written little-endian: hardware, not assumed here.
