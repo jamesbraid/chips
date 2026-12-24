@@ -27,14 +27,27 @@ The kernel's clock-part steps around a control message run when the board record
 
 ## 3. How Discreet selects it
 
-The table is carried from the Discreet application notes and its rows are **inferred**. The Flame 9.5.14 program (`bin/flame_IRIX_6.5_64`, from `Flame9514.sw`, sha256 `7b8c8bf073919a187538c7f78357f0aa0c13c9fc114470f65e471f590bc98108`) holds the value names `dm5` and `hdgvo` side by side (file offsets `0x4dbe198`, `0x4dbe1a0`) and the command `/usr/gfx/gfxinfo | grep -q DM5` among its video-preview strings (`0x404e8d8`) (**established**). That Flame runs that command to decide whether a DM5 is there, so that with no box it finds none, is **inferred** from the strings; no `dmconf` string is in the program.
+### What Flame 9.5.14 does
+
+Read in `bin/flame_IRIX_6.5_64` of Flame 9.5.14 (from `Flame9514.sw`, sha256 `7b8c8bf073919a187538c7f78357f0aa0c13c9fc114470f65e471f590bc98108`) and in the files of the same package. **Established** unless a sentence says otherwise.
+
+- `video::VideoPreviewSupported()` (`0x116750c0`) is the caller of `/usr/gfx/gfxinfo | grep -q DM5`. It returns true at once if the environment variable `DL_VIDEO_PREVIEW_ALWAYS_SUPPORTED` is set. Otherwise it goes by the platform type that `dlGetPlatformType` in `libDLcommon.so` (`0x567800`) derives from the system name and the hardware inventory. The `gfxinfo` command runs for two types: an IP30 with graphics inventory type 21, and an IP35-named system with that graphics type and an item of inventory class 10, type 5 or 7. Type 21 is taken to be VPro (**inferred**). Both types are supported only if the command finds `DM5`. The same IP35 system without such an item is unsupported, as are IP32 and an IP30 with graphics type 15; other platforms are supported without the command.
+- When it returns false, `previewDeviceConfig` (`0x1167f880`) registers no preview device and `previewWindowConfig` (`0x1167ffc0`) does nothing, so there is no video preview.
+- The Octane2 sample `cfg/octane2/sample/init_video.cfg` ships its `dm5` lines commented out, for example `VideoPreviewDevice 1920x1080@5994i, dm5, 2, 1920, 1080, 5994i, DTVsync`. The `tweak_video_preview_device` script beside it uncomments them when `gfxinfo` output contains `DM5`.
+- Flame does not run `dmconf`: neither the program nor the package's other files name it. With a preview device chosen, it loads a saved format combination by name through `XSGIvcLoadVideoFormatCombination` (setmon helper at `0x11675cc0`, `SetmonLoadFormat` at `0x116fe500`). The name is `DL_<channel>_<width>x<height>+dm5_<width>x<height>_<rate>_<sync>`: the UI channel and screen size, then the preview line's size, rate and sync word.
+- The DM5 settings therefore have to be in that saved combination; the X module sends nothing to the DM5 if its format selector is 0 ([what the loader reads](#what-the-loader-reads-established-vpro-x-module-and-kernel-driver-read-as-listings)).
+- The combinations are made at install time, not by Flame. The `DLvfo` package in the same distribution installs `/usr/discreet/util/INSTALLGFX` (sha256 `618d596750a1728a4ca04edb1e5491924ba8c36d80f68c1ca50eed67d9b3aa4f`), a C shell script its install entry runs on exit. On a system whose `hinv` shows a V12 and whose `gfxinfo` shows a DM5, it selects 1920x1154 and runs `/usr/gfx/dmconf -destination file` to write combinations into `/usr/gfx/ucode/STINGRAY/cmb`, among them `DL_vpro_1920x1154+dm5_<width>x<height>_<rate>_<sync>.cmb` (for example `DL_vpro_1920x1154+dm5_1920x1080_5994i_DTVsync.cmb`; the standard-definition ones also exist for a 1280x1024 screen). That these are the files Flame asks for, with `vpro` as its channel word, is **inferred** from the matching name pattern.
+
+### From the Discreet application notes
+
+The rows are carried from the notes and are **inferred**.
 
 | Item | What the notes say |
 |---|---|
 | `VideoPreviewDevice` | accepts `dm5`, `gvo`, `hdgvo` and `channel`; `dm5` is "the VPro dual-channel DVI output into the DM5 in the VBOB", output only |
 | Flame 9.0 to 9.5.14 on Octane2 | `Video XT-DIGVID, Default, Serial1`, `HiresChannel vpro, 0`, `Sync House`; the DM5 is the graphics-to-video preview, the DM2 the transfer board |
-| Detection | not a Video Library or OpenML device, so Discreet's device lists never contain it; it relies on the combination and `dmconf` having been loaded |
+| Detection | not a Video Library or OpenML device; Flame finds it with `gfxinfo` ([above](#what-flame-9514-does)) |
 | Without it | the preview output is gone; capture and playback are unaffected |
 
-What a guest model needs for Discreet is therefore: the DCD option card, the control chip answering at 0x77, and the genlock lines held
+What a guest model needs for Discreet is therefore: the DCD option card, the control chip answering at 0x77, a saved combination with the DM5 settings under Flame's name, and the genlock lines held
 at "reference present" if `Sync House` is configured.

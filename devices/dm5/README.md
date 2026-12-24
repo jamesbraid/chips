@@ -148,4 +148,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 14 gaps fixed, 6 hardware-only, 0 model approximations listed below. Partial: which `dmconf` state Flame's `dm5` preview needs and what Flame does when `gfxinfo` shows no DM5 (the caller of that command in Flame 9.5.14 was not found).
+Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 6 hardware-only, 0 model approximations listed below.
