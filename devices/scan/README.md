@@ -101,7 +101,7 @@ address `((word & 0xffff) << 12) | 0xf` and sign-extends the top halfword as the
 
 The destination address is a **local-brick-style L1 address**: type 0 in bits 31:28, a 10-bit rack in bits 27:18, a 6-bit bay
 in bits 17:12 and a task in bits 4:0, which is the public `l1.h` layout (agreement; the header gives type 0 as the L1 and tasks
-1 to 6). So the packed position is a bay in its low 6 bits and a rack number, held as a two-field decimal-style code, in bits
+1 to 6, with 0 invalid; read in the Linux 2.5.0 and linux-mips 2.4 copies of `include/asm-ia64/sn/ksys/l1.h`). So the packed position is a bay in its low 6 bits and a rack number, held as a two-field decimal-style code, in bits
 11:6; the +1 makes the rack one-based. Inferred: the role (rack and bay) comes from the match with the public layout, the
 arithmetic is established. The task value `0xf` is **not** in the public header (it names tasks 1 to 6 only); the L1
 firmware answers it (next section).
@@ -144,11 +144,11 @@ command with operation `0x88`, length 197 bits and a counter 0 to 7 (bit-reverse
 - On exit it stores 1 in bits 15:8 of header word 0 on success and 0 on failure, and the reply carries the same block, so the kernel's status byte is that result.
 - Operation `0x88` (the kernel's `read_rr_reg`) runs a routine whose failure texts all begin `Read_Router_Hist:` (`scan_init failed`, `reset failed`, `Illegal brick type`, `jmstr_scan IR failed`,
   `jmstr_scan DR failed`). It reads the brick-type character: type `R` (router) runs a chain initialisation (`0xffe74324`) and then four shifts through the L1's scan shifter
-  (`0xffe761b8`; the TMS strings of [L1 scan-interface notes in sysco](https://github.com/jamesbraid/sysco/blob/main/software/firmware/l1/scan-interface.md) apply): an instruction scan of 5 bits (`0x48000000`),
-  a data scan of 6 bits taken from payload word 0, an instruction scan of 5 bits (`0xc8000000`), and a data scan of 197 bits with zeros shifted in. The 197 captured bits become seven payload words.
+  (`0xffe761b8`, pin routine `0xffe72454`; the TMS entry strings are those of the [L1 scan-interface notes in sysco](https://github.com/jamesbraid/sysco/blob/main/software/firmware/l1/scan-interface.md), each 32-bit word goes out most significant bit first, TDI on parallel-port bit 7 and TMS on bit 5): an instruction scan of 5 bits (`0x48000000`),
+  a data scan of 6 bits taken from payload word 0, an instruction scan of 5 bits (`0xc8000000`), and a data scan of 197 bits with zeros shifted in. The first three scans end in Run-Test/Idle and the 197-bit one in Pause-DR. The 197 captured bits become seven payload words.
   Type `6` calls an installed hook (RAM word `0x30001fe0`) first and fails with `scan_init failed` when it returns nonzero, else runs the same scans; any other type fails with `Illegal brick type`. Only payload word 0 of the kernel's seven input words is used (read from the stores).
 
-So the kernel's selector is a 6-bit value shifted in between two instruction scans, and the 197 bits that come out are the captured data of the router's scan chain.
+So a 6-bit scan between the two instruction scans carries the selector, and the 197 bits that come out are the captured data of the router's scan chain. The 6-bit scan takes bits 31:26 of payload word 0 (established). The kernel's word is the bit-reversed `selector << 1`, so the wire carries a 0 and then selector bits 0 to 4; with the usual JTAG rule that the first bit in ends in register bit 0, the register holds `selector << 1` (inferred).
 Inferred: the routine's own name, `Read_Router_Hist`, suggests the selector picks a router history or port-information word. What the selector chooses inside the router,
 and the wiring of the chain to physical pins, stay unknown; a router scan description or a read on a router brick would settle them. The other operations' arms and the check hook's body are not read.
 
@@ -257,8 +257,8 @@ embedded Linux ([../l2/README.md](../l2/README.md)). The MMSC reaches the host o
 ## Open
 
 - **`l1_command.o` and task `0xf`: answered, established.** `l1_command.o` sends nothing to task `0xf`. Its 28 `sc_construct_msg` calls pass task 6 (27 sites) or task 3 (one, `sc_command_interp`; the table is `devices/l1/census/task-sites.tsv`), and none of its 30 `sc_open` source addresses carries a task field (`0x0ffff000`, `0x4ffff000`, or type, rack and bay fields shifted in with the low 12 bits zero). No immediate `0xf` is used as a task anywhere in the object. So the scan service is reached only through `jtagio.a`, as above. Read from a relocation-annotated disassembly of the object; the other IP35 kernel objects were not searched for a second sender.
-- **What the router selector chooses, the scan-chain state codes 0, 1 and 16, the physical chain wiring and the reset and idle values of the chain: unknown.** A router scan description (boundary-scan file or datasheet) would settle the selector, wiring and idle values; a read on a live router brick would too, and needs the repository owner's approval. Which six bits of payload word 0 the L1's 6-bit data scan takes is also not established: the `0x88` routine (`0xffe72654`, called from the arm at `0xffe73316`) hands the whole word, byte-swapped when header word 2 bit 29 is set, to the shifter at `0xffe761b8`, as it does the `0x48000000` and `0xc8000000` instruction constants, so the six most significant bits are likely (inferred); reading the shifter's bit order would settle it. The state codes are the kernel's own bookkeeping byte; the L1 arms for operations `0x83` (`0xffe72cc4`) and `0x84` (`0xffe72ef6`), which receive it, are not read, and reading them is the software route.
-- **The L2 controller's part in the path: unknown.** The held `mmscfw.bin` is the Origin 2000 rack controller, not the Origin 3000 L2; an Origin 3000 L2 firmware image would settle it.
+- **What the router selector chooses, the scan-chain state codes 0, 1 and 16, the physical chain wiring and the reset and idle values of the chain: unknown.** A router scan description (boundary-scan file or datasheet) would settle the selector, wiring and idle values; a read on a live router brick would too, and needs the repository owner's approval. The state codes are the kernel's own bookkeeping byte; the L1 arms for operations `0x83` (`0xffe72cc4`) and `0x84` (`0xffe72ef6`), which receive it, are not read, and reading them is the software route.
+- **The L2 controller's part in the path: routing only (inferred).** The request's destination is an L1 address, not one of the L2's own tasks, and the L2 routes brick traffic by rack and slot ([sysco L2 model notes](https://github.com/jamesbraid/sysco/blob/main/software/firmware/l2/altix-l2-model.md), L2 1.44.0, established there). So a request for another brick's L1 that travels through the L2 is forwarded like any other packet. Whether a given router is reached through the L2 or a direct L1 link depends on the cabling; no L2 handling specific to task 15 has been looked for in the L2 image, and a search of `bin/l2` would settle that.
 
 ## Behaviour checklist
 
@@ -283,7 +283,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 0 hardware-only, 2 model approximations listed below. Partial: whether the public `asm-ia64/sn/ksys/l1.h` names tasks 1 to 6 only, with no task `0xf` (library copies were found but could not be opened, and the pinned linux-2.5.40 submodule is empty in this checkout), and whether the sysco scan-interface notes give the TMS strings the L1 shifter uses (sysco is not checked out here).
+Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 0 hardware-only, 2 model approximations listed below.
 
-- Task 15 (the L1 scan service): the sgi-origami L1 manual page says the model drops tasks 2, 15, 16 and 19 with no reply, but this page says task 15 replies with the request block, so `read_rr_reg` would see no status byte.
-- General request `0x0011` (scan record): the QEMU model returns minus 106 with status 1, but this page says the L1 runs the `0x88` command and returns 64 bytes.
+- Task 15 (L1 scan service): the QEMU L1 model (sgi-origami d21ddde88792, L1 manual page) drops it with no reply, so `read_rr_reg` times out and fails; the firmware replies with the request block.
+- General request `0x0011` (scan record): the QEMU model returns minus 106 with status 1; the firmware runs the `0x88` command and returns 64 bytes.
