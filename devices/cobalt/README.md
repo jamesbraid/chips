@@ -260,16 +260,25 @@ with each register before and after it first writes it.
   all ones, and 0 in the high word. All of this is done before the PROM touches the identification word, so entries accept writes while the controller is disabled. Id field: the HAL
   and the PROM main module both read the word, write 4 into bits 27:24 only if they read zero (clearing bit 8 in that store), then
   set bit 8 in every case (`1.1005@0x11092a2` to `0x11092d2`, `1.0006@0xf093a3` to `0xf093c3`). Only three PROM sites write 4
-  without testing: `1.1005@0x1103de2`, `1.0006@0xf04072` and the self-test (`test+0x13fd`), the same early code in all five held
+  without testing: `1.1005@0x1103de2`, `1.0006@0xf04072` and the self-test (`test+0x53fd`), the same early code in all five held
   releases. A model that resets the field to 0 satisfies all of them; the real reset value is unknown, and so is what the field
   means. The main module ends by masking all entries and clearing bit 8 (`0x11092e0` to `0x1109339`).
-- **CPU `+0x18`.** The self-test sets bit 0 when neither CMOS marker byte `0x2e` nor `0x2f` is `0xa5`, then writes `0xa5` to both
-  (`test+0x156`). Both paths of that test then zero the two bytes (`test+0x161`; the
-  [boot path](../../software/firmware/visws/boot-path.md) page writes it as `test+0x4161`, counting from `0xffff0000`), so unless later
-  code stores `0xa5` in one of them the test holds on a warm boot too. Whether bit 0 is then written on a warm boot, and whether
-  that resets an early board, is not settled here. It also writes 3 after storing a BIST marker in extended CMOS byte
-  `0x8c`, and writes 1 on a path whose caller was not traced. The main module's reboot routine (`1.1005@0x1102870`) sets bit 0
-  unless a board-class test (`0x1102840`) picks a write of 6 to port `0xcf9`, as the HAL does.
+- **CPU `+0x18`, the self-test (established, 1.1005).** The boot block runs the self-test after every reset, with no warm or cold
+  test ([boot block](../../software/firmware/visws/boot-path.md#the-boot-block)). The module clears PIIX4 RTC configuration bit 0
+  ([which clock RAM answers](../piix4/README.md#the-boards-clocks-and-the-8254-which-chip-keeps-time)) and reads CMOS bytes `0x2e`
+  and `0x2f` (`test+0x40fc`). If neither is `0xa5` it writes `0xa5` to both, sets the RTC bit again and ORs bit 0 into `+0x18`
+  (`test+0x4156`). The zeroing that follows (`test+0x4161`) therefore reaches the marker bytes only when a marker was found; after
+  the write it lands in the other clock RAM. The one path round the test is the loop-back plug with extended CMOS `0x8c` not
+  `0xbb`, which goes to the serial prompt first (`test+0x40c5` to `0x40e5`).
+- **Does that reset an early board?** The write is the one the reboot code uses to reset early boards, and this path does not
+  look at the board revision. So an early board, warm boots included, should reset once per boot, find the markers on the second
+  pass and clear them (inferred). A board that ignores the write keeps the markers until its next boot clears them, so it writes
+  bit 0 on every other boot (inferred). Unknown: whether bit 0 resets a later board; a real machine or the specification would
+  settle it.
+- **CPU `+0x18`, other writes.** The self-test stores 3 after writing `0xbb` to extended CMOS `0x8c` (`test+0x4271`), and its
+  serial command table maps `rs` to a routine that stores 1 (`test+0x6f89`; table entry at `test+0x77c4`; "reset" inferred from
+  the name). The main module's reboot routine (`1.1005@0x1102870`) sets bit 0 unless a board-class test (`0x1102840`) picks a
+  write of 6 to port `0xcf9`, as the HAL does.
 - **Memory block delay counters.** The self-test reads `+0x08` and polls `+0x10` (signed compares) between probe writes
   (`test+0x41b0`, `test+0x4220`): until the counter is at or below half of `+0x08`, then at or above it. Meaning from that use only.
 
@@ -298,13 +307,13 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 9 hardware-only, 17 model approximations listed below. Partial: whether bit 0 of CPU `+0x18` is written on a warm boot and whether that resets an early board (the self-test's marker test against its zeroing, `test+0x156` and `test+0x161`); `registers.toml`, and so the generated `registers.md`, still call it a cold-boot case.
+Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 10 hardware-only, 17 model approximations listed below.
 
 - Reset values: processor-block registers 0, interrupt entries masked with vector 0, identification 0 (page: none known).
 - Timer runs at exactly 100 MHz of guest time, so a reload R gives R ticks (page: real rate and count behaviour unknown).
 - The pending bit stays set until a 0 is written; delivering the vector only drops the line. Under KVM that write is queued (page: self-clear and apply timing unknown).
 - Missed timer periods are owed up to 10000 and replayed one per acknowledgement (page: unknown whether the chip queues or folds them).
-- A reload write while running restarts the count at once (page: inferred). Partial: whether the chip applies a reload write at once or at the next expiry.
+- A reload write while running restarts the count at once (page: inferred from the calibration; the tick handler's write could apply at once or at the next expiry).
 - Cache-operation registers store values and do nothing; busy reads clear (page: effect unknown).
 - Revision reads `0xa4`, no reduced revision, timer on line 28 on every revision (page: reduced revisions move it to 27; which products unknown).
 - Entry bits 14 and 17 read 0; bit 15 ignored, every line level-triggered (page: bit 15 is the level flag, inferred from software).
@@ -314,6 +323,6 @@ Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 9 hardware-only, 17 model
 - Lines have no polarity (page: not stated).
 - Logical destinations match processors by logical id; destination 0 means id 0 even with bit 11 set (page: non-zero destinations unknown).
 - Identification field is kept as written and other bits read 0; entries deliver only while bit 8 is set (page: field meaning and enable state unknown).
-- CPU `+0x18` stores what is written and never resets the machine (page: bit 0 resets early boards).
+- CPU `+0x18` stores what is written and never resets the machine (page: bit 0 resets early boards, from the reboot code and the self-test).
 - An NMI-mode entry is delivered as a fixed interrupt with its vector (page: the HAL programs entry 29 for NMI).
 - Only the newest board generation's lines are wired, with bridge B's shared lines on 13 to 15 as the HAL has them, not Linux 2.6's 4 to 9 (page: defers to the interrupt page).
