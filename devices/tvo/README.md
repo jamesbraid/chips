@@ -88,7 +88,29 @@ Addresses are of the firmware image `arm1.u` (IRIX 6.5.30m); each word is establ
 | `i2c_data` (bus 0xa000, ARM 0x628000) | write slave address, bytes, 0x50 at reset; read received bytes | same routines |
 | command packets | slave 0xee: nine configuration transactions, data-format packet, phase packets, blank packet; reply read from 0xef | `dgConfigureHDGVO` 0x0c00caa4, `dgSendHDGVOFormatInfo` 0x0c00cea4, `DoDGRqstDataFormat`, the phase handlers at 0x0c011780 and 0x0c011a4c, `DoDGRqstVBOBCommand` 0x0c011d8c, `DoDGRqstGetVBOBReply` 0x0c011e0c |
 
-The installed X module reaches these only through display requests 17, 83, 88, 91 and 92; no kernel code touches them.
+No kernel code touches these words; the host reaches them only through display requests
+([which request does what](guest-software.md#1-the-chain)).
+
+**Phase and blank packets** (display-generator firmware `arm1.u`, IRIX 6.5.30m). Both go to channel 0x5e only, and only
+when its record word at +0x180 is 1, which a format load sets when format word 275 is nonzero. Both use the request-91
+framing: `ee`, a length of payload count plus 2, a zero byte, the command, the payload. **Established.**
+
+| Packet | Bytes after the address | Sent from |
+|---|---|---|
+| Blank | `03 00 9b 01` | `dgBlankChannel` 0x0c006e40, call at 0x0c007024 |
+| Unblank | `03 00 9b 00` | the same |
+| Phase | `07 00 a3 m Vh Vl Hh Hl` | horizontal phase 0x0c01177c to 0x0c011808, vertical phase 0x0c011a4c to 0x0c011aac |
+
+The blank byte is 1 when the caller's flag is nonzero or bit 31 of the record word at +0x184 is set. Display request 31
+(payload channel, blank bit; 0x0c007088) stores that bit and calls the routine unless a temporary blank of all channels is
+in force; request 60 (0x0c007124) nests such a blank. **Established.**
+
+V is the low 16 bits of the vertical phase and H the low 16 bits of the horizontal phase divided by 100 (it arrives in
+hundredths of a pixel), each high byte first. Display request 11 (payload channel, H) sends its new H with the V saved at
+record +0x168; display request 13 (one word: channel number plus one in bits 31-22, sign in bit 20, magnitude in bits
+19-0) sends its new V with the H saved at +0x16c. The mode byte m is 2 when the total line count is at most 625 on the
+horizontal path and at most 600 on the vertical path, otherwise 1. Neither path writes a video-output register for this
+channel. **Established.** What the box does with the bytes is **unknown**.
 
 ## Behaviour checklist
 

@@ -13,13 +13,41 @@
 | `vbob` package (VBOB Execution Environment 1.3 or later) | the flashing tools `vbob_update1` and `vbob_update2` for the breakout box | published (007-4636-001) |
 | `irsaudit` | the TVO diagnostic group `-tvo`: boundary scan, VOC register and double-buffer tests, the one-wire record check | established |
 
+### Which display request does what
+
+A display request is the token 0x1a6 sequence: the request number, the number of payload words that the dispatch table
+gives for it, and a checksum word equal to their sum. The table is `DGDispatchTable` at 0x040412c0 in `arm1.u` (IRIX
+6.5.30m, file offset 0x41328), one (word count, handler) pair per number. **Established** (the table; the sender's
+checksum is read from `kona.so` 0x5341a0 and is **inferred** to be the same in `konal.so`).
+
+| Request | Payload | Handler | What reaches the TVO |
+|---|---|---|---|
+| 17 | 1 word, ignored | 0x0c008cb0 | option start-up: builds the channel records, then for option type 3 calls `dgMakeTvoFetal` (0x0c009268): option mode word, controller reset |
+| 22 | 383 words | 0x0c00a9b0 | format load: pixel mux, and the nine packets on channel 0x5e |
+| 11, 13 | 2 words, 1 word | 0x0c0115c0, 0x0c011b44 | phase packet |
+| 31, 60 | 2 words, 1 word | 0x0c007088, 0x0c007124 | blank packet |
+| 80 | 1 word, channel | 0x0c00d5cc | monitor-data read ([section 4](#4-the-serial-controller-initialisation-in-the-pipe-firmware)) |
+| 88 (0x58) | channel, format code, flag | 0x0c00c280 | option mode word and command 0x99 |
+| 91, 92 | 42 words, 1 word | 0x0c011d8c, 0x0c011e0c | a host-supplied command; its reply |
+
+Request 88 is the data-format request (`DoDGRqstDataFormat`) for every channel, not one of the TVO's own: it stores the
+code in the channel record, and for ids 0x5e to 0x60 it also writes the option mode word and sends `03 01 99` and the
+byte for codes 3 to 9 (7, 3, 4, 1, 2, 5, 6). **Established.**
+
+Request 83 (`DoDGRqstXServerVideoInit`, 0x0c009648) does not start the TVO. It pulses a reset word only for option type 6,
+and rebuilds only those option channels whose table flags have bit 30 set; the TVO's three entries, {id 0x5e, 0x5f or
+0x60, type mask 0x7e, type 3, flags 0} at file offset 0x41618, do not. It never calls `dgMakeTvoFetal`. **Established.**
+
+The firmware also runs request 17's handler on itself at start-up (`dgFetal`, called at 0x0c0041a4). **Established.**
+
 ### The format record the firmware reads
 
 The TVO's format record is the 383-word load-format payload. The words the nine configuration packets read are word 19
 (frame rate times 65536), 20 (fields per frame), 21 (total lines), 22 (total pixels per line), 24 (active pixels per line),
 25 (pixel-clock divisor), 275 (the flag that makes the hdgvo channel send the packets), 303 (field 0 line count) and 304
-(the next line-count word). Established (display-generator firmware `arm1`, IRIX 6.5.30m, read as a listing; not
-re-disassembled).
+(the next line-count word). **Established** (`dgConfigureHDGVO` 0x0c00caa4 and `dgSendHDGVOFormatInfo` 0x0c00cea4 in
+`arm1.u`, IRIX 6.5.30m, record offsets 0x4c, 0x50, 0x54, 0x58, 0x60, 0x4bc and 0x4c0; word 25 and word 275 at the format
+loader's 0x0c00b6e8 to 0x0c00b7a0). The sender emits words 22, 24, 21 and 303 in that order.
 
 The frame-rate comparison constants 3928227, 1964113 and 1571291 are 59.94, 29.97 and 23.976 times 65536, rounded down
 (checked by arithmetic). The firmware builds them from base constants in steps: for example `0x3bc000` plus `0x3080`
@@ -64,3 +92,25 @@ byte `0x50`, control `0xa0`, clock byte `0x1c` (`0x14` when the controller word 
 of the data register whose low byte must be `0x50` or the routine returns -1, then `0x80`, `0x50` and `0xc0`. A stand-in
 that answers every byte as acknowledged fails the readback. A monitor-data request for the first video-output chip resets
 controller `0xa000` and runs an EDID reader only if the reset succeeded.
+
+The reset's stores are all 32-bit: control word 0xa001 takes 0x80, 0xa0, 0x80, 0x80 and 0xc0, data word 0xa000 takes
+0x50, 0x1c and 0x50, and the readback falls after the third control store. Request 17 reaches it through
+`dgMakeTvoFetal` (0x0c00a548), which branches to it at 0x0c00a5ac; the caller overwrites the result at 0x0c00926c, so a
+failed readback does not change option start-up. **Established** (`arm1.u`, IRIX 6.5.30m).
+
+### The monitor-data read
+
+Display request 80 (`DoDGRqstQueryMonitorName`, 0x0c00d5cc) with channel 0x5e, on a display board whose family word is 1,
+resets controller 0xa000 and calls `read_edid` (0x0c00da20). **Established**, all from `arm1.u` 6.5.30m:
+
+| Step | What the controller sees |
+|---|---|
+| Probe, six times | control 0xc1, data 0x9a, control 0xc5, status polled until bit 7 clears, control 0xc3. A status with any of mask 0x16 set resets the controller and starts the six again |
+| Address | data 0x9b, control 0xc5 |
+| Read | one data read discarded, then 128 bytes, each after a status poll (at most 10000 reads); 0x40 to control after byte 126 |
+| Stop | control 0xc3 |
+
+So the bus bytes are 0x9a and 0x9b (7-bit address 0x4d), not the usual display-data address 0xa0, and no offset byte is
+sent. The reader keeps the data only when bytes 0 to 7 are `00 ff ff ff ff ff ff 00`. The reply is type 0x19, 68 bytes,
+17 words: the handler zeroes words 0 and 1; on a good header words 2 to 4 hold data bytes 9, 10 and 11 and word 5 is 0.
+The other words are unwritten stack. What answers at 0x4d is **unknown**.
