@@ -134,3 +134,43 @@ inferred). Which positions the Ethernet, IDE and USB parts and the two slots tak
 **Smallest model for a Linux login on a SAS disk (inferred):** one TIO on NI0, its controller answering board type `0x0300`,
 a TIOCP on corelet 0, and an LSI SAS1068 at bridge device 0. The other parts can be absent: an empty configuration window
 returns `0xffff_ffff`.
+
+## Interrupt routing from the TIO to the SHub
+
+The derivation is on [the bridge interrupt page](../../../devices/tio/bridge-interrupts-prom.md). A bridge behind a TIO
+never writes a SHub register: it writes a slot register of its own TIO, and the TIO turns that into an interrupt for a
+processor (the address and layout are established for the PROM; the delivery is inferred).
+
+| Item | Value | Label |
+|---|---|---|
+| Who allocates | the PROM's `SN_SAL_IOIF_INTERRUPT` (`0x0200004a`), through the TIO provider (`0xff59b0d0`) | established |
+| Slot n = 0 to 7, target | TIO `0x9000_1080 + 0x100 n`: NASID in bits 63:50, processor id in bits 19:4 | established |
+| Slot enable | TIO `0x9000_1800 + 0x80 n`, must read 0 while the slot is free | established |
+| Address the bridge writes | `tio_nasid << 40 \| 1 << 38 \| 0x9000_1000 + 0x100 n` | established |
+| TIOCP storage | `cp_int_addr[line]` (`+0x130 + 8 line`): vector in bits 63:56, the address in bits 53:0; the line's device in `cp_int_device`, its enable in `cp_int_enable` | established |
+| Line for bridge device d | INTA on line d, INTB on line (d + 4) & 7 | established in the listing; that the argument is the PCI pin is inferred |
+| Vectors | bridge errors `0x33`, TIO errors `0x36`, device interrupts `0x3c` to `0xe6` | established |
+| What the TIO is also given | `0x9000_0300`, `0x9000_0480`, `0x9000_0500`, `0x9000_0980` (its own error interrupt and vector `0xe9`) | established (writes), inferred (meaning) |
+
+**Model behaviour (inferred).** A bridge store to slot n's address, with the slot enabled, raises the vector from the
+bridge's address register on the processor named in the slot, as the same interrupt message a SHub sends. What the store's
+data carries on hardware is unknown.
+
+## Where a runtime trace should look
+
+Addresses are in the SHub 2 image at its load address. None of these has been run; the expected values are what the
+reading above predicts.
+
+| Address | What it is | Settles |
+|---|---|---|
+| `0xff4690b0` | port test on the SHub | returns 1 for NI0 when the TIO's cable is modelled, -1 otherwise |
+| `0xff44e170`, `0xff44f540` | one crawl step and its chip-word check | that the step toward the TIO reads part `0x4422` |
+| `0xff46e2c0` | TIO advertisement and identity | which controller requests run and whether the pushed data reads back with low byte `0x6c` |
+| `0xff42c980` | per-TIO node set-up | that its partition byte compare passes and the TIO's early init (`0xff4e0150`) runs |
+| `0xff4cc2d0` | TIO bring-up | "No TIO lboard" must not print; the load at `0xff4cc146` should return `0x24 << 1 \| 0xe000 << 12` plus a revision on corelet 0 |
+| `0xff4cc5c0` | board type query, return value | `0x0300`; `0xffff` means the controller did not answer |
+| `0xff569f40` | TIOCP attach | it runs once per TIOCP corelet and its argument's widget number is 0 |
+| `0xff58f3e0` | bus base, return value | 1 for board type `0x0300`, corelet 0 |
+| `0xff54e770` | bus and segment numbering | whether PCI domains are on: segment 1 and bus 0, or bus 1 |
+| `0xff55a730` | per-device probe | the vendor word read at `0x21000 + 0x1000 d`; `0x0054_1000` at d = 0 |
+| `0xff59b0d0`, `0xff59a3c0` | interrupt allocation | the slot, processor id and irq given to the SAS controller |
