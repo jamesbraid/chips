@@ -315,7 +315,7 @@ uses beyond the manual's tables are in [registers.md](registers.md).
   read command 6, no word swap on DMA (bit 18), Memory Read Multiple (bit 17), 128-byte read and write
   maximum. The firmware mode word at 0x618 is 0x4000020c in 6.5.30: report fatal errors, report warnings,
   descriptor word swap and do not fragment jumbo frames. The byte swap data bit (0x10) and byte swap
-  descriptor bit (2) are clear. The 6.5.7 source does not set the jumbo bit. DMA read and write
+  descriptor bit (0x2, bit 1) are clear. The 6.5.7 source does not set the jumbo bit. DMA read and write
   configuration are both 0x100 (a 16-word threshold) and the transmit buffer ratio is 16 (a quarter).
 - **Established** (Alteon p. 77, Table 31). PCI State bit 18 disables the card's default four-byte group
   swap on DMA. The IRIX driver sets it, so **the card does not swap frame payload on DMA**. A model that
@@ -711,5 +711,30 @@ Checklist: complete
 | Reset values of Miscellaneous Host Control, Miscellaneous Configuration (except the receive clock select), the general communication block and the mailboxes; the on-card SRAM size | A register and SRAM dump taken straight after a hard reset on a real board, before the driver loads firmware |
 | The shipped 6.5.30 firmware's opcode set (the 12.4.3 image's command set is in [Error behaviour](#error-behaviour)); the event opcodes it posts | Extract the image from the shipped `egconfig` and compare, or decode the image's event-posting sites |
 | Whether the board's SRAM is synchronous and whether the firmware avoids the three Tigon II errata | The SRAM part number on the board, or the firmware's DMA setup in the extracted image |
+| What the firmware writes into the TCP, UDP and IP checksum fields of a frame whose send descriptors carry the checksum flags, and whether it adds the pseudo-header sum itself (public Linux `acenic` sets the TCP/UDP flag where its stack leaves the checksum to the card) | A capture of a checksum-flagged frame as it leaves a real board, the Host/NIC definition, or a trace of the send path in the held 12.4.3 image (not traced) |
+| What the card does when the host lets the event ring or a return ring fill past its consumer | A real-board test that overruns the event ring, the Host/NIC definition, or a trace of the ring producers in the held 12.4.3 image (not traced) |
+| The delay between a frame's arrival and its return-ring entry and interrupt | A timed capture on a real board of one received frame and its completion |
+| Whether the firmware writes ifSpeed, and the link state word values it sets at link-up | A host-memory capture of the statistics block and link state word after link-up on a real board |
+| What the return entry's checksum word holds for a frame that is not IPv4 or is an IP fragment (public NetBSD `if_ti.c` and Linux `acenic.c` read it as an uninverted sum, NetBSD only for IPv4; a driver expectation) | The Host/NIC software interface definition, or a capture of a return entry on a real board |
 
 These items are also listed in [open-questions.md](../../questions/README.md).
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 7 hardware-only, 15 model approximations listed below.
+
+- Misc Config reset: model resets to 0; page says receive clock select resets to 11 (Alteon p. 75). Settled by the page.
+- CPU A State reset: model clears ROM fail at reset; page says reset sets it (Alteon p. 99). Settled by the page.
+- Opcode 16: model honours it as jumbo producer index; the held 12.4.3 image answers it with the invalid-command path. Settled by the page.
+- Opcode 5 (reset jumbo ring) is not implemented in the model; the held 12.4.3 image has a handler for it. Settled by the page.
+- Chip revision reads 6 on MISC_HOST_CTL; the board's own revision is unknown. Partial: which Tigon revision the board's card is.
+- PCI State bit 20 reads set on a narrow slot from reset; reset-time value unknown. Partial: when after reset bit 20 shows the host width.
+- Statistics head rewritten every 100 ms when a field moves. Partial: how often real firmware refreshes the head.
+- Receive routing sends frames over 1518 bytes to the jumbo ring when published, not by the standard ring max length. Partial: which control-block fields set the routing thresholds.
+- Receive arrival delay fixed at 200 microseconds before the completion. Partial: the delay between a frame's arrival and its completion.
+- Transmit checksums are computed in software for IPv4 frames. Partial: what firmware writes into the checksum fields of a checksum-flagged frame.
+- Receive return checksum word filled for IPv4 only. Partial: what the checksum word holds for non-IPv4 and fragmented frames.
+- Link: 50 ms negotiation timer, fixed GLINK_STAT and LINK_STAT values, link-up posted after a negotiation command. Partial: link state word values and link-up timing.
+- ifSpeed written as 1 Gb/s while the link is up. Partial: whether firmware writes ifSpeed.
+- Event and return ring overrun not detected. Partial: what the card does when a ring fills.
+- Multicast: every multicast frame kept, no group filter. Partial: whether IRIX's multicast use needs the hash filter.
