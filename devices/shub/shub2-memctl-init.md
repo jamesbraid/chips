@@ -34,7 +34,7 @@ What `0xff4886c0` does before the store (established):
 3. Builds the present-node bitmap in the array from the node list (`0xff42e280`). When the list's first halfword is 1 (`0xff488a00`, branch to `0xff4890f0`) the bit comes from three more reads of `SH2_NODE_ID` through `0xff420290` (local window, calls at `0xff4890fc`, `0xff48910c`, `0xff48912c`): bit `(id >> 1) & 63` of word `(id >> 1) >> 6` is set when `id` is even. For node 0 that is bit 0 of word 0.
 4. For each group of four, converts four bitmap words to four stack words with `0xff487fc0` (sharing-mode dependent) and stores them.
 
-**The value (inferred).** For a one-node system the bitmap before conversion has bit 0 of word 0 set and nothing else (established, step 3 above). The conversion to the stored words (`0xff487fc0`, a 64-bit bit-by-bit loop that calls `0xff487c20` for a non-zero first argument, and `0xff487e50` for zero) was not read in full, so that word 0 is 1 after it in sharing mode 0 is inferred; 1 is the value the stopped model run showed. The other three words of the group and all 31 later groups are expected 0.
+**The value (established for one node).** The bitmap before conversion has bit 0 of word 0 set and nothing else (step 3 above). The conversion (`0xff487fc0`, which calls `0xff487c20` for a non-zero first argument) maps bit 0 to bit 0 of word 0 in sharing mode 0 (`0xff487db0` to `0xff487d4c`), so the first word of the group is 1 and the other three, and all 31 later groups, are 0.
 
 **Group that holds the node, and the PRESVEC stores in front (established order).** A group index is `nasid / 512` times 4 (`0xff488800` to `0xff48880c`), compared with `r38` at `0xff488c80`. For nasid 0 that is group 0, the first group. In that group each of the four iterations first stores the same word to `SH2_MD_DQLP_MMR_DIR_PRESVEC0..3` (`0x3_0100 + 0x10 * i`, store call `0xff488fec`), then to `SH2_MD_DQRP_MMR_DIR_PRESVEC0..3` (`0x5_0100 + 0x10 * i`, call `0xff4890dc`), and only then to `NODE_PRESENT_TABLE[i]` (call `0xff488dcc`, reached from the branch at `0xff488cdc` and back by `0xff4890ec`). Every store is preceded by two reads of `ADDRESS_MODE`. So a model that accepts the PRESVEC stores sees `0x1006_1400` first, as the run did; a model that does not would stop at `0x3_0003_0100` first. Other groups skip the PRESVEC stores and only store to the table.
 
@@ -211,9 +211,9 @@ That is 26 accesses for a completed command: 19 reads and 7 writes (five to chip
 
 ## Not read
 
-- The conversion from the bitmap to the stack words (`0xff487fc0`, `0xff487c20`, `0xff487e50`) for a sharing mode other than 0, so the stored words for more than one node.
+- The conversion from the bitmap to the stack words (`0xff487c20`, `0xff487e50`) for a sharing mode other than 0, so the stored words for more than one node.
 - What prints "Checksum of SPD not = SPD checksum value" (section 4: no instruction addresses it), and what the L1 request routine `0xff497950` does with the reply beyond a status test. Route: search the image for the string's pool offset through every addressing form, and read `0xff497950`.
 - Whether the type word read by the eight later sites changes the memory test.
 - The caller region at `0xff53e74c` and `0xff53e79c`, and when the table is read back.
 - The access-type word of each field-table entry (values `0`, `1`, `7`, `9`, `0xb` seen on the BIST registers), so which `MMRBIST_CTL` bits are read-only or write-1-to-clear. The `0xc0` alias fields carry `9` where the `0xb8` fields carry `1`, which fits a write-to-clear alias (inferred).
-- Where `0xff4809e0` goes past the lines above, and which callers issue `CMD` 0x30, 0x10 and 0x40.
+- Where `0xff4809e0` goes past the lines above, and what command `0x50` (call at `0xff4fb63c`) is for. The command value of every call is in [the SHub 2 page](shub2.md#settling-the-unverified-rows).
