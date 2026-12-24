@@ -20,21 +20,21 @@ Status: draft, not independently reviewed.
 | Board name | `XTALK_PCI`, in the board record and in IRIX's hinv | established |
 | Part and revision | `030-1275-002` rev B, `030-1275-003` rev A, `030-1275-004` rev A, `030-1275-005` rev A. The `-002` rev B is on a label photograph and in one Origin 2000 capture. `-003` rev A is in an Origin 2000 capture. `-004` rev A is in an Origin 2000 capture and an Octane capture, and in the Origin 200 GIGAchannel capture (two boards); the same capture's `-004` rev B is the only listing of that revision, quoted from its transcript and not re-read here. `-005` rev A is in two Octane captures | established per specimen; other revisions unknown |
 | Silkscreen | "PCI-XTALK ADAPTER", assembly marking `030-1275-002 REV B`, 1997 copyright line | established (label photograph) |
-| Bridge ASIC | One Bridge, an LSI L2A0710 part marked `Bridge Rev D` (SGI part 099-0125-007) on the photographed board | the ASIC marking is established from the photograph; that the board reports a Bridge at its widget is inferred from the marking |
-| Flash ROM | None identified. No source names a flash part or chip select on this board, and no shipped software on any listed platform reads one from it. The Bridge's flash window (`0xc00000`) exists in the widget either way; what a read of it returns with nothing fitted is not stated by the Bridge specification either ([Bridge page](../bridge/README.md)) | unknown; a photograph of the board's chips, or a read of the window on a real adapter, would settle it |
+| Bridge ASIC | One Bridge, an LSI L2A0710 part marked `Bridge Rev D` (SGI part 099-0125-007) on the photographed board | established: the ASIC marking, from the photograph; that the board reports a Bridge at its widget is inferred from the marking |
+| Flash ROM | None identified. No source names a flash part or chip select on this board, and no shipped software on any listed platform is known to use one on it. The Bridge's flash window (`0xc00000`) exists in the widget either way; what a read of it returns with nothing fitted is not stated by the Bridge specification either ([Bridge page](../bridge/README.md)). Inferred: on an Octane, probing the window raises no bus error. IRIX 6.5.7 source shows its flash driver storing an identify command to, and reading, offset `0xc00000` (and, on no match, `0xe00000`) of every Bridge in PCI mode with no fault handling, and Octanes carrying this adapter run IRIX | unknown: the fitted part, and so is the value an empty window reads; a photograph of the board's chips, or a read of the window on a real adapter, would settle them |
 
 ## Bridge revision
 
 | Platform | Revision | Grade |
 |---|---|---|
 | Origin 2000 | 4. The PROM prints `ASIC BRIDGE Rev 4` for every `XTALK_PCI` board in four captures (six listings). Revision 4 is the photographed "Rev D" ASIC, in the naming of [bridge-family.md](../bridge/family.md) | established |
-| Octane | unknown. Octane `hinv -mv` prints no ASIC line, and no Octane PROM capture of this board is held. See the [open questions index](../../questions/README.md). A model that needs a number can use 4, the only value held for this part; that is inferred, not evidence | unknown |
+| Octane | unknown. Octane `hinv -mv` prints no ASIC line, and no Octane PROM capture of this board is held. See the [open questions index](../../questions/README.md). A model that needs a number can use 4, the only value held for this part; that is inferred, not evidence. Shipped IRIX refuses to map a PCI I/O window on a Bridge below revision 4 ([driver windows](../../software/kernel/bridge-pci-driver-windows.md#the-revision-word-and-what-each-threshold-changes)), which says what software needs, not what the board carries | unknown; a read of the adapter's widget identification register on an Octane would settle it |
 
 ## Where it fits
 
 | Platform | Placement | Grade |
 |---|---|---|
-| Octane and Octane2 | XIO option ports 9 to 12. Observed at widget 10 in three captures, all dual-R14000 Octane2 systems with a V12 graphics board at widget 11. Ports 9, 11 and 12 are not seen in any capture | established at widget 10; other ports unknown |
+| Octane and Octane2 | XIO option ports 9 to 12. Observed at widget 10 in three captures, all dual-R14000 Octane2 systems with a V12 graphics board at widget 11. Ports 9, 11 and 12 are not seen in any capture, but the four option ports are interchangeable as far as any source shows: third-party pages say the adapter fits any of them, the stock diagnostic probes 9 to 12 as XIO slots and Linux accepts a Bridge at any of them ([IP30 XIO slots](../../platforms/ip30/xio-slots.md)) | established at widget 10; inferred for 9, 11 and 12 |
 | Origin 2000 and Onyx2 | Established at widgets 13, 14 and 15. In two captures XIO slot io5 is widget 13, and in a third it is widget 14, so the slot-to-widget map differs between captures and one capture's map does not carry over to another | established (captures) |
 | Origin 200 (GIGAchannel) | The adapter fits the XIO slots of the GIGAchannel (XBOX) cabinet: a public forum inventory titled as an Origin 200 cluster with two GIGAchannel cabinets lists three boards, `030-1275-004` rev A, rev B and rev A, at slots io2, io3 and io4 of module 2, beside an `XBOX_DUALXTOWN` board (part `030-1252-001`) at io7. The Origin 200 base unit has no XIO slot of its own | established for those three slots (one capture); the other two slots unknown |
 | Origin 3000 and later | unknown. No source addresses an XIO slot there. The PCI carriers on those machines are XBridge-based and separate ([origin300-pci-expansion-module.md](../../platforms/bricks/origin300-pci-expansion-module.md)) | unknown |
@@ -48,7 +48,7 @@ Platform attribution (three sources, reconciled). The 030-1275 board is a cross-
 
 `030-1275-004` appears on both an Octane and an Origin 2000, the same revision on both platforms. Which platform a given physical unit came from, and the exact nic-to-board mapping in the Origin 2000 transcript, are unknown (a fuller capture would settle them). On Origin 2000 the reserved PCI-expansion XIO slot is io2, XIO widget 12 (physical port 4) per the Origin/Onyx2 Hardware Quick Reference Booklet and SGI 108-0175-001; a real shoehorn was seen at io5 and, per one listing, io3, so the board fits any empty XIO slot.
 
-The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at file offset `0x72008`; the classifier and its types are in [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board)) has no `030-1275-` entry, so the classifier returns no type for this board (established, string table read in full). The PROM still prints the board as `XTALK_PCI IO Board`, so that name comes from the board record's own name text, not from the classifier (inferred). IRIX's plain `hinv` lists the board only through its PCI functions, and no "PCI XIO board" line is printed for it. The IP35 PROM (`ip35prom.img`, version 6.210, Origin 300, Fuel and Tezro; file offset `0x87290`) lists `030-1275-` in its table, after `030-0956-`; which type its classifier returns has not been traced (established for the string; the type is unknown, and reading the IP35 classifier's compare for that prefix would settle it). In the real Origin 2000 hardware graphs a Cad Duo's `pckb` and `pcms` sit at `/hw/module/1/slot/io5/xtalk_pci/pci/1/` and a SCSI card at `.../io5/xtalk_pci/pci/1/scsi_ctlr/0`; IRIX names the board component `xtalk_pci` (established, captures).
+The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at file offset `0x72008`; the classifier and its types are in [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board)) has no `030-1275-` entry, so the classifier returns no type for this board (established, string table read in full). The PROM still prints the board as `XTALK_PCI IO Board`, so that name comes from the board record's own name text, not from the classifier (inferred). IRIX's plain `hinv` lists the board only through its PCI functions, and no "PCI XIO board" line is printed for it. The IP35 PROM (`ip35prom.img`, version 6.210, Origin 300, Fuel and Tezro; string at file offset `0x87290`, image address `0x1fc86290`) does have it: its classifier (`0x1fc494a0`) returns board type `0x85` for the prefix (compare and assignment at `0x1fc49910` to `0x1fc49928`; established). The public Linux SN headers give no name for that type. In the real Origin 2000 hardware graphs a Cad Duo's `pckb` and `pcms` sit at `/hw/module/1/slot/io5/xtalk_pci/pci/1/` and a SCSI card at `.../io5/xtalk_pci/pci/1/scsi_ctlr/0`; IRIX names the board component `xtalk_pci` (established, captures).
 
 
 ## Slot and card
@@ -90,11 +90,11 @@ The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at 
 
 - The Bridge revision on Octane (see the table above), and whether any flash is fitted (see Identity).
 - Revisions of `030-1275` other than those listed.
-- Octane ports 9, 11 and 12: only widget 10 is captured.
+- Octane ports 9, 11 and 12: inferred to work; only widget 10 is captured.
 - The board's own wiring of its slot's interrupt inputs, including whether a card's INTB reaches Bridge input 5
   here.
-- Whether the board fits Origin 3000 or later machines (see [Where it fits](#where-it-fits): the IP35 PROM lists the part prefix, but no capture or manual places the board in an Origin 3000 XIO slot; an Origin 3000 capture with the board, or the IP35 classifier's type for the prefix, would settle it).
-- Whether an empty flash window read faults or returns ones (see Identity); the Bridge page does not say either.
+- Whether the board fits Origin 3000 or later machines (see [Where it fits](#where-it-fits): the IP35 PROM lists the part prefix, but no capture or manual places the board in an Origin 3000 XIO slot; the IP35 classifier's type `0x85` for it does not show a placement; an Origin 3000 capture with the board would settle it).
+- The value an empty flash window reads (see [Identity](#identity); a probe on an Octane is inferred not to fault); a read on a real adapter with no flash would settle it.
 
 ## Related products
 
@@ -129,13 +129,12 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 9 hardware-only, 8 model approximations listed below. Partial: whether the IP35 classifier returns a type for the `030-1275-` prefix (the prefix is absent from the IP35 6.210 generated code and pointers JSON, so the compare is untraced); the Octane Bridge revision, Octane ports 9, 11 and 12, and whether an empty flash window reads faults or ones (a Library search for `030-1275` found no capture of them).
+Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 7 hardware-only, 7 model approximations listed below. Partial: the Octane adapter's Bridge revision; the value an empty flash window reads on the adapter.
 
 - Octane Bridge revision is 4, borrowed from the Origin 2000 adapter; the page calls it unknown.
 - Octane board part is `030-1275-004` rev A; two of the three Octane listings show `-005` rev A.
 - Origin 2000 board record uses the photographed `030-1275-002` rev B; one capture prints `-002` without a revision letter, and others show `-003` and `-004` rev A.
-- Octane empty flash selects read all ones; the page leaves flash unknown.
-- Origin 2000 empty flash select fails on read; the page leaves that unknown.
+- Octane empty flash selects read all ones; the page leaves the value unknown.
+- Origin 2000 empty flash select fails on read; the page leaves that unknown (its no-bus-error inference covers an Octane only).
 - Any card's INTA reaches pin `slot` and INTB reaches pin `slot ^ 4` on this board; the page leaves the board's wiring unknown.
 - Octane accepts only PCI device 1; the page leaves the slot-to-device step inferred.
-- Octane accepts ports 9, 11 and 12; only port 10 is captured.
