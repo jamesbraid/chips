@@ -56,12 +56,16 @@ Write Memory the part keeps only the low seven bits and forces the upper nine to
 page 11), so an address above `0x007f` folds into the memory and the master's CRC no longer matches. The datasheet says this under
 Write Memory only; it does not say the read commands or the status field fold the same way.
 
-- **Status byte 0.** Bits 3:0 are the write-protect bits of pages 3:0, bits 7:4 a bitmap of used pages that Figure 5 labels reserved
-  for TMEX (the datasheet gives them no behaviour).
+- **Status byte 0.** Bits 3:0 are the write-protect bits of pages 3:0. Bits 7:4 are a bitmap of used pages, reserved for Dallas's TMEX
+  file software (Figure 5); the DS2502 datasheet gives them no encoding or behaviour. **Inferred** from the DS2505 and DS2506
+  datasheets (page 5 of each), which define their TMEX bitmaps: bit 4+n stands for page n, stays 1 until TMEX first writes that page
+  and is then programmed to 0, and has no effect on the part's own logic.
 - **Status bytes 1 to 4.** The page address redirection bytes of pages 0 to 3. `0xff` means valid; any other value points to the
   page whose number is its ones' complement. The hardware makes no decision from them.
-- **Status bytes 5 and 6.** Reserved for future expansion (Figure 5). Their blank value is inferred from the datasheet's statement
-  that the first seven status bytes read as ones before programming. **Inferred:** Write Status programs them like bytes 0 to 4,
+- **Status bytes 5 and 6.** Reserved for future expansion (Figure 5): the manufacturer assigns them no meaning. The O2 PROM, IRIX's
+  family `0x09` board reader and the Linux DS2502 path send no Read Status, so none of them reads these bytes.
+  Their blank value is inferred from the datasheet's statement that the first seven status bytes read as ones before programming.
+  **Inferred:** Write Status programs them like bytes 0 to 4,
   because the command's flow chart makes no address exception below byte 7 (pages 9 and 12).
 - **Status byte 7.** Factory-programmed to `0x00`; Write Status cannot change it.
 - **Blank values.** An unprogrammed data byte reads `0xff`. Write Memory leaves the AND of the old byte and the new one, and the
@@ -122,8 +126,6 @@ Write Status are datasheet-only.
 
 ## Open items
 
-- Unknown: what status bytes 5 and 6 and the high nibble of status byte 0 mean. Figure 5 calls them reserved for future expansion and reserved for TMEX, with no encoding or hardware effect; would be
-  settled by the TMEX documentation, which is not held, or a dump of a programmed part.
 - Unknown: address folding outside Write Memory. The datasheet says an address above `0x7f` loses its nine top bits and the echoed CRC then disagrees, under Write Memory only (page 11); it
   does not say the read commands fold the same way or what an out-of-range Read Status or Write Status address does; would be settled by a part measurement (hardware residue, needs agreement first).
 - Unknown: what a Read Memory, Read Data with CRC or Read Status command returns when its starting address lies outside data `0x0000` to
@@ -258,7 +260,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 11 gaps fixed, 6 hardware-only, 7 model approximations listed below. Partial: what status bytes 5 and 6 and the high nibble of status byte 0 mean (the TMEX documentation is not held).
+Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 6 hardware-only, 7 model approximations listed below.
 
 - Read addresses: the model masks the start address of Read Memory and Read Data with CRC to seven bits, where the page leaves read folding unknown.
 - Status reads: the model keeps the Read Status address as sent and returns ones past `0x0007`.
