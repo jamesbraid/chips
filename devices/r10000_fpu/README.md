@@ -4,16 +4,17 @@ This page covers the R10000 family floating-point unit's rule for an arithmetic 
 
 Also searched as: FCSR, FSR, floating-point control register 31, CP1 control register, flush to zero, FS bit, unimplemented operation, denormal trap, FPE exception, softfp, CVT.L, subnormal.
 
-The family covers the R10000, R12000, R14000 and R16000. The R12000 FS-set rules are recorded as facts. The rules for the R16000 are inferred from them, and are marked as such.
+The family covers the R10000, R12000, R14000 and R16000. The R12000 FS-set rules are recorded as facts. The rules for the R14000 and R16000 are inferred from them, and are marked as such.
 
 ## Source and grades
 
 - NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth edition, March 2001, U10278EJ4V0UM00 (NEC UM). Printed pages 282 to 284 describe the floating-point status register (FSR, coprocessor 1 control register 31) and its exception rules. Printed page 349 is Appendix B, the R10000 and R12000 differences. The same manual is cited in [platforms/ip32/cpu-cache.md](../../platforms/ip32/cpu-cache.md) with the same edition.
 
-- MIPS, *R10000 Microprocessor User's Manual*, version 2.0 (October 10, 1996) ("the R10000 manual"), chapter 15, printed pp. 301 to 314 (the pages cited here are 160, 251, 253, 312, 313 and 336), for the R10000. Established for the R10000 where it states a fact.
+- MIPS, *R10000 Microprocessor User's Manual*, version 2.0 (October 10, 1996) ("the R10000 manual"), chapter 15, printed pp. 301 to 314 (the pages cited here are 160, 251, 253, 311, 312, 313 and 336), for the R10000. Established for the R10000 where it states a fact.
 - MIPS, *R10000 Microprocessor User's Manual* version 1.1 errata sheet, the note for the CVT.L text on that edition's p. 288 (the Library holds it as the v1.1 errata).
 - NEC, *VR5000, VR10000 64-Bit Microprocessor Instruction User's Manual*, first edition, August 2000, U12754EJ1V0UMJ1 ("the NEC instruction manual"), for the architectural FS and CVT.L rules.
 - IRIX source (6.5.7): the floating-point interrupt handler and the software floating-point emulation. Established for what that source defines. Names used are the source's.
+- The IRIX 6.5.30 IP35 kernel's floating-point emulator (a shipped binary), for its FS-set and long-conversion behaviour. No image address is recorded here.
 
 Every fact below marked established is stated by the manual named with it. Cause-bit exclusivity for a single fault is inferred from the rejected operation, because the manual does not say it in those words.
 
@@ -46,7 +47,7 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 - ABS, NEG and compare flush a denormal input. Established (NEC UM p. 349).
 - Floating-point to integer conversion flushes a denormal input and sets Inexact. Established (NEC UM p. 350).
 - A quiet NaN input produces the standard quiet NaN, whatever its payload. Established (NEC UM p. 349).
-- A denormal produced by an operation is handled as on the R10000, whatever FS says: that is the result rule in Register bits (FS clear takes Unimplemented Operation, FS set gives zero and flags nothing). Only inputs differ between the R10000 and the R12000. Established (NEC UM pp. 282, 349).
+- A denormal produced by an operation follows the same result rule on the R10000 and the R12000: with FS clear it takes Unimplemented Operation, and with FS set it becomes zero and flags nothing (see Register bits). Only inputs differ between the two parts. Established (NEC UM pp. 282, 349).
 - MOV and conditional MOV never trap. Established (NEC UM p. 349).
 
 ## Conversion to long (CVT.L)
@@ -63,6 +64,7 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 ## R16000 (inferred)
 
 - The R12000 FS-set rules above are assumed to hold on the R16000. Inferred. No cited source describes the R16000 FPU.
+- The R14000 is in the same position: no manual is held, so the R12000 FS-set rules are inferred for it and its CVT.L bound is unknown, as for the R16000. Inferred.
 - The R16000 trap boundary for CVT.L is unknown; see the unknowns below.
 
 ## Inferred
@@ -111,3 +113,15 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 | board wiring | Not applicable: the floating-point unit is inside the processor and has no board connection |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 6 hardware-only, 7 model approximations listed below. Partial: the IRIX 6.5.30 IP35 emulator claims (signed zero, `0x1004`, default long result) were not re-read.
+
+- Denormal-input trap is applied only to ADD.S and DIV.S in the model, not to every arithmetic instruction the page lists.
+- Model traps a denormal input only with FS clear, so with FS set the R10000 does not trap, where the page infers it traps. Partial: whether the R10000 traps a denormal input with FS set.
+- Model does not flush denormal inputs with FS set on the R12000, where the page records the flush as established.
+- ABS and NEG with FS clear trap on a denormal input through the result check. Partial: whether ABS, NEG and compare trap on a denormal input with FS clear.
+- CVT.L limit is a signed 52-bit range, -2^51 to 2^51-1. Partial: the negative boundary and whether "51 bits" means magnitude.
+- The 51-bit CVT.L limit is applied to the R12000, R14000 and R16000. Partial: the bounds on those parts.
+- CVT.L of a NaN, an infinity or an out-of-range source raises Unimplemented Operation where the architecture gives Invalid with a default result; the manual gives no result for these.
