@@ -144,9 +144,9 @@ LLAddr is a 32-bit read/write diagnostic register. It holds physical address bit
 
 - FCR31 fields: CC7 to CC1 at 31:25, FS 24, CC0 23, reserved 22:18, Cause 17:12, Enables 11:7, Flags 6:2, RM 1:0. Established (manual pages 188–189, Figures 8-4 and 8-5). The implemented fields together are `0xff83ffff`; bits 22:18 are reserved.
 - The FPU has single and double IEEE operations, FR-dependent register views, rounding control, condition codes, flags, enables and causes. Established (manual chapters 8 and 9).
-- FS: with FS set and the underflow and invalid-operation enables clear, a denormalised result is flushed instead of raising Unimplemented Operation; the flushed value is zero or the minimum normalised value, chosen by rounding mode (manual Table 8-4). A MADD, MSUB, NMADD or NMSUB whose intermediate multiply result is denormalised raises Unimplemented Operation whatever FS says. Established (manual Table 8-3 and the Control/Status FS description, printed pp. 188-190).
+- FS: with FS set and the underflow and invalid-operation enables clear, a denormalised result is flushed instead of raising Unimplemented Operation; the flushed value is zero or the minimum normalised value, chosen by rounding mode (manual Table 8-4). A MADD, MSUB, NMADD or NMSUB whose intermediate multiply result is denormalised raises Unimplemented Operation whatever FS says. The flushed values and the multiply-add rule are established (manual Table 8-4 and the FS subsection, printed p. 190). That the underflow and invalid-operation enables are the ones that govern the flush is inferred from Table 8-3, see [the Unknown list](#unknown-and-what-would-settle-it).
 - An Unimplemented Operation sets Cause bit E in FCR31 and uses the common vector with the FPE exception code; the manual tells the kernel to emulate the instruction. Established (manual sections 7.3.17 and 9.4.6).
-- Operations that raise Unimplemented Operation, all established (manual section 9.4.6, printed pp. 211-212; the trap cannot be disabled and the operands are left unchanged):
+- Conditions the manual lists for Unimplemented Operation, established as its list (manual section 9.4.6, printed pp. 211-212; the trap cannot be disabled and the operands are left unchanged):
   - a denormalised or quiet NaN operand of a computational or convert instruction (compares and moves do not trap);
   - a denormalised result, or underflow, when the underflow or inexact enable is set or FS is clear;
   - a reserved opcode, an unimplemented format, or an operation invalid for its format such as CVT.S.S;
@@ -169,11 +169,11 @@ LLAddr is a 32-bit read/write diagnostic register. It holds physical address bit
 - The 128-line page invalidate covers 4 KiB, 128 lines of 32 bytes, and needs alignment. Established.
 - Secondary Index Store Tag takes its tag from the effective address. The primary tag operations do not. Established (manual CACHE table).
 - Unsupported combinations, uncached operands and absent-secondary operations are undefined in the manual. Unknown in every case.
-- Unknown: whether the secondary index uses physical or virtual address bits. The CACHE instruction text (printed pp. 72-73) builds a secondary block index from physical address bits, and CacheErr SIDX is a physical address. Section 12.3 (printed p. 230) calls the cache indexed with a virtual address. Each secondary tag stores `VIdx`, bits 14:12 of the virtual address of the associated primary line, which favours a physical secondary index (inferred, not stated). The pin table says only that `ScLine[15:0]` carries the line index (Table 2-3, printed p. 47). The public Linux cache driver treats it as physically indexed (`sc-r5k.c` says so in the comment on its page-invalidate routine, at the pinned commit), established. A test with two virtual aliases of one physical line, differing above the page offset, would settle it.
+- Unknown: whether the secondary index uses physical or virtual address bits. The CACHE instruction text (printed pp. 72-73) builds a secondary block index from physical address bits, and CacheErr SIDX is a physical address. Section 12.3 (printed p. 230) calls the cache indexed with a virtual address. Each secondary tag stores `VIdx`, bits 14:12 of the virtual address of the associated primary line, which favours a physical secondary index (inferred, not stated). The pin table says only that `ScLine[15:0]` carries the line index (Table 2-3, printed p. 47). The public Linux cache driver treats it as physically indexed (the comment in `r5k_dma_cache_inv_sc`, `arch/mips/mm/sc-r5k.c`, Linux commit `db2ddb871435`), established as the driver's statement. A test with two virtual aliases of one physical line, differing above the page offset, would settle it.
 
 ## Boot-mode stream
 
-The processor reads a 256-bit serial stream on `ModeIn` after `VccOk` rises (NEC manual, printed pp. 219-221, Table 10-1). Established for the VR5000 and VR5000A. Selecting a reserved value gives undefined behaviour and every reserved bit must be zero.
+The processor reads a 256-bit serial stream on `ModeIn` after `VccOk` rises (NEC manual, printed pp. 219-221, Table 10-1). Established for the VR5000 and VR5000A. Selecting a reserved value gives undefined behaviour and every reserved bit must be zero, except bits 20, 33 and 37, which the table says must be set on older VR5000 revisions.
 
 | Stream bits | Field | Values |
 |---|---|---|
@@ -257,7 +257,7 @@ Parity-mode detail (EM bit 14 requiring one on this part) is under [Config](#con
   - Item 4: at the last instruction of a page, a load or store whose target has a matching invalid JTLB entry and whose next page is unmapped takes a TLB refill instead of an invalid exception. Workaround: probe for a matching entry in the refill handler and treat a hit as an invalid exception. Fixed in Rev 2.
   - Items 2 and 6: with MIPS IV disabled in user mode, indexed floating-point loads and stores can raise TLB and address errors although they are refused with the unimplemented exception. Fixed in Rev 2.
   - Items 3 and 7: CacheErr bit 2 always reads zero. Not fixed.
-  - Item 8: the integer multiplier needs stream bit 37 set. Fixed in Rev 2 (compare the stream table above, which says bit 37 must be set on revision 2.x or lower of the NEC part).
+  - Item 8: the integer multiplier needs stream bit 37 set. Fixed in Rev 2 of the IDT part. The NEC part is a different chip, and the stream table above says bit 37 must be set on revision 2.x or lower of it, so the NEC table governs for the NEC part.
   - Item 9: with an instruction-cache miss pending, an external write on SysAD can give false instruction-tag parity errors or a hang. Item 10: after a bus error on an uncached reference with the secondary cache enabled, the next secondary access does its tag lookup wrongly. Both fixed in Rev 2.
   - Item 11: long-integer to floating-point conversion fails to trap for some magnitudes above 2^52. Fixed in Rev 2.
 - The observed O2 part has PRId revision 2.1, so a revision-1.x-only workaround does not apply to it by the IRIX test described below.
@@ -295,7 +295,7 @@ Checklist: complete
 - **Silicon errata for the observed revision.** The NEC manual's Appendix F restrictions are on this page. The separate silicon errata the manual's history refers to were not located, and the IDT errata cover another vendor's part. Settled by that errata publication with a revision map to PRId.
 - **Secondary index addressing.** The manual's own pages disagree and the Linux driver assumes physical. Settled by a test with two virtual aliases of one physical line, or by a documented capture of an index operation on a known address.
 - **Config bit 3 and the K0 field.** Settled by the manual's own correction or a reviewed diagram.
-- **What the part does when the stream sets SS to 3.** The Config table gives "None"; the stream table reserves the code. Settled by a part whose stream asks for it, or the processor clock documentation.
+- **What the part does when the stream sets SS to 3.** The Config table gives "None"; the stream table reserves the code. Settled by a part whose stream asks for it. The O2 PROM treats SS codes above 2 as no secondary cache, inferred from software from [the PROM page](../../software/firmware/ip32/prom-r5000.md#where-the-prom-reads-config-on-the-r5000-route).
 - **What XX clear does to the integer MIPS IV instructions, and the order of refusal against translation on the NEC part.** The floating-point case is answered under Status. Settled by a user-mode test on a part.
 - **Rounding of FP results that do not trap, and which enable the FS flush honours.** The trapping cases are listed under FCR31 and the FPU. Settled by the manual's per-instruction pages and a flushed-denormal test on a part.
 - **Per-instruction MIPS IV conformance beyond the exception rules above.** Settled by the manual's per-instruction pages read one by one, or by running a MIPS IV instruction test on a part.
@@ -303,4 +303,22 @@ Checklist: complete
 - **Cache diagnostic operations and secondary-cache error behaviour.** CacheErr, ECC and the Cache Error exception are under [Error behaviour](#error-behaviour). The behaviour of the diagnostic CACHE operations on a real part, and what the secondary cache does on a parity error, are not covered. Settled by a diagnostic capture on a part, or by the secondary-cache chapters of the manual read in full.
 - **Which Count rate an O2 uses.** The rate is stream bit 18 and is not in Config. The O2 PROM and IRIX assume half rate (established, see [Software expectations](#software-expectations)). Settled by a measured Count against a known clock, or the module's stream.
 - **Which secondary-cache stream bits the manual means.** Table 10-1 and section 16.7 disagree, see [Boot-mode stream](#boot-mode-stream).
+- **The O2 module's EC and EP straps.** The manual defines both fields; no held source gives this module's values. The module's boot-mode stream would settle them, and none was captured.
 - **The O2 board's pin wiring** (`ModeIn`, `BigEndian`, `VccOk`, the `Int*` sources). Settled by an R5000 module schematic or a CRIME 1.1 specification; neither is held.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 7 gaps fixed, 10 hardware-only, 12 model approximations listed below.
+
+- K0 reset value set to 2 (uncached) by the QEMU R5000 definition; the page says undefined. Partial: K0 reset value, settled only by a raw read after cold reset on a part.
+- SE reset value 0 in the QEMU model; the page says undefined. Partial: SE reset value, same route.
+- Config bit 3 is read-only zero in the model; the page says unknown whether it is writable. Partial: whether Config bit 3 is software writable, settled by a write-then-read on a part.
+- The model keeps a Config1 register as metadata (FP, WR and MMU fields); the page infers the part has none from the manual's CP0 figure.
+- WatchLo and WatchHi keep writes with no watch exception; the page says whether the part implements them is unknown. Partial: whether the part implements WatchLo and WatchHi.
+- Count runs at half PClock on the O2 model; the page says the O2's rate is unknown. Partial: the O2 module's Count rate, settled by a measured Count against a known clock.
+- EC 0 and EP 0 are the O2 module's straps in the model, chosen with no source; the page says the module values are unknown. Partial: the O2 module's EC and EP, settled by its boot-mode stream.
+- SS fixed at code 1 (1 MiB) with the secondary cache present, with no stream read; the page gives no O2 secondary size. Partial: the O2 module's secondary-size stream bits.
+- LLAddr holds the physical address after an LL that hits the data TLB; the Appendix F restriction, which the page grades established, says the virtual address.
+- MIPS IV floating-point operations with XX clear in user mode raise Reserved Instruction, not Unimplemented Operation with the FPE code; this contradicts the Status section.
+- Other MIPS IV instructions with XX clear in user mode raise Reserved Instruction; the page leaves the integer MOVN, MOVZ, MOVF and MOVT case unknown. Partial: integer MOVN and MOVZ with XX clear on a part.
+- The boot-mode stream is not read: EC and EP are caller properties, BE follows the machine's byte order, SS, SC and the Count rate are fixed in the CPU definition, and the secondary cache is a boundary with no tags or index operations. Partial: secondary index addressing and secondary CACHE operations, settled by a test with virtual aliases on a part.
