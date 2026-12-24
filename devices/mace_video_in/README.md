@@ -15,7 +15,7 @@ The notes for both video input channels and the output channel are in [mace_vide
 ## Input channel facts the register file depends on
 
 - The status register clears the causes it returns when read; bit 0 (DMA active) and bit 10 (sync present) are live and stay. A write has no effect (read-only fields; the summary table's "read/write" is taken as a slip). Printed pages 36 and 37.
-- In the configuration register bits 0 (channel) and 1 (D1 decoder) are enables, not resets: 1 runs, 0 holds in reset, and the channel powers up in reset. Changing any other field needs the channel in reset. Printed page 37.
+- In the configuration register bits 0 (channel) and 1 (D1 decoder) are enables, not resets: 1 runs, 0 holds in reset, and the channel powers up in reset. The specification says the channel should be in reset while any other field changes. Printed page 37.
 - The alpha registers are defined by the specification (printed page 50, table 19), one copy per field; the IRIX driver writes 0xff to both.
 - Reset values: control and status are all zero (section 2.3.5, printed pages 34 and 36). The reset value of every other register is unknown: the specification gives none and no shipped software reads one before writing it; it would be settled by reading an unwritten register on an O2 before the video driver's first write, which needs the repository owner's approval. A model that zero-fills them is making a policy choice.
 
@@ -44,7 +44,18 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 0 gaps fixed, 2 hardware-only, 2 model approximations listed below.
+Last read at b2da868a4cdb on 2026-12-24: 7 gaps fixed, 2 hardware-only, 13 model approximations listed below.
 
-- Reset: the model zero-fills every channel register at reset, but the page gives power-up values only for control, status and the channel-reset bit of the configuration register.
-- Alpha: the model stores `alpha_odd` and `alpha_even` but never applies them: it captures only 8-bit YUV 4:2:2, so the RGBA input that takes the value is not implemented.
+- Reset: the model zero-fills every channel register; the page gives reset values only for control, status and the channel-reset bit. Partial: reset values of `next_desc`, `fld_offset`, `line_width`, the clip registers, `alpha` and `dma_desc`.
+- Alpha: the model stores `alpha_odd` and `alpha_even` but never applies them, since it captures only 8-bit YUV 4:2:2. Partial: whether format 4 takes the alpha, and how the alpha byte reduces to the one bit of format 1.
+- Enable store: the model refuses a configuration store that sets the channel enable together with other fields, which IRIX makes at `mvpreg_initmace` 0xb7b8 and the page says a model must accept.
+- Formats: the model accepts only 8-bit YUV 4:2:2 in linear memory, with start-of-field count 0, 8-bit D1, no D1 ECC and no dither; other settings are refused.
+- Filter and scalers: the model refuses `scale_on` and any non-square filter setting. Partial: whether the default analog capture runs through the filter.
+- Black fill: the model refuses a black-fill boundary above zero and below the start line, or past the end line; the page says a boundary that does not exceed the start adds no black lines.
+- Line width: the model refuses a zero width, a width other than twice the captured pixels, and a captured count that is not a multiple of four. Partial: what a zero or mismatched width does, and whether a captured count must be a multiple of four (the page states no rule for the count).
+- Field ID: the model treats field ID 1 as the even field. Partial: which D1 field ID value is the odd field.
+- Configuration writes: the model refuses every store that changes the configuration while a field is captured, including the one that clears the enable. Partial: whether the silicon accepts a configuration write while DMA is enabled.
+- Status bit 9: the model never sets it, though the page says the general-purpose input pin raises it while high.
+- FIFO: the model has no FIFO; overflow (bit 7) is raised only by a test hook. Partial: the FIFO depth and when overflow occurs.
+- DMA window: the model accepts DMA only at physical 0x40000000 to 0xbfffffff. Partial: which physical addresses the DMA engine reaches.
+- Not mapped: no machine maps the block; only `tests/qtest/fixtures/sgi-mace-video.c` wires it (`docs/system/mips/sgi/hardware/mace.rst`, Model limits).

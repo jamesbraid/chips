@@ -56,9 +56,13 @@ The CCIR 601 codes, 2 and 3, carry the same start lines and counts as codes 0 an
 - **Inferred**: these columns are the vertical clip starts. The kernel's own reset-time clip words (`0x10304411` odd
   for 525 lines, `0x13505816` odd and `0x13605c17` even for 625) hold the same starts and counts; its even 525 word,
   `0x10204010`, starts at line 16 and not 17. The library's value is the one a running stream uses if it replaces them.
-- **Inferred**: both inputs deliver two fields, the odd and even columns taking the field the port's D1 `F` bit names.
-- **Unknown**: which field leads a frame by default, and whether the O2Cam alternates parity. The route is the handler
-  of the dominant-field control in `mvp.so` and the camera's interlace control.
+- **Inferred**: both inputs deliver two fields, the odd and even columns taking the field that the D1 field ID bit in
+  the control codes names.
+- **Unknown**: which field leads a frame by default, whether the O2Cam alternates parity, and which value of the D1
+  field ID is the odd field on input. The route for the first two is the handler of the dominant-field control in
+  `mvp.so` and the camera's interlace control. The specification gives 0 for odd in the frame counter's field bit
+  ([mace] table 25) and in the output next descriptor's field bit (table 13), but states no input polarity; that needs a
+  D1 standard or a capture of a known field.
 
 ## Enable bits and the other configuration fields
 
@@ -75,10 +79,20 @@ clear; its conditions were not fully decoded.
 
 So a model must accept a store that sets an enable bit together with other changed fields.
 
+## Next descriptor and its flag byte
+
+- **Established** (`mvp.o` `mvptransfer_start_dma`, `0x690` and `0x70c`;
+  [readings](../mace/readings/IP32-mvp.o.md)): for a video channel the driver writes the next-descriptor register as the
+  physical address of a 64-byte block ORed with a flag byte from the path (`+1139` or `+1140`). It returns an error for
+  a flag of `0xff` (`0x5cc`).
+- **Unknown**: what the library or driver puts in those path bytes. The register's valid and field-select bits are
+  specified ([mace] table 12, [registers.toml](registers.toml)). Settled by reading the writers of path `+1139` and
+  `+1140` in `mvp.o` and `mvp.so`.
+
 ## Camera version and size registers
 
 - **Established** (`mvp.o`, [detection](../../platforms/ip32/media-modules.md#module-chips-and-how-irix-identifies-them)):
-  the probe reads camera register `0x0e` and compares it with nothing.
+  the probe reads camera register `0x0e` and tests nothing about the value.
 - **Established** (`mvp.so` strings and `0x40af6c`): the library offers controls named for the camera's vendor id,
   version, width, height and rate, and reads a camera register only when a client asks for a control's value.
 - **Inferred**: `videopanel` can show them, as it reads the device's controls generically.
@@ -90,11 +104,15 @@ So a model must accept a store that sets an enable bit together with other chang
 
 - **Established** (`mvp.o` `0xb790`, `0xb798`, `0xc180`, `0xc1dc`; `mvp.so` `0x408894`): both alpha registers get `0xff`
   at initialisation, a stream's setup rewrites them from the path, and the library's default for that value is 255.
-- **Inferred** ([mace] section 2.3.5.9): the register fills the alpha byte of ABGR as of RGBA, both being RGBA formats.
-  The text names no other format.
+- **Established** ([mace] section 2.3.5.9): the register supplies the alpha byte of RGBA input pixels.
+- **Unknown**: whether ABGR (format 4) takes it. Section 2.1.4.3.1 lists 32-bit RGBA and ABGR together, which suggests
+  it does, but 2.3.5.9 names only an RGBA format. How an 8-bit value becomes the one alpha bit of the 16-bit 5551
+  format is also unknown. A capture of formats 1 and 4 with a known alpha value would settle both.
 - **Unknown**: the alpha byte of a captured YUVA pixel. The specification's input conversion figure predates the
   format and no software read depends on it. A later specification would settle it; until then a
   model has to choose the value itself.
 - **Unknown**: the chroma at the two ends of a line. The specification interpolates a missing sample as the average of
   its two horizontal neighbours and filters output chroma over three, and gives no rule where one neighbour is absent.
-  None of the software read gives one either. Repeating the edge sample is a model's own choice.
+  None of the software read gives one either. A model that up-samples has to choose; the QEMU model does not
+  up-sample, since it takes packed 4:2:2 samples as captured. A later specification revision, or a captured line with
+  known end samples, would settle it.
