@@ -193,8 +193,25 @@ Request 31 has two words, the channel and the blank flag. It stores bit 0 of the
 `dgBlankChannel` unless an all-channel temporary blank is in force (0x0c007088). Request 60 has one word (0x0c007124).
 Nonzero adds one to a nesting count and blanks all channels if the count was not already positive. Zero subtracts one and,
 when the count reaches zero, redraws every channel from its stored bit. The genlock and raster-board reset requests (26,
-65) nest the same blank. The count belongs to request 60 and the stored bit to request 31: 60(1), 60(1), 60(0) leaves
+65) nest the same blank ([below](#requests-26-and-65-and-a-release-at-count-zero)). The count belongs to request 60 and the stored bit to request 31: 60(1), 60(1), 60(0) leaves
 the channel blanked (0x0c007140 to 0x0c007160), and a 31 sent meanwhile only changes the bit. **Established.**
+
+#### Requests 26 and 65, and a release at count zero
+
+The count is the signed word at display-state offset 0x36d0. Requests 26 (0x0c005be0) and 65 (0x0c006064) each call
+request 60's handler with 1 on entry and with 0 before returning, so neither leaves a count held (calls at 0x0c005bfc and
+0x0c005c8c, 0x0c006088 and 0x0c0061c8). Request 26 has one word: zero also enables the genlock clocks, and bit 0 is kept
+as a state flag. Request 65's table entry gives one word, which the handler does not read.
+
+Neither builds a packet itself. The nested calls reach `dgBlankChannel`, so with the
+[gate](#requests-11-and-13-phase-packet) set and no blank already held, channel 0x5e gets `03 00 9b 01` on entry and, on
+release, `03 00 9b 00`, or `03 00 9b 01` if its stored blank bit is set. With a count already held, neither call sends
+anything.
+
+Request 60 with zero at count zero subtracts one (0x0c007154, stored at 0x0c007158), returns only if the result is above
+zero (`movgt`, 0x0c007160), and otherwise stores zero over a negative count (0x0c007168 to 0x0c007174, `movlt` and
+`strlt`). It then redraws every present channel from its stored bit (0x0c007178 to 0x0c007180), so channel 0x5e, with the
+gate set, is sent a packet although nothing was held. **Established.**
 
 ### Request 88: data format
 
