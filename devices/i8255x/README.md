@@ -24,7 +24,7 @@ This page records the system control block (SCB) interrupt contract that a model
   57 pages), cited as "data sheet" with its printed page or section. Reset values, device identification and byte order below come from it.
 - Public Linux `drivers/net/ethernet/intel/e100.c` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`), for
   register names and the bit values a driver uses.
-- The QEMU `hw/net/eepro100.c` model (pin `723f3c0df35a`), only to compare with the contract below.
+- The QEMU `hw/net/eepro100.c` model (sgi-origami `d21ddde88792`, the revision read for this page; the file is unchanged from the earlier pin `723f3c0df35a`), only to compare with the contract below.
 
 No chip was read.
 
@@ -42,7 +42,7 @@ byte-wide accesses to the SCB, so that a command write does not disturb the inte
 | **Bit 25 `SI` (software interrupt) is write-only in effect.** Writing 1 generates an interrupt, writing 0 has no effect, **and reads of this bit always return 0**. So SCB byte 3 bit 1 reads 0 whatever was written. (Manual p. 37, Table 14.) | established |
 | **Bit 24 `M` (mask) holds off the interrupt pin.** While 1 the chip does not assert INTA#. M takes precedence over bits 31 to 26 and over SI: writing 1 to both SI and M produces no interrupt (p. 37). | established |
 | **A masked software interrupt is held, not lost.** The software-interrupt request waits while M is set; when M is cleared the interrupt propagates to the host (section 8.4, p. 137). | established |
-| Whether bit 24 reads back as written is not stated in the manual. Linux reads byte 3, ORs in SI and writes it back to raise a software interrupt, noting that the mask and software-interrupt bits share one register (`e100_watchdog`); the Windows PRO/100 and SGI drivers treat a byte 3 value of 1 as "masked". Both rely on M reading back. Settled by writing M (byte 3 = 1) on a real 8255x and reading byte 3 back. | established; inferred for the chip |
+| Whether bit 24 reads back as written is not stated in the manual. Linux reads byte 3, ORs in SI and writes it back to raise a software interrupt, noting that the mask and software-interrupt bits share one register (`e100_watchdog`); the Windows PRO/100 and SGI drivers treat a byte 3 value of 1 as "masked". Both rely on M reading back. Would be settled by writing M (byte 3 = 1) on a real 8255x and reading byte 3 back (hardware-only). | unknown (the manual is silent); inferred from the drivers |
 | Bits 31 to 26 are per-source masks (CX, FR, CNA, RNR, ER, FCP), present from the 82558 on and reserved in the 82557 (p. 37). | established |
 
 ## Interrupt status and acknowledge byte (SCB byte 1)
@@ -56,7 +56,7 @@ byte-wide accesses to the SCB, so that a command write does not disturb the inte
 
 ## Model needs
 
-An 8255x model needs: byte 3 bit 1 reading 0; bit 0 reading back as written (established, the manual is silent); a masked software interrupt
+An 8255x model needs: byte 3 bit 1 reading 0; bit 0 reading back as written (unknown; the manual is silent, see the interrupt-control byte); a masked software interrupt
 kept pending and delivered when the mask clears; a single 32-bit write that carries mask bit and acknowledge byte
 accepted; and INTA# asserted while any unacknowledged status bit remains and the mask is clear.
 
@@ -65,13 +65,13 @@ rule: a write to byte 3 raises the software-interrupt status bit when bit 1 is s
 It differs in one place: it stores byte 3 as written and returns it on a read, so a read after a write of SI reads bit 1 as
 one where the manual says zero (p. 37, Table 14). A driver that reads byte 3 and writes it back, as Linux does, then
 raises a second software interrupt it did not ask for. The Visual Workstation machine wraps the model's register reads and
-clears that bit on a read (`hw/i386/sgi/sgi-i82557.c`). The model's per-source mask test covers only status bits 7 to 4: status bits 3 to 0 (MDI, SWI, FCP) pass
+clears that bit on a read (`hw/i386/sgi/sgi-i82557.c`). The model's per-source mask test covers only status bits 7 to 4: status bits 3 to 0 (MDI, SWI, the reserved bit 1, FCP) pass
 whatever byte 3 holds, so the ER and FCP masks (byte 3 bits 3 and 2) have no effect, a model approximation that no guest here depends on.
 
 ## Register window
 
 The window is the control/status register block, six dwords, I/O or memory mapped (data sheet section 5.3.1 and Table 9,
-printed p. 40; established). It starts with the SCB: status byte at `0x00`, interrupt status and acknowledge byte at `0x01`,
+printed p. 39; established). It starts with the SCB: status byte at `0x00`, interrupt status and acknowledge byte at `0x01`,
 command byte at `0x02`, interrupt-control byte at `0x03`, general pointer at `0x04`. Then the PORT register at `0x08`, the flash control word at
 `0x0c`, the EEPROM control bytes at `0x0e` and `0x0f`, the MDI control dword at `0x10` and the early receive DMA byte count at `0x14`
 (Linux `struct csr`, checked against Table 9; established for the offsets). Bit meanings below are software expectations from Linux `e100.c`
@@ -87,8 +87,8 @@ unless the data sheet is named; a bit the driver never uses is left out rather t
 | Flash control `0x0c` | Not used by Linux. The 82557 data sheet says the register enables writes to an external flash (Table 9); the developer manual's register map (Table 11, printed p. 32) marks the lower word at offset `0x0c` reserved. Bits unknown. | unknown |
 | EEPROM control `0x0e` | `0x01` serial clock, `0x02` chip select, `0x04` data in to the EEPROM, `0x08` data out from it. Byte `0x0f` is unused by the driver. The driver bit-bangs the serial protocol, checking that the words sum to `0xBABA`. | established |
 | MDI control `0x10` | Data in bits 15 to 0, PHY register in bits 20 to 16, PHY address in bits 25 to 21, write command `0x04000000`, read command `0x08000000`, ready bit `0x10000000`. The driver polls ready before and after each command. | established |
-| Early receive count `0x14` | Not used by Linux. Read-only; it mirrors the internal receive DMA byte count: bits 10:3 hold the count (8-byte granularity, bits 2:0 read 0), bits 13:11 are reserved and zero; the manual does not describe bits 31:14 (manual section 6.3.6, Table 27, printed pp. 51 to 52). It reloads with the next receive buffer's size and counts down as the DMA passes frame bytes (same section). | established (manual) for the fields named; unknown for bits 31:14 |
-| Offset `0x18` | Not used by Linux. Byte lanes holding the early receive interrupt byte (not on the 82557), the flow-control threshold and Xon/Xoff bytes and a PMDR byte (manual Table 28, printed p. 52). The early receive byte is a length X in 8-byte units; zero disables the early interrupt, otherwise the chip interrupts about X units before the end of a length-typed frame and reports it in an "ER bit in the SCB" (manual section 6.3.7, printed pp. 52 to 53); the status word table (Table 13) lists no ER bit, so which status bit carries it is unknown, and a register read on an 82558 or later part with the early interrupt enabled would settle it. The other three bytes are not described here. | established that they exist (manual); unknown for bits |
+| Early receive count `0x14` | Not used by Linux. Read-only; it mirrors the internal receive DMA byte count: bits 10:3 hold the count (8-byte granularity, bits 2:0 read 0), bits 13:11 are reserved and zero; the manual does not describe bits 31:14 (manual section 6.3.6, Table 27, printed pp. 51 to 52). It reloads with the next receive buffer's size and counts down as the DMA passes frame bytes (same section). | established (manual) for the fields named; unknown for bits 31:14, which the manual does not describe; a register read on a real part would settle them (hardware-only) |
+| Offset `0x18` | Not used by Linux. Outside the 82557's six-dword window (Table 9, printed p. 39), and the developer manual says the early receive interrupt register is not present on the 82557 (section 6.3.7, printed p. 52). The data sheet's text (section 5.3.1, printed p. 38) names an "Early Receive Interrupt Byte Control register" among eight registers; Table 9 also has eight, so that is the byte count register at `0x14` (inferred). Byte lanes holding the early receive interrupt byte (not on the 82557), the flow-control threshold and Xon/Xoff bytes and a PMDR byte (manual Table 28, printed p. 52). The early receive byte is a length X in 8-byte units; zero disables the early interrupt, otherwise the chip interrupts about X units before the end of a length-typed frame and reports it in an "ER bit in the SCB" (manual section 6.3.7, printed pp. 52 to 53); the status word table (Table 13) lists no ER bit, so which status bit carries it is unknown, and a register read on an 82558 or later part with the early interrupt enabled would settle it. The other three bytes are not described here. | established that they exist (manual); unknown for bits |
 
 The MDI control dword also has an interrupt-enable bit 29 (the chip raises the SCB status MDI interrupt when a read or write ends) and a two-bit opcode in bits 27:26, `01` write and `10` read (manual Table 26, printed p. 50; established). Unknown: the per-bit meaning of the 82557 flash control word and of byte `0x0f`, which the manual's EEPROM control register (bits 23:16 only) does not define. A read of those bytes on a real chip would settle them.
 
@@ -104,7 +104,7 @@ Established (Linux `e100_hw_init`, `e100_up`). Allocate the receive and command 
 
 Established (Linux `e100.c`). Everything is a list in host memory linked by 32-bit bus addresses.
 
-- A command block (CB) has a 16-bit status (`0x8000` complete, `0x2000` ok), a 16-bit command (opcode in the low bits, `0x2000` interrupt on completion, `0x4000` suspend, `0x8000` end of list), a 32-bit link to the next CB, then a payload. Opcodes: `0` no-op, `1` individual address setup, `2` configure, `3` multicast setup, `4` transmit, `5` microcode, `6` dump, with `0x08` and `0x10` flag bits on transmit.
+- A command block (CB) has a 16-bit status (`0x8000` complete, `0x2000` ok), a 16-bit command (opcode in the low bits, `0x2000` interrupt on completion, `0x4000` suspend, `0x8000` end of list), a 32-bit link to the next CB, then a payload. Opcodes: `0` no-op, `1` individual address setup, `2` configure, `3` multicast setup, `4` transmit, `5` microcode, `6` dump, with the `0x08` (flexible mode) and `0x10` (CRC supplied from frame memory, not computed by the controller) flag bits on transmit.
 - A transmit CB's payload is a transmit buffer descriptor array address, a byte count, a threshold, a descriptor count and one inline buffer descriptor (address and size).
 - A receive frame descriptor (RFD) is a 16-bit status, a 16-bit command, a 32-bit link, a 32-bit RBD pointer, a 16-bit actual size and a 16-bit size, followed by the frame.
 - The configure payload is 22 bytes of bit fields (FIFO limits, DMA maximums, promiscuous, broadcast disable, multicast-all, flow control and others).
@@ -125,7 +125,7 @@ Established. Ordering that matters: write a command byte, not the whole command 
 
 ## Revision differences
 
-- The 82557C (section 8.2) presents revision `0x02` whatever its EEPROM holds, and can have its device and vendor id and subsystem id loaded from EEPROM words `0x0a` to `0x0c` (data sheet p. 53). The data sheet marks the registers that changed from the 82557B.
+- The 82557C (section 8.2) presents revision `0x02` whatever its EEPROM holds, and can have its device and vendor id and subsystem id loaded from EEPROM words `0x0a` to `0x0c` (data sheet p. 53). The data sheet marks the registers that changed from the 82557B. Established (data sheet, as cited above).
 - Later parts (82558, 82559, 82551, ICH LAN) add the per-source interrupt masks and the 82559-specific features; the interrupt page notes bits that are "not in the 82557". Linux selects microcode by stepping; the D102E microcode contains fixes for B-step inline receive bugs. Established.
 
 ## Algorithms
@@ -143,11 +143,11 @@ Software expectations from Linux `e100.c`; no vendor errata sheet is held.
 
 ## Board wiring
 
-On the Visual Workstation 320 the 82557 sits on Lithium bridge A at device 3 and raises INTA to interrupt line 3 ([Visual Workstation interrupt routing](../../platforms/visws/interrupts.md#the-path)). The MII connects to a PHY on the board; which PHY, and the board's EEPROM contents and LED wiring, are unknown. A photograph of the board or the NT driver's INF would settle the PHY. See also the NT driver reading ([Ethernet and USB input](../../software/visws/ethernet-and-usb-input.md)).
+On the Visual Workstation 320 the 82557 sits on Lithium bridge A at device 3 and raises INTA to interrupt line 3 (inferred from software; [Visual Workstation interrupt routing](../../platforms/visws/interrupts.md#the-path)). The MII connects to a PHY on the board; which PHY, and the board's EEPROM contents and LED wiring, are unknown. A photograph of the board or the NT driver's INF would settle the PHY. See also the NT driver reading ([Ethernet and USB input](../../software/visws/ethernet-and-usb-input.md)).
 
 ## Software expectations
 
-The SGI NT driver (`sgincen5.sys`) and the Intel builds test interrupt delivery at start-up by setting the software-interrupt bit, waiting up to 0.5 s for the interrupt routine to clear a flag, then restoring byte 3. They return "not mine" from the interrupt routine when byte 3 is non-zero. Details and addresses: [Ethernet and USB input](../../software/visws/ethernet-and-usb-input.md#1-the-8255x-system-control-block-byte-3-and-interrupt-delivery).
+Inferred from software, from the held driver builds: the SGI NT driver (`sgincen5.sys`) and the Intel builds test interrupt delivery at start-up by setting the software-interrupt bit, waiting up to 0.5 s for the interrupt routine to clear a flag, then restoring byte 3. They return "not mine" from the interrupt routine when byte 3 is non-zero. Details and addresses: [Ethernet and USB input](../../software/visws/ethernet-and-usb-input.md#1-the-8255x-system-control-block-byte-3-and-interrupt-delivery).
 
 ## Behaviour checklist
 
@@ -169,3 +169,21 @@ The SGI NT driver (`sgincen5.sys`) and the Intel builds test interrupt delivery 
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 11 gaps fixed, 8 hardware-only, 13 model approximations listed below. Partial: the stepping range of the 82557 multicast workaround after a link change (Linux `e100_watchdog` not read); whether D102E microcode must load on every D102E stepping (Linux microcode load path not read); the 20 microsecond stalls in the bring-up sequence (body of `e100_hw_reset` not read).
+
+- Byte 3 bit 1 (SI) reads back as written; the page says it reads 0. Only the Visual Workstation wrapper clears it on reads.
+- Byte 3 bit 0 (M) reads back as written; the page leaves read-back unknown.
+- A 32-bit write at SCB offset 0 stores the bytes but does not acknowledge, raise a software interrupt or re-evaluate the interrupt line; the model logs "missing". The page's model needs require that write to be accepted.
+- The mask test covers status bits 7 to 4 only, so the ER and FCP masks (byte 3 bits 3 and 2) have no effect.
+- CSR reset values are zero, except MDI control, which is set to PHY address 1; the page calls CSR reset values unknown.
+- The PORT self test reports a pass at once, without the internal selective and software resets that Table 8 says it runs.
+- PORT dump (command 3) is not implemented and logs "missing".
+- Each selective reset rewrites the EEPROM's MAC address, ID, PHY id and checksum words (and word 5 as 0x0100 on the 82557B and C); the page calls the board's EEPROM contents unknown.
+- MDI answers only PHY address 1 and returns fixed PHY register defaults; the page calls the board's PHY unknown.
+- A 32-bit write to offset 0x0c takes bits 23:16 as the EEPROM control byte and does not act on bits 15:0; the page calls the flash bits unknown.
+- The early receive count at 0x14 is not modelled: reads return the last value written, not a DMA byte count.
+- Offsets 0x1c and 0x1d (general control, general status) are answered, status reading 0x07, though Table 9 gives the 82557 window as six dwords.
+- The model's `i82557c` presents revision 0x03; the page says the 82557C presents 0x02 (data sheet section 8.2).
