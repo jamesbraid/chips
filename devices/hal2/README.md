@@ -182,8 +182,9 @@ From the public HPC3 specification and the Linux and NetBSD drivers. Labels as a
   asks for the bus when the FIFO holds at least `highwater` bytes, or when the space left in the current buffer is below the
   FIFO's byte count) and says the Ethernet receive count is written back only after a packet's last byte is in memory. It does
   not say when the current buffer pointer of a PBUS channel advances relative to the stores. Reading it needs an idle
-  HPC3 (section 5.3 of the specification). Routes tried: the specification, Linux and NetBSD (neither reads the pointer
-  back; both use the interrupt).
+  HPC3 (section 5.3 of the specification). Routes tried: the specification, Linux and NetBSD. Linux's playback and capture
+  position callbacks read the pointer back (`pbdma_bptr` in `hal2.c`) and NetBSD's `haltwo.c` does not; neither says when it
+  advances.
 - **Channel endian semantics (established, specification section 1.4).** A channel's `little` bit changes "the GIO64 DMA
   data transfer and the packing or unpacking of data between the device and the fifo", using the 64-bit byte numbering of
   the section (big endian: byte 0 on bits 63:56; little endian: byte 0 on bits 7:0). It does not describe a 16-bit
@@ -296,7 +297,7 @@ module is owned).
   right (the little-endian-CPU order is unknown: [DMA byte order](#dma-byte-order-with-a-little-endian-cpu)). The gain, attenuation and rate
   arithmetic is under [Recording, stopping and the volume ranges](#recording-stopping-and-the-volume-ranges) and
   [Clocks and sample rates](#clocks-and-sample-rates).
-- **Established** (manual, below): the codec converters are 16-bit 64x-oversampling delta-sigma and the AES paths carry up to 24 bits per sample; the sample rates a module offers include 8, 11.025, 16, 32, 44.1 and 48 kHz and others, from Bresenham-style rational dividers.
+- **Established** for the Audio/Serial Option module and **inferred** for the Indy and Indigo2 (manual, below): the codec converters are 16-bit 64x-oversampling delta-sigma and the AES paths carry up to 24 bits per sample; the sample rates a module offers include 8, 11.025, 16, 32, 44.1 and 48 kHz and others, from Bresenham-style rational dividers.
 - **Unknown**: the headphone volume window's range and zero (the manual gives no register values).
 
 ## Errata and driver workarounds
@@ -312,12 +313,15 @@ module is owned).
 ## Board wiring
 
 - **Established** ([Where it sits](#where-it-sits)): HAL2 is on PBUS PIO windows 0 to 3 of the first HPC3 (`0x1fbd8000` plus `0x400` each) and uses PBUS DMA
-  channels 0 to 3: codec output on 0, codec input on 1, the AES transmitter on 3 and the AES receiver on 2 (the driver's device table and its write of 2 to the receiver's DMA control). Its interrupt is the shared
+  channels 0 to 3. The kernel driver puts codec output on 0, codec input on 1 and the AES receiver on 2 (the driver's device table and its write of 2 to the receiver's DMA control).
+  The AES transmitter is on 3 in the kernel driver (`aestx_c` = `0x21b`) and on 2 in the PROM (`0x10a`, [registers.md](registers.md#register-aestx_c)),
+  which also puts codec A on 1: software picks each port's channel in its control word (**inferred** from these values and Linux). Its interrupt is the shared
   HPC3 DMA line, local 1 bit 4 of INT2 or INT3.
-- **Established** (manual, below, for the Audio/Serial Option module; **inferred** for the Indy and Indigo2): the relay pin (`relay_c`, written 1 by
-  every driver) is the four-channel-mode switching relay, which in four-channel mode routes codec B's output to the headphone jack at line level and
-  lets the microphone jack carry line-level input. The jack behind codec input select 1 is therefore the line input (codec B's input is "selectable
-  from either the line or microphone inputs"; Linux's select 0 is the microphone). The headphone volume window's range is unknown.
+- **Inferred**: the relay pin (`relay_c`, written 1 by every driver) is the four-channel-mode switching relay. The manual (below) describes that relay
+  for the Audio/Serial Option module and gives no register for it, so the mapping is this page's reading for all three modules. In four-channel mode
+  the relay routes codec B's output to the headphone jack at line level and lets the microphone jack carry line-level input. The jack behind codec
+  input select 1 is therefore inferred to be the line input (codec B's input is "selectable from either the line or microphone inputs"; Linux's
+  select 0 is the microphone; [Not settled](#not-settled) keeps it open). The headphone volume window's range is unknown.
 - The audio module is on the Indy and Indigo2 boards; a server board with no module reads `rev` = `0xffff` (inferred, a diagnostic comment). The
   converters and AES chips behind HAL2 on the Audio/Serial Option module are in the next section; the Indy and Indigo2 board schematic is not held.
 
@@ -341,3 +345,7 @@ module is owned).
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 13 hardware-only, 0 model approximations listed below.
