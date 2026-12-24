@@ -108,8 +108,10 @@ in force; request 60 (0x0c007124) nests such a blank. **Established.**
 V is the low 16 bits of the vertical phase and H the low 16 bits of the horizontal phase divided by 100 (it arrives in
 hundredths of a pixel), each high byte first. Display request 11 (payload channel, H) sends its new H with the V saved at
 record +0x168; display request 13 (one word: channel number plus one in bits 31-22, sign in bit 20, magnitude in bits
-19-0) sends its new V with the H saved at +0x16c. The mode byte m is 2 when the total line count is at most 625 on the
-horizontal path and at most 600 on the vertical path, otherwise 1. Neither path writes a video-output register for this
+19-0; the number field 0 means all channels) sends its new V with the H saved at +0x16c. V counts lines: the video-output
+path adds it to a base value and wraps at the total line count. A vertical phase for channel 1 or for all channels is
+stored in a shared word rather than at +0x168, so a later horizontal request sends the older per-channel V. The mode
+byte m is 2 when the total line count is at most 625 on the horizontal path and at most 600 on the vertical path, otherwise 1. Neither path writes a video-output register for this
 channel. **Established.** What the box does with the bytes is **unknown**.
 
 ## Behaviour checklist

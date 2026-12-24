@@ -28,7 +28,7 @@ checksum is read from `kona.so` 0x5341a0 and is **inferred** to be the same in `
 | 31, 60 | 2 words, 1 word | 0x0c007088, 0x0c007124 | blank packet |
 | 80 | 1 word, channel | 0x0c00d5cc | monitor-data read ([section 4](#4-the-serial-controller-initialisation-in-the-pipe-firmware)) |
 | 88 (0x58) | channel, format code, flag | 0x0c00c280 | option mode word and command 0x99 |
-| 91, 92 | 42 words, 1 word | 0x0c011d8c, 0x0c011e0c | a host-supplied command; its reply |
+| 91, 92 | 42 words, 1 word | 0x0c011d8c, 0x0c011e0c | a host-supplied command (the X module sends [command 0xa1](#the-format-record-the-firmware-reads) before an HD GVO load); its reply |
 
 Request 88 is the data-format request (`DoDGRqstDataFormat`) for every channel, not one of the TVO's own: it stores the
 code in the channel record, and for ids 0x5e to 0x60 it also writes the option mode word and sends `03 01 99` and the
@@ -48,6 +48,32 @@ The TVO's format record is the 383-word load-format payload. The words the nine 
 (the next line-count word). **Established** (`dgConfigureHDGVO` 0x0c00caa4 and `dgSendHDGVOFormatInfo` 0x0c00cea4 in
 `arm1.u`, IRIX 6.5.30m, record offsets 0x4c, 0x50, 0x54, 0x58, 0x60, 0x4bc and 0x4c0; word 25 and word 275 at the format
 loader's 0x0c00b6e8 to 0x0c00b7a0). The sender emits words 22, 24, 21 and 303 in that order.
+
+The whole 383-word layout is in the InfiniteReality repository's [LoadFormat table](https://github.com/jamesbraid/kona/blob/main/devices/dg/README.md#the-loadformat-request-383-words).
+The words that matter here, with the firmware's own reads (**established**, `arm1.u` 6.5.30m; the names of words 0, 23
+and 303 to 318 are the host reader's, from that table):
+
+| Word | Meaning | Read at |
+|---|---|---|
+| 0 | channel (video-output chip id) | 0x0c00a9cc, 0x0c00b770 |
+| 19 | frame rate x 65536 | 0x0c00cb74 |
+| 20 | fields per frame; "two fields" is the value 2 | 0x0c00cf98, tested only for 1125 total lines |
+| 21 | total lines per frame | 0x0c00cb34, sent from 0x0c00cef8 |
+| 22 | total pixels per line | 0x0c00ceb4 |
+| 23 | active lines per frame | no firmware read found in the format loader or the packet routines |
+| 24 | active pixels per line | 0x0c00ced8 |
+| 275 | nonzero makes channel 0x5e send the nine packets | 0x0c00b77c |
+| 303 | field 0's line count | 0x0c00cf28 |
+| 304 | the next line-count word, field 1's in the host's field table | 0x0c00cfbc |
+
+Word 275 is not in general a "copies another channel" word: the host sets it by channel kind. For the HD GVO slot
+(combination slot 14) the X module sets it to 1 at `konal.so` 0x1465bf0, whatever the channel copies
+([the loader's steps](https://github.com/jamesbraid/kona/blob/main/devices/dg/combination-files.md)). **Established.**
+
+That same step first sends a command of its own with display request 91: `03 00 a1 b` on the wire, sent at `konal.so`
+0x1465b18 to 0x1465bdc. b is 0x08 for 525 or 625 total lines and 0x80 otherwise, ORed with 3 (low form) or 0x30 (high
+form) when `VbobSyncSource` is set: 08 or 0b, 80 or b0. These are the values the DM5 loader sends with the same command.
+**Established.**
 
 The frame-rate comparison constants 3928227, 1964113 and 1571291 are 59.94, 29.97 and 23.976 times 65536, rounded down
 (checked by arithmetic). The firmware builds them from base constants in steps: for example `0x3bc000` plus `0x3080`
@@ -98,6 +124,27 @@ The reset's stores are all 32-bit: control word 0xa001 takes 0x80, 0xa0, 0x80, 0
 `dgMakeTvoFetal` (0x0c00a548), which branches to it at 0x0c00a5ac; the caller overwrites the result at 0x0c00926c, so a
 failed readback does not change option start-up. **Established** (`arm1.u`, IRIX 6.5.30m).
 
+The readback returns the own-address byte: the third control store, 0x80, selects the own-address register again after
+the clock register was selected with 0xa0. A model therefore needs one register behind the data word for each selection.
+
+### Which controller part
+
+The access pattern is that of the Philips PCF8584, compared with its product specification of 1997 October 21. **Inferred**
+for the part; the comparison itself is **established**.
+
+| Firmware | Datasheet |
+|---|---|
+| reset: 0x80, own address, 0xa0, 0x1c, ..., 0xc0 | Figure 5: 0x80, own address (example 0x55), 0xa0, 0x1c, 0xc1. The firmware's last byte leaves the acknowledge bit clear; its start writes set it |
+| data 0x1c, or 0x14 off 0xa000 | clock register: 12 MHz or 6 MHz input, 90 kHz bus |
+| 0xc1, 0xc5, 0xc3 | idle, start, stop with serial output enabled |
+| 0x40 before the last byte | acknowledge bit clear, so the last byte is refused |
+| one discarded data read before received bytes | the dummy read after the address |
+| status bit 7 until clear, bit 3 as no acknowledge | PIN, and last received bit |
+| probe gives up on status mask 0x16 | bus error, addressed as slave, lost arbitration |
+
+SGI's pipe diagnostic `irsaudit` runs the same reset on the controller at 0x8800 (`i2c_init` 0x10062358) and its error
+text reads "PCF8584 initialization error". **Established** for that controller. Nothing read names the part at 0xa000.
+
 ### The monitor-data read
 
 Display request 80 (`DoDGRqstQueryMonitorName`, 0x0c00d5cc) with channel 0x5e, on a display board whose family word is 1,
@@ -113,4 +160,9 @@ resets controller 0xa000 and calls `read_edid` (0x0c00da20). **Established**, al
 So the bus bytes are 0x9a and 0x9b (7-bit address 0x4d), not the usual display-data address 0xa0, and no offset byte is
 sent. The reader keeps the data only when bytes 0 to 7 are `00 ff ff ff ff ff ff 00`. The reply is type 0x19, 68 bytes,
 17 words: the handler zeroes words 0 and 1; on a good header words 2 to 4 hold data bytes 9, 10 and 11 and word 5 is 0.
-The other words are unwritten stack. What answers at 0x4d is **unknown**.
+The other words are unwritten stack. The request's one data word is the channel number. What answers at 0x4d is
+**unknown**; it is neither the command slave 0x77 nor the usual display-data slaves 0x50 and 0x37.
+
+The X server keeps reply word 0 and copies reply bytes 4 to 67 as the monitor's name with `strncpy`
+([sender](https://github.com/jamesbraid/kona/blob/main/devices/dg/display-channels.md)). Byte 4 is the start of word 1, which the handler has zeroed, so the name is always
+empty and the bytes from the two-wire read never reach a client. **Established** (both ends).

@@ -12,7 +12,7 @@ owner's agreement first, and none is proposed: every row names a document, captu
 | 5 | The meaning of data format codes 3 to 9. The values the format loader writes to the pixel mux low bits are recorded in [registers.md](registers.md); what they select is inferred | the X module's data-format request caller and the format table it reads (`konal.so` is stripped and position-independent; its strings `DataFormat` and `GetDataFormat` are at `.rodata` offsets `0x189960`, `0x18e028`, `0x18e038`; the callers were not located) | software now |
 | 6 | Whether the 625-line load fails. Partly settled (established, strings of the X module `konal.so` against the 6.5.30 media): the module carries the name `HDGVO_720x576_5994i.vfo`, and the media's 625-line file is `HDGVO_720x576_50i.vfo`, so an exact-name open of the module's string finds no file; the module's other ten names match the media's other ten files. Whether the module opens that string, or maps it to the real file first, is not read | a trace of a 625-line `hdgvo` load, or the module's load routine (stripped; the string is at `.rodata` offset `0x197a14`, reached through the global pointer table, not yet followed to its caller) | software now |
 | 7 | Who sends the reply request (display request 92; the [monitor-data read](guest-software.md#the-monitor-data-read) is request 80) and what the reply bytes mean | the X module's callers of the VBOB reply request (`konal.so` is stripped; not located) | software now |
-| 8 | The serial controller part and its register set | a datasheet match against the control values; none held | missing document |
+| 8 | The part name of the controller at 0xa000 ([it matches the PCF8584](guest-software.md#which-controller-part)) | a board photograph or netlist | missing document |
 | 9 | Whether the serial channel rides in the TMDS cables | the cable pinout of the TVO output, or the board's schematic | missing document |
 | 10 | Which Discreet release's `hdgvo` preview opens which channel, and what it does with no option | read the Inferno 6.2.5 video classes; the program binary is not among the media examined | missing binary |
 | 11 | The `TOI` option's role inside the box (TMDS to SDI conversion is inferred from the guide) | the box's service guide or the TOI part's documentation | missing document |
@@ -25,7 +25,8 @@ Tried and empty: a string search of the shipped IRIX 6.5.30 trees (kernel, X mod
 kernel or `hinv`. The Library search for TVO and HD GVO documents found only 007-4264-002, 007-4636-001 and 007-4243-003.
 
 Whether the TVO and DM5 reach one receiving device is inferred, not shown. Evidence both ways: the DM5 never sends the TVO's
-`0xa4` pairs (2, 8), (4, 8), (2, 9) and (4, 0x0a), nor its `0x9a` and `0xa3` commands; the TVO never sends `0xa1`, `0x9d` or `0xa9`;
+`0xa4` pairs (2, 8), (4, 8), (2, 9) and (4, 0x0a), nor its `0x9a` and `0xa3` commands; the TVO path never sends `0x9d` or `0xa9`;
 the flag byte differs; and the published flashing note says the box carries different firmware for the two products. The `0xa0` and
 `0xa4` values the DM5 sends agree with the TVO's where both send them (compared case by case). The byte counts of the nine TVO
-packets and the ten DM5 requests agree with their length bytes (recomputed). Established.
+packets and the ten DM5 requests agree with their length bytes (recomputed). Both send `0xa1`: the TVO's comes from the host before an HD GVO
+format load (`konal.so` 0x1465bdc) with the DM5's values. Established.
