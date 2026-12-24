@@ -68,7 +68,7 @@ SGI's table gives these event numbers for the R12000, R14000 and R16000. Establi
 | 5 | failed conditional stores |
 | 8 | correctable ECC errors on secondary-cache data (NEC and SGI agree) |
 | 14 | unimplemented |
-| 15 | retired instructions |
+| 15 | retired instructions (SGI calls them graduated instructions) |
 | 16 | executed prefetch instructions |
 | 21 | retired floating-point instructions |
 | 23 | TLB misses |
@@ -117,7 +117,7 @@ All from the NEC manual (printed pp. 250-254), established for the R12000. Wheth
 - **Reset.** The cold-reset section lists the registers that have defined contents afterwards; for the counters it names only the Event field, which is set to zero (printed p. 306, for the R10000 and the R12000 as the manual combines them). The counter values, the enable bits and the interrupt enable are not listed, so they are undefined after cold reset. The R12000A syndrome bits are uninitialised on power up (NEC p. 254 and Appendix C.2). The R14000 and R16000 are inferred to match.
 - **Errors.** Event 8 counts correctable ECC errors on secondary-cache data (NEC Table 11-24; SGI's table agrees). The R10000 manual says secondary-cache data-array correctable errors are monitored this way. On the R12000A, control 0 bits 31:23 hold the syndrome of the most recent single- or multi-bit secondary-cache error; they are read-only and writes do not change them. The syndrome is captured for secondary-to-primary refills and secondary-to-memory writebacks, not for CACHE-instruction reads. Layout and contract are in [devices/r12000a_variant/README.md](../r12000a_variant/README.md#syndrome-register-in-cp0-register-25). A reserved control bit must be written as zero and reads zero. An MTC0 to register 25 with opcode bit 3 set arms the miss-address register whatever the low bits say (NEC p. 253, R12000); other accesses outside the eight selectors are not described by any source here.
 
-- MTC0 to a counter register transfers the low 32 bits of the general register before the writable mask applies, and MFC0 sign-extends the 32-bit value into the 64-bit register; bits 10:3 of the instruction are zero. Linux's generic ten-bit event mask serves several processors and is not an R14000 writable mask; its modern extensions and counter-discovery bits are not established as R14000 fields. Linux selects four counters for the R12000, R14000 and R16000 and two for the R10000, and its older OProfile driver accepts the R14000 and selects the R12000 profiling model. These are consumer requirements, not a processor specification. Established.
+- MTC0 to a counter register transfers the low 32 bits of the general register before the writable mask applies, and MFC0 sign-extends the 32-bit value into the 64-bit register; bits 10:3 of the instruction are zero. Linux's generic ten-bit event mask serves several processors and is not an R14000 writable mask; its modern extensions and counter-discovery bits are not established as R14000 fields. Linux selects four counters for the R12000, R14000 and R16000 and two for the R10000, and its older OProfile driver accepts the R14000 and selects the R12000 profiling model. Linux's `n_counters()` in `perf_event_mipsxx.c` (lines 812-832 of the upstream file, checked against the Library copy) gives these counts. They are consumer requirements, not a processor specification.
 
 ## Software expectations: IRIX on the IP35 board
 
@@ -152,7 +152,7 @@ Linux's performance code treats counters as 32-bit values, preloads `0x80000000`
 | pixel formats and arithmetic | Not applicable: event counters only; the one arithmetic rule is the miss-address bit split under [Counting rules and the R12000 extras](#counting-rules-and-the-r12000-extras) |
 | algorithms | [Counting rules and the R12000 extras](#counting-rules-and-the-r12000-extras) (conditional and triggered counting) |
 | errata and driver workarounds | [Revision differences](#revision-differences) (R10000 counter errata) and [Software expectations: IRIX on the IP35 board](#software-expectations-irix-on-the-ip35-board); no R12000, R14000 or R16000 errata sheet is held |
-| board wiring | Not applicable: no pin of its own; the overflow shares internal IP[7] with Count and Compare, covered under [Interrupts](#interrupts) |
+| board wiring | Not applicable: the counters have no pin of their own. NEC says the R12000 shares internal IP[7] with Count and Compare; the R14000 connection is not established, see [Interrupts](#interrupts) |
 
 Checklist: complete
 
@@ -167,3 +167,14 @@ Checklist: complete
 - **Whether the R14000 and R16000 have the R12000 conditional-count, trigger and miss-address mechanisms, and the R12000A syndrome field.** Settled by an R14000 or R16000 manual, or a counting test on a part.
 - **Accepted reads and writes outside the four pairs.** The driver uses only selectors 0 to 7. Other selectors and wider access widths are not established.
 - **Physical measurements.** No capture from a real R14000 is in this repository for any field here.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 6 model approximations listed below.
+
+- Reset: QEMU zeroes all four controls and counters at reset; the reset values here stay unknown.
+- Event availability: QEMU advances a counter only for event 0, and other events hold the written value.
+- S bit (bit 2): QEMU stores it and counts supervisor-mode cycles with it on the R14000; neither is established for silicon.
+- Conditional count, triggers and L1/L2 select: QEMU drops these bits on write and reads them as zero, so counting is never qualified by them.
+- Syndrome field (control 0 bits 31:23): QEMU keeps it as a read-only capture on the R14000; its presence on silicon is unknown.
+- Interrupts: QEMU delivers no counter interrupt on the R14000; the pin and assertion rules are unknown.
