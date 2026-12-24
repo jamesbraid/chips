@@ -102,16 +102,24 @@ error-interrupt flag.
 |---|---|---|---|
 | Widget error ("DMA error") | the widget interrupt destination registers; status bits other than the three auxiliary ones | Saves interrupt status and both DMA engines' status words, writes the saved status back to the reset register, counts it, prints a warning. The run is not stopped by it. | established |
 | Barrier (completion) | auxiliary interrupt 0, status bit 0 | Saves the interrupt status, sequencer status register (register 10) and source register (register 19); pulses the barrier-interrupt clear bit (bit 3 of the B flag register: set, then toggle off); writes 1 to the reset register; ends the run with state INTERRUPTED_B and status OK; copies the DMA counters. | established |
-| Sequencer error | auxiliary interrupt 1, status bit 1 | Resets the board, pulses the error clear bit (bit 6 of the B flag register), writes 2 to the reset register; ends the run with status `TPU_LERROR`. | established |
+| Sequencer error | auxiliary interrupt 1, status bit 1 | Resets the board, pulses the error clear bit (bit 6 of the B flag register), writes 2 to the reset register; ends the run with status `TPU_LERROR` (the returned status words are stale, see below). | established |
 | DMA channel error | auxiliary interrupt 2 | Saves status of the sequencer and both engines, pulses channel-error clear (bit 13 of the B flag register), writes the saved status to the reset register; ends the run with status `TPU_CERROR`. | established |
 
-Which hardware condition raises the sequencer error and the channel error interrupt is not stated; the header names error bits (sequencer status
-bits for FIFO overflow and underflow, parity, illegal instruction and opcode, input IEEE error, overflow) and DMA status bits (translation out of
-bounds or invalid, protection, request time-out, packet error, buffer overflow and underflow, stale packet, parity). The assignment of the sequencer
-bits to interrupt 1 and the DMA bits to interrupt 2 is **inferred** from what each handler reads. The sequencer has an error-interrupt mask
-register (register 15) that the 6.5.7 driver writes to zero in both of its set-up routines; whether zero masks or enables each
-source is unknown, so it is not settled which status bits raise interrupt 1. The 6.5.7 driver sources say no more: the headers only label it the error interrupt mask, and apart from the two zero writes the code only reads it back for the register dump and the debugger print. The ASIC specification (not held) or a read of the
-mask and status registers on a board after a handler ran would settle both assignments.
+Which hardware condition raises the sequencer error and the channel error interrupt is not stated. The header names error bits (sequencer status
+bits for FIFO overflow and underflow, parity, illegal opcode, input IEEE error, overflow, receive and transmit error) and DMA status bits
+(translation out of bounds or invalid, protection, request time-out, packet error, buffer overflow and underflow, stale packet, parity). The flag
+register has separate clear bits for error status (bit 6, pulsed by the sequencer error handler) and channel error status (bit 13, pulsed by the channel
+error handler), so the board latches the two apart (**inferred**). **Unknown:** which status bits feed each of the two interrupts. The ASIC
+specification (not held), or a board with each condition forced, would settle it.
+
+The error interrupt mask (register 15) is written to zero at attach (`tpu_ldi_init`, both drivers) and, in the 6.5.7 driver only, again at each boot
+**[source]** (the IRIX TPU driver source). The program image then loads register 15 with its own value (section 5.2), so the driver's zero does not show what
+a running chain uses. **Unknown:** whether zero masks or enables a source; the ASIC specification, or a board with a condition forced under each
+setting, would settle it.
+
+Driver defect, both versions: the sequencer error handler records the interrupt and sequencer status in its own fields but returns to the caller the
+fields the channel error handler saved (zero if no channel error has occurred), so a `TPU_LERROR` result does not carry the failing status
+(**established**, `tpu_ldiError_intr` at 0x44b8 of IP27 `tpu.o`; the same in the 6.5.7 source).
 
 The 6.5.30 builds add an asynchronous Crosstalk error hook (registered with `xwidget_error_register`; handler `tpu_xwidget_error_intr`): it logs the
 error code and mode, dumps the I/O error record, and records `TPU_ASY_ERR` (20) as the ending status when the board is online and open (it does not test the run state, so an idle board's status word is set too and the next run clears it). It does not wake the
@@ -197,7 +205,16 @@ for the run; the driver accepts codes 0 to 5 only (16 KB to 16 MB). Each page mu
 returns `TPU_PHYSCONTIG`), which is why the guide asks for 16 MB and 256 KB large pages. Sequencer DMA instructions then name a position in this
 contiguous board-side space in 8-byte words. **Established** (header and driver).
 
-Whether the hardware checks, ignores or regenerates the parity bits written by the host is not stated anywhere held. The header has a table-parity force bit in the translation diagnostic register and a translation parity error bit in the DMA status, and the driver writes zero in the field for every entry, so the hardware does not compare the written bits against the data; it either ignores them on write or generates its own (**inferred**). The ASIC specification, or a write of an entry with a nonzero field on a board, would settle it.
+The hardware does not check the four parity bits the host writes (**inferred**: both drivers write zero there for every page
+(the IRIX 6.5.7 TPU driver source **[source]**) and jobs run). It generates and checks the table's parity itself (**inferred**: the translation diagnostic
+register has a parity-force bit and the DMA status a translation parity error bit; neither driver sets the force bit). **Unknown:** what entry bits
+53:50 read back after such a write (zero or the generated parity); a write and read of one entry on a board would settle it.
+
+Byte order: the driver passes the user's pages to the board as they are, with no conversion of the image or the data, and sets the widget's
+system-endianness bit (section 3.2). The image and programmed I/O load the same registers. **Inferred:** DMA moves big-endian 8-byte words, so the
+first byte of an image word lands in bits 63:56 of its register; image words 36 and 37 are the upper and lower words of instruction 0. The driver sets no other
+byte-order control. **Unknown:** which half of a data word the datapath treats as the first 32-bit sample; the programming guide, a chain
+image with known data, or a board test would settle it.
 
 | Fact | Rating |
 |---|---|
@@ -281,7 +298,8 @@ All register programming (section 3.2 and 5.2) is identical in the three builds.
 | Millisecond time-outs, pinned and cached address modes, `TPU_LOAD_CACHE` and `TPU_WALK_CACHE`, a 1024-bin physical-address cache (a table-size constant in the master file), three new status codes | shipped headers and master file differ from the source copies in exactly these places; the object's trace strings and routines agree |
 | The asynchronous Crosstalk error hook | `tpu_xwidget_error_intr`; not in the source |
 | Hardware-graph path and inventory classification for the X-brick and for the Plus revision | `tpu_conv_add` (IP35), `tpu_inventory_add` |
-| The register header, the boot sequence, the interrupt handlers' register actions and the translation table layout are unchanged | the shipped `tpureg.h` equals the source copy byte for byte; routines compared as above |
+| The register header, the bootstrap instruction, the interrupt handlers' register actions and the translation table layout are unchanged | the shipped `tpureg.h` equals the source copy byte for byte; routines compared as above |
+| Boot reinitialises fewer sequencer registers: the 1999 driver writes zero to every writable one of registers 0 to 30, including 11 to 17 and 20 to 27, on each boot; the 6.5.30 driver writes `0xfff` to register 0 and does not write 11 to 27 at boot | the IRIX TPU driver source (`tpu_boot`) **[source]**; IP27 `tpu.o` `tpu_boot` at 0x3b40 |
 
 ## 10. For anyone modelling the board
 
@@ -331,18 +349,18 @@ the stub functions the master files define for a kernel built without the driver
 | bring-up sequence | [Boot firmware and KLCONFIG](#34-boot-firmware-and-klconfig) and [TPU_RUN: loading and starting a job](#43-tpu_run-loading-and-starting-a-job) |
 | interrupts | [Interrupts and errors](#33-interrupts-and-errors) |
 | DMA and descriptor formats | [DMA and the program image](#5-dma-and-the-program-image) and [chaining and starting a job](#52-chaining-and-starting-a-job) |
-| byte order | [Identity](#31-identity) (widget registers are 32-bit in the low word of each 8-byte slot, the other blocks 64-bit) and [the three builds compared](#9-the-three-builds-compared-and-657-against-6530) (the system-endianness bit in widget control). Unknown: the byte order of DMA data, including the program image the sequencer fetches; the driver sets only the widget's system-endianness bit, writes the 64-bit sequencer registers as whole words and never builds an image; would be settled by the ASIC specification (not held) or a board test with a known pattern (which needs an agreed proposal). |
+| byte order | [Identity](#31-identity) (widget registers are 32-bit in the low word of each 8-byte slot, the other blocks 64-bit) and [address form](#51-address-form) (DMA words are big-endian, inferred). Unknown: which half of a DMA word is the first 32-bit sample to the datapath; would be settled by the programming guide, a chain image with known data or a board test (which needs an agreed proposal) |
 | error behaviour | [Interrupts and errors](#33-interrupts-and-errors) |
 | timing and ordering | [TPU_RUN](#43-tpu_run-loading-and-starting-a-job) (time-out timer, barrier completion) and [chaining and starting a job](#52-chaining-and-starting-a-job) |
 | revision differences | [The three builds compared, and 6.5.7 against 6.5.30](#9-the-three-builds-compared-and-657-against-6530) |
 | software expectations | [The host programming model](#4-the-host-programming-model) and [for anyone modelling the board](#10-for-anyone-modelling-the-board) |
 | pixel formats and arithmetic | [What the TPU computed](#2-what-the-tpu-computed) (function units, chain primitives, applications); datapath formats are unknown, see [what would settle the rest](#what-would-settle-the-rest) |
 | algorithms | [What the TPU computed](#2-what-the-tpu-computed) and [the program format](#6-the-program-format) |
-| errata and driver workarounds | [What it is](#1-what-it-is) (the 6.5.3 and 6.5.17 release-note driver fixes) and [the three builds compared](#9-the-three-builds-compared-and-657-against-6530) |
+| errata and driver workarounds | [What it is](#1-what-it-is) (the 6.5.3 and 6.5.17 release-note driver fixes), the stale status after a sequencer error in [interrupts and errors](#33-interrupts-and-errors), and [the three builds compared](#9-the-three-builds-compared-and-657-against-6530) |
 | board wiring | [What it is](#1-what-it-is) (slot rules per chassis, panel LEDs, power) and [identity](#31-identity). The four interrupts leave the board as Crosstalk interrupts through the interrupt destination and auxiliary address registers ([section 3.3](#33-interrupts-and-errors)), not as board pins. Unknown: which board signal each of the eight external test pins (the [sense](registers.md#register-sense) and [leds](registers.md#register-leds) registers) reaches; would be settled by the board schematic (not held) |
 
 Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 5 gaps fixed, 5 hardware-only, 0 model approximations listed below. Partial: (a) which status bits raise the sequencer error interrupt and the DMA channel error interrupt, and whether register 15 masks or enables a source; (b) whether the parity bits written into a translation entry are checked, ignored or regenerated; (c) the byte order of DMA data, including the DMA-loaded program image.
+Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 5 hardware-only, 0 model approximations listed below. Partial: which sequencer and DMA status bits raise the sequencer error interrupt and which the DMA channel error interrupt, and whether a zero in register 15 masks or enables a source; what translation entry bits 53:50 read back after the driver writes zero; which half of a DMA word is the first 32-bit sample to the datapath.
