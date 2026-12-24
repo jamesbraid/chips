@@ -73,7 +73,7 @@ command builder: every opcode in the table below appears, plus RESERVE (`0x16`) 
 | `0x02` REQUEST BLOCK ADDRESS | yes, SCSI-1 drives only | The block-number query where READ POSITION is not used. |
 | `0x0e` vendor locate | yes, one vendor's drives only | Not a DAT. |
 | LOG SELECT | no | Not built by the tape driver in either version. |
-| `0x16` RESERVE, `0x17` RELEASE | not in 6.5.7; builders exist in the 6.5.30 driver object | The 6.5.7 source has a command-name table slot for each but no builder. The 6.5.30 object has a builder for each, reachable from its ioctl routine; which ioctl or drive entry calls them was not traced. Disassembly of `tpsc.o`, established |
+| `0x16` RESERVE, `0x17` RELEASE | not in 6.5.7; builders exist in the 6.5.30 driver object | The 6.5.7 source has a command-name table slot for each but no builder. The 6.5.30 object has a builder for each, reachable from its ioctl routine (disassembly of `tpsc.o`, established). Unknown: which ioctl or drive entry calls them; would be settled by tracing the callers of those builders in `tpsc.o` |
 
 Short-form READ POSITION reply (Linux sets CDB byte 1 to 1 to ask for the drive's own block position unless the logical position is wanted, and NetBSD's header comment says the same for the low bit; IRIX sets byte 1 bit 0 only for
 drives with a fast-seek capability or in audio mode, so a target must accept byte 1 = 1 as well as 0; Linux and NetBSD request 20 bytes, and IRIX's request length is its position buffer size, not checked; no reading of the three drivers or IRIX found a request for the 32-byte long form, which a standard would select with service action 6 in the low five bits of byte 1; that standard is not held, so that mapping is inferred): byte 0 bit 7 is beginning of partition, bit 6 end of partition, bit 2 block position unknown;
@@ -90,15 +90,16 @@ In order: LOAD (a failure aborts the mount unless a quirk skips it), TEST UNIT R
 page 0 whose block descriptor yields the density code, the current block size and, from the device-specific byte, the write-protect and
 buffered-mode bits; an unconditional MODE SELECT (it re-reads the mode page, always sends a block descriptor and sets the buffered-mode bit;
 a failure prints "cannot set selected mode" and aborts the mount); and PREVENT/ALLOW MEDIUM REMOVAL with errors ignored. A target that rejects
-LOAD or MODE SELECT does not mount. **established** (verified in the OpenBSD tree; NetBSD and Linux orders differ in detail and are not
+MODE SELECT does not mount, and one that rejects LOAD does not mount unless a quirk skips LOAD. **established** (verified in the OpenBSD tree; NetBSD and Linux orders differ in detail and are not
 reproduced here).
 
 ## Fixed versus variable records
 
 READ(6) and WRITE(6) carry a fixed bit. Set: the transfer length counts blocks of the length in the mode block descriptor. Clear: one
 variable-length record of the byte count in the command is transferred, and a residual reports any length mismatch. Which one a guest uses is
-the guest's choice, recorded in the mode parameters. DDS drives are commonly variable-block by default; what the Origin 200's drive reports is
-**unknown** (see its page).
+the guest's choice: the fixed bit is set per command, and a fixed transfer counts blocks of the length the mode block descriptor reports.
+IRIX's generic table entry for an unrecognised drive has no variable-length capability (drive identity page; established for the 6.5.7 table).
+DDS drives are commonly variable-block by default; what the Origin 200's drive reports is **unknown** (see its page).
 
 ## Mode pages a guest may read
 
@@ -118,6 +119,9 @@ not transferred in fixed mode, bytes in variable mode.
 | Beginning of medium reached spacing backwards | BLANK CHECK (`0x8`) | none | `0x00` / `0x04` |
 | Physical end of medium | MEDIUM ERROR (`0x3`) | end-of-medium | `0x00` / `0x02` |
 | Record length differs from the request | NO SENSE (`0x0`) | incorrect length | `0x00` / `0x00` |
+
+The early-warning and write-overflow forms are not rows here: early warning is NO SENSE with the end-of-medium flag, and a write that
+could not complete is VOLUME OVERFLOW with the flag (see the paragraph below). Unknown: their ASC/ASCQ codes, which this page does not give; would be settled by the SSC sense code table or a capture.
 
 The filemark, end-of-data and incorrect-length rows are what all three drivers key on. **established**. The other rows are where the
 drivers diverge (reading of the drivers; only OpenBSD re-checked here):
@@ -152,26 +156,39 @@ when the residue cannot be handed back as a short transfer.
 For a DDS drive, then, IRIX's accepted forms are NO SENSE plus the filemark, end-of-medium or ILI flag, and BLANK CHECK (ASC/ASCQ `0x00`/`0x05`, which the other drivers also expect)
 for end of data, with a valid information field. IRIX treats MEDIUM ERROR with the end-of-medium flag as an unrecoverable media error for a DDS drive, not as physical end of tape.
 The Origin 200's recorded drive, `Python 02779-XXX`, matches no table entry and so takes the generic entry ([drive identity page](../../platforms/ip27/scsi-tape-identity.md)); an
-unrecognised drive takes the same sense paths as the DDS entries, except where the paragraphs above name a per-entry flag. What the real drive reports for these conditions is unknown. The 6.5.30 sense interpreter (`ctchkerr` in `tpsc.o`) was not compared line by line with 6.5.7; that
-would be settled by tracing its sense-key and flag branches against the table above.
+unrecognised drive takes the same sense paths as the DDS entries, except where the paragraphs above name a per-entry flag. What the real drive reports for these conditions is unknown. Unknown: whether the 6.5.30 sense interpreter (`ctchkerr` in `tpsc.o`) matches 6.5.7 line by line; it would be
+settled by tracing its sense-key and flag branches against the table above.
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | Not applicable: a SCSI tape target has no host-visible registers; the command set is in [Commands](#commands) |
-| reset values | Unknown: the default block size, density code and mode parameters the Origin 200 drive reports after a reset; would be settled by a capture of READ BLOCK LIMITS and MODE SENSE against the drive, or its manual |
+| reset values | Unknown: the default block size, density code and mode parameters the Origin 200 drive reports after a reset, and the block limits it reports through READ BLOCK LIMITS; would be settled by a capture of READ BLOCK LIMITS and MODE SENSE against the drive, or its manual |
 | bring-up sequence | [Mount sequence](#mount-sequence-openbsd-st_mount_tape) |
 | interrupts | Not applicable: a SCSI target signals completion on the bus, and the interrupt belongs to the host adapter |
-| DMA and descriptor formats | Not applicable: the drive has no host-memory DMA; the host adapter's DMA is on its own page |
+| DMA and descriptor formats | Not applicable: the drive has no host-memory DMA; the host adapter's DMA is on its own page, the [ISP1040 page](../isp1040/README.md) for the QLogic controllers of the Origin 200 and the BaseIO |
 | byte order | Not applicable: the command fields are bytes and big-endian multi-byte counts as the SCSI standards print them |
 | error behaviour | [Boundary conditions and sense](#boundary-conditions-and-sense); IRIX's handling is in [What IRIX accepts](#what-irix-accepts) |
-| timing and ordering | [Mount sequence](#mount-sequence-openbsd-st_mount_tape) |
+| timing and ordering | Order: [Mount sequence](#mount-sequence-openbsd-st_mount_tape). Unknown: how long LOAD, REWIND, LOCATE, SPACE and ERASE take on the Origin 200 drive, and whether a buffered-mode write is reported complete before it reaches the medium; would be settled by timing a capture from the drive, or its manual |
 | revision differences | Unknown: the DDS generation of the Origin 200 drive, see [the drive identity page](../../platforms/ip27/scsi-tape-identity.md); would be settled by the drive's own manual or an INQUIRY capture of it |
 | software expectations | [Identity a guest keys on](#identity-a-guest-keys-on), [Commands](#commands) and [Which opcodes IRIX issues](#which-opcodes-irix-issues) |
 | pixel formats and arithmetic | Not applicable: a tape drive carries no pixel data |
 | algorithms | [Fixed versus variable records](#fixed-versus-variable-records) |
 | errata and driver workarounds | [Boundary conditions and sense](#boundary-conditions-and-sense): the three drivers differ on beginning and end of medium |
-| board wiring | Not applicable: this page covers target behaviour; the SCSI bus wiring is on each host board's page |
+| board wiring | Not applicable: this page covers target behaviour; the Origin 200 drive's SCSI channel is on the [drive identity page](../../platforms/ip27/scsi-tape-identity.md#where-the-drive-sits-on-the-origin-200), and the Origin 2000 and Onyx2 board's controllers are on the [BaseIO page](../baseio/README.md#chips-on-the-board) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 10 gaps fixed, 5 hardware-only, 8 model approximations listed below. Partial: whether the 32-byte READ POSITION long form uses service action 6; the Library search found no SSC text and returned degraded results.
+
+- Reset: the model resets to variable mode, block size 0 and density 0; the drive's reset values are unknown.
+- Version and revision: the model reports INQUIRY version 2 and by default a revision from the QEMU hardware version; the drive's version and revision are unknown.
+- Variable mode: the model starts variable, which the drive identity page says IRIX's generic entry does not support.
+- Mode pages: the model answers pages 0x00, 0x01, 0x0f, 0x10, 0x11 and 0x3f and refuses others; the drive's pages and the pages IRIX reads are unknown.
+- Block limits: the model reports minimum 1, maximum 0xffffff and granularity 0; the drive's limits are unknown.
+- End of medium: the model never sets the end-of-medium flag or VOLUME OVERFLOW; the drive's early-warning and overflow forms are unknown.
+- Beginning of medium: the model reports BLANK CHECK 00/04 on a backward space (the OpenBSD form); the drive's form is unknown.
+- Timing: motion completes at once and no buffered-write delay is modelled; the drive's timing is unknown.
