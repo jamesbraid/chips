@@ -113,6 +113,21 @@ The 350 contract pages ([isp12160](../../devices/isp12160/README.md), [vsc7174](
 [ioc4](../../devices/ioc4/README.md)) do not apply to the 330. The 350's BCM5701 differs from the 330's part in function
 count, NVRAM interface, transceiver and family code, as the Broadcom page lists.
 
+## The two bridges on head 1: held-document check
+
+- **Established:** Figure 3-4 of the guide (printed p. 76, PDF page 100) draws two PCI bridges on the node board. The Broadcom part
+  sits on the 66 MHz PCI bus B1 beside them, the NEC part is behind one bridge and the Silicon Image part behind the other, both on
+  33 MHz PCI. The figure prints no device numbers.
+- **Established:** the printed pages read for this check (47 and 76) give no bridge device number, vendor or device id. The other
+  pages named in [Sources](#sources) were not re-read here.
+- **Established:** a Library search for a 330 bridge, fixup or device table in the Linux SN2 tree and the Origami fork returned no hit
+  (the same search finds the SiI680 at `0000:d1:04.0`, so the search does reach this material).
+- **Unknown:** the device number of each bridge on head 1, and so the PIC pin the SiI680 reaches. The rule above gives pin
+  `d_bridge - 1`, so the model's PIC input 3 needs a bridge at device 4. No held source gives that number. The swizzle through the
+  SiI680's own device 4 leaves INTA unchanged (inferred from the swizzle formula on the PIC page), so only `d_bridge` is open.
+  Route: a published 330 boot log that prints the bridge lines (`lspci -t`, or the bridge rows of a 2.6 kernel probe), or a 330
+  klconfig or PROM device dump. Neither is held.
+
 ## What is still unknown
 
 | Question | What would settle it |

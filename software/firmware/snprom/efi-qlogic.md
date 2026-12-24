@@ -107,6 +107,21 @@ A timeout in either poll makes the probe return -1.
 Not checked: the 13,853-word loop bound and the mailbox numbers of the firmware download, `EXECUTE_FIRMWARE`, `ABOUT_FIRMWARE`, the set-parameter and queue mailboxes (read from argument registers only); the SCSI command path (`ql_entry`, `0x26d2a0`), the response-ring decoder `0x26ab30`/`0x26ac50`/`0x269c80`, and
 the meaning of the DMA-bank writes in step 4 of section 2.
 
+## 4. The initiator ID
+
+- **Established:** step 4 of section 2 sends mailbox `0x30` ("set initiator ID") in the initialisation at `0x2667f0`. The value is passed
+  in an argument register and this page did not record it.
+- **Established (this check):** image sha256 `51ccf9ad830b...`; the EFI member is the gzip stream at file offset `0x2a5ec0`, which
+  inflates to the 2,495,544-byte ELF. Disassembled with `ia64-linux-gnu-objdump` at ELF `0x1667f0` to `0x16b000` (Ghidra
+  `0x2667f0` to `0x26b000`). The mailbox helper `0x168dd0` is called at `0x16723c`, `0x16747c` and `0x1675ac`. The constants loaded
+  just before those calls are 1, 2 and 8. No load of `0x30` (decimal 48) appears in that range.
+- **Unknown:** which register is mailbox 0 at those calls, and where the `0x30` argument is set. The initiator ID is therefore not
+  settled by this check. Route: a Ghidra decompile of the component (`re-run --ghidra-export ... --decompile-component`) of
+  `0x2667f0` and its callers, or a call site found outside `0x166000` to `0x16b000`.
+- **Unknown:** whether the value is fixed, read from NVRAM or from an environment variable. Established only that steps 3 to 5 of
+  section 2 never access the NVRAM register `0x0e`; the SCSI command path was not searched.
+- **Unknown:** whether initiator ID 0 is legal. No ISP12160 data sheet is held.
+
 ## Sources
 
 Public: Linux `drivers/scsi/qla1280.c` and `qla1280.h` (Linux history tree); NetBSD `sys/dev/ic/ispreg.h` and `isp_pci.c` (`netbsd-src`); the QEMU `sgi-origami` page `docs/system/mips/sgi/hardware/qlogic-isp.rst`. No external URL was fetched.

@@ -1175,3 +1175,19 @@ Checked against kernel.org `v3.2.78` (stable tree), `v3.3` and `v3.4` of the mai
 ## Mailbox frame routines: checked decompile
 
 Checked on 2026-11-21 with Ghidra decompiles of `0xffa8d870`, `0xffa8d720`, `0xffa8daa0`, `0xffa8dff0`, `0xffa8e290`, `0xffa82c10`, `0xffa82730`, `0xffa0da70`, `0xffa9fc70` and `0xffad2cb0`, with the mailbox register map of `0xffa8ce60`. Checked and matching: eight bytes per word through `0x38` and `0x48`, first byte in bits 7:0 both ways, `0x7e` fill; status polls `0x30` and `0x40`; the 5,000,000 us per-word send limit; the 50 transmitter tries 500 us apart; the 3,000,000 us reply wait on the node's RTC (microseconds: the timer multiplies the count by the period field and divides by 1000); -24 then the die routine; the die routine writes `0x1_2000_0000` and waits 300 ms, and parks only when the NASID is the local node (`0xffa9fc70`); the byte reader's -3 when `0x40` bit 0 is clear; the 53 s figure is `16 * 3.3 s`. Not yet checked: the -2 result of the receiver (bits 3:1 set), the lock around each receiver poll, and the slot 97 attribution of the sixteen DIMM reads, which the page already marks inferred.
+
+## Altix 330 L1: what the held documents settle
+
+- **Established:** the 330's L1 runs in emulated L2 mode. The guide says so under "L1/L2 Modes of Operation Overview" (printed p. 47,
+  PDF page 71), and the power commands at the console are interpreted by the L2 emulator (`L2> power up`).
+- **Established:** the guide labels the 330 node board "IP67 node board" (Figure 3-4, printed p. 76, PDF page 100).
+- **Inferred:** a 330 module reports type letter `M` (C-brick IP67) in the second int of `0x0003`, if its board record names IP67. The
+  1.62.1 ARM program maps the record name IP67 to `M` (sysco `arm-brick-identity-1.62.1.md`). No 330 board record was seen.
+- **Unknown:** the 330's rack and bay (the first int of `0x0003`). Nothing held gives them, and the 350 answer (rack 1, bay 1, partition
+  0) is the model's choice, not evidence for a 330.
+- **Unknown:** whether a 330's L1 answers each request as the 350's ARM 1.62.1 does. No L1 package is tied to the 330 (sysco
+  `sn2-brick-packages.md`, row "Altix 330 module").
+- **Unknown:** what the PROM sees of the emulated L2. The PROM's L2 probe (destination `0x1ffff003`, section on the reset path) counts
+  as an L2 only for reply status 0. The guide does not say what the emulated L2 returns to that probe.
+- **Route:** a 330 L1 image whose package names the 330, or a published 330 console capture that prints the rack and bay.
+
