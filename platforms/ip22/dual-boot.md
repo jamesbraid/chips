@@ -19,7 +19,7 @@ rests on a capture of a little-endian Indy or Indigo2 or on emulator behaviour: 
 
 | Question | Answer | Rating |
 |---|---|---|
-| Can firmware set the next reset's byte order? | Yes on an R4000 or R4400: read-modify-write EEROM word 0 (bit 15 set and bit 10 clear for little-endian, the reverse for big-endian), then start an R4000 reset sequence. The write path is SGI's own, in both shipped images. R4600, R4700 and R5000 modules: the bit position is not settled. | write path *established*; reload by `WR_ST` *established*; R4600, R4700 and R5000 *unknown* |
+| Can firmware set the next reset's byte order? | Yes on an R4000 or R4400: read-modify-write EEROM word 0 (bit 15 set and bit 10 clear for little-endian, the reverse for big-endian), then start an R4000 reset sequence. The write path is SGI's own, in both shipped images. R4600, R4700 and R5000 modules: probably word 0 bits 15 and 4, not 10; an R5000 also depends on its `BigEndian` pin. | write path *established*; reload by `WR_ST` *established*; R4600, R4700 and R5000 bit *inferred*; R5000 pin *unknown* |
 | Does a reset reload it? | A power cycle, the MC `SIN` bit and the watchdog do. `WR_ST` does by the source's stated purpose, and not by any specification text. `WRST` and a CPU warm reset do not. | *established* for power-on, `SIN`, `WRST`; *established* for `WR_ST` |
 | Where is the first instruction fetched, and in which order? | `0xbfc00000` (physical `0x1fc00000`) through the MC and HPC3 boot-PROM window, for every reset kind. Byte order does not change which instruction word comes back: the HPC3 returns the same bits to either order. | *established* (specification text); never observed |
 | Can both builds coexist in one image? | Yes for execution: the reset vector and the order test are common, and the test the stock PROM already makes (`Config.BE`) can branch to the build that matches instead of flipping the EEROM. The image does not fit today: both shipped images are 512 KiB dumps with about 17 KB (IP22) and 1.5 KB (IP24) left past their last non-zero byte. | order-neutral fetch *established*; coexistence *inferred*; capacity *established* for the images, part *unknown* |
@@ -53,11 +53,11 @@ word access. Each build uses its own address view of the MC registers (reset-byt
 | `WR_ST` restarts the R4000 through the sequence of MC spec 2.9. That the sequence re-reads the EEROM is what the source relies on; no specification sentence says it. Whether the MC's own three bits are re-read is separate: `WR_ST` leaves "most of MC" alone, so the MC's `LITTLE` register may keep its old value (reset-byte-order section 5). The little-endian build sets it in software either way. | *established*; hardware behaviour *inferred* | MC spec 5.1; the serial-EEROM routines; reset-byte-order sections 3, 5 and 7.1 |
 | `WRST` (bit 19) is a warm reset that does not re-read the EEROM; a processor warm reset keeps Config. | *established* | MC spec 5.1; R4000 manual chapter 9 |
 | R4000 and R4400: `EndBit` is stream bit 2, word 0 bit 10. | *established* | R4000 manual table 9-1; reset-byte-order section 1 |
-| R4600, R4700: stream layout. R5000: `EndBit` is stream bit 8 of the R5000's own table, which would be EEROM word 0 bit 4 if the module clocks the same EEROM from stream bit 3, and the stock flip never touches that bit. Whether an R5000 module's byte order comes from this EEROM at all. | R4600, R4700 *unknown*; R5000 position *inferred*, source of the bit *unknown* | reset-byte-order section 5 |
+| R4600, R4700: stream layout. R5000: `EndBit` is stream bit 8 of the R5000's own table, which would be EEROM word 0 bit 4 if the module clocks the same EEROM from stream bit 3, and the stock flip never touches that bit. The R5000 `BigEndian` pin, ORed with `EndBit`, is not documented for the module. | R4600, R5000 *inferred*; R4700 layout and R5000 pin *unknown* | reset-byte-order section 5 |
 
 The R5000 case matters for the Indy: the IP24 5.3 Rev B10 image that ships for R4x00 and R5000 modules makes the same flip for every processor id
 and reads EEROM word `0x11` for the R4600, R4700 and R5000 alike (`0xbfc0e3cc` to `0xbfc0e41c`, checked for this page). So a dual PROM must treat
-R4000 and R4400 as the supported case and the other three as *unknown* until the EEROM is read or a module schematic is found.
+R4000 and R4400 as the supported case and leave the other three alone until the EEROM is read or a module schematic is found.
 
 ## 2. One image, two builds
 
