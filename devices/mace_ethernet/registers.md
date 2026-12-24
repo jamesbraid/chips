@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 597a6f2e92117bcfcd7c75df5c00ed4667b513a4eca9b6f06392c28900eb9a24 -->
+<!-- input sha256 90b1b715efc556c07689f879919cda4857daf71f48335ec72a18b59548ff6245 -->
 
 # O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 
@@ -48,7 +48,7 @@ MAC configuration and the MAC core reset. Bits not listed read zero (printed pag
 | 14:8 | `ipg_t` | established |  | census: 5 sites, 3 routines | Inter-packet gap for back-to-back transmits. Each count is 40 ns at 100 Mbit and 400 ns at 10 Mbit; printed page 71 calls that twice the transmit clock period, but the figures are one MII clock period, so reading them as the step is inferred. |
 | 7 | `link_failure_enable` | established |  | census: 5 sites, 3 routines | 1 makes the hardware scan the external PHY for link failure. Each failure raises the link-failure interrupt (printed pages 71 and 72). |
 | 6:5 | `dest_filter_mode` | established | dest_filter_mode (physical_only=0, physical_broadcast_multicast=1, physical_broadcast_all_multicast=2, any_packet=3) | census: 5 sites, 3 routines | Which destination addresses the receive filter passes (printed page 71). |
-| 4 | `m10t_sia_select` | established |  | census: 5 sites, 3 routines | 0 selects the MII bus, 1 the SIA bus. In internal loopback the bit forces a collision indication instead, which can provoke retries and aborts in a test (printed page 71). |
+| 4 | `m10t_sia_select` | established |  | census: 5 sites, 3 routines | 0 selects the MII bus, 1 the SIA bus. In internal loopback the bit forces a collision indication instead, which can provoke retries and aborts in a test (printed page 71). The status the forced collision reports is unknown (see driver-questions.md). |
 | 3 | `speed_100` | established |  | census: 5 sites, 3 routines | 1 selects 100 Mbit operation, 0 selects 10 Mbit (printed page 71). |
 | 2 | `loopback_internal` | established |  | census: 5 sites, 3 routines | 1 selects internal loopback on the internal MII bus, and the speed and interface selects are then ignored (printed page 71). |
 | 1 | `full_duplex` | established |  | census: 5 sites, 3 routines | 1 enables full-duplex operation (printed page 71). |
@@ -60,7 +60,7 @@ Interrupt event flags for the Fast-Ethernet interface, with read-only pointer an
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 30 | `multicast_hash_output` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only test and debug bit. It latches the hash-select output while receive DMA is disabled. The select is DMA control bits 14 to 9, and select 0 is the least significant mask bit (established from software; see driver-questions.md). |
+| 30 | `multicast_hash_output` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only test and debug bit. It latches the hash-select output while receive DMA is disabled. The select is DMA control bits 14 to 9, and select 0 is the least significant mask bit (established from software; see driver-questions.md). Its value while receive DMA runs is unknown (same page). |
 | 29:25 | `rx_sequence` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only. Starting sequence number of the cluster at the head of the receive FIFO (printed page 72). |
 | 24:16 | `tx_read_pointer` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only alias of the transmit ring read pointer (printed page 72). |
 | 12:8 | `rx_cluster_read_pointer` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only alias of the receive cluster FIFO read index (printed page 72). The page does not say that bit 12 is the read generation; reading it that way is an inference (see the MACE Ethernet page). |
@@ -201,7 +201,7 @@ Physical station address, 48 bits. The standalone diagnostic writes and reads ba
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 47:0 | `address` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Secondary station address (printed pages 70 and 77). |
+| 47:0 | `address` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Secondary station address (printed pages 70 and 77). Which status flag a match sets is unknown (see driver-questions.md). |
 
 ### Register `mcast_filter`
 
@@ -256,13 +256,13 @@ Receive status vector. It occupies the first doubleword of the first 256-byte bu
 | 47:32 | `partial_checksum` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Partial Internet checksum: an uncomplemented 16-bit end-around-carry sum of the valid packet bytes, from the first byte after the preamble through the CRC (printed pages 80 and 81). Byte pairing is not stated (unknown). The Linux and OpenBSD drivers define the field but do not read it (established, inferred; the Linux status structure and the OpenBSD receive-status mask). |
 | 31:27 | `sequence` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 5-bit receive sequence number (printed pages 80 and 81). |
 | 26 | `physical_address_match` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Physical address filter match (printed page 81). |
-| 25 | `multicast_filter_match` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Multicast filter match (printed page 81). |
+| 25 | `multicast_filter_match` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Multicast filter match (printed page 81). Whether it is set for frames admitted only by an all-multicast or promiscuous mode is unknown (see driver-questions.md). |
 | 24 | `carrier_event_seen` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Carrier event previously seen (printed page 81). |
 | 23 | `bad_packet` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Received bad packet (printed page 81). |
 | 22 | `long_event_seen` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Long event previously seen (printed page 81). |
 | 21 | `invalid_preamble` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Invalid preamble, length or code (printed page 81). |
 | 20 | `broadcast_packet` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Broadcast packet (printed page 81). |
-| 19 | `multicast_packet` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Multicast packet (printed page 81). |
+| 19 | `multicast_packet` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Multicast packet (printed page 81). The page does not say whether a broadcast also sets it; inferred yes (see driver-questions.md). |
 | 18 | `crc_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | CRC error (printed page 81). |
 | 17 | `dribble_nibble` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Dribble nibble (printed page 81). |
 | 16 | `code_violation` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Receive code violation (printed page 81). |

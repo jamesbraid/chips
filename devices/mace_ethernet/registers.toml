@@ -44,7 +44,7 @@ core_reset = { bits = [0, 0], grade = "established", doc = "1 holds the MAC core
 full_duplex = { bits = [1, 1], grade = "established", doc = "1 enables full-duplex operation (printed page 71)." }
 loopback_internal = { bits = [2, 2], grade = "established", doc = "1 selects internal loopback on the internal MII bus, and the speed and interface selects are then ignored (printed page 71)." }
 speed_100 = { bits = [3, 3], grade = "established", doc = "1 selects 100 Mbit operation, 0 selects 10 Mbit (printed page 71)." }
-m10t_sia_select = { bits = [4, 4], grade = "established", doc = "0 selects the MII bus, 1 the SIA bus. In internal loopback the bit forces a collision indication instead, which can provoke retries and aborts in a test (printed page 71)." }
+m10t_sia_select = { bits = [4, 4], grade = "established", doc = "0 selects the MII bus, 1 the SIA bus. In internal loopback the bit forces a collision indication instead, which can provoke retries and aborts in a test (printed page 71). The status the forced collision reports is unknown (see driver-questions.md)." }
 dest_filter_mode = { bits = [6, 5], grade = "established", enum = "dest_filter_mode", doc = "Which destination addresses the receive filter passes (printed page 71)." }
 link_failure_enable = { bits = [7, 7], grade = "established", doc = "1 makes the hardware scan the external PHY for link failure. Each failure raises the link-failure interrupt (printed pages 71 and 72)." }
 ipg_t = { bits = [14, 8], grade = "established", doc = "Inter-packet gap for back-to-back transmits. Each count is 40 ns at 100 Mbit and 400 ns at 10 Mbit; printed page 71 calls that twice the transmit clock period, but the figures are one MII clock period, so reading them as the step is inferred." }
@@ -76,7 +76,7 @@ rx_dma_fifo_overflow = { bits = [7, 7], grade = "established", doc = "Set when t
 rx_cluster_read_pointer = { bits = [12, 8], grade = "established", doc = "Read-only alias of the receive cluster FIFO read index (printed page 72). The page does not say that bit 12 is the read generation; reading it that way is an inference (see the MACE Ethernet page)." }
 tx_read_pointer = { bits = [24, 16], grade = "established", doc = "Read-only alias of the transmit ring read pointer (printed page 72)." }
 rx_sequence = { bits = [29, 25], grade = "established", doc = "Read-only. Starting sequence number of the cluster at the head of the receive FIFO (printed page 72)." }
-multicast_hash_output = { bits = [30, 30], grade = "established", doc = "Read-only test and debug bit. It latches the hash-select output while receive DMA is disabled. The select is DMA control bits 14 to 9, and select 0 is the least significant mask bit (established from software; see driver-questions.md)." }
+multicast_hash_output = { bits = [30, 30], grade = "established", doc = "Read-only test and debug bit. It latches the hash-select output while receive DMA is disabled. The select is DMA control bits 14 to 9, and select 0 is the least significant mask bit (established from software; see driver-questions.md). Its value while receive DMA runs is unknown (same page)." }
 
 [registers.dma_control]
 offset = 0x10
@@ -288,7 +288,7 @@ doc = """
 48-bit secondary station address. The table calls it a secondary physical or multicast address (printed page 70). The filter section describes two physical station addresses (printed page 77). Reset value is not given (printed page 70). The standalone diagnostic writes and reads back all 64 bits (established from software)."""
 
 [registers.station_alt.fields]
-address = { bits = [47, 0], grade = "established", doc = "Secondary station address (printed pages 70 and 77)." }
+address = { bits = [47, 0], grade = "established", doc = "Secondary station address (printed pages 70 and 77). Which status flag a match sets is unknown (see driver-questions.md)." }
 
 [registers.mcast_filter]
 offset = 0xb0
@@ -402,13 +402,13 @@ length = { bits = [15, 0], grade = "established", doc = "Receive length in bytes
 code_violation = { bits = [16, 16], grade = "established", doc = "Receive code violation (printed page 81)." }
 dribble_nibble = { bits = [17, 17], grade = "established", doc = "Dribble nibble (printed page 81)." }
 crc_error = { bits = [18, 18], grade = "established", doc = "CRC error (printed page 81)." }
-multicast_packet = { bits = [19, 19], grade = "established", doc = "Multicast packet (printed page 81)." }
+multicast_packet = { bits = [19, 19], grade = "established", doc = "Multicast packet (printed page 81). The page does not say whether a broadcast also sets it; inferred yes (see driver-questions.md)." }
 broadcast_packet = { bits = [20, 20], grade = "established", doc = "Broadcast packet (printed page 81)." }
 invalid_preamble = { bits = [21, 21], grade = "established", doc = "Invalid preamble, length or code (printed page 81)." }
 long_event_seen = { bits = [22, 22], grade = "established", doc = "Long event previously seen (printed page 81)." }
 bad_packet = { bits = [23, 23], grade = "established", doc = "Received bad packet (printed page 81)." }
 carrier_event_seen = { bits = [24, 24], grade = "established", doc = "Carrier event previously seen (printed page 81)." }
-multicast_filter_match = { bits = [25, 25], grade = "established", doc = "Multicast filter match (printed page 81)." }
+multicast_filter_match = { bits = [25, 25], grade = "established", doc = "Multicast filter match (printed page 81). Whether it is set for frames admitted only by an all-multicast or promiscuous mode is unknown (see driver-questions.md)." }
 physical_address_match = { bits = [26, 26], grade = "established", doc = "Physical address filter match (printed page 81)." }
 sequence = { bits = [31, 27], grade = "established", doc = "5-bit receive sequence number (printed pages 80 and 81)." }
 partial_checksum = { bits = [47, 32], grade = "established", doc = "Partial Internet checksum: an uncomplemented 16-bit end-around-carry sum of the valid packet bytes, from the first byte after the preamble through the CRC (printed pages 80 and 81). Byte pairing is not stated (unknown). The Linux and OpenBSD drivers define the field but do not read it (established, inferred; the Linux status structure and the OpenBSD receive-status mask)." }

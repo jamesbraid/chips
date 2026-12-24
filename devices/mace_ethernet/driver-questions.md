@@ -1,9 +1,9 @@
 # O2 MACE Ethernet: what drivers and diagnostics settle
 
 This page answers questions the [register page](mace-ethernet.md) leaves open:
-transmit abort, the receive threshold, the registers from `0xa0` to `0xf8`,
-the multicast hash test bit and receive memory errors. An O2 model implementer
-needs each of them.
+transmit abort, forced collisions, the receive threshold, the registers from
+`0xa0` to `0xf8`, the multicast hash test bit, receive status flags and receive
+memory errors. An O2 model implementer needs each of them.
 
 Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. A
 fact read from shipped software is established as what that software expects,
@@ -42,6 +42,27 @@ Sources:
 - For a model, stopping on abort only when bit 23 is set is the one reading under
   which the bit does anything (inferred). No shipped software tells the two
   apart, so the software and documents held do not settle it.
+
+## Forced transmit collision
+
+Bit 4 of MAC control means something only in internal loopback, where bit 2 is
+set. Then it "will cause a collision indication to be reported to the MAC", and
+the page says the test can use that to "force retries and transmit packet
+aborts" ([mace] 71).
+
+- Excess or late: **inferred excess**. The page's wording is retries ending in
+  an abort, and the drop for exhausted retries is bit 26 ([mace] 79). Late
+  collision (bits 20 and 28) is not excluded, and the page does not say which
+  status the forced collision reports.
+- Retry count: **unknown**. The retry field is four bits, 19:16 ([mace] 79), so
+  it cannot hold a count above 15, and the page does not say what it holds when
+  the packet is dropped.
+- Settling route: a later revision of the specification, or an erratum, that
+  states the result of the loopback collision.
+- No shipped software forces one. The census lists five MAC control sites, all
+  in the standalone diagnostic: one read and four stores, and each store writes
+  0 or 1 to the whole register (established from software; `ide.IP32`
+  0xa00e179c, 0xa00e17a8, 0xa00e1bf8 and 0xa00e1c48).
 
 ## Receive threshold polarity
 
@@ -121,6 +142,39 @@ Other masks the diagnostic expects, from the same run (established, [ide]
 - Writing `0xffff` to the transmit interrupt alias of an all-zero DMA control
   reads back `0x0001` there; writing it to the receive alias reads `0x03f0`.
 
+## Receive status flags
+
+The flags are in the status vector table ([mace] 81). Three questions it leaves
+open:
+
+- Broadcast and bit 19: **inferred yes**. The table gives bit 19 as "multicast
+  packet" and bit 20 as "broadcast packet", and does not say whether a broadcast
+  also sets 19. The address section defines a multicast destination as one whose
+  first byte has its low bit set ([mace] 77), and an all-ones broadcast address
+  has that bit set. Nothing on page 81 excludes broadcasts from bit 19. IRIX
+  counts bits 19 and 20 into separate counters with no exclusion (established
+  from software, `if_me.o` 0x1e68 to 0x1e94), and so does the specification's
+  sample driver (established from software, [mace] printed page 104). Neither
+  shows what the chip sets. Settling route: a published capture from matching
+  silicon, or an erratum.
+- Bit 25 in all-multicast and promiscuous modes: **unknown** for all-multicast.
+  The page calls bit 25 "multicast filter match" and says nothing about frames a
+  mode admits without a hash match ([mace] 71, 81). For promiscuous mode, IRIX
+  and the specification's sample driver both treat a frame with none of bits 20,
+  25 and 26 set as promiscuous-only (established from software, `if_me.o` 0x1ea0
+  to 0x1f80; [mace] printed page 104). So bit 25 is not the promiscuous admit flag
+  (inferred from software). Settling route: as for broadcast.
+- Secondary address: **unknown**. The register table names `0xa8` a secondary
+  physical or multicast station address ([mace] printed page 70), but the status
+  vector has no secondary flag. The only match flags are 25 (multicast filter)
+  and 26 (physical address filter) ([mace] 81), so a secondary match could set
+  26, 25 or neither. Software never relies on it: IRIX zeroes `0xa8` at attach
+  and never writes it again (established from software, `if_me.o` 0xa94 to
+  0xa98); Linux defines the field and never writes it (established from software,
+  `mace.h` and `meth.c` at the pinned revision); OpenBSD defines
+  `MEC_STATION_ALT` and never uses it (established from software). Settling
+  route: a later revision of the specification that describes the match.
+
 ## Multicast hash test bit
 
 The register page calls the select behind interrupt status bit 30 unknown. The
@@ -133,6 +187,14 @@ diagnostic pins it down (established, [ide] 0xa00dab64 to 0xa00dac5c):
 - So bit 30 is the mask bit chosen by the select, and select 0 is the least
   significant mask bit.
 - The diagnostic runs this only when the MAC revision is above 0.
+- While receive DMA runs, the value of bit 30 is **unknown**. The page says the
+  hash output "is latched here" when receive DMA is inactive ([mace] 72). That
+  suggests the latch closes while DMA runs, so the bit holds its last value
+  (inferred). Nothing here says it reads 0. Linux's header gives the opposite
+  enable condition, "If RX DMA is enabled the hash select logic output is
+  latched here" (`meth.h` at the pinned revision), which would make the bit
+  follow the select while DMA runs. Settling route: a later revision of the
+  specification, or an erratum, that states the enable condition.
 
 ## Receive DMA memory errors
 
@@ -155,3 +217,10 @@ set (inferred).
   established for CRIME 1.5).
 - Whether a failed receive write stops or disturbs receive DMA is **unknown**.
   No document or driver read here says.
+- The MACE source ID that CRIME records for an Ethernet error is **unknown**.
+  The field is seven bits ([crime] 153, Table 6-16), and the CRIME text says only
+  that it names the MACE subsystem that made the request ([crime] 126). The MACE
+  tag codes for the Ethernet blocks ([mace] printed page 173) are a different
+  six-bit field, so they are not a basis. The CRIME error notes give the decoder
+  reading. Settling route: a CRIME or MACE revision that tabulates the request
+  message values, or an erratum.

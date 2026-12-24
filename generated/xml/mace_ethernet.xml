@@ -2,7 +2,7 @@
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 597a6f2e92117bcfcd7c75df5c00ed4667b513a4eca9b6f06392c28900eb9a24 -->
+<!-- input sha256 90b1b715efc556c07689f879919cda4857daf71f48335ec72a18b59548ff6245 -->
 <genxml unit="mace_ethernet" prefix="MACE_ETHERNET" title="O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)">
   <doc>The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). The incoming message queue (`0x80`, `0x88`, and two more rows printed at `0x98`, one probably meant for `0x90`) has no entry, and the transmit diagnostic words (`0xc0` to `0xf8`) have one array entry of unknown meaning: the specification marks them read-only, diagnostic or reserved.</doc>
   <enum name="dest_filter_mode">

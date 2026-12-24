@@ -55,6 +55,9 @@ what the chip does. No capture is used.
   plus broadcast and all multicast, or any packet (established, [mace] 71).
 - Link-failure scanning is off by default. When enabled, the hardware scans the
   PHY and raises the link-failure interrupt (established, [mace] 71 and 72).
+- In internal loopback, bit 4 forces a collision indication. Which abort and
+  retry count it produces is unknown (see
+  [driver-questions.md](driver-questions.md#forced-transmit-collision)).
 - The inter-packet gap counters step every 40 ns at 100 Mbit and 400 ns at 10
   Mbit (inferred). Page 71 calls this twice the transmit clock period, but the two
   figures are one period of the 25 MHz and 2.5 MHz MII clocks ([mace] 71). The
@@ -89,7 +92,8 @@ what the chip does. No capture is used.
 - Bit 30 is a debug bit that latches the hash-select output while receive DMA is
   disabled. The select is DMA control bits 14 to 9 ([mace] 72),
   and select 0 is the least significant mask bit (established from software; see
-  [driver-questions.md](driver-questions.md)).
+  [driver-questions.md](driver-questions.md)). Its value while receive DMA runs
+  is unknown (same page).
 
 ## DMA control and receive threshold
 
@@ -252,6 +256,9 @@ what the chip does. No capture is used.
 - The sequence number tells software whether a cluster holds more than one
   packet. It can be compared between consecutive clusters, or against the value
   in interrupt status (established, [mace] 81 and 72).
+- The flags for a broadcast, an all-multicast frame and a secondary-address
+  match are in [driver-questions.md](driver-questions.md#receive-status-flags).
+  A broadcast setting bit 19 is inferred; the other two are unknown.
 
 ## Receive checksum
 
