@@ -82,6 +82,37 @@ Both branches test the same register, so the L1's answer to the debug-switch req
 
 **The PCI root bridge loop** (`InitializeAltixPciRootBridge`, `0x34810`, structure from the decompiler). It calls SAL `0x56` for segment s, bus b. With the PROM's PCI-domain state off it walks segment 0 and buses 0 to `0x20`; with it on, segments 0 up to the PROM's maximum and bus 0 each. A non-null bus pointer gets a `0x180`-byte root bridge record (signature `0x66696f69`, the bytes `ioif`), a device path and a scan of devices 0 to 31, functions 0 to 7 by config reads through SAL `0x01000010` (register 0 as 2 bytes, then `0x10` bytes of header); a vendor of `-1` ends the device. A null answer builds nothing. A failure to allocate returns 0 from the driver, which EFI ignores.
 
+### The first SHub 2 accesses after the hand-off
+
+The PROM's own last access before the jump is the memory-present read `0x1_0010`. After it, addresses below are link addresses in the expanded ELF files; a run sees them moved by each component's load address. Local-window offsets are added to `0x8000_0002_0000_0000`.
+
+**From EFI's own code.** Following the direct calls of `MainEntry` in order, the first one that reaches a SHub 2 register is `PlEFIDebugVariable` (called at `0x5750`), and the access is the debug word:
+
+| Step | EFI address |
+|---|---|
+| `MainEntry` calls `PlEFIDebugVariable` | `0x5750` |
+| it calls `chipset_dipsw_get` | `0x915c` |
+| `chipset_dipsw_get` (`0x1349a0`) calls `chipset_load_mmr` with `0x101d_0380` | `0x1349dc` |
+| the 8-byte load, in `chipset_load_mmr` (`0x1347b0`) | `0x1347c0` (bundle) |
+
+The same word is read again from `MainEntry` (`0x58e0`) and `SetConsoleVariables` (`0x9060`). The access and its path are **established**; that nothing earlier in EFI's code touches the chip is **inferred**, since indirect calls (boot services, protocol methods) were not followed. `chipset_rtc_time` (`0x2_101c_0000`, period from `0x2_1006_0700`), `chipset_get_nasid` (`0x2_1006_0f00`, `0x2_101d_0c00`) and the hardware-inventory reads come through such calls or later.
+
+**From the SAL runtime, on EFI's behalf.** EFI's SAL calls run first. `PlTimer` (called at `0x54fc`) arms the timer: the runtime's `salruntime_timer` (`0x4f50`) calls `cpu_timer_start` (`0x16a90`), which at `0x16b50` calls `chipset_rtc_time` (`0x6d0d0`): an 8-byte load of `0x2_101c_0000` (in `chipset_load_mmr`, `0x120f0`, bundle `0x12100`), then `0x2_1006_0700`. **Established** for the runtime's call chain; **inferred** that `PlTimer`'s call reaches it (the dispatch of the callback was not re-read). `SnStartIo` (`0x558c`) then enters the PROM through SAL `0x02000045`, and `PlInstallBaseDevices` opens the variable store; what the PROM code behind `0x02000045` touches is **unknown**.
+
+**Console and UART.** The runtime's SHub 2 console driver (`sc_shub2_init` `0x6ad20`) uses the node's own window, in the node-addressed form the PROM uses:
+
+| Offset | Access by the runtime | Where |
+|---|---|---|
+| `0x1003_8180` | read bit 0: set means input waiting | status routine `0x6a4c0` |
+| `0x1003_8080` | read bit 0: clear means it can send | `0x6a4c0` |
+| `0x1001_0000`, `0x1001_0080` | read bits 31 and 32 (event words) | `0x6a4c0` |
+| `0x1001_0008`, `0x1001_0088` | write `0x1_8000_0000` (clears those bits) | `sc_shub2_init` |
+| `0x1000_0d80`, `0x1000_0e00` | write (UART interrupt pair) | `sc_shub2_init` |
+| `0x1003_8000 + 0x80 n` | the queue words (`sc_shub2_dev_reg_offset` `0x6c120`) | driver methods |
+| `0x101d_0100`, `0x1003_8200` | the addresses the driver's state and pushed-data accessors return | `0x6c160`, `0x6c180` |
+
+**Established** for the offsets and the status tests; which of these the runtime issues before the first prompt was not traced.
+
 ## 4. Ordered checklist for a model that must reach `Shell>`
 
 1. **The PROM stages to the jump** as in the to-shell page, with the L1 answering debug-word request `0x0001` (bit 10 set to go straight to the shell; clear to see the boot manager). *(established; the code was read)*
