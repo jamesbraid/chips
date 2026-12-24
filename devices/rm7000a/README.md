@@ -237,7 +237,16 @@ A5 Table 16 (pp. 44, 45) and UM Table 10.2 (pp. 113-114) give a 256-bit serial s
 | 23:21 | reserved zero; the RM5271's external bus width bit 21 is gone | established |
 | 255:27 | reserved zero | established |
 
-The module's stream and Config word are unknown. In particular SI has no established reset value: a 1 MiB tertiary reads as 1 under OpenBSD's formula, but that is a convention (the CPU ignores SI) and the module's strap is unknown. The RM7000 PROM path "writes more bits" of Config than the R5000 route; bit 3 (SE) and bit 12 (TE) are the candidates, inferred from the drivers' enable sequence.
+The module's stream and Config word are unknown. In particular SI has no established reset value: a 1 MiB tertiary reads as 1 under OpenBSD's formula, but that is a convention (the CPU ignores SI) and the module's strap is unknown.
+
+PROM 4.18 routine `0x81006b0c` is the RM7000 cache set-up. It is 620 bytes, and the generated listing gives the same address and size for its 4.14 entry; the 4.14 bytes were not compared. Established from the 4.18 disassembly (image sha256 `11230c35`):
+
+- Config reads: `0x81006b28` (saved in a0 and passed to the Config extraction routine at `0x81005b14`), `0x81006b94`, `0x81006bc0`, `0x81006c0c`, and `0x81006c4c` (a0 again, for the SC, TC and SI tests).
+- Config writes, three in all: `0x81006bac` sets bit 3, `0x81006bf8` clears bit 3, and `0x81006c38` clears bit 12 (TE). Bit 3 is set only while the secondary tags are cleared, so it is zero on return. The bit names follow the family manual's Config table as transcribed above, so they are inferred for this part.
+- CACHE: one instruction, `0x81006bec`, `cache 0xb,-32(t0)`. Operation field 2 is Index Store Tag and cache 3 is the secondary. It runs over `0x80000000` to `0x80040000` in 32-byte steps (8192 lines), after TagHi and TagLo are zeroed at `0x81006b7c` and `0x81006b80`. No primary, Hit or Page operation appears in the routine.
+- Sizes stored to the firmware's variables, not written to Config: with SC clear, 256 KB and a 32-byte line; with TC clear, 512 KB shifted left by SI and a 32-byte line. The routine also fills a ten-entry pointer table at `0x810600c8` with `0x81005e20`.
+
+The routine jumps to its uncached alias `0xa1006b7c` (`0x81006b58` to `0x81006b68`) before it touches TagHi and TagLo.
 
 ## Caches
 
@@ -259,6 +268,7 @@ The module's stream and Config word are unknown. In particular SI has no establi
 |---|---|---|
 | The timer interrupt moves from IP7 to a separate pending bit IP12 when TE (Interrupt Control bit 7) is set. Stream bit 11 decides whether the timer or external INT5* feeds IP7. To use both, stream bit 11 = 1 and TE = 1 | established | A5 pp. 40, 41, 44; UM p. 217 |
 | The performance counter interrupt needs Status.IE = 1 and IM13 set. Issue 1 says "not set" | established for Issue 5; Issue 1 differs | A5 p. 40 |
+| Count rate. The PROM assumes pipeline clock = 2 x Count for every CPU: it measures Count against the CRIME timer and prints twice the result (`0x81003208`, `0x81003314`; [prom-r5000.md](../../software/firmware/ip32/prom-r5000.md)). Linux's BogoMIPS 350.20 comes from Count at 175.1 MHz (see [Clock and strap codes](#clock-and-strap-codes)). The family manual says Count counts at the pipeline frequency (UM pp. 183-184, transcribed in [Family manual facts](#family-manual-facts)). The two disagree, and which holds is unknown. Searched: A5 pp. 41-45 (read on 2026-12-24; no Count statement), the PROM routine, and the Linux listing above. The PROM and Linux assumptions are established from software, not from the manual | unknown |
 | Ten external inputs INT[9:0]*, NMI*. Which of them the O2+ board wires is unknown | established; wiring unknown | A5 p. 48 |
 
 ## Reset
@@ -303,7 +313,7 @@ Checklist: complete
 
 ## Unknown
 
-The factory strap word and Config (settled by reading the module's mode PROM, or a Config print on a running RM7000A O2; the model needs EP, SE, TE, SI and the multiplier from it); the module's board revision and the suffix of its part number; an IRIX hinv for a 350 MHz module; the Count rate as hardware (the family manual and the Linux measurement disagree); which of the manual's two reset statements binds (see [Family manual facts](#family-manual-facts)); how Config and Info read on the RM7000A at revision 3.x against the manual's revision 2.x. The RM7000 family manual (revision 2.0) is a private copy outside this repository (see [Sources](#sources)); the tables transcribed from it settle the CP0, CACHE and imprecise-error layouts for the family; a manual for the RM7000A itself was not found in the Library on 2026-12-13.
+The factory strap word and Config. Searched on 2026-12-24: PROM 4.18 (the stream is read by the hardware, not the PROM; the Config readers are listed above and in [prom-r5000.md](../../software/firmware/ip32/prom-r5000.md)), A5 Table 16 pp. 44-45 (definitions only), the Library for an RM7000 O2 print or Config (no hit), and the durable evidence store for O2 CPU prints (none from a 350 MHz module). Not searched: the O2+ service manual 007-3998-003 beyond its title, and a module schematic. The model needs EP, SE, TE, SI and the multiplier from it; the module's board revision and the suffix of its part number; an IRIX hinv for a 350 MHz module; the Count rate as hardware (the family manual and the PROM and Linux assumptions disagree; see the Count row above); which of the manual's two reset statements binds (see [Family manual facts](#family-manual-facts)); how Config and Info read on the RM7000A at revision 3.x against the manual's revision 2.x. The RM7000 family manual (revision 2.0) is a private copy outside this repository (see [Sources](#sources)); the tables transcribed from it settle the CP0, CACHE and imprecise-error layouts for the family; a manual for the RM7000A itself was not found in the Library on 2026-12-13.
 
 ## Cold read
 
