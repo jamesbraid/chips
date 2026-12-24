@@ -181,7 +181,7 @@ Source key: [linux] is `sata_vsc.c` (v2.6.18 and the current tree read for this 
 - **Revisions.** The driver reads no revision and tests no subsystem ID: unknown; would be settled by a `lspci -vnn` capture of an IO10 (see the list below).
 - **Software expectations.** Linux `sata_vsc` for the chip, the Altix PROM's per-port write above, and PIO mode 4, multiword DMA 2 and UDMA 6 as the speeds the current driver advertises (established; the v2.6.18 driver's own comment says it does not care much about these masks, so they are not a statement about the chip, and whether the chip really takes all of them is unknown).
 - **Pixel formats.** Not applicable: the part moves disk sectors unmodified and has no pixel data.
-- **Algorithms.** The link CRC is computed and checked by the controller's link layer in hardware over each frame information structure; software sees only the `CRC` status bit and an `SError` code (established, from the driver's use of the bit). The Serial ATA link CRC is CRC-32 with generator polynomial `0x04C11DB7`, initial value `0x52325032`, over the frame's dwords before scrambling (**unknown**, source not held: these constants are a recollection of the Serial ATA 1.0a link-layer text, which is not in the Library (searched, and no Linux or NetBSD source in the held trees contains the seed); would be settled by that specification). Whether the VSC 7174 uses it unchanged, and any other hardware computation, is the vendor's data sheet to settle.
+- **Algorithms.** The driver computes no CRC. It tests the `CRC` status bit among the port error bits, and libata reads `SError` through the driver's SCR accessor (established, [linux]). That the controller checks link CRCs in hardware is inferred from the bit's name. The CRC polynomial and seed the chip uses are **unknown**: no held source gives them (a Library search for the seed, 2026-12-24, found nothing); would be settled by the Vitesse data sheet or the Serial ATA specification.
 - **Errata and workarounds.** The cache line size default cannot be used because of a chip bug (the driver's comment; established); the 32-bit DMA mask is a software choice because 64-bit addressing is "poor", whether a chip limit or not is unknown. Interrupt registers and status-clear behaviour carry no further workaround in [linux].
 - **Board wiring.** On the IO10 the controller sits at PCI slot 3 of the IOC4's bus, and its interrupt reaches the PIC on the pin its device number selects: [the IO10 page](../../platforms/sn2/io10-board.md#pci-position) and [the interrupt route](../../platforms/sn2/altix-350-base-io.md#interrupt-route-to-the-shub). Port-to-connector wiring and the drive count (one or two disks per the guide) are in the [base I/O page](../../platforms/sn2/altix-350-base-io.md#the-io10); the per-port LED wiring is unknown (configuration `0x98` bit 28 selects one shared or per-port LEDs).
 
@@ -199,10 +199,14 @@ Source key: [linux] is `sata_vsc.c` (v2.6.18 and the current tree read for this 
 | timing and ordering | [Behaviour summary](#behaviour-summary) |
 | revision differences | Unknown: no revision is read by any driver; would be settled by a `lspci -vnn` capture of an Altix 350 with an IO10 or the Vitesse data sheet |
 | software expectations | [Behaviour summary](#behaviour-summary) and [PCI identity](#pci-identity) |
-| algorithms | Unknown: whether the link CRC is the standard Serial ATA CRC unchanged (the recalled polynomial, with its source not held, is in the [behaviour summary](#behaviour-summary)); settled by the Vitesse data sheet or the Serial ATA 1.0a specification |
+| algorithms | Unknown: the link CRC polynomial and seed the chip uses; no held source gives them; settled by the Vitesse data sheet or the Serial ATA 1.0a specification |
 | errata and driver workarounds | [Configuration space](#configuration-space) and [behaviour summary](#behaviour-summary) |
 | board wiring | [Behaviour summary](#behaviour-summary) |
 
 Not applicable (pixel formats and arithmetic): a SATA host controller moves sectors unmodified and has no pixel data.
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 5 hardware-only, 0 model approximations listed below. Partial: the power-on value of configuration offset `0x98` and of the per-port interrupt mask bytes (whether bit 28 of `0x98` is the default); the role and reset value of port offset `0x140`; the link CRC polynomial and seed (a Library search found no source); whether the current Linux tree at `3eb40771c00a` carries the same offsets (only the Library mirror's HEAD `db2ddb87143` was read); the v2.6.18 line numbers (no 2.6.18 copy was compared).
