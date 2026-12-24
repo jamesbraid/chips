@@ -27,16 +27,16 @@ Grades on this page (the labels of [AGENTS.md](../../AGENTS.md), with this page'
 | Four RJ-45 Ethernet ports, labelled ef0 to ef3, and six mini-DIN8 serial ports, labelled tty_1 to tty_6 | established | 108-0151-001 pages 1-9 to 1-11 |
 | Each Ethernet port has a socketed NIC that holds its MAC address | established | 108-0151-001 Figure 1-4 callout, page 1-6; the installation guide says so, but it does not say which one-wire bus the NIC sits on, so the IOC3's own bus question under Unknown stays open |
 | A MENET adds six serial ports and four Ethernet interfaces to IRIX's inventory | established | 6.5.4m listing: `tty1` to `tty8` with one BaseIO and one MENET; owner's listing: `tty1` to `tty14` with one BaseIO and two MENETs |
-| No clock, keyboard, mouse or parallel port | established | the manual lists no such connector; the IRIX words below have bits 3, 6 and 7 clear: bit 3 is keyboard and mouse, bit 6 the parallel port and bit 7 the real-time clock block (established, IRIX source's subdevice numbering: ether 0, generic 1, nic 2, kbms 3, ttya 4, ttyb 5, ecpp 6, rt 7) |
+| No clock, keyboard, mouse or parallel port | established | the manual lists no such connector; the IRIX words below have bits 3, 6 and 7 clear. Bit 3 is keyboard and mouse ([BaseIO subdevice word](../baseio/README.md#subdevice-enable-word-irix)). The other two names are **inferred** ([IOC3 boards page](../ioc3/boards.md)): bit 6 the parallel port (the BaseIO page calls it only a candidate), bit 7 the real-time interrupt |
 | Fits any XIO slot; the manual recommends odd slots before even, and low before high | established | 108-0151-001 pages 2-4 and 2-5 |
-| Interface numbering follows `ioconfig`; `ef0` stays on the master BaseIO | established | 108-0151-001 page 2-2; the owner's listing numbers the two boards' ports non-sequentially |
+| Interface numbering follows `ioconfig`; `ef0` is the master BaseIO's port, so the MENET's ports take later numbers | established | 108-0151-001 page 2-2, which says the MENET's numbers are usually but not always sequential; the owner's listing numbers the two boards' ports non-sequentially |
 
 ## IRIX enable words and interrupts
 
 The IRIX 6.5.30 IP27 kernel routine `menet_vmc` is the Bridge-record callback for the prefix `030-0873-`. It
 sets the subdevice word for each IOC3 and declares a second slot for each of devices 0 to 3. The word's bits are
 the ones the [IOC3 page](../ioc3/README.md) and the [BaseIO page](../baseio/README.md#subdevice-enable-word-irix)
-list: bit 0 Ethernet, bit 3 keyboard and mouse, bits 4 and 5 serial A and B (bit 1 is the generic pins, bit 2 the one-wire block, bit 6 the parallel port and bit 7 the real-time clock block; the MENET words leave 1, 2, 6 and 7 clear).
+list: bit 0 Ethernet, bit 3 keyboard and mouse, bits 4 and 5 serial A and B. The other names are **inferred**: bit 1 the generic pins, bit 2 the one-wire block, bit 6 the parallel port, bit 7 the real-time interrupt. The [IOC3 boards page](../ioc3/boards.md) leaves bit 2's meaning unknown. The MENET words leave 1, 2, 3, 6 and 7 clear.
 
 | PCI device | Word | Functions | Second slot (SuperIO interrupt) | Grade |
 |---|---|---|---|---|
@@ -48,14 +48,11 @@ list: bit 0 Ethernet, bit 3 keyboard and mouse, bits 4 and 5 serial A and B (bit
 The interrupt rows follow from the table.
 
 - The SuperIO interrupt of device `d` (0 to 2) reaches Bridge pin `d + 4`. **Established** from the IRIX source, 6.5.7: `ioc3_attach` allocates the SuperIO interrupt on the chip's second (guest) connection with line A when the chip is dual-slot, and the Bridge interrupt mapper sends a slot's line A to Bridge pin `slot` and line B to pin `slot ^ 4`; IRIX declares slots 4 to 7 as the second slots of devices 0 to 3, so device `d` uses slot `d + 4`, line A, pin `d + 4`. The 6.5.30 IP27 kernel was not re-read, so the 6.5.30 build is not confirmed. Linux's default mapping, `slot ^ 4`, gives the same pins. The QEMU model's `MENET_SUPERIO_PIN` follows this rule. No capture shows a MENET interrupt register.
-- Device 3 raises no SuperIO interrupt. **Established** from the IRIX source: `ioc3_intb_needed` returns true only when the word has a bit set in generic, keyboard and mouse, serial, parallel or real-time clock (the mask `0xfa`), and `0x01` has none, so `ioc3_attach` allocates no second interrupt for it. The pin rule (line A to pin `slot`, line B to pin `slot ^ 4`) is `pcibr_intr_bits` in the same source; see also [the IOC3 interrupt rules](../ioc3/boards.md) and [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md).
+- Device 3 raises no SuperIO interrupt. **Established** from the IRIX source: `ioc3_intb_needed` returns true only when the word has a bit set in generic, keyboard and mouse, serial, parallel or real-time interrupt (the mask `0xfa`), and `0x01` has none, so `ioc3_attach` allocates no second interrupt for it. The pin rule (line A to pin `slot`, line B to pin `slot ^ 4`) is `pcibr_intr_bits` in the same source; see also [the IOC3 interrupt rules](../ioc3/boards.md) and [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md).
 - Each IOC3's Ethernet interrupt uses its own line A, Bridge pin `d`. **Inferred**, from the Bridge's ordinary
   per-slot rule.
 
-The manual's serial test example names `.../menet/pci/4`. IRIX hangs a dual-slot chip's SuperIO functions on its
-second slot's vertex, so device 0's serial functions sit under `pci/4` (devices 1 and 2 under `pci/5` and `pci/6`) and the
-example agrees with the device numbers. No device answers PCI configuration at 4 to 7, and no real listing shows the
-serial vertices. **Inferred.**
+The manual's serial example (108-0151-001, page 2-9) lists serial vertices under `.../menet/pci/4`, `pci/5` and `pci/6`, and one `tty` under `pci/7`. IRIX hangs a dual-slot chip's SuperIO functions on its second slot's vertex, so device 0's serial functions sit under `pci/4` (devices 1 and 2 under `pci/5` and `pci/6`), which agrees with the device numbers. Device 3 has no SuperIO interrupt, so the `pci/7` line is **unknown**: it may be a typo in the manual, and a real `find /hw/module` listing would settle it. No device answers PCI configuration at 4 to 7, and no real listing shows the serial vertices. **Inferred** for the vertex placement.
 
 ## Board identity
 
@@ -67,7 +64,7 @@ serial vertices. **Inferred.**
 | The record uses the 64-byte, two-page layout described on [the BaseIO page](../baseio/README.md#board-identity-on-the-bridge-one-wire-bus) | inferred | layout inherited from the BaseIO records; not checked byte by byte for this board |
 | The PROM types the board `0x23` (`KLTYPE_MENET`) | established | [the Crosstown page](../crosstown-ktown/README.md#prom-classification-of-the-origin-200-crosstown-board), prefix `030-0873-` |
 | `hinv` prints `Origin MENET board, module N slot M: Revision R`, with R 3 or 4 on three real boards. R is the revision field of the board's crosstalk widget ID, that is the Bridge's, not the one-wire record's letter (established, IRIX source: the inventory entry is filled from the widget ID revision) | established | 6.5.4m listing (slot 6, revision 3); owner's listings (slot 7, revision 3; slot 8, revision 4) |
-| The hardware-graph slot name is `menet` | established | owner's `Location:` lines; the manual's example path `/hw/module/1/slot/io9/menet/...` |
+| The hardware-graph slot name is `menet` | established | owner's `Location:` lines; the manual's example path `/hw/module/1/slot/io9/menet/...` (108-0151-001, page 1-12) |
 
 ## Other software's view
 
@@ -96,7 +93,7 @@ record on this page.
 - **DMA, descriptors and byte order:** the IOC3's Ethernet descriptors and the Bridge's DMA translation, on
   [the IOC3 Ethernet page](../ioc3/ethernet.md#transmit-descriptor-established) and [the Bridge page](../bridge/README.md);
   the Bridge's byte rules are in [the Bridge byte-order page](../bridge/byte-order.md).
-- **Error behaviour:** the chips'. The only board-level error indication is the panel LEDs below.
+- **Error behaviour:** the chips'. The board has no error indication of its own; the panel LEDs show link and activity, not faults.
 
 ## Panel LEDs
 
@@ -153,7 +150,7 @@ Other software's view is the only driver-specific treatment of it (inferred, fro
 | interrupts | [IRIX enable words and interrupts](#irix-enable-words-and-interrupts) |
 | DMA and descriptor formats | [Where each behaviour lives](#where-each-behaviour-lives) |
 | byte order | [Where each behaviour lives](#where-each-behaviour-lives) |
-| error behaviour | [Panel LEDs](#panel-leds) |
+| error behaviour | [Where each behaviour lives](#where-each-behaviour-lives); the board has no error indication of its own |
 | timing and ordering | Unknown: no held source gives board-level timing (reset release, one-wire read time); would be settled by the board schematic |
 | revision differences | [Revisions](#revisions) |
 | software expectations | [Other software's view](#other-softwares-view) |
@@ -163,3 +160,14 @@ Other software's view is the only driver-specific treatment of it (inferred, fro
 | board wiring | [Composition](#composition) and [IRIX enable words and interrupts](#irix-enable-words-and-interrupts) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 9 hardware-only, 6 model approximations listed below.
+
+- Board revision J and Bridge revision 4 are fixed in the model, the pairing one real board reports; no held source makes it a rule. Partial: whether every revision J board reads 4, and what revision A reads.
+- The model's IOC3 PCI revision is 1, which the [IOC3 boards page](../ioc3/boards.md) carries for a MENET only as inferred; no held source reads it from a MENET. Partial: the IOC3 revision on a real MENET (configuration offset `0x08`).
+- Each chip's one-wire identity is the board serial plus the device number. Partial: whether a real MENET chip's own bus carries a record, and which bus carries each MAC address.
+- The subsystem values `0xc305` and `0xc306` come from Linux, not from a chip read. Partial: the value a real IOC3 returns at configuration offset `0x2c`.
+- The Ethernet PHY part is not taken from a source; the page gives only a 10/100 transceiver. Partial: which PHY a real MENET fits.
+- The Bridge carries no flash part in the model; the page is silent on flash. Partial: whether a real MENET's Bridge has a flash part.
