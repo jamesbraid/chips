@@ -61,6 +61,7 @@
 | [ice1724/](ice1724/README.md) | VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller | Also known as: Envy24HT, VT1724, the DM8's audio controller, the "Iris Audio Processor: version MAD" in hinv, the... |
 | [ics1890/](ics1890/README.md) | ICS1890 Ethernet PHY (Octane base I/O) | The ICS1890 is Integrated Circuit Systems' 10Base-T/100Base-TX PHYceiver, the Ethernet transceiver on the Octane and... |
 | [int2/](int2/README.md) | INT2: the Indigo interrupt controller and 8254 timer block | INT2 gathers the Indigo's local interrupt sources into two CPU interrupt lines, holds a five-bit control port and... |
+| [io10/](io10/README.md) | Altix 350 IO10 base I/O card | Also called: the IO10, the later Altix 350 base I/O card (PCI slot 1 of the lowest base module, one per module)... |
 | [ioc3/](ioc3/README.md) | IOC3 | Also asked for as: IOC3, base I/O controller, BaseIO IOC3, Super I/O (the serial and parallel part it fronts)... |
 | [ioc4/](ioc4/README.md) | IOC4 | Also called: SGI IOC4 (PCI `10a9:100a`, the string OpenBSD prints for it), the base I/O controller of the IO9 and... |
 | [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel... |
