@@ -6,7 +6,8 @@ settle. Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred*
 
 Sources: IRIX 6.5.30 IP32 `kernel.o` (`add_ioboard` body at `0x8168`, `vice_err`, the error decode strings; all read in
 full where cited), `usr/lib32/internal/libvice.so` (the user library, not stripped, `.text` of `0x20b0` bytes, read in
-full for the routines cited), the VICE Design Specification 099-0123-003 (17 April 1997, [references/documents/specs.md](../../references/documents/specs.md)) and the CRIME 1.5
+full for the routines cited), the kernel VICE driver `usr/cpu/sysgen/IP32boot/vice.o` from the IRIX 6.5 base CD
+(Foundation 1, `dmedia_eoe.sw.base`, 64584 bytes, `sum` 63226; only the routines cited are read), the VICE Design Specification 099-0123-003 (17 April 1997, [references/documents/specs.md](../../references/documents/specs.md)) and the CRIME 1.5
 specification ([references/documents/specs.md](../../references/documents/specs.md)) for the CRIME interrupt status bit. Spec page numbers are the printed ones.
 
 ## Where it sits (the specification, agreeing with the kernel)
@@ -34,11 +35,10 @@ symbol's own body is a bare return) performs, in order:
 
 So the probe is a loopback: arm an interrupt the part can raise by software, raise it, check that CRIME saw it. Every
 register offset and bit agrees with the published specification (a match between a driver reading and a published page:
-established as register facts by the specification pages; the probe sequence itself is established). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other routine read in this 6.5.30 kernel object touches the VICE window. The 6.5.7 source's copy-offload path and its probe variant do change it (see the [README's interrupts entry](README.md#behaviour-summary)); whether 6.5.30 keeps them is not read.
+established as register facts by the specification pages; the probe sequence itself is established). That the interrupt enable stays at 4 afterwards is the code's behaviour: the routine does not clear it and no other routine read in this 6.5.30 kernel object touches the VICE window. The 6.5.7 source's copy-offload path and its probe variant change it (see the [README's interrupts entry](README.md#behaviour-summary)); whether 6.5.30 keeps them is not read. The loadable [VICE driver](#the-kernel-drivers-mapping-job-start-and-stop-established-irix-65-base) writes it too.
 The interrupt is routed to bit 31 of CRIME's interrupt status (step 3, CRIME specification table), so the routing at the CRIME input is established;
-which processor line that CRIME bit reaches is CRIME's question, not this page's. **Unknown** for the 6.5.30 build: whether a later routine, such as a video compression driver,
-clears or changes the enable. Settled by: that driver's object, which is not in the held set; with it, rerun the VICE census over it and look for stores to the
-interrupt enable and reset registers.
+which processor line that CRIME bit reaches is CRIME's question, not this page's. **Unknown:** whether the 6.5.30 build of the driver writes the same values; settled by reading its `vice.o`, which is not
+among the held 6.5.30 objects.
 
 ## Identification (specification, with software expectation for the library)
 
@@ -67,20 +67,57 @@ printing it.** Established (the whole routine is read from the disassembly).
 chip is driven by code in the image-converter plugins, not by this library. The library:
 
 - opens a per-unit device, queries the driver version and the chip ID, then maps **`0x14000` bytes** of the unit
-  (`mmap` length `0x14000`, read-write, shared). The specification's chip window is `0x10000` bytes; the extra `0x4000` is
-  not described. **Unknown** whether it is hardware (a second region) or a driver construct. Settling test: read the kernel driver's mmap handler for the unit with `hostfacts.py` and see whether it maps a second physical range at `0x10000` or only extends the first window; a second range is hardware, an extension of a mapped range is a driver construct.
-- sets the chip's 64-entry translation table through the driver (ioctl `0x76780004`, `vice_settlb`; the table is at
+  (`mmap` length `0x14000`, read-write, shared). The specification's chip window is `0x10000` bytes; the extra `0x4000`
+  is the driver's choice, not a second register or memory range ([the mapping](#the-kernel-drivers-mapping-job-start-and-stop-established-irix-65-base)).
+- sets the chip's translation table through the driver (ioctl `0x76780004`, `vice_settlb`; the table is at
   slot `0xf000`, spec Table 2) and updates it through a further ioctl; locks the unit through `0x76780006`.
-- loads microcode for the two processors (`vice_load_msp_code`, `vice_load_bsp_code`, `vice_load_bsp_table`) from files:
-  the instruction memories are at `0x2000` (MSP) and `0x4000` (BSP), the BSP table memory at `0x5000` (spec Table 2). The
-  load routines were not read: the load order and the reset sequence around them are **unknown**. Settling test: read `vice_load_msp_code`, `vice_load_bsp_code` and `vice_load_bsp_table` with `hostfacts.py` and record the order of the stores to the reset and instruction-memory slots.
+- prepares microcode in host memory and never writes the chip to do it. `vice_load_msp_code` (`0xd002c18`) copies MSP
+  code into a staging buffer and writes a 16-byte record per overlay into the buffer's data-RAM image, from `0xb040`;
+  `vice_load_bsp_code` (`0xd002d40`) and `vice_load_bsp_table` (`0xd002da4`) read their files into the buffer at
+  `0xd000` and `0xe000`. MSP code starts at `0`, the data-RAM image at `0xb000`. The kernel driver does the chip load.
 - builds DMA buffers and an event path (`vice_dmbuf_*`, `vice_event_*`) over the system's media buffer library; not read.
+
+## The kernel driver's mapping, job start and stop (established, IRIX 6.5 base)
+
+Read from the disassembly of `vice.o`; addresses are `.text` offsets, and the job routines have no symbols.
+
+**Mapping.** `vicemmap` (`0x868`) passes register offsets to `vice_regs_mmap` (`0x1d58`), which maps any offset up to
+`0x14000` to physical `0x17000000` plus that offset. The top `0x4000` therefore reaches `0x17010000` to `0x17013fff`,
+which the specification marks unused and says reads as zero from the host (PDF pp. 22, 24). No second range is mapped.
+
+**Job start** (`0x228c`, with the copies and helpers it calls). The user's request says whether it uses the MSP, the
+BSP and BSP tables, and whether an already loaded program may be kept. In order:
+
+1. Copy the data RAM contents into the chip, from the request's arguments or from the staging buffer at `0xb000`.
+2. MSP: write `0` to `MSP_CTL_STAT` (`+0x40`) and copy the code as 32-bit words to the instruction RAM (both skipped on
+   a reused load); write `2` to `+0x40`, read the ID once, write `7` to `+0x100`, write the start address to `MSP_PC`
+   (`+0x50`).
+3. BSP: write `3`, then `2`, to `BSP_HALT_RESET` (`+0x150`); copy the code as halfwords to `+0x4000` (skipped on a
+   reused load); write `0xf4` then `0xc0` to `+0x110`, `0` to `+0x158`, and the start address to `BSP_PC` (`+0x140`).
+4. Copy the BSP tables as words to `+0x5000` (skipped on a reused load), then rewrite the translation slots.
+5. Write `0` to `+0x160` (read-only in the specification), `0x7c` to the interrupt enable (`+0xe010`), and read the
+   mailboxes at `+0x1f8` and `+0x1f0`.
+6. Go (`0x21d0`): write `3` to `MSP_CTL_STAT`, then `0` to `BSP_HALT_RESET`, each only if that processor is used.
+
+The `3`, `2`, `0` sequence on `BSP_HALT_RESET` matches the specification's restart sequence in section 2.6.1 (bit 0 is an
+active-high reset), not the polarity its Table 32 gives.
+
+**Stop** (`0x1f70`, `0x1fec`). Write `0` to the interrupt enable, `0` to the translation slots, `2` to `MSP_CTL_STAT` and
+`2` to `BSP_HALT_RESET`. Unless the request suppresses it, then reset both DMA channels: for a channel whose status bit
+0 is clear, write `4` to its control register and poll the status state field (bits 11:8) for `1`; then write `8` and
+`0` to each control register.
+
+**Translation slots.** The driver treats the buffer as **128** slots: the update routine (`vice_updatetlb`, `0x2660`)
+writes `+0xf000` to `+0xf3f8` on every job, and stop zeroes the same range. The specification describes 64 entries.
+**Unknown:** whether slots 64 to 127 store anything or are dropped; settled by writing and reading them on an O2.
+
+**Interrupt acknowledge.** The handler (`viceintr`, `0x2754`) reads `+0x160` and writes that value to `+0xe008`.
 
 ## Still open
 
 | item | route | discriminating test |
 |---|---|---|
-| The kernel VICE driver (ioctl handlers, interrupt routing, the extra `0x4000` of the mapping) | none held: no IP32 kernel object other than the probe above touches the window | trace a user-library open on a model and log the window accesses |
-| MSP and BSP reset and microcode load sequence | read `vice_load_msp_code`, `vice_mload_msp_code`, `vice_load_bsp_code` and the converter plugins | write a known program and read back the program counter registers `0x50` and `0x140` |
-| Whether the 6.5.30 probe's interrupt enable is cleared later (the 6.5.7 source does change it) | search the converter plugins and the 6.5.30 kernel for the copy-offload path | read `0xe010` after the probe |
+| The driver's other ioctls, its interrupt handler beyond the acknowledge, and any silicon-bug work-around | read the rest of the 6.5 base `vice.o` | compare against the specification's bug list |
+| Whether the 6.5.30 driver behaves as the 6.5 base one | read a 6.5.30 `vice.o` | compare the job start and stop writes |
+| Whether translation slots 64 to 127 exist | none held | write and read them on an O2 |
 | Register fields beyond those in the specification | none; the specification is the only source | none needed until a supported guest uses them |
