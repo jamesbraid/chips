@@ -1,7 +1,7 @@
 // @generated from devices/tvo/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3ea05056739b23a7e6d1e29b49f801caa961c198b54c54eef17ad7ca794c7659
+// input sha256 36fff183defecab3c453e3eacb98f9ec8702a8b0392c676978066cc165ad693f
 // TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words and the serial controller the shipped firmware uses for it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -52,7 +52,7 @@ pub mod i2c_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xa000;
 }
-/// Serial-bus controller control and status word. Written with 0x80 (reset), 0xc1 (enable), 0xc5 (start) and 0xc3 (stop); read as the status, bit 7 busy  (established)
+/// Serial-bus controller control and status word. Written with 0x80, 0xa0 and 0xc0 (reset), 0xc1 (enable), 0xc5 (start) and 0xc3 (stop); read as the stat (established)
 pub mod i2c_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xa001;

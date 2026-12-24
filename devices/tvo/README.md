@@ -21,9 +21,7 @@ VPro-side counterpart of a different kind (see [the placement note](../../softwa
 
 | Grade | Meaning |
 |---|---|
-| **established** | stated by a published SGI document (title, number, printed page) or by a file listing of the shipped media. What a binary does is graded established instead |
-| **established** | what a shipped binary requires or does, read in full; it shows what software assumes, not what the board does |
-| **established** | printed by a published capture, for that system only |
+| **established** | stated by a published SGI document (title, number, printed page), by a file listing of the shipped media, by a published capture (for that system only), or by a shipped binary (what software requires or does, read in full; it shows what software assumes, not what the board does) |
 | **inferred** | reasoned; the reasoning is given |
 | **unknown** | not settled; the route is in [questions.md](questions.md) |
 
@@ -69,7 +67,7 @@ The Library was searched for the TVO's board documentation; the guides above are
 
 | Interface | What | Grade |
 |---|---|---|
-| Display bus | no window of its own: the three video-output chips are the common video-output register file at display-bus word `0x200 + 0x100 x id`; an option mode word, a pixel mux word and a serial controller are the only TVO-specific words ([registers.md](registers.md)) | established |
+| Display bus | no window of its own: the three video-output chips are the common video-output register file at display-bus word `0x200 + 0x100 x id`, which is words 0x6000, 0x6100 and 0x6200 for ids 0x5e, 0x5f and 0x60; an option mode word, a pixel mux word and a serial controller are the only TVO-specific words ([registers.md](registers.md)) | established |
 | Serial bus | the controller's data and control words carry command packets to slave 0xee and reply reads from 0xef: the breakout box command set, shared with the DM5 chip's driver | established; inferred (the destination is the breakout box) |
 | DMA | none: the board reads the display generator's frame buffer through the video-output chips; the host moves no data to it | inferred (no host DMA setup exists in any shipped software for it) |
 | Interrupts | none of its own: the video-output chips raise the pipe's video-output interrupt (host interrupt cause bit 9) and the frame interrupt (bit 3) like the base board's | inferred |
@@ -105,14 +103,26 @@ The byte rules for the packets these requests send are in the guest-software pag
 | interrupts | [interfaces](#2-interfaces): none of its own; the video-output chips raise the pipe's interrupts |
 | DMA and descriptor formats | Not applicable: inferred, not measured. No shipped software sets up a host DMA for the board and it reads the display generator's frame buffer through the video-output chips, so the host moves no data to it (graded inferred in [interfaces](#2-interfaces)); a hardware description of the board would confirm it |
 | byte order | [the firmware's accesses](#3-the-firmwares-accesses-by-address): display-bus words are 32-bit, one word per address; the serial packets are byte-wide |
-| error behaviour | Unknown: the firmware has a request that reads a reply from the breakout box (slave `0xef`), but no shipped caller of it for the TVO was found (open question 7) and no software reads an error or lock bit, so error reporting is not known; would be settled by the breakout box's operating firmware or the X module's caller of that request |
+| error behaviour | Unknown: the byte send reads the no-acknowledge bit and returns 0 on it, the reset returns -1 on a failed readback, and option start-up discards that result (`0x0c00926c`). The configuration routine and its format-information sender test no send's return value (`0x0c00caa4`, `0x0c00cea4`), and no shipped caller of the reply request for the TVO was found (open question 7), so how the box reports an error is not known; would be settled by the box firmware or a caller of the reply request |
 | timing and ordering | [the firmware's accesses](#3-the-firmwares-accesses-by-address) and [the chain](guest-software.md#1-the-chain) |
 | revision differences | [what the TVO is](#1-what-the-tvo-is) (part 030-1511 rev C in one capture) and [identity records](placement.md#4-identity-records) |
 | software expectations | [guest software](guest-software.md#3-how-discreet-selects-it) |
-| pixel formats and arithmetic | Not applicable: the board outputs TMDS video from the base board's frame buffer and has no format arithmetic of its own; the format files it loads are in [guest software](guest-software.md#1-the-chain) |
+| pixel formats and arithmetic | Unknown: what data format codes 3 to 9 select, and what the pixel mux values 0x20, 0x0c and 0x1f select on the board ([pixel mux](registers.md#register-pixel_mux)); would be settled by the X module's data-format caller and format table (open question 5) |
 | algorithms | Unknown: what the breakout box does with each command byte and how the board configures its clock are not read; would be settled by the box firmware or a netlist of part 030-1511, see [open questions](questions.md) |
 | errata and driver workarounds | [open questions](questions.md) (none recorded: the shipped software shows no workaround) |
-| board wiring | [placement](placement.md#1-on-the-pipe) and [cabling](placement.md#3-cabling) |
+| board wiring | [position](placement.md#1-on-the-pipe) and [cabling](placement.md#3-cabling) are known. Unknown: pin assignments. That the serial channel uses the TMDS cables' DDC wires is inferred, not shown; both would be settled by the cable pinout or the board schematic (open questions 8 and 9) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 11 gaps fixed, 1 hardware-only, 5 model approximations listed below. Partial: the firmware's sleep tick length; the reply framing of requests 91 and 92 (checked only against the QEMU manual page).
+
+No TVO model exists at sgi-origami d21ddde88792 (the manual page says the option is not modelled), so these are the values a model would have to pick.
+
+- Every TVO display-bus word resets to 0 in the model; no reset value is known.
+- The box acknowledges every serial byte; the page does not know how the box answers.
+- Monitor-data reads at 7-bit address 0x4d get no answer, so the header check fails.
+- Writes to the clock words (voc << 8) + 624, 625 and 627 are stored and ignored.
+- Reply reads (requests 91 and 92) return no reply.
 

@@ -10,7 +10,7 @@ All of this is read from published documents and captures, or from what the ship
 | Pipe types | the DG5-2 of an InfiniteReality3 and an InfiniteReality4 pipe. The IR4 addendum lists the DG5 of at least two channels | established (007-4264-002 p. 43; IR4 addendum, [gbrick.md](../../platforms/bricks/gbrick.md)) |
 | Not DG5-8 | the diagnostic refuses "DG5-8 + TVO"; the X module requires a two-channel display board | established |
 | Not first-generation Onyx | the combination checker refuses a TVO on class 0 targets | established |
-| IR2 on an Onyx2 | the guides held list DG5-2 options for the Onyx 3000 graphics guide only; no source says a TVO fits an Onyx2 IR2 pipe. The identity word of an Onyx2 IR2 DG5-2 with the GVO option reads option 6 (the GVO) | unknown (TVO on Onyx2) |
+| IR2 on an Onyx2 | the guides held list DG5-2 options for the Onyx 3000 graphics guide only; no source says a TVO fits an Onyx2 IR2 pipe. The GVO option reads identity option type 6 (established: the firmware takes bits 21-19 at `0x0c01dd38`, and its option table at file offset 0x41618 gives type 6 to the GVO ids 0xc6, 0xc7 and 0xe6); no Onyx2 identity word is held, so the Onyx2 reading of this value is unverified | unknown (TVO on Onyx2) |
 
 ## 2. By host
 

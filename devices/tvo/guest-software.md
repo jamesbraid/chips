@@ -66,6 +66,12 @@ checker accepts an `hdgvo` combination); the serial controller so the firmware's
 Addresses in this section are of the display-generator firmware `arm1.u`, IRIX 6.5.30m (registry entry
 `kona-arm1-6.5.30`), unless a file is named. "The record" is the firmware's channel record.
 
+Every command packet is a length byte, a flag byte, a command byte and the payload, all after the slave address
+0xee. The length byte counts the bytes after itself, so it is the payload count plus 2; the data-format packet
+for a code outside 3 to 9 is an exception ([request 88](#request-88-data-format)). The flag byte is 01 in the nine
+configuration packets and the data-format packet and 00 in the phase, blank and request 91 packets; its meaning is
+unknown.
+
 ### Request 17: option start-up
 
 The request has one payload word, which is ignored. The handler rebuilds the channel records and, for option type 3, calls
@@ -256,7 +262,8 @@ which is zero, so the name is always empty and the bytes read over the two-wire 
 ### Request 80: bus sequence
 
 Controller 0xa000, channel 0x5e. "Control" is word 0xa001 (written; read as status) and "data" is word 0xa000. A delay
-of 22000 ticks follows each write. **Established** (`read_edid` 0x0c00da20) unless marked.
+of 22000 ticks follows each write; the tick length is unknown (the firmware's sleep routine is not read).
+**Established** (`read_edid` 0x0c00da20) unless marked.
 
 1. The [controller reset](#request-17-option-start-up) (`i2c_init`, called at 0x0c00d6bc). If it fails, nothing below
    runs.
