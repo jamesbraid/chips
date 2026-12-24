@@ -21,6 +21,7 @@ section 7.
 | Where must the next capture request's first vertical land relative to the previous end-of-DMA? | On the very next field after the previous request's last vertical is allowed, but never together with the previous end-of-DMA: end-of-DMA must arrive as its own interrupt (status read) first, otherwise the driver sees a vertical while a request is in flight and aborts it. Sequence for a frame request: `0x21` at field n, `0x01` at n+1, end-of-DMA before n+2, next `0x21` at n+2. Section 22.1 |
 | Does the driver queue two capture requests ahead? | Yes, at most two in flight: the one running and the next one, whose address and descriptor registers are written when the board reports the descriptor boundary (status bit 1). The end-of-DMA handler never programs the next request. Section 22.2 |
 | What does Smoke count as a dropped frame? | Time, not a counter step: more than 1.1 frame periods (1,100,000 / frame rate microseconds) with no VL event, a sequence-lost, sync-lost or transfer-failed event, or (with a tape deck) a position that stays off. A missed field-counter step or a late transfer-complete alone does not count unless it makes the gap exceed that. Section 22.3 |
+| What does a capture with a deck wait for that Live video does not? | The deck's STANDBY status (status Data-1 bit 7) staying set during play; nothing from the board. [Timecode-timed capture](#23-timecode-timed-capture-with-a-deck-what-smoke-waits-for) |
 
 ## Sources
 
@@ -1283,6 +1284,39 @@ The counter is the global `VideoDroppedFrame` (0x11dc1658). Its increments are i
 **The printed text:** the Smoke log line is `%d : Dropped frame %d,  resuming at TC %s` (string at 0x1181adc0), written by `Log` from `VtrInputClipDivo` (0x10b80260) when the capture wait returns early and the loop resumes; `VtrInputClipDivo` also zeroes the counter at the start of each take (0x10b7f4b8) and reads it at the end (0x10b7fffc). `dropped_frame = %d,count = %d` (0x11847ab8) is a debug line in other code. A catalogue message with the text "Frame dropped" was not found in the binary; it may be held in a message file. U for that wording.
 
 **What this means for the model:** a field-counter step or an MSC gap does not by itself count. What counts is **time between VL events**: any gap longer than 1.1 frame periods on the VL descriptor is one dropped frame. Events that wake the `select` are the ones `mgv` posts: `VLTransferComplete` (one per finished request), and the others above; the vertical-retrace events are masked out by Smoke (20.5). A cadence of one request per three fields (50 ms) would make every wait time out at 36.7 ms, so the counter rises on each request; at two fields per request (33.4 ms) none does. The tolerance that remains is 3.3 ms (NTSC) or 4 ms (PAL) of jitter per frame, so a slowed guest must keep the real time between completions below those limits, or slow the frame rate Smoke is told (`GetVideoFrameRate`) so that the timeout scales with it.
+
+## 23. Timecode-timed capture with a deck: what Smoke waits for
+
+From Smoke 5.0's `smoke_IRIX_6.5_ip30` (sha256 `ea2326969aae373f409be6bcc4a3625399f720524c18a0154815b806f6268160`, cut from `Smoke50.sw` in the Smoke 5.0 media) and its `message/default.vtr` (sha256 `382de1af878788418e0428452386e8a887ec09565de5ed7289f806f509a69902`), read by disassembly. The model-run deck log shows only what the software did against a modelled deck.
+
+**Answer:** after `PLAY`, a capture with a controllable deck waits for the deck's **STANDBY status (Sony 9-pin status Data-1 bit 7) to stay set while it plays**. The board is not involved: no VITC, LTC, VL control, video-in sync or UST/MSC field takes part in this wait.
+
+### 23.1 The waits between PLAY and the capture
+
+`VtrInputClipDivo` (0x10b7e4b0) calls `VtrPlay` (0x10b7f7fc) and then four status waits before it starts the video capture. `VtrAwaitStatus(mask, value, grab, seconds)` is at 0x10b69ea0. `VtrAwaitStatusCmb2(target, value, hold, forbid, grab, seconds)` is at 0x10b6a750: each poll fails if any `forbid` bit is set, then fails unless every `hold` bit is set, then tests `target`.
+
+| Call at | Wait | On failure | Rating |
+|---|---|---|---|
+| 0x10b7f824 | end-of-tape clear, 10 s | the take ends | E |
+| 0x10b7f894 | **STANDBY set**, 10 s | **result ignored**; the 10 s are spent | E |
+| 0x10b7f8c0 | PLAY set, while STANDBY stays set and end-of-tape stays clear, 60 s | STANDBY clear fails on the first poll with `VTR_STATUSCHECK1_FAILED` ("VTR : Status play. Standby lost."); the take is retried | E |
+| 0x10b7f958 | servo lock set, while PLAY stays set, 5 s | `VTR_INPUT_LOCK_FAILED`, preroll is increased and the take retried | E |
+
+Both wait functions return success at once when the current VTR record's word at +4 is 1 (0x10b69f98, 0x10b6a880). That this marks a source with no deck control, such as Live video, is I; it matches the deck-less capture completing.
+
+Status bit names come from `VtrPrintStatus` (0x10b6f1e0). The Sony reply parser (inside `SonyInit`'s polling code, 0x10b8e0f0 to 0x10b8e200) builds the word from the reply to `STATUS SENSE`: Data-1 bits 0 to 5 become PLAY 0x4, REC 0x8, FF 0x10, REWIND 0x20, EJECT 0x40 and STOP 0x80, and **Data-1 bit 7 becomes STANDBY_ON 0x100** (`andi 0x80` then `sll 1`). E.
+
+When the last allowed retry fails the take ends (0x10b7fa54); the model run showed "VTR : Edit aborted" then, and that link is I. The on-screen "VTR INPUT : Frame %d dropped. Retry %d." is `VTR_INPUT_RETRY`, printed at the start of every retried attempt (0x10b7f6c0 to 0x10b7f6d8) whatever caused it, so it is not evidence of a dropped video frame. E.
+
+In the model run the deck stand-in reported `PLAY` with servo lock and Data-1 bit 7 clear. Smoke sent `SHUTTLE FWD 00` and started the next attempt 11 to 13 s after each `PLAY`, about 6 to 7 s past a 01:14:00:00 In point reached after a 5 s preroll. That the ignored 10 s STANDBY wait followed by the immediate STANDBY check is the cause is I: the timing and the status bytes fit, and no run with the bit set has been made.
+
+### 23.2 What the model must supply
+
+The deck, not Galileo: `STATUS SENSE` Data-1 bit 7 set in `PLAY`, with PLAY (Data-1 bit 0) and servo lock as now. E that Smoke requires it. That a real deck keeps STANDBY set in play is I, from this requirement; no deck manual or capture was read for it.
+
+### 23.3 The In point itself
+
+Once those waits pass, `DivoVideoCaptureSubSystemWait` (0x10f2eaf0) starts keeping buffers when a callback (0x10b825a0) returns 0 for: deck location from the latest `CURRENT TIME SENSE` reply, minus the trigger In timecode, minus `VtrGetPlayDelay`. A negative value waits. A positive value before the start logs "Failed to sync with frame reference" and counts a dropped frame (0x10f2f3d0 to 0x10f2f400). E. So the location replies, sampled once per captured buffer, must reach the exact In frame without stepping over it (I). Whether the model's deck replies and Galileo's field rate stay close enough for that is U: no run has got this far.
 
 ## Not done
 
