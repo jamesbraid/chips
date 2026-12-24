@@ -93,7 +93,6 @@ The board's one-wire part holds the fixed-offset board record. IRIX lists it at
 - How many data bits a header micropacket carries (the paper's figure labels 42, its prose says all bits beyond the 23
   routing bits; see above). The 23-bit routing and control field itself is established.
 - Which event samples message age and DAMQ occupancy for the histogram selectors 0 and 2.
-- The revision value a production part reports in its status word.
 - Which external Router ports a specific four-node module uses. Internal ports and the
   Hub and BaseIO widgets are fixed. External cables and optional I/O need a published
   installation procedure, public schematics, or a firmware inventory from a known
@@ -114,7 +113,7 @@ This page holds board facts and the public message-layer facts. Register behavio
 | byte order | [Router revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) |
 | error behaviour | [Router errors and counters](../router/behaviour.md#errors-and-counters) and the tail-timeout and deadlock timers in [Ports, routing and messages](#ports-routing-and-messages) |
 | timing and ordering | [Ports, routing and messages](#ports-routing-and-messages) (ages, virtual channels, credits) and [Histogram selectors](#histogram-selectors) |
-| revision differences | [Boards](#boards) (the 002 and 003 board records) and [What is unknown](#what-is-unknown) for the production revision value |
+| revision differences | [Boards](#boards) (the 002 and 003 board records) and [the production chip revision](register-map.md#register-map) |
 | software expectations | [Programming sequence as the PROM performs it](register-map.md#programming-sequence-as-the-prom-performs-it) and [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
 | algorithms | [Histogram selectors](#histogram-selectors) and [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) |
@@ -125,10 +124,10 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 3 hardware-only, 21 model approximations listed below. Partial: whether real R1 and R2 boards read straps 0xf and 0xe.
+Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 3 hardware-only, 20 model approximations listed below.
 
 - Routing is static: the model forwards only by guest-written tables; adaptive routing is not modelled (page: unknown).
-- Revision field reads 1 in the status register; the production part's value is unknown (page: unknown).
+- Revision field reads 1 in the status register; production Routers report 2 (page: established).
 - Force-local and meta-identifier-valid both clear: the model refuses every lookup (page: meta-valid effect unknown).
 - Unwritten routing-table entries read as zero and refuse lookups; the chip's reset contents are unknown (page: undefined).
 - Reply-source field is always zero; the chip's value is unknown (page: unknown).
@@ -147,4 +146,3 @@ Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 3 hardware-only, 21 model
 - One-wire accepts only equal divider phases at 44, 47 or 49 and four standard slots; the family byte is 0x0b (page: unequal phases unverified, family byte not stated).
 - BIST ready reads 1 as soon as reset ends; the delay is unknown (page: unknown).
 - Ages, virtual channels, credits and DAMQ are not modelled; a message is forwarded at once (page: the timing facts are established but unmodelled).
-- Chip-input straps read 15 for R1 and 14 for R2; the strap values on real boards are unknown (page: inferred).

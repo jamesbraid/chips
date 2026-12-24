@@ -171,7 +171,7 @@ table, in our words:
 | 21:16 | see note | 0 | Software LEDs: one bit per port, port *p* at bit 15+*p*. These drive the board's yellow LEDs, which the PROM manual says system software controls. The register table marks the field read-only; the PROM and the kernel both write it through a whole-register write, so the write must be accepted and read back. |
 | 15:12 | read-write | 1 | Chip outputs, four general-purpose output pins. |
 | 11:8 | read-only | 1 (table) | Chip inputs, four general-purpose input pins wired to board straps; the strap decode is below. |
-| 7:4 | read-only | 1 | Chip revision. |
+| 7:4 | read-only | 1 (table) | Chip revision. Production Routers read 2; see below. |
 | 3:0 | read-only | 1 | Chip identity. 1 is a Router; 0 is a Hub (public Linux `hub.h`). |
 
 The kernel decodes each port's link-working and reset-failed pair as a two-bit
@@ -184,7 +184,16 @@ is not used).
 the field's value 15 is slot R1 and 14 is slot R2 (values 0 to 13 map to no
 slot); for a MetaRouter values 0 through 7 are slots 8 down to 1 (`slots.c`,
 the PROM's discovery code). So the Origin 2000 module's R1 Router reports `0xf` and R2 reports
-`0xe` in bits 11:8 (inferred from the decode above; no held capture shows the strap values); the field is set per board.
+`0xe` in bits 11:8 (inferred: public `hinv -v` captures of real Origin 2000 and Onyx2 systems, such as Nekonomicon
+thread 16285, list Routers at `/hw/module/M/slot/r1/router` and `r2`, names the IP27 PROM's slot table gives an
+ordinary Router only for 15 and 14. The PROM records any other value as router slot 0, so it would show as `r0`; the
+IRIX 6.5.7 kernel's substitute slot and jumpering warning need a record without the router class, which that PROM path
+does not write); the field is set per board.
+
+**Chip revision on production parts.** Bits 7:4 read 2 on the captured machines (established: IRIX 6.5.7 kernel
+router inventory code and `hinv` print this field as the Router's `Revision`, and the Router lines in Nekonomicon
+threads 16285, 16731252 and 17194 and the mimgfx Origin 2000 inventory read `Revision 2`). The register table gives 1,
+and the PROM's workaround for revisions below 2 is compiled out of the 6.5.7 build.
 
 **`RR_PROTECTION_CONFIG` fields.**
 
@@ -901,7 +910,6 @@ the fitted-board identity record records.
 - The direction of the per-port reset mask (two symmetric readings; the fence section records the working one).
 - What the meta-identifier-valid bit does when clear.
 - The event that samples a message into an age-histogram bucket and the event or clock that samples DAMQ occupancy. The bucket ranges themselves are established.
-- The value real silicon reports in the chip-revision field (the table's reset value is 1; a photographed package is marked revision 1.1; the PROM's first-silicon workaround, compiled out in the held build, keys on a revision below 2).
 - Whether the exchange operation is conditional on the register holding zero (the PROM's description) or unconditional; every use works either way.
 - Hardware histogram clearing when the table's written-one-bit classification and software zero writes disagree.
 - The effect of absolute histogram mode; the hardware effects of selector or DAMQ virtual-channel transitions; the exact rescaling order, rounding and simultaneous-event behavior.
