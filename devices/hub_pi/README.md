@@ -1,6 +1,6 @@
 # Hub processor interface
 
-The processor interface (PI) is the Hub block that faces the node's two processors: one PI serves both (established, Theory of Operations 007-3439-002, Figure 2-1). Its offsets sit
+The processor interface (PI) is the Hub block that faces the node's two processors: one PI serves both (established, Theory of Operations 007-3439-002: up to two processors link to the Hub, printed p. 77, and Figure 3-2, printed p. 78, draws one processor interface). Its offsets sit
 below `0x200000` in the Hub register space, and the second processor's set repeats the first at the
 pairing offsets the header gives. The census in [devices/hub/README.md](../hub/README.md) reaches
 the interrupt, real-time counter, error and timer registers. The register list with grades is in
@@ -26,7 +26,7 @@ store sites otherwise (see Open below).
 
 - **Protection.** The CPU protection register at offset 0, the protection override at 8 and the
   interrupt-pending protection register at 16. The header names the override and gives no unlock value.
-- **Region present** at `0x18` is in the census ([devices/hub/registers.md](../hub/registers.md)), not in the extra list. The header's comment says only "indicates whether region exists". One bit per region, a region being a node or, in coarse mode, eight nodes. IRIX stores the mask of regions holding a probed node ORed with 1 on every node and reads it only to explain a cached bus error. A clear bit makes a cached access to that region fail with an error reply (inferred); its reset value is unknown. The evidence is in [decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
+- **Region present** at `0x18` is in the census ([devices/hub/registers.md](../hub/registers.md)), not in the extra list. The header's comment says only "indicates whether region exists". One bit per region, a region being a node or, in coarse mode, eight nodes. IRIX stores the mask of regions holding a probed node ORed with 1 on every node and reads it only to explain a cached bus error. A clear bit makes a cached access to that region fail with an error reply (inferred). The IRIX register table gives a reset of all ones (established as the table's value; no hardware read). The evidence is in [decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
 - **Reply level** at `0x60`, **non-maskable interrupt to processor B** at `0x78`, and **soft reset**
   at `0x80`. The header's comment says the soft reset goes to both processors.
 - **Cross-call pending** set, clear and mask registers at `0xc8` to `0xe8`. Processor B sits eight
@@ -125,7 +125,7 @@ Ratings: software expectations from the public IRIX, Linux and OpenBSD sources a
   from zero. A zero reset of the masks agrees with both (inferred). Linux then sets the I/O interface's crosstalk timeouts,
   enables the counter interrupt for both processors, disables profiling, zeroes the counter and clears both counter-pending
   bits; every one of those must accept a write with no unlock.
-- **A compare written at or behind the counter waits for the wrap.** The IRIX 6.5.30 miniroot quiesces a secondary
+- **A compare written behind the counter waits for the wrap.** The IRIX 6.5.30 miniroot quiesces a secondary
   processor's ticks by writing the compare to zero while the counter is high, and depends on the silence that follows;
   a model that fires a passed compare at once storms both processors. Real machines boot this IRIX, so a passed compare
   probably waits for the wrap on hardware (inferred from that dependence; the model-run reproductions are not hardware
@@ -134,8 +134,8 @@ Ratings: software expectations from the public IRIX, Linux and OpenBSD sources a
   Linux's IP27 code (bit 0 of each, printed). Present is hardware-sensed state that no firmware writes, so it must report
   the node's real population. The 6.156 IP27 PROM never stores a nonzero value to an enable register and IRIX 6.5.30
   only reads them; the PROM can disable a processor by clearing its enable (published power-on diagnostics manual
-  108-0161-002, section 2.1.1). Inferred: hardware presents the enable set at reset for a populated processor.
-  Unknown: whether a strap or the module controller sets it, and the reset value; settled by a Hub specification or a read
+  108-0161-002, section 2.1.1). Inferred: hardware presents the enable set, by the time firmware runs, for a populated processor, although the IRIX register table gives both enables a reset of 0 ([Hub register reference](../hub/registers.md)).
+  Unknown: whether a strap or the module controller sets it, and the value hardware holds at reset; settled by a Hub specification or a read
   before any firmware write.
 - **Error handling in Linux.** Its bus-error setup clears the error-pending bits for the faulting processor, zeroes that
   processor's error mask, spool address and spool size (disabling spooling) before printing.
@@ -170,7 +170,7 @@ table error or a different field extent; unknown, settled by a Hub specification
 store at `0x1fc5ac90`). PROM 6.156's setup routine (`0x1fc5ac50`) stores only bit 16 (`0x10000`) first, so the state after the first store is `0x10000`, and it stores the divisor and the enable bits last (`0x10047` for a 90 MHz Hub clock, a field value of 35).
 Every protection-override register in the table (processor, I/O, network, memory) shows `0x5347_4972_756c_6573` ("SGIrules")
 in its reset column; that is the string to write, not a reset state, and the field is write-only. The graphics credit and
-page registers' resets of 0 in the register file come from that table alone, a vendor table with no measurement: established, not established.
+page registers' resets of 0 in the register file come from that table alone: established as the vendor table's values, with no measurement.
 
 **Real-time counter.** The PROM's init routine (`0x1fc5ac50`, called from `0x1fc011f8`) stores `0x10000` to the counter-clock
 control, zeroes the counter, reads two words at physical `0x1000_0078` (dividend) and `0x1000_0080` (divisor) and stores
@@ -179,7 +179,7 @@ counter under the first. In the Bedrock-generation PROM time conversion is `coun
 controller clock, i.e. rate = clock / (2 * (max + 1)); for a 90 MHz Hub and max count 35 that gives exactly 1.25 MHz, observed
 as agreement and not solved for (inferred). The IP27 PROM converts with `count * 8 / 10` (`0x1fc5ad4c`). OpenBSD registers the
 counter at exactly 1,250,000 Hz; Linux's 800 ns cycle is not independent corroboration (its own comment calls it a hack). A
-compare at or behind the counter waits for the wrap (inferred; whether the compare is equality or greater-or-equal is unknown, see [real-time-counter.md](../hub/real-time-counter.md#what-happens-when-the-compare-is-at-or-behind-the-counter)); a guest-dependence observation
+compare behind the counter waits for the wrap (inferred; whether an equal one fires, and whether the compare is equality or greater-or-equal, is unknown, see [real-time-counter.md](../hub/real-time-counter.md#what-happens-when-the-compare-is-at-or-behind-the-counter)); a guest-dependence observation
 supports it: an IRIX 6.5.30 two-node miniroot writes compare 0 unguarded with the counter already high and depends on silence
 (model-run evidence only). Unknown: whether the divisor implies another rate on other Hub clocks; would be settled by a paired
 90 MHz and 97.5 MHz Origin (mode words `0x1211a785` and `0x1213a785`) reading max-count (expect 35 and 38) with a counter
@@ -277,7 +277,7 @@ zero in the shipped kernel, so it runs doubleword mode; with the flag clear it s
 or later. The SN1 header calls that offset the graphics credit mode (bit 0 = transaction mode) while the IRIX table calls it a
 reset-survivor flag and Linux's SN0 header a hard-reset bit; this reading, that from revision 4 the offset carries the credit mode,
 is inferred, while a hard-reset bit whose role was not read, and the power-and-reset page's "power-on state", are the other
-reading (conflict, unsettled; reset unknown). KONA waits (`kona_flow.o` +`0x754`) up to 1000 polls 1 us apart while count < bias;
+reading (conflict, unsettled; the IRIX table gives a reset of 1, no hardware read). KONA waits (`kona_flow.o` +`0x754`) up to 1000 polls 1 us apart while count < bias;
 when it runs out it reads the pipe FIFO level at widget +`0x800208`, compares with 768 and yields if above; if count reaches the bias
 it re-reads and kills the pipe (death reason `0x19`) when the count in bytes exceeds the total; its textport writes 168 to the counter
 and 36 to the bias on attach (168 exceeds total 101). MGRAS waits compare against bias after each attach in ten functions and call
@@ -363,4 +363,13 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 3 hardware-only, 0 model approximations listed below. Partial: whether the Hub processor-interface model at sgi-origami d21ddde88792 matches the reset column and the graphics credit registers, which were not compared; whether Figure 2-1 of 007-3439-002 shows one processor interface for both processors (the cached page 6 is Figure 1-5).
+Last read at d24b4d56c5cb on 2026-12-24: 6 gaps fixed, 7 hardware-only, 8 model approximations listed below.
+
+- `PI_RT_LOCAL_CTRL` resets to `0x10000`, so its max-count field resets to 0; the page calls that field's reset unknown.
+- Registers at `0x00` to `0x10`, `0x30`, `0x38`, `0x60`, `0xc8` to `0xe8`, `0x168`, `0x200` to `0x230`, `0x470`, `0x478` and `0x490` to `0x4b8` are unimplemented and read zero, including where the table's reset is not zero (`0x00`, `0x30`).
+- Error pending reads zero and ignores writes; the time-out registers at `0x480` and `0x488` read zero.
+- Error records keep only status 0; status 1 reads zero; an alias store clears only when full-width and zero.
+- `0x02_0068` takes a zero store and its read is unimplemented (table reset 1); the error stack addresses survive reset (table reset 0).
+- Writes to the processor-number register change nothing; soft reset reaches only enabled processors.
+- Comparators match at equality, once; the profiling comparator is 52 bits where the table gives a 32-bit field.
+- Graphics credits wrap at both ends, the write stall has no length, the interrupt counter does not run and the interrupt is raised at once below the bias.
