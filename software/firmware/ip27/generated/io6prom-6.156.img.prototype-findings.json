@@ -1,0 +1,5 @@
+[
+{"address":"0xc000000011c00388","derived":"long EnterInteractiveMode(void)","name":"EnterInteractiveMode","segment":"io6prom","source":"void EnterInteractiveMode(void)"},
+{"address":"0xc000000011c011dc","derived":"long getack_andexit(void)","name":"getack_andexit","segment":"io6prom","source":"void getack_andexit(void)"},
+{"address":"0xc000000011c72f18","derived":"long panic(char * a0, ...)","name":"panic","segment":"io6prom","source":"void panic(char * a0, ...)"}
+]

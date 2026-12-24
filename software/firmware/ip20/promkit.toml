@@ -1,0 +1,2 @@
+# Publish images that have no facts file with what the instructions alone give: data rows and prototypes.
+prototypes = "derived"
