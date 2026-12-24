@@ -69,10 +69,10 @@ reset_from = "MACE 2.0 I/O ASIC specification, Table 56"
 name_source = "ours"
 name_cite = "Descriptive spelling of the specification titles S1 TX Read Pointer to S2 RX Read Pointer (table 52)"
 doc = """
-Read pointer of each channel, in 32-byte blocks. On the transmit channel the DMA engine owns it, and on the receive channel software owns it (established for the ownership text, printed page 128). The printed register tables mark both pointers read/write (printed pages 122 and 127), so whether a software write to the engine-owned pointer is ignored is unknown."""
+Read pointer of each channel, in 32-byte blocks. On the transmit channel the DMA engine owns it, and on the receive channel software owns it (established for the ownership text, printed page 128). The printed register tables mark both pointers read/write (printed pages 122 and 127), so the effect of a software write to the engine-owned pointer is unknown."""
 
 [registers.channel_read_ptr.fields]
-block_index = { bits = [11, 5], grade = "established", doc = "Position in 32-byte blocks within the 4 KiB ring. Bits 4:0 and 15:12 read zero (printed page 127, table 56). Page 122 gives this pointer bits 11:0, which conflicts with page 127; the page 127 field is used here." }
+block_index = { bits = [11, 5], grade = "established", doc = "Position in 32-byte blocks within the 4 KiB ring. Bits 4:0 and 15:12 read zero (printed page 127, table 56). Page 122 gives the engine-owned pointers bits 11:0; software sees only the page 127 field (inferred)." }
 
 [registers.channel_write_ptr]
 offset = 0x10
@@ -89,7 +89,7 @@ doc = """
 Write pointer of each channel, in 32-byte blocks. On the transmit channel software owns it, and on the receive channel the DMA engine owns it (established for the ownership text, printed page 128). The same table conflict as channel_read_ptr applies, so a software write to the engine-owned pointer is unknown."""
 
 [registers.channel_write_ptr.fields]
-block_index = { bits = [11, 5], grade = "established", doc = "Position in 32-byte blocks within the 4 KiB ring. Bits 4:0 and 15:12 read zero (printed page 127, table 57). Page 122 gives bits 11:0, as for channel_read_ptr." }
+block_index = { bits = [11, 5], grade = "established", doc = "Position in 32-byte blocks within the 4 KiB ring. Bits 4:0 and 15:12 read zero (printed page 127, table 57). Page 122 gives the engine-owned pointer bits 11:0, as for channel_read_ptr." }
 
 [registers.channel_depth]
 offset = 0x18
@@ -103,7 +103,7 @@ reset_from = "MACE 2.0 I/O ASIC specification, Table 59"
 name_source = "ours"
 name_cite = "Descriptive spelling of the specification titles S1 TX Ring Depth to S2 RX Ring Depth (table 52)"
 doc = """
-Blocks of ring data in use, computed as the write pointer minus the read pointer. Zero is empty and 127 is full (established, printed page 127, table 59). Page 128 says equal pointers mean the ring is full on an input channel and empty on an output channel, which conflicts with the depth-zero reading. See devices/mace_serial_dma/mace-serial-dma.md."""
+Blocks of ring data in use, computed as the write pointer minus the read pointer. Zero is empty and 127 is full (established, printed page 127, table 59). Page 128 says equal pointers mean the ring is full on an input channel, which conflicts with this; equal as empty is taken (inferred). See devices/mace_serial_dma/mace-serial-dma.md."""
 
 [registers.channel_depth.fields]
 blocks = { bits = [11, 5], grade = "established", doc = "Number of 32-byte blocks in the ring. Bits 4:0 and 15:12 read zero." }

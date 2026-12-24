@@ -15,8 +15,8 @@ Sources:
 
 - **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16,
   1996. Stored as `references/documents/specs/mace-specification.pdf`. Page
-  numbers are the printed ones. This page reads printed pages 122 to 130 and
-  the interrupt table on page 125 and the interrupt map on page 179. Page 133
+  numbers are the printed ones. This page reads printed pages 9 to 10, 122 to
+  130 and the interrupt table on page 125 and the interrupt map on page 179. Page 133
   is not used.
 - **[crime]** SGI, *CRIME 1.5 Specification*, revision 0.3, June 2, 1997,
   stored as `references/documents/specs/crime-1.5-specification.pdf`. Section 3.1.5
@@ -24,8 +24,12 @@ Sources:
   uses.
 - Public Linux O2 interrupt code (`arch/mips/sgi-ip32/ip32-irq.c`) is cited
   below only for what software does with the pair-request status bits, as
-  summarised on the [mace_isa](../mace_isa/README.md#interrupts) page. This
-  page does not reread it.
+  summarised on the [mace_isa](../mace_isa/README.md#interrupts) page.
+- **[irix]** IRIX 6.5.7 O2 serial driver (`sio_ti16550`), source read for facts.
+- **[diag]** The IRIX serial DMA loopback diagnostic, source read for facts
+  (6.5.7); it ships in the 6.5.30 standalone `sbin/stand/ide.IP32` (channel
+  setup at `0xa00bba98`, transmit-pair handler at `0xa00ba0b0`). It states what
+  SGI's software expects, not a measurement.
 
 ## Register placement
 
@@ -83,8 +87,13 @@ depends on where the allocation lands, so the shipped software's ring base can
 sit in the reserved low gigabyte. Audio ring IDs 0 to 2 share the block (see
 [mace_audio](../mace_audio/mace-audio.md#dma-rings)).
 
-How a ring base in the reserved low gigabyte would be decoded is unknown. The
-ring address formula gives no translation for it. The formula forms `Address[31:0]` from the base bits, ring ID and pointer with no implicit address prefix and no separate RAM-offset flag ([mace] 128), and CRIME marks the lower gigabyte reserved for internal and Super I/O DMA (PDF page 50), so adding a native prefix to a low base is not a hardware fact; whether an earlier chip, the board wiring or another path translates it is **unknown**. A transaction in the reserved low window would settle it if captured on a part.
+A ring base below `0x40000000` reaches RAM at the same offset (inferred).
+The IRIX driver reaches its rings through the unmapped kernel segment, which
+covers only the low 512 MB of physical addresses, and [diag] programs the
+physical address of such a buffer; neither adds a prefix, and both move serial
+data by DMA ([irix], [diag]). The CRIME table marks that gigabyte reserved, so
+where the translation happens, in MACE or in CRIME, is unknown; a bus trace of
+a transfer with a low ring base would show it.
 
 ## Channel control
 
@@ -110,6 +119,10 @@ is `0x400` (established, [mace] 127, table 58).
   channel reset is set beyond the reset's own "interrupt output inactive", is
   not stated (unknown; would be settled by a status read on an O2 with a
   threshold set and DMA enable clear; the held specification, printed pages 127 and 128, says only that the channel is frozen).
+  IRIX clears the empty-interrupt setting together with DMA enable before it
+  writes the UART by programmed I/O ([irix]).
+- IRIX rewrites a channel's threshold while DMA enable is set, when a client
+  asks for or drops a notification (established, [irix]).
 
 ## Pointers and depth
 
@@ -121,26 +134,31 @@ is `0x400` (established, [mace] 127, table 58).
   pointer (established for the ownership text, [mace] 128). The register tables
   mark every pointer read/write (printed pages 122 and 127). The page 128 text
   is taken as the ownership rule here.
-- When the two pointers are equal, the engine treats the ring as full on an
-  input channel or empty on an output channel and stops. It resumes once
-  software moves its pointer (established, [mace] 128).
-- Depth is the write pointer minus the read pointer, in blocks. Zero means
-  empty and all ones means full (established, [mace] 127, table 59). The count
-  sits in bits 11:5, so the register's value is 32 times the block count
-  (inferred from the field position). Equal
-  pointers mean empty on an output ring, so at most 127 of the 128 blocks can
-  be queued (inferred); IRIX's free-space rule leaves one block unused, which
-  agrees (established). Page 128
-  says that equal pointers mean full on input. On an input ring, depth zero is
-  empty on page 127, yet equal pointers, which also give depth zero, mean full
-  on page 128. Page 128 also says the engine counts 64-bit words, while page
-  127 counts 32-byte blocks. The conflict is unresolved.
-- Pointer width conflicts. Page 122 lists the hardware-owned pointers as bits
-  11:0. Page 127 makes bits 4:0 reserved. This page uses the page 127 field. Page 122's own table mixes the two: the
-  transmit read and receive write pointers say 11:0, the others 11:5
-  (established, Library copy of printed page 122).
-  The distinction between internal progress and visible pointer granularity is
-  unknown.
+- Equal pointers mean empty on both directions, and a ring holds at most 127
+  blocks (inferred). Section 1.2.1 states this rule for every ring of the I/O
+  ASIC: equal is empty, and full is the write pointer one behind the read
+  pointer ([mace] 9 to 10). Table 59 says the same of the depth (all zeros
+  empty, all ones full, [mace] 127), the IRIX driver treats equal receive
+  pointers as an empty ring ([irix]), and it leaves one block free on transmit.
+  [mace] 128 says equal pointers mean *full* on an input channel; that sentence
+  is taken to be wrong, since a ring fresh from channel reset has equal pointers
+  and receives.
+- Depth is the write pointer minus the read pointer, in blocks (established,
+  [mace] 127, table 59). The count sits in bits 11:5, so the register's value is
+  32 times the block count, which IRIX and [diag] use as a byte count
+  (established from software). [mace] 128 says the engine counts
+  64-bit words; the register counts 32-byte blocks.
+- Both pointers move in whole blocks as software sees them, bits 4:0 reading
+  zero (inferred). Page 122 lists the engine-owned pointers as bits 11:0 and the
+  software-owned ones as 11:5; page 127 reserves bits 4:0 of both, the address
+  formula uses bits 11:5 only ([mace] 128), and IRIX compares the engine's
+  receive write pointer with its own block-aligned read pointer, then advances
+  by 32 ([irix]), which would lose step with a finer pointer. Whether the engine
+  keeps a finer position internally is unknown and not visible to software.
+- The effect of a software write to an engine-owned pointer is unknown. Page 128
+  calls that pointer read-only; the tables say read/write (tables 56 and 57 are
+  shared by both directions). [diag] writes zero to all four pointers of a
+  channel after releasing it from reset, when they are already zero.
 
 ## Interrupt causes
 
@@ -161,17 +179,20 @@ slot 4 through the serial and parallel group, described in
 
 - The pair-request bit is set when a transmit pair with its interrupt bit set
   has been processed (established, [mace] 125 and 130). It is per pair, so a
-  word of four pairs can set it up to four times; whether a second setting
-  while the bit is still set is merged is not stated (unknown).
+  word of four pairs can set it up to four times; it is one bit with no count,
+  so settings made while it is set merge (inferred).
 - The specification lists no memory-error status bit for a receive channel. What
   a receive DMA address error does, whether it stops the channel silently or is
   folded into the overrun bit, is not stated (unknown; would be settled by a
-  receive ring base pointed at unmapped memory on an O2).
-- Printed page 125 marks the pair-request bits read/write and gives no write
-  rule (checked against the Library copy), so what a write does is not stated. The
-  public Linux O2 interrupt code reads the status word and writes it back with
-  the edge bit cleared. That is established, so the write behaviour
-  is inferred from it and not established.
+  receive ring base pointed at unmapped memory on an O2). CRIME 1.5 records an
+  invalid memory address on a read or write, with a MACE-access flag and source
+  ID, in its memory error status ([crime] table 6-16, pp. 6-32 to 6-33), so such a fault
+  should show there (inferred); what the channel then does is unknown.
+- Writing zero to a pair-request bit clears it (inferred). Printed page 125
+  marks the bits read/write and gives no write rule, but both the public Linux
+  interrupt code (`mask_and_ack_maceisa_irq` in `ip32-irq.c`) and [diag]
+  (`0xa00ba174` to `0xa00ba184` in `ide.IP32`) read the status word, clear the
+  bit and write the word back.
 
 ## Packet formats
 
@@ -188,6 +209,15 @@ control byte and a data byte.
 - Pairs are packed in multiples of four. Software can mark a transmit pair
   invalid so the engine skips it, and a receive engine pads a short word with
   invalid pairs (established, [mace] 128 and 129).
+- The receive engine publishes whole 32-byte blocks and fills the unused words
+  of a short block with invalid pairs (inferred). [diag] sends more than a ring's
+  worth of data without clearing consumed entries, takes every word of each
+  published block, and requires the count of valid pairs to equal the count
+  sent, so no stale word can survive in a published block; IRIX advances its
+  read pointer by 32 after a block that ends early ([irix]). The last short
+  block also arrives with no further input. What triggers that publish, and the
+  engine's internal FIFO size, are unknown; timing single characters into a
+  receive ring on an O2 would settle it.
 - The receive engine never writes an all-zero 64-bit word. Software can
   therefore find the end of received data by reading until it sees a zero word
   (established, [mace] 129, section 5.2.3).
@@ -234,11 +264,18 @@ control byte and a data byte.
   transition to software (established, [mace] 129, section 5.2.5). The resume sequence is not
   given: whether DMA restarts when the line drops, when software reads the
   modem status register, or only after a DMA enable cycle is unknown (would be
-  settled by toggling a modem input on an O2 with DMA running).
+  settled by toggling a modem input on an O2 with DMA running). IRIX answers a
+  modem change by reading the modem status register and writes no DMA control
+  register ([irix]). It also never sets modem control bit 3, so whether the
+  line goes active at all under IRIX is the open OUT2 question on the
+  [MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux).
 - In 16650 mode the UART can do CTS flow control of the transmit stream, stopping and restarting it within one
   character time without software, and RTS flow control of the receive stream, with RTS going active whenever the
-  UART FIFO is almost full (established, [mace] 128). The UART FIFO thresholds that count as almost full are not
-  given (unknown; would be settled by the TI sheet's 16-byte FIFO trigger levels if this part is fitted).
+  UART FIFO is almost full (established, [mace] 128). "Almost full" follows the receive FIFO trigger level set in the
+  FIFO control register, 1, 4, 8 or 14 of 16 bytes, with autoflow enabled by modem control bits 5 and 1. At 1, 4 or 8
+  RTS drops at that level and returns when the FIFO has been emptied; at 14 it drops only as the sixteenth character
+  starts to arrive and returns when one byte of space is free (inferred: TI TL16PIR552 data sheet SLLS222A p. 7, taken
+  as the fitted TI part, see [mace_uart](../mace_uart/README.md)). IRIX selects 14 ([irix]).
 - With DMA on, the specification recommends delaying the receive FIFO-ready request by at least four character
   times, and by 8 or 14 at high data rates, so each 64-bit word carries more than one character (established, [mace] 129).
 
@@ -258,12 +295,13 @@ The specification gives no sequence. What IRIX does (established, read from the 
 1. Install the interrupt handler for CRIME vector 4 with a mask of ISA status bits 20 to 24 and 26 to 30 (every cause
    except the two receive-overrun bits).
 2. Take the shared ring base from the kernel's peripheral ring buffer (see [mace_isa](../mace_isa/README.md)), take
-   the four serial rings at ring IDs 4 to 7, and start each receive read pointer at its ring base.
-3. Enable the 16550 FIFO (FCR) and read ISR, LSR and MSR once to clear stale interrupts.
-4. Program the DMA interrupt thresholds through the channel control registers: receive interrupt when not empty,
-   transmit interrupt when empty, each with DMA enable set. The console port's transmit channel is then enabled.
-5. Turn on the UART modem-status interrupt only when a client asks for modem-signal notifications (see UART
-   interaction).
+   the four serial rings at ring IDs 4 to 7, and start each software receive read position at its ring base.
+3. Enable the 16550 FIFO (FCR, receive trigger 14) and read ISR, LSR and MSR once to clear stale interrupts.
+4. Unmask the receive and transmit threshold bits (24, 30, 21, 27) in the ISA interrupt mask, then write `0x200`
+   (DMA enable, threshold off) to the console port's transmit control. It issues no channel reset first.
+5. Set thresholds only when the serial layer asks for notifications: receive control `0x2a0` (not empty) for data
+   ready, transmit control `0x280` (empty) for output low water. The modem-status interrupt is likewise enabled
+   only for modem-signal notifications (see UART interaction).
 
 A polled transmit path exists for the console before interrupts run: IRIX clears the transmit channel's DMA enable
 and empty-interrupt bits, writes the UART transmit register directly after polling its line status, and writes the
@@ -275,13 +313,14 @@ saved control value back (established).
   block holding up to 16 characters (control byte 0x40, write transmit holding register, for each), writes it at the
   write pointer, advances the pointer by 32 with wrap at 4096 and writes it to the write-pointer register
   (established).
-- Receive: IRIX reads one 32-byte block at its software read pointer, stops at an all-zero word, clears every
-  entry it has read, advances its pointer by 32, wraps to zero at the end of the ring and writes the read-pointer
+- Receive: when the read and write pointers differ, IRIX reads one 32-byte block at its software read pointer, stops at a word whose control bytes are all zero, clears the
+  control bytes of every word it has taken, advances its pointer by 32, wraps to zero at the end of the ring and writes the read-pointer
   register. The clear is what lets the zero word mark the end of data (established; matches [mace] 129).
 - IRIX takes the receive control byte flags as bit 0 overrun, bit 1 parity, bit 2 framing, bit 3 break and bit 7
   valid, which matches the Bits column of specification table 61 (established).
-- IRIX never builds a delay or modem-control command pair: it sends modem-control writes directly to the UART
-  (established).
+- The IRIX kernel driver never builds a delay or modem-control command pair: it sends modem-control writes directly
+  to the UART (established). [diag] does use delay and modem-control pairs, one of them to switch on UART loopback,
+  so a model needs both commands.
 - Linux does not use serial DMA: it binds both ports as PIO 8250 devices (established; see
   [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
 
@@ -290,15 +329,14 @@ saved control value back (established).
 - The bus is big-endian (established, [mace] 170, section 10.1.1.1). Packed pairs: control bytes in the high 32 bits,
   data bytes in the low 32 bits, so in memory the four control bytes come first (established, [mace] 129; see Packet
   formats).
-- Registers are 64-bit words; pointer fields are in bits 11:5 per the page 127 table (established for that table;
-  page 122 lists 11:0, see Pointers and depth and Open questions item 1).
+- Registers are 64-bit words; pointer fields are in bits 11:5 (see Pointers and depth).
 
 ## Error behaviour
 
 - Transmit memory error (status bits 23 and 29) and receive overrun (bits 25 and 31) stop the channel, which is called
   fatal (established, [mace] 125). The only documented recovery is a channel reset (bit 10), which flushes the FIFOs
-  and resets the registers (established, [mace] 127). Whether a pointer or ring entry survives is not stated
-  (unknown, Open questions 5).
+  and resets the registers (established, [mace] 127). What the pointers and ring show between the fault and that
+  reset is unknown (see Open questions).
 - A received character's own errors travel in the control byte (break, framing, parity, overrun); an overrun pair
   also stops DMA (established, [mace] 130; see Receive pairs).
 - IRIX passes the four flags up to its serial layer as notifications and keeps going (established).
@@ -327,7 +365,9 @@ saved control value back (established).
   kernel tunables), so earlier bogus reads finish first; the delay after is there because back-to-back writes right
   after a read could hang MACE. The wrappers do not stop the bogus reads, so a register with a read side effect can
   still be disturbed. Writes are plain stores. The shipped `pcimh.o` wrappers match: spl7, delay, one load, delay,
-  restore. Which CRIME revision an O2 carries is unknown, and the CRIME 1.5 specification held does not list this bug.
+  restore. O2s differ: public boot logs show a CRIME 1.4 part and, from the printed revision number, a
+  1.1 part (inferred, see the [CRIME page](../crime/README.md)). IRIX applies the wrappers without testing the revision. Whether later revisions
+  have the bug is unknown, and the CRIME 1.5 specification held does not list it.
   An emulator with no CRIME 1.1 needs none of it.
 - The specification itself asks software to keep the UART data and line-status interrupts off in DMA mode ([mace]
   129); IRIX complies (established, see the MACE page).
@@ -344,29 +384,26 @@ saved control value back (established).
 
 ## Open questions
 
-These items are not settled by the pages read for this page:
+No held source settles these:
 
-1. Pointer width: page 122 gives 11:0 and page 127 gives 11:5. The page 127 field is used (see Pointers
-   and depth); whether bits 4:0 are internal progress that is not visible is unknown.
-2. Whether a software write to an engine-owned pointer is ignored, and what it
-   does while DMA runs (the register tables mark it read/write).
-3. Depth at zero and equal pointers, and the unit (blocks or 64-bit words).
-4. Internal DMA FIFO capacity, any separate DMA receive timeout, and the rule
-   for publishing short receive input. Pages 122 to 130 do not give them.
-5. Behaviour on an invalid DMA address beyond "the channel stops". Whether a
-   failed write is partial, and what the pointers show afterward, are not given.
-6. Writes to the pointers while a transfer is running, a ring base change while
-   a channel is enabled, and simultaneous DMA and programmed I/O access to the
-   same UART. The pages read do not state them.
-7. The modem-status resume protocol (see UART interaction).
-8. What a ring base in the reserved low gigabyte does (see Ring placement).
-9. The alias pattern inside the 16 KiB register pages (see Register placement).
-10. Behaviour of a narrower access than 64 bits. Page 122 requires 64-bit
-    access and does not say what anything narrower does.
+1. Whether the threshold output stays inactive while DMA enable is clear.
+2. What a channel does on an invalid DMA address: whether a receive channel
+   stops, and what the pointers and a partly written block show afterwards, in
+   either direction.
+3. The effect of a software write to an engine-owned pointer.
+4. The effect of changing the ring base while a channel is out of reset. The
+   address formula has no latch ([mace] 128), and IRIX writes the base before
+   it enables any serial channel.
+5. The modem-status resume protocol (see UART interaction).
+6. What triggers the publish of a short receive block, and the internal DMA FIFO
+   size.
+7. The alias pattern inside the 16 KiB register pages (see Register placement).
+8. Behaviour of a narrower access than 64 bits to these registers. Page 122
+   requires 64-bit access and does not say what anything narrower does.
 
-What would settle them: items 1 to 3 and 10 by PIO reads and writes on an O2 with
-a channel out of reset and DMA disabled (pointer write-back, depth with equal
-pointers, narrower accesses); items 4 to 6 by a DMA test against a ring at the end of RAM
-(the held specification, printed pages 122 to 131, has no logic design and does not give them); item 8 by a bus trace of a
-transfer with a low ring base; item 9 by a read-back test of an address inside
-the 16 KiB page.
+What would settle them: items 1, 3, 7 and 8 by programmed I/O on an O2 with a
+channel out of reset (status reads, pointer write-back, narrower accesses, reads
+of an address inside the 16 KiB page); items 2, 4, 5 and 6 by DMA tests on an O2
+(a ring at an invalid address, a base move, a modem input toggled mid-stream,
+single characters timed into a receive ring). The held specification, printed
+pages 122 to 131, has no logic design and does not give them.

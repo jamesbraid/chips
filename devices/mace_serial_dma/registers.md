@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_serial_dma/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 19300f7ae4fa68e9d96bd9e29c17f5c211eaf7e783a9e5c89cb693d82aa408b4 -->
+<!-- input sha256 faf3c48142c788c4be12770341b4c0d72c78f0622ba3101746071f5691bd7669 -->
 
 # O2 MACE serial port DMA channels: channel control, ring pointers and depth
 
@@ -35,13 +35,13 @@ Array of 2 registers, stride 32.
 
 ### Register `channel_read_ptr`
 
-Read pointer of each channel, in 32-byte blocks. On the transmit channel the DMA engine owns it, and on the receive channel software owns it (established for the ownership text, printed page 128). The printed register tables mark both pointers read/write (printed pages 122 and 127), so whether a software write to the engine-owned pointer is ignored is unknown.
+Read pointer of each channel, in 32-byte blocks. On the transmit channel the DMA engine owns it, and on the receive channel software owns it (established for the ownership text, printed page 128). The printed register tables mark both pointers read/write (printed pages 122 and 127), so the effect of a software write to the engine-owned pointer is unknown.
 
 Array of 2 registers, stride 32.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11:5 | `block_index` | established |  | published MACE 2.0 I/O ASIC specification: register tables (printed pages 122 and 127), serial ring buffer registers and ring placement (printed pages 127 and 128), packet formats (printed pages 129 and 130) | Position in 32-byte blocks within the 4 KiB ring. Bits 4:0 and 15:12 read zero (printed page 127, table 56). Page 122 gives this pointer bits 11:0, which conflicts with page 127; the page 127 field is used here. |
+| 11:5 | `block_index` | established |  | published MACE 2.0 I/O ASIC specification: register tables (printed pages 122 and 127), serial ring buffer registers and ring placement (printed pages 127 and 128), packet formats (printed pages 129 and 130) | Position in 32-byte blocks within the 4 KiB ring. Bits 4:0 and 15:12 read zero (printed page 127, table 56). Page 122 gives the engine-owned pointers bits 11:0; software sees only the page 127 field (inferred). |
 
 ### Register `channel_write_ptr`
 
@@ -51,11 +51,11 @@ Array of 2 registers, stride 32.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11:5 | `block_index` | established |  | published MACE 2.0 I/O ASIC specification: register tables (printed pages 122 and 127), serial ring buffer registers and ring placement (printed pages 127 and 128), packet formats (printed pages 129 and 130) | Position in 32-byte blocks within the 4 KiB ring. Bits 4:0 and 15:12 read zero (printed page 127, table 57). Page 122 gives bits 11:0, as for channel_read_ptr. |
+| 11:5 | `block_index` | established |  | published MACE 2.0 I/O ASIC specification: register tables (printed pages 122 and 127), serial ring buffer registers and ring placement (printed pages 127 and 128), packet formats (printed pages 129 and 130) | Position in 32-byte blocks within the 4 KiB ring. Bits 4:0 and 15:12 read zero (printed page 127, table 57). Page 122 gives the engine-owned pointer bits 11:0, as for channel_read_ptr. |
 
 ### Register `channel_depth`
 
-Blocks of ring data in use, computed as the write pointer minus the read pointer. Zero is empty and 127 is full (established, printed page 127, table 59). Page 128 says equal pointers mean the ring is full on an input channel and empty on an output channel, which conflicts with the depth-zero reading. See devices/mace_serial_dma/mace-serial-dma.md.
+Blocks of ring data in use, computed as the write pointer minus the read pointer. Zero is empty and 127 is full (established, printed page 127, table 59). Page 128 says equal pointers mean the ring is full on an input channel, which conflicts with this; equal as empty is taken (inferred). See devices/mace_serial_dma/mace-serial-dma.md.
 
 Array of 2 registers, stride 32.
 
