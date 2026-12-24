@@ -19,7 +19,7 @@ Also called: "Video Encoder", the ENC, `chip_7121` (SGI's driver names), the Vis
 
 ## Registers SGI's driver exposes
 
-From `sgijack.sys`, the Video Encoder register table `chipregs_7121` at `0x13400` (90 entries of 16 bytes, so it ends at the chip record `chip_7121` at `0x139a0`). Names are the driver's strings; the third column is the write mask the
+From the Windows 2000 build of `sgijack.sys` 5.2.2 (20,320 bytes, SHA-256 `7f94ba7d...`, the build whose addresses [the driver page](../../software/visws/analog-video-option.md#provenance) gives), the Video Encoder register table `chipregs_7121` at `0x13400` (90 entries of 16 bytes, so it ends at the chip record `chip_7121` at `0x139a0`). Names are the driver's strings; the third column is the write mask the
 driver keeps (zero means no bits are exposed to the control panels).
 
 | Reg | Driver name | Mask | Reg | Driver name | Mask |
@@ -58,7 +58,7 @@ An I2C slave at `0x88` that accepts byte writes to `0x26` to `0x7f` and stores t
 
 ## The O2 chip at 0x88
 
-The O2 PROM's video timing set-up (4.18, [prom-firmware-video-i2c.md](../../software/firmware/ip32/prom-firmware-video-i2c.md#the-chips-and-tables-inferred-meaning-established-layout)) addresses a chip at 8-bit write address `0x88` on the MACE I2C master, registers `0x3a` to `0x7d`, probed by a read of its current register (established, read once). It writes every register of its table for NTSC or PAL, sets register `0x3a` to `0x80` for the colour-bars output, and sets or clears bit 3 of register `0x61` for analogue genlock (the PROM's genlock value `0x80`; any other value clears it). Register numbers `0x3a` and `0x61`, and the colour-bar value in `0x3a` that `saa7127.c` also writes, agree with this page's table, so the chip is probably the same encoder family (inferred); the part number, whether it is the same part as on the Visual Workstation, and the meaning of the genlock bit are unknown. The O2's IRIX video driver names this chip 7185, not 7121, and gives the registers SAA7185 names ([O2 media modules](../../platforms/ip32/media-modules.md#module-chips-and-how-irix-identifies-them)), so the O2 part is an SAA7185 family encoder (inferred), described on [the SAA7185B page](../saa7185/README.md).
+The O2 PROM's video timing set-up (4.18, [prom-firmware-video-i2c.md](../../software/firmware/ip32/prom-firmware-video-i2c.md#the-chips-and-tables-inferred-meaning-established-layout)) addresses a chip at 8-bit write address `0x88` on the MACE I2C master, registers `0x3a` to `0x7d`, probed by a read of its current register (established, read once). It writes every register of its table for NTSC or PAL, sets register `0x3a` to `0x80` for the colour-bars output, and sets or clears bit 3 of register `0x61` for analogue genlock (the PROM's genlock value `0x80`; any other value clears it). Register numbers `0x3a` and `0x61`, and the colour-bar value in `0x3a` that `saa7127.c` also writes, agree with this page's table, so the chip is probably the same encoder family (inferred); the part number and whether it is the same part as on the Visual Workstation are unknown; a photograph of the encoder's markings on an O2 and on a Visual Workstation would settle both. The O2's IRIX video driver names this chip 7185, not 7121, and gives the registers SAA7185 names ([O2 media modules](../../platforms/ip32/media-modules.md#module-chips-and-how-irix-identifies-them)), so the O2 part is an SAA7185 family encoder (inferred), described on [the SAA7185B page](../saa7185/README.md). For that family, bit 3 of register `0x61`, the genlock bit, is `RTCE`, real-time control of the generated subcarrier frequency by a video decoder (SAA7185B preliminary specification of 3 July 1996, subaddress `0x61` table; inferred for this chip).
 
 ## Behaviour summary
 
@@ -88,7 +88,7 @@ Source key: [driver] is the shipped `sgijack.sys` 5.2.2 as read in [the driver p
 | timing and ordering | [Behaviour summary](#behaviour-summary) |
 | revision differences | [Identification](#identification) |
 | software expectations | [Registers SGI's driver exposes](#registers-sgis-driver-exposes) and [what a model needs](#what-a-model-needs) |
-| pixel formats and arithmetic | [Behaviour summary](#behaviour-summary) |
+| pixel formats and arithmetic | [Behaviour summary](#behaviour-summary); Unknown: the stream's format selection and the encoder's modulation, filtering and gamma; would be settled by the Philips SAA7120 or SAA7121 data sheet |
 | algorithms | Unknown: the encoder's modulation and filtering; would be settled by the Philips data sheet for the part |
 | errata and driver workarounds | Unknown: no erratum sheet held and the driver names no workaround; would be settled by a Philips errata sheet |
 | board wiring | [Behaviour summary](#behaviour-summary) and [what the board is](../../software/visws/analog-video-option.md#what-the-board-is) |
@@ -97,12 +97,12 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 7 model approximations listed below.
+Last read at eae4dce72f20 on 2026-12-24: 3 gaps fixed, 4 hardware-only, 7 model approximations listed below.
 
-- Reset: the model clears every encoder register to 0; the page calls the power-on values unknown.
-- Reads: the model returns the stored byte for any subaddress below `0x80`; the response to a read is unknown.
-- Low writes: the model stores writes to `0x00` to `0x25`; the page calls that unknown and says a model may refuse them.
-- High subaddresses: the model drops writes at `0x80` and up and reads them as 0; the page calls this unknown.
-- Settling: the model applies each write at once; the page calls settling times unknown.
-- Acknowledge: the model always acknowledges, so a missing chip never shows; the page calls this unknown.
-- Pixels: the model drops output pixels, as the page states.
+- Reset: the model clears every encoder register to 0; the page calls the power-on values unknown. Partial: the power-on value of each register.
+- Reads: the model returns the stored byte for any subaddress below `0x80`; the response to a read is unknown. Partial: the response to a read of any subaddress.
+- Low writes: the model stores writes to `0x00` to `0x25`; the page calls that unknown and says a model may refuse them. Partial: whether writes to `0x00` to `0x25` are stored or refused.
+- High subaddresses: the model drops writes at `0x80` and up and reads them as 0; the page calls this unknown. Partial: the response to writes and reads at `0x80` and up.
+- Settling: the model applies each write at once; the page calls settling times unknown. Partial: the settling time after each write.
+- Acknowledge: the model always acknowledges, so a missing chip never shows; the page leaves a missing acknowledge to the master. Partial: what the master's status shows when nothing acknowledges at `0x88`.
+- Pixels: the model drops output pixels, as the page states. Partial: the stream's format bits and the encoder's modulation, filtering and gamma.
