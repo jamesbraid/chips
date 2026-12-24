@@ -32,3 +32,20 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | board wiring | [Board wiring](mace-serial-dma.md#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 16 hardware-only, 12 model approximations listed below. Partial: depth and equal-pointer rule (printed pages 127 and 128 conflict), pointer width (pages 122 and 127), threshold output with DMA enable clear, pair-request write and second-setting merge, receive DMA address fault, modem-status resume, low ring base decode, alias inside the 16 KiB page, narrower-than-64-bit access, partial receive publish, writes to an engine-owned pointer, invalid DMA address, writes while running and ring base change while enabled, MACE 1.0 revision, CRIME revision errata, UART FIFO almost-full levels (whether an O2 fits the TI part whose datasheet gives them).
+
+- Equal pointers: the model takes depth 0 as empty and 127 as full on both channels; page 128 says equal pointers stop input as full.
+- Software writes to an engine-owned pointer are ignored and logged; page 128 calls it read-only, the register tables read/write, and neither gives the effect of a write.
+- A software pointer write that passes ring capacity is ignored; the page gives no limit.
+- Threshold output is held inactive while DMA enable is clear or after a channel fault; the page does not say.
+- The pair-request bit merges repeated settings and clears on a zero write to the status register.
+- A receive address fault stops the channel with no status bit; a transmit fault sets the memory-error bit; pointers stay put.
+- A ring base below 0x40000000 faults by default; crime-profile=legacy-software adds 0x40000000, which has no source.
+- Modem-status halt resumes when the UART modem interrupt clears; the resume rule is not given.
+- Ring base changes are refused while any serial channel is out of reset; the page says nothing about this.
+- Receive publishes whatever it has read as soon as it is read, with trailing pairs invalid; the publish rule is not given.
+- No alias inside the 16 KiB page: offsets past 0x3f are not decoded by the serial block and read zero with an unimplemented-access log.
+- Accesses narrower than 64 bits are rejected by the memory layer; the page does not say what happens.

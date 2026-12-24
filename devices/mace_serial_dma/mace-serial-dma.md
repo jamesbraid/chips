@@ -59,7 +59,8 @@ The serial rings use the last four (established, [mace] 123 and 128).
 | 7 (`111`) | serial port 2, receive | `0x7000` |
 
 The DMA engine forms each entry's address as `base[31:15] | ring ID |
-pointer[11:5] | 00000` (established, [mace] 128). The pointer contributes
+pointer[11:5] | 00000` (established, [mace] 128). The ring ID is three bits at
+address bits 14:12 (inferred from the field widths in that figure). The pointer contributes
 bits 11:5, so an entry is 32 bytes and the ring holds 128 of them. The ring
 base is a DMA address for rings in system memory (established, [mace] 122
 and 128).
@@ -99,7 +100,8 @@ is `0x400` (established, [mace] 127, table 58).
   already be set up. Clearing it freezes the channel and leaves its state as it
   is (established, [mace] 127).
 - **Interrupt threshold** (bits 7:5). The table gives eight settings. Setting 0
-  disables the interrupt. Settings 1 to 3 mean the input ring is at least 25,
+  disables the interrupt and holds the output at its inactive level
+  (established, [mace] 127, table 58). Settings 1 to 3 mean the input ring is at least 25,
   50 or 75 percent full, and for an output ring they mean the ring is below
   those levels. Settings 4 to 7 mean empty, not empty, full and not full
   (established, [mace] 127). The threshold interrupts are levels that follow
@@ -123,7 +125,9 @@ is `0x400` (established, [mace] 127, table 58).
   input channel or empty on an output channel and stops. It resumes once
   software moves its pointer (established, [mace] 128).
 - Depth is the write pointer minus the read pointer, in blocks. Zero means
-  empty and all ones means full (established, [mace] 127, table 59). Equal
+  empty and all ones means full (established, [mace] 127, table 59). The count
+  sits in bits 11:5, so the register's value is 32 times the block count
+  (inferred from the field position). Equal
   pointers mean empty on an output ring, so at most 127 of the 128 blocks can
   be queued (inferred); IRIX's free-space rule leaves one block unused, which
   agrees (established). Page 128
@@ -132,14 +136,16 @@ is `0x400` (established, [mace] 127, table 58).
   on page 128. Page 128 also says the engine counts 64-bit words, while page
   127 counts 32-byte blocks. The conflict is unresolved.
 - Pointer width conflicts. Page 122 lists the hardware-owned pointers as bits
-  11:0. Page 127 makes bits 4:0 reserved. This page uses the page 127 field.
+  11:0. Page 127 makes bits 4:0 reserved. This page uses the page 127 field. Page 122's own table mixes the two: the
+  transmit read and receive write pointers say 11:0, the others 11:5
+  (established, Library copy of printed page 122).
   The distinction between internal progress and visible pointer granularity is
   unknown.
 
 ## Interrupt causes
 
 Each port has six causes in the peripheral status register. They reach CRIME
-bit 4 through the serial and parallel group, described in
+slot 4 through the serial and parallel group, described in
 [mace-base.md](../../platforms/ip32/mace-base.md#interrupt-delivery) (established, [mace] 125 and
 179). Port 1 uses bits 20 to 25 and port 2 uses bits 26 to 31, in this order
 (established, [mace] 125):
@@ -161,7 +167,8 @@ bit 4 through the serial and parallel group, described in
   a receive DMA address error does, whether it stops the channel silently or is
   folded into the overrun bit, is not stated (unknown; would be settled by a
   receive ring base pointed at unmapped memory on an O2).
-- The page does not say what a write to a pair-request bit does. The
+- Printed page 125 marks the pair-request bits read/write and gives no write
+  rule (checked against the Library copy), so what a write does is not stated. The
   public Linux O2 interrupt code reads the status word and writes it back with
   the edge bit cleared. That is established, so the write behaviour
   is inferred from it and not established.
@@ -192,9 +199,10 @@ control byte and a data byte.
   (established, [mace] 130, table 61).
 - Control bits 6:4 are reserved and read zero.
 - Control bit 3 is break, bit 2 is framing error, bit 1 is parity error and bit
-  0 is overrun (established, [mace] 130, table 61). The table's description
-  column labels these one bit higher, as bits 4 to 1. This page follows the
-  Bits column. The mismatch is unresolved.
+  0 is overrun (established, [mace] 130, table 61). The "bit 4" to "bit 1"
+  notes in the table's source column name the UART line status register bits
+  that these flags are copied from, so they do not conflict with the field
+  positions (inferred from the table layout and the 16550 register).
 - An overrun pair stops receive DMA and posts the overrun interrupt
   (established, [mace] 130 and 125).
 - The data byte is the UART receive buffer character when the pair is valid,
@@ -263,7 +271,7 @@ saved control value back (established).
 
 ## Software expectations
 
-- Transmit: IRIX computes free space as the ring size minus the depth register minus 32 bytes, builds a 32-byte
+- Transmit: IRIX computes free space as the ring size minus the depth register's value minus 32 bytes (the value counts bytes, see Pointers and depth), builds a 32-byte
   block holding up to 16 characters (control byte 0x40, write transmit holding register, for each), writes it at the
   write pointer, advances the pointer by 32 with wrap at 4096 and writes it to the write-pointer register
   (established).
@@ -271,7 +279,7 @@ saved control value back (established).
   entry it has read, advances its pointer by 32, wraps to zero at the end of the ring and writes the read-pointer
   register. The clear is what lets the zero word mark the end of data (established; matches [mace] 129).
 - IRIX takes the receive control byte flags as bit 0 overrun, bit 1 parity, bit 2 framing, bit 3 break and bit 7
-  valid, which is the Bits column of the specification table, not its description column (established).
+  valid, which matches the Bits column of specification table 61 (established).
 - IRIX never builds a delay or modem-control command pair: it sends modem-control writes directly to the UART
   (established).
 - Linux does not use serial DMA: it binds both ports as PIO 8250 devices (established; see
