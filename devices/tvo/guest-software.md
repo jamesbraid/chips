@@ -5,7 +5,7 @@
 | Layer | What it does for the TVO | Grade |
 |---|---|---|
 | Kernel (`kona`, the pipe driver) | nothing: it carries no TVO access and does not detect the option. It moves the display generator's identity word to user space like any other | established (absence; the InfiniteReality repository lists what the driver can reach) |
-| Display-generator firmware | detects the option from the identity word and a probe of the chip ids 0x5e-0x60, sets the option mode word, runs the serial controller, configures the breakout box for each loaded format and forwards phase and blank | established; the serial controller's initialisation and the monitor-data request that resets it are in section 4 |
+| Display-generator firmware | detects the option from the identity word and a probe of the chip ids 0x5e-0x60, sets the option mode word, runs the serial controller, configures the breakout box for each loaded format and forwards phase and blank | established; the serial controller's initialisation and the monitor-data request that resets it are in [section 4](#4-requests-and-the-controller-byte-by-byte) |
 | X module (`konal.so`, one of four sibling modules) | adds the option channel (id 0x5e) to the screen record, applies the checker's rules, loads the `HDGVO_*.vfo` formats, sends data-format, phase and command requests | established |
 | `ircombine` and the combination files | a combination names the `tvo` (slot 13) or `hdgvo` (slot 14) channel, its source rectangle and the external sync format | established; published (manual page) |
 | `setmon` | checks and loads a combination or format: requires external sync for HDGVO, two channels, and the format's sync format | established |
@@ -22,62 +22,13 @@ checksum is read from `kona.so` 0x5341a0 and is **inferred** to be the same in `
 
 | Request | Payload | Handler | What reaches the TVO |
 |---|---|---|---|
-| 17 | 1 word, ignored | 0x0c008cb0 | option start-up: builds the channel records, then for option type 3 calls `dgMakeTvoFetal` (0x0c009268): option mode word, controller reset |
-| 22 | 383 words | 0x0c00a9b0 | format load: pixel mux, and the nine packets on channel 0x5e |
-| 11, 13 | 2 words, 1 word | 0x0c0115c0, 0x0c011b44 | phase packet |
-| 31, 60 | 2 words, 1 word | 0x0c007088, 0x0c007124 | blank packet |
-| 80 | 1 word, channel | 0x0c00d5cc | monitor-data read ([section 4](#4-the-serial-controller-initialisation-in-the-pipe-firmware)) |
-| 88 (0x58) | channel, format code, flag | 0x0c00c280 | option mode word and command 0x99 |
-| 91, 92 | 42 words, 1 word | 0x0c011d8c, 0x0c011e0c | a host-supplied command (the X module sends [command 0xa1](#the-format-record-the-firmware-reads) before an HD GVO load); its reply |
-
-Request 88 is the data-format request (`DoDGRqstDataFormat`) for every channel, not one of the TVO's own: it stores the
-code in the channel record, and for ids 0x5e to 0x60 it also writes the option mode word and sends `03 01 99` and the
-byte for codes 3 to 9 (7, 3, 4, 1, 2, 5, 6). **Established.**
-
-Request 83 (`DoDGRqstXServerVideoInit`, 0x0c009648) does not start the TVO. It pulses a reset word only for option type 6,
-and rebuilds only those option channels whose table flags have bit 30 set; the TVO's three entries, {id 0x5e, 0x5f or
-0x60, type mask 0x7e, type 3, flags 0} at file offset 0x41618, do not. It never calls `dgMakeTvoFetal`. **Established.**
-
-The firmware also runs request 17's handler on itself at start-up (`dgFetal`, called at 0x0c0041a4). **Established.**
-
-### The format record the firmware reads
-
-The TVO's format record is the 383-word load-format payload. The words the nine configuration packets read are word 19
-(frame rate times 65536), 20 (fields per frame), 21 (total lines), 22 (total pixels per line), 24 (active pixels per line),
-25 (pixel-clock divisor), 275 (the flag that makes the hdgvo channel send the packets), 303 (field 0 line count) and 304
-(the next line-count word). **Established** (`dgConfigureHDGVO` 0x0c00caa4 and `dgSendHDGVOFormatInfo` 0x0c00cea4 in
-`arm1.u`, IRIX 6.5.30m, record offsets 0x4c, 0x50, 0x54, 0x58, 0x60, 0x4bc and 0x4c0; word 25 and word 275 at the format
-loader's 0x0c00b6e8 to 0x0c00b7a0). The sender emits words 22, 24, 21 and 303 in that order.
-
-The whole 383-word layout is in the InfiniteReality repository's [LoadFormat table](https://github.com/jamesbraid/kona/blob/main/devices/dg/README.md#the-loadformat-request-383-words).
-The words that matter here, with the firmware's own reads (**established**, `arm1.u` 6.5.30m; the names of words 0, 23
-and 303 to 318 are the host reader's, from that table):
-
-| Word | Meaning | Read at |
-|---|---|---|
-| 0 | channel (video-output chip id) | 0x0c00a9cc, 0x0c00b770 |
-| 19 | frame rate x 65536 | 0x0c00cb74 |
-| 20 | fields per frame; "two fields" is the value 2 | 0x0c00cf98, tested only for 1125 total lines |
-| 21 | total lines per frame | 0x0c00cb34, sent from 0x0c00cef8 |
-| 22 | total pixels per line | 0x0c00ceb4 |
-| 23 | active lines per frame | no firmware read found in the format loader or the packet routines |
-| 24 | active pixels per line | 0x0c00ced8 |
-| 275 | nonzero makes channel 0x5e send the nine packets | 0x0c00b77c |
-| 303 | field 0's line count | 0x0c00cf28 |
-| 304 | the next line-count word, field 1's in the host's field table | 0x0c00cfbc |
-
-Word 275 is not in general a "copies another channel" word: the host sets it by channel kind. For the HD GVO slot
-(combination slot 14) the X module sets it to 1 at `konal.so` 0x1465bf0, whatever the channel copies
-([the loader's steps](https://github.com/jamesbraid/kona/blob/main/devices/dg/combination-files.md)). **Established.**
-
-That same step first sends a command of its own with display request 91: `03 00 a1 b` on the wire, sent at `konal.so`
-0x1465b18 to 0x1465bdc. b is 0x08 for 525 or 625 total lines and 0x80 otherwise, ORed with 3 (low form) or 0x30 (high
-form) when `VbobSyncSource` is set: 08 or 0b, 80 or b0. These are the values the DM5 loader sends with the same command.
-**Established.**
-
-The frame-rate comparison constants 3928227, 1964113 and 1571291 are 59.94, 29.97 and 23.976 times 65536, rounded down
-(checked by arithmetic). The firmware builds them from base constants in steps: for example `0x3bc000` plus `0x3080`
-plus `0x23` gives `0x3bf0a3` = 3928227.
+| 17 | 1 word, ignored | 0x0c008cb0 | [option start-up](#request-17-option-start-up) |
+| 22 | 383 words | 0x0c00a9b0 | [format load](#request-22-format-word-positions-and-the-nine-packet-condition) |
+| 11, 13 | 2 words, 1 word | 0x0c0115c0, 0x0c011b44 | [phase packet](#requests-11-and-13-phase-packet) |
+| 31, 60 | 2 words, 1 word | 0x0c007088, 0x0c007124 | [blank packet](#requests-31-and-60-blank-packet) |
+| 80 | 1 word, channel | 0x0c00d5cc | [monitor-data read](#request-80-monitor-data-read) |
+| 88 (0x58) | channel, format code, flag | 0x0c00c280 | [data format](#request-88-data-format) |
+| 91, 92 | 42 words, 1 word | 0x0c011d8c, 0x0c011e0c | a host-supplied command (the X module sends [command 0xa1](#request-22-format-word-positions-and-the-nine-packet-condition) before an HD GVO load); its reply |
 
 Rules the X module applies to the TVO (read from the module's listing; the module is not in the registry, so
 there is no firmware-registry citation): it refuses a TVO on a first-generation Onyx and on any target whose channel count is not
@@ -110,24 +61,167 @@ Carried from the Discreet application notes; the Discreet programs were not re-r
 What a guest needs the model to present, then: a two-channel DG5-2 pipe with identity option type 3 (so `gfxinfo` prints the option line and the
 checker accepts an `hdgvo` combination); the serial controller so the firmware's configuration packets complete; and nothing for DMA, interrupts or `hinv`.
 
-## 4. The serial controller initialisation in the pipe firmware
+## 4. Requests and the controller, byte by byte
 
-Established, from the pipe controller firmware (registry entry `kona-arm1-6.5.30`, routine at `0x0c00d6fc`): the
-routine initialises the serial controller with a pause after every store, in this order: control byte `0x80`, own-address
-byte `0x50`, control `0xa0`, clock byte `0x1c` (`0x14` when the controller word is not `0xa000`), control `0x80`, a readback
-of the data register whose low byte must be `0x50` or the routine returns -1, then `0x80`, `0x50` and `0xc0`. A stand-in
-that answers every byte as acknowledged fails the readback. A monitor-data request for the first video-output chip resets
-controller `0xa000` and runs an EDID reader only if the reset succeeded.
+Addresses in this section are of the display-generator firmware `arm1.u`, IRIX 6.5.30m (registry entry
+`kona-arm1-6.5.30`), unless a file is named. "The record" is the firmware's channel record.
 
-The reset's stores are all 32-bit: control word 0xa001 takes 0x80, 0xa0, 0x80, 0x80 and 0xc0, data word 0xa000 takes
-0x50, 0x1c and 0x50, and the readback falls after the third control store. Request 17 reaches it through
-`dgMakeTvoFetal` (0x0c00a548), which branches to it at 0x0c00a5ac; the caller overwrites the result at 0x0c00926c, so a
-failed readback does not change option start-up. **Established** (`arm1.u`, IRIX 6.5.30m).
+### Request 17: option start-up
 
-The readback returns the own-address byte: the third control store, 0x80, selects the own-address register again after
-the clock register was selected with 0xa0. A model therefore needs one register behind the data word for each selection.
+The request has one payload word, which is ignored. The handler rebuilds the channel records and, for option type 3, calls
+`dgMakeTvoFetal` (call at 0x0c009268). That sets bits 12-11 of the option mode word (bus 0x8400) to 1 and branches at
+0x0c00a5ac to the controller reset, `i2c_init` (0x0c00d6fc). **Established.**
 
-### Which controller part
+The reset pauses after every store. All stores are 32-bit: control word 0xa001 takes 0x80, data word 0xa000 takes 0x50;
+control 0xa0, data 0x1c (0x14 for a controller at another word); control 0x80, then the data word is read and its low byte
+must be 0x50, or the routine returns -1; control 0x80, data 0x50, control 0xc0. The caller overwrites the result at
+0x0c00926c, so a failed readback does not change option start-up. A stand-in that only acknowledges bytes fails the
+readback. **Established.**
+
+The firmware also runs this handler on itself at start-up (`dgFetal`, called at 0x0c0041a4). **Established.**
+
+Request 83 (`DoDGRqstXServerVideoInit`, 0x0c009648) does not start the TVO. It pulses a reset word only for option type
+6, and rebuilds only those option channels whose table flags have bit 30 set; the TVO's three entries, {id 0x5e, 0x5f or
+0x60, type mask 0x7e, type 3, flags 0} at file offset 0x41618, do not. It never calls `dgMakeTvoFetal`. **Established.**
+
+### Request 22: format word positions and the nine-packet condition
+
+The handler sends the nine configuration packets when the channel, word 0, is 0x5e and word 275 is nonzero (0x0c00b770 to
+0x0c00b784). It then sets the record word at +0x180 to 1 (0x0c00b798) and calls `dgConfigureHDGVO` (0x0c00caa4). The loads
+it makes for partner ids 0x5f and 0x60 send nothing. The sender emits words 22, 24, 21 and 303 in that order.
+**Established.**
+
+The whole 383-word layout is in the InfiniteReality repository's [LoadFormat table](https://github.com/jamesbraid/kona/blob/main/devices/dg/README.md#the-loadformat-request-383-words).
+The words that matter here, with the firmware's own reads (**established**, `arm1.u` 6.5.30m; the names of words 0, 23
+and 303 to 318 are the host reader's, from that table):
+
+| Word | Meaning | Read at |
+|---|---|---|
+| 0 | channel (video-output chip id) | 0x0c00a9cc, 0x0c00b770 |
+| 19 | frame rate x 65536 | 0x0c00cb74 |
+| 20 | fields per frame; "two fields" is the value 2 | 0x0c00cf98, tested only for 1125 total lines |
+| 21 | total lines per frame | 0x0c00cb34, sent from 0x0c00cef8 |
+| 22 | total pixels per line | 0x0c00ceb4 |
+| 23 | active lines per frame | no firmware read found in the format loader or the packet routines |
+| 24 | active pixels per line | 0x0c00ced8 |
+| 25 | pixel-clock divisor | 0x0c00b6e8 onwards |
+| 275 | nonzero makes channel 0x5e send the nine packets | 0x0c00b77c |
+| 303 | field 0's line count | 0x0c00cf28 |
+| 304 | the next line-count word, field 1's in the host's field table | 0x0c00cfbc |
+
+Word 275 is not in general a "copies another channel" word: the host sets it by channel kind. For the HD GVO slot
+(combination slot 14) the X module sets it to 1 at `konal.so` 0x1465bf0, whatever the channel copies
+([the loader's steps](https://github.com/jamesbraid/kona/blob/main/devices/dg/combination-files.md)). **Established.**
+
+That same step first sends a command of its own with display request 91: `03 00 a1 b` on the wire, sent at `konal.so`
+0x1465b18 to 0x1465bdc. b is 0x08 for 525 or 625 total lines and 0x80 otherwise, ORed with 3 (low form) or 0x30 (high
+form) when `VbobSyncSource` is set: 08 or 0b, 80 or b0. These are the values the DM5 loader sends with the same command.
+**Established.**
+
+The frame-rate comparison constants 3928227, 1964113 and 1571291 are 59.94, 29.97 and 23.976 times 65536, rounded down
+(checked by arithmetic). The firmware builds them from base constants in steps: for example `0x3bc000` plus `0x3080`
+plus `0x23` gives `0x3bf0a3` = 3928227.
+
+### Requests 11 and 13: phase packet
+
+For channel 0x5e, and only when the record word at +0x180 is 1, a phase request sends `07 00 a3 m Vh Vl Hh Hl` after the
+address byte 0xee, and writes no video-output register. **Established.**
+
+Request 11 has two words, the channel and H, a signed 32-bit horizontal phase in hundredths of a pixel. H is saved at
+record +0x16c (0x0c011758). Request 13 has one word: channel number plus one in bits 31-22 (field 0 means all channels),
+sign in bit 20, magnitude in bits 19-0. **Established.**
+
+**Vh Vl** are the low 16 bits of the two's complement of V: no clamp and no sign-magnitude form. The handler tests bit 20
+(`tst r1,#0x100000`, 0x0c011b58), keeps the low 20 bits (`lsl #12`, `lsr #12`, 0x0c011b5c and 0x0c011b60), negates them
+if the bit was set (`rsbne r1,r1,#0`, 0x0c011b64) and stores the 32-bit result (0x0c011b68). The packet takes
+`0xff & (V >> 8)` and `0xff & V` (0x0c011a70 to 0x0c011a80). So -5 goes out as `ff fb`, a set sign with magnitude 0 as
+`00 00`, and a magnitude over 32767 wraps. V counts lines: the video-output path adds it to a base value and wraps at the
+total line count. **Established.**
+
+**Hh Hl** are the low 16 bits of H divided by 100 with a signed divide that truncates toward zero (`__rt_sdiv`
+0x0c040194, called at 0x0c0117f8 and 0x0c011a90; it divides magnitudes and negates the quotient when the signs differ,
+0x0c0401c8 to 0x0c0401cc), then two's complement: -99 gives `00 00`, -150 gives `ff ff` and -12345 gives `ff 85`.
+**Established.**
+
+Each request sends the other's saved value: request 11 takes V from record +0x168, and request 13 takes H from +0x16c. A
+request 13 for channel 1 or for all channels stores V in a shared word, not at +0x168, so a later request 11 sends the
+older per-channel V. **Established.**
+
+The mode byte m is 2 when the total line count is at most 625 on the horizontal path, at most 600 on the vertical path,
+and otherwise 1. **Established.**
+
+**The condition differs from the nine packets'.** +0x180 is set by a format load with word 275 nonzero, and nothing read
+stores zero in it for channel 0x5e: request 86 writes +0x180 for other channels and skips 0x5e (0x0c010914). So after one
+such load, a later load with word 275 zero sends no nine packets but phase and blank packets still go out. **Inferred**
+from a search of the listing for stores at that offset. Before any such load the word is zero, so nothing is sent
+(**inferred**: the records are in zero-initialised data). The horizontal handler divides by record values before it
+tests the channel (0x0c0115f4 onwards); what it does for a channel never loaded is **unknown**.
+
+What the box does with the bytes is **unknown**.
+
+### Requests 31 and 60: blank packet
+
+The packet is `03 00 9b 01` to blank and `03 00 9b 00` to unblank, after 0xee, for channel 0x5e with record +0x180 equal
+to 1 ([the same condition as phase](#requests-11-and-13-phase-packet)). `dgBlankChannel` (0x0c006e40) sends 1 when its
+caller's flag word is nonzero or bit 31 of record +0x184 is set. **Established.**
+
+Request 31 has two words, the channel and the blank flag. It stores bit 0 of the flag in record +0x184 bit 31 and calls
+`dgBlankChannel` unless an all-channel temporary blank is in force (0x0c007088). Request 60 has one word (0x0c007124).
+Nonzero adds one to a nesting count and blanks all channels if the count was not already positive. Zero subtracts one and,
+when the count reaches zero, redraws every channel from its stored bit. The genlock and raster-board reset requests (26,
+65) nest the same blank. **Established.**
+
+### Request 88: data format
+
+The payload is the channel, the format code and a flag. The handler (`DoDGRqstDataFormat`, 0x0c00c280) is the data-format
+request for every channel: it stores the code at record +0xb0 and sets bit 20 of record +0x184 when the flag is zero.
+For channels 0x5e to 0x60 it also sets bits 12-11 of the option mode word to 1 and sends `03 01 99 x` after 0xee, x being
+7, 3, 4, 1, 2, 5 or 6 for codes 3 to 9. Another code sends `03 01 99` and stops. Record +0x180 does not gate it.
+**Established.** What the codes mean is **unknown**.
+
+### Request 80: monitor-data read
+
+The one payload word is the channel. On a display board whose family word is 1, channel 0x5e uses controller 0xa000;
+channels 0 to 7 first write the monitor select to 0x8400 and use the other controller at 0x8800; any other channel, or
+another family word, touches no controller (0x0c00d5cc to 0x0c00d6e0). For 0x5e the handler resets the controller and,
+if the reset succeeds, calls `read_edid` (0x0c00da20). **Established.**
+
+| Step | What the controller sees |
+|---|---|
+| Probe, six times | control 0xc1, data 0x9a, control 0xc5, status polled until bit 7 clears, control 0xc3. A status with any of mask 0x16 set resets the controller and starts the six again |
+| Address | data 0x9b, control 0xc5 |
+| Read | one data read discarded, then 128 bytes, each after a status poll (at most 10000 reads); 0x40 to control after byte 126 |
+| Stop | control 0xc3 |
+
+The bus bytes are 0x9a and 0x9b (7-bit address 0x4d), not the command slave 0x77 or the usual display-data slaves 0x50
+and 0x37, and no offset byte is sent. What answers is **unknown**. The reader keeps data only when bytes 0 to 7 are
+`00 ff ff ff ff ff ff 00`. **Established.**
+
+The reply is type 0x19 with 17 words (68 bytes). **Established:**
+
+| Reply word | Good read | Reset fails, or no matching header |
+|---|---|---|
+| 0, 1 | 0 | 0 |
+| 2, 3, 4 | data bytes 9, 10 and 11, one per word, in the low byte, upper bytes 0 | not written |
+| 5 | 0 | not written |
+| 6 to 16 | not written | not written |
+
+"Not written" words are whatever the firmware's stack held, so their values are **unknown** and may be nonzero. With
+nothing at 0x4d the read runs as above and the header check fails (**inferred**: the bytes an unanswered bus returns were
+not observed).
+
+The X server keeps reply word 0 and copies reply bytes 4 to 67 as the monitor's name with `strncpy`
+([sender](https://github.com/jamesbraid/kona/blob/main/devices/dg/display-channels.md)). Byte 4 is the start of word 1,
+which is zero, so the name is always empty and the bytes read over the two-wire bus never reach a client. **Established**
+(both ends).
+
+### Controller register selects and the PCF8584 match
+
+The data word 0xa000 reaches the register that the last control byte selected: after 0x80 the own-address register, after
+0xa0 the clock register, and with serial output enabled (0x40 set, as in 0xc0) the data shift register. The reset's
+readback of 0x50 is therefore the own-address byte, after the clock register was written in between. A model needs one
+register behind the data word for each selection. **Inferred** from the reset's order and the datasheet's register table
+below.
 
 The access pattern is that of the Philips PCF8584, compared with its product specification of 1997 October 21. **Inferred**
 for the part; the comparison itself is **established**.
@@ -144,25 +238,3 @@ for the part; the comparison itself is **established**.
 
 SGI's pipe diagnostic `irsaudit` runs the same reset on the controller at 0x8800 (`i2c_init` 0x10062358) and its error
 text reads "PCF8584 initialization error". **Established** for that controller. Nothing read names the part at 0xa000.
-
-### The monitor-data read
-
-Display request 80 (`DoDGRqstQueryMonitorName`, 0x0c00d5cc) with channel 0x5e, on a display board whose family word is 1,
-resets controller 0xa000 and calls `read_edid` (0x0c00da20). **Established**, all from `arm1.u` 6.5.30m:
-
-| Step | What the controller sees |
-|---|---|
-| Probe, six times | control 0xc1, data 0x9a, control 0xc5, status polled until bit 7 clears, control 0xc3. A status with any of mask 0x16 set resets the controller and starts the six again |
-| Address | data 0x9b, control 0xc5 |
-| Read | one data read discarded, then 128 bytes, each after a status poll (at most 10000 reads); 0x40 to control after byte 126 |
-| Stop | control 0xc3 |
-
-So the bus bytes are 0x9a and 0x9b (7-bit address 0x4d), not the usual display-data address 0xa0, and no offset byte is
-sent. The reader keeps the data only when bytes 0 to 7 are `00 ff ff ff ff ff ff 00`. The reply is type 0x19, 68 bytes,
-17 words: the handler zeroes words 0 and 1; on a good header words 2 to 4 hold data bytes 9, 10 and 11 and word 5 is 0.
-The other words are unwritten stack. The request's one data word is the channel number. What answers at 0x4d is
-**unknown**; it is neither the command slave 0x77 nor the usual display-data slaves 0x50 and 0x37.
-
-The X server keeps reply word 0 and copies reply bytes 4 to 67 as the monitor's name with `strncpy`
-([sender](https://github.com/jamesbraid/kona/blob/main/devices/dg/display-channels.md)). Byte 4 is the start of word 1, which the handler has zeroed, so the name is always
-empty and the bytes from the two-wire read never reach a client. **Established** (both ends).
