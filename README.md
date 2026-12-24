@@ -157,15 +157,15 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 
 | Table | Rows | To do | Partial | Done | % Done | Copies |
 |---|---:|---:|---:|---:|---:|---:|
-| binaries | 3380 | 2747 | 5 | 628 | 18.6 | - |
-| functions | 21862 | 18015 | 2578 | 1269 | 5.8 | 24390 (1784) |
+| binaries | 3383 | 2750 | 5 | 628 | 18.6 | - |
+| functions | 27681 | 23834 | 2578 | 1269 | 4.6 | 30222 (1784) |
 | mmio | 87 | 0 | 4 | 83 | 95.4 | - |
 | tokens | 0 | 0 | 0 | 0 | 0.0 | - |
 | ioctls | 6 | 0 | 0 | 6 | 100.0 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 174 | 0 | 0 | 174 | 100.0 | - |
 
-Checklist key `e9f17b6bb9a3` (3380 files in scope); cross-workspace check: skipped.
+Checklist key `398ab909707b` (3383 files in scope); cross-workspace check: skipped.
 <!-- re-status:end -->
 
 ## How far along

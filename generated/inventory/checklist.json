@@ -1,22 +1,22 @@
 {
-  "elf_images": 3115,
+  "elf_images": 3118,
   "families": {},
-  "images": 3380,
-  "key": "e9f17b6bb9a376ec4bd4eec0396ad4dd5043c7aae2f367e6f79ebf1e8328fb0a",
+  "images": 3383,
+  "key": "398ab909707b9ad399400ccb5e1905d3816636b6e5d41f543585fcb4ceff8a9e",
   "parts": {
     "config": "ab0601e09dd7ba85c0baa2c70c62f6dbe36f39ec2bbefb245322f8e61a7d14c5",
     "families": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "manifest": "bb3ee6e8f8aac5f8fed59b297a2797d5eb78371e2e7b0016cd71e7ac348e7db4",
     "schema": 2,
-    "tool": "27d2ab4df6d90278a7a1a9685e1420d3a203da7f78381e07b7de58ab24c733aa",
+    "tool": "34d37b448f29a222f2351feb3424bccbad90d612a390ebd38d3492cb1245547a",
     "toolchain": "GNU objdump (GNU Binutils for Debian) 2.44; dwarfdump /usr/bin/dwarfdump [Mar 24 2025 07:54:16 (libdwarf 1.11.1 dwarfdump 1.11.1)]; pyelftools 0.32; pefile 2024.8.26; capstone 5.0.6"
   },
   "resolved_sites": 1258,
   "root_files": 1041,
   "rows": {
-    "binaries": 3380,
-    "functions": 298331,
+    "binaries": 3383,
+    "functions": 304163,
     "ioctls": 6,
     "mmio": 87,
     "spec-registers": 174,
@@ -225,9 +225,9 @@
     }
   ],
   "sha256": {
-    "binaries.jsonl": "a54771267d29fe2c7e9471d1d8864e3c256413e7175ad5656eb0edc15736d017",
+    "binaries.jsonl": "dcc9a4cf1228e0240052d1d5b8c25147d3c5d88a7f1481d971474b9fda7146cb",
     "families-check.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "functions.jsonl": "70f01979adc63a3d2553d95cf29955b397378f1049704b54bb4820961812e093",
+    "functions.jsonl": "8d7cd8dc7adbf7da654eabafe300e0f42fe646976901150c6d0428983a11298f",
     "ioctls.jsonl": "4f4a3c94135932cee0f8787ef9967f65114f4116c54c03c7fb655a44a1dd883a",
     "mmio.jsonl": "1b072cccea64c68a0bdfab06152b4d2f69e120996619b43876a85224a4220aca",
     "spec-registers.jsonl": "ec52a9ba394bff63f706a415ce3f26dbd24789a244f5213d5594864ad55b33d6",

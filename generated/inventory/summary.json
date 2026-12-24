@@ -1,5 +1,5 @@
 {
-  "checklist_key": "e9f17b6bb9a376ec4bd4eec0396ad4dd5043c7aae2f367e6f79ebf1e8328fb0a",
+  "checklist_key": "398ab909707b9ad399400ccb5e1905d3816636b6e5d41f543585fcb4ceff8a9e",
   "functions_in": [
     {
       "address_unknown": 0,
@@ -67590,6 +67590,31 @@
       "done": 0,
       "grades": {
         "located": 0,
+        "named-only": 0,
+        "no-software-dependency": 0,
+        "understood": 0,
+        "undocumented": 1537
+      },
+      "multi_unit": 0,
+      "out_of_scope": 0,
+      "partial": 0,
+      "pct_done": "0.0",
+      "pct_mentioned": "0.0",
+      "pct_partial_or_done": "0.0",
+      "reused": 0,
+      "rows": 1537,
+      "shared_address": 0,
+      "table": "functions in firmware/ip27prom-6.11.img(ip27prom-elf)",
+      "templated": 0,
+      "to_do": 1537,
+      "understood_distinct": 0,
+      "understood_with_open": 0
+    },
+    {
+      "address_unknown": 0,
+      "done": 0,
+      "grades": {
+        "located": 0,
         "named-only": 2,
         "no-software-dependency": 0,
         "understood": 0,
@@ -67607,6 +67632,31 @@
       "table": "functions in firmware/ip27prom.img(ip27prom)",
       "templated": 0,
       "to_do": 1122,
+      "understood_distinct": 0,
+      "understood_with_open": 0
+    },
+    {
+      "address_unknown": 0,
+      "done": 0,
+      "grades": {
+        "located": 0,
+        "named-only": 0,
+        "no-software-dependency": 0,
+        "understood": 0,
+        "undocumented": 1586
+      },
+      "multi_unit": 0,
+      "out_of_scope": 0,
+      "partial": 0,
+      "pct_done": "0.0",
+      "pct_mentioned": "0.0",
+      "pct_partial_or_done": "0.0",
+      "reused": 0,
+      "rows": 1586,
+      "shared_address": 0,
+      "table": "functions in firmware/ip27prom.img(ip27prom-elf)",
+      "templated": 0,
+      "to_do": 1586,
       "understood_distinct": 0,
       "understood_with_open": 0
     },
@@ -67711,6 +67761,31 @@
       "understood_with_open": 0
     },
     {
+      "address_unknown": 0,
+      "done": 0,
+      "grades": {
+        "located": 0,
+        "named-only": 3,
+        "no-software-dependency": 0,
+        "understood": 0,
+        "undocumented": 2706
+      },
+      "multi_unit": 0,
+      "out_of_scope": 0,
+      "partial": 0,
+      "pct_done": "0.0",
+      "pct_mentioned": "0.1",
+      "pct_partial_or_done": "0.0",
+      "reused": 0,
+      "rows": 2709,
+      "shared_address": 0,
+      "table": "functions in firmware/ip35prom.img(ip35prom-elf)",
+      "templated": 0,
+      "to_do": 2709,
+      "understood_distinct": 0,
+      "understood_with_open": 0
+    },
+    {
       "done": 0,
       "grades": {
         "located": 0,
@@ -67771,21 +67846,21 @@
       "done": 628,
       "grades": {
         "located": 5,
-        "named-only": 225,
+        "named-only": 224,
         "no-software-dependency": 0,
         "understood": 628,
-        "undocumented": 2522
+        "undocumented": 2526
       },
       "out_of_scope": 0,
       "partial": 5,
       "pct_done": "18.6",
-      "pct_mentioned": "25.4",
+      "pct_mentioned": "25.3",
       "pct_partial_or_done": "18.7",
       "reused": 0,
-      "rows": 3380,
+      "rows": 3383,
       "table": "binaries",
       "templated": 4,
-      "to_do": 2747,
+      "to_do": 2750,
       "understood_distinct": 628,
       "understood_with_open": 0
     },
@@ -67794,29 +67869,29 @@
       "audited_date": "2026-11-02",
       "audited_real_pct": "85.0",
       "audited_sample": 20,
-      "copies": 24390,
+      "copies": 30222,
       "copies_done": 1784,
       "done": 1269,
       "grades": {
         "located": 2578,
-        "named-only": 7560,
+        "named-only": 7563,
         "no-software-dependency": 0,
         "understood": 1269,
-        "undocumented": 10455
+        "undocumented": 16271
       },
       "multi_unit": 3,
       "out_of_scope": 273941,
       "partial": 2578,
-      "pct_done": "5.8",
-      "pct_done_copies": "7.3",
-      "pct_mentioned": "52.2",
-      "pct_partial_or_done": "17.6",
+      "pct_done": "4.6",
+      "pct_done_copies": "5.9",
+      "pct_mentioned": "41.2",
+      "pct_partial_or_done": "13.9",
       "reused": 0,
-      "rows": 21862,
+      "rows": 27681,
       "shared_address": 27,
       "table": "functions",
       "templated": 3915,
-      "to_do": 18015,
+      "to_do": 23834,
       "understood_distinct": 1255,
       "understood_with_open": 213
     },
@@ -67824,21 +67899,21 @@
       "done": 982,
       "grades": {
         "located": 1547,
-        "named-only": 180,
+        "named-only": 183,
         "no-software-dependency": 0,
         "understood": 982,
-        "undocumented": 10188
+        "undocumented": 15927
       },
       "out_of_scope": 23841,
       "partial": 1547,
-      "pct_done": "7.6",
-      "pct_mentioned": "21.0",
-      "pct_partial_or_done": "19.6",
+      "pct_done": "5.3",
+      "pct_mentioned": "14.6",
+      "pct_partial_or_done": "13.6",
       "reused": 0,
-      "rows": 12897,
+      "rows": 18639,
       "table": "functions (distinct names)",
       "templated": 1498,
-      "to_do": 10368,
+      "to_do": 16110,
       "understood_distinct": 973,
       "understood_with_open": 181
     },
@@ -67952,7 +68027,7 @@
       "templated": 0,
       "to_do": 0,
       "understood_distinct": 172,
-      "understood_with_open": 8
+      "understood_with_open": 15
     }
   ]
 }

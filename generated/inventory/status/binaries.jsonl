@@ -518,7 +518,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1782,"section":"IP30 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"understood","row":1783,"section":"IP30 build","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1784,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":1822,"section":"MACE","state":"To do"}
+{"doc":"devices/ad1843/README.md#behaviour-summary","grade":"named-only","row":1822,"section":"Behaviour summary","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1823,"section":"How the tree is filled","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":1827,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1833,"section":"How the tree is filled","state":"To do"}
@@ -764,6 +764,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2744,"section":"IP35 build","state":"Done"}
 {"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2747,"section":"IOC4","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2751,"section":"IP35 build","state":"Done"}
+{"doc":"devices/xframe/README.md#interrupts","grade":"named-only","row":2758,"section":"Interrupts","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2768,"section":"IP35 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2769,"section":"IP35 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2770,"section":"IP35 build","state":"Done"}
@@ -839,20 +840,18 @@
 {"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3360,"section":"Held images not in the table above","state":"To do"}
 {"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3361,"section":"Held images not in the table above","state":"To do"}
 {"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3362,"section":"Held images not in the table above","state":"To do"}
-{"doc":"devices/r10000_tlb/README.md#sources-and-grades","grade":"named-only","row":3363,"section":"Sources and grades","state":"To do"}
-{"doc":"devices/crosstown-ktown/README.md#sources","grade":"named-only","row":3364,"section":"Sources","state":"To do"}
-{"doc":"devices/mace/README.md#calendar-clock-established-sequences-inferred-chip","grade":"named-only","row":3365,"section":"Calendar clock (established sequences, inferred chip)","state":"To do"}
-{"doc":"devices/at29c040a/README.md#how-the-o2-prom-paces-its-sector-loads","grade":"named-only","row":3366,"section":"How the O2 PROM paces its sector loads","state":"To do"}
-{"doc":"software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3367,"section":"Where the PROM writes Config","state":"Done"}
-{"doc":"devices/l2/README.md#behaviour-checklist","grade":"understood","row":3368,"section":"Behaviour checklist","state":"Done"}
-{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3369,"section":"Unknowns and the test that settles each","state":"To do"}
-{"doc":"devices/bedrock/README.md#what-the-prom-adds-to-the-census","grade":"named-only","row":3370,"section":"What the PROM adds to the census","state":"To do"}
+{"doc":"devices/mace/README.md#calendar-clock-established-sequences-inferred-chip","grade":"named-only","row":3367,"section":"Calendar clock (established sequences, inferred chip)","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-o2-prom-paces-its-sector-loads","grade":"named-only","row":3368,"section":"How the O2 PROM paces its sector loads","state":"To do"}
+{"doc":"software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3369,"section":"Where the PROM writes Config","state":"Done"}
+{"doc":"devices/l2/README.md#behaviour-checklist","grade":"understood","row":3370,"section":"Behaviour checklist","state":"Done"}
 {"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3371,"section":"Unknowns and the test that settles each","state":"To do"}
-{"doc":"devices/heart/README.md#heart","grade":"named-only","row":3372,"section":"HEART","state":"To do"}
-{"doc":"devices/crime/README.md#crime","grade":"named-only","row":3373,"section":"CRIME","state":"To do"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":3374,"section":"MACE","state":"To do"}
-{"doc":"platforms/ip27/netboot-and-standalone-shell.md#ip27-netboot-and-the-standalone-shell-sash","grade":"named-only","row":3375,"section":"IP27 netboot and the standalone shell (sash)","state":"To do"}
-{"doc":"devices/heart/README.md#heart","grade":"named-only","row":3376,"section":"HEART","state":"To do"}
-{"doc":"devices/crime/README.md#crime","grade":"named-only","row":3377,"section":"CRIME","state":"To do"}
-{"doc":"devices/bcm5704/README.md#why-the-bcm5704-is-the-leading-candidate","grade":"named-only","row":3378,"section":"Why the BCM5704 is the leading candidate","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#numalink-4-router-what-the-prom-programs-and-where-in-the-boot-it-does-it","grade":"named-only","row":3379,"section":"NUMAlink 4 router: what the PROM programs, and where in the boot it does it","state":"To do"}
+{"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":3372,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3374,"section":"Unknowns and the test that settles each","state":"To do"}
+{"doc":"devices/heart/README.md#heart","grade":"named-only","row":3375,"section":"HEART","state":"To do"}
+{"doc":"devices/crime/README.md#crime","grade":"named-only","row":3376,"section":"CRIME","state":"To do"}
+{"doc":"devices/mace/README.md#mace","grade":"named-only","row":3377,"section":"MACE","state":"To do"}
+{"doc":"platforms/ip27/netboot-and-standalone-shell.md#ip27-netboot-and-the-standalone-shell-sash","grade":"named-only","row":3378,"section":"IP27 netboot and the standalone shell (sash)","state":"To do"}
+{"doc":"devices/heart/README.md#heart","grade":"named-only","row":3379,"section":"HEART","state":"To do"}
+{"doc":"devices/crime/README.md#crime","grade":"named-only","row":3380,"section":"CRIME","state":"To do"}
+{"doc":"devices/bcm5704/README.md#why-the-bcm5704-is-the-leading-candidate","grade":"named-only","row":3381,"section":"Why the BCM5704 is the leading candidate","state":"To do"}
+{"doc":"devices/router_nl4/global-config.md#numalink-4-router-what-the-prom-programs-and-where-in-the-boot-it-does-it","grade":"named-only","row":3382,"section":"NUMAlink 4 router: what the PROM programs, and where in the boot it does it","state":"To do"}
