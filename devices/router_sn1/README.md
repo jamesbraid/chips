@@ -16,19 +16,19 @@ question to the page that answers it.
 | Section | Answer |
 |---|---|
 | register map | [registers.md](registers.md#registers) |
-| reset values | [Router reset state](../router/behaviour.md#reset-state) |
-| bring-up sequence | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
+| reset values | [registers.md](registers.md#registers), where the SN1 resets are unknown ([the per-link reset masks](#per-link-reset-masks-power-up-value) carry an inferred `0xff`); the [Router reset state](../router/behaviour.md#reset-state) defaults are the IP27 router's and are not shown to transfer |
+| bring-up sequence | [Reads during discovery](#reads-during-discovery-established) and [Writes during router setup](#writes-during-router-setup-established), from the IP35 PROM; the [shared bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) is the IP27 PROM's |
 | interrupts | Unknown: whether the router has an interrupt or error pin toward a Hub; no held software reads one and polling is all that is seen ([Link state](../router/behaviour.md#link-state)); would be settled by an SGI router specification or a capture of a router port error with no poll in flight |
 | DMA and descriptor formats | Not applicable: the router forwards packets and holds no descriptors or DMA engine |
 | byte order | [Revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) |
 | error behaviour | [Errors and counters](../router/behaviour.md#errors-and-counters) |
-| timing and ordering | [Reset fences](../router/behaviour.md#reset-fences) |
+| timing and ordering | [Reads during discovery](#reads-during-discovery-established) and [Writes during router setup](#writes-during-router-setup-established) give the order; no latency is held |
 | revision differences | [Port block addressing](../router/README.md#port-block-addressing-established-per-build-the-two-builds-differ) |
-| software expectations | [What the PROM and kernel do with this router](#what-the-prom-and-the-kernel-do-with-this-router) and [Bring-up as the PROM performs it](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
+| software expectations | [What the PROM and kernel do with this router](#what-the-prom-and-the-kernel-do-with-this-router) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
-| algorithms | [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) and, for the IP35 PROM's table fill, [what a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established) |
-| errata and driver workarounds | [Parameters](../router/behaviour.md#parameters) |
-| board wiring | [Revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) and [router_origin2000 boards](../router_origin2000/README.md#boards) |
+| algorithms | [What a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established) for the IP35 PROM's fill; [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) is the IP27 rule (modulo 6), not SN1's |
+| errata and driver workarounds | [Parameters](../router/behaviour.md#parameters), an IP27 reading; no SN1 workaround is held |
+| board wiring | Unknown: no held source maps the module's eight connectors to register links 1 to 8; the [router_origin2000 boards](../router_origin2000/README.md#boards) are the Origin 2000 chip's; would be settled by a wiring table for the NUMAlink module or a PROM log from a cabled module that names its ports |
 
 Checklist: complete
 
@@ -73,7 +73,7 @@ Offsets and fields are the public header's. The header gives no reset value and 
 
 Only the routines named here were checked for these registers; the whole PROM and kernel were not searched for other users.
 
-**Revision value (inferred).** Status bits 31:28 carry the chip revision (public header; the earlier router's inventory code in the public IRIX source reads the equivalent field, and no IP35 routine read shows the kernel doing so). A published Origin 300 inventory (Nekochan forum archive thread 16727514, re-read) prints `ROUTER in Module 001c12/Slot 0: Revision 1: Active Ports [1,4,5,7,8]` and, in a later listing of the same module, `[1,4,5,6,7,8]`, so 1 is the value software reports for the fitted router (established). The port list is consistent with the kernel building its active ports from the up flags of the status word (established for the print; inferred for the path); which physical cable is which port is unknown. That is a label the inventory tool prints, not a silicon revision, and no document names the ASIC revision. Other values are unknown; a router specification, or a status read from another router, would settle them.
+**Revision value (inferred).** Status bits 31:28 carry the chip revision (public header). The IP27 router, a different chip, keeps its revision in bits 7:4 ([router behaviour](../router/behaviour.md#revision-byte-order-and-wiring)), so that is no evidence for this field; no IP35 routine read shows the kernel reading 31:28. A published Origin 300 inventory (Nekochan forum archive thread 16727514, re-read) prints `ROUTER in Module 001c12/Slot 0: Revision 1: Active Ports [1,4,5,7,8]` and, in a later listing of the same module, `[1,4,5,6,7,8]`, so 1 is the value software reports for the fitted router (established). The port list is consistent with the kernel building its active ports from the up flags of the status word (established for the print; inferred for the path); which physical cable is which port is unknown. That is a label the inventory tool prints, not a silicon revision, and no document names the ASIC revision. Other values are unknown; a router specification, or a status read from another router, would settle them.
 
 **Counter decode.** The PROM's decoder of a link error word matches the header: seven flags (bits 38 to 32), two four-bit timeout fields, retry count, check-bit count and sequence-number count. It prints a line for each non-zero field and runs only from the error dump after an exception or diagnostic failure, not from normal discovery, which reads and stores the eight words without comparing them.
 
@@ -149,10 +149,10 @@ After discovery the PROM programs each router through a vector-write helper; a f
 | 2 | `0x100` | Scratch 0 with bit 63 set and bits 62:56 set to the router's local identifier; other bits from the earlier read ANDed with a PROM global mask that was not resolved |
 | 3 | `0x118` | 0, releasing the lock |
 | 4 | `0x10` | Read, then write with bits 11:8 (meta identifier) and bit 12 (force-local) replaced |
-| 5 | `P(L)+0x200+8e`, `e` = 0 to 127, `L` = 1 to 8 | One word per entry and link, a 4-bit value 0 to 15 from the PROM's table |
+| 5 | `P(L)+0x200+8e`, `e` = 0 to 127, `L` = 1 to 8 | One word per entry and link, a 4-bit value from the PROM's table (0 to 7, or `0xf` for unset) |
 | 6 | `P(L)+0x100+8i`, `i` = 0 to 15, `L` = 1 to 8 | One word per meta entry and link, same 4-bit form |
 
-The table values are whole small integers 0 to 15, not the header's eight three-bit fields, and the PROM never reads them back. Whether bit 3 of a value can be set was not enumerated: unknown.
+The table values are whole 4-bit words, not the header's eight three-bit fields, and the PROM never reads them back. Its fill writes only 0 to 7 and the unset marker `0xf` ([what a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established)), so bit 3 is set only in that marker. Whether the silicon decodes bit 3 is not settled by any held source.
 
 ### Messages when links are down (PROM 6.210; text established, triggers as noted)
 
@@ -214,3 +214,24 @@ US 6,085,303 describes a router barrier with 32 contexts and active fan-in and c
 **What the sMDK router register diagnostic (`rtrb`) expects.** Established, derived on the emulator from the diagnostic's own error reports, not a hardware read: writing all ones to a local routing-table entry (port 1 entry 0, offset `0x10200`) must read back `0xfff`; to a global-table entry (`0x10100`), `0xf`; to protection configuration (`0x10`), `0x3fff`. A vector write of zero to a link's `STATUS_ERROR` (`0x10008`) and of 1 (local reset) to `0x8` must be accepted. After the local reset the diagnostic expects `GLOBAL_PARMS0` (`0x20`) to read `0x01d7ff3ff01ff7e1`. An independent reading of the diagnostic shows this word is built from fixed values in this sMDK release, not from state saved earlier, and every set bit of it lies inside a header field of `GLOBAL_PARMS0`. Fields: arbitration 7, fairness enable 1, local grant timeout `0x7ff`, max retry `0x3ff`, urgent wrap 1, deadlock timeout `0xf`, urgent value `0xf`, local urgent timeout 3, tail value `0xf`, bypass enable 1, the rest 0. The readback masks are the diagnostic's expectation, not a documented mask: `0xfff` is twelve contiguous bits, which the header's three-bit routing fields at a four-bit stride do not explain.
 
 Unknown: whether the fitted router reads back these masks or resets `GLOBAL_PARMS0` to that word; would be settled by a read of an idle fitted router before partition setup, or by the router's programming specification.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 16 hardware-only, 16 model approximations listed below.
+
+- Protection configuration `0x10`: the model resets it to 0 and keeps all 64 bits (diagnostic profile keeps 13:0). Partial: reset value and writable bits above 13.
+- Remote reset mask `+0x18`: the model resets it to 0 and keeps bits 7:0, where this page infers 0xff for connected links; the model's warm-reset forwarding reads it. Partial: power-up value and bits 63:8.
+- Uncabled port: the diagnostic profile reads reset-failed (bit 34+2L), the ordinary profile reads zero. Partial: link code of an uncabled port.
+- Status bits 6:0 read 0x49 in the diagnostic profile, overlapping bits 6:1 and 0 that this page leaves unknown. Partial: whether those bits carry anything.
+- Revision field reads 1 (bit 28) and other values are refused. Partial: whether other revisions exist.
+- Link error word `+0x8` and clear alias `+0x88` read zero, and histograms read zero and count nothing. Partial: healthy idle error word and what a read of `+0x8` or `+0x88` clears.
+- Port reset `0x8`: a write of 1 (diagnostic profile) clears protection, bus control, global port definition, global parameters, scratch, barrier images and diagnostic words; every other write, including link resets and warm-reset bit 9, is refused, as is any write in the ordinary profile. Partial: which registers a local reset clears, and the effect of the link-reset bits and bit 9.
+- `GLOBAL_PARMS0` reads 0 after a local reset, where the sMDK expectation recorded above is 0x01d7ff3ff01ff7e1. Partial: whether the fitted router resets to that word.
+- Route table entries: the diagnostic profile keeps all 64 bits and the ordinary profile keeps bits 3:0, so both store bit 3. Partial: whether the silicon stores or decodes bit 3.
+- Route lookup takes the next turn from the low 3 bits of the local-table word indexed by destination, read on the ingress link. Partial: how the silicon indexes its tables.
+- Debug address `0x38`: in the diagnostic profile reads return bits 25:10 as ones. Partial: what the data bits read.
+- Barrier images: the ordinary profile refuses writes setting bits 63:26, so the valid and transmit bits cannot be written; the diagnostic profile keeps all 64. Partial: whether stock software sets bits 27 and 26.
+- Channel test `+0x10`: the diagnostic profile keeps bit 54 and bits 27:0. Partial: the register layout.
+- Warm reset: an accepted reset keeps every register, and forwarding uses the working mask direction. Partial: whether an accepted reset clears permits, masks, tables or scratch, and the mask direction.
+- Global port definition `0x18` and global parameters `0x20`, `0x28` are stored with no effect; in the ordinary profile `0x18` reads zero and refuses writes. Partial: whether any of them changes routing or reset.
+- Port parameters keep bits 29:0 only. Partial: whether bits 63:30 store anything.
