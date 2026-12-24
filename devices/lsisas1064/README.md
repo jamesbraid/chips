@@ -8,8 +8,8 @@ drivers are not a hardware reference: a register is only as good as the driver's
 
 The part is the controller that Figure 3-4 of the Altix 330 guide calls "LSI SAS/SATA Controller"
 (`p.76@007-4790-001`). Where it sits and what the other base I/O parts are is on
-[the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md), which also defines the six
-ratings used here: **established**, **inferred**, **unknown**.
+[the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md), which also explains the rating
+labels used here: **established**, **inferred**, **unknown**.
 
 Sources, each cited where used:
 
@@ -151,7 +151,7 @@ no port reports initiator protocol (`mptsas.c`, `mptsas_probe`).
 4. The reply comes back 16 bits at a time: for each half-word the IOC sets `IntStatus` bit 0 and puts the value in
    Doorbell bits 15:0; the driver reads it and writes `IntStatus = 0`. The first half-word pair gives `MsgLength`
    (reply size in 32-bit words, byte 2 of the reply). After the last half-word the driver waits for one more
-   `IntStatus` bit 0, and clears it. That final event is the IOC closing the handshake. Unknown: whether that write clears bit 0 on the chip or the chip manages the bit itself; the driver shows only that it writes, and `DB14-000274-xx` (not held) would settle it.
+   `IntStatus` bit 0, and clears it. That final event is the IOC closing the handshake. A write of 0 to `IntStatus` clears bit 0, and the IOC sets it again when the next half-word or the final event is ready (inferred: after each half-word the driver writes 0 and at once waits for bit 0 as the sign of the next one, so a bit that stayed set would let it read ahead of the IOC; NetBSD's driver does the same and comments its write as clearing the interrupt, `mpt_send_handshake_cmd` and `mpt_recv_handshake_reply`, `sys/dev/ic/mpt.c@07004b2a9dac`).
 
 A model that skips the final event hits `Handshake reply failure!`.
 
@@ -439,7 +439,7 @@ says nothing about register contents. Not yet independently reviewed.
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 14 model approximations listed below. Partial: whether the chip clears `IntStatus` bit 0 when the driver writes `IntStatus` during a reply.
+Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 8 hardware-only, 14 model approximations listed below.
 
 - NumberOfPorts 8; the page has 1, established by the 330 console.
 - SAS IO Unit page 0 NumPhys 8; the page has four phys, established.
@@ -454,4 +454,4 @@ Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 14 model
 - PCI-X status dword at 0x6c bit 17 clear, so the PROM diagnostic reports not configured at 133 MHz; the page says the PROM expects the bit set and the real value is unknown.
 - Interrupt mask masked after reset; the page says the reset value is unknown.
 - IOC Page 0 TotalNVStore 0x1000 and BIOS Page 1 NumberOfDevices 8; unknown on the page. The PROM's code needs only a non-zero TotalNVStore and a NumberOfDevices no smaller than the disk count.
-- IntStatus write during a reply clears nothing in the model; the chip's rule is unknown.
+- IntStatus write during a reply clears nothing in the model; the page infers that it clears bit 0.
