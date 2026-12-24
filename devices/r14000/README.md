@@ -77,13 +77,13 @@ No manual for the R14000 or R16000 is held, so two behaviours rest on lineage al
 ## Part identity
 
 - Implementation byte `0x0f` is shared with the R16000; Linux calls the part an R14000 when the major revision is two or less. Established (Linux driver). See [the identity page](../r10000_identity/README.md#identity-word-cp0-prid) for the print rule and every raw word.
-- Printed revisions: 1.4 on the one Origin 2000 listing (raw `0x0f14` in two Linux Oops prints), 2.3 on the 500 MHz Fuel and the Octane 550 MHz module, 2.4 on the 600 MHz Fuel (one OpenBSD print), the Origin 300 and the Octane 500 and 600 MHz modules. The Octane 2.4 part prints raw `0x00000f24` in a 2019 Linux posting. Established for the prints; the raw words for 2.3 are inferred. [The identity page](../r10000_identity/README.md#prid-words-by-part-as-the-printed-revisions-imply-them-inferred) holds the matrix.
+- Printed revisions: 1.4 on the one Origin 2000 listing (raw `0x0f14` in two Linux Oops prints), 2.3 on the 500 MHz Fuel and the Octane 550 MHz module, 2.4 on the 600 MHz Fuel (one OpenBSD print), the Origin 300 and the Octane 500 and 600 MHz modules. The Octane 2.4 part prints raw `0x00000f24` in a 2019 Linux posting. The printed revisions are established as printed text. The raw words `0x00000f14` and `0x00000f24` come from second-hand posts that were not re-read, so they are inferred (the identity page holds the grading); the raw word for 2.3 is inferred too. [The identity page](../r10000_identity/README.md#prid-words-by-part-as-the-printed-revisions-imply-them-inferred) holds the matrix.
 - SGI sold the Fuel's 500 MHz part (launch press release) and the Octane's 550 and 600 MHz modules as R14000A. Software cannot tell an R14000A from an R14000: the shipped IRIX and PROM images contain no such name and treat every implementation `0x0f` part alike. Established for the marketing words (a press release and module table); the absence of an A name in the images is established.
 
 ## Instruction set, TLB and caches
 
 - The processor presents the MIPS IV instruction set, 64 TLB entries, an FPU, LL/SC, watch support and performance counters. These are requirements read from the public Linux probe: established, not a register read. They do not establish that the R10000 and R14000 share every exception behaviour, reserved field, cache operation or register mask.
-- Primary instruction cache 32 KiB, two-way, 64-byte lines; primary data cache 32 KiB, two-way, 32-byte lines; unified secondary cache two-way and inclusive, 2 MiB on the Origin 300 and Fuel 500 MHz parts. The capacities and associativities are observed on an Origin 300; the primary line sizes are repeated measurements of the same revision 2.4 part on an Octane. No evidence shows the primary line sizes vary by board or clock.
+- Primary instruction cache 32 KiB, two-way, 64-byte lines; primary data cache 32 KiB, two-way, 32-byte lines; unified secondary cache two-way and inclusive, 2 MiB on the Origin 300 and Fuel 500 MHz parts. Inclusion is inferred for the R14000: the R10000 manual makes each primary cache a subset of the secondary, and Linux treats the R14000 secondary cache as inclusive (`c-r4k.c`, lines 376 to 392). The capacities and associativities are observed on an Origin 300; the primary line sizes are repeated measurements of the same revision 2.4 part on an Octane. No evidence shows the primary line sizes vary by board or clock.
 - A 128-byte secondary line has been observed on an Octane R14000 (Linux print of 2048 kB, 2-way, 128-byte line). Whether that organisation belongs to the processor interface or to the Octane's external cache was not established, so a 128-byte line on an Origin 300 is the R12000A rule carried over: inferred.
 - Secondary-cache sizes seen with the R14000: 2 MB at 500 MHz and 4 MB at 600 MHz (Origin 300, Fuel, Octane), 8 MB at 500 MHz in an Origin 2000. The size is a board population, not a part property. Established (printed `hinv` lines).
 
@@ -95,6 +95,7 @@ CP1 control register 0 reads `0x00000900` on two R14000 revision 2.4 processors 
 
 - Config bits 24:0 load from the boot mode word at power-on or cold reset (see the Config section above); IC and DC read 3; reserved bits read zero. Established for the R10000 and R12000, inferred for the R14000.
 - A cold reset also sets Random to 63, Wired and FrameMask to zero, Status.ERL and BEV, clears TS, SR and the CacheErr EW bit, and clears pending cache errors and interrupts; every other register is undefined until written. Established for the R10000 (R10000 manual printed pp. 336 to 337), inferred for the R14000.
+- Count and Compare are not in that list, so they too are undefined until written: established for the R10000, inferred for the R14000. What a real R14000 holds in them after reset is unknown; settled by a read of both straight after reset on a part.
 - The performance control Event field is set to zero by a cold reset and branch-prediction bits are cleared; the counters, enable bits and interrupt enable are not listed, so they are undefined. Established for the R10000 and R12000 (NEC UM4 p. 306, the cold-reset list), inferred for the R14000; [the counters page](../r14000_perf_counters/README.md#interrupt-reset-and-errors) has the detail. Public software writes the controls to zero before use. Whether the Diagnostic register has a defined reset value is not stated.
 
 ## Bring-up
@@ -150,7 +151,7 @@ The processor's boot mode word comes from the board: the Origin 300's 500 MHz an
 
 - **R14000 Config write mask.** The VR10000 manual gives the read-only bit and the hardwired fields, and no full write mask. Settled by an R14000 processor manual, or by a write test on a part that writes each field and reads it back after a cold reset.
 - **Whether the R14000 has Config bit 24 as DSD.** Settled by an R14000 processor manual, or a boot-mode test on a part.
-- **Soft reset preservation on the R14000.** The manual's rule is for the R10000 and R12000. Settled by an R14000 manual, or by reading the Config and CP0 registers after a soft reset (not after a cold reset) on a part.
+- **Soft reset preservation on the R14000.** The manual's rule is for the R10000 and R12000. Whether the R14000 keeps WatchLo across a soft reset is also unknown. Settled by an R14000 manual, or by reading the Config and CP0 registers after a soft reset (not after a cold reset) on a part.
 - **R14000 narrow big-endian store lanes.** The table above is the family rule. Settled by an R14000 manual, or a bus capture of an uncached byte or halfword store on a part with MemEnd set.
 - **R14000 partial LWR upper word.** The manual permits both results. Settled by an R14000 manual's instruction description, or a register test on a part that loads a partial word with bit 31 clear and reads bits 63:32 before and after.
 
@@ -184,3 +185,24 @@ The processor's boot mode word comes from the board: the Origin 300's 500 MHz an
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 5 hardware-only, 16 model approximations listed below.
+
+- Count advances every other processor clock; the page leaves the rate unknown.
+- No counter-overflow interrupt on IP7 for the R14000; the page's interrupt text allows one (inferred).
+- Performance counters update at once, with no two-cycle delay; the page says that delay is the rule to model (inferred).
+- Only event 0 (Cycles) counts; other events hold their value. Event semantics on the R14000 are unknown.
+- Partial LWR in big-endian 64-bit mode keeps the old upper half; the page leaves the choice unknown.
+- Soft Reset clears WatchLo; the page says a soft reset keeps the CP0 registers (inferred).
+- Secondary-cache check bits are never generated or checked, and no Cache Error is posted; the page carries the error rules as inferred.
+- The secondary-cache syndrome (performance control 0, bits 31:23) reads zero outside tests; the page says IRIX reads it on this part.
+- Floating point uses the R12000 input and result rules, with NaN and infinity traps in place of Invalid; the page leaves R14000 arithmetic unknown.
+- FS-set flushing of input denormals and quiet NaNs is not modelled; the page carries the R12000 rule over as inferred.
+- Without a reset-mode word the R14000 keeps a 2 MiB fallback cache; the page says the board words for Fuel and the 600 MHz Origin 300 are unknown.
+- Config bit 24 is a plain mode bit with no delayed-speculative-dirty behaviour; the page leaves whether the R14000 has DSD unknown.
+- Byte order follows the machine's big-endian property, not Config bit 15 from the word; the page ties narrow store lanes to MemEnd.
+- Count reads 1 and Compare reads 0 after reset; the page calls both undefined.
+- Caches read zero after reset; the page does not state cache contents after a cold reset.
+- CP1 control register 0 reads 0x900 on Origin 300 and Fuel: the QEMU manual page says no raw FIR has been read on any R14000, while this page reads one on an Octane (second-hand). Partial: whether the 2019 Octane FIR print is genuine, since that posting was not re-read.
