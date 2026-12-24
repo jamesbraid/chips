@@ -3,7 +3,7 @@
 Also called the Sharp 8 Mbit flash, the LH28F800SUT-70, the IP30 (Octane) boot flash or "flash PROM", and the Intel-style 28F008SA-superset flash (command set compatible with the Sharp LH28F008SA).
 
 Status: transcribed from the published Sharp datasheet, *LH28F800SU 8M Flash Memory*, SMT96107
-(May 1996), printed pages 1 to 14. Page numbers are printed pages, which match the PDF pages. Every claim below
+(May 1996), printed pages 1 to 14. The timing and power-up figures also use the AC, power-up and performance tables on printed pages 24, 28, 30 and 36, and the ordering code is from page 37. Page numbers are printed pages, which match the PDF pages. Every claim below
 was re-read against the published PDF. The one tie to an SGI board is the Octane (IP30) PROM, which accepts only this part's identifier pair `0x00b0` and `0x66a8` and issues this command set
 ([IP30 flash](../../platforms/ip30/flash.md#what-the-prom-does-to-the-flash-prom-417-ip30prombin-program-addresses-read-in-full-unless-noted)); the pin wiring is unknown. The constants, command opcodes and status fields are in `devices/lh28f800su/registers.toml`, and the
 generated reference is `devices/lh28f800su/registers.md`. The 512 KiB part that O2 boards carry is on the
@@ -192,7 +192,7 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 ## Error behaviour
 
 - The status fields (CSR bits 3 to 5, GSR bit 5, BSR bits 5 and 2) are above in [Status register](#status-register-csr-p-12) and [Failure cases](#failure-cases-pp-5-9-12-to-14).
-  An improper command sequence sets CSR bits 5 and 4 together (p. 12, established). `0x50` clears them.
+  An erase attempt that ends in an improper command sequence sets CSR bits 5 and 4 together (p. 12, established). `0x50` clears them.
 - Established: the PROM accepts a finished operation only when the status byte is exactly `0x80`, and otherwise clears the status
   register and fails the operation. The update tool does the same after its busy wait, which it abandons after 20 seconds, and
   verifies the written image against headers and checksums afterwards. Nothing in the read sources retries a failed operation.
@@ -277,3 +277,17 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 Not applicable (algorithms, pixel formats and arithmetic): the part computes nothing visible to software; its program and erase algorithms run inside the write state machine (p. 6) and are not a sequence software performs beyond the commands above.
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 10 hardware-only, 9 model approximations listed below.
+
+- `0x50` clears every status bit and returns to array mode; the page infers an idle status read of `0x80` and calls the read mode unknown. Partial: whether `0x50` changes the read mode.
+- Program and erase finish at once, with no busy window and no `RY/BY`; the page gives 8 µs word program and 0.7 s block erase typical.
+- The `0x20` setup cycle erases the block at its own address at once, before `0xd0`, and a wrong confirm sets no CSR bits 5 and 4; the page says the setup address is not used, the confirm address names the block, and an improper sequence sets both bits.
+- `0x71`, `0x77` and `0x97` are not modelled: the write falls back to array mode, so GSR and BSR reads and the status upload return array data.
+- `0xb0` erase suspend and `0xd0` resume are not modelled.
+- `0x60` is accepted as Intel block lock, with no per-block lock state and no `WP` pin; the page lists no `0x60` and does not import the lock contract.
+- `0x98` answers a CFI query and `0xf0` (AMD probe) selects array mode; the page's command tables list neither. Partial: what the part returns for `0x98` and `0xf0`.
+- `0xe8` write-to-buffer is accepted; the page does not import the page-buffer contract.
+- A 32-bit status read returns the status byte in both halfwords (the Bridge model splits it into two 16-bit reads); the page does not say what a wider read does. Partial: what the second halfword carries on a 32-bit read.
