@@ -79,7 +79,7 @@ alias):
 6. **Poll `NI_VECTOR_STATUS`** for the valid bit: 128 polls, no delay between them for a read and exchange and a one
    microsecond delay for a write in the 6.5.7 source (the shipped kernel binary's delay is 10 microseconds; 16 polls under the logic simulator). A pass that never sees valid is a timeout and
    the whole operation is **retried**: up to 8 times for read and write, 4 times for exchange.
-7. **Judge the reply.** Overrun (bit 62) is an error. The response type in bits 2:0 must be the operation's own type:
+7. **Judge the reply.** Overrun (bit 62) is an error: a write counts it as an attempt and retries (a later matching reply still returns -2), while a read or exchange returns -2 at once (established, `vector_write_node`, `vector_read_node` and `vector_exch_node` in [the Hub page](../hub/README.md)). The response type in bits 2:0 must be the operation's own type:
    4 (address error), 5 (command error) and 6 (protection error) become the matching software errors; anything
    else (including 2 and 7) is a reply error. The echoed identifier, write id and address (31:3) must match what was
    launched, else reply error. Only then is `NI_VECTOR_READ_DATA` read as the result.
@@ -182,7 +182,7 @@ routine); the table's reset is code 2. Consumers gate differently: the IRIX hard
 revision and warns below code 3 and, with more than 32 processors configured, requires code 5 or later; the graphics
 attach routine reads the register on the master node and declines the head below code 4 while its printed warning names
 Hub 2.3 (code 5). IRIX with IMPACT graphics on code 3 printed "requires its master node to have a hub chip of version 2.3 or
-better". The exact immediate and message came from earlier project research and were not re-derived. Observed revisions in
+better". The closing text, "hub chip of version 2.3 or better.", is in the 6.5.22 `mgras.a` and the 6.5.30 IP27 kernel (bounded string lookup in the IRIX binaries); the leading words and the compare immediate were not re-derived. Observed revisions in
 public captures (not re-opened): an Origin 200 without graphics reports "ASIC HUB Rev 3" (2001 Linux boot); an Origin 200
 with KONA/IR2 reports Rev 5 on both nodes (two installs); Onyx2 with InfiniteReality3 reports Rev 5 on both boards
 (summarised fetch, lower confidence); an Origin 2000 deskside reports Rev 5; a two-node Origin 2200 reports "HUB Revision
@@ -200,7 +200,7 @@ max retry 57:48 resets `0x3ff`, tail-timeout wrap 47:32 resets `0xfffe`, credit 
 Port parameters (16 bits): null-packet timeout 15:10 resets 6, max burst 9:0 resets `0x3f0`.
 
 **Routing tables.** 32 meta entries (`0x638000 + 8n`) and 16 local entries (`0x638100 + 8n`), four bits each (published PROM
-manual 108-0170-001 printed p. 4-20), hold the relative turn at the attached router toward a region. Selection for
+manual 108-0170-001 printed p. 4-20), hold the relative turn at the attached router toward a region. The header also defines `NI_BASE_TABLES` (0x630000) but places the two tables at 0x638000 and 0x638100 directly. Selection for
 supported programmed routes (independently reviewed IRIX firmware reading): compare destination node bits 8:4 with the
 issuing Hub's programmed node bits 8:4; equal selects the local table indexed by destination bits 3:0, different selects the
 meta table indexed by destination bits 8:4. M-mode fabric limits destinations to 0 to 255. The nibble is relative to the
@@ -350,3 +350,25 @@ Checklist: complete
   IRIX 6.5.30). A peerless Hub that reported reason zero would therefore panic IRIX on its first bus error, which the one-node
   Origin 200 and Origin 2000 reach through their empty-slot probes (inferred from the register rule above).
 - **Chip revision reset.** The IRIX register table's reset for bits 7:4 is 2 (Hub 2.0); fielded Hubs report 3 and 5 as listed above.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 14 hardware-only, 17 model approximations listed below. Partial: which register the stock PROM's link diagnostic vector-writes and which port error it reads (the manual page has a vector write of `NI_IO_PROTECT` and a vector read of `NI_PORT_ERROR`; the PROM image was not disassembled here).
+
+- Vector to a route nothing answers: the model leaves the status untouched, so the poll times out; the page leaves the hardware answer unknown.
+- Vector past a Hub-to-Hub peer: the model answers address error (type 4), one of the page's two candidates; the page leaves it unknown.
+- Peerless link reset: the model latches port error bit 37 on the one Hub; the page leaves whether a peerless Hub latches it unknown.
+- Link reset: completes at the write with no duration; the page leaves the duration unknown.
+- Port error: writing ones clears the bits; the page leaves whether writes clear unknown.
+- Clearing alias `0x600380`: a read returns 0 and clears; the page does not say what the read returns.
+- Vector status `0x600300`: a write of zero clears the status; the IRIX register table marks its fields read-write, and the page states no write effect.
+- Port reset bit 0: restarts the whole machine; the page leaves whether it reaches beyond one node unknown.
+- Port reset bit 7 alone: logged, no effect; the page leaves it unknown.
+- Diagnostic bit 0: acts only on a vector write sent to a Router, counting in its check-bit field (15:8), never the sequence field (7:0); a direct Hub-to-Hub link counts nothing. The page leaves reads and reply data unknown.
+- Diagnostic bit 6 (port disable): stored, not acted on; the header names it a port disable.
+- Protection and I/O protection: stored, never enforced; an incoming warm reset is not modelled, so protection bit 0 does not gate a reset.
+- Vector overrun (bit 62): never set; the page's software path tests it.
+- Network-interface error interrupt (bank 1 bit 62): never fires; the page rates the interrupt established.
+- N mode: bit 18 is stored, but the address map stays in M mode; the page describes N-mode windows as established.
+- Revision: power-on code is 3 by default and 5 on the gigachannel, Origin 2000 and Onyx2 products; the table's reset of 2 is never used. The page lists an Origin 200 with KONA/IR2 at 5 on both nodes, which the Origin 200 model does not reproduce unless it is the gigachannel.
+- Status reset: sets bit 28 (reason) on every Hub until its link comes up, following the page's inference; the register table gives bits 30:28 as 0 at reset.
