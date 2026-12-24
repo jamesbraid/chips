@@ -57,6 +57,10 @@ longest transfer is 65535 lines. Addresses are cache-line aligned.
   writes the length register with a plain length and no busy bit; the header says a legitimate write sets busy and clears
   error. The kernel then waits until the notification word stops reading as the busy marker, so the notification word holds that marker, not zero, until the transfer completes. The kernel expects the engine to store a final status word at the notification address when the transfer ends (the kernel's expectation; what the hardware stores on success is unknown, see below). The kernel decides busy from the
   notification word it owns, and uses the status register only for "busy or error" when choosing an idle engine.
+  **What success means to Linux (established, `bte_copy` in `arch/ia64/sn/kernel/bte.c`, linux-sn2 `641358e48ce9`).** The
+  wait ends on any value other than the busy marker, and only bit 16 of that value is then tested: clear is success, and no
+  other bit is read. So a completed copy can be modelled with 0, but that is not a statement of what the SHub stores.
+  A test that tells them apart reads the notification word after a copy on a real SHub 1; no held source settles it.
 - **Hazard from the header (inferred).** Reading the control register terminates the transfer in progress, and stopping
   one engine can disturb the other, so error recovery resets both.
 - **Modes the kernel uses.** `notify` (bit 4) always; `zero fill` (bit 0) for memory clears, where the source address is
