@@ -189,7 +189,7 @@ offset = 0x100
 access = "rw"
 width = 32
 grade = "established"
-doc = "Input DMA ring buffer base: the 40-bit physical address shifted right 8, with bit 29 set. The driver says bit 37 of the address (bit 29 here) must be set, and that it enables cache coherence. The ring is up to 8 KiB, 256 byte-aligned. The driver also writes this register once with the output buffer's address even when only output is used, because the input channel carries stray data otherwise (the driver quotes the NT driver on this)."
+doc = "Input DMA ring buffer base: the 40-bit physical address shifted right 8, with bit 29 set. The driver says bit 37 of the address (bit 29 here) must be set, and that it enables cache coherence. The ring is up to 8 KiB, 256 byte-aligned. Linux writes this register once at attach with the input buffer's address, even when only output is used, because the input channel carries stray data otherwise (its comment quotes the NT driver on this)."
 
 [registers.comm1_ctl]
 name_source = "public"

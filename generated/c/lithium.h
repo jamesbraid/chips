@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1194e3dc7d8c6dab3366fb77d40b3321a983d0f26431af9b7112466ea03a3d7a */
+/* input sha256 6b1470d04020fb521f2af890d9d2bb240b37e4f4088e3a6462591bf216e72cd1 */
 /* Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge
  * window and the audio engine, as SGI's Linux platform code names them */
 #ifndef LITHIUM_GEN_H
@@ -112,9 +112,9 @@
  * Input DMA ring buffer base: the 40-bit physical address shifted right 8, with
  * bit 29 set. The driver says bit 37 of the address (bit 29 here) must be set,
  * and that it enables cache coherence. The ring is up to 8 KiB, 256
- * byte-aligned. The driver also writes this register once with the output
- * buffer's address even when only output is used, because the input channel
- * carries stray data otherwise (the driver quotes the NT driver on this).
+ * byte-aligned. Linux writes this register once at attach with the input
+ * buffer's address, even when only output is used, because the input channel
+ * carries stray data otherwise (its comment quotes the NT driver on this).
  */
 /* comm1_base: rw32, space audio, reset unknown */
 #define LITHIUM_COMM1_BASE_OFFSET                    0x100u /* established */

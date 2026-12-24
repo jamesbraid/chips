@@ -29,13 +29,13 @@ platform is in [platforms/visws](../../platforms/visws/README.md).
   root bridge objects start the I/O pools at `0x1000` for B and `0x9000` for A). Neither bridge has a prefetchable range. How the bridge
   decodes these (base and limit registers or fixed) is unknown: the HAL never programs a Lithium register for it.
 - **An audio DMA engine (established).** The same chip holds a serial link to an Analog Devices AD1843 codec and two DMA
-  channels, at a third window, `0xff001000`, driven by SGI's own sound driver. The audio interrupt is Cobalt line 22.
+  channels, at a third window, `0xff001000`, driven by SGI's own sound driver. Its interrupt is Cobalt line 22 by Linux's word alone (inferred; the NT driver connects no interrupt, see [interrupts](#interrupt)).
 - **Other windows in the same region are not audio (unknown).** The PROM's boot code on Lithium generation 5 copies a table into
   a 4-page window at `0xff018000` (gated on the stamp at `0xff01c004`), and the region also has windows at `0xff004000` and
   `0xff01c000`; see [boot-path.md](../../software/firmware/visws/boot-path.md). Neither the NT audio driver (all three builds) nor the
   Linux driver touches these windows ([audio.md](audio.md)), so what they are is unknown. The table is a 256-dword block from the PROM's data module in which 117 dwords are
   written (the others hold a filler value the copy skips); the copy is the only access to the window recorded, and no read of it back was traced (established).
-  Unpacking the 1.1005 data module and decoding those dwords, or a specification, would settle it.
+  Unpacking the 1.1005 data module and decoding those dwords, or a specification, would settle it. The QEMU manual page for the chip (`docs/system/i386/sgi/lithium.rst` at sgi-origami `d21ddde88792`) also lists, from PROM 1.1005 with the role untraced, an 8 MiB window at `0xfc800000` (bridge A) and one at `0xfd800000` (bridge B), and the IEEE 1394 link's window at `0xfe000000`, which chip decodes is unknown.
 - **Other functions are unknown.** The video input and output paths and the Arsenic link belong to the Cobalt
   graphics pages. Whether the Lithium has a memory path of its own is unknown; a 1999 post says "Lithium chipset", by
   context the I/O side.
@@ -199,7 +199,7 @@ The chip sits behind x86 processors, so its words are little-endian as the CPU s
 
 ## Revision differences
 
-Several generations are visible in shipped code, established: the PROM maps bridge B's revision byte and the build-stamp word at `0xff01c004` to a Lithium generation, 1 when the byte is zero, 2 to 5 for four stamp values and 6 above the last, and treats generation 5 (`0x366c3dfb`) specially (the `0xff018000` table window and the `0x4100` host-control store; see [boot-path.md](../../software/firmware/visws/boot-path.md#older-releases-and-reset)); the HAL carries one interrupt vector table for each of three board generations, with the same value for line 22 in all three ([audio.md](audio.md#4-interrupts)); and the bridge revision byte at window `+0x08` decides where the bus number lives (zero: top byte of `+0x40`; above zero: `+0x44`). The registers' differences between generations beyond these are unknown; a Lithium specification or a PROM for generations 1 to 4 would settle it.
+Several generations are visible in shipped code, established: the PROM maps bridge B's revision byte and the build-stamp word at `0xff01c004` to a Lithium generation, 1 when the byte is zero, 2 to 5 for four stamp values, 6 above the last and -2 for any other value, and treats generation 5 (`0x366c3dfb`) specially (the `0xff018000` table window and the `0x4100` host-control store; see [boot-path.md](../../software/firmware/visws/boot-path.md#older-releases-and-reset)); the HAL carries one interrupt vector table for each of three board generations, with the same value for line 22 in all three ([audio.md](audio.md#4-interrupts)); and the bridge revision byte at window `+0x08` decides where the bus number lives (zero: top byte of `+0x40`; above zero: `+0x44`). The registers' differences between generations beyond these are unknown; a Lithium specification or a PROM for generations 1 to 4 would settle it.
 
 ## Interrupts from PCI devices (established, with a caveat)
 
@@ -280,7 +280,7 @@ through a stored pointer elsewhere was not searched.
 | interrupts | [the audio interrupt](#interrupt) and [PCI interrupts](#interrupts-from-pci-devices-established-with-a-caveat) |
 | DMA and descriptor formats | [audio DMA](#dma) and [the NT driver's reading](#the-dma-engine-as-the-nt-driver-programs-it) |
 | byte order | [byte order and widths](#byte-order-and-widths) |
-| error behaviour | Unknown: only the audio overflow and underflow bits and the bridge master-abort bit are used by any code, see [the unknowns table](#unknown-and-what-would-settle-it); would be settled by the Lithium specification or a hardware trace |
+| error behaviour | Unknown: only the audio overflow and underflow bits, the host control link-failure bit, the bridge master-abort bit and the bridge error word at `+0x48` are used by any code, see [the unknowns table](#unknown-and-what-would-settle-it); would be settled by the Lithium specification or a hardware trace |
 | timing and ordering | [per-period traffic and ordering](audio.md#5-per-period-traffic-and-ordering-the-cost-of-hosting) |
 | revision differences | [revision differences](#revision-differences) |
 | software expectations | [what the NT driver confirms](#what-sgis-nt-audio-driver-confirms-sgisoundsys-522) |
@@ -290,3 +290,32 @@ through a stored pointer elsewhere was not searched.
 | board wiring | [what the chip is](#what-the-chip-is) and [the interrupt page](../../platforms/visws/interrupts.md) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 10 hardware-only, 24 model approximations listed below.
+
+- Bridge words `+0x04`, `+0x06`, `+0x40` and `+0x46` reset to 0. The page calls every reset value unknown.
+- Bridge revision byte `+0x08` reads 1. The page gives only zero and nonzero, with the values unknown.
+- Bus numbers reset to `0xff00` on bridge B and `0xff01` on bridge A. Partial: whether bridge B is bus 0 on a real machine; the QEMU manual page cites a registry export this repository does not hold.
+- Each bridge window decodes 4 KiB. The page says the extent is unknown.
+- The 540 uses the 320's memory and I/O windows. The page has them only as inferred to match.
+- Port configuration cycles reach bus 0 through bridge B and bus 1 through bridge A. The page says how the two bridges split these is unknown.
+- A window cycle for the other bridge's bus master-aborts, and a read of an absent device returns all ones with bit 13 of `+0x06` set. The page calls error reporting unknown.
+- Bus-master addresses at `0x80000000` and above are not forwarded, which caps masters at 2 GiB. The page says what masters reach is unknown.
+- Processor I/O below `0x8000` goes to bridge B and from `0x8000` to bridge A. The page says whether that split is a decode is unknown.
+- Interrupt enable `+0x46` and interrupt mask `+0x14` reset to 0. The page calls both reset values unknown.
+- Trigger pointer and mask are stored and raise nothing, and status bits 1, 3 and 15 never set. Partial: whether a real engine sets the trigger bits (audio question 2 in [the open questions](../../questions/visws-audio-open.md)).
+- An output channel that underflows holds its pointer, sets status bit 2 and gives no credit for idle time. Partial: whether an underflowed channel repeats its last sample or stops (audio question 3).
+- An input channel that overflows sets status bit 0 and keeps one step free. The page calls overflow behaviour unknown.
+- Host control reads back bit 0 once link enable is set, with bits 1 and 2 clear, and stores bit 8. The page calls the read-back and bit 8 unknown.
+- Codec INIT clears 600 microseconds after the link comes up (reset released and link enable set). The page gives 400 to 800 microseconds from reset release, not the point.
+- A codec command written during INIT is held busy until INIT clears. Partial: whether hardware holds busy through INIT or shows INIT already clear (audio question 4).
+- A codec command while the link is down or in reset is refused and logged. The page calls this unknown and suggests dropping the write with busy clear.
+- The time counter counts at 1 MHz from the machine's virtual clock, starting at reset. The page infers the rate and names no clock source.
+- Reads of the time counter never tear across a carry. Partial: torn reads near a carry (audio question 9).
+- Format values 2 and 3 are taken as 16-bit. The page defines only 0 and 1.
+- Sample rates are clamped to 4 to 54 kHz. The NT driver's list includes 56000 Hz (audio page, section 7).
+- The silence word at `+0x500` and the words at page two `+0x98` and `+0x9c` are plain storage that reads back. The page calls their meaning unknown.
+- A mono input row takes the mean of the two sides. The page calls mono behaviour unknown.
+- Video-locked sampling (registers 16 and 19) is not modelled. The page documents the NT driver writing them when an application selects a sync source.
