@@ -11,6 +11,16 @@ From the Philips SAA7184/SAA7185B preliminary specification of 3 July 1996, page
 
 The IRIX driver agrees: it reads the chip only this way (to probe it and to find the revision) and answers every register read from its own copy of what it wrote.
 
+## Reset, formats and timing
+
+From the same specification (**established**):
+
+- Reset (`RES` low) aborts any bus transfer, puts every digital I/O pin in input mode and sets register `0x3a` to `0x1f`, `0x61` to `0x06`, and `0x6c` and `0x7a` to `0x00`. It does not change the other registers (page 9).
+- The pin list has no interrupt output and the chip is not a bus master.
+- The I2C slave takes transfers at up to 400 kbit/s (page 9). The pixel master clock `LLC` is 27 MHz.
+- Pixel input is CCIR 601 levels as 8-bit multiplexed Cb, Y, Cr (CCIR 656) on the MPEG port, or on the video port either that or 16-bit Y with multiplexed Cb and Cr (pages 9 and 10).
+- `VER` is `100` for the current version and changes with any version that has a different programming model.
+
 ## Registers IRIX loads
 
 Source: IRIX 6.5.30 `mvp.o`, SHA-256 `214b4dfbf57dcdc0dd7a71ff45ce79ae5ab09f2243076c6338436d9d684c5431`; table at `.data` `0x268`, chip descriptor `.data` `0x6a8`. **Established** as what the driver writes. It writes the column for the timing in force in ascending order, in auto-increment runs (`0x92ec`), skipping the reserved `0x3b` to `0x41` and `0x74` to `0x76`.
@@ -90,3 +100,24 @@ Individual fields are also reachable through the driver's [control interface](..
 ## Unknown
 
 The power-on register values beyond the few the data sheet gives as reset defaults, and which module connectors the encoder's outputs drive. A module schematic would settle the second.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers IRIX loads](#registers-irix-loads) |
+| reset values | [Reset, formats and timing](#reset-formats-and-timing); Unknown: the power-on value of the registers a reset leaves alone; would be settled by a data sheet that lists them |
+| bring-up sequence | [Start-up order](../../platforms/ip32/media-modules.md#start-up-order) |
+| interrupts | Not applicable: the pin list has no interrupt output |
+| DMA and descriptor formats | Not applicable: the chip is not a bus master |
+| byte order | [Bus behaviour](#bus-behaviour): registers are single bytes and the subaddress auto-increments |
+| error behaviour | Unknown: the response to a subaddressed read or to a write to an undefined subaddress; would be settled by a Philips application note or a later data sheet |
+| timing and ordering | [Reset, formats and timing](#reset-formats-and-timing) and [Accesses after start-up](#accesses-after-start-up) |
+| revision differences | [Reset, formats and timing](#reset-formats-and-timing) (`VER`) and the [detection table](../../platforms/ip32/media-modules.md#module-chips-and-how-irix-identifies-them) |
+| software expectations | [Registers IRIX loads](#registers-irix-loads) and [Bus behaviour](#bus-behaviour) |
+| pixel formats and arithmetic | [Reset, formats and timing](#reset-formats-and-timing) |
+| algorithms | Not applicable: the encoding and filtering act on the analog output only, which no software reads back |
+| errata and driver workarounds | Unknown: no erratum sheet is held and no driver workaround is named; would be settled by a Philips errata sheet |
+| board wiring | [Module chips](../../platforms/ip32/media-modules.md#module-chips-and-how-irix-identifies-them); Unknown: which module connectors the outputs drive; would be settled by a module schematic |
+
+Checklist: complete
