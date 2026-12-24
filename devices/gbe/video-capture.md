@@ -74,6 +74,11 @@ established from the addresses given unless marked.
 - **Region** (`mvp.so` `0x4121e8` to `0x412354`), inclusive edges, for a capture of W pixels by H field lines at
   origin (x, y): left = x, top = y, right = left + W + 1, bottom = top + 2H. With full screen, W is doubled in the
   right edge (a 2:1 reduction) and the origin is forced to 0. W and H start from the video timing standard.
+- **Unknown**: which two of the W + 2 programmed columns do not reach the buffer, and so whether the first captured
+  pixel is column `left` or `left + 1`. Neither binary says. The specification (section 2.12) asks only that the
+  rectangle enclose the pixels to be captured before filtering. That the chip writes W pixels a line is inferred from
+  the library handing the buffer on as an image W wide. A statement of how the capture filter pipeline starts a line
+  would settle it.
 - **No descriptor DMA** (`mvp.o`): the data word at `+8` is 1, so the start routine copies the five tile words into
   `VC_4` to `VC_8` (`0x7bc` to `0x7e0`) and writes `VC_3` with the field bit alone; `vc_discdmaenb` is never set.
   No store to that data word was found (**inferred** that none exists).
