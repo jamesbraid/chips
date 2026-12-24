@@ -84,7 +84,8 @@ Distribution vector, 32 bytes: one bit per destination, even node ids from the b
 
 The 24 bits 81:58 of the UV1 header (bits 44:21 on UV2 and UV3: replied_to at 21, msg_type 24:22, canceled 25,
 unused 44:26) are copied in order into queue bytes 12 to 14, eight bits per byte, lowest bit first; the UV1 sequence
-(bits 56:41, and 93:78 on UV2 and UV3) goes to queue bytes 16 and 17. The copy rule is the driver's own comment on the
+(bits 56:41, and 93:78 on UV2 and UV3) is declared at queue bytes 16 and 17 (byte 17 is in doubt, see the queue
+entry below). The copy rule is the driver's own comment on the
 queue entry struct, not a hub reference (inferred). The prose block above that struct gives the UV2 sequence as "bits
 70-78", which disagrees with the header struct's field comments (bits 93:78); the field comments are used here.
 
@@ -118,6 +119,15 @@ rest comes from the payload and header bits above. The same entry struct is used
 | 18 to 19 | unused | |
 | 20 to 23 | number_of_cpus | filled in at the destination |
 | 24 to 31 | unused | |
+
+The header comment on the entry struct says an entry holds only 17 usable bytes, byte 15 included, quoting a hub
+specification that is not held; that is the figure in the `PAYLOAD_QUEUE_ENTRY_BYTES` row of
+[constants](registers.md#constants). The same header's payload comment says two header bytes are carried after byte 14 and
+the first of them is overwritten by the vector in byte 15, which leaves one sender byte, byte 16; the struct and the
+comment block above it put a 16-bit sequence at bytes 16 and 17 (linux-5.3 `uv_bau.h`). The driver only writes the
+sequence into the send header and never reads it, or number_of_cpus, from the queue (linux-5.3 `tlb_uv.c`).
+Unknown: whether the hub delivers byte 17, and which sequence bits byte 16 holds; the hub specification or a queue dump
+from a UV system would settle it.
 
 The queue is 20 entries from a 32-byte-aligned base, all zero after init (message type no-op). Before UV4 the
 `first` register holds the home node number at bit 49 over the queue's offset and the kernel keeps the tail; on UV4
@@ -162,4 +172,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 5 hardware-only, 0 model approximations listed below. Partial: the removal commit `39297dde7390` is not confirmed (no match in the Library Linux history, and the public-inbox backend was down); the queue entry wording "17 usable" in [registers.toml](registers.toml) disagrees with the queue table above, and fixing it means regenerating the generated tree outside this directory.
+Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 6 hardware-only, 0 model approximations listed below.
