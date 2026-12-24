@@ -68,7 +68,7 @@ indexed by context; the context configuration handle's interrupt select field pi
    interrupt registers are `gr0_tlb_int0_config`, `gr0_tlb_int1_config`, `gr1_tlb_int0_config`, `gr1_tlb_int1_config`
    in the UV1 to UV4 register maps. The register for core *n* is the chiplet's `int0` register plus *n* times the distance between its
    `int0` and `int1` registers (0x40), so the 16 registers of a chiplet sit at that stride from `int0`; the maps list only the first
-   two of each chiplet (established, `grufile.c`; that the stride holds for all 16 is **inferred** from the driver).
+   two of each chiplet (established, `grufile.c`; that the stride holds for all 16 is **inferred** from the driver). Chiplet 1's block is not at a fixed offset from chiplet 0's across generations: its `int0` register is 0x400 above chiplet 0's in UV1 and 0x600 above it in UV4 (established, the offsets in the [uv1](../uv1/registers.toml) and [uv4](../uv4/registers.toml) register files).
 4. **Flush the GRU TLB** when a mapping changes by writing the TLB global handle (address, mask, address space id,
    page size, count, context bitmap) with the invalidate opcode and polling its status (established).
 
@@ -140,3 +140,7 @@ handle. A UV hub reference would settle them; so would a trace of a UV system (n
 | board wiring | Not applicable: the GRU is inside the hub; its interrupts are hub APIC messages set by the `gr*_tlb_int*_config` registers, with no board-level pin |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 10 hardware-only, 0 model approximations listed below. Partial: whether the driver's 18-bit mask for `tri0` (53:32) or the struct's 22-bit width is what the hardware decodes; the `CCH_DW0` rows with no description in [registers.md](registers.md) (their bit positions match the mainline `gruhandles.h`, but the text needs a `defs-gen` run that was not done in this read).
