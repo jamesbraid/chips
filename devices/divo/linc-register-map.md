@@ -82,7 +82,7 @@ Word layout (bit 63 is the top). The opcode is the top six bits:
 | `0x00` | video library, write byte | bits 57:32 board address, bits 7:0 data | SE |
 | `0x02` | video library, write word | bits 57:32 board address, bits 31:0 data | SE |
 | `0x03` | video library, write control; kernel, event mask | bits 57:52 control index, bits 15:0 data (library); the kernel's mask word uses index `0x15` and 32 data bits | SE |
-| `0x09` | kernel, reset sequence | bits 40:0 and 47:41 carry a DMA address: the second 4 KiB half of the packet buffer (the packet ring base, section 6) | SE (shape), I (meaning) |
+| `0x09` | kernel, reset sequence | bits 40:0 and 47:41 carry a DMA address: the packet ring base, 8 KiB into the packet buffer (section 6; 64 entries of 128 bytes, the count `0x0a` announces) | SE (shape), I (meaning) |
 | `0x0a` | kernel, reset sequence | data `0x40`: the number of packet-ring entries | SE (value), I (meaning) |
 | `0x0b` | kernel, after each interrupt pass | low 32 bits: index of the last packet consumed | SE (shape), I (meaning) |
 | `0x0c` | kernel, reset sequence | a DMA address: the start of the packet buffer | SE (shape), I (meaning) |
@@ -143,7 +143,7 @@ reset the driver writes `0xffffffff` to the dword at entry offset `0x78` and `0`
 and announces the buffer and ring size with the mailbox words in section 3. An entry is **valid when its dword at
 `0x7c` is non-zero** (the board writes it last). The handler consumes from the entry after its saved index, clears the
 dword, processes the packet, stops at the first invalid entry or after 64 entries, then sends opcode `0x0b` with the
-index. Word 0 of the entry is the type.
+index. Word 0 of the entry is the type. The saved index before the first packet is not given here, and it sets the first entry read. **Unknown**: its initial value; would be settled by the ring setup in the 2.4 IP27 `divo_intr.o` and `divo_init.o`.
 
 | Type (word 0) | What the host does | Rating |
 |---|---|---|
