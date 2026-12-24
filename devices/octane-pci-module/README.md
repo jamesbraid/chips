@@ -59,7 +59,7 @@ Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 | Property | Value | Grade | Source |
 |---|---|---|---|
 | SGI name | "OCTANE PCI Module"; the Technical Report calls it the "PCI Card cage" | established | 007-3547-001 title and text; *OCTANE Technical Report* printed page 3-10 and section 3.1.5.2 |
-| Assembly part and board name | `030-0952-005`, `hinv` name `XTALKPCI` (no underscore; the one-slot adapter's is `XTALK_PCI`) | established | 37 of 40 distinct module barcodes (the other three are `-007` and `-009`, next row) in public `hinv -mv` captures of Octane and Octane2 machines (53 inventories print a module line, in the project's hinv archive of 2026-12-17); SGI's part list also names `030-0952-005` "Octane PCI card cage" |
+| Assembly part and board name | `030-0952-005`, `hinv` name `XTALKPCI` (no underscore; the one-slot adapter's is `XTALK_PCI`) | established | 37 of 40 distinct module barcodes (the other three are `-007` and `-009`, next row) in public `hinv -mv` captures of Octane and Octane2 machines (53 inventories print a module board line, in the project's hinv archive of 2026-12-17); SGI's part list also names `030-0952-005` "Octane PCI card cage" |
 | Revisions seen | `-005` revisions A (2 barcodes), B (4), C (7), D (6), E (18); `-007` rev B (1); `-009` rev A (1) and rev B (1) | established, as a set of specimens; later or other revisions unknown | the same captures |
 | Barcode form | three letters and three digits, for example `KLA035` | established | the same captures |
 | Marketing number | `013-2304-001` | inferred, weak | one reseller title; not legible on a photographed unit |
@@ -103,8 +103,8 @@ The QEMU `sgi-octane-pci-cage` model takes slot N as device N, so it offers devi
 ## Interrupt wiring
 
 Device N: INTA and INTC reach Bridge interrupt pin N, INTB and INTD reach pin `N ^ 4`, so slot 1 uses pins 1 and 5, slot 2 pins 2 and 6, slot 3 pins 3 and
-7. **Inferred.** Two public drivers agree on this default (OpenBSD `xbridge_intr_map`, whose header comment says pins B and D of devices 0 to 7 map to sources
-4 to 7 then 0 to 3; Linux `pci-xtalk-bridge.c`, `int_mapping[slot][1] = slot ^ 4`), and IRIX's `pcibr_intr_bits` applies it (below). Both drivers also override it per
+7. **Inferred.** Two public drivers agree on this default (OpenBSD `xbridge.c`: `xbridge_intr_map`, and the "interrupts" part of the file's opening comment, give pins B and D of devices 0 to 7
+sources 4 to 7 then 0 to 3; Linux `pci-xtalk-bridge.c`, `int_mapping[slot][1] = slot ^ 4`), and IRIX's `pcibr_intr_bits` applies it (below). Both drivers also override it per
 board (Linux for the IP27 BaseIO and the IP30 system board, both to pin 4, and the Origin 200 board to pin 3; OpenBSD notes that the wiring of pin B may vary and routes an onboard IOC3's pin B to the first empty slot), so it is a property of each board's traces and no trace of this module is held; a rule that matches every
 platform is not independent evidence for this one. The Bridge's pins send an XIO interrupt packet to HEART (widget 8); which bit is the OS's choice,
 established for Linux's code and unknown for IRIX. The Bridge's own interrupt registers are on [the Bridge page](../bridge/README.md#register-inventory). Cards that use INTB (an add-in IOC3's SuperIO) are where a wrong rule would show.
@@ -117,12 +117,16 @@ established for Linux's code and unknown for IRIX. The Bridge's own interrupt re
   repeats a number the onboard devices use. A card with an identity record gets its own `Location: /hw/node/xtalk/13/pci/N` line (a Cad Duo shows `PCI_ENET`). **Established.**
 - Flash window: the IRIX flash driver probes `0xc00000`, then `0xe00000`, of the Bridge it is pointed at ([IP30 flash page](../../platforms/ip30/flash.md#address-window-and-size)). Whether this module fits a flash part on either select, and what a Bridge with nothing fitted answers there, is **unknown**: no source held names a part on the module and the Bridge specification does not state an unpopulated select's answer ([the Bridge page](../bridge/README.md)). A read of widget 13 offset `0xc00000` on a module would settle it, with the repository owner's approval.
 - `/etc/ioconfig.conf` rows `/hw /node /xtalk /13 /pci /N` (007-3547-001 Table 3-1, **established**).
-- The PROM's own listing for widget 13 (board name, an `ASIC BRIDGE` line): **unknown**; no Octane PROM console transcript that lists the module is held (the 56 archived `hinv` files that print `XTALKPCI` are all IRIX `hinv` output, none with an `ASIC BRIDGE` line, searched 2026-12-17; the same search finds that line in other captures, so it can hit). A PROM `hinv -v` capture from an Octane with the module fitted would settle it. The shipped IP30 PROM image
-  (`IP30prom.bin`) carries a chip listing under "Chips/NICs" with the formats `bridge(rev %c)`, `xbow(rev ...)`, `heart(rev %c)` and
-  `ioc3(rev %d)`, and the text `unknown widget partno=0x%x` (established, strings only; the routine was not read). So that
-  PROM prints a Bridge revision letter, not the IP27 PROM's `ASIC BRIDGE Rev N` line, and whether it lists widget 13
-  is unknown; reading that routine in the image would settle it without a capture. The PROM's widget probe
-  reads the module's window only if the Crossbow link is alive ([xio-slots](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)).
+- The PROM's own listing for widget 13: plain `hinv` at the Command Monitor prints `PCI Bus: XTALKPCI (13)` and then one
+  `PCI Device: slot N vendor 0x... part 0x... rev R` line per card, with no Bridge line (**established**: two `>> hinv` transcripts, the
+  comp.sys.sgi message `1122019988.056728.192720@f14g2000cwb.googlegroups.com`, card in slot 2, and Gentoo bug 568912, card in slot 1; the
+  shipped `IP30prom.bin` 6.5 Rev 4.17 holds the `PCI Bus` text and, at file offset `0x96da8`, the `slot %d vendor 0x%x part 0x%x rev %d` format).
+  In the project's hinv archive 56 `hinv` files name `XTALKPCI`: 53 carry the IRIX `XTALKPCI Board` line and three are short listings in this
+  PROM form, none with an `ASIC BRIDGE` line. The same image has a second chip listing under "Chips/NICs" with the formats `bridge(rev %c)`,
+  `xbow(rev ...)`, `heart(rev %c)` and `ioc3(rev %d)`, and the text `unknown widget partno=0x%x` (established, strings only; the routine was not
+  read). Whether that listing prints a revision letter for widget 13 is **unknown**; a PROM `hinv -v` capture from an Octane with the module,
+  or reading that routine in the image, would settle it. The PROM's widget probe reads the module's window only if the Crossbow link is alive
+  ([xio-slots](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)).
 - Software behaviour: IRIX's `pcibr_intr_bits` (IP30 `unix` `0xa800000020049bdc`, read in full; the IP27 kernel's copy at `0xc000000000078108` is identical)
   takes the device number `n` kept at byte `+0x21c` of the device record, maps pin A or C to Bridge input `n` and pin B or D to input `n ^ 4`, and returns 0 when `n`
   is not below the slot count passed in. A board may override it through `pcibr_hints_intr_bits` (`0xa8000000200499c8`), but nothing in the IP30 kernel calls that function (no call site in its disassembly), and the kernel registers no board callback for `030-0952-` (the string is absent; `030-1062-` and `030-1275-` are present, so the search can find a prefix). The IP30 startup code's only Bridge hints are for the system board's widget 15 (device 2 hosts slot 4). So no IRIX hint overrides the pin rule for the module (**established**, shipped IP30 kernel; the 6.5.7 source has no such callback either).
@@ -133,7 +137,7 @@ established for Linux's code and unknown for IRIX. The Bridge's own interrupt re
 | Section | Answer |
 |---|---|
 | register map | The module has no register of its own: its Bridge's map is [the Bridge register page](../bridge/registers.md) and the port and widget are under [Crossbow port and the Bridge on the module](#crossbow-port-and-the-bridge-on-the-module) |
-| reset values | Unknown: the module's Bridge revision is not held and its reset state after the Crossbow link comes up is not read; would be settled by an Octane PROM capture of widget 13 or a widget-identification read, plus the [Bridge reset expectations](../bridge/README.md#reset-expectations) for the revision found |
+| reset values | Unknown: the module's Bridge revision is not held and its reset state after the Crossbow link comes up is not read; would be settled by an Octane PROM `hinv -v` capture that lists widget 13 or a widget-identification read, plus the [Bridge reset expectations](../bridge/README.md#reset-expectations) for the revision found |
 | bring-up sequence | [Slot device numbers](#slot-device-numbers) and [the PROM's probe order](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets); the Bridge sequences are on [the Bridge page](../bridge/README.md#software-expectation-sequences) |
 | interrupts | [Interrupt wiring](#interrupt-wiring) |
 | DMA and descriptor formats | Cards DMA through the Bridge; the module adds no descriptors. Translation: [the Bridge page](../bridge/README.md#how-irix-6523-picks-a-dma-translation) |
@@ -165,7 +169,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 9 hardware-only, 8 model approximations listed below. Partial: the hinv counts are not reconciled (53 inventories at line 62, 56 archived files at line 120), and the archive was not re-counted; the OpenBSD interrupt-map header wording (line 106) was not located in the lines read.
+Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 9 hardware-only, 8 model approximations listed below.
 
 - Bridge revision: the model reports revision 4 for the cage (`bridge_revision`); the page calls it unknown.
 - Board identity: the model reports part 030-0952-005 revision E with a synthetic barcode, which names no real unit.
