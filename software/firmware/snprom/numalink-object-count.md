@@ -84,13 +84,12 @@ controller, as each router sees it through its mailbox) must return a different 
 count and the serial does not matter. Seeding `SCRATCH0` differently per router would also give distinct geoids, but a non-zero first read makes the
 PROM treat the router as advertised and skip its own set-up for it, so it is a different run.
 
-**What hardware presents.** Not read from any hardware or any held capture: **unknown**. What is held:
+**What hardware presents.** No hardware capture is held; the controller firmware answers it:
 
-- The Altix 3700 Bx2 CR-brick holds both NL4 routers and one L1 (guide 007-4377-002, p.72 and Figure 5-2 name them router A and router B;
-  [altix-3700-bx2.md](../../../platforms/sn2/altix-3700-bx2.md)). That both routers then answer the same rack and bay, so that only the slab or slot
-  answers can tell the two apart, is **inferred** (the module id is a brick property, [brick-identity.md](../../../platforms/sn2/brick-identity.md#the-module-id);
-  no capture shows what the L1 answers to a router's request). That the L1 answers slab 0 for router A and 1 for router B follows the node convention (a C-brick's second node answers slab 1,
-  [numalink-neighbours.md](numalink-neighbours.md#a-second-node-that-runs-its-own-prom-the-two-node-brick)) but is **inferred**, not read.
+- **A CR-brick's one L1 answers both routers, and they differ in the slab** (established, L1 1.62.1; sysco
+  `software/firmware/l1/arm-vortix-channels-1.62.1.md`). Both get the same rack, bay and type `@` and slot 0; the slab is the L1's
+  channel number, **4 for router A and 5 for router B** (router A being the L1's `RTR T`). The four nodes get slabs 0 to 3. So the
+  PROM counts two routers. A model that answers 0 and 1 also counts two, but gives the routers the wrong geoids.
 - An R-brick holds one router and has its own L1 ([bricks.md](../../../platforms/sn2/bricks.md)); two R-bricks differ by bay, which is the lowest
   rack unit the brick occupies ([brick-identity.md](../../../platforms/sn2/brick-identity.md#the-module-id)). Established for the module-id rule,
   inferred for the PROM's answer.
@@ -109,4 +108,4 @@ geoid, `0xffaa98c0`) was not read, so whether such a pair goes through board wal
 | 1 | Would two routers with equal module, slot and slab but different serials merge? | Yes. | established |
 | 2 | Which identity does the PROM read for a router, and from where? | The router's system controller, three requests through the router's mailbox registers: `0x0003`, `0x0013`, `0x000e`. Not the router's registers, not a serial. | established |
 | 2 | Is a NL4 router's slot and geoid read from an L1 reply, from the router ASIC's own NUMAlink read, or computed from the port or position? | From the L1 replies only: request `0x0003` gives the module word (rack and bay and brick type, bits 31:0), `0x0013` the slot (low 4 bits, bits 45:42) and `0x000e` the slab (low 4 bits, bits 35:32), asked through the router's mailbox (`0xffa80dd0`, `0xffa80f90`, `0xffa81170`). The ASIC's register-0 read supplies only the part number, the arrival port and `POSITION`, which choose the chip class and the router's role. Nothing is computed from the port number or the link's position. A non-zero `SCRATCH0` read first replaces all three requests. The SHub 2 image runs the same code. | established |
-| 2 | What real hardware presents for two routers in one brick | Not documented. Equal rack and bay inside a CR-brick is inferred from the one L1; the slab and slot values are unknown, slab 0 and 1 inferred. | unknown, inferred |
+| 2 | What real hardware presents for two routers in one brick | Inside a CR-brick the L1 gives both routers the same rack, bay and slot 0, and slab 4 (router A) and 5 (router B). | established (L1 firmware) |

@@ -11,7 +11,7 @@ see [the SN2 README](README.md). Read: contents, pp.24, 49, 50, 65, 67, 68, 71, 
 
 ## Short answer: CR-brick wiring and the rear connectors
 
-Asked as "rear XIO connectors A/F/G/H": the four letters are **NUMAlink-4 router ports**, not XIO. The XIO channels are separate, one from node 1 and one from node 3 (the two Xtown2 channels, "Node 1 XIO" at the upper right and "Node 3 XIO" at the lower left of the rear panel). Wiring as drawn (rows of the table below): each of the four nodes has two network pins, one to router A and one to router B (node 0 to A port D and B port B, node 1 to A port C and B port E, node 2 to A port B and B port D, node 3 to B port C and A port E; the node 2 and node 3 pin sides are unknown); routers A and B are not linked to each other; each router's ports A, F, G and H go to four rear NUMAlink connectors (eight in all, upper row F, G, H, A, lower row A, H, G, F). Established for the node-to-router links and the router-port-to-midplane-box links; the line from each midplane box to a named rear connector is not drawn, so which rear connector belongs to which router is **unknown**. It would be settled by the guide's cabling chapter or a `cfg` listing from an L2 controller of a populated CR-brick.
+Asked as "rear XIO connectors A/F/G/H": the four letters are **NUMAlink-4 router ports**, not XIO. The XIO channels are separate, one from node 1 and one from node 3 (the two Xtown2 channels, "Node 1 XIO" at the upper right and "Node 3 XIO" at the lower left of the rear panel). Wiring as drawn (rows of the table below): each of the four nodes has two network pins, one to router A and one to router B (node 0 to A port D and B port B, node 1 to A port C and B port E, node 2 to A port B and B port D, node 3 to B port C and A port E; nodes 0 and 1 have NI0 on router A, nodes 2 and 3 have NI0 on router B, from the L1's port table below); routers A and B are not linked to each other; each router's ports A, F, G and H go to four rear NUMAlink connectors (eight in all, upper row F, G, H, A, lower row A, H, G, F). Established for the node-to-router links and the router-port-to-midplane-box links; the line from each midplane box to a named rear connector is not drawn, so which rear connector belongs to which router is **unknown**. It would be settled by the guide's cabling chapter or a `cfg` listing from an L2 controller of a populated CR-brick.
 
 ## Established (007-4377-002)
 
@@ -79,10 +79,10 @@ settle from the figure.
 | 2 | Node 0 | NI1 | Router B, port B, via top connector TB1 right cell, dashed midplane line (row 22), bottom connector TB3 right cell | 5-2, p.68 | established (endpoints); unknown (dashed segment) |
 | 3 | Node 1 | NI0 | Router A, port C | 5-2, p.68 | established |
 | 4 | Node 1 | NI1 | Router B, port E, via top connector TB2 right cell, dashed midplane line (row 24), bottom connector TB4 right cell | 5-2, p.68 | established (endpoints); unknown (dashed segment) |
-| 5 | Node 2 | one bottom pin (side and NI label unknown) | Router A, port B, via TB2 left cell, dashed midplane line (row 23), TB4 left cell | 5-2, p.68 | established (endpoints); unknown (dashed segment) |
-| 6 | Node 2 | one bottom pin (side and NI label unknown) | Router B, port D, direct to the bottom connector | 5-2, p.68 | established (endpoints); unknown (pin side) |
-| 7 | Node 3 | one bottom pin (side and NI label unknown) | Router B, port C, direct to the bottom connector | 5-2, p.68 | established (endpoints); unknown (pin side) |
-| 8 | Node 3 | one bottom pin (side and NI label unknown) | Router A, port E, via TB1 left cell, dashed midplane line (row 21), TB3 left cell | 5-2, p.68 | established (endpoints); unknown (dashed segment) |
+| 5 | Node 2 | NI1 | Router A, port B, via TB2 left cell, dashed midplane line (row 23), TB4 left cell | 5-2, p.68; L1 port table | established (endpoints, pin); unknown (dashed segment) |
+| 6 | Node 2 | NI0 | Router B, port D, direct to the bottom connector | 5-2, p.68; L1 port table | established |
+| 7 | Node 3 | NI0 | Router B, port C, direct to the bottom connector | 5-2, p.68; L1 port table | established |
+| 8 | Node 3 | NI1 | Router A, port E, via TB1 left cell, dashed midplane line (row 21), TB3 left cell | 5-2, p.68; L1 port table | established (endpoints, pin); unknown (dashed segment) |
 | 9 | Router A | port A | Rtr A 3 | 5-2, p.68 | established |
 | 10 | Router A | port F | Rtr A 0 | 5-2, p.68 | established |
 | 11 | Router A | port G | Rtr A 1 | 5-2, p.68 | established |
@@ -117,7 +117,8 @@ Notes on the table:
 - Nodes 0 and 2 carry red XIO lines that end at board connectors (rows 19 and 20). p.71 and p.72 bring out only nodes 1
   and 3. What the two stubs connect to is unknown.
 - Pin labels: the NI0 and NI1 labels on nodes 0 and 1 sit next to the pins in rows 1 to 4 and read as printed. The labels
-  on nodes 2 and 3 could not be matched to pins with confidence, so which of those pins is NI0 or NI1 is unknown.
+  on nodes 2 and 3 could not be matched to pins with confidence from the figure; the L1's port table settles them (rows 5
+  to 8, [below](#the-l1s-view-of-the-links-and-routers)).
 - Speeds, from the text only: the rear NUMAlink connectors run at 3.2 GB/s each direction (p.71). The two Xtown2 XIO
   channels run at 1.2 GB/s each direction (p.67, p.71). p.67 counts up to eight internal NUMAlink channels, two per node, which
   matches the eight node pins drawn.
@@ -134,6 +135,22 @@ Notes on the table:
 - The CR-brick is the first brick in these guides with two I/O ports (nodes 1 and 3) from four nodes; the other nodes
   have no external I/O port. Established as drawn.
 - **SHub generation: SHub 1.2, established by the guide's own figure.** Figure 3-3 (printed p.50, "Functional Block Diagram of CR-brick", 007-4377-002; the same drawing is Figure 5-2 on p.68) labels all four nodes "SHUB 1.2" and "IP57 Node Card" and shows XIO and NI ports on each. The vendor's `README.snprom` (snprom 10.54) lists the Altix 3700 Bx2 for `shub1snprom.bin` and not for `shub2snprom.bin`, which agrees. Three more facts point the same way: the guide gives the CR-brick two XIO ports (nodes 1 and 3, p.72) and the SHub 2 PROM refuses XIO ("SHUB2 does not support XIO I/O."); the SHub 1 PROM image carries the NUMAlink 4 router code (`nl4r_*`), so SHub 1 plus NL4 routers is a shipped combination; and SGI's 1 December 2004 Linux patch that adds SHub 2 calls it "a future SGI chipset" (message `20041201203852.GA26131@sgi.com` on linux-ia64), while the Bx2 guide is dated November 2004. Dates alone do not decide the generation. "1.2" means the first-generation programming model, chip revision field 3: the SAL 5.04 runtime prints "SHub 1.1" for revision 2, "SHub 1.2" for revision 3 and "SHub 1.x" for any other value (`shub_hwperf_object_info`, see [the PROM identity note](../../software/firmware/snprom/boot-sequence.md)), and Linux treats revision 2 or lower as the 1.1 chip that needs workarounds (`v5.3:arch/ia64/sn/kernel/setup.c` lines 203 to 213). Revision 2 would be a 1.1 chip, so a model of the Bx2 reports revision 3. Two steps here are inferred: that the figure's "1.2" is the same scheme as the PROM's name, and that the revision the PROM names (bits 31:28 of the word at node offset `0x1_0000_0000`) equals the one Linux tests (bits 31:28 of `SH1_SHUB_ID`, a different register). No register read from a Bx2 exists. Not captured from a running machine; the generation flag the PROM returns to Linux would still confirm it (see [altix-3000.md](altix-3000.md#shub-generation)).
+
+## The L1's view of the links and routers
+
+**Established** from the CR-brick L1's own tables (L1 1.62.1; sysco `software/firmware/l1/arm-vortix-channels-1.62.1.md`). Its
+port table names every node link as router board, node and NI pin (`T RTR N0 NI0`, `B RTR N0 NI1` and so on). All eight router
+ports match the eight links of Figure 5-2 with `T` as router A and `B` as router B, and it settles what the figure does not print:
+
+| Node | NI0 | NI1 |
+|---|---|---|
+| 0 | router A, port D | router B, port B |
+| 1 | router A, port C | router B, port E |
+| 2 | router B, port D | router A, port B |
+| 3 | router B, port C | router A, port E |
+
+The one L1 answers both routers: same rack, bay and type, slot 0, slab 4 for router A and 5 for router B. The port table names no
+far end for the routers' external ports (A, F, G, H), so it is not a cable map.
 
 ## L1 identity and PROM handling (firmware reading)
 
