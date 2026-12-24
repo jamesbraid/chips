@@ -338,8 +338,8 @@ grade = "established"
 reset = "unknown"
 count = 2
 stride = 0x2000
-from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md"
-doc = "Link reset enable. The PROM reads bit 0 of it for each port of a node whose SCRATCH1 bit 40 is set (0xff46a120) and records the inverse; the local node's word has bit 40 clear in the first crawl, so it is read only for a neighbour that was already numbered. A model returns bit 0 set. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux."
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) fence method 0xff46cdf0, object set-up 0xff46a120; sequences on devices/shub/shub2-to-shell.md and shub2-numalink-neighbour.md"
+doc = "Link reset enable. The partition fences write 0 to a port with no neighbour or a foreign one and 1 to the others, and never read it back. The PROM reads bit 0 of it for each port of a node whose SCRATCH1 bit 40 is set (0xff46a120) and records the inverse; the local node's word has bit 40 clear in the first crawl, so it is read only for a neighbour that was already numbered. A model returns bit 0 set. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux."
 
 [add.registers.ni_llp_err]
 offset = 0x50000048

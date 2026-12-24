@@ -2,7 +2,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7065abbb022f2ec46065f8be278268a65ffef98afc6adf742a87b8824fb5a648 -->
+<!-- input sha256 f1ca6d4b9e884a86e54a9bbed186e97a7d08160f1e2717aa63936108492ddb04 -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
   <struct name="MMRBIST_ERR" size="8" grade="established" register="yes" offset="0x80" access="rw" reset="unknown">
@@ -555,7 +555,7 @@
     <field name="link_state" start="0" size="4" type="uint" grade="established"/>
   </struct>
   <struct name="NI_LLP_RESET_EN" size="8" grade="established" register="yes" offset="0x50000010" access="rw" count="2" stride="8192" reset="unknown">
-    <doc>Link reset enable. The PROM reads bit 0 of it for each port of a node whose SCRATCH1 bit 40 is set (0xff46a120) and records the inverse; the local node's word has bit 40 clear in the first crawl, so it is read only for a neighbour that was already numbered. A model returns bit 0 set. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.</doc>
+    <doc>Link reset enable. The partition fences write 0 to a port with no neighbour or a foreign one and 1 to the others, and never read it back. The PROM reads bit 0 of it for each port of a node whose SCRATCH1 bit 40 is set (0xff46a120) and records the inverse; the local node's word has bit 40 clear in the first crawl, so it is read only for a neighbour that was already numbered. A model returns bit 0 set. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.</doc>
   </struct>
   <struct name="NI_LLP_ERR" size="8" grade="established" register="yes" offset="0x50000048" access="rw" count="2" stride="8192" reset="unknown">
     <doc>Link error register. The PROM reads it; when bit 35 is set it stores the value back with bit 35 cleared and reads again, and a bit that stays set means the port is down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.</doc>

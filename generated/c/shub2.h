@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7065abbb022f2ec46065f8be278268a65ffef98afc6adf742a87b8824fb5a648 */
+/* input sha256 f1ca6d4b9e884a86e54a9bbed186e97a7d08160f1e2717aa63936108492ddb04 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1859,13 +1859,14 @@
 #define SHUB2_NI_LLP_STAT_LINK_STATE_INPLACE (SHUB2_NI_LLP_STAT_LINK_STATE_MASK << SHUB2_NI_LLP_STAT_LINK_STATE_SHIFT)
 
 /*
- * Link reset enable. The PROM reads bit 0 of it for each port of a node whose
- * SCRATCH1 bit 40 is set (0xff46a120) and records the inverse; the local node's
- * word has bit 40 clear in the first crawl, so it is read only for a neighbour
- * that was already numbered. A model returns bit 0 set. One register per
- * network port, NI0 at this offset and NI1 0x2000 further on. Reached through
- * the vector routines, never at the 0x2_ address; the name is the PROM's own
- * register-name table, not Linux.
+ * Link reset enable. The partition fences write 0 to a port with no neighbour
+ * or a foreign one and 1 to the others, and never read it back. The PROM reads
+ * bit 0 of it for each port of a node whose SCRATCH1 bit 40 is set (0xff46a120)
+ * and records the inverse; the local node's word has bit 40 clear in the first
+ * crawl, so it is read only for a neighbour that was already numbered. A model
+ * returns bit 0 set. One register per network port, NI0 at this offset and NI1
+ * 0x2000 further on. Reached through the vector routines, never at the 0x2_
+ * address; the name is the PROM's own register-name table, not Linux.
  */
 /* ni_llp_reset_en: rw64, reset unknown */
 /* established */

@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 7065abbb022f2ec46065f8be278268a65ffef98afc6adf742a87b8824fb5a648
+// input sha256 f1ca6d4b9e884a86e54a9bbed186e97a7d08160f1e2717aa63936108492ddb04
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -3077,7 +3077,7 @@ pub mod ni_llp_stat {
         }
     }
 }
-/// Link reset enable. The PROM reads bit 0 of it for each port of a node whose SCRATCH1 bit 40 is set (0xff46a120) and records the inverse; the local nod (established)
+/// Link reset enable. The partition fences write 0 to a port with no neighbour or a foreign one and 1 to the others, and never read it back. The PROM rea (established)
 pub mod ni_llp_reset_en {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50000010;
