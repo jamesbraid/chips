@@ -2,7 +2,7 @@
 <!-- generated from devices/dm2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5938d0cf5a235acdd6c0e1e7b6fbf7245bec108f0227950246449393a39eac33 -->
+<!-- input sha256 6ddf11c39fb5d184f3c6f53a6cae8d54659b93daa43a9462b92b424612accc1c -->
 <genxml unit="dm2" prefix="DM2" title="DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts" from="shipped kernel driver and media library readings">
   <doc>Register and word contract of the DM2 board's 16 MiB widget window, as the shipped kernel driver, the user-space media module and the board's diagnostic use it. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the odd (low) 32-bit word of a slot, at slot base plus 4, so every GIF register here is listed as 0x800000 + R + 4, where R is the register number (the slot offset) that the library and the diagnostic use. The input and output colour-converter blocks have two register layouts, one per FPGA image, and the two are not unified: they live in separate address spaces, xcc_prog (the images the media module loads) and xcc_diag (the images only the diagnostic loads). No reset value of any register is known.</doc>
   <space name="xcc_prog" unit="byte"/>
@@ -150,7 +150,7 @@
     <field name="gif_done" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="GIF_RESET" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800004" access="rw" reset="unknown">
-    <doc>GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; the FPGA load path polls for a value of 0x80. The meaning of the bits is unknown.</doc>
+    <doc>GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; it is never read (the READY poll of an FPGA download is at this offset ORed with a nonzero block offset). The meaning of the bits is unknown.</doc>
   </struct>
   <struct name="GIF_PROG_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80000c" access="rw" reset="unknown">
     <doc>Per-FPGA programming control (register number 0x08), for the seven FPGAs behind the GIF. The select word is one-hot and bit 7 is a strobe level (idle high, pulsed low around each download); the code shows only the values and the pulse shape, so the names are inferred.</doc>
@@ -158,8 +158,9 @@
     <field name="fpga_select" start="0" size="7" type="uint" grade="inferred"/>
   </struct>
   <struct name="PIPE_DMA_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800014" access="rw" count="2" stride="40" reset="unknown">
-    <doc>Per-pipe DMA control word, indexed by pipe (pipe 0 at register number 0x10, pipe 1 at 0x38). The driver keeps a shadow and rewrites the whole word. Bits 3:0 are per-slot valid latches and bit 4 is abort; both are ORed into the written value and never kept in the shadow (established from the driver's own assertion). Bit 16 is the pipe interrupt enable (inferred from trace names). Bits 12, 10 and 9 are set and cleared by the raster configuration; their roles are inferred. The valid bits are inferred to be write-one-to-set latches. The initial shadow is 0xea040 for pipe 0 and 0xa040 for pipe 1. The diagnostic stores bits 14:5 (and 20:17 on pipe 0). The diagnostic calls pipe 0 the IDMA engine and pipe 1 the ODMA engine; the contract pages assign pipe 0 to video out (HDOC side) and pipe 1 to video in (VIF side), which is inferred.</doc>
+    <doc>Per-pipe DMA control word, indexed by pipe (pipe 0 at register number 0x10, pipe 1 at 0x38). The driver keeps a shadow and rewrites the whole word. Bits 3:0 are per-slot valid latches and bit 4 is abort; both are ORed into the written value and never kept in the shadow (established from the driver's own assertion). Bit 16 is the pipe interrupt enable (inferred from trace names). Bits 12, 10 and 9 are set and cleared by the raster configuration; their roles are inferred. Bit 15 is set or cleared by the driver's sdma-control ioctl, which the media library never issues; its role is unknown. The valid bits are inferred to be write-one-to-set latches. The initial shadow is 0xea040 for pipe 0 and 0xa040 for pipe 1. The diagnostic stores bits 14:5 (and 20:17 on pipe 0). The diagnostic calls pipe 0 the IDMA engine and pipe 1 the ODMA engine; the contract pages assign pipe 0 to video out (HDOC side) and pipe 1 to video in (VIF side), which is inferred.</doc>
     <field name="int_enable" start="16" size="1" type="uint" grade="inferred"/>
+    <field name="sdma_control" start="15" size="1" type="uint" grade="established"/>
     <field name="cfg_bit12" start="12" size="1" type="uint" grade="inferred"/>
     <field name="cfg_bit10" start="10" size="1" type="uint" grade="inferred"/>
     <field name="cfg_bit9" start="9" size="1" type="uint" grade="inferred"/>
@@ -171,6 +172,7 @@
       <expect field="cfg_bit9" value="0"/>
       <expect field="cfg_bit10" value="0"/>
       <expect field="cfg_bit12" value="0"/>
+      <expect field="sdma_control" value="1"/>
       <expect field="int_enable" value="0"/>
     </test>
     <test value="0xea040" kind="vector">
@@ -179,6 +181,7 @@
       <expect field="cfg_bit9" value="0"/>
       <expect field="cfg_bit10" value="0"/>
       <expect field="cfg_bit12" value="0"/>
+      <expect field="sdma_control" value="1"/>
       <expect field="int_enable" value="0"/>
     </test>
   </struct>
@@ -374,8 +377,8 @@
   <struct name="HDOC_FIFO_WEN_SEL" size="4" grade="established" from="shipped diagnostic tables" register="yes" offset="0x80207c" access="rw" count="2" stride="8" reset="unknown">
     <doc>HDOC FIFOA_WEN_SEL and FIFOB_WEN_SEL (register numbers 0x2078 and 0x2080). Names and 24-bit masks only; not written by the library.</doc>
   </struct>
-  <struct name="HDOC_DIAG_REGS" size="4" grade="inferred" from="shipped diagnostic tables" register="yes" offset="0x8020b4" access="rw" count="8" stride="8" reset="unknown">
-    <doc>Eight diagnostic-only registers, register numbers 0x20b0 to 0x20e8. The diagnostic names, in order, LFIFO_TEST_PATTEN, OXCC_DATA_HI, OXCC_DATA_LO, LFIFO_DATA, VIF_LB_TEST_PATTERN_LO, VIF_LB_TEST_PATTERN_HI, DEFAULT_Y (0x20e0) and DEFAULT_C (0x20e8). Only the last two numbers are tied to names; the assignment of the others to slots follows the listing order and is inferred. Roles unknown. Diagnostic mask 0.</doc>
+  <struct name="HDOC_DIAG_REGS" size="4" grade="established" from="shipped diagnostic tables" register="yes" offset="0x8020b4" access="rw" count="8" stride="8" reset="unknown">
+    <doc>Eight diagnostic-only registers, register numbers 0x20b0 to 0x20e8. The diagnostic names, in order, LFIFO_TEST_PATTEN, OXCC_DATA_HI, OXCC_DATA_LO, LFIFO_DATA, VIF_LB_TEST_PATTERN_LO, VIF_LB_TEST_PATTERN_HI, DEFAULT_Y (0x20e0) and DEFAULT_C (0x20e8). Each name is paired with its register number by the diagnostic's own table entry. Roles unknown. Diagnostic mask 0.</doc>
   </struct>
   <struct name="CLINK_TX_MESSAGE" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x803804" access="w" count="12" stride="8" reset="unknown">
     <doc>CLINK transmit message: twelve halfword registers (register numbers 0x3800 to 0x3858) that the send ioctl fills from the 24-byte VBOB message, byte 2k in the high half and byte 2k+1 in the low half, before ringing the doorbell. Stores established; that it is a transmit buffer is inferred from the next store.</doc>
@@ -443,7 +446,7 @@
     <doc>Input colour-converter LUT control (block base, register number 0x2800). Per component the library writes 8, then 2, 4 or 1 for component 0, 1 or 2, then 8192 data writes, then 0. The sequence is established; the meaning of the control values is unknown.</doc>
   </struct>
   <struct name="IXCC_PROG_LUT_DATA" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80280c" access="rw" space="xcc_prog" reset="unknown">
-    <doc>Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; whether the entry index auto-increments is unknown.</doc>
+    <doc>Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; that the entry index auto-increments is inferred, because a run of words goes to this one address.</doc>
   </struct>
   <struct name="IXCC_PROG_OFFSET" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802814" access="rw" count="4" stride="8" space="xcc_prog" reset="unknown">
     <doc>Input colour-converter red, green, blue and alpha offsets (register numbers 0x2810, 0x2818, 0x2820, 0x2828): format-table row words 10 to 13, as unsplit 32-bit values.</doc>
@@ -570,9 +573,9 @@
     </test>
   </struct>
   <struct name="RING_ENTRY_W0" size="4" grade="established" from="shipped kernel driver and media library readings">
-    <doc>Word 0 of a 0x80-byte status-ring entry. The service routine treats bits 23:0 as a device media stream counter (MSC) and extends it to 64 bits, detecting a wrap by an unsigned compare with the previous value. The code only works if bits 31:24 read as zero (inferred; the driver does not check). The name MSC is inferred from the driver's own strings.</doc>
+    <doc>Word 0 of a 0x80-byte status-ring entry. The service routine treats bits 23:0 as the board's timestamp counter, the source of each buffer's UST, and extends it to 64 bits, detecting a wrap by an unsigned compare with the previous value. The code only works if bits 31:24 read as zero (inferred; the driver does not check). The driver's strings call it UST/MSC, but the MSC it reports is the host's own field counter.</doc>
     <field name="reserved_zero" start="24" size="8" type="uint" grade="inferred"/>
-    <field name="msc" start="0" size="24" type="uint" grade="inferred"/>
+    <field name="ust_count" start="0" size="24" type="uint" grade="established"/>
   </struct>
   <struct name="VBOB_MSG_HEADER" size="4" grade="established" from="shipped kernel driver and media library readings">
     <doc>First four bytes of the 24-byte VBOB control message frame, in wire order from the high byte: count of bytes that follow, pipe, register id with bit 7 set for a write, then the first data byte. Byte layout established from every message builder in the library; names are inferred. The same 24 bytes are carried as twelve halfwords in the CLINK transmit and receive registers. Which pipe's ring carries a receive flag is unknown.</doc>

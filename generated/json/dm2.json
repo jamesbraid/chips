@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "5938d0cf5a235acdd6c0e1e7b6fbf7245bec108f0227950246449393a39eac33",
+ "input_sha256": "6ddf11c39fb5d184f3c6f53a6cae8d54659b93daa43a9462b92b424612accc1c",
  "schema": "defs-flat/1",
  "source": "devices/dm2/registers.toml",
  "profile": "public",
@@ -980,6 +980,15 @@
    "hi": 16,
    "lo": 16,
    "grade": "inferred",
+   "from": "shipped kernel driver and media library readings"
+  },
+  {
+   "unit": "dm2",
+   "kind": "field",
+   "name": "pipe_dma_control.sdma_control",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
    "from": "shipped kernel driver and media library readings"
   },
   {
@@ -2158,7 +2167,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
+   "grade": "established",
    "from": "shipped diagnostic tables"
   },
   {
@@ -3135,10 +3144,10 @@
   {
    "unit": "dm2",
    "kind": "field",
-   "name": "RING_ENTRY_W0.msc",
+   "name": "RING_ENTRY_W0.ust_count",
    "hi": 23,
    "lo": 0,
-   "grade": "inferred",
+   "grade": "established",
    "from": "shipped kernel driver and media library readings"
   },
   {

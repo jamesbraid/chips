@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5938d0cf5a235acdd6c0e1e7b6fbf7245bec108f0227950246449393a39eac33 */
+/* input sha256 6ddf11c39fb5d184f3c6f53a6cae8d54659b93daa43a9462b92b424612accc1c */
 /* DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA
  * load, GIF register file and word layouts */
 #ifndef DM2_GEN_H
@@ -414,8 +414,9 @@
 
 /*
  * GIF reset/enable word (register number 0x00). The init routine stores 0 when
- * asked to reinitialise; the FPGA load path polls for a value of 0x80. The
- * meaning of the bits is unknown.
+ * asked to reinitialise; it is never read (the READY poll of an FPGA download
+ * is at this offset ORed with a nonzero block offset). The meaning of the bits
+ * is unknown.
  */
 /* gif_reset: rw32, reset unknown; shipped kernel driver and media library
  * readings */
@@ -444,12 +445,13 @@
  * written value and never kept in the shadow (established from the driver's own
  * assertion). Bit 16 is the pipe interrupt enable (inferred from trace names).
  * Bits 12, 10 and 9 are set and cleared by the raster configuration; their
- * roles are inferred. The valid bits are inferred to be write-one-to-set
- * latches. The initial shadow is 0xea040 for pipe 0 and 0xa040 for pipe 1. The
- * diagnostic stores bits 14:5 (and 20:17 on pipe 0). The diagnostic calls pipe
- * 0 the IDMA engine and pipe 1 the ODMA engine; the contract pages assign pipe
- * 0 to video out (HDOC side) and pipe 1 to video in (VIF side), which is
- * inferred.
+ * roles are inferred. Bit 15 is set or cleared by the driver's sdma-control
+ * ioctl, which the media library never issues; its role is unknown. The valid
+ * bits are inferred to be write-one-to-set latches. The initial shadow is
+ * 0xea040 for pipe 0 and 0xa040 for pipe 1. The diagnostic stores bits 14:5
+ * (and 20:17 on pipe 0). The diagnostic calls pipe 0 the IDMA engine and pipe 1
+ * the ODMA engine; the contract pages assign pipe 0 to video out (HDOC side)
+ * and pipe 1 to video in (VIF side), which is inferred.
  */
 /* pipe_dma_control: rw32, reset unknown; shipped kernel driver and media
  * library readings */
@@ -459,6 +461,9 @@
 #define DM2_PIPE_DMA_CONTROL_INT_ENABLE_SHIFT        16 /* inferred */
 #define DM2_PIPE_DMA_CONTROL_INT_ENABLE_MASK         0x1u
 #define DM2_PIPE_DMA_CONTROL_INT_ENABLE_INPLACE (DM2_PIPE_DMA_CONTROL_INT_ENABLE_MASK << DM2_PIPE_DMA_CONTROL_INT_ENABLE_SHIFT)
+#define DM2_PIPE_DMA_CONTROL_SDMA_CONTROL_SHIFT      15 /* established */
+#define DM2_PIPE_DMA_CONTROL_SDMA_CONTROL_MASK       0x1u
+#define DM2_PIPE_DMA_CONTROL_SDMA_CONTROL_INPLACE (DM2_PIPE_DMA_CONTROL_SDMA_CONTROL_MASK << DM2_PIPE_DMA_CONTROL_SDMA_CONTROL_SHIFT)
 #define DM2_PIPE_DMA_CONTROL_CFG_BIT12_SHIFT         12 /* inferred */
 #define DM2_PIPE_DMA_CONTROL_CFG_BIT12_MASK          0x1u
 #define DM2_PIPE_DMA_CONTROL_CFG_BIT12_INPLACE (DM2_PIPE_DMA_CONTROL_CFG_BIT12_MASK << DM2_PIPE_DMA_CONTROL_CFG_BIT12_SHIFT)
@@ -1061,12 +1066,11 @@
  * Eight diagnostic-only registers, register numbers 0x20b0 to 0x20e8. The
  * diagnostic names, in order, LFIFO_TEST_PATTEN, OXCC_DATA_HI, OXCC_DATA_LO,
  * LFIFO_DATA, VIF_LB_TEST_PATTERN_LO, VIF_LB_TEST_PATTERN_HI, DEFAULT_Y
- * (0x20e0) and DEFAULT_C (0x20e8). Only the last two numbers are tied to names;
- * the assignment of the others to slots follows the listing order and is
- * inferred. Roles unknown. Diagnostic mask 0.
+ * (0x20e0) and DEFAULT_C (0x20e8). Each name is paired with its register number
+ * by the diagnostic's own table entry. Roles unknown. Diagnostic mask 0.
  */
 /* hdoc_diag_regs: rw32, reset unknown; shipped diagnostic tables */
-#define DM2_HDOC_DIAG_REGS_OFFSET                    0x8020b4u /* inferred */
+#define DM2_HDOC_DIAG_REGS_OFFSET                    0x8020b4u /* established */
 #define DM2_HDOC_DIAG_REGS_COUNT                     8
 #define DM2_HDOC_DIAG_REGS_STRIDE                    8
 
@@ -1268,8 +1272,9 @@
 
 /*
  * Input colour-converter LUT data (register number 0x2808). Each of the 8192
- * entries per component is one 32-bit store carrying no index; whether the
- * entry index auto-increments is unknown.
+ * entries per component is one 32-bit store carrying no index; that the entry
+ * index auto-increments is inferred, because a run of words goes to this one
+ * address.
  */
 /* ixcc_prog_lut_data: rw32, space xcc_prog, reset unknown; shipped kernel
  * driver and media library readings */
@@ -1572,10 +1577,11 @@
 
 /*
  * Word 0 of a 0x80-byte status-ring entry. The service routine treats bits 23:0
- * as a device media stream counter (MSC) and extends it to 64 bits, detecting a
- * wrap by an unsigned compare with the previous value. The code only works if
- * bits 31:24 read as zero (inferred; the driver does not check). The name MSC
- * is inferred from the driver's own strings.
+ * as the board's timestamp counter, the source of each buffer's UST, and
+ * extends it to 64 bits, detecting a wrap by an unsigned compare with the
+ * previous value. The code only works if bits 31:24 read as zero (inferred; the
+ * driver does not check). The driver's strings call it UST/MSC, but the MSC it
+ * reports is the host's own field counter.
  */
 /* word RING_ENTRY_W0: 32 bits; shipped kernel driver and media library readings
  */
@@ -1583,9 +1589,9 @@
 #define DM2_RING_ENTRY_W0_RESERVED_ZERO_SHIFT        24 /* inferred */
 #define DM2_RING_ENTRY_W0_RESERVED_ZERO_MASK         0xffu
 #define DM2_RING_ENTRY_W0_RESERVED_ZERO_INPLACE (DM2_RING_ENTRY_W0_RESERVED_ZERO_MASK << DM2_RING_ENTRY_W0_RESERVED_ZERO_SHIFT)
-#define DM2_RING_ENTRY_W0_MSC_SHIFT                  0 /* inferred */
-#define DM2_RING_ENTRY_W0_MSC_MASK                   0xffffffu
-#define DM2_RING_ENTRY_W0_MSC_INPLACE (DM2_RING_ENTRY_W0_MSC_MASK << DM2_RING_ENTRY_W0_MSC_SHIFT)
+#define DM2_RING_ENTRY_W0_UST_COUNT_SHIFT            0 /* established */
+#define DM2_RING_ENTRY_W0_UST_COUNT_MASK             0xffffffu
+#define DM2_RING_ENTRY_W0_UST_COUNT_INPLACE (DM2_RING_ENTRY_W0_UST_COUNT_MASK << DM2_RING_ENTRY_W0_UST_COUNT_SHIFT)
 
 /*
  * First four bytes of the 24-byte VBOB control message frame, in wire order

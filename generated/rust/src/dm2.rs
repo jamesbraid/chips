@@ -1,7 +1,7 @@
 // @generated from devices/dm2/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5938d0cf5a235acdd6c0e1e7b6fbf7245bec108f0227950246449393a39eac33
+// input sha256 6ddf11c39fb5d184f3c6f53a6cae8d54659b93daa43a9462b92b424612accc1c
 // DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -937,7 +937,7 @@ pub mod fpga_prog {
         }
     }
 }
-/// GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; the FPGA load path polls for a value of 0x80. The  (established)
+/// GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; it is never read (the READY poll of an FPGA downlo (established)
 pub mod gif_reset {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x800004;
@@ -975,6 +975,16 @@ pub mod pipe_dma_control {
     pub const STRIDE: u64 = 40;
     pub mod int_enable { // bits 16:16, inferred
         pub const SHIFT: u32 = 16;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod sdma_control { // bits 15:15, established
+        pub const SHIFT: u32 = 15;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
@@ -1830,7 +1840,7 @@ pub mod hdoc_fifo_wen_sel {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8;
 }
-/// Eight diagnostic-only registers, register numbers 0x20b0 to 0x20e8. The diagnostic names, in order, LFIFO_TEST_PATTEN, OXCC_DATA_HI, OXCC_DATA_LO, LFI (inferred)
+/// Eight diagnostic-only registers, register numbers 0x20b0 to 0x20e8. The diagnostic names, in order, LFIFO_TEST_PATTEN, OXCC_DATA_HI, OXCC_DATA_LO, LFI (established)
 pub mod hdoc_diag_regs {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8020b4;
@@ -2066,7 +2076,7 @@ pub mod ixcc_prog_lut_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x802804;
 }
-/// Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; whether the en (established)
+/// Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; that the entry (established)
 pub mod ixcc_prog_lut_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80280c;
@@ -2501,7 +2511,7 @@ pub mod ring_entry_flags {
         }
     }
 }
-/// Word 0 of a 0x80-byte status-ring entry. The service routine treats bits 23:0 as a device media stream counter (MSC) and extends it to 64 bits, detect (established)
+/// Word 0 of a 0x80-byte status-ring entry. The service routine treats bits 23:0 as the board's timestamp counter, the source of each buffer's UST, and e (established)
 pub mod ring_entry_w0 {
     pub const WIDTH: u32 = 32;
     pub mod reserved_zero { // bits 31:24, inferred
@@ -2514,7 +2524,7 @@ pub mod ring_entry_w0 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod msc { // bits 23:0, inferred
+    pub mod ust_count { // bits 23:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0xffffff;
         pub const fn get(v: u32) -> u32 {
@@ -2709,6 +2719,7 @@ mod tests {
         assert_eq!(pipe_dma_control::cfg_bit9::get(0xa040), 0);
         assert_eq!(pipe_dma_control::cfg_bit10::get(0xa040), 0);
         assert_eq!(pipe_dma_control::cfg_bit12::get(0xa040), 0);
+        assert_eq!(pipe_dma_control::sdma_control::get(0xa040), 1);
         assert_eq!(pipe_dma_control::int_enable::get(0xa040), 0);
     }
 
@@ -2719,6 +2730,7 @@ mod tests {
         assert_eq!(pipe_dma_control::cfg_bit9::get(0xea040), 0);
         assert_eq!(pipe_dma_control::cfg_bit10::get(0xea040), 0);
         assert_eq!(pipe_dma_control::cfg_bit12::get(0xea040), 0);
+        assert_eq!(pipe_dma_control::sdma_control::get(0xea040), 1);
         assert_eq!(pipe_dma_control::int_enable::get(0xea040), 0);
     }
 
