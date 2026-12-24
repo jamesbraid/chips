@@ -1,7 +1,7 @@
 <!-- generated from devices/r12000a_variant/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c4b007be4e9baa3f3428941511c1893fb2c949de4acb2e3f39df87323a6755fd -->
+<!-- input sha256 8bda8c015cadc54fc84ea23d96ffdad9b36bec66b4672fd2ca29d58781a30437 -->
 
 # R12000A mode-bit fields and performance control 0 syndrome field
 
@@ -16,7 +16,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
 | `MODE_HSTL_MASK` | 0x60000000 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 358, Table C-3 | Mask for the two-bit HSTL output mode field, bits 30:29 of the boot mode word. |
-| `MODE_HSTL_SHIFT` | 0x1d | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 358, Table C-3 | Lowest bit of the two-bit HSTL output mode field, bits 30:29 of the boot mode word. It selects the HSTL level of the system interface outputs and the secondary cache interface outputs. |
+| `MODE_HSTL_SHIFT` | 0x1d | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 358, Table C-3 | Lowest bit of the two-bit HSTL output mode field, bits 30:29 of the boot mode word. It selects the HSTL level of the secondary cache interface outputs; bit 30 selects the system interface outputs. |
 | `MODE_SCCLKDIV_MASK` | 0x380000 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 357, Table C-2 | Mask for the three-bit SCClkDiv field, bits 21:19 of the boot mode word. |
 | `MODE_SCCLKDIV_SHIFT` | 0x13 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 357, Table C-2 | Lowest bit of the three-bit SCClkDiv field, bits 21:19 of the boot mode word. |
 | `MODE_SCCLKDIV_TEST_CODE` | 0x7 | established | NEC VR10000 Series user's manual, U10278EJ4V0UM00, printed page 357, Table C-2 | SCClkDiv code 111, a divisor of 4 that the manual says was added for testing silicon. |

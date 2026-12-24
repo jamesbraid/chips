@@ -1,7 +1,7 @@
 // @generated from devices/r12000a_variant/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 c4b007be4e9baa3f3428941511c1893fb2c949de4acb2e3f39df87323a6755fd
+// input sha256 8bda8c015cadc54fc84ea23d96ffdad9b36bec66b4672fd2ca29d58781a30437
 // R12000A mode-bit fields and performance control 0 syndrome field
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

@@ -105,14 +105,14 @@ The Diagnostic register (CP0 register 22) is "designed for local use and subject
 
 ## Bring-up
 
-- The boot mode bits are driven on SysAD by the external agent during reset and loaded into Config bits 24:0; the cold-reset text says they are "read from the serial input". Established (NEC UM4 p. 180; R10000 manual printed p. 336). The O2 reference design reads them from a 64-bit serial ROM on the CPU board (CRIME 1.5 pp. 8-2 to 8-5). Which words the O2, Octane2 and Origin boards drive is in [the O2 CPU module page](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table) and the platform pages.
+- The external agent supplies the boot mode bits on SysAD[63:0] during a power-on or cold reset while SysGnt* is asserted, and SysAD[24:0] is written into Config bits 24:0. Established (NEC UM4 p. 180, section 8.5). The cold-reset exception text says instead that Config takes bits "read from the serial input" (NEC UM4 p. 306; R10000 manual printed p. 336). Unknown: whether that wording means anything other than the SysAD transfer. The O2 reference design reads them from a 64-bit serial ROM on the CPU board (CRIME 1.5 pp. 8-2 to 8-5). Which words the O2, Octane2 and Origin boards drive is in [the O2 CPU module page](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table) and the platform pages.
 - DSD, in the manual's words: with it set, the processor does not set a secondary block's dirty bit until the store is the oldest in the active list, and a store that misses refills the block clean exclusive. Config bit 24 selects it from boot and is read only; Status bit 24 turns it on in kernel mode. Independently of DSD, the R12000 delays a cached noncoherent load until it is the oldest instruction, so that a speculative xkphys access cannot pull in data without coherency checks. Established (NEC UM4 pp. 182, 183, 221, 224, 347).
 - Software must put a delay instruction between a performance-control write and the first counter write. Established (NEC UM4 p. 238).
-- Linux sets the Diagnostic global-history enable at start-up on the R12000 and R14000; OpenBSD sets Status.DSD on every R12000 O2. Established.
+- Linux sets the Diagnostic global-history enable at start-up on the R12000 and R14000 (`arch/mips/kernel/cpu-probe.c` lines 1225 to 1251, see [the Diagnostic page](../r10000_diagnostic/README.md#r14000-and-r16000)); OpenBSD sets Status.DSD on the O2 for implementation 0x0e (`sys/arch/sgi/sgi/ip32_machdep.c:151-156`). Established as driver behaviour; neither shows what the part does with the bit.
 
 ## Interrupts
 
-The only interrupt connection is the performance counters: counter bit 31 overflow raises IP7 when the control's interrupt-enable bit is set, and IP7 is shared with Count and Compare. Established (NEC UM4 pp. 238, 247, 250). Bit 31 of control 0, where the syndrome field ends, is not a counter overflow bit (inferred: the manual states the counter rule and the syndrome placement separately); whether the syndrome can assert an interrupt is not stated ([syndrome section](#syndrome-register-in-cp0-register-25)). Cache errors and the secondary ECC behaviour are on the [secondary-cache ECC page](../r10000_secondary_cache_ecc/README.md).
+The only interrupt connection is the performance counters: counter bit 31 overflow raises IP7 when the control's interrupt-enable bit is set, and IP7 is shared with Count and Compare. Established (NEC UM4 pp. 238, 247, 250). Bit 31 of control 0, where the syndrome field ends, is not a counter overflow bit (inferred: the manual states the counter rule and the syndrome placement separately); whether the syndrome can assert an interrupt is not stated ([syndrome section](#syndrome-register-in-cp0-register-25)). Cache errors and the secondary ECC behaviour are on the [secondary-cache ECC page](../r10000_secondary_cache_ecc/README.md). A counter's IP7 request is a level: it is cleared by writing 0 to the counter's bit 31, and a Compare write may leave IP7 set while a counter is overflowing. Established for the R10000 text (NEC UM4 p. 325); inferred for the R12000 (Appendix B lists no change to how the request clears).
 
 ## Byte order
 
@@ -131,12 +131,12 @@ With FCSR.FS set, an R12000 no longer takes the unimplemented-operation exceptio
 
 - Appendix B lists the structure changes: a branch table of 2,048 two-bit entries with an 8-bit history, a 32-entry two-way branch target cache, an indirect-branch fetch stall of at least five cycles (four on the R10000), a 48-entry active list, two 8-entry banks per issue queue, load and store address calculation in the integer queue, loads issued ahead of unresolved stores with soft-exception recovery, a relaxed primary-data set lock, a 16K-entry way-prediction table, and one more processor clock on every system-interface transaction. These change timing and throughput, not architectural results. Established (NEC UM4 pp. 349 to 354).
 - Performance counters count two cycles later than on the R10000. Established (NEC UM4 p. 238).
-- Count increments every other PClk cycle in the manual's text, though a figure caption says every cycle and Appendix B changes nothing. Linux reports twice the Count rate as the CPU clock on every O2. A model should use half rate, every other PClk. That is established, not a hardware measurement: Linux's O2 start-up measures Count and prints the CPU clock as twice that rate (`ip32-setup.c`), and the IRIX source for the IP27 board treats its measured Count rate as half the real clock. The manual text and figure caption still conflict (NEC UM4 p. 218), so no manual settles it and no measurement exists.
-- Cache operations: Index Writeback Invalidate (D) also clears the primary data tag, visible to a following Index Load Tag. Established (NEC UM4 p. 353, B.20). No R12000 cache-op list is held; the R10000's is the starting point. Inferred.
+- Count increments every other PClk cycle in the manual's text (established for the text). A figure caption on the same page says every cycle (NEC UM4 p. 218), and Appendix B changes nothing, so the rate is unknown. Linux's O2 start-up reads Count and prints the CPU clock as twice that rate (`ip32-setup.c`), and the IRIX source for the IP27 board treats its Count rate as half the real clock. Those are software readings, not a measurement. Unknown: whether the part counts every other PClk or every PClk; would be settled by a Count read against a timed reference on a part.
+- Cache operations: Index Writeback Invalidate (D) also clears the primary data tag, visible to a following Index Load Tag. Established (NEC UM4 p. 353, B.20). The same text says the state bits are set to zero (invalid). Unknown: whether the other primary data tag fields (state modifier, LRU, way and parity bits; NEC UM4 Figure 11-30, p. 269) change; would be settled by an Index Load Tag read-back on a part. No R12000 cache-op list is held; the R10000's is the starting point. Inferred.
 
 ## Clock arithmetic
 
-PClk = SysClk x (SysClkDiv + 1) / 2 for codes 1 to 11 (code 12 gives a divide-by-7 instead of 6.5), and SCClk = SysClk x (SysClkDiv + 1) / (SCClkDiv + 1) in the data sheet's formula. The data sheet's example is 50 MHz SysClk, code 7, 200 MHz PClk. At 300 MHz the R12000 SysClk table gives 150, 120, 100, 85.7, 75, 66.0 (arithmetic 66.67), 60, 54.55 and 50 MHz for divisors 2 to 6 in half steps; the R12000A table at 400 MHz adds divisor 7 (57.14 MHz) and gives divisor 6 as 66.67 MHz. SCClk divisors are 1.5, 2, 2.5, 3 and 4 (test); at 400 MHz the 1.5 setting is 266.7 MHz, above the 200 MHz secondary SSRAM limit of the 1998 data sheet (whether the A part exceeds that limit is unknown). Established (data sheet p. 33; NEC UM4 pp. 96, 346, 357; the printed 66.00 MHz in Table B-1 is a rounding slip).
+PClk = SysClk x (SysClkDiv + 1) / 2 for codes 1 to 11 (code 12 gives a divide-by-7 instead of 6.5), and SCClk = SysClk x (SysClkDiv + 1) / (SCClkDiv + 1), that is, PClk divided by (SCClkDiv + 1) / 2 for those codes. The data sheet's example is 50 MHz SysClk, code 7, 200 MHz PClk. At 300 MHz the R12000 SysClk table gives 150, 120, 100, 85.7, 75, 66.0 (arithmetic 66.67), 60, 54.55 and 50 MHz for divisors 2 to 6 in half steps; the R12000A table at 400 MHz adds divisor 7 (57.14 MHz) and gives divisor 6 as 66.67 MHz. SCClk divisors are 1.5, 2, 2.5, 3 and 4 (the manual says the code for 4 was added for testing silicon); at 400 MHz the 1.5 setting is 266.7 MHz, above the 200 MHz secondary SSRAM limit of the 1998 data sheet (whether the A part exceeds that limit is unknown). Established (data sheet p. 33; NEC UM4 pp. 96, 173, 346, 357; the printed 66.00 MHz in Table B-1 is a rounding slip).
 
 ## Performance counters
 
@@ -176,7 +176,7 @@ NEC *VR10000 Series User's Manual* U10278EJ4V0UM00 (UM4), printed pages as cited
 
 ## Module and board inputs
 
-The processor's mode word is supplied by each module, not by the die. Per-module mode words, the PRId and FIR each O2 and Octane2 module prints, SysClk and SCClk choices and SGI part numbers are in [the O2 CPU module page](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table) and [the identity page](../r10000_identity/README.md#r12000-and-r12000a-modules-in-the-o2). No module's Config word has been printed.
+The processor's mode word is supplied by each module, not by the die. Per-module mode words, the PRId and FIR each O2 and Octane2 module prints, SysClk and SCClk choices and SGI part numbers are in [the O2 CPU module page](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table) and [the identity page](../r10000_identity/README.md#r12000-and-r12000a-modules-in-the-o2). No module's Config word has been printed. Interrupt wiring to IP2 to IP6 belongs to the board's interrupt controller: see [the Octane2 pin map](../../platforms/ip30/dual-processor.md#g5-interrupt-fan-out), [CRIME on the O2](../crime/README.md#interrupt-registers-0x10-to-0x28) and [the Bedrock processor interface](../bedrock_pi/README.md#interrupt-banks-and-masks). IP7 is internal to the processor.
 
 ## Errata and workarounds
 
@@ -212,3 +212,18 @@ No R12000 or R12000A errata list is held (searched in the Library by title and p
 | board wiring | [Module and board inputs](#module-and-board-inputs) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 5 hardware-only, 10 model approximations listed below. Partial: whether the R10000 manual's cold-reset wording "read from the serial input" (printed p. 336) names the SysAD bus; the inline citation for the O2 PROM reading of implementation 0x0e and K0 = 3 in the software expectations.
+
+- Code 12 is accepted only on the vr12000a profile; a plain R12000 refuses it, which the manual's table calls reserved. Partial: whether a plain R12000 accepts SysClkDiv code 12 is unsettled.
+- Syndrome reads zero until a capture; the model posts no cache error, so it captures nothing outside the qtests.
+- The syndrome field is also on the R14000 and R16000, which the page leaves unknown.
+- Count advances every other PClk (the family definitions set CCRes 2). Partial: whether the part counts every other PClk, since the figure caption conflicts.
+- Only event 0 (Cycles) counts; other events hold the value written.
+- Counters update with no two-cycle delay, but the page says the R12000 counts two cycles later.
+- With FS set the model takes no trap on a denormal input but does not flush it to zero first, unlike the rule in the floating-point section.
+- Soft reset clears WatchLo on the R12000, but the page's soft-reset rule keeps CP0 registers (inferred for the R12000).
+- Index Writeback Invalidate (D) invalidates the line and clears the tag address but keeps other tag fields, such as LRU; the manual does not say whether they change.
+- The O2 model sets Config[24] (DSD) by choice, while [the O2 CPU module page](../../platforms/ip32/cpu-modules.md#dsd-delay-speculative-dirty) rates the module's bit unknown.
