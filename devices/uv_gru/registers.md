@@ -1,7 +1,7 @@
 <!-- generated from devices/uv_gru/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 df1e4c14aa0e3f07b0839f1925ca11290173b83c22bed86c4159ef9693b71b91 -->
+<!-- input sha256 70fa64b4a99a55e0d004c55f633bc2ffcff253222d4477a1871e341c026ed0c2 -->
 
 # UV global reference unit (GRU): chiplet memory map, handles and instruction word
 
@@ -34,6 +34,7 @@ Control block extended handle, dword 7: the hardware's view of the active contro
 | 63:56 | `cbrexecstatus` | inferred |  |  | Bits: 0 abort occurred, 1 interrupt occurred, 2 pending, 3 queued, 4 TLB invalidate, 5 exception, 6 CB interrupt pending. |
 | 55:52 | `cbrstate` | inferred |  |  | 0 inactive, 1 idle, 2 PE check, 3 queued, 4 wait response, 5 interrupted, 6 to 9 interrupted or busy on a TLB miss, 10 request issue, 11 busy interrupt. |
 | 51:32 | `ecause` | inferred |  |  | Bit mask of exception causes: bit 0 named RI in the driver (meaning not stated), 1 invalid instruction, 2 unmapped mode forbidden, 3 PE check data error, 4 IAA/GAA mismatch, 5 data segment limit, 6 OS-fatal TLB fault, 7 execution hardware error, 8 TLB hardware error, 9 and 10 request timeouts, 11 to 14 response errors, 15 address decode error, 16 to 18 data errors, 19 forced error. |
+| 21:0 | `idef2upd` | inferred |  |  | Updated copy of the instruction's TRi0 data segment offset. |
 
 ### Word `CB_DW0`
 
@@ -44,7 +45,7 @@ First dword of a control block (the instruction word). Software fills dwords 1 t
 | 63 | `tlb_fault_color` | inferred |  |  | Toggles to distinguish successive TLB faults of one control block. |
 | 61:58 | `isubstatus` | inferred |  |  | Substatus: low 3 bits are the message queue result (0 none, 1 overflow, 2 queue limit, 3 page overflow, 4 AMO nacked, 5 put nacked), bit 3 implicit abort active. |
 | 57:56 | `istatus` | established |  |  | Status written by the hardware, see CBS constants. |
-| 53:32 | `tri0` | inferred |  |  | Data segment byte offset operand (idef2). The driver's mask for the field is 18 bits while the struct declares 22; the struct width is used and the difference is open. |
+| 53:32 | `tri0` | inferred |  |  | Data segment byte offset operand (idef2). The instruction struct and the hardware's copy in the control block extended handle declare 22 bits; the driver also defines an 18-bit mask, which no file of the v5.3 driver uses. The data segment is 32 KiB, so valid offsets fit 15 bits; what the unit does with higher bits set is unknown, a hub reference would settle it. |
 | 31:24 | `exopc` | established |  |  | Extended opcode: the atomic operation for the GAM opcodes. |
 | 23:16 | `opc` | established |  |  | Opcode, see the OP constants. |
 | 14:13 | `iaa1` | established |  |  | Access attribute of the second address. |
@@ -55,25 +56,25 @@ First dword of a control block (the instruction word). Software fills dwords 1 t
 
 ### Word `CCH_DW0`
 
-Context configuration handle, dword 0: allocates control blocks and data segment to a context and routes its interrupts. Dword 1 is the control block allocation map, dwords 2 to 5 the eight address space ids, dwords 6 and 7 the eight page size availability masks.
+Context configuration handle, dword 0: allocates control blocks and data segment to a context and routes its interrupts. Dword 1 is the control block allocation map (one bit per two blocks), dwords 2 to 5 eight 32-bit address space ids, dwords 6 and 7 eight 16-bit page size availability masks (bit n stands for page size code n of the TFH).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:32 | `dsr_allocation_map` | inferred |  |  |  |
-| 28 | `tfm_done_bit_enable` | inferred |  |  |  |
+| 63:32 | `dsr_allocation_map` | inferred |  |  | One bit per 1 KiB data segment allocation unit. |
+| 28 | `tfm_done_bit_enable` | inferred |  |  | Set TLB fault map done bits; the driver sets it only for the kernel context. |
 | 27:24 | `cause` | inferred |  |  | 1 to 12: region register write error, illegal opcode, invalid start, invalid allocation, invalid deallocation, invalid interrupt, handle busy, no CBRs to allocate, bad TFM config, CBR oversubscribed, DSR oversubscribed, CBR deallocation error. |
 | 19:18 | `state` | inferred |  |  | 0 inactive, 1 mapped, 2 active, 3 interrupted. |
-| 17:16 | `status` | inferred |  |  |  |
+| 17:16 | `status` | inferred |  |  | 0 idle, 1 exception, 2 active. Software writes active to start; it polls until the value is no longer active. |
 | 15:12 | `tlb_int_select` | inferred |  |  | Which of the 16 TLB interrupt configuration registers the context's faults use. |
-| 11 | `tfm_fault_bit_enable` | inferred |  |  |  |
-| 10 | `tlb_int_enable` | inferred |  |  |  |
-| 9 | `cb_int_enable` | inferred |  |  |  |
-| 8:7 | `req_slice` | inferred |  |  |  |
-| 6 | `req_slice_set_enable` | inferred |  |  |  |
-| 5 | `unmap_enable` | inferred |  |  |  |
+| 11 | `tfm_fault_bit_enable` | inferred |  |  | Set TLB fault map fault bits: on for both the poll and the interrupt fault modes. |
+| 10 | `tlb_int_enable` | inferred |  |  | Set when the user asks for TLB faults by interrupt. |
+| 9 | `cb_int_enable` | inferred |  |  | Set only for the kernel context; taken to enable the completion interrupt of its control blocks. |
+| 8:7 | `req_slice` | inferred |  |  | The chosen request slice, 0 to 3. What a slice is in the hardware is unknown; a hub reference would settle it. |
+| 6 | `req_slice_set_enable` | inferred |  |  | Set when a user has chosen a request slice for the context. |
+| 5 | `unmap_enable` | inferred |  |  | Set by the driver only for the kernel context, whose instructions use unmapped mode; taken to permit that mode. |
 | 4:2 | `opc` | inferred |  |  | CCHOP opcode. |
-| 1 | `delresp` | inferred |  |  |  |
-| 0 | `cmd` | inferred |  |  |  |
+| 1 | `delresp` | inferred |  |  | Named delayed response. The driver uses the bit as its lock on the handle (atomic test-and-set and clear), so it is set while the driver issues every CCH opcode and must hold what software writes. Its hardware effect is unknown; a hub reference would settle it. |
+| 0 | `cmd` | inferred |  |  | Set together with status = active (the driver ORs 0x20001 into dword 0) to start the opcode. |
 
 ### Word `TFH_DW0`
 
@@ -88,8 +89,8 @@ TLB fault handle, dword 0. The OS reads the cause here after a TLB miss and issu
 | 22:20 | `state` | inferred |  |  | 0 inactive, 1 idle, 2 miss user polling, 3 miss FMM, 4 hardware error, 5 write TLB, 6 restart CBR. |
 | 17:16 | `status` | inferred |  |  | 0 idle, 1 exception, 2 active. |
 | 6:4 | `opc` | inferred |  |  | TFHOP opcode. |
-| 1 | `delresp` | inferred |  |  |  |
-| 0 | `cmd` | inferred |  |  |  |
+| 1 | `delresp` | inferred |  |  | Named delayed response; the driver does not set it. |
+| 0 | `cmd` | inferred |  |  | Set together with status = active to start the opcode. |
 
 ### Word `TFH_DW2`
 
@@ -117,12 +118,12 @@ TLB global handle, dword 0: used to flush GRU TLB entries after the kernel chang
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 26:24 | `cause` | inferred |  |  |  |
-| 22:20 | `state` | inferred |  |  |  |
-| 17:16 | `status` | inferred |  |  |  |
+| 26:24 | `cause` | inferred |  |  | 0 RR ECC, 1 TLB ECC, 2 LRU ECC, 3 PS ECC, 4 multiple error, 5 data error, 6 software force. |
+| 22:20 | `state` | inferred |  |  | 0 idle, 1 PE invalidate, 2 interrupt invalidate, 3 wait done, 4 restart context. |
+| 17:16 | `status` | inferred |  |  | 0 idle, 1 exception, 2 active. |
 | 2 | `opc` | inferred |  |  | 0 no-op, 1 invalidate. |
-| 1 | `delresp` | inferred |  |  |  |
-| 0 | `cmd` | inferred |  |  |  |
+| 1 | `delresp` | inferred |  |  | Named delayed response; the driver's lock bit on the handle, set while it issues the invalidate, as in the CCH. |
+| 0 | `cmd` | inferred |  |  | Set together with status = active to start the opcode. |
 
 ### Word `TGH_DW2`
 
@@ -131,7 +132,7 @@ TLB global handle, dword 2.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 48 | `global` | inferred |  |  |  |
-| 36:32 | `pagesize` | inferred |  |  |  |
+| 36:32 | `pagesize` | inferred |  |  | Page size code, as in the TFH. |
 | 23:0 | `asid` | inferred |  |  |  |
 
 ### Word `TGH_DW3`
@@ -140,7 +141,7 @@ TLB global handle, dword 3: address mask and the count of pages to purge.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 57:48 | `n` | inferred |  |  |  |
+| 57:48 | `n` | inferred |  |  | Number of pages to purge minus one; the driver caps the number at 1024. |
 | 38:0 | `vaddrmask` | inferred |  |  |  |
 
 ## Constants

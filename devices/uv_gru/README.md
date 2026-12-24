@@ -55,8 +55,19 @@ indexed by context; the context configuration handle's interrupt select field pi
 
 1. **Configure a context** through its context configuration handle: write the control block allocation map, the data
    segment allocation map and eight address space ids, then issue the allocate opcode and poll the handle's status
-   (idle, exception, active) until it is idle; on exception the cause says why. Start and deallocate the same way.
+   (idle, exception, active) until it is idle; on exception the cause says why. A handle operation is started by
+   writing the opcode and then ORing 0x20001 (command bit 0, status active) into dword 0, and is complete when the
+   status (bits 17:16) is no longer active; the kernel panics after 10 seconds (the fault handle's write-and-restart,
+   user polling mode and exception opcodes are not polled). Bit 1 of the context configuration and TLB global handles
+   is also the kernel's lock bit, set and cleared with atomic bit operations, so the handle must keep it, and it is
+   set while these opcodes run (established, `gruhandles.c` and `grutables.h` at v5.3).
+   The order is: allocate, restore control blocks and data segment (or zero them for a new context), start; to
+   unload, interrupt-and-wait, save, deallocate; to change a running context, interrupt, edit, start (established,
+   `grumain.c`).
    Control blocks allocate two at a time and data segment space in 1 KiB units (established).
+   For a user context the driver loads eight consecutive address space ids, and when it flushes an address it uses
+   the base id plus virtual address bits 62:61, so the unit presumably picks the id the same way (inferred,
+   `grutables.h`, `grutlbpurge.c`). Unknown: what selects the other four ids; a hub reference would settle it.
 2. **Issue an instruction** by filling control block dwords 1 to 7 (addresses, element count, stride, operands), then a
    single ordered 64-bit store of dword 0 containing the start bit, status field set to active, opcode, extended
    opcode, element type, access attributes and the data-segment index, and a cache line flush of the block. The block's
@@ -70,7 +81,8 @@ indexed by context; the context configuration handle's interrupt select field pi
    `int0` and `int1` registers (0x40), so the 16 registers of a chiplet sit at that stride from `int0`; the maps list only the first
    two of each chiplet (established, `grufile.c`; that the stride holds for all 16 is **inferred** from the driver). Chiplet 1's block is not at a fixed offset from chiplet 0's across generations: its `int0` register is 0x400 above chiplet 0's in UV1 and 0x600 above it in UV4 (established, the offsets in the [uv1](../uv1/registers.toml) and [uv4](../uv4/registers.toml) register files).
 4. **Flush the GRU TLB** when a mapping changes by writing the TLB global handle (address, mask, address space id,
-   page size, count, context bitmap) with the invalidate opcode and polling its status (established).
+   page size, page count minus one, context bitmap) with the invalidate opcode and polling its status (established,
+   `grutlbpurge.c`).
 
 ## Instruction set
 
@@ -143,4 +155,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 10 hardware-only, 0 model approximations listed below. Partial: whether the driver's 18-bit mask for `tri0` (53:32) or the struct's 22-bit width is what the hardware decodes; the `CCH_DW0` rows with no description in [registers.md](registers.md) (their bit positions match the mainline `gruhandles.h`, but the text needs a `defs-gen` run that was not done in this read).
+Last read at d24b4d56c5cb on 2026-12-24: 9 gaps fixed, 14 hardware-only, 0 model approximations listed below.

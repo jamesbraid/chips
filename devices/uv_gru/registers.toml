@@ -118,7 +118,7 @@ iaa0 = { bits = [12, 11], grade = "established", doc = "Access attribute of the 
 iaa1 = { bits = [14, 13], grade = "established", doc = "Access attribute of the second address." }
 opc = { bits = [23, 16], grade = "established", doc = "Opcode, see the OP constants." }
 exopc = { bits = [31, 24], grade = "established", doc = "Extended opcode: the atomic operation for the GAM opcodes." }
-tri0 = { bits = [53, 32], grade = "inferred", doc = "Data segment byte offset operand (idef2). The driver's mask for the field is 18 bits while the struct declares 22; the struct width is used and the difference is open." }
+tri0 = { bits = [53, 32], grade = "inferred", doc = "Data segment byte offset operand (idef2). The instruction struct and the hardware's copy in the control block extended handle declare 22 bits; the driver also defines an 18-bit mask, which no file of the v5.3 driver uses. The data segment is 32 KiB, so valid offsets fit 15 bits; what the unit does with higher bits set is unknown, a hub reference would settle it." }
 istatus = { bits = [57, 56], grade = "established", doc = "Status written by the hardware, see CBS constants." }
 isubstatus = { bits = [61, 58], grade = "inferred", doc = "Substatus: low 3 bits are the message queue result (0 none, 1 overflow, 2 queue limit, 3 page overflow, 4 AMO nacked, 5 put nacked), bit 3 implicit abort active." }
 tlb_fault_color = { bits = [63, 63], grade = "inferred", doc = "Toggles to distinguish successive TLB faults of one control block." }
@@ -128,8 +128,8 @@ width = 64
 grade = "inferred"
 doc = "TLB fault handle, dword 0. The OS reads the cause here after a TLB miss and issues an opcode to fill the TLB."
 [words.TFH_DW0.fields]
-cmd = { bits = [0, 0], grade = "inferred" }
-delresp = { bits = [1, 1], grade = "inferred" }
+cmd = { bits = [0, 0], grade = "inferred", doc = "Set together with status = active to start the opcode." }
+delresp = { bits = [1, 1], grade = "inferred", doc = "Named delayed response; the driver does not set it." }
 opc = { bits = [6, 4], grade = "inferred", doc = "TFHOP opcode." }
 status = { bits = [17, 16], grade = "inferred", doc = "0 idle, 1 exception, 2 active." }
 state = { bits = [22, 20], grade = "inferred", doc = "0 inactive, 1 idle, 2 miss user polling, 3 miss FMM, 4 hardware error, 5 write TLB, 6 restart CBR." }
@@ -161,12 +161,12 @@ width = 64
 grade = "inferred"
 doc = "TLB global handle, dword 0: used to flush GRU TLB entries after the kernel changes a mapping. Dword 1 is the virtual address, dword 4 the context bitmap."
 [words.TGH_DW0.fields]
-cmd = { bits = [0, 0], grade = "inferred" }
-delresp = { bits = [1, 1], grade = "inferred" }
+cmd = { bits = [0, 0], grade = "inferred", doc = "Set together with status = active to start the opcode." }
+delresp = { bits = [1, 1], grade = "inferred", doc = "Named delayed response; the driver's lock bit on the handle, set while it issues the invalidate, as in the CCH." }
 opc = { bits = [2, 2], grade = "inferred", doc = "0 no-op, 1 invalidate." }
-status = { bits = [17, 16], grade = "inferred" }
-state = { bits = [22, 20], grade = "inferred" }
-cause = { bits = [26, 24], grade = "inferred" }
+status = { bits = [17, 16], grade = "inferred", doc = "0 idle, 1 exception, 2 active." }
+state = { bits = [22, 20], grade = "inferred", doc = "0 idle, 1 PE invalidate, 2 interrupt invalidate, 3 wait done, 4 restart context." }
+cause = { bits = [26, 24], grade = "inferred", doc = "0 RR ECC, 1 TLB ECC, 2 LRU ECC, 3 PS ECC, 4 multiple error, 5 data error, 6 software force." }
 
 [words.TGH_DW2]
 width = 64
@@ -174,7 +174,7 @@ grade = "inferred"
 doc = "TLB global handle, dword 2."
 [words.TGH_DW2.fields]
 asid = { bits = [23, 0], grade = "inferred" }
-pagesize = { bits = [36, 32], grade = "inferred" }
+pagesize = { bits = [36, 32], grade = "inferred", doc = "Page size code, as in the TFH." }
 global = { bits = [48, 48], grade = "inferred" }
 
 [words.TGH_DW3]
@@ -183,34 +183,35 @@ grade = "inferred"
 doc = "TLB global handle, dword 3: address mask and the count of pages to purge."
 [words.TGH_DW3.fields]
 vaddrmask = { bits = [38, 0], grade = "inferred" }
-n = { bits = [57, 48], grade = "inferred" }
+n = { bits = [57, 48], grade = "inferred", doc = "Number of pages to purge minus one; the driver caps the number at 1024." }
 
 [words.CCH_DW0]
 width = 64
 grade = "inferred"
-doc = "Context configuration handle, dword 0: allocates control blocks and data segment to a context and routes its interrupts. Dword 1 is the control block allocation map, dwords 2 to 5 the eight address space ids, dwords 6 and 7 the eight page size availability masks."
+doc = "Context configuration handle, dword 0: allocates control blocks and data segment to a context and routes its interrupts. Dword 1 is the control block allocation map (one bit per two blocks), dwords 2 to 5 eight 32-bit address space ids, dwords 6 and 7 eight 16-bit page size availability masks (bit n stands for page size code n of the TFH)."
 [words.CCH_DW0.fields]
-cmd = { bits = [0, 0], grade = "inferred" }
-delresp = { bits = [1, 1], grade = "inferred" }
+cmd = { bits = [0, 0], grade = "inferred", doc = "Set together with status = active (the driver ORs 0x20001 into dword 0) to start the opcode." }
+delresp = { bits = [1, 1], grade = "inferred", doc = "Named delayed response. The driver uses the bit as its lock on the handle (atomic test-and-set and clear), so it is set while the driver issues every CCH opcode and must hold what software writes. Its hardware effect is unknown; a hub reference would settle it." }
 opc = { bits = [4, 2], grade = "inferred", doc = "CCHOP opcode." }
-unmap_enable = { bits = [5, 5], grade = "inferred" }
-req_slice_set_enable = { bits = [6, 6], grade = "inferred" }
-req_slice = { bits = [8, 7], grade = "inferred" }
-cb_int_enable = { bits = [9, 9], grade = "inferred" }
-tlb_int_enable = { bits = [10, 10], grade = "inferred" }
-tfm_fault_bit_enable = { bits = [11, 11], grade = "inferred" }
+unmap_enable = { bits = [5, 5], grade = "inferred", doc = "Set by the driver only for the kernel context, whose instructions use unmapped mode; taken to permit that mode." }
+req_slice_set_enable = { bits = [6, 6], grade = "inferred", doc = "Set when a user has chosen a request slice for the context." }
+req_slice = { bits = [8, 7], grade = "inferred", doc = "The chosen request slice, 0 to 3. What a slice is in the hardware is unknown; a hub reference would settle it." }
+cb_int_enable = { bits = [9, 9], grade = "inferred", doc = "Set only for the kernel context; taken to enable the completion interrupt of its control blocks." }
+tlb_int_enable = { bits = [10, 10], grade = "inferred", doc = "Set when the user asks for TLB faults by interrupt." }
+tfm_fault_bit_enable = { bits = [11, 11], grade = "inferred", doc = "Set TLB fault map fault bits: on for both the poll and the interrupt fault modes." }
 tlb_int_select = { bits = [15, 12], grade = "inferred", doc = "Which of the 16 TLB interrupt configuration registers the context's faults use." }
-status = { bits = [17, 16], grade = "inferred" }
+status = { bits = [17, 16], grade = "inferred", doc = "0 idle, 1 exception, 2 active. Software writes active to start; it polls until the value is no longer active." }
 state = { bits = [19, 18], grade = "inferred", doc = "0 inactive, 1 mapped, 2 active, 3 interrupted." }
 cause = { bits = [27, 24], grade = "inferred", doc = "1 to 12: region register write error, illegal opcode, invalid start, invalid allocation, invalid deallocation, invalid interrupt, handle busy, no CBRs to allocate, bad TFM config, CBR oversubscribed, DSR oversubscribed, CBR deallocation error." }
-tfm_done_bit_enable = { bits = [28, 28], grade = "inferred" }
-dsr_allocation_map = { bits = [63, 32], grade = "inferred" }
+tfm_done_bit_enable = { bits = [28, 28], grade = "inferred", doc = "Set TLB fault map done bits; the driver sets it only for the kernel context." }
+dsr_allocation_map = { bits = [63, 32], grade = "inferred", doc = "One bit per 1 KiB data segment allocation unit." }
 
 [words.CBE_DW7]
 width = 64
 grade = "inferred"
 doc = "Control block extended handle, dword 7: the hardware's view of the active control block."
 [words.CBE_DW7.fields]
+idef2upd = { bits = [21, 0], grade = "inferred", doc = "Updated copy of the instruction's TRi0 data segment offset." }
 ecause = { bits = [51, 32], grade = "inferred", doc = "Bit mask of exception causes: bit 0 named RI in the driver (meaning not stated), 1 invalid instruction, 2 unmapped mode forbidden, 3 PE check data error, 4 IAA/GAA mismatch, 5 data segment limit, 6 OS-fatal TLB fault, 7 execution hardware error, 8 TLB hardware error, 9 and 10 request timeouts, 11 to 14 response errors, 15 address decode error, 16 to 18 data errors, 19 forced error." }
 cbrstate = { bits = [55, 52], grade = "inferred", doc = "0 inactive, 1 idle, 2 PE check, 3 queued, 4 wait response, 5 interrupted, 6 to 9 interrupted or busy on a TLB miss, 10 request issue, 11 busy interrupt." }
 cbrexecstatus = { bits = [63, 56], grade = "inferred", doc = "Bits: 0 abort occurred, 1 interrupt occurred, 2 pending, 3 queued, 4 TLB invalidate, 5 exception, 6 CB interrupt pending." }
