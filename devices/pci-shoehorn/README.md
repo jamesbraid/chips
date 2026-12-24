@@ -28,7 +28,7 @@ Status: draft, not independently reviewed.
 | Platform | Revision | Grade |
 |---|---|---|
 | Origin 2000 | 4. The PROM prints `ASIC BRIDGE Rev 4` for every `XTALK_PCI` board in four captures (six listings). Revision 4 is the photographed "Rev D" ASIC, in the naming of [bridge-family.md](../bridge/family.md) | established |
-| Octane | unknown. Octane `hinv -mv` prints no ASIC line, and no Octane PROM capture of this board is held. See [open-questions.md](../../questions/README.md). A model that needs a number can use 4, the only value held for this part; that is inferred, not evidence | unknown |
+| Octane | unknown. Octane `hinv -mv` prints no ASIC line, and no Octane PROM capture of this board is held. See the [open questions index](../../questions/README.md). A model that needs a number can use 4, the only value held for this part; that is inferred, not evidence | unknown |
 
 ## Where it fits
 
@@ -112,7 +112,7 @@ The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at 
 |---|---|
 | register map | Not applicable: the board has no register of its own; its Bridge's map is [the Bridge register page](../bridge/registers.md) and the one-wire record is under [Board record, PROM and IRIX output](#board-record-prom-and-irix-output) |
 | reset values | Unknown: the Octane Bridge revision is unknown ([Bridge revision](#bridge-revision)), so its reset state is not fixed; would be settled by an Octane PROM capture of the adapter's widget, plus the [Bridge reset expectations](../bridge/README.md#reset-expectations) |
-| bring-up sequence | [Board record, PROM and IRIX output](#board-record-prom-and-irix-output): the PROM's `Found an io Board` line, then its `hinv -v` lines, then the kernel's `030-1275-` prefix test and `pcibr_rrb_alloc_init` |
+| bring-up sequence | [Board record, PROM and IRIX output](#board-record-prom-and-irix-output): the PROM's `Found an io Board with nic` line and its `XTALK_PCI IO Board` hinv line, then the IP27 and IP30 kernels' `030-1275-` prefix test and `pcibr_rrb_alloc_init`. IRIX's `hinv -mv` record lists the board once the system is up |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | Cards DMA through the Bridge and the adapter adds no descriptor: [the Bridge DMA translation section](../bridge/README.md#how-irix-6523-picks-a-dma-translation) |
 | byte order | The Bridge's swap rules apply unchanged: [the Bridge byte-order page](../bridge/byte-order.md) |
@@ -122,7 +122,20 @@ The IP27 PROM's board part-prefix table (`ip27prom.img`, version 6.156, list at 
 | software expectations | [Board record, PROM and IRIX output](#board-record-prom-and-irix-output) |
 | pixel formats and arithmetic | Not applicable: a passive PCI adapter has no pixel data |
 | algorithms | Not applicable: a passive PCI adapter computes nothing |
-| errata and driver workarounds | No erratum is documented for the adapter. IRIX registers no Bridge hint for the `030-1275` part beyond its read-response buffer allocation ([Interrupts](#interrupts)); an erratum sheet or owner's guide for the adapter would settle whether any chip erratum applies (none held) |
+| errata and driver workarounds | Unknown: whether any chip erratum applies to the adapter; would be settled by an erratum sheet or owner's guide for the adapter (none held). IRIX registers no Bridge interrupt hint for the part ([Interrupts](#interrupts)) |
 | board wiring | Unknown: whether a card's INTB reaches Bridge input 5 on this board (the pin rule is inferred from the drivers); would be settled by a board trace or an interrupt-enable read under IRIX with a card that uses INTB. See [Slot and card](#slot-and-card), [Interrupts](#interrupts) and [Unknown](#unknown) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 9 hardware-only, 8 model approximations listed below. Partial: whether the IP35 classifier returns a type for the `030-1275-` prefix (the prefix is absent from the IP35 6.210 generated code and pointers JSON, so the compare is untraced); the Octane Bridge revision, Octane ports 9, 11 and 12, and whether an empty flash window reads faults or ones (a Library search for `030-1275` found no capture of them).
+
+- Octane Bridge revision is 4, borrowed from the Origin 2000 adapter; the page calls it unknown.
+- Octane board part is `030-1275-004` rev A; two of the three Octane listings show `-005` rev A.
+- Origin 2000 board record uses the photographed `030-1275-002` rev B; one capture prints `-002` without a revision letter, and others show `-003` and `-004` rev A.
+- Octane empty flash selects read all ones; the page leaves flash unknown.
+- Origin 2000 empty flash select fails on read; the page leaves that unknown.
+- Any card's INTA reaches pin `slot` and INTB reaches pin `slot ^ 4` on this board; the page leaves the board's wiring unknown.
+- Octane accepts only PCI device 1; the page leaves the slot-to-device step inferred.
+- Octane accepts ports 9, 11 and 12; only port 10 is captured.
