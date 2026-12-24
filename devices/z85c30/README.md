@@ -10,7 +10,7 @@ Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unk
 
 ## Short answers (SCC on the Indigo, Indy and Indigo2)
 
-- **Baud-rate input on IP22 and IP24: RTxC, not PCLK (inferred).** 3.672 MHz, divided by 16 or 32 per the formula below; WR14 bit 1 (generator source from PCLK) is never set. See [the Indy and Indigo2 section](#indy-and-indigo2-ip22-and-ip24).
+- **Baud-rate input on IP22 and IP24: RTxC, not PCLK (established for the shipped programs; which board net feeds RTxC is unknown).** 3.672 MHz, divided by 16 or 32 per the formula below; WR14 bit 1 (generator source from PCLK) is never set. See [the Indy and Indigo2 section](#indy-and-indigo2-ip22-and-ip24).
 - **Registers and byte lanes.** Indigo: HPC1 window `+0xd00`, `+0xd10`, `+0xd20` (channel B control byte `+3`, B data `+7`, A control `+0xb`, A data `+0xf` in each block; [HPC1 page](../hpc1/README.md#serial-windows-keyboard-and-mouse-clock)). Indy and Indigo2: one chip at physical `0x1fbd9830` with the same four byte offsets.
 - **Interrupts.** Indigo: all serial blocks OR into INT2 local 0 bit 5 ([interrupt map](../../platforms/ip20/interrupts.md)). The keyboard is channel A and the mouse channel B of the first block ([keyboard and mouse](../../platforms/ip20/keyboard-mouse.md)).
 
@@ -47,7 +47,7 @@ data, channel A control, channel A data, so a big-endian CPU addresses a chip's 
 byte load or store (`lbu`/`sb` through the port pointers). The QEMU model, the Rust `z85c30` device described in `docs/system/mips/sgi/hardware/z85c30.rst` on the
 `sgi-origami` branch of the QEMU repository, decodes a 16-byte block as the four ports of the list above: it answers only byte lane 3 of each 4-byte
 slot (address bits 1:0 equal to 3), takes channel A from address bit 3 (B at the low addresses) and data against control from address bit 2. Anything else in the block reads zero and
-drops a write with a one-time log (inferred; what the board does for the other three lanes is unknown). Which address bits the board
+drops a write with a one-time log (inferred; what the board does for the other three lanes is unknown; would be settled by a bus read of those lanes on a board). Which address bits the board
 wires to the chip's A/B and D/C pins is read from the order of the ports, not from a schematic (inferred).
 
 ## Indy and Indigo2 (IP22 and IP24)
@@ -85,7 +85,7 @@ Ratings here use six levels (established, inferred, unknown); *established*,
 serial driver is reported to run a loopback test when it loads; that was not examined here.
 
 **Bit layout (Figure 18, page 37; established).** Write register 14 is reached by pointer 14 and is write-only here (the extended-read feature is
-named on page 2, but the held text does not say which read register returns it: unknown).
+named on page 2, but the held text does not say which read register returns it: unknown; would be settled by reading each read register on a chip with extended read on).
 
 | Bit | Function |
 |---|---|
@@ -103,7 +103,7 @@ WR10 bit 1 ("loop mode") is the SDLC loop feature and is unrelated.
   synchronous and SDLC modes. Established.
 - CTS is ignored as a transmitter enable; CTS transitions can still interrupt if enabled. Established.
 - The transmitter is bypassed, and the programmer must disable transmit interrupts and WAIT/REQUEST on transmit. Established. What RR0's transmit-buffer-empty
-  bit reads, and what a write to the transmit buffer does, while the bit is set: unknown (the text is silent). The 1992 user's manual (2.6.2 and WR14 bit 3 text) adds
+  bit reads, and what a write to the transmit buffer does, while the bit is set: unknown (the text is silent); would be settled by a bare-metal test on a real chip. The 1992 user's manual (2.6.2 and WR14 bit 3 text) adds
   that the transmitter output connects to nothing, so transmitted data is never seen inside or outside the SCC in this mode, and that RxD feeds both TxD and the receiver
   (established for the Z85X30 family).
 - Whether the receiver still delivers characters to the CPU: inferred yes (the text says it "echoes everything it receives" and bypasses only the transmitter).
@@ -121,14 +121,14 @@ WR10 bit 1 ("loop mode") is the SDLC loop feature and is unrelated.
 - The transmitter is not described as bypassed, so transmit-buffer-empty, transmit interrupts and all-sent behave as in normal operation: **inferred**.
   The Indigo diagnostic below is consistent with that (established).
 - Whether the transmit enable (WR5 bit 3), receive enable (WR3 bit 0) and a running baud rate generator are still required: the text does not say
-  (unknown). Every program found sets all three.
+  (unknown); would be settled by a bare-metal test on a real chip. Every program found sets all three.
 
 **Both bits set.** The product specification does not describe it. The 1992 user's manual does (2.6.2): auto echo is selected, and both CTS and DCD are ignored as auto enables;
 it is "not a normal operating mode". Established for the family.
 
 **Reset state of D3 and D4:** both clear, established for the family: the 1992 manual's WR14 bit 3 and bit 4 text says a channel or hardware reset clears them, Table 2-7 agrees
 for bit 3 and for bit 4 on a channel reset, and the 1986 manual's figure 3-8 prints 0 for both. Only the 1992 table's hardware-reset cell for bit 4 prints 1, which contradicts
-its own text and channel-reset column (a misprint; unconfirmed, no third source).
+its own text and channel-reset column. Unknown: whether that cell is a misprint; would be settled by a third source or a read of a chip right after hardware reset.
 
 Unknown: the loopback and echo points still marked unknown above (the manuals are silent on them); would be settled by a bare-metal test on a real chip.
 
@@ -215,7 +215,7 @@ family; the Indigo boards' part number is unknown, so for the boards it is **inf
 
 What this settles for software: after any reset RR0 bit 2 (transmit buffer empty) and bit 6 (transmit underrun/EOM) read 1 and bits 1 and 0 (zero count, receive character
 available) read 0, whether or not the transmitter is enabled, so the PROM's console loop at `0xbfc0270c` (poll RR0 bit 2 straight after enabling the transmitter) is consistent
-with the family table. The pointer is clear after any reset (every program writes the number first). WR15 resets to `0xf8`: all six external/status interrupt enables on and bit 2 (SDLC FIFO enable) clear, which
+with the family table. The pointer is clear after any reset (every program writes the number first). WR15 resets to `0xf8`: five of the six external/status interrupt enables on (bits 7 to 3; zero count, bit 1, is off) and bit 2 (SDLC FIFO enable) clear, which
 agrees with the specification's own statement that bit 2 is zero after reset or power-on, making the part Z8530-compatible (page 29; **established**). WR14 bit 1 (baud rate generator source) is
 clear after a hardware reset (RTxC). The specification also says RR0 bit 7 and RR10 bit 6 "now have reset default values" on the CMOS part without naming them (page 2); the table leaves both X, so
 those two defaults are unknown; would be settled by a read of a CMOS chip right after reset. The manual's WR7 prime layout is the ESCC's and differs from figure 17 in bits 3 to 5
@@ -223,7 +223,7 @@ those two defaults are unknown; would be settled by a read of a CMOS chip right 
 field (`0x40` channel B, `0x80` channel A, `0xc0` hardware reset) is named by the specification; the manual adds (2.3.7) that the other WR9 bits can be written in the same access because only a hardware reset affects them. The status FIFO pointer logic is cleared by a channel or power-on reset (page 29), and WR9 `0xc0` is a force-hardware-reset
 (Figure 17, page 37). The wait/request outputs reset to the wait function (pin description).
 
-The QEMU model resets every register to zero (inferred, with no source behind it at the time it was written): the table differs on WR4 bit 2, WR11 (`0x08`), WR14 bit 5, WR15 (`0xf8`), RR0 bits 6 and 2 and RR1 (`0x06`). A model that follows the table resets those to the values above.
+The QEMU model (`sgi-origami` d21ddde88792, `channel_reset` in `rust/hw/char/z85c30/src/state.rs`) resets a channel's WR15 to `0xf8`, its WR7 prime to `0x20` and its other write registers to zero. Against the table it differs on WR4 bit 2, WR11 (`0x08`), WR14 bit 5, RR0 bit 6 and RR1 (`0x06`); its WR7 prime `0x20` is the table's ESCC value, which this page does not carry. A model that follows the table resets those to the values above.
 
 ## Revision differences
 
@@ -237,7 +237,7 @@ to RR3, page 29). The 1992 user's manual (2.3.6, Table 2-5 footnote) says that w
 IRIX probes for the CMOS part's extended features per port at start-up (WR15 bit 0 set, WR7 prime `0x60`, RR14 compare) and records the
 result in a driver flag; the flag is set when the read-back differs. The shipped Indigo parts are therefore not assumed to be 85C30 by IRIX,
 but the PROM enables extended read unconditionally. The three Indigo chip types are not identified by any held source; this page models the
-85C30 because that is what the PROM's use of extended read needs. **Unknown** which part number the boards carry.
+85C30 because that is what the PROM's use of extended read needs. **Unknown** which part number the boards carry; would be settled by the package marking on a board's chip (the IRIX probe's result would only separate an extended-read part from a plain Z8530).
 
 ## Byte order
 
@@ -247,7 +247,7 @@ no multi-byte register and no swap rule inside the part; the lane choice is the 
 ## Bring-up sequence
 
 The PROM's console bring-up and the IRIX driver's sequence are in the Indy and Indigo2 section and the table above; both are software expectations. The public
-IRIX 6.5.5 driver source stores force-hardware-reset together with master interrupt enable (WR9 `0xc8`) once per chip pair. The IRIX 6.5-base IP22 and IP20 `zduart.o` objects (the 6.5.22 object is not held in this checkout, so that it matches is inferred) contain both forms in their start-up routine `du_init`: a WR9 store of `0xc8` (pointer 9, then the value, with 1 to 2 microsecond delays) once per chip pair, and a separate pointer-9, `0x08` store gated by a flag and by the port index being 0 or 1. So the driver's own sequence is the one-write `0xc8` plus the gated `0x08`; an earlier description on this page of `0xc0` then `0x08` is superseded. Established (disassembly). Unknown: the flag that gates the `0x08` store.
+IRIX 6.5.5 driver source stores force-hardware-reset together with master interrupt enable (WR9 `0xc8`) once per chip pair. The IRIX 6.5-base IP22 and IP20 `zduart.o` objects (the 6.5.22 object is not held in this checkout, so that it matches is inferred) contain both forms in their start-up routine `du_init`: a WR9 store of `0xc8` (pointer 9, then the value, with 1 to 2 microsecond delays) once per chip pair, and a separate pointer-9, `0x08` store gated by a flag and by the port index being 0 or 1. So the driver's own sequence is the one-write `0xc8` plus the gated `0x08`; an earlier description on this page of `0xc0` then `0x08` is superseded. Established (disassembly). Unknown: the flag that gates the `0x08` store; would be settled by following the flag's reference in the IRIX `du_init` disassembly to the code that sets it.
 
 ## Interrupts
 
@@ -259,6 +259,7 @@ IRIX 6.5.5 driver source stores force-hardware-reset together with master interr
   cycle both need a Reset Highest IUS command afterwards (page 20). Established.
 - Board side: INT2 local 0 bit 5 on the Indigo and mappable interrupt 0 bit 5 of INT3 on the Indy and Indigo2 (see Board wiring). The public IRIX 6.5.5
   source for the serial driver is interrupt driven and sets only interrupt-enable bits in WR1 (established).
+- Unknown: whether enabling WR1 bit 1 on a channel whose transmitter is enabled and idle raises transmit pending. The register file's wr1 entry says the line asserts while the buffer is empty; this section says pending is set when the buffer empties. Would be settled by the 1992 manual's WR1 text or a bare-metal test on a real chip.
 
 ## DMA and descriptor formats
 
@@ -302,6 +303,7 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
   The keyboard is channel A and the mouse channel B of the first Indigo chip.
 - Unknown: which board net feeds the RTxC pin and the PCLK pin; would be settled by the Indigo schematic (the polarity of WR14 bit 1 is settled, see the clock section). Unknown: whether the R4000 Indigo board fits the third controller; shipped code never reads it and both PROMs size four
   ports from a routine that always returns 1, so it is inferred absent; would be settled by a hardware read or by the R3000 board's use of it.
+- The R3000 Indigo board has no third controller (**established**): schematic sheet 17 draws two Z85C30 chips and INT2's third serial input is tied high, so the PROM's writes to the third block reach nothing ([IP12 keyboard and mouse](../../platforms/ip12/keyboard-mouse.md#which-chip-which-channels), [IP12 audio](../../platforms/ip12/audio.md)). The third chip of the shared PROM and driver is the Personal IRIS's.
 - The IRIS Indigo Owner's Guide (007-9065-050, printed p. 83) says the serial connectors on the back are labelled 1 and 2 and warns against using the keyboard connector for serial devices; it gives no mapping from those labels to the chip's channels or to the software's port numbers. Unknown: which of ports 2 and 3 is the connector labelled 1; would be settled by a loopback test on a board or the Indigo schematic.
 
 ## Algorithms
@@ -331,3 +333,17 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 12 gaps fixed, 8 hardware-only, 9 model approximations listed below. Partial: whether enabling WR1 bit 1 raises transmit pending on an idle, enabled transmitter; what RR1 bit 0 reads while a character waits with the transmitter off (the register file gives only the idle and sending cases).
+
+- WR7 prime resets to `0x20`, a value this page does not carry (ESCC layout).
+- Reset is zero for WR4 bit 2, WR11, WR14 bit 5, RR0 bit 6 and RR1, where the table has those bits set.
+- Local loopback does not put the transmitted byte on TxD, which this page's 1992 text says carries it.
+- Transmit pending is set only as a character leaves, so enabling WR1 bit 1 on an idle channel does not raise it.
+- External and status interrupts are never raised, though the PROM and IRIX enable them on the mouse channel.
+- Channel B's RR2 returns WR2 unmodified; this page says status modifies it.
+- An arriving character is dropped when the FIFO is full; this page says overrun is buffered with the character it hit.
+- RR1 bit 0 reads zero while a character waits with the transmitter off.
+- The other three lanes of each slot read zero and drop writes; the board's behaviour there is unknown.
