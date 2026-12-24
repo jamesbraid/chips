@@ -113,7 +113,7 @@ A model of the part has to supply each of these; each is borrowed from the R1000
 
 ## Reset-mode word in the IRIX flash updater
 
-The IRIX 6.5.30 flash updater (`eoe_6530m` overlay, 115,384 bytes, SHA-256 `115461be740d9abf749db013aba29fcebaf3b0ddb9af6cf2f92b09b52c110237`, the hash the [IP35 CPU-table page](../../software/firmware/ip35/ip35-prom-cpu-config-table.md) records from the held file; an earlier hash here, `718e0ea5...`, did not match it and was not re-derived) holds 29 supported configurations. Its lookup matches processor frequency, controller frequency, secondary-cache size and machine selection, then copies that record's reset-mode word into the update image. Established.
+The IRIX 6.5.30 flash updater (`usr/sbin/flash` in the 6.5.30 root tree, 115,384 bytes, SHA-256 `718e0ea5a60a37c78f585faf0baea8dc5f950e6ec9960b91e73461a151fcc253`, hashed on 2026-12-24) holds 29 supported configurations. The [IP35 CPU-table page](../../software/firmware/ip35/ip35-prom-cpu-config-table.md) records SHA-256 `115461be...` for the same file. This copy does not match that value, so which copy the table page read is unknown. Its lookup matches processor frequency, controller frequency, secondary-cache size and machine selection, then copies that record's reset-mode word into the update image. Established.
 
 - The 700 MHz, 200 MHz bus, 8 MiB record carries `0x569cad85`, the same as row 10 of the PROM speed table. If reset latches the low 25 mode bits into Config0 as the R12000A manual describes for its own processor, the matching machine input is `0x009cad85`; that latching is inferred for the R16000. The record holds no processor revision, so the tuple match alone does not prove an R16000-specific setting.
 - The updater has no 600 MHz, 200 MHz, 4 MiB record for stored selection 0, and its highest frequency is 900 MHz, so neither the 600 MHz original module nor a 1 GHz machine matches it. This bounds this release's ordinary lookup. It does not show that those machines lack a reset word: an older updater or a service path may cover them.
@@ -171,3 +171,18 @@ No revision-labelled manufacturer manual for the R16000 (or a VR16000) was found
 - The sibling manual NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth edition, March 2001, document `U10278EJ4V0UM00` (VR10000, VR12000 and VR12000A coverage) is a design lead only. No R16000 Config0 claim is taken from it, and the VR12000A manual does not bridge the revision gap by itself.
 
 **Not established, and the order in which it can be.** The raw CP0 PRId and the Config0 cold-reset word of an Origin 350 processor, each field's power-on value, the `mtc0` writable and read-as masks, and behaviour across soft reset remain **unknown**. A value read at a firmware monitor or by an operating system is a post-firmware state unless a trace shows no earlier Config0 write, and firmware-selected cache and mode fields are firmware programming, not processor reset defaults. The routes, in order: a public R16000 or VR16000 manual with document number and edition, checked against an independent public driver; a raw PRId and Config0 capture from the exact part (this confirms only the state at the capture point); a reset-time trace before the first Config0 write (this separates silicon reset from firmware set-up); a controlled per-bit write, read and restore test, which needs hardware approval under the repository rules.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 4 hardware-only, 10 model approximations listed below. Partial: the Linux pin `c339f4010dea` is not in the local `refs/linux` clone, so `cpu.h` line 77 and `cpu-probe.c` line 1237 were checked at its HEAD only and `c-r4k.c` lines 374-390 were not checked.
+
+- The model's FPU identification is CP1 control register 0 `0x0900`, the R12000 and R14000 value, which this page calls unknown.
+- A Soft Reset keeps WatchLo on the R16000 (model choice); this page calls Soft Reset effect on WatchLo unknown.
+- Performance counters count only Cycles and log other events, while this page carries the R10000-family counters as inferred.
+- The secondary-cache syndrome field in bits 31:23 of performance control 0 is a read-only R16000 field in the model; this page says no R16000 record exists.
+- The Cx-brick node boards are modelled as four 700 MHz R16000s with 8 MB caches and reset word `0x009cad85`, a model choice; this page records no Cx-brick processor fit.
+- The 800 MHz C-brick PIMM is modelled at tap `0xb` with 8 MB and reset word `0x009caf85`, while every captured 800 MHz board prints tap `0xa`; the page calls the PIMM unknown.
+- The 700 MHz Origin 350 and Tezro profiles report PRId `0x0f41`, which this page calls only a candidate, inferred from a printed 2.1.
+- A reset word is latched wholesale into Config (model), while this page calls reset latching inferred and unknown.
+- The model's 128-byte secondary line follows from the SB bit in the reset word; this page calls the line size unknown.
+- With FCSR FS set the model takes no trap on a denormal input and does not model the R12000's FS-set input and quiet-NaN rules; this page leaves the R16000's trap-or-flush choice open.
