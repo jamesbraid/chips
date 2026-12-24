@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5bb0caaed777ef8fef653029ef2bdd2e2d7695a32d9952a39c6b1c2daf2f33fe */
+/* input sha256 597a6f2e92117bcfcd7c75df5c00ed4667b513a4eca9b6f06392c28900eb9a24 */
 /* O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic
  * port */
 /* Names are MACE_ETHERNET_*; name source: ours (A register carries name_source
@@ -66,7 +66,7 @@ FIELD(MACE_ETHERNET_DMA_CONTROL, RX_DMA_ENABLE, 15, 1) /* established */
 FIELD(MACE_ETHERNET_DMA_CONTROL, RX_START_OFFSET, 12, 3) /* established */
 FIELD(MACE_ETHERNET_DMA_CONTROL, RX_GATHER_ENABLE, 11, 1) /* established */
 FIELD(MACE_ETHERNET_DMA_CONTROL, RX_RUNT_ENABLE, 10, 1) /* established */
-FIELD(MACE_ETHERNET_DMA_CONTROL, RX_INTERRUPT_ENABLE, 9, 1) /* inferred */
+FIELD(MACE_ETHERNET_DMA_CONTROL, RX_INTERRUPT_ENABLE, 9, 1) /* established */
 FIELD(MACE_ETHERNET_DMA_CONTROL, RX_INTERRUPT_THRESHOLD, 4, 5) /* established */
 FIELD(MACE_ETHERNET_DMA_CONTROL, TX_RING_SIZE, 2, 2) /* established */
 #define MACE_ETHERNET_DMA_CONTROL_TX_RING_SIZE_KIB8 0 /* established */
@@ -175,6 +175,13 @@ FIELD(MACE_ETHERNET_MCAST_FILTER, MASK, 0, 64) /* established */
  * MEC_TX_RING_BASE; Linux asm/ip32/mace.h struct mace_ethernet tx_ring_base) */
 REG64(MACE_ETHERNET_TX_RING_BASE, 0xb8)
 FIELD(MACE_ETHERNET_TX_RING_BASE, BASE, 13, 19) /* established */
+
+/* unknown; name source: ours (Descriptive spelling; the specification names
+ * offsets 0xc0 to 0xf8 as transmit packet header and pointer words (printed
+ * page 70)) */
+REG64(MACE_ETHERNET_TX_DIAG, 0xc0)
+#define MACE_ETHERNET_TX_DIAG_COUNT 8
+#define MACE_ETHERNET_TX_DIAG_STRIDE 0x8
 
 /* established; name source: public (NetBSD sys/arch/sgimips/mace/if_mecreg.h
  * MEC_MCL_RX_FIFO; Linux asm/ip32/mace.h struct mace_ethernet rx_fifo; MACE I/O

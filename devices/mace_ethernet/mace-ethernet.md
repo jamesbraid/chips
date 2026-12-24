@@ -5,7 +5,7 @@ the transmit ring and receive cluster FIFO, the PHY bus, the address filter and
 the message formats in memory. The register offsets, widths, reset values and
 field positions are in `devices/mace_ethernet/registers.toml`, and this page does not repeat
 them. The page covers what the defs cannot say: behaviour, timing, interactions
-and what the specification leaves open. The multicast hash algorithm is under Address filter. The incoming message queue and the transmit diagnostic words (`0x80`, `0x88`, `0xc0` to `0xf8`) are read-only and marked diagnostic or reserved, so the page gives them no meaning (unknown); the backoff seed has its own register entry.
+and what the specification leaves open. The multicast hash algorithm is under Address filter. The incoming message queue and the transmit diagnostic words (`0x80`, `0x88`, `0xc0` to `0xf8`) are read-only and marked diagnostic or reserved, so the page gives them no meaning (unknown); the backoff seed has its own register entry. The standalone diagnostic reads and writes all 64 bits of the words from `0xa0` to `0xf8` (see Block and access).
 
 Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
@@ -30,6 +30,9 @@ what the chip does. No capture is used.
   (established, [mace] 70). Bits the table does not define read as zero
   (established, [mace] 70). The specification does not say whether narrower
   accesses work; IRIX uses them (see Software expectations).
+- The standalone diagnostic writes and reads back all 64 bits of `0xa0` to `0xb8` and of
+  `0xc0` to `0xf8`, including bits the table leaves undefined (established from software;
+  see [driver-questions.md](driver-questions.md)).
 - Offset `0x58` has one address and two meanings. A write is the Interrupt
   Request port, write-only, bits 31:0. A read is the Last Transmit Vector,
   read-only, bits 63:0 (established, [mace] 70).
@@ -72,18 +75,20 @@ what the chip does. No capture is used.
   be queued (established, [mace] 72).
 - The transmit-empty and receive-threshold flags follow their conditions rather
   than staying latched, although page 72 describes write-one-to-clear for flags 0
-  to 7 (inferred). The IRIX handler loops while any of status bits 7:0 is set. It
+  to 7 (established from software; see [driver-questions.md](driver-questions.md)). The IRIX handler loops while any of status bits 7:0 is set. It
   never writes bit 0 back, only clearing the transmit interrupt enable through
   `0x24`, and writes bit 5 back only for an invalid cluster
   (`mace_ether_intr` at 0x1ad4 and `mace_ether_receive` at 0x22d0, IRIX 6.5.30
   IP32 `if_me.o`; [readings](../mace/readings/IP32-if_me.o.md)). It would never
   leave the loop if either stayed set. So bit 0 must read clear while its enable
   is zero, and bit 5 must drop once the refilled FIFO count equals the threshold.
-- The specification names no receive memory-error flag. Whether a receive DMA
-  memory error sets any flag is unknown.
+- The specification names no receive memory-error flag. Assuming none is set
+  (inferred), CRIME records a failed receive write in its own memory error status
+  (see [driver-questions.md](driver-questions.md)). Whether a failed write stops
+  receive DMA is unknown.
 - Bit 30 is a debug bit that latches the hash-select output while receive DMA is
-  disabled. The page names the select as DMA control bits 14 to 9, which overlap
-  the start offset and interrupt fields, so the select is unknown (unknown).
+  disabled. The select is DMA control bits 14 to 9, and select 0 is the least
+  significant mask bit (established from software; see [driver-questions.md](driver-questions.md)).
 
 ## DMA control and receive threshold
 
@@ -96,10 +101,10 @@ what the chip does. No capture is used.
   stated (established, [mace] 80).
 - Runt packets, shorter than 64 bytes, are received only when bit 10 is set
   (established, [mace] 73).
-- The receive threshold is compared with the cluster FIFO count. The prose on
-  pages 73 and 74 says equal disables the output and unequal enables it
-  (established, [mace] 73, 74 and 80). The Boolean printed on page 73 says the reverse. The
-  prose is right: unequal is active (inferred). IRIX posts N clusters, sets the
+- The receive threshold condition holds while the cluster FIFO count differs from
+  the threshold, and not while they are equal (established, [mace] 73, 74 and 80;
+  see [driver-questions.md](driver-questions.md)). The Boolean printed on page 73
+  says the reverse and is a misprint (inferred). IRIX posts N clusters, sets the
   threshold to N and enables the interrupt
   (`mace_hdwrether_init`, DMA control write at 0xdbc, 6.5.30 `if_me.o`). Under
   the Boolean, the output would be active on the full FIFO and go quiet when a
@@ -164,7 +169,8 @@ what the chip does. No capture is used.
   transmission and sets bit 63. The vector layout is in the `TX_STATUS_VECTOR`
   word in the defs (established, [mace] 78 and 79).
 - Abort is called fatal on page 72, but bit 23 makes termination conditional on
-  page 79. Which one applies is unresolved (unknown). Would be settled by a transmit with an abort condition (a collision storm on a real part) and a read of the DMA-control enable bits afterwards.
+  page 79. Which one applies is unknown. The driver and diagnostic evidence for each
+  reading is in [driver-questions.md](driver-questions.md).
 - Linux sets the completion-interrupt bit on every transmit and uses inline data
   or one or two concatenation pointers. It never sets bit 23 on the ordinary
   path, and OpenBSD defines bit 23 without setting it (established, inferred; `meth.c`

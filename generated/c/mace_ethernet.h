@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5bb0caaed777ef8fef653029ef2bdd2e2d7695a32d9952a39c6b1c2daf2f33fe */
+/* input sha256 597a6f2e92117bcfcd7c75df5c00ed4667b513a4eca9b6f06392c28900eb9a24 */
 /* O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic
  * port */
 #ifndef MACE_ETHERNET_GEN_H
@@ -136,7 +136,7 @@
 #define MACE_ETHERNET_DMA_CONTROL_RX_RUNT_ENABLE_SHIFT 10 /* established */
 #define MACE_ETHERNET_DMA_CONTROL_RX_RUNT_ENABLE_MASK 0x1ull
 #define MACE_ETHERNET_DMA_CONTROL_RX_RUNT_ENABLE_INPLACE (MACE_ETHERNET_DMA_CONTROL_RX_RUNT_ENABLE_MASK << MACE_ETHERNET_DMA_CONTROL_RX_RUNT_ENABLE_SHIFT)
-#define MACE_ETHERNET_DMA_CONTROL_RX_INTERRUPT_ENABLE_SHIFT 9 /* inferred */
+#define MACE_ETHERNET_DMA_CONTROL_RX_INTERRUPT_ENABLE_SHIFT 9 /* established */
 #define MACE_ETHERNET_DMA_CONTROL_RX_INTERRUPT_ENABLE_MASK 0x1ull
 #define MACE_ETHERNET_DMA_CONTROL_RX_INTERRUPT_ENABLE_INPLACE (MACE_ETHERNET_DMA_CONTROL_RX_INTERRUPT_ENABLE_MASK << MACE_ETHERNET_DMA_CONTROL_RX_INTERRUPT_ENABLE_SHIFT)
 /* established */
@@ -317,14 +317,15 @@
 #define MACE_ETHERNET_BACKOFF_SEED_SEED_INPLACE (MACE_ETHERNET_BACKOFF_SEED_SEED_MASK << MACE_ETHERNET_BACKOFF_SEED_SEED_SHIFT)
 
 /*
- * Physical station address, 48 bits. The receive filter compares the address
- * one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first
- * byte is the first byte received from the wire. Bit 0 of the first byte is the
- * first bit on the wire (printed page 77). Reset value is not given (printed
- * page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to
- * 40 and the last octet to bits 7 to 0, the reverse of this map (established,
- * inferred; the Linux and OpenBSD station-address load routines). Which mapping
- * the chip applies is unresolved.
+ * Physical station address, 48 bits. The standalone diagnostic writes and reads
+ * back all 64 bits (established from software). The receive filter compares the
+ * address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the
+ * first byte is the first byte received from the wire. Bit 0 of the first byte
+ * is the first bit on the wire (printed page 77). Reset value is not given
+ * (printed page 70). The Linux and OpenBSD drivers write the first octet to
+ * bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map
+ * (established, inferred; the Linux and OpenBSD station-address load routines).
+ * Which mapping the chip applies is unresolved.
  */
 /* station: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 70 to 81, 173, 175, 179 and 181) */
@@ -352,7 +353,8 @@
  * 48-bit secondary station address. The table calls it a secondary physical or
  * multicast address (printed page 70). The filter section describes two
  * physical station addresses (printed page 77). Reset value is not given
- * (printed page 70).
+ * (printed page 70). The standalone diagnostic writes and reads back all 64
+ * bits (established from software).
  */
 /* station_alt: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 70 to 81, 173, 175, 179 and 181) */
@@ -378,7 +380,8 @@
 /*
  * Physical base address of the transmit ring in main memory. Bits 12 to 0 are
  * not defined, so they read zero (printed page 70). Reset value is not given
- * (printed page 70).
+ * (printed page 70). The standalone diagnostic writes and reads back all 64
+ * bits (established from software).
  */
 /* tx_ring_base: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 70 to 81, 173, 175, 179 and 181) */
@@ -386,6 +389,19 @@
 #define MACE_ETHERNET_TX_RING_BASE_BASE_SHIFT        13 /* established */
 #define MACE_ETHERNET_TX_RING_BASE_BASE_MASK         0x7ffffull
 #define MACE_ETHERNET_TX_RING_BASE_BASE_INPLACE (MACE_ETHERNET_TX_RING_BASE_BASE_MASK << MACE_ETHERNET_TX_RING_BASE_BASE_SHIFT)
+
+/*
+ * Eight transmit diagnostic doublewords, marked read-only and diagnostic
+ * (printed page 70). The standalone diagnostic writes and reads back all 64
+ * bits of each (established from software), so the access here is rw. Their
+ * meaning, reset values and whether a write lands during DMA are unknown (see
+ * driver-questions.md).
+ */
+/* tx_diag: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
+ * (printed pages 70 to 81, 173, 175, 179 and 181) */
+#define MACE_ETHERNET_TX_DIAG_OFFSET                 0xc0u /* unknown */
+#define MACE_ETHERNET_TX_DIAG_COUNT                  8
+#define MACE_ETHERNET_TX_DIAG_STRIDE                 8
 
 /*
  * Receive cluster FIFO data port. A write pushes a cluster base address, and

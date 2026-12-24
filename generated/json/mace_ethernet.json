@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "5bb0caaed777ef8fef653029ef2bdd2e2d7695a32d9952a39c6b1c2daf2f33fe",
+ "input_sha256": "597a6f2e92117bcfcd7c75df5c00ed4667b513a4eca9b6f06392c28900eb9a24",
  "schema": "defs-flat/1",
  "source": "devices/mace_ethernet/registers.toml",
  "profile": "public",
@@ -329,7 +329,7 @@
    "name": "dma_control.rx_interrupt_enable",
    "hi": 9,
    "lo": 9,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)"
   },
   {
@@ -846,6 +846,20 @@
    "hi": 31,
    "lo": 13,
    "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)"
+  },
+  {
+   "unit": "mace_ethernet",
+   "kind": "register",
+   "name": "tx_diag",
+   "offset": 192,
+   "access": "rw",
+   "width": 64,
+   "count": 8,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "unknown",
    "from": "published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)"
   },
   {

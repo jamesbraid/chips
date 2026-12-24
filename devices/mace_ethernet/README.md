@@ -1,6 +1,6 @@
 # mace_ethernet
 
-The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). The incoming message queue (`0x80`, `0x88`, and two more rows printed at `0x98`, one probably meant for `0x90`) and the transmit diagnostic words (`0xc0` to `0xf8`) have no entry: the specification marks them read-only, diagnostic or reserved.
+The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). The incoming message queue (`0x80`, `0x88`, and two more rows printed at `0x98`, one probably meant for `0x90`) has no entry, and the transmit diagnostic words (`0xc0` to `0xf8`) have one array entry of unknown meaning: the specification marks them read-only, diagnostic or reserved.
 
 Also known as: O2 Ethernet, MACE Ethernet, MAC110, `ec0`, `meth` (Linux), `mec` (OpenBSD and NetBSD), the O2 onboard 10/100 NIC.
 
@@ -11,6 +11,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 ## Pages
 
 - [O2 MACE Ethernet: Fast-Ethernet block registers and DMA formats](mace-ethernet.md)
+- [What drivers and diagnostics settle](driver-questions.md)
 
 ## Behaviour checklist
 
@@ -35,12 +36,11 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 7 hardware-only, 25 model approximations listed below.
+Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 7 hardware-only, 24 model approximations listed below.
 
 - Interrupt flags 2, 3, 4, 6 and 7 raise the output without an enable; bits 0, 1 and 5 are gated by interrupt enables in DMA control, and bit 0 also needs link up.
 - Interrupt status bit 30 is never set, though the page says it latches the hash-select output while receive DMA is off.
 - Receive interrupt status bit 7 (DMA FIFO overflow) is never raised.
-- Receive threshold gates the event on the delay counter; the product O2 machine drops status bit 5 when the count returns to the threshold, but the register-test profile with CRIME 1.5 keeps it latched against the IRIX handler's expectation.
 - Transmit-empty stays latched after its enable is cleared, which the IRIX handler loop says hardware does not do.
 - The O2 machine offers an ICS1890 PHY or none, not the DP83840A on the photographed boards.
 - Receive length includes the four-byte FCS, which the page infers from driver code only.

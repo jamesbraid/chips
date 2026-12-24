@@ -1,11 +1,11 @@
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5bb0caaed777ef8fef653029ef2bdd2e2d7695a32d9952a39c6b1c2daf2f33fe -->
+<!-- input sha256 597a6f2e92117bcfcd7c75df5c00ed4667b513a4eca9b6f06392c28900eb9a24 -->
 
 # O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 
-The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). The incoming message queue (`0x80`, `0x88`, and two more rows printed at `0x98`, one probably meant for `0x90`) and the transmit diagnostic words (`0xc0` to `0xf8`) have no entry: the specification marks them read-only, diagnostic or reserved.
+The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). The incoming message queue (`0x80`, `0x88`, and two more rows printed at `0x98`, one probably meant for `0x90`) has no entry, and the transmit diagnostic words (`0xc0` to `0xf8`) have one array entry of unknown meaning: the specification marks them read-only, diagnostic or reserved.
 
 Unit `mace_ethernet`, macro prefix `MACE_ETHERNET`.
 Default source: published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181).
@@ -33,6 +33,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `station_alt` | 0xa8 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) |
 | `mcast_filter` | 0xb0 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) |
 | `tx_ring_base` | 0xb8 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) |
+| `tx_diag` | 0xc0 | rw | 64 | 8 |  | unknown | unknown | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) |
 | `mcl_rx_fifo` | 0x100 | rw | 64 | 32 |  | unknown | established | census: 5 sites, 1 routines |
 
 ### Register `mac_control`
@@ -59,13 +60,13 @@ Interrupt event flags for the Fast-Ethernet interface, with read-only pointer an
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 30 | `multicast_hash_output` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only test and debug bit. It latches the hash-select output while receive DMA is disabled. The page names the select as DMA control bits 14 to 9, which overlap the start offset and interrupt fields. The select is unknown (printed page 72). |
+| 30 | `multicast_hash_output` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only test and debug bit. It latches the hash-select output while receive DMA is disabled. The select is DMA control bits 14 to 9, and select 0 is the least significant mask bit (established from software; see driver-questions.md). |
 | 29:25 | `rx_sequence` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only. Starting sequence number of the cluster at the head of the receive FIFO (printed page 72). |
 | 24:16 | `tx_read_pointer` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only alias of the transmit ring read pointer (printed page 72). |
 | 12:8 | `rx_cluster_read_pointer` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Read-only alias of the receive cluster FIFO read index (printed page 72). The page does not say that bit 12 is the read generation; reading it that way is an inference (see the MACE Ethernet page). |
 | 7 | `rx_dma_fifo_overflow` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the internal receive DMA FIFO overflowed. DMA stops, and the page calls this fatal (printed page 72). |
 | 6 | `rx_cluster_fifo_underflow` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the receive cluster FIFO was empty and a packet arrived that could not be queued (printed page 72). |
-| 5 | `rx_threshold` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the selected receive threshold condition is valid (printed page 72). The IRIX interrupt handler requires it to drop once the FIFO is refilled to the threshold (inferred). |
+| 5 | `rx_threshold` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the selected receive threshold condition is valid (printed page 72). The IRIX interrupt handler requires it to drop once the FIFO is refilled to the threshold (established from software; see driver-questions.md). |
 | 4 | `tx_abort` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the transmitter aborts. DMA stops, the page calls this fatal, and software should read the transmit status vector for the reason (printed page 72). |
 | 3 | `tx_memory_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set on a memory error during a transmit DMA transaction. DMA stops, and the page calls this fatal (printed page 72). |
 | 2 | `tx_link_failure` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the external PHY reports a link failure. Only raised when link-failure scanning is enabled (printed page 72). |
@@ -82,8 +83,8 @@ Transmit and receive DMA control. Bits not listed read zero (printed pages 73 an
 | 14:12 | `rx_start_offset` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Index of the doubleword where receive DMA starts filling the first bucket of each packet. Doublewords before it are padding. Zero is not recommended (printed page 73). |
 | 11 | `rx_gather_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 asks for back-to-back packets to be gathered into one 4 KiB cluster. The packing and close rules are not stated (printed page 80). |
 | 10 | `rx_runt_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 receives packets shorter than 64 bytes. 0 discards them (printed page 73). |
-| 9 | `rx_interrupt_enable` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 enables the receive interrupt output. The prose on pages 73 and 74 says the output is active when the threshold differs from the FIFO count, and the Boolean printed on page 73 says the reverse. The IRIX driver programs a threshold equal to the full FIFO count, which fits only the prose (inferred). |
-| 8:4 | `rx_interrupt_threshold` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Water mark compared with the receive cluster FIFO count. Equal disables the output and unequal enables it, per the prose on pages 73 and 74; the Boolean on page 73 says the reverse (see rx_interrupt_enable). The page gives a range of 0 to 16 (printed page 80). Values above 16 are not described. |
+| 9 | `rx_interrupt_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 enables the receive interrupt output. The output holds while the FIFO count differs from the threshold and not while they are equal (printed pages 73, 74 and 80). The Boolean on page 73 says the reverse and is a misprint (see driver-questions.md). |
+| 8:4 | `rx_interrupt_threshold` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Water mark compared with the receive cluster FIFO count. Equal disables the output and unequal enables it (printed pages 73, 74 and 80, established); the Boolean on page 73 says the reverse and is a misprint (see driver-questions.md). The page gives a range of 0 to 16 (printed page 80). Values above 16 are not described. |
 | 3:2 | `tx_ring_size` | established | tx_ring_size (kib8=0, kib16=1, kib32=2, kib64=3) | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Transmit ring size, 8, 16, 32 or 64 KiB (printed pages 73 and 78). |
 | 1 | `tx_dma_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 runs the transmit channel. 0 masks the non-fatal transmit interrupts (printed page 73). |
 | 0 | `tx_interrupt_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | 1 makes the interrupt output follow an empty transmit ring. 0 keeps it inactive (printed page 73). |
@@ -183,7 +184,7 @@ Random-number seed for the linear-feedback shift register that drives the transm
 
 ### Register `station`
 
-Physical station address, 48 bits. The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (established, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved.
+Physical station address, 48 bits. The standalone diagnostic writes and reads back all 64 bits (established from software). The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (established, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -196,7 +197,7 @@ Physical station address, 48 bits. The receive filter compares the address one b
 
 ### Register `station_alt`
 
-48-bit secondary station address. The table calls it a secondary physical or multicast address (printed page 70). The filter section describes two physical station addresses (printed page 77). Reset value is not given (printed page 70).
+48-bit secondary station address. The table calls it a secondary physical or multicast address (printed page 70). The filter section describes two physical station addresses (printed page 77). Reset value is not given (printed page 70). The standalone diagnostic writes and reads back all 64 bits (established from software).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -212,11 +213,17 @@ Physical station address, 48 bits. The receive filter compares the address one b
 
 ### Register `tx_ring_base`
 
-Physical base address of the transmit ring in main memory. Bits 12 to 0 are not defined, so they read zero (printed page 70). Reset value is not given (printed page 70).
+Physical base address of the transmit ring in main memory. Bits 12 to 0 are not defined, so they read zero (printed page 70). Reset value is not given (printed page 70). The standalone diagnostic writes and reads back all 64 bits (established from software).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:13 | `base` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Ring base address (printed page 70). |
+
+### Register `tx_diag`
+
+Eight transmit diagnostic doublewords, marked read-only and diagnostic (printed page 70). The standalone diagnostic writes and reads back all 64 bits of each (established from software), so the access here is rw. Their meaning, reset values and whether a write lands during DMA are unknown (see driver-questions.md).
+
+Array of 8 registers, stride 8.
 
 ### Register `mcl_rx_fifo`
 

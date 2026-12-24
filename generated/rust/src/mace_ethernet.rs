@@ -1,7 +1,7 @@
 // @generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5bb0caaed777ef8fef653029ef2bdd2e2d7695a32d9952a39c6b1c2daf2f33fe
+// input sha256 597a6f2e92117bcfcd7c75df5c00ed4667b513a4eca9b6f06392c28900eb9a24
 // O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -364,7 +364,7 @@ pub mod dma_control {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod rx_interrupt_enable { // bits 9:9, inferred
+    pub mod rx_interrupt_enable { // bits 9:9, established
         pub const SHIFT: u32 = 9;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
@@ -661,7 +661,7 @@ pub mod backoff_seed {
         }
     }
 }
-/// Physical station address, 48 bits. The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first b (established)
+/// Physical station address, 48 bits. The standalone diagnostic writes and reads back all 64 bits (established from software). The receive filter compare (established)
 pub mod station {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xa0;
@@ -770,6 +770,13 @@ pub mod tx_ring_base {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+}
+/// Eight transmit diagnostic doublewords, marked read-only and diagnostic (printed page 70). The standalone diagnostic writes and reads back all 64 bits  (unknown)
+pub mod tx_diag {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0xc0;
+    pub const COUNT: u32 = 8;
+    pub const STRIDE: u64 = 8;
 }
 /// Receive cluster FIFO data port. A write pushes a cluster base address, and the low 12 bits are not kept, so they read back as zero (printed page 75).  (established)
 pub mod mcl_rx_fifo {

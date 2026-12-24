@@ -4,7 +4,7 @@ prefix = "MACE_ETHERNET"
 name_source = "ours"
 name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
 title = "O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port"
-doc = "The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). The incoming message queue (`0x80`, `0x88`, and two more rows printed at `0x98`, one probably meant for `0x90`) and the transmit diagnostic words (`0xc0` to `0xf8`) have no entry: the specification marks them read-only, diagnostic or reserved."
+doc = "The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). The incoming message queue (`0x80`, `0x88`, and two more rows printed at `0x98`, one probably meant for `0x90`) has no entry, and the transmit diagnostic words (`0xc0` to `0xf8`) have one array entry of unknown meaning: the specification marks them read-only, diagnostic or reserved."
 from = "published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)"
 public_from = ["published MACE 2.0 I/O ASIC specification", "MACE 2.0 I/O ASIC specification", "census:"]
 
@@ -70,13 +70,13 @@ tx_user_request = { bits = [1, 1], grade = "established", doc = "Set when a tran
 tx_link_failure = { bits = [2, 2], grade = "established", doc = "Set when the external PHY reports a link failure. Only raised when link-failure scanning is enabled (printed page 72)." }
 tx_memory_error = { bits = [3, 3], grade = "established", doc = "Set on a memory error during a transmit DMA transaction. DMA stops, and the page calls this fatal (printed page 72)." }
 tx_abort = { bits = [4, 4], grade = "established", doc = "Set when the transmitter aborts. DMA stops, the page calls this fatal, and software should read the transmit status vector for the reason (printed page 72)." }
-rx_threshold = { bits = [5, 5], grade = "established", doc = "Set when the selected receive threshold condition is valid (printed page 72). The IRIX interrupt handler requires it to drop once the FIFO is refilled to the threshold (inferred)." }
+rx_threshold = { bits = [5, 5], grade = "established", doc = "Set when the selected receive threshold condition is valid (printed page 72). The IRIX interrupt handler requires it to drop once the FIFO is refilled to the threshold (established from software; see driver-questions.md)." }
 rx_cluster_fifo_underflow = { bits = [6, 6], grade = "established", doc = "Set when the receive cluster FIFO was empty and a packet arrived that could not be queued (printed page 72)." }
 rx_dma_fifo_overflow = { bits = [7, 7], grade = "established", doc = "Set when the internal receive DMA FIFO overflowed. DMA stops, and the page calls this fatal (printed page 72)." }
 rx_cluster_read_pointer = { bits = [12, 8], grade = "established", doc = "Read-only alias of the receive cluster FIFO read index (printed page 72). The page does not say that bit 12 is the read generation; reading it that way is an inference (see the MACE Ethernet page)." }
 tx_read_pointer = { bits = [24, 16], grade = "established", doc = "Read-only alias of the transmit ring read pointer (printed page 72)." }
 rx_sequence = { bits = [29, 25], grade = "established", doc = "Read-only. Starting sequence number of the cluster at the head of the receive FIFO (printed page 72)." }
-multicast_hash_output = { bits = [30, 30], grade = "established", doc = "Read-only test and debug bit. It latches the hash-select output while receive DMA is disabled. The page names the select as DMA control bits 14 to 9, which overlap the start offset and interrupt fields. The select is unknown (printed page 72)." }
+multicast_hash_output = { bits = [30, 30], grade = "established", doc = "Read-only test and debug bit. It latches the hash-select output while receive DMA is disabled. The select is DMA control bits 14 to 9, and select 0 is the least significant mask bit (established from software; see driver-questions.md)." }
 
 [registers.dma_control]
 offset = 0x10
@@ -94,8 +94,8 @@ Transmit and receive DMA control. Bits not listed read zero (printed pages 73 an
 tx_interrupt_enable = { bits = [0, 0], grade = "established", doc = "1 makes the interrupt output follow an empty transmit ring. 0 keeps it inactive (printed page 73)." }
 tx_dma_enable = { bits = [1, 1], grade = "established", doc = "1 runs the transmit channel. 0 masks the non-fatal transmit interrupts (printed page 73)." }
 tx_ring_size = { bits = [3, 2], grade = "established", enum = "tx_ring_size", doc = "Transmit ring size, 8, 16, 32 or 64 KiB (printed pages 73 and 78)." }
-rx_interrupt_enable = { bits = [9, 9], grade = "inferred", doc = "1 enables the receive interrupt output. The prose on pages 73 and 74 says the output is active when the threshold differs from the FIFO count, and the Boolean printed on page 73 says the reverse. The IRIX driver programs a threshold equal to the full FIFO count, which fits only the prose (inferred)." }
-rx_interrupt_threshold = { bits = [8, 4], grade = "established", doc = "Water mark compared with the receive cluster FIFO count. Equal disables the output and unequal enables it, per the prose on pages 73 and 74; the Boolean on page 73 says the reverse (see rx_interrupt_enable). The page gives a range of 0 to 16 (printed page 80). Values above 16 are not described." }
+rx_interrupt_enable = { bits = [9, 9], grade = "established", doc = "1 enables the receive interrupt output. The output holds while the FIFO count differs from the threshold and not while they are equal (printed pages 73, 74 and 80). The Boolean on page 73 says the reverse and is a misprint (see driver-questions.md)." }
+rx_interrupt_threshold = { bits = [8, 4], grade = "established", doc = "Water mark compared with the receive cluster FIFO count. Equal disables the output and unequal enables it (printed pages 73, 74 and 80, established); the Boolean on page 73 says the reverse and is a misprint (see driver-questions.md). The page gives a range of 0 to 16 (printed page 80). Values above 16 are not described." }
 rx_runt_enable = { bits = [10, 10], grade = "established", doc = "1 receives packets shorter than 64 bytes. 0 discards them (printed page 73)." }
 rx_gather_enable = { bits = [11, 11], grade = "established", doc = "1 asks for back-to-back packets to be gathered into one 4 KiB cluster. The packing and close rules are not stated (printed page 80)." }
 rx_start_offset = { bits = [14, 12], grade = "established", doc = "Index of the doubleword where receive DMA starts filling the first bucket of each packet. Doublewords before it are padding. Zero is not recommended (printed page 73)." }
@@ -267,7 +267,7 @@ grade = "established"
 name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_STATION"
 doc = """
-Physical station address, 48 bits. The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (established, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved."""
+Physical station address, 48 bits. The standalone diagnostic writes and reads back all 64 bits (established from software). The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (established, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved."""
 
 [registers.station.fields]
 address_byte_0 = { bits = [7, 0], grade = "established", doc = "First byte on the wire (printed page 77)." }
@@ -285,7 +285,7 @@ grade = "established"
 name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_STATION_ALT"
 doc = """
-48-bit secondary station address. The table calls it a secondary physical or multicast address (printed page 70). The filter section describes two physical station addresses (printed page 77). Reset value is not given (printed page 70)."""
+48-bit secondary station address. The table calls it a secondary physical or multicast address (printed page 70). The filter section describes two physical station addresses (printed page 77). Reset value is not given (printed page 70). The standalone diagnostic writes and reads back all 64 bits (established from software)."""
 
 [registers.station_alt.fields]
 address = { bits = [47, 0], grade = "established", doc = "Secondary station address (printed pages 70 and 77)." }
@@ -311,10 +311,22 @@ grade = "established"
 name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_TX_RING_BASE; Linux asm/ip32/mace.h struct mace_ethernet tx_ring_base"
 doc = """
-Physical base address of the transmit ring in main memory. Bits 12 to 0 are not defined, so they read zero (printed page 70). Reset value is not given (printed page 70)."""
+Physical base address of the transmit ring in main memory. Bits 12 to 0 are not defined, so they read zero (printed page 70). Reset value is not given (printed page 70). The standalone diagnostic writes and reads back all 64 bits (established from software)."""
 
 [registers.tx_ring_base.fields]
 base = { bits = [31, 13], grade = "established", doc = "Ring base address (printed page 70)." }
+
+[registers.tx_diag]
+offset = 0xc0
+count = 8
+access = "rw"
+width = 64
+reset = "unknown"
+grade = "unknown"
+name_source = "ours"
+name_cite = "Descriptive spelling; the specification names offsets 0xc0 to 0xf8 as transmit packet header and pointer words (printed page 70)"
+doc = """
+Eight transmit diagnostic doublewords, marked read-only and diagnostic (printed page 70). The standalone diagnostic writes and reads back all 64 bits of each (established from software), so the access here is rw. Their meaning, reset values and whether a write lands during DMA are unknown (see driver-questions.md)."""
 
 [registers.int_request]
 offset = 0x58
