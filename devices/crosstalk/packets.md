@@ -782,7 +782,7 @@ that appear in crosstalk-link.md are not repeated.
 | Bridge | a read response | request timeout value register `0x28`, one tick per 960 ns (32 PCI clocks) | interrupt status bit 9 "PCI to Crosstalk read request timeout"; PCI address, buffer number, device saved (Bridge spec printed p. 23 and Table 30) | established |
 | Hub | a request-buffer entry | CRB timeout and prescaler (`0x4003b8`, `0x4003c0`) | request-buffer error code "timeout" (IRIX `hubio.h`) | established |
 | HEART | a processor I/O read | widget error type "PIO read timeout" bit 3 | bus error to the processor, with the failing address saved (IRIX 6.5 base-release `heart.h`) | established |
-| Hub | credits below threshold | `0x4001e0` | credit-timeout interrupt (6.4) | established |
+| Hub | credits below threshold | `0x4001e0` | credit-timeout interrupt (6.4) | inferred (6.4) |
 
 Linux sets the Hub request timeout to 5 ms, below the processor interface timeout
 of 10 ms (`arch/mips/sgi-ip27/ip27-init.c`): the requester must give up before
