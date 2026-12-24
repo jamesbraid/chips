@@ -114,9 +114,9 @@ does; whether a compare write by itself clears the pending bit is **unknown** (I
 
 IRIX never leaves a compare behind the counter and avoids the case by hand, which is the best evidence of what the hardware
 does: `set_timer_intr` skips the store and calls the timeout routine directly when the wanted time is not later than the counter;
-after a store it reads the counter again and, if the counter has already passed the value, calls the timeout routine itself.
+after a store it reads the counter again and, if the counter has reached the value (or, for another processor, is within 2 ticks of it), calls the timeout routine itself.
 That extra check is only needed if a compare already behind the counter does not interrupt. So the hardware compare is
-**inferred** to fire only when the counter reaches the value, not when the counter is already past it: a value written at or
+**inferred** to fire only when the counter reaches the value, not when the counter is already past it: a value written
 behind the counter does not fire at once and would wait for the counter to wrap (52 bits at 1.25 MHz is about 114 years, effectively never). Linux treats it
 the same way (`rt_next_event` returns "too late" when the counter is already at or past the value). **Inferred**, not
 observed on silicon.

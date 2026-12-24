@@ -23,7 +23,7 @@ masks. It gives no access types and no reset values. Resets that appear in `regi
   layout, inferred access). Bits 4:0 are the slice (the Hub page, reading the kernel's use, takes them as Crosstalk address bits 33:29), bits 11:8 the target widget, bit 12 the I/O space
   bit. The header numbers the entries 0 to 6 and notes that the hardware manuals number them 1 to 7.
   Its comment says the top entry (index 6) stands in for the first small window
-  because of a processor-interface bug (inferred: established).
+  because of a processor-interface bug (inferred).
 - **Widget status** at `0x400008`: the crazy bit is bit 32, the transmit retry timeout bit is bit 9
   (established), and the transmit retry counter is bits 22:16 (see the open question below).
 - **Widget control** at `0x400020`: the Hub's own widget number is bits 3:0 (established). The
@@ -36,15 +36,14 @@ masks. It gives no access types and no reset values. Resets that appear in `regi
 - **Link log** at `0x400130`: check-bit error count in bits 31:16 and sequence-number error count in
   bits 15:0 (established).
 - **Interrupt destination** at `0x400138`: sent bit 28, enable bit 24, destination node in bits 15:8
-  and interrupt number in bits 5:0 (established from the header's masks).
+  and interrupt number in bits 5:0 (the header's masks; the executing code uses 16:8 and 6:0, [below](#open)).
 
 ## Incoming interrupt writes from a widget
 
 A widget raises an interrupt by writing to a Hub register. This is how the Hub treats that write (checked for the graphics pipe
 and the Bridge, which IRIX programs the same way).
 
-- **The Hub routes the write by its address, not by the widget that sent it.** Established (**established** as one,
-  no Hub specification held): the IRIX 6.5.7 SN Crosstalk address header gives the convention the Hub's I/O interface
+- **The Hub routes the write by its address, not by the widget that sent it.** Established as a source convention (no Hub specification is held): the IRIX 6.5.7 SN Crosstalk address header gives the convention the Hub's I/O interface
   applies to a widget's request. Bit 47 set marks a register access, bits 46:38 are the destination node, the small-window field
   1 names the Hub itself, bit 23 selects remote, and the low bits are the register offset. The 6.5.30 kernel builds every widget
   interrupt address as the target CPU's node number shifted left by 38 plus 0x0000_8000_0180_0090 (the interrupt-modify register
@@ -299,10 +298,6 @@ graphics credit counter (see the processor interface's graphics flow-control sec
 
 ## Open
 
-- **Entry 0 and entry 6 overlap the census.** The census has `hub_piomap_alloc` at `0x400160`
-  under an inferred name, and a write-only register `mlreset` at `0x400190`. The header's entry 6 is
-  also at `0x400190`. One reading is wrong for that offset. A Hub specification, or a read of the
-  offset with its writer identified, would settle it.
 - **Transmit retry counter width.** The header's mask gives seven bits (22:16), and its bit-field
   structure for the same register gives eight bits (23:16). The width stays open until a Hub
   specification settles it.

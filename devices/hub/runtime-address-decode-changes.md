@@ -88,10 +88,12 @@ also stored by `migr_refcnt_init` and `numa_tune` (census), the callers of `migr
 traced.
 
 Hub `per_hub_init` (6.5.30 `0x26acc`; 6.5.22 `0x26878`) also stores to two memory-controller offsets the census cannot name:
-`0x2000c8` (`0x26ca8`: the value is the data word `0xfe00000000` as it sits in the image, loaded from gp-30128) and
+`0x2000c8` (`0x26ca8`: the value is the 32-bit variable `hub_core_arb_ctrl`, `0xfe` in the image, loaded from gp-30128) and
 `0x2000e0` (bits 12:8 cleared and set to 1, `0x26d4c` to `0x26d5c`, only for chip revisions below 5, or 5 with a flag
-set). Both run once per node at boot. What they control is **U**: no held source names them, and the values do not
-decode as a bank or region field by inspection. Route: a Hub specification, or the IP27 PROM's use of the same offsets.
+set). Both run once per node at boot. The IRIX register table names them `CORE_CACR` and `CORE_CFDR` (the
+[register table](README.md) here calls the second `HUB_REV_WAR_CTRL`). It gives the first one 8-bit field, bits 7:0, and
+the second a set of queue depths, bits 12:8 among them (a software table). What they control on silicon is **U**, and the
+values do not decode as a bank or region field. Route: a Hub specification, or the IP27 PROM's use of the same offsets.
 
 ## Changes that are not register writes
 

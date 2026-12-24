@@ -532,7 +532,7 @@ IIO_ILCSR_BM8 = { value = 0x800, grade = "established", doc = "Eight-bit mode bi
 IIO_IIDSR_SENT = { value = 0x10000000, grade = "established", doc = "Interrupt-sent bit, bit 28 of the interrupt destination register, from the public header's mask." }
 IIO_IIDSR_ENB = { value = 0x1000000, grade = "established", doc = "Interrupt enable bit, bit 24 of the interrupt destination register, from the public header's mask." }
 IIO_IIDSR_LVL_MASK = { value = 0x3f, grade = "established", doc = "Interrupt number field, bits 5:0 of the interrupt destination register, from the public header's mask." }
-IIO_ITTE_BASE = { value = 0x400160, grade = "established", doc = "Offset of big-window translation entry 0, from the public header. Entry n sits at this value plus 8 times n. The census has entry 0 under an inferred name and entry 6 as a write-only register, which overlaps the header's entry 6." }
+IIO_ITTE_BASE = { value = 0x400160, grade = "established", doc = "Offset of big-window translation entry 0, from the public header. Entry n sits at this value plus 8 times n. The census's II_ITTE1 and II_ITTE7 are entries 0 and 6 of this array." }
 IIO_ITTE_IOSP = { value = 0x1000, grade = "established", doc = "I/O space bit of a translation entry, bit 12, from the public header." }
 IIO_ITTE_INVALID_WIDGET = { value = 0x3, grade = "established", doc = "Widget value the public header's disable routine writes to park a translation entry." }
 IIO_BASE = { value = 0x400000, grade = "established", doc = "Start of the I/O interface registers, from the header." }

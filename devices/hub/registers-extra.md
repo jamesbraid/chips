@@ -360,7 +360,7 @@ Layout is the header's performance-count structure; its offset equals the header
 | `IIO_ILCSR_BM8` | 0x800 | established |  | Eight-bit mode bit, bit 11 of the link control register, named bm8 in the public header's structure. |
 | `IIO_ILCSR_LLP_EN` | 0x400 | established |  | Link enable bit, bit 10 of the link control register, named llp_en in the public header's structure. |
 | `IIO_ILCSR_WARM_RESET` | 0x100 | established |  | Warm reset bit of the link control register, bit 8, named ILCSR_WARM_RESET in the public header. The census carries the same value as an inferred constant. The header gives no behaviour for it. |
-| `IIO_ITTE_BASE` | 0x400160 | established |  | Offset of big-window translation entry 0, from the public header. Entry n sits at this value plus 8 times n. The census has entry 0 under an inferred name and entry 6 as a write-only register, which overlaps the header's entry 6. |
+| `IIO_ITTE_BASE` | 0x400160 | established |  | Offset of big-window translation entry 0, from the public header. Entry n sits at this value plus 8 times n. The census's II_ITTE1 and II_ITTE7 are entries 0 and 6 of this array. |
 | `IIO_ITTE_INVALID_WIDGET` | 0x3 | established |  | Widget value the public header's disable routine writes to park a translation entry. |
 | `IIO_ITTE_IOSP` | 0x1000 | established |  | I/O space bit of a translation entry, bit 12, from the public header. |
 | `IIO_LLP_CSR_IS_UP` | 0x2000 | established |  | Link-up bit, bit 13 of the link control and status register, named IS_UP in the public header. The header names the bit only; what the other values of the status field mean is not imported. |
