@@ -477,7 +477,7 @@ defaults for CC indirect 1 and 3 become `0x11`, 36 becomes `0x22`, 10 becomes 8,
 
 CC indirect defaults (register=value, register numbers in hex except the last range): `00=00 01=09 02=01 03=09 04=00 08=00 09=8f 0a=04 0b=00 0c=e9 0d=00 0e=82 10=00
 11=00 12=10 13=00 14=00 15=00 16=00 18=00 19=00 1a=10 1b=00 1c=00 1d=00 1e=00 20=0a 21=00 22=1e 23=04 24=01 25=00 26=a0
-27=00 28=00 29=0a 2a=00 2b=0a 2c=00 2d..32=00 33=80 34=80 35=80 36=00 37=40 38=40 39=00 3a=00 3b=05 40..50=00`. The default table in `srv_init.o` has 71 (register, value) pairs and the last 17 are registers 0x40 to 0x50 (64 to 80), inside the CC bounds check of 0 to 80 (README 2.2); 0x40 is above CC indirect 59, the highest the bit table names, which is why no bit id covers it. So 54 single entries plus 17 make 71, not the 66 that README 10.4 cites. Established: the 71 pairs were matched byte for byte against the table in the object (so were the other register tables in this section, steps 2, 4, 6, 7, 9, 11 and 12). Note
+27=00 28=00 29=0a 2a=00 2b=0a 2c=00 2d..32=00 33=80 34=80 35=80 36=00 37=40 38=40 39=00 3a=00 3b=05 40..50=00`. The default table in `srv_init.o` has 71 (register, value) pairs and the last 17 are registers 0x40 to 0x50 (64 to 80), inside the CC bounds check of 0 to 80 (README 2.2); 0x40 is above CC indirect 59, the highest the bit table names, which is why no bit id covers it. So 54 single entries plus 17 make 71. Established: the 71 pairs were matched byte for byte against the table in the object (so were the other register tables in this section, steps 2, 4, 6, 7, 9, 11 and 12). Note
 register `0x26` (38) = `0xa0`: field-interrupt enable bits 7 and 5 are set at reset.
 
 **Step 9, `_srv_init_AB`**: AB direct 6 written `10`, `21`, `42`, `83` in turn; AB direct 5 = `(rec+260 != 1) | (rec+261 == 0 ? 0x20 : 0)`
@@ -489,7 +489,7 @@ register `0x26` (38) = `0xa0`: field-interrupt enable bits 7 and 5 are set at re
 **Step 11, `_srv_init_TMI`**: board-record byte +260 and the revision nibble select small changes to the default tables (not decoded); then
 `srvInitTMIRegs`: GAL direct 3 = 4, GAL direct 3 = 0, GAL direct 6 = `0x40`, GAL direct 7 = 0, GAL direct 5 = 5; delay 500 us;
 TMI indirect table `80=00 82=00 83=00 84=02 85=80 86=00 87=13 88=00 89=c8 8a=01 8b=2f 8c=c0 8d=01 8e=40 92=00 94=00 95=04`
-(16-bit registers, written through `MgrasWriteBfifo`); delay 500 us; GAL direct 5 = 12; delay 500 us; TMI indirect table
+(16-bit registers, written through `MgrasWriteBfifo`; how that squares with the byte-wide access rule of README 2.2, when each value here is one byte, is U: re-read `srvInitTMIRegs` in `srv.a`); delay 500 us; GAL direct 5 = 12; delay 500 us; TMI indirect table
 `60=f3 61=00 62=80 63=02 64=f3 65=00 66=80 67=02 68=f3 69=00 6a=80 6b=02 6c=f3 6d=00 6e=80 6f=02 70=00 71=00`; delay 500 us;
 GAL direct 5 = 0. Then bit 240 (GAL indirect 26 bit 0) = 1. There is **no poll** of TMI indirect 129 here (README section 12).
 
@@ -724,7 +724,7 @@ Byte offset in the slot window = `c * 0x1000 + (byte offset in the channel)`, *c
 | `+0x1200` / `+0x2200` | 0x40 | trig | write | `1` arm, `2` then `0` abort, `0` disable |
 | `+0x1210` / `+0x2210` | 0x42 | dataaddr | write | start offset in the first page |
 | `+0x1220` / `+0x2220` | 0x44 | descaddr | write | descriptor page GIO address (bits 39:0) plus flags |
-| `+0x1300` / `+0x2300` | 0x60 | status | read, write-back, set-up write | event bits 0 to 4, errors 15:8; clear by writing back |
+| `+0x1300` / `+0x2300` | 0x60 | status | read, write-back, set-up write | event bits 0 to 5, errors 15:8; clear by writing back |
 
 ## 6. VGI1 channel status register: fields the driver consumes
 
