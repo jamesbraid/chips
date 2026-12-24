@@ -4,7 +4,7 @@ Also searched as QLA12160, ISP1216 (the banner of its firmware), QL12160 and `ql
 
 The ISP12160 is QLogic's dual-channel Ultra3 (Ultra160) SCSI host adapter. The ISP12160A data sheet calls it Ultra3 and the Linux driver header says QLA12160 (Ultra3). It sits on the Origin 300 IO-8 board and on the
 Origin 350 IO9 board, PCI vendor `0x1077`, device `0x1216`. On a captured Origin 350 the OpenBSD boot output
-lists it at device 2 of the IO9's PIC, revision `0x06` ([the IO9 PCI wiring question](../../questions/ip35-io9-pci-wiring.md)).
+lists it at logical device 2 of the IO9's PIC (configuration window 3, PCI device 3 in the QEMU model), revision `0x06` ([the IO9 PCI wiring question](../../questions/ip35-io9-pci-wiring.md)).
 The host registers, mailbox opcodes, queue entry offsets and bus constants are in [devices/isp12160/registers.md](registers.md), generated from
 [devices/isp12160/registers.toml](registers.toml). Each item there carries its grade and its source. This page explains how
 they fit together and in what order a driver uses them. The sibling
@@ -33,7 +33,7 @@ HCCR: a write carries a command in bits 15:12 (`0x1000` reset RISC, `0x2000` pau
 
 ## Mailbox protocol
 
-Issue a command: write the opcode to mailbox 0 and the operands to the mailboxes it uses, then write `0x5000` to HCCR. The RISC answers with a RISC interrupt (interface status bit 2) and the semaphore (bit 0) set: mailbox 0 then holds `0x4000` for complete or one of `0x4001` to `0x4006` for an error, and the output mailboxes hold the results. The host reads them, writes zero to the semaphore, and writes `0x7000` to HCCR. Asynchronous events arrive the same way with a `0x8xxx` code in mailbox 0 (bus reset `0x8001`, system error `0x8002`, queue transfer errors `0x8003` and `0x8004`, queue wake-up `0x8005`, timeout reset `0x8006`, bus mode change `0x800e`, fast-posted completion `0x8020`). A RISC interrupt with the semaphore clear is a response queue update. After a reset and release mailbox 0 reads `0x0004` (busy) until the boot code has run; then mailboxes 1 to 4 read `0x4953`, `0x0000` or `0x5020`, `0x2020` and `1`, which OpenBSD and Linux check. Command timeouts in the four drivers run from 100 ms (NetBSD's default) to 20 s (Linux); IRIX waits at least 10 s. A command can be run polled: OpenBSD does so during attach.
+Issue a command: write the opcode to mailbox 0 and the operands to the mailboxes it uses, then write `0x5000` to HCCR. The RISC answers with a RISC interrupt (interface status bit 2) and the semaphore (bit 0) set: mailbox 0 then holds `0x4000` for complete or one of `0x4001` to `0x4006` for an error, and the output mailboxes hold the results. The host reads them, writes zero to the semaphore, and writes `0x7000` to HCCR. Asynchronous events arrive the same way with a `0x8xxx` code in mailbox 0 (bus reset `0x8001`, system error `0x8002`, queue transfer errors `0x8003` and `0x8004`, queue wake-up `0x8005`, timeout reset `0x8006`, bus mode change `0x800e`, fast-posted completion `0x8020`). A RISC interrupt with the semaphore clear is a response queue update. After a reset and release mailbox 0 reads `0x0004` (busy) until the boot code has run; then mailboxes 1 to 4 read `0x4953`, `0x0000` or `0x5020`, `0x2020` and `1`, which OpenBSD and Linux check. Command timeouts in the four drivers run from 100 ms (NetBSD's default) to 20 s (Linux); IRIX waits at least 10 s. A command can be run polled: OpenBSD does so during attach. Unknown: whether a mailbox command written while the previous result is still held is refused or overwrites it. The QEMU model of this part refuses it, and its manual page cites no source for that; a trace on a real part would settle it.
 
 Mailbox 4 doubles as the request queue pointer pair (the host writes the in-pointer, the chip updates the out-pointer, both at `0x78`) and mailbox 5 as the response queue pointer pair (`0x7a`: the chip updates in, the host writes out). They survive between commands, so a command that does not use them must not load them: IRIX's mailbox routine skips mailbox 4 for the response-queue init (`0x53`), set-retry-count (`0x32`) and set-target-parameters (`0x38`), and mailbox 5 for the 64-bit RAM load (`0x09`) and `0x38`. The skips are read from the code; that it protects the request pointer is inferred. The queue pointers are therefore mailbox registers, not a separate bank.
 
@@ -41,7 +41,7 @@ Commands a driver needs, in the order the sources send them (operand layouts are
 
 1. Reset and bring up: soft reset in interface control and wait for it to clear; configuration 1 to `0x44` (burst, 128-byte threshold) with the RISC paused; semaphore to 0; HCCR reset, release and, in the sources that send it, the BIOS command; wait for mailbox 0 to leave busy; check the product string; no-op (`0x00`) and the register wrap test (`0x06`).
 2. Firmware (below), then `0x02` execute at `0x1000`, `0x08` about-firmware (version in mailboxes 1 to 3) and `0x1f` firmware status (mailbox 2 is the outstanding request limit; OpenBSD clamps it to 512).
-3. IRIX, for this part: set PCI control `0x37` (mailboxes 1 and 2 both 2; Linux's qla1280 sends the same value and comments mailbox 1 as the data DMA channel burst enable and mailbox 2 as the command DMA channel burst enable, established), set clock rate `0x34` (IRIX 80, the BSDs 100), the two queues, then per bus bus reset `0x18`, initiator id `0x30`, selection timeout `0x31`, retry count `0x32`, tag age `0x33`, active negation `0x35`, async data setup `0x36`, data overrun recovery `0x5a`, reset delay `0x3a`, and once system parameter `0x45` and firmware features `0x4a`. OpenBSD and NetBSD send the parameters and the per-target values (`0x38`, `0x39`) first, then the queues, then reset the buses. No source constrains the order.
+3. IRIX, for this part: set PCI control `0x37` (mailboxes 1 and 2 both 2; Linux's qla1280 sends the same value and comments mailbox 1 as the data DMA channel burst enable and mailbox 2 as the command DMA channel burst enable, inferred from those comments alone), set clock rate `0x34` (IRIX 80, the BSDs 100), the two queues, then per bus bus reset `0x18`, initiator id `0x30`, selection timeout `0x31`, retry count `0x32`, tag age `0x33`, active negation `0x35`, async data setup `0x36`, data overrun recovery `0x5a`, reset delay `0x3a`, and once system parameter `0x45` and firmware features `0x4a`. OpenBSD and NetBSD send the parameters and the per-target values (`0x38`, `0x39`) first, then the queues, then reset the buses. No source constrains the order.
 4. Queues: `0x53` response queue then `0x52` request queue in IRIX (256 entries each) and NetBSD, the reverse in Linux. The 64-bit address goes in mailboxes 2, 3, 7 and 6 (bits 31:16, 15:0, 47:32, 63:48).
 
 The init-control block the NT design asks about does not exist for this part: the parallel SCSI chips have none in host memory. Initialisation is the mailbox commands above plus the two queue-init commands. The Fibre Channel parts of the family have an init block; none of the SCSI paths read here uses one.
@@ -57,13 +57,13 @@ Both queues are arrays of 64-byte entries. IRIX uses the 64-bit address entry ty
 
 Everything is little-endian in memory as the chip reads it. The IRIX source lays its C structures out in the big-endian host's view with fields reversed within each 32-bit word, and the shipped object byte-reverses every 64-byte entry per 32-bit word on the way out and on the way in (three call sites in the request builder, two in the interrupt handler). That is how a big-endian host built little-endian entries for an address-preserving DMA path; a little-endian host builds the Linux layout directly. The object treats the firmware image the same way: it copies it to a buffer and byte-swaps each 16-bit word before the DMA.
 
-Completion codes and flags (`0` complete, `1` incomplete, `2` DMA error, `4` reset, `5` aborted, `6` timeout, `7` overrun, `0x15` underrun, `0x1c` queue full) agree across IRIX, Linux and OpenBSD. The handle is the driver's own 32-bit tag and comes back unchanged.
+Completion codes and flags (`0` complete, `1` incomplete, `2` DMA error, `4` reset, `5` aborted, `6` timeout, `7` overrun, `0x15` underrun, `0x1c` queue full) agree across IRIX, Linux and OpenBSD. The handle is the driver's own 32-bit tag and comes back unchanged. Unknown: which phase bits (state flags `0x0100` to `0x4000`) a completed command reports, and whether a zero-data or short transfer sets its data-phase bits; a status capture from a real part would settle it.
 
 ## Firmware: loading, and the licence of the public image
 
 The chip keeps no microcode; the host loads it. Every source loads at RISC address `0x1000` and starts it with `0x02`. There are two ways: OpenBSD and NetBSD write RAM one word at a time with `0x04` and verify with `0x07`; Linux and the IRIX object (for this part) DMA the image with the 64-bit load `0x09`, Linux in chunks and IRIX in one transfer of the whole image. The IRIX object's ISP1040 path uses word writes.
 
-Image header, as read in all the images here (zero-based 16-bit word indexes): word 0 is `0x0804`, word 1 `0x1041`, word 2 zero, word 3 the length in 16-bit words, word 4 zero, then a copyright banner and the code. The IRIX image reads `0x0804 0x1041 0x0000 0x361d 0x0000` and the OpenBSD one `0x0804 0x1041 0x0000 0x36c9 0x0000`, so the length is word 3 in both and matches the file size (13,853 words is 27,706 bytes). What words 0 and 1 mean is not stated by any source held. The 16-bit words of each ISP12160 image read here sum to zero modulo 65536 (checked on the IRIX image and the public one), which is what the verify-checksum command is expected to check.
+Image header, as read in all the images here (zero-based 16-bit word indexes): word 0 is `0x0804`, word 1 `0x1041`, word 2 zero, word 3 the length in 16-bit words, word 4 zero, then a copyright banner and the code. The IRIX image reads `0x0804 0x1041 0x0000 0x361d 0x0000` and the OpenBSD one `0x0804 0x1041 0x0000 0x36c9 0x0000`, so the length is word 3 in both and matches the file size (13,853 words is 27,706 bytes). What words 0 and 1 mean is not stated by any source held. The load address is not in this image header. Linux's `12160.bin` puts a six-byte header of its own ahead of the image: the version bytes 10, 4, 42, a zero byte, then `0x1000` as a little-endian word (word 2 of the file, which `qla1280.c` reads as the start address); the image follows at byte 6 (established, `firmware/qlogic/12160.bin.ihex` in the Linux history and the qla1280 firmware loaders). The 16-bit words of each ISP12160 image read here sum to zero modulo 65536 (checked on the IRIX image and the public one), which is what the verify-checksum command is expected to check.
 
 - The IRIX 6.5.30 IP35 object carries three images, for the ISP1040, the ISP1080 family and this part. The ISP12160 one is 27,706 bytes (13,853 words, length word `0x361d`), banner "ISP1216 Firmware Version 10.04", load address `0x1000`. It is SGI's copy and is not committed or redistributable here.
 - The public image is firmware 10.04.41 (10:30 Mar 21, 2003) in OpenBSD and NetBSD (`sys/dev/microcode/isp/asm_12160.h`) and 10.04.42 (15:44 Apr 18, 2003) in Linux's `qlogic/12160.bin` (14,025 words, length word `0x36c9`; 14,022 of the 14,025 words equal the BSD copy). It is a later build than IRIX's. That the public build runs on an IO9's chip is expected (Linux and the BSDs run it on this chip family), not observed.
@@ -130,7 +130,7 @@ seconds, is inferred from the ISP1040 drivers. Whether the chip refuses, holds o
 whether it posts an asynchronous reset event for a reset the host asked for, and whether one channel's reset quiets
 the other channel, are all unknown.
 
-The selection-timeout unit is milliseconds. IRIX's SCSI driver header (source release 6.5.7, which predates this part but whose kernel driver is the multi-channel ancestor of the shipped 6.5.30 object) defines the default as 250 ms and the kernel driver sends command `0x31` with bus 0's value in mailbox 1 and bus 1's in mailbox 2 (IRIX source, `ql_set_selection_timeout`; established for what the driver asks, inferred that the shipped object does the same). The Linux qla1280 driver (`qla1280.c` line 2046) uses 250 too. What the chip does when that command is never sent is unknown.
+The selection-timeout unit is milliseconds (inferred; see "What stock software requests" below). IRIX's SCSI driver header (source release 6.5.7, which predates this part but whose kernel driver is the multi-channel ancestor of the shipped 6.5.30 object) defines the default as 250 ms and the kernel driver sends command `0x31` with bus 0's value in mailbox 1 and bus 1's in mailbox 2 (IRIX source, `ql_set_selection_timeout`; established for what the driver asks, inferred that the shipped object does the same). The Linux qla1280 driver (`qla1280.c` line 2046) uses 250 too. What the chip does when that command is never sent is unknown.
 
 The bus-reset mailbox 1 byte that the shipped controller object reads from the channel's state is the channel's bus-reset delay in seconds: in the IRIX kernel driver source, `ql_set_bus_reset` sends the channel's `Bus_Reset_Delay` in mailbox 1 and the channel number in mailbox 2, and that field comes from the kernel tunable `ql_bus_reset_delay`, whose master file gives 1 and says seconds. The same value goes to the reset-delay parameters command `0x3a` as bus 0's delay in mailbox 1 and bus 1's in mailbox 2, once at start-up. Established for the source, inferred that the 6.5.30 object matches it. Whether the firmware holds bus activity for the period is unknown (see above).
 
@@ -175,7 +175,7 @@ bits 0 and 1 as written satisfies the test.
 
 ## PCI configuration
 
-Established unless marked; the Origin 300 IO-8 board diagnostic `io8bt` writes these registers and requires them to read back, and its configuration cycles were traced in a model run of the whole diagnostic.
+Software expectations unless marked: the Origin 300 IO-8 board diagnostic `io8bt` writes these registers and requires them to read back, which states what the diagnostic expects, not a measured chip fact. A model run traced its configuration cycles; that is not independent evidence.
 
 - Command (`0x04`): the diagnostic writes `0x156` (SERR enable, parity-error response, memory write and invalidate, bus master, memory space) and requires all five bits back, so the part implements them. Memory write and invalidate and parity response are corroborated by the data sheet (page 2: PCI cache commands supported; page 1: PCI 2.1 compliance). The other Command bits are unobserved. Inferred.
 - Cache line size and latency timer (`0x0c`): the diagnostic writes `0xf8ff` and requires it back, so the latency timer is implemented. Its width is unknown, because the test writes zeros in the low three bits. A configuration dump after an all-ones write to that byte would settle it.
@@ -201,7 +201,7 @@ Unknown: no source states a register reset value (see "What the contract rests o
 
 ## Board wiring
 
-One chip with two SCSI channels sits at PCI device 1 on head F of the Origin 300 IO-8 and of the Fuel's IO-8 ([Fuel board](../../platforms/ip34/fuel-board.md), public captures), and at device 2 of the IO9's PIC on the Origin 350. The interrupt input follows the IRIX software rule for the device number ([the interrupt-input rule](../../platforms/ip35/origin300-head-e-option-slots.md#2-the-interrupt-input-rule); the pin-level wiring is not documented). GPIO registers `0xcc` and `0xce` drive the SCSI terminators in Linux (`gpio_enable`, `gpio_data`: bus 0 control in bits 3:2, bus 1 control in bits 1:0, auto-termination support in bit 7); which of these the SGI boards wire is unknown, and would be settled by the IO-8 or IO9 schematic or an IRIX `ql` attach trace.
+One chip with two SCSI channels sits at PCI device 1 on head F of the Origin 300 IO-8 and of the Fuel's IO-8 ([Fuel board](../../platforms/ip34/fuel-board.md), public captures), and at logical device 2 of the IO9's PIC on the Origin 350 (configuration window 3; see [the IO9 PCI wiring question](../../questions/ip35-io9-pci-wiring.md)). The interrupt input follows the IRIX software rule for the device number ([the interrupt-input rule](../../platforms/ip35/origin300-head-e-option-slots.md#2-the-interrupt-input-rule); the pin-level wiring is not documented). GPIO registers `0xcc` and `0xce` drive the SCSI terminators in Linux (`gpio_enable`, `gpio_data`: bus 0 control in bits 3:2, bus 1 control in bits 1:0, auto-termination support in bit 7); which of these the SGI boards wire is unknown, and would be settled by the IO-8 or IO9 schematic or an IRIX `ql` attach trace.
 
 ## What stock software requests of the controller, beyond the register contract
 
@@ -241,8 +241,7 @@ ISP10160A, ISP1240 and ISP1280 data sheets) contain no register-level semaphore 
 search of the project documents and technical publications found no QLogic technical manual. The board test fails a model that answers `0x1` with "Testing
 bus semaphore register busy bit (2^1). Tried to write semaphore when it was already set", so the test needs bit 1 to read back set (it calls it busy; see Semaphore above for what this page asserts). Unknown: the chip's rule for bit 1; would be settled by a QLogic technical manual with the register definition or a register read on a real part.
 
-**PCI configuration.** The earlier "board diagnostic's writes were not decoded" entry in the list below is superseded by the Command, latency timer and
-power-management findings above. What remains unknown is the physical reset word and capability bytes: a raw configuration capture after IO-8 PCI reset
+**PCI configuration.** What remains unknown is the physical reset word and capability bytes: a raw configuration capture after IO-8 PCI reset
 would replace the compatibility selection (Status word `0x02b0`, pointer `0x44` at offset `0x34`, capability at `0x44` with ID `0x01`, power-management
 version 1 and a zero next pointer, the remaining capability bytes unobserved). The Command bits other than the five the diagnostic requires (I/O space,
 special cycles, VGA palette snoop, wait-cycle control and fast back-to-back) are unobserved. The event enable in the power-management word may be held
@@ -273,7 +272,7 @@ Checklist: complete
 ## Not known
 
 - Reset values of every register, the chip's NVRAM defaults, and the contents of the two identity words.
-- Set-PCI-control (`0x37`) is the burst enable for the data and command DMA channels, bit 1 of each operand (established, Linux qla1280 comments); set-system-parameter (`0x45`) carries the NVRAM's ISP parameter word unchanged (established, Linux sends it from NVRAM; its bits are unknown). Unknown: the bits of that word, bit 9 of IRIX's firmware features word, and the unit and range of the clock-rate operand (IRIX 80, the BSDs 100, Linux 40 and only on the older ISP1x40 parts, so a clock in MHz is inferred, not stated). A vendor programming manual, or reading what the firmware does with each, would settle them.
+- Set-PCI-control (`0x37`) is the burst enable for the data and command DMA channels, bit 1 of each operand (inferred from the Linux qla1280 comments alone); set-system-parameter (`0x45`) carries the NVRAM's ISP parameter word unchanged (inferred: Linux sends it from NVRAM, one driver only; its bits are unknown). Unknown: the bits of that word, bit 9 of IRIX's firmware features word, and the unit and range of the clock-rate operand (IRIX 80, the BSDs 100, Linux 40 and only on the older ISP1x40 parts, so a clock in MHz is inferred, not stated). A vendor programming manual, or reading what the firmware does with each, would settle them.
 - Which SXP bank is which bus, and the SXP register layout for this part (no driver needs it while the firmware drives the bus). Settled by a vendor manual, or by selecting each bank on a part with a device on one bus only and reading the SXP status.
 - Whether the public firmware, a later build than IRIX's, behaves on an IO9; IRIX's own image is the only one known to run on that board.
 - Whether the IO-8 on-board bus carries the 64-bit lines to this part.
@@ -285,3 +284,24 @@ Checklist: complete
   of a command sent during a non-zero delay, would settle them.
 - The selection-retry count, and whether the firmware retries a selection on its own.
 - The register and DMA byte lanes on a little-endian CPU behind the PIC; that settles with the PIC lane question.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 2 hardware-only, 16 model approximations listed below.
+
+- Selection timeout: the model's unprogrammed default is 250 ms; the chip's own default is unknown.
+- Selection timeout: the model completes at exactly the programmed value; the page says no earlier than.
+- Selection: one attempt, no retries; whether the firmware retries is unknown.
+- Bus-reset hold: the model holds commands on that bus for the delay; whether the chip holds them is unknown.
+- RAM: the model has 65,536 words, all populated, and refuses spans past the end; the RAM size is unknown.
+- Flat load and dump RAM transfers always succeed in the model; the DMA failure result is unknown.
+- Execute firmware (`0x02`): the model answers complete and runs no firmware.
+- Mailbox command while a result is held: the model refuses it and keeps the result; what the chip does is unknown.
+- BIOS command `0x9000` is accepted and does nothing; its effect on where the RISC runs from is unknown.
+- PCI Status resets to `0x02b0`; the cold reset word is unknown.
+- Power management: version 1 capability with the PME enable bit held; whether the part advertises event support is unknown.
+- Command bits beyond the five the diagnostic needs: special cycles, VGA palette snoop, wait-cycle control and fast back-to-back are read-only and the rest writable in the model; unobserved on the part.
+- Latency Timer: all eight bits writable in the model; the width is unknown.
+- Bus configuration 0 reads zero in the model; its contents are unknown.
+- Missing target: the model sets the 0x0040 timeout status bit for an absent target; what the chip reports is unknown.
+- Completion phase bits: the model derives them from what each request did; which bits the chip reports is unknown.
