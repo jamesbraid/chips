@@ -1,6 +1,6 @@
 # mace_isa_ext
 
-The external ISA space of MACE: the Centronics/EPP parallel port at block offset 0x0, the ECP1284 registers at 0x8000, the two 16550-compatible serial ports at 0x10000 and 0x18000 (mace_uart) and the Dallas calendar clock at 0x20000 (specification table 68, printed page 133). Offsets are from the block base (constant BASE). Each 8-bit register occupies a 256-byte slice, one register per slice. The clock code and Linux address it at byte lane 7 of the slice, the IRIX parallel-port driver at lane 0 (devices/mace/README.md, Byte order). This unit lists the registers the shipped code reaches by constant address, with the access direction the code uses: the specification calls each range read/write and prints no per-register table. The calendar clock register names are the register numbers of the DS1685 header that Linux uses for the same device, inferred from the shipped routines calling the part a Dallas clock; the register number is the offset divided by 0x100.
+The external ISA space of MACE: the Centronics/EPP parallel port at block offset 0x0, the ECP1284 registers at 0x8000, the two 16550-compatible serial ports at 0x10000 and 0x18000 (mace_uart) and the Dallas calendar clock at 0x20000 (specification table 68, printed page 133). Offsets are from the block base (constant BASE). Each 8-bit register occupies a 256-byte slice, one register per slice. The clock code and Linux address it at byte lane 7 of the slice, the IRIX parallel-port driver at lane 0 (devices/mace/README.md, Byte order). This unit lists the registers the shipped code reaches by constant address, with the access direction the code uses: the specification calls each range read/write and prints no per-register table. The calendar clock register names are the register numbers of the DS1685 header that Linux uses for the same device. Linux binds the part as a DS1685-class clock on a 0x100 step ([Software expectations](#software-expectations)), so the register number is the offset divided by 0x100.
 
 Also known as: O2 external ISA bus, MACE Super I/O window, the O2 parallel port, ECP1284, the O2 calendar clock and NVRAM window (`0x1f3a0000`), `0xbf3a0000`.
 
@@ -20,7 +20,7 @@ RAM depending on the model fitted (established, [mace] 121).
 
 ## Which register each slice is
 
-Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC parallel-port register numbers, so data, status, control, EPP address and EPP data. The shipped `ecplp.o` touches exactly those slices, and the roles of `0x300` and `0x400` are by position only (inferred; detail on [the ECP parallel port page](../ecplp/README.md)). ECP block: only the extended control register at `0x8200` is reached by a constant address in shipped code, so the register table lists it alone. The FIFO and configuration slices at `0x8000` and `0x8100` follow the PC ECP layout and no shipped object accesses them (inferred; the census has no site on either). Register 14 (`0x20e00`, the first user RAM byte) has one row, `rtc`, from five census sites in three routines. Registers 15 onward have no rows because the census, which does not cover the IP32 PROM, has no site on them; the PROM does use registers `0x37` to `0x3f` at 256-byte spacing (see [the MACE coverage page](../mace/coverage.md#calendar-clock-user-ram-base-register-and-size-established-the-stride-conflicts-with-the-specification)). The spacing the hardware decodes is the open question under Errata below.
+Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC parallel-port register numbers, so data, status, control, EPP address and EPP data. The shipped `ecplp.o` touches exactly those slices, and the roles of `0x300` and `0x400` are by position only (inferred; detail on [the ECP parallel port page](../ecplp/README.md)). ECP block: only the extended control register at `0x8200` is reached by a constant address in shipped code, so the register table lists it alone. The FIFO and configuration slices at `0x8000` and `0x8100` follow the PC ECP layout and no shipped object accesses them (inferred; the census has no site on either). Register 14 (`0x20e00`, the first user RAM byte) has one row, `rtc`, from five census sites in three routines. Registers 15 to `0x3f` have no rows because the census, which does not cover the IP32 PROM, has no site on them; the PROM stores to registers `0x37` to `0x3e` and increments `0x3f`, all at 256-byte spacing (see [the MACE coverage page](../mace/coverage.md#calendar-clock-user-ram-base-register-and-size-established-the-stride-conflicts-with-the-specification)). The spacing the hardware decodes is the open question under Errata below.
 
 ## Reset values
 
@@ -32,6 +32,10 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
   the TI sheet prints them per register.
 - The calendar clock keeps its time and RAM across MACE reset because it is battery backed (established for the part, see
   [the DS1685 page](../ds1685/README.md#non-volatile-ram)).
+- Calendar clock power-up: the datasheet states a few bits (DV1 in register A and E32K in `4B` are set when power is
+  applied) and leaves most undefined (established for the part, see
+  [the DS1685 page](../ds1685/README.md#reset-values)). Unknown: the other power-up values, DV0 and the RAM bytes among
+  them; would be settled by a measured power-up read on real hardware.
 
 ## Bring-up sequence
 
@@ -130,7 +134,7 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers) |
-| reset values | Unknown: the reset values of the parallel and ECP registers, which neither the MACE 2.0 specification nor the TI sheet (SLLS222A p. 25, UART table only) prints; would be settled by a read of each after reset on a real machine. The external-reset bit and clock-chip retention are in [Reset values](#reset-values) |
+| reset values | Unknown: the reset values of the parallel and ECP registers, which neither the MACE 2.0 specification nor the TI sheet (SLLS222A p. 25, UART table only) prints, and the calendar clock power-up values the DS1685 page finds unstated; would be settled by a read of each after reset on a real machine. The external-reset bit and clock-chip retention are in [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
@@ -148,9 +152,11 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 7 hardware-only, 4 model approximations listed below.
+Last read at b2da868a4cdb on 2026-12-24: 4 gaps fixed, 8 hardware-only, 6 model approximations listed below.
 
-- The parallel block and the ECP register at `0x8200` are not modelled: reads return 0 and log as unimplemented, where the page leaves the reset unknown.
-- Unmapped slices in `0x0` to `0x1ffff` also read 0 and log; the page leaves the error behaviour unknown.
-- The clock window decodes register `offset >> 8` in every byte lane; the page leaves the decoding lane unknown.
-- The clock window is 32 KiB (`0x20000` to `0x27fff`), half the specification's range; `0x28000` to `0x2ffff` reads 0 and logs, where the page leaves the value unknown.
+- The parallel block and the ECP register at `0x8200` are not modelled: reads return 0 and log as unimplemented. Partial: the reset value of each slice and what an access to it returns.
+- Unmapped slices in `0x0` to `0x1ffff` also read 0 and log. Partial: the error behaviour of an unmapped slice.
+- The clock window decodes register `offset >> 8` in every byte lane. Partial: which byte lane of a slice decodes as the register.
+- The clock window is 32 KiB (`0x20000` to `0x27fff`), half the specification's range; `0x28000` to `0x2ffff` reads 0 and logs. Partial: what that range returns.
+- The clock decodes one register per 256-byte slice, so the one-byte NVRAM walk from `0x0e` reads register 14 at every byte. Partial: which spacing the hardware decodes for registers 14 and up.
+- Clock power-up values: the time and calendar registers come from the host clock, status D has VRT set, B selects 24-hour and BCD, and the model byte and 4A VRT2 are set. Partial: the power-up values the datasheet leaves unstated.
