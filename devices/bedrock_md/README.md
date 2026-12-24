@@ -6,8 +6,9 @@ layouts, with a grade on each field, are in [devices/bedrock_md/registers.toml](
 reference is [devices/bedrock_md/registers.md](registers.md). The register names and offsets are in the
 [chip page](../bedrock/README.md), which this page extends and does not repeat.
 
-No Bedrock specification is held. Field positions, access widths and the reset statements come from the public
-Linux 2.5.40 SN1 memory-directory header and its companion. The public Linux v2.5.0 SN1 address header gives the
+No Bedrock specification is held. Field positions, access widths and the reset statements that the header gives come from the public
+Linux 2.5.40 SN1 memory-directory header and its companion. The other reset values come from the IP35 PROM
+register table ([Reset](#reset)). The public Linux v2.5.0 SN1 address header gives the
 backdoor formulas. Coherence behaviour comes from the Origin 2000 paper and the MIPS and NEC processor manuals,
 and the self-test and ECC code tables come from the shipped boot firmware and its memory diagnostic. Every fact
 below carries a grade. Established means read in full from a public header, a published document or a shipped binary; a
@@ -313,6 +314,7 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
 
 - Register and backdoor words are 64-bit. The backdoor ECC carriers are accessed in byte lanes whose addressing follows the
   big-endian layout (`^ 7` byte carriers); the details are in [Backdoors into the directory and the ECC](#backdoors-into-the-directory-and-the-ecc).
+- Unknown: what an access narrower than 64 bits does to a register. The header gives 64-bit widths only; would be settled by a Bedrock specification or a narrow-access read on hardware.
 - Revisions. Unknown: whether the unit differs between Bedrock revisions; the revision register is in the
   [local block](../bedrock_lb/README.md); would be settled by a Bedrock specification or reads on two revisions.
 
@@ -659,3 +661,26 @@ The stored values and sequence are established as what the software does; the ha
 | board wiring | [Banks and sizes](#banks-and-sizes) for the DIMM positions and bank selection |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 1 hardware-only, 16 model approximations listed below.
+
+The approximations are against `hw/misc/sgi-bedrock-md.c` at QEMU sgi-origami d21ddde88792.
+
+- Reply credit queue (`0x780060`): writes are ignored and reads return the reset word, since no credits are tracked. The page has a read return the counters' current values and a write reset them.
+- Request queue size (`0x7c0050`): writes are ignored and reads return 4, 4, 4. Partial: whether a write above four, or one made with requests queued, resizes the queue.
+- Fetch-and-op status 0 and 1 (`0x780020`, `0x780028`): read `0xc0` and no cache entry is ever captured. Partial: whether Bedrock captures entries and what sets their valid bit.
+- Miscellaneous error words (`0x780040`, `0x780048`, `0x780058`): read zero, writes ignored, no message recorded. Partial: which errors fill these words and their fields.
+- Protocol error record and clear alias (`0x7c0020`, `0x7c0028`): read zero, and no protocol error is raised. Partial: which request raises one on Bedrock.
+- Migration candidate and clear alias (`0x7c0030`, `0x7c0038`): read zero. Page counters are stored but no access increments them, so no candidate and no migration interrupt. Partial: whether silicon counts remote references and raises the interrupt.
+- Error clear aliases (`0x7c0018`, `0x7e0018`): reading clears the record, while the base registers do not. Partial: whether reading or writing the alias clears it on Bedrock.
+- Self-test: completes 1 us after start, with the result taken from whether the selected bank fits installed memory. It never reports a directory-block failure, and the captured data registers read zero. Partial: the test duration (the 625 ms deadline is inferred), the algorithm, and what a failing bank reports.
+- LED registers (`0x7a0010` to `0x7a0028`) and self-test control (`0x7a0030`) read zero, and LED writes are ignored. Partial: the LED bank values and whether a window write drives them; the self-test control readback.
+- Refresh live counter (bits 23:12): reads zero, and refresh never advances. Partial: what the live counter counts, since the page gives only its name.
+- Issue debug selector: stores two bits. Partial: whether the selector is two or three bits wide.
+- Migration value threshold: keeps bits 14:0 and drops bits 18:15. Partial: whether bits 18:15 are ignored on hardware.
+- Memory configuration bits 58:56: read back as written. Partial: what a read of them returns.
+- Registers the page leaves without a reset (memory configuration, performance selects, self-test control and status) reset to zero. Partial: their reset values.
+- Soft reset keeps the directory, page-counter and check-byte tables. A power-on reset clears them and the protection entries. Partial: whether a soft reset clears the directory or check bytes, and the power-on protection values.
+- Register accesses are accepted at 8 bytes only; a narrower access is refused as invalid rather than given a register result. Partial: what a narrower access does on hardware.
