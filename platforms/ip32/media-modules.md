@@ -44,7 +44,8 @@ built-in microphone and preamplifier provide mono, single-ended line-level
 audio. The connector's POS/NEG pin labels do not establish that the microphone
 signal is differential. The codec input selection for camera audio, camera
 I2C address, register meanings, initial LED state, and button interrupt route
-remain unspecified by these sources.
+remain unspecified by these sources; the IRIX driver gives the address and
+registers ([O2Cam](#o2cam)).
 
 An O2Cam must be connected before startup for the documented software
 recognition behavior. That is a product requirement, not evidence for a
@@ -143,12 +144,12 @@ The first board descriptor (`.data` `0x8f8`, the analog video module) lists six 
 
 | Write byte (7-bit) | Driver number and name | Probe read | Register range | `.data` |
 |---|---|---|---|---|
-| `0x88` (`0x44`) | 7185, "Video Encoder" | current byte, no subaddress | `0x3a` to `0x7d` | `0x6a8` |
+| `0x88` (`0x44`) | 7185, "Video Encoder" | read with no subaddress (status byte) | `0x3a` to `0x7d` | `0x6a8` |
 | `0x48` (`0x24`) | 7111, "Video Input Processor" | register `0x1f` | `0x00` to `0x1f` | `0x248` |
 | `0x68` (`0x34`) | 5150, "VIVO Interface" | register `0x00` | `0x00` to `0x02`, read-only | `0x8a8` |
 | `0xb6` (`0x5b`) | 182, "U2 Interface" | register `0x00` | `0x00`, read-only | `0x8d8` |
 | `0x56` (`0x2b`) | 9001, "Digital Video Camera" | register `0x0e` (version) | `0x00` to `0x15` | `0x828` |
-| `0x70` (`0x38`) | 9002, "Camera I/O Expander Bus" | register `0x00` | `0x00` | `0x858` |
+| `0x70` (`0x38`) | 9002, "Camera I/O Expander Bus" | read with no subaddress | `0x00` | `0x858` |
 
 The second board descriptor (`.data` `0x988`) has one chip: 601, "601 Interface", at `0x40` (`0x20`), probed at register `0x00` (`.data` `0x968`). That it is the Digital Video Option is **inferred** from the name and from that option's CCIR 601 ports.
 
@@ -175,6 +176,65 @@ Bits 7:4 hold 4 (the driver's revision word at `.data` `0xa2c`) and bits 3:0 the
 Only the camera chips at `0x56` and `0x70` stand for the O2Cam, so an emulated O2Cam is one that acknowledges them. Its version register value is not checked by the probe.
 
 The driver runs the bus at 400 kHz only when every answering chip allows it (chip flag bit 3, set on the decoder and encoder alone), and at 100 kHz otherwise (`0x6ac0` to `0x6ba8`).
+
+## Module bring-up and control
+
+Source: the same `mvp.o`. **Established** as driver behaviour. Chip register tables: [SAA7111](../../devices/saa7111/av-module.md), [SAA7185B](../../devices/saa7185/README.md). Bus transaction shapes: [MACE I2C on the O2 A/V module](../../devices/mace_i2c/av-module.md).
+
+### Start-up order
+
+After detection (`0x6d54`, then `0x5038`):
+
+1. For each answering chip, in the order encoder, decoder, interface chip, camera, I/O expander, write its table. The interface chips have only read-only registers, so nothing is written to them. The `videotiming` boot variable (`ntsc` or `pal`) picks the column; NTSC otherwise.
+2. Read the encoder status byte for the revision.
+3. Without `videotiming`, select composite on the decoder and sense it, then S-video (`0x4a24`, `0x47bc`), and read the digital input's status (`0x46f0`).
+4. Choose defaults not set by `videoinput`, `videooutput` and `videogenlock`: the input is the first present of digital, S-video, composite and camera, else composite with colour bars.
+5. Pulse encoder register `0x6d`.
+
+The driver writes no power-down, standby or reset register on any module chip, at start-up or unload.
+
+### Input sense
+
+| Input | How the driver tells signal and standard (`0x47bc`) |
+|---|---|
+| composite, S-video | decoder status `0x1f`: locked when bit 6 is clear (4 tries, 1 ms apart); bit 5 set is 60 Hz |
+| digital | register `0x02` of the `0x68` chip: bit 1 set means a signal, bit 0 set means 625-line. With bit 1 clear or no `0x68` chip, a successful read of register `0x00` of the `0xb6` chip counts as present, standard unknown |
+| camera | no access; a fixed timing |
+
+### Digital Video Option
+
+Its chip at `0x40` is only read, without a subaddress (`0x557c`): for input 1, bit 0 set means no signal and bit 1 clear means 625-line; bits 2 and 3 say the same for input 2. Input, output and genlock selection write nothing over I2C.
+
+### O2Cam
+
+The camera is the chip at `0x56`; every register read and write on it uses the bus. Its table at start-up (`.data` `0x6c8`), one column whatever the timing:
+
+| Register | Driver name | NTSC | PAL | Read-back |
+|---|---|---|---|---|
+| `00` | control / status | `01` | `01` | bus |
+| `01` | shutter speed | `00` | `00` | bus |
+| `02` | gain | `80` | `80` | bus |
+| `04` | red balance | `00` | `00` | bus |
+| `05` | blue balance | `b4` | `b4` | bus |
+| `06` | red saturation | `64` | `64` | bus |
+| `07` | blue saturation | `46` | `46` | bus |
+| `08` | gamma | `64` | `64` | bus |
+| `15` | attributes | `02` | `00` | bus |
+
+Registers `0x03` (brightness), `0x0e` (version), `0x10` to `0x14` (pixel count, line count, frame rate) are read-only to the driver, and `0x0f` is a master reset it does not write. The version value the camera returns is **unknown**: the driver does not check it.
+
+The expander at `0x70` is loaded with `0x10`, sent as two bytes `0x00` `0x10` after the address; a port expander without subaddresses would end up holding `0x10`. Its bits 4, 5 and 6 are separate controls. Which of them is the camera LED is **unknown**; a board trace or a capture while the LED changes would settle it.
+
+### User controls
+
+The video library sends lists of up to five (chip, register, mask, value) entries through the driver (library `mvp.so`, SHA-256 `f27c4fb092655b855155dbd87e4002e021282f9fc6d8167d88e4ea2a5c23ec2c`, send at `0x414160`, fetch at `0x4144f0`; driver at `0x7e90`). The driver reads each register, from its copy or the bus as in the tables above, replaces the masked bits and writes the byte. The library's field table (`.data` `0x41f608`, index at `0x41f8a0`) covers:
+
+| Chip | Registers |
+|---|---|
+| decoder `0x48` | every control field of `0x03` to `0x12`; reads of `0x1a` to `0x1c` |
+| encoder `0x88` | the overlay table `0x42` to `0x59`, gains, levels, standard control, burst, subcarrier, caption bytes, triggers and blanking, `0x5a` to `0x7d` |
+| camera `0x56` | bits 0 and 1 of `0x00`, `0x01` to `0x08`, `0x0e`, `0x0f`, `0x10` to `0x15` |
+| expander `0x70` | bits 4, 5 and 6 |
 
 ## Published analog frontend candidates
 

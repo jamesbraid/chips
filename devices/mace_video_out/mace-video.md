@@ -349,7 +349,7 @@ Inferred: the table gives the output `mem_mode` two bits (22:21), which overlap 
 
 - Established ([mace] PDF 13-20, 53-55): the source and port routing, the two sync outputs to the audio codec and the framelock output to GBE are in [Ports and routing](#ports-and-routing). The general-purpose output pin is `VHW_CFG` bit 18 and the general-purpose input pin raises cause 9 while it is at logic 1.
 - Established ([mace] PDF 35): cause 9 is raised while the general-purpose input pin is at logic 1. The polarity of the camera button's own pin is not stated in the video chapter.
-- Unknown: the board net between the camera connector and the chip's general-purpose input (whether an inverter sits there, since the button polarity is not stated), the physical analog decoder chip fitted, and which I2C address selects it. Would be settled by the board schematic or a decoded photograph of the board, or by the analog A/V module notes. No shipped software depends on the polarity.
+- Unknown: the board net between the camera connector and the chip's general-purpose input (whether an inverter sits there, since the button polarity is not stated), and the decoder's exact suffix (the IRIX driver drives an SAA7111 family part at I2C address `0x48`, [O2 media modules](../../platforms/ip32/media-modules.md#module-chips-and-how-irix-identifies-them)). Would be settled by the board schematic or a decoded photograph of the board. No shipped software depends on the polarity.
 
 ## Further specification details
 
