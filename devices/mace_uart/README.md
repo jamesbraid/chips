@@ -40,6 +40,8 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 
 ## Bring-up sequence
 
+- Before any register access, clear bit 0 of the ring-base register. It holds the external controller in reset from
+  power-on, and software releases it by writing zero ([mace] 123; see [the MACE ISA page](../mace_isa/README.md#bring-up-sequence)).
 - IRIX sets the FIFO-enable bit of the FIFO control register and reads the interrupt-identification, line-status and
   modem-status registers once to clear stale causes; the PROM console is polled and writes IER 0, MCR 3 and FCR 7
   (established, [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
@@ -117,13 +119,15 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 - Worked case: prescaler register `0x18` (divide by 12) gives 1.8333 MHz, so divisor 12 gives 9548 baud, 0.5 per cent
   below 9600 (arithmetic from the formulas above).
 - What drivers do: the PROM stores `0x18`; IRIX tries prescalers 6 to 29 and keeps the one with the smallest baud
-  error; Linux assumes 1.8432 MHz and never writes the prescaler (established, see the MACE page).
+  error; Linux assumes 1.8432 MHz and never writes the prescaler (established, see the MACE page). With the PROM's `0x18` the
+  clock is 1.8333 MHz, so Linux's divisor 12 for 9600 baud gives 9548 baud, the same 0.5 per cent low (arithmetic from
+  the formulas above).
 - Both are the TI part's arithmetic; MACE adds no computation to the port.
 
 ## Errata and driver workarounds
 
-- The one workaround is the OUT2 gating question above: a driver that wants interrupts should set MCR bit 3, as Linux
-  does (established).
+- The one possible workaround is the OUT2 gating above. Linux sets MCR bit 3, as the 8250 core does (established); whether
+  an O2 driver must do the same is unknown (see Interrupts).
 - Linux never writes the prescaler and so depends on the PROM's value; a driver that sets it must use 22 MHz (see the
   MACE page).
 
@@ -156,3 +160,15 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 6 hardware-only, 7 model approximations listed below.
+
+- Master reset: the model sets the modem control register to OUT2 (0x08) on reset; the page says master reset clears every bit.
+- Scratch: the model clears the scratch register on device reset; the page says master reset has no effect on it.
+- Divisor latch: the model resets it to 0x0C; the page says master reset has no effect on it.
+- Receiver buffer: the model clears it on device reset; the page says master reset has no effect on it.
+- Prescaler and infrared position (scratch with DLAB set): the model reads 0 and drops writes; the baud clock is fixed at a 115200 base, not the 22 MHz prescaler.
+- Partial: reads and writes while ring-base bit 0 is set return 0 and drop writes with a log line; the page leaves this unknown, and only an O2 read settles it.
+- Partial: MCR bit 3 does not gate the model's UART interrupt output; the page leaves the O2 gating unknown, settled only by a serial test or an O2 schematic.
