@@ -37,7 +37,7 @@ No manual for the R14000 or R16000 is held. Every R14000 and R16000 statement be
 
 - A new register with the R10000. It masks EntryLo bits before they are written into the TLB, for TLBWI and TLBWR only. A zero bit lets the matching EntryLo bit through; a one bit forces it to zero in the stored entry (R10000 manual section 14.18, printed p. 260). Established for the R10000.
 - Bits 15:0 of FrameMask control EntryLo bits 33:18, which is physical address bits 39:24 for 4 KiB pages: FrameMask bit 15 masks EntryLo[33] (PA[39]) and bit 14 masks EntryLo[32] (PA[38]). Bits 31:16 are ignored on write and read as zero. Reset value zero after a cold reset (the cold-reset text lists "the FrameMask register is set to 0"). Established for the R10000; the NEC manual repeats the text for the R12000.
-- So the writable bits are the low 16. The manual gives no further write mask. Whether bits 31:16 read as zero on the R12000A, R14000 and R16000 is not stated: inferred only.
+- So the writable bits are the low 16. The manual gives no further write mask. The NEC UM4 says the bits above 15 "are ignored on write and read as zeroes" (printed p. 234), so they read as zero on the VR12000A, which that manual covers (established); carrying that to the R12000A in SGI systems is inferred. Whether the R14000 and R16000 do the same is not stated: inferred only.
 - The R14000 and R16000 have no manual. Linux writes FrameMask to zero for R10000, R12000, R14000 and R16000 in its TLB set-up (`r4k_tlb_configure`), and the IRIX 6.5.30 IP35 kernel writes it too (see below). Established that the register exists on all four parts; the writable width on the R14000 and R16000 is **unknown**, settled by an R14000 or R16000 manual or a write-then-read test of bits 31:16.
 
 ### What IRIX and the PROMs write
@@ -167,7 +167,7 @@ The R10000 picks refill or XTLB refill by the address region and the matching KX
 |---|---|---|
 | R10000 | as above | R10000 manual. Established. |
 | R12000, R12000A, NEC VR10000/VR12000 | same | NEC UM4 chapter 11 repeats the registers; Appendix B lists 20 itemised differences and none touches the TLB, EntryHi, EntryLo or FrameMask, and Appendix C (R12000A) lists only mode bits and the syndrome register (printed pp. 345 to 358). Inferred: a differences list that ends in "other miscellaneous changes" cannot prove absence. |
-| R14000, R16000 | not documented | No manual held (the Library has none under either name, searched by title on 2026-12-17). Linux gives both 64 entries, established. The R12000A masks (FrameMask `0x0000ffff`, 40-bit PFN, two UC bits) are the nearest documented values; applying them here is inferred. Unknown. |
+| R14000, R16000 | not documented | No manual held (the Library has none under either name, searched by title on 2026-12-17). Linux gives both 64 entries, established. The NEC UM4 gives the VR12000A's FrameMask writable bits as 15:0 (printed p. 234) and its EntryLo PFN as 28 bits with UC in bits 63:62 (printed p. 213), the same as the R10000; applying those here is inferred. Unknown. |
 
 Erratum 4 in the R10000 errata for revisions 2.3 to 2.5 is the one TLB item: a glitch in the compare logic that invalidates the instruction-TLB entry of the JTLB slot just written even when it should survive. It affects only performance (an extra refill from the JTLB) and the cycle-exact timing of lock-stepped processors, not results. Present in revision 2.4 and earlier, fixed in 2.5. Software that wants determinism can flush the ITLB before writing the JTLB. Established (R10000 errata 4).
 
@@ -183,7 +183,7 @@ See [Revision differences](#revision-differences) for the instruction-TLB erratu
 
 ## Unknown, and what would settle it
 
-- FrameMask bits 31:16 and the reset value on the R12000A, R14000 and R16000. A manual, or a write-then-read test after cold reset.
+- FrameMask bits 31:16 and the reset value on the R14000 and R16000. A manual, or a write-then-read test after cold reset.
 - The EntryHi and EntryLo read back from a conflict-invalidated entry, whether its PageMask survives, and whether an already-invalid entry that overlaps a new one is dropped and sets TS. A TLBR (and a Status read) after a conflicting write on a part. The R10000 errata through revision 2.5 and the manual were searched and are silent.
 - The IP35 kernel's page-table entry layout (which bits its software flags use). The IRIX 6.5.7 source defines two layouts for the 64-bit entry on IP27-class boards: the standard one puts the software valid, dirty and reference-count flags at bits 32, 33 and 34, where the hardware reads bits 33:32 as frame bits, and pairs it with FrameMask `0xc000`; the extra-large build puts them at bits 34, 35 and 36, above the hardware frame field, and pairs it with FrameMask zero (established, source). The IP35 binary writes zero, which fits the extra-large layout, but its flag positions were not read; settled by reading the IP35 kernel's entry-building routines.
 
@@ -207,3 +207,11 @@ See [Revision differences](#revision-differences) for the instruction-TLB erratu
 | board wiring | Not applicable: the TLB is inside the processor and has no pins; the one board-level choice, the FrameMask value, is in [What IRIX and the PROMs write](#what-irix-and-the-proms-write) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 3 hardware-only, 3 model approximations listed below.
+
+- FrameMask writes mask bits 15:0 on the R14000 and R16000 too (`cpu-defs.c.inc`); the page says their width is unknown.
+- TLBR of a conflict-invalidated entry returns zero EntryHi and EntryLo and keeps the entry's PageMask (`r10k_helper.c`); the page rates that read-back unknown.
+- A conflicting write over an already-invalid entry sets Status.TS (`r10k_helper.c`); the page says that is unknown.
