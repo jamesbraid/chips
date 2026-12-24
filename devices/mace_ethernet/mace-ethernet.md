@@ -497,8 +497,8 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
 - The Ethernet block drives CRIME interrupt slot 3 (established, [mace] 179, table 90).
 - The block has an MII management bus and a 10 Mbit serial (SIA) interface select (MAC control bit 4 selects MII or SIA, [mace] 71);
   an external PHY is attached through MII.
-- Which PHY a given O2 carries is not established by any held document. IRIX recognises four parts (see
-  Bring-up sequence). The public Linux driver names the ICS1890 and its identifier agrees with
+- Which PHY a given O2 carries is not established by any held document. The IRIX 6.5.30 probe knows five
+  identifiers (see Bring-up sequence). The public Linux driver names the ICS1890 and its identifier agrees with
   [that PHY's page](../ics1890/README.md); OpenBSD sees the PHY at MDIO address 8 after settling (established). The PHY's own address strap, and the board's use of the MACE collision and link pins, are
   unknown; would be settled by an O2 motherboard schematic (not held) or a register 2 and 3 read from a machine.
 
