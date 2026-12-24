@@ -2866,7 +2866,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":7495,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":7501,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":7553,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":7554,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":7554,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":7559,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":7561,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":7563,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -4867,7 +4867,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":19671,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":19677,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":19728,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":19729,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":19729,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":19734,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":19736,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":19738,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -6703,7 +6703,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":30772,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":30778,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":30826,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":30827,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":30827,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":30832,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":30834,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":30836,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -8495,7 +8495,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":41704,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":41710,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":41761,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":41762,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":41762,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":41767,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":41769,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":41771,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -10329,7 +10329,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":52595,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":52601,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":52649,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":52650,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":52650,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":52655,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":52657,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":52659,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -12203,7 +12203,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":64289,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":64295,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":64346,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":64347,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":64347,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":64352,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":64354,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":64356,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -14016,7 +14016,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":75033,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":75039,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":75136,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":75137,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":75137,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":75142,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":75144,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":75146,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -15891,7 +15891,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":85807,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":85813,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":85864,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":85865,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":85865,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":85870,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":85872,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":85874,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -17510,7 +17510,7 @@
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95150,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95151,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#sample-rates","grade":"named-only","row":95152,"section":"Sample rates","state":"To do"}
-{"doc":"","grade":"named-only","row":95153,"section":"","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#codec-topology","grade":"named-only","row":95153,"section":"Codec topology","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#sample-rates","grade":"named-only","row":95154,"section":"Sample rates","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#sample-rates","grade":"named-only","row":95155,"section":"Sample rates","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95156,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -18167,7 +18167,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":97304,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":97310,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":97358,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":97359,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":97359,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":97364,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":97366,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":97368,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -21744,7 +21744,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":110547,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":110553,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":110605,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":110606,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":110606,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":110611,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":110613,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":110615,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -24732,7 +24732,7 @@
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":123404,"section":"Access sequences","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":123409,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":123413,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":123414,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":123414,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":123419,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":123421,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":123423,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -28391,7 +28391,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":137277,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":137283,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":137335,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":137336,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":137336,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":137341,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":137343,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":137345,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -31791,7 +31791,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":151002,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":151008,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":151146,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":151147,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":151147,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":151152,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":151154,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":151156,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -35584,7 +35584,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":166300,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":166306,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":166444,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":166445,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":166445,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":166450,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":166452,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":166454,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -39094,7 +39094,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":180834,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":180840,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":180978,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":180979,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":180979,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":180984,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":180986,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":180988,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -43149,7 +43149,7 @@
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":198423,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":198459,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":198529,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":198530,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":198530,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":198535,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":198537,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":198539,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -46425,7 +46425,7 @@
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":212478,"section":"Access sequences","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":212483,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":212572,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":212573,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":212573,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":212578,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":212580,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":212582,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -53306,7 +53306,7 @@
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":245212,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":245248,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":245318,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":245319,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":245319,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":245324,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":245326,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":245328,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -56818,7 +56818,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":259803,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":259809,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":259947,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":259948,"section":"1. Identity","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#the-revision-hinv-prints","grade":"named-only","row":259948,"section":"The revision hinv prints","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":259953,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":259955,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":259957,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
