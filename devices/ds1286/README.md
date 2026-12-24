@@ -1,15 +1,16 @@
 # DS1286 Timekeeper (Indy, Indigo2)
 
-The IP22 and IP28 boards keep their time of day in a Dallas DS1286 Timekeeper: a clock and a
-calendar, an alarm, a watchdog and 50 bytes of battery RAM on 64 byte-wide registers, mapped four bytes
-apart in the board's address space. This page gives the register map and behaviour from the data sheet,
+The IP22, IP24 and IP28 boards keep their time of day in a Dallas Timekeeper: a clock and a
+calendar, an alarm, a watchdog and battery RAM on byte-wide registers, mapped four bytes
+apart in the board's address space. The IP28 Indigo2 carries the 64-register DS1286 (50 bytes of RAM), the IP22 Indigo2 is inferred to, and the Indy carries the DS1386
+with 8 KiB ([Revisions and board variants](#revisions-and-board-variants)). This page gives the register map and behaviour from the data sheet,
 how IRIX and the PROM drive the chip, and in most detail the year: what IRIX adds to and subtracts from
 the calendar year when it reads and writes the chip, and whether a century or a correction byte takes part.
 
 Also called: Dallas Watchdog Timekeeper, "the Indy clock", "the Indigo2 clock", "the IP22 RTC", "the TOD chip", "the battery NVRAM clock". The DS1386 is a different, larger part with the same register layout; see
 [Revisions and board variants](#revisions-and-board-variants).
 
-The first sections describe the IP22 and IP28 DS1286; the next section covers the Origin 200/2000 DS1386 and M48T35, which have their own year rules.
+The first sections describe the IP22, IP24 and IP28 clock, whose registers are the DS1286's; the next section covers the Origin 200/2000 DS1386 and M48T35, which have their own year rules.
 
 Labels follow the repository's [AGENTS.md](../../AGENTS.md). Here **established** has two scopes. For the chip it is a fact the data sheet states. For the software it is a fact a shipped binary, public IRIX source or a public driver shows, and says what the software does, not what the chip does. **Inferred**
 means a reasoned reading. **Unknown** means the sources do not settle it, with the route that would. Only the data sheet sections
@@ -37,6 +38,7 @@ Also called: DS1386, the Origin 200/2000 BaseIO Timekeeper, the M48T35. These bo
   footers. The register map, command register, reset, interrupt and timing facts come from it.
 - **IRIX 6.5.7 public source**, the DS1286 clock header and the IP22 and IP28 board code (clock access
   function, power-down, auto power-on, bad-clock flag) and the IP22 PROM start-up assembly. Read in my own words.
+- **HPC3 Chip Specification**, revision 1.4 (held in the reference library), section 2.6.3.4, for the two clock parts the chip supports.
 
 Disassembly was made with a MIPS objdump.
 
@@ -77,7 +79,7 @@ century.
   gp-relative word for the year.
 - **Established.** For calendar year 2040, `wtodc` computes `year - 1940 = 100` and emits BCD `0xa0`
   with no wrap. `rtodc` decodes `0xa0` as 100, so the code round-trips 2040. Linux wraps to `yy = 0`
-  instead and reads 1940. What the chip does with `0xa0` is **unknown**: the data sheet gives the year as 00 to 99 and does not cover a larger BCD byte; a write of `0xa0` and a read-back on a DS1286 would settle it.
+  instead, which Linux reads back as 1970 and the IP28 kernel as 1940. What the chip does with `0xa0` is **unknown**: the data sheet gives the year as 00 to 99 and does not cover a larger BCD byte; a write of `0xa0` and a read-back on a DS1286 would settle it.
 
 ### IP22
 
@@ -131,7 +133,7 @@ century.
     whether or not the branch is taken. At 70 or above the branch goes to `0xbfc125c4` with v0 = 1900. Below 70 it falls through to the `b` at `0xbfc125bc`, whose delay slot
     (`li v0,2000`, `0xbfc125c0`) overwrites 1900. The code then adds v0 to `yy`: 00 to 69 become 2000 to 2069 and 70 to 99 become 1970 to 1999. IP24 has the same layout
     (`slti` at `0xbfc11c28`, `li` 1900 in the `beqz` delay slot at `0xbfc11ca8`, `li` 2000 in the `b` delay slot at `0xbfc11cb0`).
-- **Naming.** Other pages call the part a DS1386. The clock registers above are the DS1286's (the register map below is from its data sheet); the two parts differ only in the RAM after the registers ("Revisions and board variants").
+- **Naming.** Other pages call the part a DS1386, which is what the Indy carries. The clock registers above are the DS1286's (the register map below is from its data sheet); the two parts differ only in the RAM after the registers ("Revisions and board variants").
 
 ## Leap years and the epoch
 
@@ -145,14 +147,16 @@ century.
 ## Public drivers and the IP35 base
 
 - **Linux.** The read path matches IRIX on both platforms (table above). The write path matches IRIX
-  IP28 and the IRIX IP22 normal-mode rewrite for 1940 to 2039. Linux wraps 2040 to 1940 and IRIX IP28 does not. Linux writes `year - 1940` without the gp word, so Linux
+  IP28 and the IRIX IP22 normal-mode rewrite for 1970 to 2039; Linux refuses a year before 1970 and writes 2040 as `yy = 0`, which IRIX IP28 does not. Linux's
+  `ds1286_set_time` also writes 0 to the hundredths register and leaves the day of week alone, and both its time routines set TE (command bit 7) around the access
+  rather than clear it, so they do not freeze the external registers (established, `drivers/rtc/rtc-ds1286.c`). Linux writes `year - 1940` without the gp word, so Linux
   never depends on `g` (established).
 - **OpenBSD and NetBSD** (public drivers, **established**). NetBSD's sgimips clock driver reads a chip year below 45 as `yy + 1970` and otherwise as `yy + 1940`,
   and writes `year - 1970` for calendar years before 1985 and `year - 1940` from 1985, so it follows the IRIX read rule (it has no per-board base). OpenBSD's sgi driver
   picks its base at attach by comparing the firmware's year with the chip's year byte: 1970 or 1940, falling back to 1940 for any other result, and then reads and writes
   `year - base` with no pivot at 45. OpenBSD's comment records that an older Indy PROM (5.1) used 1970 and the 5.3 PROM uses 1940, consistent with the IP22 and IP24 5.3 PROM read above.
 - **IP35 (for comparison, not a DS1286 part).** The IP35 IOC4 base of 1968 is on
-  [the IOC4 clock page](../ioc4/bytebus-clock.md). The `rtodc` constant is 1968 (established: `addiu a5,v0,1968` at kernel.o `0x2a434`). The `wtodc` subtraction has not been read (unknown).
+  [the IOC4 clock page](../ioc4/bytebus-clock.md). The `rtodc` constant is 1968 (established: `addiu a5,v0,1968` at 6.5.30 IP35 `kernel.o` `0x2a434`), and `wtodc` subtracts it (`addiu` of -1968 at `0x2aa5c` and `0x2ab84`, established).
 
 ## Register map (data sheet)
 
@@ -251,13 +255,21 @@ that stops the R4400 workaround reset from looping. The 6.5.7 source agrees with
 
 ## Revisions and board variants
 
-The DS1286 is the 64-register part. The IRIX header says the DS1386 (8 KiB or 32 KiB) is register-compatible with it and puts its extra RAM after the
-64 registers, in 8 KiB and 32 KiB sizes (**established**). The Origin 200 and 2000 part is covered in the
-IP27 section above. Which IP22 and IP24 boards carry a DS1286 and which a DS1386 is not stated by a held schematic (**unknown**); a board parts list or a photograph of the chip marking would settle it.
+The DS1286 is the 64-register part. The DS1386 is the same part with up to 32 KiB of battery RAM, and the HPC3 has a separate chip select
+for the 32 KiB window (HPC3 spec revision 1.4, p. 26, **established**). The IRIX clock header says it is register-compatible and puts its
+extra RAM after the 64 registers (**established**, 6.5.7 source). No DS1386 data sheet is held, so the behaviour on this page is the DS1286's.
+
+| Board | Part | Evidence |
+|---|---|---|
+| Indy (IP24) | DS1386-8K-150 | Marking on a published photograph of an Indy board (eBay listing 147405357044, Library `photos/ebay-indy-motherboard-147405357044/i1-01.jpg`); the IP24 PROM keeps its environment at offset `0x100`, past the DS1286's 64 registers ([IP22 PROM environment](../../software/firmware/ip22/prom-environment.md#ds1386-path-in-the-ip24-image)). **established** for that board |
+| Indigo2 IP28 (030-0978-002) | DS1286 | Marking on a published photograph (Library `photos/ordispare-indigo2-ip28-motherboard/16840-top.jpg`). **established** for that board |
+| Indigo2 IP22 | DS1286 | **inferred**: like IP28 it keeps the environment in the serial EEPROM; a close photograph of the chip on an IP22 board would settle it |
+
+The Origin 200 and 2000 part is covered in the IP27 section above.
 
 ## Board wiring
 
-IP22 and IP28 reach the chip through the HPC3 external bus at physical `0x1fbe0000`, word stride, low byte lane (the PROM's path test uses byte
+IP22, IP24 and IP28 reach the chip through the HPC3 external bus at physical `0x1fbe0000`, word stride, low byte lane (the PROM's path test uses byte
 accesses at `+4n+3`). **Unknown:** where INTA, INTB and SQW go (the power-supply or reset logic on the evidence of the power-down code, an
 inference); would be settled by an IP22 or IP24 schematic.
 
@@ -291,9 +303,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 333d1a3a9f61 on 2026-12-23: 1 gaps fixed, 5 hardware-only, 4 model approximations listed below. Partial: the data sheet, the IRIX, PROM and Linux routine offsets and the Linux driver were not re-checked against their sources in this read; the page's own cross-references were.
-
-- Power-up contents: the model starts the time fields at zero with EOSC set, where the page calls a new part's contents unknown.
-- Year byte above 99: the model reads BCD 0xa0 as 100, as the IRIX code does, and does not wrap it.
-- Board part: the model is a DS1286 on IP22 and IP28, with no RAM past register 63.
-- INTA, INTB and SQW: the model leaves all three unconnected.
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 5 hardware-only, 0 model approximations listed below.
