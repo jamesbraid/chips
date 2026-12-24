@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_xb/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d38cf745336e299caefb21a8bdc9e69d8e9b31601aad5845db312adf542f986d -->
+<!-- input sha256 126a9c28e5714cd8e6e438b76edb6495874e467c43fa20cc0769e31adf831e07 -->
 
 # Bedrock internal crossbar (XB) registers outside the census
 
@@ -368,5 +368,5 @@ Clears the first-error register. The header says it is cleared after the error r
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `XB_PARMS_ACTIVE_DEFAULTS` | 0x80000fffff021 | inferred | Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS | Software constant named as the active defaults in the same public header. Same as the reset constant except the deadlock period has all 20 bits set. The IP35 PROM 6.210 writes it at boot (image offset 0x6873c; established). |
+| `XB_PARMS_ACTIVE_DEFAULTS` | 0x80000fffff021 | inferred | Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS | Software constant named as the active defaults in the same public header. Same as the reset constant except the deadlock period has all 20 bits set. The Origin 3000 PROM 6.210 writes it at boot (established from the PROM image). |
 | `XB_PARMS_RESET_DEFAULTS` | 0x8000080000021 | inferred | Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS | Software constant named as the reset defaults in the Linux 2.5.40 public SN1 crossbar header. It is what software writes, not a hardware reset value, and the reset value is unknown. Decodes to bypass on, age period 2, and deadlock and tail periods with only the top bit of their 20-bit fields set. |

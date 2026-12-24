@@ -1,7 +1,7 @@
 """generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 8a9c63f01d892eba78530e6885151c1d4277cae654bb7da7f7514e38cf1398bd
+input sha256 f0a182cc6c7f1695b4043835de63ce43424db2acc0b88aeb7a3ba1aa634eb489
 SGI HPC3 Ethernet DMA channels (Indy)"""
 
 UNIT = 'hpc3_enet'

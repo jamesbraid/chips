@@ -1,7 +1,7 @@
 // @generated from devices/bedrock_xb/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d38cf745336e299caefb21a8bdc9e69d8e9b31601aad5845db312adf542f986d
+// input sha256 126a9c28e5714cd8e6e438b76edb6495874e467c43fa20cc0769e31adf831e07
 // Bedrock internal crossbar (XB) registers outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

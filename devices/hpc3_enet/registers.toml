@@ -238,7 +238,7 @@ access = "rw"
 width = 32
 reset = "unknown"
 grade = "inferred"
-from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification."
+from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev B10 writes it in its Ethernet set-up. Not in the HPC3 specification."
 doc = "First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it and the PROM reads and writes it. Its update rule is unknown."
 
 [registers.tx_first_prev]
@@ -248,7 +248,7 @@ access = "rw"
 width = 32
 reset = "unknown"
 grade = "inferred"
-from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification."
+from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev B10 writes it in its Ethernet set-up. Not in the HPC3 specification."
 doc = "First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim transmit descriptors, and the PROM reads and writes it. Its update rule is unknown."
 
 [words.RX_DESC_CTL]

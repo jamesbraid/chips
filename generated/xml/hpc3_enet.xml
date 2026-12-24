@@ -2,7 +2,7 @@
 <!-- generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8a9c63f01d892eba78530e6885151c1d4277cae654bb7da7f7514e38cf1398bd -->
+<!-- input sha256 f0a182cc6c7f1695b4043835de63ce43424db2acc0b88aeb7a3ba1aa634eb489 -->
 <genxml unit="hpc3_enet" prefix="HPC3_ENET" title="SGI HPC3 Ethernet DMA channels (Indy)" from="HPC3 Chip Specification, revision 1.4, 22 January 1993">
   <doc>The receive and transmit DMA channels of the HPC3 peripheral controller, which move frames between main memory and the SEEQ Ethernet controller, with the layouts of the descriptor words they read and write. Offsets are from the start of the HPC3 register window; the HPC3 of the Indy sits at physical 1fb80000. Grades say how each item was derived: established means stated by the HPC3 specification (the Source column); an item whose only source is a driver or the shipped IRIX driver is established and is graded inferred; inferred means a reasoned reading, with the reasoning in devices/hpc3_enet/README.md. Registers the specification does not list are marked as such.</doc>
   <space name="hpc3" unit="byte"/>
@@ -116,10 +116,10 @@
   <struct name="RX_CUR_DESC" size="4" grade="inferred" from="IRIX 6.5 base-release Ethernet driver object (initialisation and interrupt handler). Not in the HPC3 specification." register="yes" offset="0x18000" access="rw" space="hpc3" reset="unknown">
     <doc>Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-of-chain (the PROM with the first descriptor of the ring), and reads it after the receive channel stops. How the hardware updates it is not settled; see devices/hpc3_enet/README.md.</doc>
   </struct>
-  <struct name="TX_FIRST_CUR" size="4" grade="inferred" from="IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification." register="yes" offset="0x1a000" access="rw" space="hpc3" reset="unknown">
+  <struct name="TX_FIRST_CUR" size="4" grade="inferred" from="IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev B10 writes it in its Ethernet set-up. Not in the HPC3 specification." register="yes" offset="0x1a000" access="rw" space="hpc3" reset="unknown">
     <doc>First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it and the PROM reads and writes it. Its update rule is unknown.</doc>
   </struct>
-  <struct name="TX_FIRST_PREV" size="4" grade="inferred" from="IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification." register="yes" offset="0x1a004" access="rw" space="hpc3" reset="unknown">
+  <struct name="TX_FIRST_PREV" size="4" grade="inferred" from="IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev B10 writes it in its Ethernet set-up. Not in the HPC3 specification." register="yes" offset="0x1a004" access="rw" space="hpc3" reset="unknown">
     <doc>First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim transmit descriptors, and the PROM reads and writes it. Its update rule is unknown.</doc>
   </struct>
   <struct name="RX_DESC_CTL" size="4" grade="established" from="HPC3 Chip Specification, revision 1.4, pp. 6-7 and 14">

@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8a9c63f01d892eba78530e6885151c1d4277cae654bb7da7f7514e38cf1398bd -->
+<!-- input sha256 f0a182cc6c7f1695b4043835de63ce43424db2acc0b88aeb7a3ba1aa634eb489 -->
 
 # SGI HPC3 Ethernet DMA channels (Indy)
 
@@ -38,8 +38,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `tx_gio` | 0x17008 | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 33 and 43 |
 | `tx_dev` | 0x1700c | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 33 and 43 |
 | `rx_cur_desc` | 0x18000 | rw | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (initialisation and interrupt handler). Not in the HPC3 specification. |
-| `tx_first_cur` | 0x1a000 | rw | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification. |
-| `tx_first_prev` | 0x1a004 | rw | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification. |
+| `tx_first_cur` | 0x1a000 | rw | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev B10 writes it in its Ethernet set-up. Not in the HPC3 specification. |
+| `tx_first_prev` | 0x1a004 | rw | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev B10 writes it in its Ethernet set-up. Not in the HPC3 specification. |
 
 ### Register `rx_cbp`
 

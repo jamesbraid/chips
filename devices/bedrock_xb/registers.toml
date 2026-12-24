@@ -502,4 +502,4 @@ doc = "Clears the first-error register. The header says it is cleared after the 
 
 [constants]
 XB_PARMS_RESET_DEFAULTS = { value = 0x0008000080000021, grade = "inferred", doc = "Software constant named as the reset defaults in the Linux 2.5.40 public SN1 crossbar header. It is what software writes, not a hardware reset value, and the reset value is unknown. Decodes to bypass on, age period 2, and deadlock and tail periods with only the top bit of their 20-bit fields set." }
-XB_PARMS_ACTIVE_DEFAULTS = { value = 0x00080000fffff021, grade = "inferred", doc = "Software constant named as the active defaults in the same public header. Same as the reset constant except the deadlock period has all 20 bits set. The IP35 PROM 6.210 writes it at boot (image offset 0x6873c; established)." }
+XB_PARMS_ACTIVE_DEFAULTS = { value = 0x00080000fffff021, grade = "inferred", doc = "Software constant named as the active defaults in the same public header. Same as the reset constant except the deadlock period has all 20 bits set. The Origin 3000 PROM 6.210 writes it at boot (established from the PROM image)." }

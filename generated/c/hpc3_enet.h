@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8a9c63f01d892eba78530e6885151c1d4277cae654bb7da7f7514e38cf1398bd */
+/* input sha256 f0a182cc6c7f1695b4043835de63ce43424db2acc0b88aeb7a3ba1aa634eb489 */
 /* SGI HPC3 Ethernet DMA channels (Indy) */
 #ifndef HPC3_ENET_GEN_H
 #define HPC3_ENET_GEN_H
@@ -257,8 +257,8 @@
  * rule is unknown.
  */
 /* tx_first_cur: rw32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
- * driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10
- * writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification. */
+ * driver object (transmit path and interrupt handler); the Indy PROM 5.3 Rev
+ * B10 writes it in its Ethernet set-up. Not in the HPC3 specification. */
 #define HPC3_ENET_TX_FIRST_CUR_OFFSET                0x1a000u /* inferred */
 
 /*
@@ -268,8 +268,8 @@
  * unknown.
  */
 /* tx_first_prev: rw32, space hpc3, reset unknown; IRIX 6.5 base-release
- * Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3
- * Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification.
+ * Ethernet driver object (transmit path and interrupt handler); the Indy PROM
+ * 5.3 Rev B10 writes it in its Ethernet set-up. Not in the HPC3 specification.
  */
 #define HPC3_ENET_TX_FIRST_PREV_OFFSET               0x1a004u /* inferred */
 
