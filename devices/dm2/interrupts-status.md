@@ -169,7 +169,7 @@ its name only. "Pipe 0" is the `out` pipe (interrupt gv 1), "pipe 1" the `in` pi
 | 3 | 0x8 | TRS_ERROR | pipe 1 only: logged "dma trs error"; a message "trs error detected but ignored" at debug level 1 or higher; not counted as an error | 0x3abcc-0x3ad98 |
 | 4 | 0x10 | OVERFLOW | pipe 0: a transfer error. Pipe 1: "hw seq lost", printed but no event posted (section 8) | 0x35630, 0x35880-0x35a0c, 0x3b7d8 |
 | 5 | 0x20 | IN_CHANGE | pipe 1 only: input state changed (section 8) | 0x3a6cc, 0x398cc |
-| 6 | 0x40 | FIF | with F_INTR: the device's view of the field parity, compared against the low bit of the driver's field counter | 0x3a0a8-0x3a0b4, logged at 0x38304 |
+| 6 | 0x40 | FIF | with F_INTR: the device's view of the field parity, compared against the low bit of the driver's field counter ([section 6.2.1](#621-the-field-parity-check)) | 0x3a0a8-0x3a0b4; raw value traced at 0x382c4-0x382e8 |
 | 7 | 0x80 | F_INTR | field interrupt: counters, host timestamp, watchdog re-arm, timestamp event | 0x38008, section 6.2 |
 | 8-11 | 0x100 to 0x800 | DONE_0 to DONE_3 | DMA slot completion | 0x371bc-0x371e0 |
 | 12-15 | 0x1000 to 0x8000 | ABORTED_0 to ABORTED_3 | DMA slot aborted | 0x371c8-0x371e0 |
@@ -197,8 +197,7 @@ Bits 20 to 31 have no table entry and no test (E for both).
 ### 6.2 F_INTR
 
 Order (E): host timestamp sampled into +0xac8 and the MSC extension of section 5 (0x38338-0x383b4); field counter +0xaa0 incremented, previous
-value saved at +0xac0 (0x350f0-0x35100); if the pipe's `progressive` halfword (+0xa5e, see [the pipe timing note](pipes-timing.md), section 3) is zero, the counter's low bit is compared with FIF and the counter is
-bumped once more when they differ, with the message "Resyncing device MSC" (0x3a0a4-0x3a0d4; E for the code, I for the intent); if the
+value saved at +0xac0 (0x350f0-0x35100); if the pipe's `progressive` halfword (+0xa5e, see [the pipe timing note](pipes-timing.md), section 3) is zero, the counter is checked against FIF ([section 6.2.1](#621-the-field-parity-check)); if the
 DMA control shadow (+0xa08) has bit 16 set, post event `0x100` with a 16-byte payload on the stack: the field counter, and an
 `ust_to_nano(12 * extended word 0 + board->0x30)` (0x35590-0x355fc; E for the code, [UST and MSC note](ust-msc.md) section 5; the
 payload meaning is **U**). For pipe 1 while dma_enabled, the signal-loss
@@ -208,6 +207,32 @@ Posted event codes in the routine, E from the `li a1` before each `xtdigvid_post
 512 (0x35f78). Names: the object's event-name strings sit beside the compares for 32 (TRANSFER_ERROR(BUFFERS_ABORTED)),
 512 (CLINK_DATA_RCVD) and 128 (SYNC_GAINED), so those are E; 64 is SYNC_LOST by position among the strings (I); the
 name of 256 is **U** (the string list holds `TRANSFER_COMPLETE(ust/msc)` which suits its payload, I at best).
+
+#### 6.2.1 The field-parity check
+
+All K30. E unless graded.
+
+- **Counter.** The 64-bit field counter at pipe + 0xaa0 is seeded from the start ioctl's `initial_device_msc` on every call of the
+  DMA routine (0x15de4-0x15e2c), before the same call writes the pipe reset word (0x16be8-0x16c1c). The library passes 100 for
+  field-1-first and progressive paths, 101 for field-2-first ([pipes and timing](pipes-timing.md) section 2). Its only other
+  writers are the per-interrupt increment (0x350f0-0x35100) and the resync (0x3a0c0). The DMA routine does not write the value to the board.
+- **Compare.** On each F_INTR, after the increment: if FIF differs from the counter's low bit the driver adds one to the counter and stores the
+  pre-correction value as the previous counter (0x3a0a4-0x3a0d4). Both pipes; skipped only when `progressive` is set (0x35570-0x35574).
+  So the first interrupt of a stream expects FIF = 1 after a seed of 100 and FIF = 0 after 101.
+- **Effect.** The counter is the MSC, so a correction is one extra MSC count. Nothing is dropped, aborted or rewritten on the board,
+  and no event is posted for it (0x3a0a4-0x3a2a0). A correction after buffers have completed would widen one buffer's MSC step
+  from 2 to 3, which the library reports as sequence lost (**I**, from [pipes and timing](pipes-timing.md) section 2).
+- **Triggers.** The board's FIF has the other phase from the seed, or the driver handled fewer field entries than the board
+  saw fields, by an odd number (entries lost or merged). An even number lost goes unnoticed (**I**, from the one-bit compare).
+- **The message is a trace record, not a console message.** "in:" or "out: Resyncing device MSC" goes into a driver-private
+  history buffer (0x3a0d8-0x3a238, 0x3bb64 on), never to `cmn_err` or `printf`. A record is written only if the word at
+  `.data` + 0x14 (initially 1) is nonzero, the pipe's bit of the halfword at `.data` + 0x18 (initially 3) is set and the word at
+  `.data` + 0x160 (initially 0) is nonzero. That last word is set when the buffers are allocated by a kernel-debugger command
+  (0x3f394, registered at 0x3f0b0) or by its restart command (0x3f7c8). So a clean SYSLOG or console says nothing about parity.
+- **Real hardware: U.** The board is not given the counter, so FIF must come from the board's own notion of the field. **I**
+  (weak): it follows the video field, with 1 at the interrupt that ends field 1. A field-1-first stream that starts on field 1
+  and a field-2-first stream that starts on field 2 would then both match their seed, which would explain the 101. Settled by
+  a ring capture across a field-1-first and a field-2-first start against a known video source, or the GIF configuration.
 
 ### 6.3 Head and tail
 
@@ -301,7 +326,7 @@ and K30, a difference the page does not explain.
 | Content of entry bytes 0x08 to 0x7f; whether bits 31:24 of word 0 are zero | capture of the ring memory, or the GIF configuration; no shipped reader exists, so "no software dependency" is a valid end state |
 | Board write index behaviour: wrap, overrun, whether the ring pointer register does anything but reset the write index | the GIF configuration, or a capture while overrunning |
 | That the ring DMA addresses `0x8000000`, `0x9000000` are built into the board | same |
-| Meaning of F (bit 1) and FIF (bit 6) | the GIF configuration; the driver's use is the only evidence |
+| Meaning of F (bit 1) and FIF (bit 6); FIF's phase at the first interrupt of each start order | the GIF configuration, or a ring capture against a known video source; the driver's use is the only evidence |
 | Meaning and trigger of CURRENT_VALID_0 and _1 | the GIF configuration; the dump names them and nothing tests them |
 | Whether the interrupt packet needs any register acknowledge | a transaction capture; the driver writes none |
 | ~~XG control bit 17 re-enable site~~ | settled in section 2: `xtdigvid_init_xg` only |
