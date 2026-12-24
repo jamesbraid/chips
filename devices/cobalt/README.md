@@ -38,8 +38,8 @@ business and nothing below describes them beyond the interrupt lines they use.
 | Local APIC of each processor | `0xfee00000` (the Intel default) | `APIC_DEFAULT_PHYS_BASE`, used as is |
 
 The kernel maps each block with one fixed page, so the extents are unknown. The interrupt controller's identification
-register is at offset `0xffc` of its block, so that block is at least 4 KiB. Registers are accessed as 32-bit words
-only; nothing in the code uses a narrower access.
+register is at offset `0xffc` of its block, so that block is at least 4 KiB. Most accesses are 32-bit words; the narrower
+ones the code makes are listed under Widths below.
 
 ## CPU block: revision and system timer (established)
 
@@ -263,8 +263,11 @@ with each register before and after it first writes it.
   without testing: `1.1005@0x1103de2`, `1.0006@0xf04072` and the self-test (`test+0x13fd`), the same early code in all five held
   releases. A model that resets the field to 0 satisfies all of them; the real reset value is unknown, and so is what the field
   means. The main module ends by masking all entries and clearing bit 8 (`0x11092e0` to `0x1109339`).
-- **CPU `+0x18`.** The self-test sets bit 0 only on a cold boot (neither CMOS marker byte `0x2e`, `0x2f` is `0xa5`; it then writes
-  `0xa5` to both and every boot zeroes both afterwards, `test+0x156`), writes 3 after storing a BIST marker in extended CMOS byte
+- **CPU `+0x18`.** The self-test sets bit 0 when neither CMOS marker byte `0x2e` nor `0x2f` is `0xa5`, then writes `0xa5` to both
+  (`test+0x156`). Both paths of that test then zero the two bytes (`test+0x161`; the
+  [boot path](../../software/firmware/visws/boot-path.md) page writes it as `test+0x4161`, counting from `0xffff0000`), so unless later
+  code stores `0xa5` in one of them the test holds on a warm boot too. Whether bit 0 is then written on a warm boot, and whether
+  that resets an early board, is not settled here. It also writes 3 after storing a BIST marker in extended CMOS byte
   `0x8c`, and writes 1 on a path whose caller was not traced. The main module's reboot routine (`1.1005@0x1102870`) sets bit 0
   unless a board-class test (`0x1102840`) picks a write of 6 to port `0xcf9`, as the HAL does.
 - **Memory block delay counters.** The self-test reads `+0x08` and polls `+0x10` (signed compares) between probe writes
@@ -292,3 +295,25 @@ The chip also holds the 3D rendering engine and the video-out DMA; those are des
 | board wiring | [Line assignments](#line-assignments-established-from-the-header) and [Where it lives](#where-it-lives-established) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 9 hardware-only, 17 model approximations listed below. Partial: whether bit 0 of CPU `+0x18` is written on a warm boot and whether that resets an early board (the self-test's marker test against its zeroing, `test+0x156` and `test+0x161`); `registers.toml`, and so the generated `registers.md`, still call it a cold-boot case.
+
+- Reset values: processor-block registers 0, interrupt entries masked with vector 0, identification 0 (page: none known).
+- Timer runs at exactly 100 MHz of guest time, so a reload R gives R ticks (page: real rate and count behaviour unknown).
+- The pending bit stays set until a 0 is written; delivering the vector only drops the line. Under KVM that write is queued (page: self-clear and apply timing unknown).
+- Missed timer periods are owed up to 10000 and replayed one per acknowledgement (page: unknown whether the chip queues or folds them).
+- A reload write while running restarts the count at once (page: inferred). Partial: whether the chip applies a reload write at once or at the next expiry.
+- Cache-operation registers store values and do nothing; busy reads clear (page: effect unknown).
+- Revision reads `0xa4`, no reduced revision, timer on line 28 on every revision (page: reduced revisions move it to 27; which products unknown).
+- Entry bits 14 and 17 read 0; bit 15 ignored, every line level-triggered (page: bit 15 is the level flag, inferred from software).
+- No in-service state per line; a line's message waits 50 microseconds after its previous one, except the timer's (page: real behaviour unknown).
+- Line 28 ORs the timer with an undriven input (page: second source unknown).
+- Blocks decode as 4 KiB; 32-bit accesses are answered, as are narrower reads of the revision and byte reads of an entry's high word; other sizes are logged and read 0 (page: extents and widths unknown).
+- Lines have no polarity (page: not stated).
+- Logical destinations match processors by logical id; destination 0 means id 0 even with bit 11 set (page: non-zero destinations unknown).
+- Identification field is kept as written and other bits read 0; entries deliver only while bit 8 is set (page: field meaning and enable state unknown).
+- CPU `+0x18` stores what is written and never resets the machine (page: bit 0 resets early boards).
+- An NMI-mode entry is delivered as a fixed interrupt with its vector (page: the HAL programs entry 29 for NMI).
+- Only the newest board generation's lines are wired, with bridge B's shared lines on 13 to 15 as the HAL has them, not Linux 2.6's 4 to 9 (page: defers to the interrupt page).
