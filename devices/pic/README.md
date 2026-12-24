@@ -362,7 +362,8 @@ relocations; `pcibr_force_interrupt` and `pcibr_intr_func` read in full).
   Nothing in `pcibr_error_intr_handler` or `pcibr_error_dump` handles an interrupt-write failure. The consumers' recovery assumes a
   lost packet leaves the status bit set and stays lost until software forces another. Whether the Bedrock can refuse
   an inbound write to its pending-modify address, and what the PIC then logs, is open. Settles it: the PIC specification or the bus capture named in the enable-bit bullet below (a refused interrupt write, then the PIC's interrupt status and error registers read).
-- **Does the enable bit gate a forced packet?** **Unknown.** What bears on it: the public header says force-with-pin
+- **Does the enable bit gate a forced packet?** **Inferred: force-always sends for a disabled input** ([the SN2 flush
+  records](#the-sn2-flush-records-force-an-input-nothing-enables)). Also bearing on it: the public header says force-with-pin
   needs the pin active and is otherwise ignored, and says nothing about the enable register
   (`pic.h` lines 1603 to 1622). Every force in the shipped IP35 objects read happens with the pin's enable set:
   `pcibr_intr_func` forces at 0x887c while the pin is connected (enable set by `pcibr_intr_connect` at 0x829c; the other
@@ -376,6 +377,30 @@ relocations; `pcibr_force_interrupt` and `pcibr_intr_func` read in full).
   specification, or a bus capture on a PIC-based board (an Origin 350 base I/O board) of one forced packet taken with the pin's enable
   clear and of one interrupt write the Bedrock refuses, with the PIC's interrupt status and error registers read afterwards. Both are
   listed in [questions/README.md](../../questions/README.md) (PIC interrupt loss and DMA write granularity).
+
+### The SN2 flush records force an input nothing enables
+
+Two pieces of SN2 software build the record behind `sn_dma_flush`, and neither sets the enable bit of the input it forces.
+
+- **PROM (established, SAL 5.04 `shub1snprom.bin`, SHA-256 `51ccf9ad`, `0xffb6f4a0`, slot `+0xb8` of the PIC method table at
+  `0xffc2b818`).** For a card on interrupt line `n` it takes input `n + 2`; in the IO9 case (widget `0xc`, or `0xf` on brick
+  letter `o`, bus 0) it takes input 6, 4 or 7 for line argument 1, 2 or any other (also conditional on byte `+0xe9` of the bus record being 3). It keeps that input's force-always address
+  (`pcireg_force_always_addr_get` `0xffabc2f0`, `+0x180 + 8m`), ORs a field into `int_device` (`0xffabac70`), and writes the
+  input's address register (`0xffabb750`, `+0x130 + 8m`) with the flush word's address, NASID at bit 36 and vector `0x0f`.
+  It makes no enable write. The only direct calls to the enable-set accessor `0xffaba1a0` in the image are the probe's restore
+  (`0xffb34810`) and the connect of a device's own interrupt (`0xffb6cbc0`).
+- **2.4 kernel (established, `sn_dma_flush_init` in `arch/ia64/sn/io/machvec/pci_bus_cvlink.c` and `sn_dma_flush` in
+  `arch/ia64/sn/io/sn2/pcibr/pcibr_intr.c`, Linux/MIPS `linux-2.4` at `8ef7d46c94d5`).** The same input choice (`pin + 2`,
+  and 6, 4, 7 on the IO9) and the same address-register value; it stores 1 to force-always and spins until the word reads
+  `0x10f`. No enable write. Its bridge set-up enables only error bits and connected inputs.
+
+So the flush input is disabled unless a device happens to be connected to it, and each programmed-I/O read waits for the
+forced packet. **Inferred:** force-always sends whether or not the input is enabled (the header's enable reset is zero, and a
+chip that gated the force would hang these kernels). Force-with-pin on a disabled input has no such user and stays unknown.
+**The data word in memory:** both kernels read a 64-bit word and compare it with `0x10f`, so as the Itanium reads it the low
+byte is `0x0f` at the lowest address. That both kernels expect this is established; that the chip writes it so is inferred.
+Test against a model that gates on enable: with `p_int_enable` bit `m` clear, write 1 to force-always `m` and read the flush
+word; a gating model leaves it 0.
 
 - **A pending bit cleared at the Bedrock while the pin is still active**: no source read describes a Bedrock
   timer that sets it again. **Unknown**; the Bedrock page owns the processor-interface side.
@@ -896,7 +921,8 @@ value: bit `rrb` of 15:0 (the "in use" half of `RESP_STATUS_REG`) and bit `16 + 
 `+0x298` (`pcireg_rrb_clear_set` `0xffabd790`, store at `0xffabd9c0`) and re-reads until the valid bit clears. Neither loop has a timeout. A status of 0 ends the call with that single read and no write, so a model needs
 `+0x290` to read 0 when no read is outstanding; any in-use bit that never clears hangs the PROM. The count per head (10 and 16) was not derived.
 
-**The DMA-flush set-up (`0xffb6f4a0`, string "tio_dma_flush_init", entry 0xffc4adc0 of a bus-provider method table; the caller was not traced).** It checks the L1 brick-type letter (`m` or `o`),
+**The DMA-flush set-up (`0xffb6f4a0`, string "tio_dma_flush_init", entry 0xffc4adc0 of a bus-provider method table; the caller was not traced).** It is slot `+0xb8` of the PIC method table, returns early for bus 1 of brick letter `m`,
+and uses letter `o` to pick the IO9's widget ([the SN2 flush records](#the-sn2-flush-records-force-an-input-nothing-enables)). It
 allocates a flush buffer and, per slot, sets that slot's own field of `+0x120` (`slot << 3 * slot`) before programming an interrupt address. That is the reading for the extra head 0 writes (inferred). Whether the
 EFI shell's IOC4 and Qlogic drivers add accesses of their own was not read.
 

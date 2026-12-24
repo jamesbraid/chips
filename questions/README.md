@@ -143,7 +143,7 @@ Problems in the list, not fixed here.
   Settled-unknown: needs a document or source we do not hold. What would settle it: the manual, specification or listing for the part, which the entry's text names or implies.
 - **PIC interrupt loss and DMA write granularity.** *[settled-unknown; route: missing source; hardware residue]* Unknown in every citable source:
   what a PIC does when its interrupt write is refused, whether re-enabling a still-active pin sends a packet, whether the
-  pin's enable bit gates a forced packet, what a Bedrock does when a pending bit is cleared while the pin stays active, how
+  pin's enable bit gates a force-with-pin packet (force-always is inferred not to be gated: the SN2 flush records), what a Bedrock does when a pending bit is cleared while the pin stays active, how
   a PCI-X burst is cut into crosstalk packets, how partial doublewords are written, and what swap does inside a 64-bit
   data phase (devices/pic/README.md, "Interrupt packets" and "DMA address attributes"). Known: the pin-level status, the force
   registers, the per-dispatch force by both consumers. Tried: the SN2 public tree, the MIPS port, the IRIX 6.5.30 IP35
