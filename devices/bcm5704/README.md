@@ -1,9 +1,9 @@
 # Broadcom BCM5704 dual-MAC gigabit Ethernet controller (candidate for the Altix 330's "Broadcom Dual GigE"), under tg3
 
-The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part whose number no source read prints; the BCM5704 is the leading candidate. The BCM5704 (copper, `14e4:1648`) and BCM5704S (SerDes, `14e4:16a8`) belong to Broadcom's Tigon3 family (BCM570x, with the BCM5700, BCM5701 and BCM5703), which Linux drives with `tg3`, OpenBSD with `bge` and IRIX with `tg`; the family's first member on SGI hardware is on [the BCM5701 page](../bcm5701/README.md). Mode: **no-spec for the 330**; the part itself is **inferred**, not identified. The Altix 330 guide labels one base I/O
+The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part. SGI's board guide prints no number; a SUSE certification listing for an Altix 330 names the BCM5704. The BCM5704 (copper, `14e4:1648`) and BCM5704S (SerDes, `14e4:16a8`) belong to Broadcom's Tigon3 family (BCM570x, with the BCM5700, BCM5701 and BCM5703), which Linux drives with `tg3`, OpenBSD with `bge` and IRIX with `tg`; the family's first member on SGI hardware is on [the BCM5701 page](../bcm5701/README.md). Mode: **no-spec for the 330**; that the onboard part is a BCM5704 is **inferred**, and its C or S variant, ids and stepping are **unknown**. The Altix 330 guide labels one base I/O
 part "Broadcom Dual GigE" and prints no part number (`p.76@007-4790-001`). A boot console of a real 330 shows a
 two-function device at that position and nothing about the chip. This page records what that evidence allows, why the
-BCM5704 is the leading candidate, what the `tg3` driver needs from a BCM5704, and what separates it from the BCM5701
+BCM5704 is the best-supported part, what the `tg3` driver needs from a BCM5704, and what separates it from the BCM5701
 the Altix 350 side carries. Where the 330's part is not a BCM5704 the answer changes in the ways the candidate list
 below says.
 
@@ -20,6 +20,7 @@ Sources, each cited where used:
 - The debian-ia64 list post "Has anyone ever got Debian to install on an SGI Altix?", message-id
   `64028F45-B91F-4490-A8F2-DB35EC4BF796@chiark.greenend.org.uk` (2005-08-26): the kernel log of an Altix 330 running
   SUSE's 2.6.8 kernel. Cited as "the 330 console".
+- SUSE YES Certified bulletin 100633, "SGI Altix 330", 2008-03-05 (`suse.com/nbswebapp/yesbulletin/100633.htm`).
 - `pci.ids` version 2026.09.23. The three labels and the 330's other parts are on
   [the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md): **established**, **inferred**, **unknown**.
 
@@ -29,7 +30,7 @@ Sources, each cited where used:
 |---|---|---|
 | What the 330 console shows | one PCI device, bus `0000:02`, device 1, two functions (`02:01.0` INTA and `02:01.1` INTB); no driver line | established |
 | Vendor | `14e4` (Broadcom) | inferred from the figure's label "Broadcom"; no id was printed |
-| Part | BCM5704C (copper) is the best fit; BCM5704S, BCM5714 and BCM5715 also present two functions | inferred; **unknown** which |
+| Part | BCM5704: SUSE's Altix 330 certification names it; copper BCM5704C is the best fit | inferred; C or S **unknown** |
 | BCM5704C ids | `14e4:1648`; PCI revisions `0x00` to `0x03` (A0 to A3) and `0x10` (B0); chip ids `0x2000` to `0x2003`, `0x2100` | established for the chip (`p.6@PG105`, Table 2); that the 330 carries it is inferred |
 | BCM5704S ids | `14e4:16a8` (boot code 3.04 and later; earlier boot code reports `1648`); `pci.ids` also lists `1649` as "BCM5704S_2" and `tg3` matches it | established for `16a8` and the boot-code rule (`p.7@PG105`, note e) and for `1649` as the post-reset default (`p.301@PG105`, Table 136); established for the driver's match |
 | Driver | `tg3`, one instance per function | established |
@@ -55,6 +56,10 @@ ACPI: PCI interrupt 0000:02:01.1[B]: no GSI
 
 ## Why the BCM5704 is the leading candidate
 
+SUSE YES Certified bulletin 100633 (SGI Altix 330, 2008-03-05, SLES 9 SP4) lists "20 Broadcom NetXtreme BCM5704 Gigabit" with
+driver `tg3.ko` in its 16-CPU tested configuration. It does not say whether those are onboard ports or cards, copper or
+SerDes, or which PCI ids, so the onboard part stays **inferred**. The other evidence agrees.
+
 The family table lists exactly three dual-MAC lines: BCM5704C and BCM5704S, BCM5714C and BCM5714S, BCM5715C and
 BCM5715S (`p.4@PG105`, Table 1 continued, "Dual MAC Transceivers"). All present two PCI functions. Evidence for choosing
 among them:
@@ -78,7 +83,7 @@ among them:
   5704 (the same image serves other machines and a 330 need not boot from the network): **inferred**. Table read as bytes
   at offset `0x251f0` of the member file; the driver was not disassembled.
 
-Conclusion: **inferred, weak**, BCM5704C. The part number is **unknown**. What settles it is any of: an `lspci -nn`
+Conclusion: **inferred**, BCM5704, most likely the copper C. The exact ordering number is **unknown**. What settles it is any of: an `lspci -nn`
 line from a 330; the `tg3` probe line (`Tigon3 [partno(...) rev 2000 PHY(...)]`); a board manual or bill of materials.
 
 ## Candidate ids if the 330's part is not a BCM5704C
@@ -106,7 +111,7 @@ what differs or must be present for the 5704 is listed here.
   reads the chip revision from PCI config `0x68` (`MISC_HOST_CTRL`) bits 31:16 and decodes the ASIC family from
   it. For the 5704 the family code is `0x02` and the full ids are `0x2000` (A0), `0x2001`, `0x2002`, `0x2003`, `0x2100` (B0)
   (`tg3.h`, lines 147 to 150 and 201 to 202). The 5701 family code is `0x00` (A0 `0x0000`, B0 `0x0100`, B2 `0x0102`, B5 `0x0105`).
-- Memory BAR 0 holds the register file; the driver maps whatever the BAR holds and does not read its size. PG105 (printed p. 203, Figures 77 and 78) gives a 64 KB block in standard mode, so the BAR's first programmable bit is bit 16 (probe mask `0xffff0000`), type 64-bit memory (type bits `10`), non-prefetchable; flat mode asks for 32 MB (the guide's figure label says 2M for `0x02000000`, which is 32 MB). IRIX assumes the standard mode (it maps the 64 KB window, PCI state bit 8 clear). Established for the chip family; the guide does not give a separate 5704 figure. It also needs bus-master enable and memory enable in the command register. Other BARs are unused.
+- Memory BAR 0 holds the register file; the driver maps whatever the BAR holds and does not read its size. PG105 (printed p. 203, Figures 77 and 78) gives a 64 KB block in standard mode, so the BAR's first programmable bit is bit 16 (probe mask `0xffff0000`), type 64-bit memory (type bits `10`), non-prefetchable; flat mode asks for 32 MB (p.202; the label on Figure 79, p.204, says 2M for `0x02000000`, which is 32 MB). IRIX assumes the standard mode (it maps the 64 KB window, PCI state bit 8 clear). Established for the chip family; the guide does not give a separate 5704 figure. It also needs bus-master enable and memory enable in the command register. Other BARs are unused.
 - PCI-X capability: for the 5700 to 5704 and the 5780 class the driver fails the probe with `Cannot find PCI-X capability,
   aborting` if the capability is missing, even on a conventional PCI bus (`tg3_get_invariants`, line 16606). The
   PCI-X mode flag is set when `TG3PCI_PCISTATE` (config `0x70`) bit 2 (conventional PCI mode) is **clear**. On a 66 MHz
@@ -149,7 +154,7 @@ signature word at `0x0b54` is `0x4b657654` ("KevT"); when present the driver rea
 | Firmware | `tigon/tg3.bin` mandatory for the A0 stepping only (`tg3_open` fails without it) | `tigon/tg3_tso.bin` for TSO only; when missing the driver disables TSO and continues | established (`tg3_open`, line 11803) |
 | Mbuf pool size | 96 KB pool | 64 KB pool (`BUFMGR_MB_POOL_SIZE`) | established (line 10182) |
 | PCI-X read request size | not touched | the driver sets maximum read to 2 KB and clears the split count in the PCI-X command word | established (line 10598) |
-| DMA control register | PCI-X workaround bit `1<<23` not set | set in PCI-X mode, with a read watermark of 7; `TG3PCI_CLOCK_CTRL & 0x1f` of 6 or 7 selects the one-DMA-at-once workaround | established (`tg3_test_dma`, line 17419) |
+| DMA control register | bit `1<<23` set too, where it means assert-all-byte-enables (`tg3.c` line 17504) | bit `1<<23`, here a PCI-X workaround, set in PCI-X mode, with a read watermark of 7; `TG3PCI_CLOCK_CTRL & 0x1f` of 6 or 7 selects the one-DMA-at-once workaround | established (`tg3_test_dma`, line 17419) |
 | SerDes parts | n/a | the S part adds hardware auto-negotiation (`MAC_SERDES_CFG`, SG_DIG registers) | established |
 
 The Altix 350 side has only a BCM5701 (and that is itself inferred: the IO9 and IO10 Ethernet parts are unknown, the
@@ -245,7 +250,7 @@ Checklist: complete
 
 | What | What would settle it |
 |---|---|
-| Exact part (5704C, 5704S, 5714, 5715 or other), PCI revision, subsystem ids | `lspci -nnvv` of a 330; the `tg3` probe banner; a board manual |
+| Exact part (5704C or 5704S; 5714 and 5715 are not excluded), PCI revision, subsystem ids | `lspci -nnvv` of a 330; the `tg3` probe banner; a board manual |
 | Whether the bus runs conventional PCI or PCI-X at that slot, and the width | the same `lspci -vv` (PCI-X status) and `PCISTATE` |
 | Where the station address lives (SRAM mailbox or NVRAM) and the NVRAM type | a `tg3` register dump of a 330, or ethtool `-e` |
 | Whether the two MACs are in the "both functions" mode on every 330 | the same `lspci` on several units (the console shows one unit, and shows two functions of an unidentified part) |
@@ -256,10 +261,11 @@ Not yet independently reviewed.
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 6 hardware-only, 5 model approximations listed below. Partial: the `tg3.c` line numbers, the 2005 mailing-list message, the SUSE bulletin and the PG105 "2M" figure label were not checked (no local copy of `tg3.c` or the list archive was read, and the held guide was not reopened).
+Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 6 hardware-only, 6 model approximations listed below.
 
 - Chip stepping: the QEMU model fixes chip id `0x2003` (A3); the page says the 330's stepping is unknown.
 - Subsystem id: `model=bcm5704` defaults to `10a9:8013` (copper); the page says no 330 or Origin subsystem id was read.
 - Function 1 interrupt pin: the model writes INTA (`0x01`) in config space for both functions; the page gives INTB for function 1 from PG105.
-- Dual-MAC control at `0xb8`: the model has no such register. A 32-bit read at that config or BAR offset returns generic writable config storage, zero at reset on both functions, so function 1 reads `0x0` rather than `0x4` and the read-only bits can be written.
-- PCI-X function number: the model presents conventional mode unless the `pci-x` property is set; with it set, the PCI-X status word carries no function number on either function, and `tg3` takes a 5704's function number from those bits in PCI-X mode.
+- Dual-MAC control at `0xb8`: the model has no such register; the offset is generic storage, so function 1 reads `0x0`, not `0x4`, and the read-only bits can be written.
+- PCI-X function number: with the `pci-x` property set, the PCI-X status word carries no function number, which `tg3` reads for a 5704.
+- NVRAM: the model has no NVRAM interface or arbiter (`0x7000` to `0x7024`), only the BCM5701 serial EEPROM, so `tg3` is never granted the NVRAM lock.
