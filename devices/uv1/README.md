@@ -20,12 +20,16 @@ Reference: [registers.toml](registers.toml), [registers.md](registers.md).
 
 Linux runs the hub's x86-64 processors little-endian. The kernel reads and writes hub registers as 64-bit loads and stores (`readq` and `writeq` in its local, global 64-bit and global 32-bit window helpers) and uses one-byte stores only for the 64 system-controller interface slots (linux-5.3 `uv_hub.h`; established). The helpers add no read-back or barrier. Whether register stores are posted, and in what order they reach the hub, is **unknown**: no held source says. Routes: a UV hub reference, or a trace of a UV system. The UV administration guides 007-5629-005 and 007-5636-006 were searched on 2026-12-13 and hold no register facts.
 
+For some registers the header also gives a second, `_32`-suffixed offset in the low-memory MMR32 space (`uv_hub.h`); no kernel file read for this page uses them. Examples: `UV1H_BAU_DATA_CONFIG_32` is 0x438, `UV1H_BAU_DATA_BROADCAST_32` 0x440 and `UV1H_LB_BAU_SB_ACTIVATION_CONTROL_32` 0x9a8 (`uv_mmrs.h` at the pin). [registers.toml](registers.toml) lists none of them; the rest are in the header's `_32` macros.
+
+The header marks some fields `WP` without expanding the letter. In the paths the kernel uses it only writes them: the IPI send bit in `ipi_int` (`uv_hub_send_ipi` in `uv_hub.h`) and the activation control register (`uv_bau.h`). Treating them as one-shot triggers is **inferred** from those writes. No kernel file read for this page uses the `mmr_read` and `mmr_write` bits of the TLB control registers, also marked `WP`. What a read of any `WP` field returns is **unknown**.
+
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers) and [MMR address map by generation](../../platforms/uv/mmr-address-map.md#uv-hub-mmr-address-map) |
-| reset values | Unknown: the kernel header states no reset value; would be settled by a UV BIOS image or hub reference (none held; the UV guides 007-5629-005 and 007-5636-006 contain no register facts, searched 2026-12-13) or a read of an unwritten register on a UV system (needs the owner's approval) |
+| reset values | Unknown: the kernel header states no reset value; would be settled by a UV BIOS image or a hub reference (none held; the UV guides 007-5629-005 and 007-5636-006 contain no register facts, searched 2026-12-13) |
 | bring-up sequence | [Identifying the generation from the node id register](../../platforms/uv/README.md#hub-generations) and [UV BIOS interface](../../platforms/uv/README.md#firmware-interface-uv-bios) |
 | interrupts | [Interrupts, IPIs, NMI and the timer](../../platforms/uv/README.md#interrupts-ipis-nmi-and-the-timer) |
 | DMA and descriptor formats | [BAU descriptors and queue](../uv_bau/README.md#message-formats) and [GRU control blocks](../uv_gru/README.md#layout-of-one-chiplet-128-mib) |
@@ -40,3 +44,7 @@ Linux runs the hub's x86-64 processors little-endian. The kernel reads and write
 | board wiring | Unknown: blade-level wiring (hub to sockets, NUMAlink ports, base I/O) is not in any held source beyond blade names (007-5629-005 p. 8); would be settled by a UV blade schematic or hardware guide. NMI and system-controller signals reach the hub as event bits, see [the interrupt table](../../platforms/uv/README.md#interrupts-ipis-nmi-and-the-timer) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 1 hardware-only, 0 model approximations listed below. Partial: reset values (no UV BIOS image or hub reference is held to check against); error behaviour on a bad MMR access, a NUMAlink error or a nonexistent node; whether stores are posted and in what order they reach the hub; the meaning of the dual_hub bit (bit 46 of the MMR overlay register); whether the apic id mask register at 0x320130 is shared with later generations; blade wiring (no blade schematic is held, so it is the hardware-only item).
