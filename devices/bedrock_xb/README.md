@@ -4,7 +4,7 @@ The crossbar is the switch inside the Bedrock node controller that connects its 
 an 8-input, 6-output switch. The crossbar at crosstalk widget 0 is the XBridge's, not this one (see
 [bridge-family.md](../bridge/family.md)).
 
-**Mode: no-spec.** No specification is held here. The only shipped accesses found are error-save reads of the first-error and queue error records (see Software expectations and workarounds). Register names, offsets and field layouts come from the public Linux 2.5.40 SN1 crossbar header (`include/asm-ia64/sn/sn1/hubxb.h` and `hubxb_next.h`, read directly). The header gives no hardware reset and an access direction for few registers, and its layouts and comments are software definitions, so they are **inferred**. Three other sources are rated established as firmware or kernel tables, not as hardware reads: the field lists of seven queue records and the reset values, from the IP35 PROM 6.210 register table (see the reset grades note under Header field masks and registers with no structure); and the first-error type decode and source names, from the IP35 kernel's error-printer tables (see First error). The register list, fields and grades are generated from
+**Mode: no-spec.** No specification is held here. The shipped IP35 PROM writes the parameters register, the PROM and the kernel write the clear registers, and both read error records (see [Software expectations and workarounds](#software-expectations-and-workarounds)). Register names, offsets and field layouts come from the public Linux 2.5.40 SN1 crossbar header (`include/asm-ia64/sn/sn1/hubxb.h` and `hubxb_next.h`, read directly). The header gives no hardware reset and an access direction for few registers, and its layouts and comments are software definitions, so they are **inferred**. Three other sources are rated established as firmware or kernel tables, not as hardware reads: the field lists of seven queue records and the reset values, from the IP35 PROM 6.210 register table (see the reset grades note under Header field masks and registers with no structure); and the first-error type decode and source names, from the IP35 kernel's error-printer tables (see First error). The register list, fields and grades are generated from
 `devices/bedrock_xb/registers.toml` into [devices/bedrock_xb/registers.md](registers.md).
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
@@ -93,20 +93,36 @@ Unknown: what a premature first-error clear does, which queue's error latches af
 
 Each error-clear register "clears" its base record, and the first-error clear clears the first-error register. The
 header gives no write rule. It does not say whether any write clears the record, or whether only set bits do
-(write-one-to-clear). **Unknown.**
+(write-one-to-clear). Shipped and public software writes zero, so a zero write is expected to clear (inferred). Unknown:
+whether a write of ones clears only the set bits; a published crossbar specification would settle it.
 
 The clear registers take the same field layout as the records they clear.
 
-The public Linux SN1 tree's node error-clear routine (`hub_error_clear`, in its `huberror.c`; present in the v2.5.0 history snapshot and the Library's separate SN1 tree, not checked in the exact 2.5.40 tree) writes zero to every clear register in address order, from the PI0 output clear to the first-error clear, with the comment "Clear XB error regs, in order". It runs at node error initialisation. Every other clear in that routine writes all ones, so the author expected a zero write to clear these. That is inferred from software, not a hardware read: the routine expects a zero write to clear the record. It says nothing about whether a write of ones clears only the set bits.
+Three consumers write zero to all 15 clear registers, `0x700120` to `0x700190`, in ascending order, so the first-error
+clear comes last:
 
-To settle it: a published crossbar specification. No held source is one.
+- The IP35 kernel's `hub_error_clear` (`kernel.o` `0x177ac`, stores at `0x17928` and `0x17944`; 6.5.30), called from
+  `hub_error_init` in per-node set-up. It reaches the block through the node-named register window
+  (`0x9200000001f00000` plus the node offset, which is window offset `0x700000`). Established (the binary).
+- The IP35 PROM 6.210 node bring-up (routine at image offset `0x68868`, loop ending `0x689ac`), through the same
+  window. Established (the image).
+- The public Linux SN1 `hub_error_clear` (`huberror.c`; v2.5.0 history snapshot and the Library's SN1 tree, not checked
+  in the 2.5.40 tree).
+
+In the Linux routine every other clear writes all ones, so zero was chosen on purpose for these registers. This is
+established (inferred), not a hardware read.
 
 ## Reset values
 
 The header defines two constants for the parameters register, named as the reset defaults and the active defaults.
 The reset default decodes to bypass on, age period 2, and deadlock and tail periods with only the top bit of their
-20-bit fields set. The active default sets all 20 bits of the deadlock period. Whether firmware writes the active value
-is **unknown**.
+20-bit fields set. The active default (`0x0008_0000_ffff_f021`) sets all 20 bits of the deadlock period. The IP35 PROM
+6.210 writes the active value to the parameters register at boot (image offset `0x6873c`, in the register set-up routine
+at `0x686c8`, called from the main boot path at `0x6ae78`). Established (the image). The call is made only when a
+per-processor test at `0x69f64` passes, which picks one processor on each node (inferred). A second routine, at
+`0x58864` (called from `0x58ab4`), writes the same value to the parameters register of the node given as its argument,
+through the node-named window (store `0x58890`; value and address come from the PROM's global pointer table).
+Established (the image). Which nodes that path covers was not traced.
 
 The IP35 PROM 6.210 register table states a reset for each register that has flagged fields (see the reset grades note under Header field masks and registers with no structure).
 Established, not a hardware read: parameters `0x0008_0000_8000_0021`, the same word as the header's reset
@@ -124,18 +140,21 @@ specification, which no held source is. Register tests on the model cannot settl
 
 ## Software expectations and workarounds
 
+- Boot writes: the PROM writes the active parameters value ([Reset values](#reset-values)); the PROM and the kernel each
+  write zero to the 15 clear registers ([Clearing](#clearing)). A model has to accept both.
 - Error save: the IP35 kernel's `save_hub_xb_error` (`kernel.o` `0x13ab0`) and the same code in the IP35 PROM (image offset `0x641a4`)
   read the first-error register (`0x700090`) and, if it is valid, the queue record its source names (`0x700020` to `0x700088`). Established
-  (those binaries). These are the only shipped accesses found, and no write was found.
-- The Bedrock access census ([census](../bedrock/census/census.md)) covers the IP35 kernel and its boot objects, the L1 objects and the IP35
-  PROM image, and lists no access in the crossbar block: it misses the two reads above, so its silence is not evidence of no access. It leaves
-  75 distinct calls that pass a window pointer to an unseeded callee unresolved and many basic blocks unreached (665 in the IP35 kernel,
-  832 in the PROM). Unknown: whether shipped code writes a crossbar register; extending the census seeds would settle it.
-- The public Linux SN1 node error-clear routine writes zero to each error-clear register in order (see [Clearing](#clearing)). That is
-  the one public consumer of these registers. Rating: established. It implies the author expected a zero write to clear a
-  record, which a write-one-to-clear register would not do.
-- Twenty-one of the 36 registers are never touched by any public consumer, so their masks and side effects rest on the
-  header alone (inferred).
+  (those binaries).
+- Crash dump: the kernel's `dump_hub_registers` reads `0x700000` to `0x7000a0` with plain 64-bit loads
+  ([register walk](../bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel)), so all 21 must
+  answer an 8-byte read. Established (the binary).
+- No other shipped write was found by searching the instructions of the IP35 6.5.30 boot objects, the linked
+  6.5.30 kernel and the PROM 6.210 for constants (built in code or loaded from a literal or pointer table) that form a
+  crossbar address. Inferred: an address computed at run time (a PROM monitor command, for instance) would not show. The
+  [access census](../bedrock/census/census.md) records the kernel's clear writes at offset `0xf00120` (the node-named
+  alias, `+0x1f00120` on the [bedrock page](../bedrock/README.md)) and lists nothing at `0x700000`.
+- That search found no shipped write to the slow grant, spew control, arbitration trigger, debug selects or queue
+  records, so their write side effects rest on the header alone (inferred).
 - The only consumer of the first-error interrupt (the Linux SN1 handler above) panics on it, so the "both processor interfaces take it" statement is the
   header's claim, not a consumer expectation.
 - No erratum or driver workaround exists in any held source. Unknown whether any exists; would be settled by a Bedrock
@@ -191,7 +210,7 @@ registers above. Also searched as: the Bedrock XB, the "Bedrock crossbar" `hubxb
 |---|---|
 | register map | [Registers](registers.md#registers) and [The block](#the-block) |
 | reset values | [Reset values](#reset-values) |
-| bring-up sequence | [Software expectations and workarounds](#software-expectations-and-workarounds): no held firmware or kernel write to the block was found (the error-save routine only reads), with unresolved census calls left open; the public Linux SN1 error-clear routine writes zero to each clear register |
+| bring-up sequence | The PROM writes the active parameters value ([Reset values](#reset-values)) and the PROM and kernel zero the clear registers ([Clearing](#clearing)) |
 | interrupts | [First error](#first-error) |
 | DMA and descriptor formats | Not applicable: the crossbar switches packets between units and holds no descriptors or DMA engine |
 | byte order | Unknown: whether the crossbar swaps or reorders any byte lanes (the registers are 64-bit control and status words and no source describes data handling); would be settled by a published crossbar specification ([What no source here states](#what-no-source-here-states)) |
@@ -208,7 +227,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 10 gaps fixed, 6 hardware-only, 14 model approximations listed below. Partial: whether the unresolved census calls and unreached blocks write a crossbar register in 0x700000 to 0x700190.
+Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 6 hardware-only, 14 model approximations listed below.
 
 - Hardware reset: parameters and the arbitration trigger take the PROM table values, the rest zero; the page calls the hardware reset unknown.
 - `xb_debug_arb_ctl` resets to zero; the page gives it no reset.
