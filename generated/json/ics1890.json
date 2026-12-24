@@ -17,6 +17,8 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": "unknown",
+   "ro": 127,
+   "rsvd": 127,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, control register (register 0), PDF p. 19 (printed p. 19)"
   },
@@ -121,6 +123,8 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": 30729,
+   "ro": 32895,
+   "cor": 18,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, status register (register 1), PDF p. 21 (printed p. 21)"
   },
@@ -364,6 +368,8 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": 481,
+   "ro": 49664,
+   "rsvd": 16384,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, auto-negotiation advertisement register (register 4), PDF p. 25 (printed p. 25)"
   },
@@ -484,6 +490,8 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": 0,
+   "ro": 65535,
+   "rsvd": 23552,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, auto-negotiation link partner ability register (register 5), PDF p. 27 (printed p. 27)"
   },
@@ -604,6 +612,8 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": 0,
+   "ro": 31,
+   "cor": 18,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, auto-negotiation expansion register (register 6), PDF p. 28 (printed p. 28)"
   },
@@ -672,6 +682,7 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": "unknown",
+   "rsvd": 65535,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, management register set list (registers 7-15, reserved by IEEE), PDF p. 17 (printed p. 17)"
   },
@@ -686,6 +697,8 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": "unknown",
+   "ro": 1984,
+   "rsvd": 30738,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, extended control register (register 16), PDF p. 29 (printed p. 29)"
   },
@@ -781,6 +794,8 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": "unknown",
+   "ro": 65535,
+   "cor": 2022,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, QuickPoll detailed status register (register 17), PDF p. 30 (printed p. 30)"
   },
@@ -985,6 +1000,9 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": "unknown",
+   "ro": 16384,
+   "cor": 16384,
+   "rsvd": 49104,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, 10Base-T operations register (register 18), PDF p. 32 (printed p. 32)"
   },
@@ -1080,6 +1098,8 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": "unknown",
+   "ro": 58368,
+   "rsvd": 7150,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, extended control register 2 (register 19), PDF p. 34 (printed p. 34)"
   },
@@ -1175,6 +1195,7 @@
    "stride": 1,
    "space": "ics1890_mii",
    "reset": "unknown",
+   "rsvd": 65535,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, management register set list (registers 20-31, reserved by ICS), PDF p. 17 (printed p. 17)"
   }

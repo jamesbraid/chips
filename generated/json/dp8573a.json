@@ -17,6 +17,8 @@
    "stride": 1,
    "space": "dp8573a_common",
    "reset": "unknown",
+   "ro": 3,
+   "w1c": 12,
    "grade": "established"
   },
   {

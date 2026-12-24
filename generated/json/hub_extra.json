@@ -54,6 +54,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744069397872000,
    "grade": "established",
    "from": "census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (r, indexed)"
   },
@@ -122,6 +123,7 @@
    "stride": 8,
    "space": null,
    "reset": 16385,
+   "rsvd": 18446744073701171168,
    "grade": "established",
    "from": "census: 2 sites, 2 routines"
   },
@@ -216,6 +218,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709486334,
    "grade": "established",
    "from": "census: 6 sites, 3 routines"
   },
@@ -248,6 +251,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709486334,
    "grade": "established",
    "from": "census: 2 sites, 2 routines"
   },
@@ -280,6 +284,7 @@
    "stride": 8,
    "space": null,
    "reset": 4380933685258,
+   "rsvd": 18446739679890948608,
    "grade": "established",
    "from": "census: 2 sites, 1 routines (rw); census: 6 sites, 4 routines (rw, indexed)"
   },
@@ -374,6 +379,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744069414584320,
    "grade": "established",
    "from": "census: 2 sites, 1 routines (rw); census: 3 sites, 2 routines (rw, indexed)"
   },
@@ -551,6 +557,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744009269239808,
    "grade": "established"
   },
   {
@@ -564,6 +571,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744009269239808,
    "grade": "established"
   },
   {
@@ -837,6 +845,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709518976,
    "grade": "established",
    "from": "census: 8 sites, 3 routines"
   },

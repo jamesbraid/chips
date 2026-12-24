@@ -49,6 +49,7 @@
    "stride": 1,
    "space": "piix4_bm",
    "reset": 0,
+   "w1c": 6,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.100"
   },
@@ -154,6 +155,7 @@
    "stride": 1,
    "space": "piix4_bm",
    "reset": 0,
+   "w1c": 6,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.100"
   },
@@ -255,6 +257,7 @@
    "stride": 2,
    "space": "piix4_f0",
    "reset": 7,
+   "ro": 65271,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.54"
   },
@@ -314,6 +317,7 @@
    "stride": 2,
    "space": "piix4_f0",
    "reset": 640,
+   "w1c": 30720,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.55"
   },
@@ -382,6 +386,7 @@
    "stride": 1,
    "space": "piix4_f0",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.55"
   },
@@ -511,6 +516,7 @@
    "stride": 2,
    "space": "piix4_f0",
    "reset": 3,
+   "rsvd": 63488,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.57-58"
   },
@@ -833,6 +839,7 @@
    "stride": 2,
    "space": "piix4_f0",
    "reset": 0,
+   "w1c": 32768,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.61"
   },
@@ -1217,6 +1224,8 @@
    "stride": 4,
    "space": "piix4_f0",
    "reset": 0,
+   "ro": 12,
+   "rsvd": 67117184,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.65-67"
   },
@@ -1579,6 +1588,7 @@
    "stride": 2,
    "space": "piix4_f1",
    "reset": 0,
+   "ro": 65530,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.89-90"
   },
@@ -1611,6 +1621,7 @@
    "stride": 2,
    "space": "piix4_f1",
    "reset": 640,
+   "w1c": 14336,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.90"
   },
@@ -1709,6 +1720,7 @@
    "stride": 4,
    "space": "piix4_f1",
    "reset": 1,
+   "ro": 4294901775,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.92"
   },
@@ -2005,6 +2017,7 @@
    "stride": 2,
    "space": "piix4_f2",
    "reset": 0,
+   "ro": 65530,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.103"
   },
@@ -2019,6 +2032,7 @@
    "stride": 2,
    "space": "piix4_f2",
    "reset": 640,
+   "w1c": 14336,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.103-104"
   },
@@ -2117,6 +2131,7 @@
    "stride": 4,
    "space": "piix4_f2",
    "reset": 1,
+   "ro": 4294901791,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.108"
   },
@@ -2191,6 +2206,8 @@
    "stride": 2,
    "space": "piix4_f2",
    "reset": 8192,
+   "ro": 4160,
+   "w1c": 36608,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.107-108"
   },
@@ -2214,6 +2231,7 @@
    "stride": 1,
    "space": "piix4_f2",
    "reset": "unknown",
+   "ro": 239,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.109"
   },
@@ -2265,6 +2283,7 @@
    "stride": 2,
    "space": "piix4_f3",
    "reset": 0,
+   "ro": 65534,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.117-118"
   },
@@ -2288,6 +2307,7 @@
    "stride": 2,
    "space": "piix4_f3",
    "reset": 640,
+   "w1c": 2048,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.118"
   },
@@ -2400,6 +2420,7 @@
    "stride": 4,
    "space": "piix4_f3",
    "reset": 1,
+   "ro": 4294901823,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.120"
   },
@@ -2497,6 +2518,7 @@
    "stride": 4,
    "space": "piix4_f3",
    "reset": 1,
+   "ro": 4294901775,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.135"
   },
@@ -2631,6 +2653,7 @@
    "stride": 1,
    "space": "piix4_isa",
    "reset": 0,
+   "ro": 240,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.83"
   },
@@ -2915,6 +2938,7 @@
    "stride": 2,
    "space": "piix4_pm",
    "reset": 0,
+   "w1c": 36145,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.137"
   },
@@ -3166,6 +3190,7 @@
    "stride": 2,
    "space": "piix4_pm",
    "reset": 0,
+   "w1c": 3969,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.139-140"
   },
@@ -3335,6 +3360,8 @@
    "stride": 2,
    "space": "piix4_pm",
    "reset": 0,
+   "ro": 208,
+   "w1c": 1319,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.143"
   },
@@ -3349,6 +3376,7 @@
    "stride": 4,
    "space": "piix4_pm",
    "reset": 0,
+   "w1c": 1073680383,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.144"
   },
@@ -3405,6 +3433,7 @@
    "stride": 4,
    "space": "piix4_pm",
    "reset": "unknown",
+   "rsvd": 4290772992,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.147"
   },
@@ -3590,6 +3619,7 @@
    "stride": 4,
    "space": "piix4_pm",
    "reset": 2147467263,
+   "rsvd": 2147483648,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.148; Intel 82371AB specification update 297738-017 (January 2002) p.23"
   },
@@ -3883,6 +3913,7 @@
    "stride": 1,
    "space": "piix4_smb",
    "reset": 0,
+   "w1c": 30,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.148-149"
   },
@@ -3942,6 +3973,8 @@
    "stride": 1,
    "space": "piix4_smb",
    "reset": 0,
+   "ro": 1,
+   "w1c": 60,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.149"
   },
@@ -4161,6 +4194,7 @@
    "stride": 1,
    "space": "piix4_smb",
    "reset": 0,
+   "ro": 255,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.153"
   },
@@ -4189,6 +4223,7 @@
    "stride": 2,
    "space": "piix4_smb",
    "reset": 0,
+   "ro": 65535,
    "grade": "established",
    "from": "Intel 82371AB datasheet 290562-001 (April 1997) p.153"
   },

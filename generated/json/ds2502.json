@@ -39,6 +39,7 @@
    "stride": 1,
    "space": "rom",
    "reset": 9,
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 2 to 4 (Figure 3)"
   },
@@ -53,6 +54,7 @@
    "stride": 1,
    "space": "rom",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 2 to 4 (Figure 3)"
   },
@@ -67,6 +69,7 @@
    "stride": 1,
    "space": "rom",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3, 4 and 18"
   },
@@ -171,6 +174,7 @@
    "stride": 1,
    "space": "status",
    "reset": 255,
+   "rsvd": 255,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6 and 12 (Figure 5: byte 5 and byte 6 reserved for future expansion)"
   },
@@ -185,6 +189,7 @@
    "stride": 1,
    "space": "status",
    "reset": 0,
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6, 10 and 12 (Figure 5)"
   },

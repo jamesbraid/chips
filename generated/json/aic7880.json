@@ -103,6 +103,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "rsvd": 1,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 74, 75, 58 (printed 4-5, 4-6, 3-4); sibling"
   },
@@ -288,6 +289,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 77, 58, 64 (printed 4-8, 3-4, 3-10); sibling"
   },
@@ -553,6 +555,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 84, 58 (printed 4-15, 3-4); sibling"
   },
@@ -639,6 +642,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 86, 87, 58 (printed 4-17, 4-18, 3-4); sibling"
   },
@@ -725,6 +729,8 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
+   "rsvd": 96,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 88, 58 (printed 4-19, 3-4); sibling"
   },
@@ -757,6 +763,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 89, 58 (printed 4-20, 3-4); sibling"
   },
@@ -789,6 +796,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "rsvd": 232,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 90, 58 (printed 4-21, 3-4); sibling"
   },
@@ -839,6 +847,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "rsvd": 128,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 91, 58 (printed 4-22, 3-4); sibling"
   },
@@ -1002,6 +1011,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 93, 58 (printed 4-24, 3-4); sibling"
   },
@@ -1016,6 +1026,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 93, 58 (printed 4-24, 3-4); sibling"
   },
@@ -1030,6 +1041,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 93, 58, 59 (printed 4-24, 3-4, 3-5); sibling"
   },
@@ -1044,6 +1056,8 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
+   "rsvd": 64,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 94, 59, 65 (printed 4-25, 3-5, 3-11); sibling"
   },
@@ -1121,6 +1135,8 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
+   "rsvd": 7,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 95, 59 (printed 4-26, 3-5); sibling"
   },
@@ -1153,6 +1169,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "rsvd": 124,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 152, 61, 69 (printed 4-83, 3-7, 3-15); sibling"
   },
@@ -1194,6 +1211,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 3,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 163, 63, 69 (printed 4-94, 3-9, 3-15); sibling"
   },
@@ -1253,6 +1271,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
+   "ro": 209,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 161, 162, 63 (printed 4-92, 4-93, 3-9); sibling"
   },
@@ -1339,6 +1358,8 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
+   "ro": 8,
+   "rsvd": 21,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 96, 97, 59 (printed 4-27, 4-28, 3-5); sibling"
   },
@@ -1526,6 +1547,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "rsvd": 254,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 99, 60 (printed 4-30, 3-6); sibling"
   },
@@ -1605,6 +1627,7 @@
    "stride": 1,
    "space": null,
    "reset": 128,
+   "rsvd": 126,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 102, 60 (printed 4-33, 3-6); sibling"
   },
@@ -1637,6 +1660,7 @@
    "stride": 1,
    "space": null,
    "reset": 255,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 102, 60 (printed 4-33, 3-6); sibling"
   },
@@ -1651,6 +1675,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 102, 60 (printed 4-33, 3-6); sibling"
   },
@@ -1665,6 +1690,8 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
+   "rsvd": 252,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 103, 60 (printed 4-34, 3-6); sibling"
   },
@@ -1697,6 +1724,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 103, 60 (printed 4-34, 3-6); sibling"
   },
@@ -1734,6 +1762,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 105, 60 (printed 4-36, 3-6); sibling"
   },
@@ -1748,6 +1777,7 @@
    "stride": 1,
    "space": null,
    "reset": 4,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 131, 61 (printed 4-62, 3-7); sibling"
   },
@@ -1762,6 +1792,7 @@
    "stride": 1,
    "space": null,
    "reset": 144,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 131, 61 (printed 4-62, 3-7); sibling"
   },
@@ -1776,6 +1807,7 @@
    "stride": 1,
    "space": null,
    "reset": 120,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 132, 61 (printed 4-63, 3-7); sibling"
   },
@@ -1790,6 +1822,7 @@
    "stride": 1,
    "space": null,
    "reset": 128,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 132, 61 (printed 4-63, 3-7); sibling"
   },
@@ -1804,6 +1837,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 15,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 133, 134, 61 (printed 4-64, 4-65, 3-7); sibling"
   },
@@ -1890,6 +1924,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 252,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 135, 61, 68 (printed 4-66, 3-7, 3-14); sibling"
   },
@@ -1938,6 +1973,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 63,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 136, 61 (printed 4-67, 3-7); sibling"
   },
@@ -2047,6 +2083,7 @@
    "stride": 1,
    "space": null,
    "reset": 5,
+   "rsvd": 160,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 137, 138, 61 (printed 4-68, 4-69, 3-7); sibling"
   },
@@ -2143,6 +2180,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 140, 130 (printed 4-71, 4-61); sibling"
   },
@@ -2239,6 +2277,8 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
+   "rsvd": 131,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 144, 61 (printed 4-75, 3-7); sibling"
   },
@@ -2298,6 +2338,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "rsvd": 128,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 145, 146, 61 (printed 4-76, 4-77, 3-7); sibling"
   },
@@ -2375,6 +2416,8 @@
    "stride": 1,
    "space": null,
    "reset": 33,
+   "ro": 255,
+   "rsvd": 128,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 147, 148, 61 (printed 4-78, 4-79, 3-7); sibling"
   },
@@ -2452,6 +2495,8 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 128,
+   "rsvd": 64,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 157, 63 (printed 4-88, 3-9); sibling"
   },
@@ -2484,6 +2529,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF p. 158 (printed 4-89); sibling"
   },
@@ -2498,6 +2544,8 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 128,
+   "rsvd": 64,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 159, 63 (printed 4-90, 3-9); sibling"
   },
@@ -2530,6 +2578,7 @@
    "stride": 1,
    "space": null,
    "reset": "unknown",
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 160, 63 (printed 4-91, 3-9); sibling"
   },
@@ -2558,6 +2607,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "rsvd": 96,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 153, 154, 63 (printed 4-84, 4-85, 3-9); sibling"
   },
@@ -2613,6 +2663,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 156, 63 (printed 4-87, 3-9); sibling"
   },
@@ -2636,6 +2687,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 149, 61, 63 (printed 4-80, 3-7, 3-9); sibling"
   },
@@ -2659,6 +2711,7 @@
    "stride": 1,
    "space": null,
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 150, 61 (printed 4-81, 3-7); sibling"
   },
@@ -2778,6 +2831,7 @@
    "stride": 2,
    "space": "aic7880_pci_config",
    "reset": 36868,
+   "ro": 65535,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 106, 107, 62 (printed 4-37, 4-38, 3-8); sibling"
   },
@@ -2792,6 +2846,7 @@
    "stride": 2,
    "space": "aic7880_pci_config",
    "reset": 32888,
+   "ro": 65535,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 108, 62 (printed 4-39, 3-8); sibling"
   },
@@ -2806,6 +2861,8 @@
    "stride": 2,
    "space": "aic7880_pci_config",
    "reset": 0,
+   "ro": 680,
+   "rsvd": 64512,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 109, 110, 62 (printed 4-40, 4-41, 3-8); sibling"
   },
@@ -2910,6 +2967,9 @@
    "stride": 2,
    "space": "aic7880_pci_config",
    "reset": "unknown",
+   "ro": 1664,
+   "w1c": 63744,
+   "rsvd": 127,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 111, 112, 62 (printed 4-42, 4-43, 3-8); sibling"
   },
@@ -2996,6 +3056,7 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": "unknown",
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 113, 62 (printed 4-44, 3-8); sibling"
   },
@@ -3010,6 +3071,7 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 113, 62 (printed 4-44, 3-8); sibling"
   },
@@ -3024,6 +3086,7 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 114, 62 (printed 4-45, 3-8); sibling"
   },
@@ -3038,6 +3101,7 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": 1,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 114, 62 (printed 4-45, 3-8); sibling"
   },
@@ -3052,6 +3116,8 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": 0,
+   "ro": 3,
+   "rsvd": 192,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 115, 116, 62 (printed 4-46, 4-47, 3-8); sibling"
   },
@@ -3075,6 +3141,7 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": 0,
+   "ro": 3,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 117, 62 (printed 4-48, 3-8); sibling"
   },
@@ -3098,6 +3165,7 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": 0,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 118, 62 (printed 4-49, 3-8); sibling"
   },
@@ -3130,6 +3198,8 @@
    "stride": 4,
    "space": "aic7880_pci_config",
    "reset": 1,
+   "ro": 255,
+   "rsvd": 2,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 119, 62 (printed 4-50, 3-8); sibling"
   },
@@ -3162,6 +3232,7 @@
    "stride": 4,
    "space": "aic7880_pci_config",
    "reset": 0,
+   "ro": 4095,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 120, 62 (printed 4-51, 3-8); sibling"
   },
@@ -3236,6 +3307,8 @@
    "stride": 4,
    "space": "aic7880_pci_config",
    "reset": 0,
+   "ro": 63488,
+   "rsvd": 2046,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 121, 122, 62 (printed 4-52, 4-53, 3-8); sibling"
   },
@@ -3291,6 +3364,7 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": 1,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 124, 62 (printed 4-55, 3-8); sibling"
   },
@@ -3305,6 +3379,7 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": 8,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 125, 62 (printed 4-56, 3-8); sibling"
   },
@@ -3319,6 +3394,7 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": 8,
+   "ro": 255,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 126, 62 (printed 4-57, 3-8); sibling"
   },
@@ -3419,6 +3495,8 @@
    "stride": 1,
    "space": "aic7880_pci_config",
    "reset": "unknown",
+   "ro": 255,
+   "rsvd": 248,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 129, 62 (printed 4-60, 3-8); sibling"
   },
@@ -3546,6 +3624,7 @@
    "stride": 1,
    "space": "aic7880_wr",
    "reset": "unknown",
+   "rsvd": 133,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 83, 58 (printed 4-14, 3-4); sibling"
   },
@@ -3605,6 +3684,7 @@
    "stride": 1,
    "space": "aic7880_wr",
    "reset": "unknown",
+   "rsvd": 16,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 85, 58 (printed 4-16, 3-4); sibling"
   },
@@ -3710,6 +3790,7 @@
    "stride": 1,
    "space": "aic7880_wr",
    "reset": "unknown",
+   "rsvd": 224,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 143, 61 (printed 4-74, 3-7); sibling"
   },

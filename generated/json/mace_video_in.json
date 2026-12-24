@@ -110,6 +110,8 @@
    "stride": 8,
    "space": "mace_video_in",
    "reset": 0,
+   "ro": 2047,
+   "cor": 1022,
    "grade": "established"
   },
   {

@@ -17,6 +17,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -94,6 +95,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -155,6 +157,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -168,6 +171,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": 0,
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -229,6 +233,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "inferred"
   },
   {
@@ -242,6 +247,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -255,6 +261,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -268,6 +275,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -281,6 +289,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -294,6 +303,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "inferred"
   },
   {
@@ -307,6 +317,7 @@
    "stride": 1,
    "space": "z85c30_rr",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {

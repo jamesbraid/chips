@@ -1415,6 +1415,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "cor": 18446744073709551615,
    "grade": "established"
   },
   {
@@ -1568,6 +1569,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "cor": 18446744073709551615,
    "grade": "established",
    "from": "census: 2 sites, 2 routines"
   },
@@ -1722,6 +1724,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "cor": 18446744073709551615,
    "grade": "established"
   },
   {
@@ -1875,6 +1878,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "cor": 18446744073709551615,
    "grade": "established",
    "from": "census: 2 sites, 2 routines"
   },

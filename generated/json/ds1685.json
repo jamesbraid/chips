@@ -31,6 +31,7 @@
    "stride": 1,
    "space": "bank1",
    "reset": 113,
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 19"
   },
@@ -45,6 +46,7 @@
    "stride": 1,
    "space": "bank1",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 19"
   },
@@ -59,6 +61,7 @@
    "stride": 1,
    "space": "bank1",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 19"
   },
@@ -282,6 +285,7 @@
    "stride": 1,
    "space": "bank1",
    "reset": 0,
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 18 (Figure 5 and the text below it)"
   },
@@ -351,6 +355,7 @@
    "stride": 1,
    "space": "bank1",
    "reset": 0,
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 18"
   },
@@ -379,6 +384,7 @@
    "stride": 1,
    "space": "bank1",
    "reset": 0,
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 18"
   },
@@ -393,6 +399,7 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
+   "ro": 128,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10 (Tables 2 and 2A); 9 (bit 7 read-only)"
   },
@@ -659,6 +666,7 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
+   "ro": 128,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 (Register A), 15 (oscillator control), 18 (bank select)"
   },
@@ -1012,6 +1020,8 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
+   "ro": 255,
+   "cor": 112,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 13 (Register C), 14 (flag clearing)"
   },
@@ -1062,6 +1072,7 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established",
    "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 13 (Register D)"
   },

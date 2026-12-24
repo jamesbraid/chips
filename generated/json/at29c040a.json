@@ -108,6 +108,7 @@
    "stride": 1,
    "space": "id",
    "reset": 31,
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -121,6 +122,7 @@
    "stride": 1,
    "space": "id",
    "reset": 164,
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -134,6 +136,7 @@
    "stride": 1,
    "space": "id",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -169,6 +172,7 @@
    "stride": 1,
    "space": "id",
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {

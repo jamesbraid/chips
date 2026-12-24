@@ -371,6 +371,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709538508,
    "grade": "inferred",
    "from": "Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS"
   },
@@ -421,6 +422,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709551564,
    "grade": "inferred",
    "from": "Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS"
   },
@@ -494,6 +496,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709538511,
    "grade": "inferred",
    "from": "Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS"
   },
@@ -535,6 +538,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709538511,
    "grade": "inferred",
    "from": "Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS"
   },
@@ -637,6 +641,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709551564,
    "grade": "inferred",
    "from": "Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS"
   },
@@ -667,6 +672,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709538508,
    "grade": "inferred",
    "from": "Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS"
   },
@@ -713,6 +719,7 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "rsvd": 18446744073709551564,
    "grade": "inferred",
    "from": "Linux 2.5.40 public SN1 crossbar register headers: register names, offsets and field layouts, first-error source codes, XBP_RESET_DEFAULTS and XBP_ACTIVE_DEFAULTS"
   },

@@ -158,6 +158,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -219,6 +220,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "established"
   },
   {
@@ -375,6 +377,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "established"
   },
   {
@@ -452,6 +455,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "inferred"
   },
   {
@@ -465,6 +469,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "inferred"
   },
   {
@@ -588,6 +593,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "inferred"
   },
   {
@@ -601,6 +607,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "inferred"
   },
   {
@@ -666,6 +673,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "inferred"
   },
   {
@@ -679,6 +687,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "inferred"
   },
   {
@@ -692,6 +701,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "inferred"
   },
   {
@@ -705,6 +715,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "inferred"
   },
   {
@@ -718,6 +729,7 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "ro": 4294967295,
    "grade": "inferred"
   },
   {

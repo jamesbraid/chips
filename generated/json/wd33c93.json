@@ -355,6 +355,7 @@
    "stride": 1,
    "space": "wd33c93_index",
    "reset": 0,
+   "ro": 255,
    "grade": "established"
   },
   {
@@ -423,6 +424,7 @@
    "stride": 1,
    "space": "wd33c93_port_r",
    "reset": 128,
+   "ro": 255,
    "grade": "established"
   },
   {

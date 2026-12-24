@@ -535,6 +535,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "cor": 18446744073709551615,
    "grade": "established",
    "from": "census: 3 sites, 3 routines"
   },
@@ -1118,6 +1119,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446743803126611968,
    "grade": "established",
    "from": "census: 4 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed); IRIX register table: read-write"
   },
@@ -1222,6 +1224,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446743803126611968,
    "grade": "established",
    "from": "census: 10 sites, 4 routines (r); census: 3 sites, 3 routines (r, indexed)"
   },
