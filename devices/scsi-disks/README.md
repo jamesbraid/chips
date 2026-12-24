@@ -12,8 +12,8 @@ parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA.
 
 - **Shipped default: write cache off (WCE=0), inferred.** The one SGI-branded drive with a posted `fx` listing, an IBM DCHS04Y
   system drive in an O2, reads "Drive buffered writes disabled" (comp.sys.sgi.admin, 1999-10-04, message-id
-  `37F8D2AB.245A6F08@brussels.sgi.com`, from an SGI systems engineer pasting `fx` 6.5 output; a 2001 user listing,
-  message-id `3B333158.8060108@brussels.sgi.com`, reads the same). A 2000 post from the same engineer
+  `37F8D2AB.245A6F08@brussels.sgi.com`, from an SGI systems engineer pasting `fx` 6.5 output; a 2001 user's listing of an
+  unnamed drive, message-id `3B333158.8060108@brussels.sgi.com`, reads the same). A 2000 post from the same engineer
   (`38C4F0C4.10E17228@brussels.sgi.com`) presents write buffering as an option to turn on with `fx -x`, calling it dangerous for a
   journalling filesystem. These are one listing of one drive plus statements, not a survey. The three posts were re-read in the
   comp.sys.sgi.admin, comp.sys.sgi.hardware and comp.sys.sgi.misc Usenet archives held in the Library and the quotes match.
@@ -72,12 +72,20 @@ IRIX source, the `fx` disk utility's SCSI parameter code:
 
 IRIX never flushes the drive cache (no SYNCHRONIZE CACHE, FUA or DPO from its own driver, `fx` or shipped commands) and acts on
 WCE only through `fx`. A drive reporting WCE=1 with writes held in cache therefore has no flush point from the guest, so
-WCE=1 is a departure from the shipped state, which only IRIX users who ran `fx -x` and chose write buffering ever had. The
+WCE=1 is a departure from the inferred shipped state, which IRIX's own tools bring about only through `fx`: by choosing write
+buffering in the expert editor (`fx -x`), or by restoring defaults on a drive whose default page sets WCE. The
 visible effect of the bit is `fx`'s "Drive buffered writes" line, not boot behaviour. Established for the guest; the
-drives' own page defaults remain unknown. The QEMU `scsi-hd` reports WCE=1 while its backend's write cache is on (the default writeback mode) and stores a guest MODE SELECT of the bit (`hw/scsi/scsi-disk.c`, read, not run), so a guest `fx` listing there says "enabled" where the inferred shipped state says disabled; no QEMU manual page rates this yet, and it is an approximation.
+drives' own page defaults remain unknown. The QEMU `scsi-hd` reports WCE=1 while its backend's write cache is on, and stores a guest MODE SELECT of the bit (`hw/scsi/scsi-disk.c`, read, not run). The backend cache starts on; a writethrough cache mode or the device's `write-cache=off` property turns it off (`block/block-backend.c`, `blockdev.c` and `hw/block/block.c` at `d21ddde88792`, read, not run), so by default a guest `fx` listing there says "enabled" where the inferred shipped state says disabled. No page under `docs/system/mips/sgi` mentions the write cache at that revision, so no QEMU manual page rates this; it is an approximation.
 
 Unknown: the WCE default of the particular Octane, Origin 300 and Fuel OEM drive models, would be settled by an `fx` label, show,
 param listing from a stock disk of each, or the OEM drive manuals.
+
+Unknown: how a drive answers SYNCHRONIZE CACHE, FUA and DPO while WCE is 1. IRIX sends none, so IRIX does not settle it. Would be
+settled by the OEM drive manual or the SCSI block command standard, neither of which is held.
+
+Unknown: the values each drive model holds in the caching page's other fields, including the prefetch lengths and segment count
+that `fx` prints. The field layout is in the OpenBSD mode-page database (`share/misc/scsi_modes`, inferred from software). The
+values would be settled by an `fx` parameters listing from each model or the OEM drive manual.
 
 ## Mode page fields
 
@@ -102,6 +110,9 @@ The SGI-branded drives report vendor `SGI` and the OEM's own product text ([how 
 Unknown: the power-on value of WCE on each OEM drive model. The shipped default is inferred off (see Short answer),
 and the drive's own default page may differ from what SGI shipped (see what `fx` does with the bit). Would be
 settled by an `fx` parameters listing from a stock disk of each model, or the OEM drive manual.
+
+Unknown: whether a WCE that a guest MODE SELECT sets survives a power cycle or bus reset (the saved page or only the current one).
+Would be settled by the SCSI standard's mode page saving rules (not held here) or the OEM drive manual.
 
 ## Bring-up sequence
 
@@ -132,3 +143,11 @@ None recorded. The two caveats on this page are that IRIX issues no flush (SYNCH
 | board wiring | Not applicable: this page covers drive firmware behaviour, not a board; the SCSI bus wiring is on each host board's page |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 3 hardware-only, 3 model approximations listed below.
+
+- QEMU `scsi-hd` by default starts with the write cache on (WCE=1 in its caching page reply), where the page infers the shipped default is off.
+- QEMU's caching page reply sets only WCE and returns length 0x12, so the other fields read as unset, where the page leaves their values unknown.
+- QEMU keeps a guest MODE SELECT's WCE in the block backend until the QEMU process exits: `scsi-hd`'s device reset does not restore the configured value (`hw/scsi/scsi-disk.c`, read, not run), and only a new process starts from it again. Whether a real drive keeps a changed WCE across a power cycle is unknown.
