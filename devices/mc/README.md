@@ -65,7 +65,7 @@ Sources, in the repository's evidence order:
   section below. `inferred`: the chip marking is the poster's, not a register read.
 - The Indigo PROM 4.0.5D never reads `SYSID`. Software that does: the kernel's `mlreset` (`mc_rev_level = SYSID & 0xf`,
   confirmed in the IRIX 6.5 Indigo kernel object).
-- The Indy and Indigo2 kernels refer to revision levels of 5 and above (a later chip with a 16 MiB memory unit). Not an Indigo part.
+- The Indy and Indigo2 kernels refer to revision levels of 5 and above (a later chip with a 16 MiB memory unit). Not an Indigo part. `established` for the code: the IP22 kernel board code uses 16 MiB memory units at 5 and above (see what reads the register, under [SYSID on the Indy and Indigo2](#sysid-on-the-indy-and-indigo2)).
 
 For an emulator: model revision C (`SYSID` low nibble 3, bit 4 clear because the Indigo has no EISA) and keep revision A's write-flush behaviour out. `inferred`.
 
@@ -139,7 +139,7 @@ Neither the stock PROM nor the kernel depends on the answer: the PROM's store cl
 
 From the image `070-8116-004` (4.0.5D Rev A, 19 Aug 1992); sha256 `e6e1f1ed…` as in [prom-images.md](../../software/firmware/prom-images.md).
 Addresses are PROM addresses; every value is read from the listing. The values match the later PROM's public source
-(the IP20 PROM source: start-up code and memory-configuration code), which is organised differently in places. Details of the little-endian flip are on the [PROM page](../../software/firmware/ip20/prom-software.md#the-flip-routine-and-what-runs-little-endian-software expectation-unless-marked).
+(the IP20 PROM source: start-up code and memory-configuration code), which is organised differently in places. Details of the little-endian flip are on the [PROM page](../../software/firmware/ip20/prom-software.md#the-flip-routine-and-what-runs-little-endian-established-unless-marked).
 
 | Address | Access | What |
 |---|---|---|
@@ -354,9 +354,9 @@ divided by entry size, 4 MiB for 4 KiB pages and 4-byte entries; four entries, s
 virtual base, the low word the physical address of that page of entries divided by 64 (bits 25:6) plus valid at bit 1. For each page
 the engine reads the page-table entry from main memory (through the GIO memory path, not the CPU cache: software must flush the table
 lines first), checks it, and uses the page frame number in the entry (R4000 EntryLo layout: frame number at bit 6; valid at bit 1, dirty at
-bit 2; the whole 4-byte layout is in the next paragraph). The 16 KiB page case is not exercised by any held binary (unknown). The Diagnostics 5.2 `ide` image and the 4.0.5G PROM program 8-byte entries (`dma_ctl.pte_width` set) with a 2 MiB segment mask, so the segment formula holds for both entry sizes [binary]; but their table builder writes the same word twice at a four-byte pitch, so the 8-byte entry layout itself is still unknown. Causes, all in `dma_cause`, stopping the transfer: no valid segment match (`tlb_miss`), entry valid bit clear
-(`pte_invalid`), dirty bit clear (`pte_not_dirty`), translated address with no memory behind it (`phys_not_memory`), page-table address with no memory behind
-it (`table_not_memory`). The kernel always fills a spare entry for the segment after the last one when it uses fewer than four entries (high word = last segment plus 4 MiB, low word = 2) [binary]; the reason, that the engine looks up the following segment even for a negative stride without reading it, is `[source]` only. `dma_ctl` carries the entry size, the page size and the cache line size so the engine can decode the table;
+bit 2; the whole 4-byte layout is in the next paragraph). The 16 KiB page case is not exercised by any held binary (unknown). The Diagnostics 5.2 `ide` image and the 4.0.5G PROM program 8-byte entries (`dma_ctl.pte_width` set) with a 2 MiB segment mask, so the segment formula holds for both entry sizes [binary]; but their table builder writes the same word twice at a four-byte pitch, so the 8-byte entry layout itself is still unknown. Causes, all in `dma_cause`, stopping the transfer: no valid segment match (`tlb_miss`, bit 1), entry valid bit clear
+(`pte_invalid`, bit 0), dirty bit clear (`pte_not_dirty`, bit 2), translated address with no memory behind it (`phys_not_memory`, bit 4), page-table address with no memory behind
+it (`table_not_memory`, bit 5), numbered as in [registers.md](registers.md) `dma_cause`. The kernel always fills a spare entry for the segment after the last one when it uses fewer than four entries (high word = last segment plus 4 MiB, low word = 2) [binary]; the reason, that the engine looks up the following segment even for a negative stride without reading it, is `[source]` only. `dma_ctl` carries the entry size, the page size and the cache line size so the engine can decode the table;
 translation needs MC revision 1 or later (revision 0 translates nothing and the kernel then runs the older descriptor path).
 
 **The 4-byte page-table entry (established for the layout, inferred for what the engine ignores).** The engine reads the process's own page-table
@@ -598,3 +598,33 @@ Everything below is **unknown** after the held sources; each says what would set
 | board wiring | [Indigo against Indy and Indigo2](#indigo-against-indy-and-indigo2) (per-board values) and the [interrupt routing table](../../platforms/ip20/interrupts.md) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 1831d0057cd3 on 2026-12-24: 3 gaps fixed, 13 hardware-only, 25 model approximations listed below. Partial: whether `int_en` gates the six INT2 lines (the LG1 conflict); whether the graphics window latches a GIO time-out; whether a second time-out overwrites `gio_err_addr`; whether `wr_st` reloads `little` from the EEPROM; the revision of an Indigo and bit 4 of `sysid` on an Indy or Indigo2; what a valid bank with no SIMM returns; what a wrong-endian or unused-offset access returns; whether the dirty bit is checked for host-to-graphics reads; the layout of 8-byte entries and 16 KiB pages; whether a resume continues inside the stopped line; what a GIO time-out leaves in the engine; whether `dma_gio_mask` applies to every address; whether a zoom repeat ignores the stride.
+
+- INT2 lines reach the CPU whether `cpuctrl0` bit 13 is set or not; the page's two sources conflict.
+- No `cpu_err_stat` error raises the bus-error interrupt; the specification says a write to an unused region raises it, and a Linux comment says any bus error does.
+- Every empty-slot GIO access latches `time` whether or not `abort_en` is set; the hang with it clear is not reproduced.
+- The graphics window never latches a GIO time-out (the page leaves the exemption unknown).
+- A second GIO time-out overwrites `gio_err_addr` (the page leaves first or last unknown).
+- `sysid` reads 3 (revision C, bit 4 clear) on the Indigo; the page leaves the Indigo's revision unknown.
+- The serial EEPROM is not modelled: data-in reads 0 and `little` starts clear, so the byte-order flip never runs.
+- A read or write through the wrong-endian address bus-errors (the page leaves the bus error unknown).
+- Reads of offsets that are no register bus-error, and writes to read-only registers are ignored (both unknown on the page).
+- Bits of `cpuctrl1` outside its fields read back 0 (unlisted readback is unknown on the page).
+- A valid bank with no SIMM behind it reads 0 and drops writes (the returned value is unknown).
+- One bank only, RAM capped at 128 MiB; the page's board holds up to 384 MiB across two windows.
+- The 512 KiB low alias maps RAM at physical 0 (the page leaves the alias with no bank at 0x08000000 unknown).
+- Watchdog expiry is not modelled; the page says a wrap with `dog` set resets the machine (established).
+- A CPU write to the PROM is dropped silently whatever `prom_wr_en` says; the page says clear raises a bus-error interrupt (established).
+- No parity error is ever reported; the page's parity behaviour is established at specification level.
+- `gio64_arb`, `cpu_time`, `lb_time` and `lock_memory` are stored with no effect; the page describes their arbitration and lock effects.
+- `dma_gio_mask` and `dma_gio_sub` are stored and ignored; the page says set mask bits take the substitution address (established).
+- The RPSS and refresh counters run from a fixed 50 MHz clock whatever the CPU clock; the page says the RPSS counter counts divided CPU clocks.
+- A zoom above 1 is refused and logged; the page calls the line repeat established.
+- 8-byte page-table entries and 16 KiB pages are refused (the page leaves both layouts unknown).
+- `pte_not_dirty` is checked on memory writes only; host-to-graphics reads skip the dirty check (the page leaves this open).
+- A GIO time-out or a refusing board ends the transfer with no cause bit (the page leaves what the engine keeps unknown).
+- A resume after a repaired fault restarts the stopped line (the page says it continues from the saved state).
+- A clear `dma_mode` increment bit or a set `dma_ctl` bit 9 (`slave_count_down`, inferred) is refused and logged.
