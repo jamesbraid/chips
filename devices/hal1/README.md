@@ -26,7 +26,7 @@ Short answers; the evidence is on the linked pages. Labels as above.
 | How does the IRIX 5.3 `hdsp` driver differ between IP12 and IP20? | It does not, in any access: the same registers `+0x180` to `+0x1b4`, the same `+0x1b0` stores (9 at attach, 9 in two ioctl cases, 8 to boot), the same handshake and vector 12 with mask 6. Only instruction scheduling and `.bss` base differ. It does not read the board revision; it takes it from the PROM's node. [IP12 audio page](../../platforms/ip12/audio.md) |
 | Which board gives audio revision 3 and which 10? | **Inferred** that 3 is the HAL1 gate array of the first (-003) assembly and 10 the later AUD1 part (and the R4000 board always AUD1). No behaviour difference between them is known. The final identification is **unknown**: no shipped binary, specification or capture decides it. [IP12 audio page](../../platforms/ip12/audio.md) |
 | What do schematic sheets 29 to 36 show? | SSI clock and frame syncs come from the gate array (all six SSI pins go only to it); the DSP runs from a 40 MHz oscillator divided by two (20 MHz); converters are AD7118 + CS5336 in, YM3434 + AD1864 out, YM3436/YM3437 AES/EBU, AD7528 headphone gain; port B is wired as on IP20 for data bits 7:0 and write/read strobes, with five address lines (the IP20 programs use four). [IP12 audio page, audio sheets](../../platforms/ip12/audio.md) |
-| Does a board with no audio part read bit 7 set in SRAM word 1? | **Inferred** yes: the public diagnostic source says the unconnected pins float high. Whether the Personal IRIS (4D/35) port B floats high is **unknown**. |
+| Does a board with no audio part read bit 7 set in SRAM word 1? | **Inferred** yes: a comment in the public PROM audio probe source says the unconnected pins float high (the diagnostic source does not carry it). Whether the Personal IRIS (4D/35) port B floats high is **unknown**; it would be settled by a start-up capture of that board, and none is held ([IP12 audio page](../../platforms/ip12/audio.md#a-board-with-no-audio-part-and-the-personal-iris)). |
 
 ## It is not a bus device
 
@@ -91,6 +91,8 @@ that they are the two converters the PROM's host code clears at `HPC1+0xd30` and
 What the converters themselves are (codec parts, ADC and DAC part numbers, the digital transceiver part) is **unknown**: no part
 number is named in any held software. The diagnostics call the digital input and output "AES" and an on-board 48 kHz clock; the
 audio parameter header lists line, microphone and digital inputs, stereo analogue output, and a default sample rate of 48 kHz.
+
+The input gain index attenuates: each step up takes 1.5 dB off, over 45 indices (0 to 44), established from the diagnostic's tables ([registers.md](registers.md#register-adc_left)). The headphone and speaker level written at `y:$fffc` and `y:$fffd` is linear in an 8-bit value, 128 nominal ([microcode page](../../platforms/ip20/audio-microcode.md#converters-and-gain)).
 
 ## What the PROM does with it
 
@@ -178,9 +180,9 @@ before any write (needs the owner's approval; no Indigo is owned).
   and a soft interrupt (bit 4), enabled by register 7 and read and cleared through register 8 (fields in [registers.md](registers.md)). Status (register 8)
   reads active low: a pending source reads 0 and writing ones clears. Enable (register 7, write only) is the
   complement of the bit (**inferred**: the microcode and the diagnostic agree; no part document says it).
-- **The soft source reaches IRQB with register 7 bit 4 clear** (established, the audio diagnostic only): its soft-interrupt test stores enable `0x0f` (bits 3:0 masked, bit 4 clear), clears with `0x1f`, forces with a status write of `0x00`, waits for an IRQB interrupt and fails unless status bit 4 reads 0 in the handler. So the IRQB output covers all five sources, not only bits 3:0.
+- **With enable `0x0f` (bits 3:0 masked, bit 4 clear) the soft source reaches IRQB** (established, the audio diagnostic only, IRIX source): its soft-interrupt test stores enable `0x0f`, clears with `0x1f`, forces with a status write of `0x00`, waits for an IRQB interrupt and fails unless status bit 4 reads 0 in the handler. No program sets enable bit 4, so whether bit 4 gates the soft source is **unknown**. The diagnostic's block and non-audio tests wait for IRQB too, so the output carries all five sources (established, the same program).
 - **A status write of 0 is used only to force the soft source.** Whether it also forces bits 3:0 is **unknown**: in that test they are masked, so it cannot show. Settled by the gate array's documentation, or by a DSP program that forces with a source enabled and reads status.
-- The soft interrupt is never raised by any shipped binary (the diagnostic raises it), and enable bit 4 is never set.
+- The PROM program and the microcode never raise the soft interrupt, and no program writes a 1 to enable bit 4; only the audio diagnostic raises it.
 - The host never sees this interrupt. The DSP program handles it and tells the host through the ring protocol and the HPC1 handshake
   ([ring page](../../platforms/ip20/audio-rings.md)).
 
@@ -233,7 +235,7 @@ All **established** from the IP12 schematic sheets 29 to 36 unless marked ([IP12
   digital receiver and transmitter; AD7528 dual DAC for headphone and speaker level. The gate array is the Actel A1020 at U22.
 - The R4000 board's audio sheets, converters and crystal are **unknown**; settled by its schematic or a board photograph (neither held).
 - Which board carries audio, and where the revision is read, are in the table at the top of this page. A board with no audio part reads bit 7
-  of the revision word set because the unconnected pins float high (**inferred** from a diagnostic comment; the VME-based IP20 variant has no
+  of the revision word set because the unconnected pins float high (**inferred** from a comment in the public PROM audio probe source; the VME-based IP20 variant has no
   audio per [the audio page](../../platforms/ip20/audio.md#does-every-ip20-board-carry-the-dsp)).
 
 ## Behaviour checklist
@@ -256,3 +258,19 @@ All **established** from the IP12 schematic sheets 29 to 36 unless marked ([IP12
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 3 hardware-only, 11 model approximations listed below. Partial: whether enable bit 4 gates the soft source; whether a status write of 0 forces bits 3:0; whether the Personal IRIS (4D/35) port B floats high when no audio part is fitted.
+
+- Writes take the byte on the write strobe's rising edge; the page leaves the latching edge unknown.
+- Register index bit 12 is decoded as address bit 4 (mask `0x1f`); the page leaves the decode unknown.
+- Reset sets status and enable to `0x1f` and clears the HAL1 registers; the page gives no reset values.
+- A status write of `0x00` forces only the soft source; the page leaves bits 3:0 unknown.
+- Enable bit 4 gates the soft source (active low); the page leaves that role unknown.
+- The AES receiver and video clock sources run at 48 kHz with no input; the page leaves both rates unknown (48 kHz for the AES source is its inferred model value).
+- The audio revision defaults to 10 (AUD1), with 3 (HAL1) selectable; the page leaves which board revision returns which unknown.
+- Reads of register 3 return 0 and log once; the page leaves byte order and the no-input value unknown.
+- Transmit block and non-audio events fire every 192 frames (4 ms at 48 kHz); the page leaves the block length unknown.
+- The DSP runs at 20 MHz on both boards; the page leaves the R4000 board's clock unknown.
+- `tx_ctl` bit 7 has no effect; the page leaves its function and sense unknown.
