@@ -4,7 +4,7 @@ Question. A model run of the Prism boot logged 43 accesses to the PIC window as 
 
 **Image and method.** `shub1snprom.bin` of snprom 10.54 (SAL 5.04, sha256 `51ccf9ad...34617`, flat at `0xffa00000`). Every address below was read in an `ia64-linux-gnu-objdump` listing of the same bytes (`-D -b binary -m ia64 --adjust-vma=0xffa00000`); nothing was run and no hardware was read. The row table, the `+0x290` chain and the Device-register bit operations are on [the PIC page](README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach); this page gives the exact `+0x20` bit operations and the machine split. Linux half: linux-sn2 tag `v7.3-rc3-epic1-sn2-gpu` (`69571599c577`).
 
-**Grades.** *established*: read in the listing. *established*: what the PROM or Linux needs, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. The per-head counts come from one model run and are model behaviour, not hardware.
+**Grades.** *established*: read in the listing; it shows what the PROM or Linux needs, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. The per-head counts come from one model run and are model behaviour, not hardware.
 
 ## Answer in short
 

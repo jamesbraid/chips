@@ -20,7 +20,7 @@ fill for a gap. Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`,
   0xd1021, 0xd1022, 0xd1023, 0xd1121, 0xd1122, 0xd1123). Any other value is not rejected: it only changes the
   revision name in the attach debug message (revisions 1, 2, 3 print `A`, `B`, `C`, anything else prints `unknown`;
   the mapping of the string pointers to those names is inferred from the strings at the offsets the code adds) and
-  attach carries on (audited: every branch rejoins at the same debug call). `pic_attach2` examines only bits 31:12; bits 11:1 hold the manufacturer (code `0x24`, so the field reads `0x48`) and bit 0 has no field in the header. The PROM's identification helper requires bit 0 set ("Bad bridge id register value (LSB != 1)"), and real IP35 consoles pass it, so bit 0 reads 1 on a real PIC (established for the PROM's requirement; inferred for the hardware, one Tezro capture; [details](facts-outside-census.md)). `pic_init` registers the driver for
+  attach carries on (audited: every branch rejoins at the same debug call). `pic_attach2` examines only bits 31:12; bits 11:1 hold the manufacturer (code `0x24`, so the word under mask `0xffe` reads `0x048`) and bit 0 has no field in the header. The PROM's identification helper requires bit 0 set ("Bad bridge id register value (LSB != 1)"), and real IP35 consoles pass it, so bit 0 reads 1 on a real PIC (established for the PROM's requirement; inferred for the hardware, one Tezro capture; [details](facts-outside-census.md)). `pic_init` registers the driver for
   part 0xd102 with manufacturer 36 only.
 - The shared accessor routines in `pcibr.o` (`pcireg_*`) choose among four chips by that halfword at +114
   (0 and 1 are Bridge-family, 2 PIC, 3 a fourth chip TIOCP) and, when given a raw pointer, by the part number in
@@ -41,12 +41,12 @@ are what the instructions do). The kernel's PIC path accesses every register as 
 bridge diagnostic is the exception: it does 32-bit loads and stores at the low-word addresses (8n+4) of
 registers, see "PROM bridge diagnostic" below. The census rows for those sites are under `?` (chip not named).
 The PROM's other 32-bit stores in the interrupt-clearing routine, at +0x10c and +0x114, belong to a
-non-PIC path; its 32-bit store of zero to +0x12c is in the return's delay slot and runs on both paths (see Reset expectations).
+non-PIC path; its 32-bit store of zero to +0x12c is in the return's delay slot and runs on both paths (see Reset expectations). Other PROM routines (head init, slot probe, register snapshot, Device-window allocators) also use 32-bit accesses at 8n+4 on a PIC ([four-byte accesses](facts-outside-census.md#four-byte-accesses-to-the-pic-window-the-ip35-prom-6210-and-the-irix-6530-kernel)).
 
 **Device registers (`+0x200` to `+0x218`) on any PIC, including the second and third PIC of an IX-brick or the one behind widget 0xb on a Tezro.** The IRIX
 kernel's accessors (`device_set`, `device_get`, `device_bit_set`, `device_bit_clr`) read and write the whole 64-bit doubleword at `+0x200 + 8n`, never
-a half, and nothing in the code distinguishes an outer PIC from a host-side one. The only 32-bit accesses are the PROM bridge diagnostic's, at
-the low words `+0x204`, `+0x20c`, `+0x214`, `+0x21c` (offset 8n + 4), which compare each register with a fixed value (whether those values are reset values is unknown, see the bridge diagnostic section). A
+a half, and nothing in the code distinguishes an outer PIC from a host-side one. The 32-bit accesses are the PROM's, at the low words
+(offset 8n + 4): the bridge diagnostic compares `+0x204`, `+0x20c`, `+0x214`, `+0x21c` with fixed values (whether those are reset values is unknown, see the bridge diagnostic section), and the CPU PROM's Device-window allocators and the BaseIO monitor's helpers write them ([facts page](facts-outside-census.md#what-sets-the-device-base-and-why-it-reads-as-0-after-the-refusals)). A
 model should therefore take 64-bit stores as the normal case and accept 32-bit accesses at the low word addresses; what the hardware does with a
 32-bit store at the upper word (`+0x200 + 8n`) is unknown. Established for the code; unknown for the hardware. The header's erratum (PV854697: the chip does not take a write of only the low word) conflicts with the PROM's 32-bit stores on the PIC path of the diagnostic; settles it: a PIC specification, or a 32-bit store to the low word of one Device register on a chip followed by a 64-bit read.
 
@@ -132,8 +132,8 @@ attach sequence below; no routine names what they hold.
   force-always, `+0x1c0 + 8n` force-with-pin: roles inferred from the accessor names only (`intr_status_get`,
   `intr_enable_*`, `intr_reset_*`, `intr_mode_*`, `intr_device_*`, `intr_host_err_*`, `intr_addr_*`,
   `intr_view_get`, `intr_multiple_get`, `force_always_set`, `force_intr_set`). Per-pin host address: bits 55:48
-  are the vector (established: shift 48, mask 0xff in `pcireg_intr_addr_vect_get`) and the next field is an
-  address (mask 10:0 after shift 1, inferred).
+  are the vector (established: shift 48, mask 0xff in `pcireg_intr_addr_vect_get`) and bits 47:0 are the
+  destination address (established as software: [interrupt destination words](facts-outside-census.md#interrupt-destination-words-for-a-bedrock-target)).
 - `+0x200 + 8n` device, `+0x240 + 8n` write-buffer flush, `+0x280` and `+0x288` read response buffers (index 0 even,
   1 odd, established by running `pcireg_rrb_bit_set` in the harness: index 0 touches +0x280, index 1 +0x288),
   `+0x290` status, `+0x298` clear: inferred from names. Bits 19:16 and 3:0 of both response-buffer registers are
@@ -151,9 +151,9 @@ attach sequence below; no routine names what they hold.
   (established: `pic_attach2` at 0x954, 0x958 and 0x95c of `pic.o`; the loop, unrolled by two, stores a doubleword
   zero at base + 8i for i below 256, in each pass in the order +0x18000, +0x18800, +0x19000). They are the only accesses to the range in any
   of the three images the census covers (`pcibr.o`, `pic.o` and the IP35 PROM, the last with no unresolved window pointer), and no
-  accessor names them, so nothing the shipped software does depends on their contents. What they hold is unknown; the end state is
-  "no software dependency beyond the zeroing".
-- `+0x20000` configuration windows: used by the PIC's PCI scan (type 0 window for device `d` at `+0x20000 + d * 0x1000`, device 0 skipped; [PCI configuration access](#pci-configuration-access-0xffb6afc0-pcireg_type0_cfg_addr-0xffabed10), and `CFG_TYPE0_BASE` in [the extra unit](registers-extra.md), SGI's Linux header). `+0x80000` external translation RAM accessors (`pcireg_ext_ate_*`) exist in the shared code; whether the PIC has that RAM is unknown (a PIC specification would settle it).
+  accessor names them, so nothing the shipped software does depends on their contents. SGI's Linux header names them the write
+  request RAM (lower data, upper data, parity; [the Altix table](#against-sgis-altix-linux-code-linux-53-pin-4d856f72c10e)); there is no software dependency beyond the zeroing.
+- `+0x20000` configuration windows: used by the PIC's PCI scan (type 0 window for device `d` at `+0x20000 + d * 0x1000`; the SAL runtime skips device 0, the IP35 PROM [probes it](facts-outside-census.md#empty-slot-configuration-reads); [PCI configuration access](#pci-configuration-access-0xffb6afc0-pcireg_type0_cfg_addr-0xffabed10), and `CFG_TYPE0_BASE` in [the extra unit](registers-extra.md), SGI's Linux header). `+0x80000` external translation RAM accessors (`pcireg_ext_ate_*`) exist in the shared code; whether the PIC has that RAM is unknown (a PIC specification would settle it).
 
 ## Access sequences
 
@@ -179,8 +179,8 @@ attach sequence below; no routine names what they hold.
    Constants: established (audit: literal 2 and 3 of `pic.o` against gp 0x7800).
 10. `pcireg_intr_mode_set(0)`, read the target-flush register (`pcireg_tflush_get`, the read is the operation: inferred).
 11. On revision 1 set the response buffer bits at +0x280 and +0x288 (above); then per slot: slot info, address
-    space, device init, PCI-X rbar init, device attach; last, for a device whose two identity words equal 4116
-    and 423, clear the low ten bits of the timeout register `+0xc0` (`pcireg_timeout_bit_clr(0x3ff)`;
+    space, device init, PCI-X rbar init, device attach; last, for a device whose two identity words equal `0x1014`
+    and `0x01a7`, clear the low ten bits of the timeout register `+0xc0` (`pcireg_timeout_bit_clr(0x3ff)`;
     meaning unknown).
 
 **Direct map set-up (established: `pcibr_directmap_init`, `IP35/.../IP35boot/pcibr.o` at 0x1080, 300 bytes, read in full, with the
@@ -209,9 +209,9 @@ is the one meant (the setters touch `+0x80` in every chip-type path) and that "2
 
 **Programmed-I/O flush workaround (established: `pic_pio_flush_new`, `issue_force_interrupt`, `pio_spin_wait`).**
 For chip type 2 and certain devices, the driver takes a spin lock and picks a pin from a per-chip mask (the mask
-is the byte-wide word at record +2744, initially 255, and the chosen pin is removed from it; which pins are allowed
+is the 32-bit word at record +2744, initially 255 (`lw` at 0x138c, `sw` at 0x1424 in [the readings](readings/IP35-pic.o.md)), and the chosen pin is removed from it; which pins are allowed
 depends on the device: the mask is ANDed with 0xd0 when a byte field of the device record equals 1 and its two
-identity words are 4265 and 4106, otherwise with 0xcc, or 0x88 when `get_chimera_type` returns 3 and
+identity words are `0x10a9` and `0x100a`, an IOC4, otherwise with 0xcc, or 0x88 when `get_chimera_type` returns 3 and
 `pciio_info_bus_get` returns 2; the meaning of those tests is not read). It writes the pin's per-pin host address vector 237 (0xed)
 (`pcireg_intr_addr_vect_set`) and, as the address (`intr_addr_addr_set`), the address of the counter at +80 of the
 caller's flush record. `issue_force_interrupt` then zeroes that counter and forces the interrupt by writing the value
@@ -461,7 +461,7 @@ vendor driver's flag routine and what public software sets; no PIC specification
   little-endian device that moves multi-byte quantities, keeps 32-bit units intact, and makes the CPU flip the low
   address bits when it touches halfwords or single bytes of such a structure (the header gives the flip as 2 and 3). That
   matches the lane maps above in both directions.
-- **Public consumers (established as established, not silicon).** Linux `linux-ip35` at
+- **Public consumers (established as software, not silicon).** Linux `linux-ip35` at
   `9f613a321ea03fb91bd9947cca7dda2888ccb447`, `arch/mips/pci/pci-sgipic.c` line 257 sets bit 19 and coherent on each PIC
   slot, line 226 sets address bit 55, and the PCI-ID fixup at line 432 clears bit 19 for the IOC3. Mainline Linux
   `arch/mips/pci/pci-ip27.c` sets bit 19 on every Bridge slot (line 263 in the `linux-ip35` tree) and clears it for the
@@ -576,7 +576,7 @@ entry, 64-bit attribute and window layouts below.
   IRIX attach sets it unconditionally (established above), so the IRIX I/O page is 16 KiB (inferred from the bit's meaning in S). Agree.
 - **Every register write is a full 64-bit write** (the header's note on erratum PV854697: the chip does not accept a
   write of just bits 31:0 of a 64-bit register). S implements set and clear of bits as read-modify-write of the whole
-  doubleword (`__sn_setq_relaxed`). The chip does not accept narrower writes, and this agrees with the IRIX path, which does 64-bit
+  doubleword (`__sn_setq_relaxed`). The header's statement that the chip does not accept narrower writes agrees with the IRIX path, which does 64-bit
   accesses everywhere except the PROM's 32-bit sequences, which are a conflict: see the question
   [PIC erratum against the PROM's 32-bit accesses](../../questions/altix-io-sn2-cross-check.md#pic-32-bit-register-writes).
 - **Translation entry layout** (S, `pcibr_dmamap_ate32`, 1024 entries, `PCI32_ATE_*`): bit 0 valid, bit 1 coherent (PIC
@@ -672,15 +672,15 @@ say, and none is a measurement.
 |---|---|---|---|
 | PV854697 | all revisions | write 64-bit registers with 64-bit stores | yes: every PIC accessor is `ld`/`sd` |
 | PV854827 | all revisions | fake the "widget 15 present" bit | not read in IRIX; meaning unknown |
-| PV855271 | revision 1 | virtual channel enable (device bit 25) only for 64-bit devices; the default device value leaves it off | not read |
-| PV855272 | revision 1 | runaway interrupt: drop and restore a pin's enable bit around handling | not read |
-| PV856155 | revision 1 | after a PCI-X arbitration error write ones to the four device-broke bits (23:20) of the arbitration register (the driver's comment calls this clearing them) | not read |
+| PV855271 | revision 1 | virtual channel enable (device bit 25) only for 64-bit devices; the default device value leaves it off | yes: bit 25 left clear at slot init, set by a 64-bit channel-1 request ([facts page](facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma)) |
+| PV855272 | revision 1 | runaway interrupt: drop and restore a pin's enable bit around handling | yes: the early-revision enable toggle in `pcibr_intr_func` |
+| PV856155 | revision 1 | after a PCI-X arbitration error write ones to the four device-broke bits (23:20) of the arbitration register (the driver's comment calls this clearing them) | yes: error handler step 8, `0xf00000` |
 | PV856864 | revision 1 | clear enable bits 39 and 9 and set the request timeout to 0x750, so locked read tags time out sooner | yes: the same two bits and 0x750 |
 | PV856866 | revision 1 | never use read response buffers 0, 1, 8 and 9: park them on a device's virtual channel 3 | yes: 0xf000f in both buffer registers marks exactly buffers 0 and 8 (even) and 1 and 9 (odd) |
 | PV862253 | revision 1 | do not enable request-path parity checking (control bit 29) | yes: bit 29 set unless revision 1 |
-| PV867308 | revisions 1 and 2 | treat link-layer sequence-number and CRC receive errors as fatal; SGI's comment says the case was seen only in simulation | not read |
+| PV867308 | revisions 1 and 2 | treat link-layer sequence-number and CRC receive errors as fatal; SGI's comment says the case was seen only in simulation | yes: status bits 21:20 are fatal on revisions 1 and 2 |
 
-This closes the question the register-inventory section left open, why the revision-1 buffer constant reserves
+This also explains why the revision-1 buffer constant reserves
 exactly those buffers: the driver comment says buffers 0, 1, 8 and 9 are unusable on revision A and are assigned to a
 virtual channel nobody uses. Revisions 2 and 3 therefore differ from revision 1 only by the dropped workarounds above,
 as far as these sources go; no source describes any other behaviour difference between revisions, and none states what
@@ -700,7 +700,7 @@ side.
 | Second head | Block at +0x800000 of the same widget (`PIC_BUS1_OFFSET`) | One PIC structure per bus, each base supplied by firmware; no source read gives the second bus an address | inferred for the Altix correspondence |
 | Interrupt delivery | Packets to the Bedrock addressed through the destination registers | Same registers; the kernel clears the pin enable, rewrites the 48-bit address field, sets the enable and forces the pin | established |
 | Error handling | The kernel decodes the error registers (error routine, table above) | Kernel hands the error interrupt (vector 0x33) to firmware | established |
-| Page size | Control bit 21 always set (16 KiB pages) | Bit 21 set when the kernel page size is 16 KiB or more, clear for 4 KiB | established |
+| Page size | Control bit 21 always set (read as 16 KiB pages) | Bit 21 set when the kernel page size is 16 KiB or more, clear for 4 KiB | established for the writes; that the IRIX bit means 16 KiB is inferred |
 | Where the PIC is | Origin 350 MPX module: on a PCI riser card (guide 007-4566-001, printed pages 135 and 138); the compute module with the IO9 is not read here. Two buses of two slots | On the PCI riser card of the compute module (guide 007-4660-001 p.105, as cited on the Altix 350 page, not re-read here); two buses of two slots | established for the MPX module and the Altix 350 |
 
 **The base I/O cards on a PIC bus.** The IO9 and the IO10 are not PIC revisions or risers. They are PCI cards in bus 1
@@ -719,9 +719,9 @@ use only (inferred). The `bridge_sanity` part list in [facts-outside-census.md](
 
 ## Reset expectations
 
-Unknown for every register except as stated under "Reset values" above (the interrupt enable is zero by the header; control `0x0f00320f`, request timeout `0xfffff` and Device 0 to 3 `0x18001000`, `0x18001002`, `0x18001004`, `0x18001005` are **inferred** expectations from the PROM's self-test and the XBridge sibling, not reset values: the basis is in the table under Reset values above, and they fill no register entry): no routine reads a register before writing it in the attach sequence, apart from
-read-modify-write of control and enable (so it expects whatever the hardware presents, and clears or sets
-listed bits). The attach itself writes: `+0x110` 0x7f, `+0x120` 0x6db6db, `+0x118` 0, the banks and entries zero.
+Unknown for every register except as stated under "Reset values" above (the interrupt enable is zero by the header; control `0x0f00320f`, request timeout `0xfffff` and Device 0 to 3 `0x18001000`, `0x18001002`, `0x18001004`, `0x18001005` are **inferred** expectations from the PROM's self-test and the XBridge sibling, not reset values: the basis is in the table under Reset values above, and they fill no register entry): apart from the identification, mode, speed and target-flush reads, the attach reads no register before writing it except by
+read-modify-write (Control, enable, Device, the response-buffer and, for one device type, the timeout register), so it expects whatever the hardware presents and clears or sets
+listed bits. The attach itself writes: `+0x110` 0x7f, `+0x120` 0x6db6db, `+0x118` 0, the banks and entries zero.
 
 The IP35 PROM routine at 0xc00000001fc41f38 (read in full, 0xc00000001fc41f38 to 0xc00000001fc41fb4) clears the interrupt registers before the
 kernel runs, and it has two paths on the identification word. For parts 0xd102 and 0xd112 with manufacturer 36 it
@@ -729,8 +729,7 @@ stores 64-bit zero to `+0x108` and 64-bit all-ones to `+0x110` (established). On
 the 32-bit stores at `+0x10c` and `+0x114` (0xffff); a 32-bit store of zero to `+0x12c` sits in the delay slot of the common return, so it runs on the PIC path too (true of that routine only: the bridge diagnostic below does 32-bit accesses on the PIC path). So the census rows of the PROM `sw` stores at `+0x10c` and `+0x114` belong to a Bridge-family path, not to the PIC, and the `+0x12c` row is shared: the scanner assigned them to the PIC because it kept the part-number
 variant after the manufacturer check failed, and it missed the PIC stores because the PROM image was split after each
 return. Both are fixed: a failed manufacturer check withdraws the variant and routines are cut by control flow, so the
-census now has the 64-bit PIC stores under `pic` and the 32-bit stores under `probe?` (chip not named). The register table's `4,8` widths for
-`+0x108`, `+0x110` and `+0x128` and the `+0x110` constant 0xffff come from those rows; the PIC value the PROM
+census now has the 64-bit PIC stores under `pic` and the 32-bit stores under `probe?` (chip not named). The PIC value the PROM
 writes to `+0x110` is all-ones, the kernel's is 0x7f.
 
 ## PROM bridge diagnostic (0xc00000001fc4ca98)
@@ -762,8 +761,9 @@ did not follow, so none of these sites were in the census. Read in full, 0xc0000
 - The write to +0x7c is on the low word of slot +0x78, which this page lists as read-only (its only accessor is
   a getter, `linkside_err_addr_get`: inferred). The routine does not check that the write was ignored. What a
   PIC does with it is unknown.
-- Register roles are unknown from this routine. The 0xa5a5/0x5a5a pattern, the bit 24 test and the +0x10c and
-  +0x114 values are what the code does, not what the registers mean.
+- The patterns are a register test. The later stores make `+0x34`/`+0x3c` an interrupt destination, `+0x12c` the host-error
+  number, `+0x10c` bit 24 an enable and `+0x104` bit 24 the status it raises ([the 0x7c write](facts-outside-census.md#the-0x7c-write-in-the-prom-bridge-diagnostic),
+  [the diagnostic's destination](facts-outside-census.md#bridge-diagnostic-the-bedrock-addresses-it-builds-its-interrupt-destination-and-the-credit-table)); software expectations, inferred for the chip.
 - With mode bit 0x40 clear the routine first reads +0x2c, +0x24, +0x204, +0x20c, +0x214 and +0x21c (all `lw`) and compares
   them with fixed values (see above); the instructions in the routine store nothing to +0x24.
 
@@ -985,7 +985,7 @@ Two things are allocated, in this order. Established unless marked.
 | interrupt enable | `+0x108` | OR `1 << n` | `0xffaba1a0` | established |
 | flush read | `+0x50` | read | `0xffab62d0` | established |
 
-The value left in `int_device` after the attach reset (`0x6db6db`, all lines to device 3, written once at `0xffb6e38c`) is replaced one field at a time. For an IOC4 in slot 1 and a SATA controller in slot 3, each with interrupt pin A (pin 1; the pin value is the device's, not read here), the lines are 1 and 3 (these are the scan's slot numbers, which are Linux device number minus one: Linux devices 1 and 3 give lines 0 and 2, see the pin rule below): `int_device` field 1 becomes 1 (`0x6db6cb` from `0x6db6db`; field 3 becomes 3, which it already is), `+0x138` gets the IOC4's irq in 55:48 and the address, `+0x148` gets the SATA controller's, and bits 1 and 3 of `+0x108` are set (on top of the late-init OR constant below). The irq numbers are the first free ones in `0x3c` to `0xe6` unless the kernel requests one through `SN_SAL_IOIF_INTERRUPT` (alloc, a request of -1 picks one); with no request, the first line allocated in the scan gets `0x3c` and the next `0x3d`; devices on the same bus and line index get the same irq number in separate records, which share one target. The address is the hub provider's, `nasid << 36 | 1 << 47 | SH_II_INT0` (chosen slice 0) or `SH_II_INT1` (any other slice) with the **target** node's NASID: read in full and checked in the listing (`hub_intr_alloc` `0xffb73df0`, address builder `0xffb739e0`; the hub table is `0xffc2b8e8`, node record `+0x2d8`), the same expression as the 2.4 kernel. How the target node and slice are chosen, the irq search, and the stores that point `SH_II_INT0`/`SH_II_INT1` at a processor are in [the SHub interrupt page](../shub/interrupts.md#the-firmwares-interrupt-allocator-sn_sal_ioif_interrupt) (established, SAL 5.04 and 4.90 identical). The tables at `0xffc2b0b8` (type 4) and `0xffc2b188` (type 5) mentioned earlier are address-translation methods, unrelated. Two lines of one bus that map to the same line index get the same irq number in separate records (share count 2), as the SHub page states.
+The value left in `int_device` after the attach reset (`0x6db6db`, all lines to device 3, written once at `0xffb6e38c`) is replaced one field at a time. For an IOC4 in scan slot 0 and a SATA controller in scan slot 2 (Linux devices 1 and 3, as on an IO10), each with interrupt pin A (pin 1; the pin value is the device's, not read here), the lines are 0 and 2 (see the pin rule below): `int_device` field 0 becomes 0 and field 2 becomes 2 (`0x6db698` from `0x6db6db`), `+0x130` gets the IOC4's irq in 55:48 and the address, `+0x140` gets the SATA controller's, and bits 0 and 2 of `+0x108` are set (on top of the late-init OR constant below). The irq numbers are the first free ones in `0x3c` to `0xe6` unless the kernel requests one through `SN_SAL_IOIF_INTERRUPT` (alloc, a request of -1 picks one); with no request, the first line allocated in the scan gets `0x3c` and the next `0x3d`; devices on the same bus and line index get the same irq number in separate records, which share one target. The address is the hub provider's, `nasid << 36 | 1 << 47 | SH_II_INT0` (chosen slice 0) or `SH_II_INT1` (any other slice) with the **target** node's NASID: read in full and checked in the listing (`hub_intr_alloc` `0xffb73df0`, address builder `0xffb739e0`; the hub table is `0xffc2b8e8`, node record `+0x2d8`), the same expression as the 2.4 kernel. How the target node and slice are chosen, the irq search, and the stores that point `SH_II_INT0`/`SH_II_INT1` at a processor are in [the SHub interrupt page](../shub/interrupts.md#the-firmwares-interrupt-allocator-sn_sal_ioif_interrupt) (established, SAL 5.04 and 4.90 identical). The tables at `0xffc2b0b8` (type 4) and `0xffc2b188` (type 5) mentioned earlier are address-translation methods, unrelated. Two lines of one bus that map to the same line index get the same irq number in separate records (share count 2), as the SHub page states.
 
 ### Which widget a PIC sends its interrupts to (`+0x38` bits 51:48; SAL 5.04 `shub1snprom.bin`)
 
@@ -1017,8 +1017,8 @@ Read in the Ghidra decompiles, with the accessor bodies and their callers checke
   [the SHub interface page](../shub_ii/README.md)). Two other places test the id: `0xffb45510` compares it with 10 at `0xffb45626` and skips
   its widget scan otherwise, so on a node whose `+0xe` is not -1 an id of 11 skips the scan; `0xffb73050` is the interface error handler and
   prints "Xtalk Link failed" for ids 10 and 11. The field is four bits wide and 12, 13 and 15 are the PICs, so none of them can be the
-  host id. On an IP35 host (Origin 350, Tezro) a public capture shows the Bedrock as crossbar port `0xa` and the PICs as `0xb` and `0xf`
-  ([Tezro widgets](../../platforms/ip35/tezro-widgets.md), established for that capture), so the same rule gives `0xa` there (inferred: the IP35 kernel's target is the host's own widget id; the IP35 `+0x38` write was not read). On
+  host id. On a Tezro a public capture shows the Bedrock as crossbar port `0xa` and the PICs as `0xb` and `0xf`
+  ([Tezro widgets](../../platforms/ip35/tezro-widgets.md), established for that capture), so the same rule gives `0xa` there (inferred: the IP35 kernel's target is the host's own widget id; the IP35 `+0x38` write was not read). A plain Origin 350's host id is unknown, inferred `0xb` ([host XIO port](../../software/firmware/ip35/prom-host-xio-port.md)). On
   an Altix 350 the value is whatever the SHub's widget control register holds, which the crossbar sets; no capture or held document gives it, so `0xa` or `0xb` stays
   **inferred**. Settles it: the SHub widget control register (bits 3:0) read on an Altix 350, or a PROM console trace of the link it picks as master.
 - **The address half.** Bits 47:0 of `+0x38` get what is inferred to be the error interrupt's address (`0xffb6cfec`, late error set-up
@@ -1087,7 +1087,7 @@ Not read: the EFI side's use of the record (`AltixPciDeviceInit`, `0x285f40` in 
 
 ### Late error interrupt set-up (`0xffb6cef0`, bus provider `+0x88`, run by `IOIF_INIT` and the first `0x55`)
 
-Short and read in full. Allocate irq `0x33` from the hub provider's `+0x28` (NASID at record `+0x102`, target and slice both all ones); a negative result prints "WARNING: pcibr_error_intr_init: Interrupt allocation failed!" and the code carries on with whatever the record held. Then: `+0x38` low 48 bits = the allocated record's address word (`0xffab57a0`, a read-modify-write that keeps bits 63:48), `+0x128` = the record's irq (`0xffabb4a0`); for a type-3 bridge only (a TIO, not this PIC) the eight per-pin address registers are initialised. Then `+0x108` (interrupt enable) is read, ORed with `0x7eff7ffefe00` and written (`0xffab9980`, `0xffab9c30`); for a PIC whose revision test passes (revision 1: bit 39 and bit 9 are cleared from the constant, `& 0xffffff7ffffffdff`) `+0x28` is first written `0x750`. A flush read of `+0x50` follows. The OR constant `0x7eff7ffefe00` and the two ANDs (`0xffffff7fffffffff`, then `-513`) were read in the listing (`0xffb6d0d6`, `0xffb6d1a6`, `0xffb6d1c0`); the `0x00003eff7ffffe00` constant in the audit notes at the end of this page belongs to a different binary and is not a conflict.
+Short and read in full. Allocate irq `0x33` from the hub provider's `+0x28` (NASID at record `+0x102`, target and slice both all ones); a negative result prints "WARNING: pcibr_error_intr_init: Interrupt allocation failed!" and the code carries on with whatever the record held. Then: `+0x38` low 48 bits = the allocated record's address word (`0xffab57a0`, a read-modify-write that keeps bits 63:48), `+0x128` = the record's irq (`0xffabb4a0`); for a type-3 bridge only (a TIO, not this PIC) the eight per-pin address registers are initialised. Then `+0x108` (interrupt enable) is read, ORed with `0x7eff7ffefe00` and written (`0xffab9980`, `0xffab9c30`); for a PIC whose revision test passes (revision 1: bit 39 and bit 9 are cleared from the constant, `& 0xffffff7ffffffdff`) `+0x28` is first written `0x750`. A flush read of `+0x50` follows. The OR constant `0x7eff7ffefe00` and the two ANDs (`0xffffff7fffffffff`, then `-513`) were read in the listing (`0xffb6d0d6`, `0xffb6d1a6`, `0xffb6d1c0`); the `0x00003eff7ffffe00` constant in the IRIX attach (step 9 of [the access sequences](#access-sequences)) belongs to a different binary and is not a conflict.
 
 
 ### What widens the device mask: the IX-brick base I/O bus (SAL 5.04)
@@ -1257,7 +1257,7 @@ Make the load take a synchronous machine check, with these effects:
 
 1. PIC `+0x100` bit 11 (PCI mode) or bit 34 (PCI-X mode) set; `+0x170` shows the same bit; the PCI error address registers hold the configuration address. If the matching enable bit is set, the error interrupt fires, which the PROM avoids by masking.
 2. A bus-check machine check, contained (`us` = 0, not corrected), reaching PALE_CHECK with the faulting IIP.
-3. Writing `+0x110` bit 6 clears the view and multiple-error registers; leave the status bits alone unless the group-clear bits are written.
+3. Writing `+0x110` bit 6 clears the view and multiple-error registers; clear a status bit only when its own position is written ([error bits and clears](facts-outside-census.md#error-bits-and-clears); whether a PIC honours the Bridge group strobes is unknown).
 4. Leave the SHub II and processor-interface error registers unmodelled until a source names the SHub 1 ones: the 2.4 SN2 tree's `hubii_check_widget_disabled` reads SN1-style widget registers and was not shown to apply.
 
 "All ones plus the PIC bits, no machine check" also boots this PROM (vendor `0xffff` is absent), but it takes a different path: the slot is marked in the valid-device mask (`+0xac`), which a faulted read never does. It also contradicts SGI's statement that a read gets a bus error. Treat it as inferred, not the hardware behaviour.
@@ -1341,3 +1341,22 @@ See [questions/pic-field-and-revision-open.md](../../questions/pic-field-and-rev
 | board wiring | [Which widget a PIC sends its interrupts to](README.md#which-widget-a-pic-sends-its-interrupts-to-0x38-bits-5148-sal-504-shub1snprombin) and [what widens the device mask on the IX-brick base I/O bus](README.md#what-widens-the-device-mask-the-ix-brick-base-io-bus-sal-504). |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 1831d0057cd3 on 2026-12-24: 25 gaps fixed, 12 hardware-only, 14 model approximations listed below.
+
+- Control `0x0f00320f`, timeout `0xfffff` and the four Device words are loaded at reset; only the enable reset is stated, the rest are inferred.
+- Every PIC reports revision 3, with identity bit 0 set outside the test-fixture profile.
+- Widget status reads 0 (never PCI-X); only the SHub profile serves the read, the others log it as unsupported.
+- An empty-slot configuration read faults and latches bit 11 (never 34); the SHub profile returns all ones with no fault; device 0 is treated as empty.
+- The Control write mask drops bits firmware and IRIX write: 55:48 always, parity enables 31:29 outside the SHub profile.
+- The Device write mask `0x18583fff` drops bits 25, 18 and 16, which the PROMs or IRIX set.
+- The direct-map mask drops bit 17, the add-512-MiB field.
+- Interrupt clear is per bit, ignores the group strobes, and re-sends a packet for a written pin still high and enabled.
+- Packets are `0x100 | level` on a rising edge or on enabling a high pin, levels outside 7 to 127 are refused, and a held input is re-raised after 1 ms.
+- A force on a disabled pin sends nothing (SHub force-always excepted), and the SHub profile delays a forced packet by 1 us.
+- `+0x120` is stored with no effect; `+0x48`, `+0x280` and `+0x288` are stored only on the SHub profile and otherwise read 0.
+- PIO and DMA byte placement under Device bits 13 and 19, Control bits 9 and 22 and address bit 55 is chosen per profile; PIC's is unknown.
+- An eight-byte PIO is two 32-bit cycles, high half first (low half first with Control bit 9 clear), and ragged DMA ends are written in pieces.
+- Apart from the empty-slot configuration read's bit 11, PCI transaction failures set no status; none raises an error interrupt.
