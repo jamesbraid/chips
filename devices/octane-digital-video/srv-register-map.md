@@ -489,7 +489,7 @@ register `0x26` (38) = `0xa0`: field-interrupt enable bits 7 and 5 are set at re
 **Step 11, `_srv_init_TMI`**: board-record byte +260 and the revision nibble select small changes to the default tables (not decoded); then
 `srvInitTMIRegs`: GAL direct 3 = 4, GAL direct 3 = 0, GAL direct 6 = `0x40`, GAL direct 7 = 0, GAL direct 5 = 5; delay 500 us;
 TMI indirect table `80=00 82=00 83=00 84=02 85=80 86=00 87=13 88=00 89=c8 8a=01 8b=2f 8c=c0 8d=01 8e=40 92=00 94=00 95=04`
-(16-bit registers, written through `MgrasWriteBfifo`; how that squares with the byte-wide access rule of README 2.2, when each value here is one byte, is U: re-read `srvInitTMIRegs` in `srv.a`); delay 500 us; GAL direct 5 = 12; delay 500 us; TMI indirect table
+(`srv_tmiind_tbl` keeps each value in a 16-bit software shadow, and `srv_tmiind_update_reg` writes the index to GAL direct 6 and the value to direct 7 through `MgrasWriteBfifo` with a count of 1, which stores one byte: the low 8 bits reach the chip, and every value here fits; 6.5.30 `srv.a`, and `MgrasWriteBfifo` in the IP30 `mgras.a`); delay 500 us; GAL direct 5 = 12; delay 500 us; TMI indirect table
 `60=f3 61=00 62=80 63=02 64=f3 65=00 66=80 67=02 68=f3 69=00 6a=80 6b=02 6c=f3 6d=00 6e=80 6f=02 70=00 71=00`; delay 500 us;
 GAL direct 5 = 0. Then bit 240 (GAL indirect 26 bit 0) = 1. There is **no poll** of TMI indirect 129 here (README section 12).
 
