@@ -33,7 +33,7 @@ Established means the manual states the fact. Inferred means a reasoned reading 
 | 1 | `04090944131210084dc0e0ffe0c0ffff` | 52 |
 | 0 | `010404200b0d0b4704e0ff60c3ffc0ff` | 53 |
 
-The data-ones column counts the mask alone. The check-bit identity column adds one more, so the manual's printed row totals are 54 or 53. Each of the 128 data columns, read down the nine masks, has three or five ones: 84 columns have three and 44 have five. Established (printed p. 178).
+The data-ones column counts the mask alone. The check-bit identity column adds one more, so the manual's printed row totals are 54 or 53. Each of the 128 data columns, read down the nine masks, has three or five ones, as the count printed under each column shows. Established (printed p. 178, Table 9-5). Counting that row, 84 columns have three and 44 have five.
 
 Index Store Data (S) writes one 128-bit quadword: one doubleword comes from CP0 TagHi and TagLo, the other is zero-filled, and ECC[9:0] is stored as given by software from the CP0 ECC register (register 26), while the secondary tag and MRU bit stay intact (R10000 manual v2.0 printed p. 202). Established. The address names the quadword by the physical address and the way by PA[0]; the manual does not say which doubleword the TagHi/TagLo pair fills. The matrix does not establish the guest's byte order for a 128-bit quadword. It also does not establish the hardware's syndrome decoder.
 
@@ -93,7 +93,7 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 | 0 | `1ff1111` | 13 |
 
 - Which tag bit sits in which mask column is not printed with the matrix beyond the column numbers. The IRIX kernel builds the 26-bit word as: bits 25:22 are TagHi[3:0] (physical address bits 39:36), bits 21:4 are TagLo[31:14] (physical address bits 35:18), bits 3:2 are the two VIndex bits (TagLo[8:7]) and bits 1:0 are SState (TagLo[11:10]). Established; it agrees with the field widths of the manual's tag register figure (18, 4, 2 and 2 bits, printed p. 281), but the manual does not state the column assignment.
-- The ECC field of a secondary tag is TagLo bits 6:0, so a CACHE Index Load Tag (S) returns these bits and an Index Store Tag (S) writes them. Established (printed p. 281, Figure 14-30). A tag write always rewrites the whole tag, so the check bits are generated again with it (printed p. 200, Hit Writeback Invalidate (S) step 5).
+- The ECC field of a secondary tag is TagLo bits 6:0, so a CACHE Index Load Tag (S) returns these bits and an Index Store Tag (S) writes them. Established (printed p. 281, Figure 14-30). Index Store Tag (S) writes every tag field, ECC included, as given, and puts TagHi[31] into the MRU bit (printed p. 196). Hit Writeback Invalidate (S) rewrites the whole tag and generates its ECC (printed p. 200, step 5). Established.
 - The IRIX kernel's tag-ECC helper uses these same seven masks in the same order. Established, and an independent transcription check of the table above.
 - An uncorrectable tag error posts a Cache Error with the TA field and SIdx set, and the processor asserts SysUncErr* for one SysClk cycle. A correctable tag error is corrected in line and signalled with SysCorErr* for one SysClk cycle. Established (printed p. 179).
 - NEC UM4 reprints the same table (printed p. 196, Table 9-6) with identical rows, so the R12000 and R12000A documents give the same matrix. Established that the manual prints it; that the silicon uses it is inferred, because Appendix B and C list no change to it.
@@ -135,7 +135,7 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 
 - R12000 and R12000L: NEC UM4 reprints chapter 9 including both matrices unchanged and Appendix B lists no change to secondary-cache error protection. Inferred equal to the R10000. One Appendix B item touches delivery: on the R12000, when a cache error is detected, all instruction graduation is inhibited from the following cycle (B.18, printed p. 353), so fewer instructions graduate between detection and the exception than on the R10000 (inferred).
 - R12000A: adds a read-only 9-bit syndrome of the most recent secondary data error in performance control 0 bits 31:23. Established (NEC UM4 Appendix C, printed p. 358). See [the R12000A page](../r12000a_variant/README.md).
-- R14000 and R16000: no manual for either is held (the Library was searched under both names and the NEC and MIPS manuals for the R10000 and R12000 family are the latest). IRIX reads the syndrome field on every implementation `0x0f` part, which makes its presence established; matrices and delivery are inferred unchanged. Unknown: a published R14000 or R16000 user's manual or a fault-injection capture would settle it.
+- R14000 and R16000: no manual for either is held (the Library was searched under both names and the NEC and MIPS manuals for the R10000 and R12000 family are the latest). IRIX reads the syndrome field on every implementation `0x0f` part, inferred from software for its presence; matrices and delivery are inferred unchanged. Unknown: a published R14000 or R16000 user's manual or a fault-injection capture would settle it.
 
 ## Errata and workarounds
 
@@ -186,3 +186,13 @@ What the held documents say about where the processor's error signals and the SC
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 10 hardware-only, 5 model approximations listed below.
+
+- ECC check bits are stored, never generated or checked, so no syndrome is computed. Partial: the full syndrome decoder; ECC[9] with one other bad bit.
+- No Cache Error is posted and CacheErr reads zero, so ERL, the vector and the D and SIdx fields never change. Partial: the D and TA bit values.
+- Invalidation stores zero tag check bits, where Hit Writeback Invalidate (S) generates them (printed p. 200).
+- Cache arrays read zero after reset, where the manual leaves them undefined.
+- The syndrome field in performance control 0 bits 31:23 on the R12000A, R14000 and R16000 reads zero. Partial: whether that field holds a value after a real error on the R14000 and R16000.
