@@ -11,7 +11,7 @@ installation guide 007-3502-003, p. 11, prints an example line reading 12.0, whi
 `rad_dd.o` is the driver that runs it there is **inferred** from the build carrying it; the only other PCI audio driver in that build, `mad_dd.o`, probes the ICE1724 (PCI 1412:1724).
 
 - **Established.** `rad_init` registers PCI vendor `0x10a9` (4265) and device `0x0005` with no flags in the IP27, IP30, IP32
-  and IP35 builds (`rad_dd.o`; the offsets here are those of the objects in [readings/](readings/). [facts-outside-registers.md](facts-outside-registers.md) also cites an IP27 6.5.30 object whose offsets differ (`rad_halt` is at `0x7408` there and `0x50a0` in the readings); which release `readings/IP27-rad_dd.o.md` was made from is not recorded in it, and hashing the two objects would settle it. IP35 SHA-256 `e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc`, `rad_init`
+  and IP35 builds (`rad_dd.o`; the offsets here are those of the objects in [readings/](readings/). The readings' IP27 offsets are those of the 6.5.30 object (SHA-256 `7928b382`; `rad_halt` at `0x50a0`). [facts-outside-registers.md](facts-outside-registers.md) gives `0x7408` for it, a file offset: `.text` starts at `0x2368` (**established**). IP35 SHA-256 `e19248075cd2bb245f722f6b10792db5629f199eb71b7276eae87ecaec5438fc`, `rad_init`
   at `0x5110`; IP30 `0x4e9c`..`0x4ea0`; IP27 `0x506c`; IP32 `0x5074`).
 - **Established.** `rad_attach` (IP35 `0x4fb4`) maps window space 7 for 32 bytes (config) and space 8 for 8192 bytes (BAR0), reads config
   `0x08` (size 4), and uses bits 7:4 as a board number; board 12 sets PCI priority 2, every other board priority 1
@@ -68,7 +68,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 3 gaps fixed, 11 hardware-only, 24 model approximations listed below. Partial: whether the position-B words carry a UST latch in bits 17:0; `registers.md` lists one for them, but bits 17:4 of `0x18`, `0x10`, `0x08`, `0x28` and `0x20` carry analog-output or subcode counts.
+Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 12 hardware-only, 24 model approximations listed below.
 
 - Reset: the model zeroes every register, descriptor, position, pointer and subcode word; no reset value is recorded.
 - BAR0 size: the model's sizing write reads back `0xffffe000`; the BAR size is unknown.
@@ -88,7 +88,7 @@ Last read at 1831d0057cd3 on 2026-12-24: 3 gaps fixed, 11 hardware-only, 24 mode
 - Genlock: field events alternate `0x80` and `0x100` by parity, and the `0x34` sync flags stay zero. Which bit marks which field and the polarity are unknown.
 - Subcode windows: an Octane 4-byte access at `+0` selects the low half, and every subcode record is zero. Physical packing and record contents are unknown.
 - Subcode rate: MediaIO gives one record per parent frame, while the page calls its rate unknown. Octane AES3 gives one per 192-frame block at 48 kHz; the block size is inferred.
-- Positions: counts are frames, the UST latch goes only into the A words, and a subcode channel moves only bits 17:4. The latch rule is inferred and shared-field behaviour unknown.
+- Positions: the UST latch goes only into the A words, and a subcode channel moves only bits 17:4, though the driver's running update reads bits 31:18 of that word. Shared-field behaviour is unknown.
 - Host timing: a 40 ms output lead, a 50 ms input hold and a 170 ms output queue. No hardware source describes them.
 - Board 13 analog: the analog enables log unimplemented and start nothing, though the analog channel registers are on the die (inferred).
 - Board 13 `0xa8` and `0xac`: log unimplemented and read zero; whether the silicon implements them is unknown.

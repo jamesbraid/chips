@@ -124,7 +124,7 @@ doc = "Sample-position register, ADAT input, position B; also the ADAT-input sub
 
 [registers.pos_adat_in_b.fields]
 frame_count = { bits = [31, 18], grade = "established", doc = "14-bit frame count; the driver masks it with 0x3fff after the shift" }
-ust_latch = { bits = [17, 0], grade = "inferred", doc = "Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred" }
+subcode_position = { bits = [17, 4], grade = "inferred", doc = "Position of the ADAT-input subcode channel as rad_start_dma reads it (shift 4, mask 0x3fff)" }
 
 [registers.pos_aes_in_a]
 offset = 0xc
@@ -148,7 +148,7 @@ doc = "Sample-position register, AES3 input, position B; also the AES3-input sub
 
 [registers.pos_aes_in_b.fields]
 frame_count = { bits = [31, 18], grade = "established", doc = "14-bit frame count; the driver masks it with 0x3fff after the shift" }
-ust_latch = { bits = [17, 0], grade = "inferred", doc = "Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred" }
+subcode_position = { bits = [17, 4], grade = "inferred", doc = "Position of the AES3-input subcode channel as rad_start_dma reads it (shift 4, mask 0x3fff)" }
 
 [registers.pos_analog_in_a]
 offset = 0x14
@@ -172,7 +172,7 @@ doc = "Sample-position register, analog input position B in bits 31:18; the anal
 
 [registers.pos_analog_b.fields]
 frame_count = { bits = [31, 18], grade = "established", doc = "14-bit frame count; the driver masks it with 0x3fff after the shift" }
-ust_latch = { bits = [17, 0], grade = "inferred", doc = "Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred" }
+out_frame_count = { bits = [17, 4], grade = "established", doc = "Analog output's position B; rad_start_dma waits for it to change after the enable" }
 
 [registers.pos_adat_out_a]
 offset = 0x1c
@@ -196,7 +196,8 @@ doc = "Sample-position register, ADAT output, position B. The upper 14 bits coun
 
 [registers.pos_adat_out_b.fields]
 frame_count = { bits = [31, 18], grade = "established", doc = "14-bit frame count; the driver masks it with 0x3fff after the shift" }
-ust_latch = { bits = [17, 0], grade = "inferred", doc = "Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred" }
+subcode_block_count = { bits = [17, 4], grade = "established", doc = "Count of output subcode blocks" }
+subcode_half = { bits = [0, 0], grade = "established", doc = "Half of the output subcode buffer the hardware is sending" }
 
 [registers.pos_aes_out_a]
 offset = 0x24
@@ -220,7 +221,8 @@ doc = "Sample-position register, AES3 output, position B. The upper 14 bits coun
 
 [registers.pos_aes_out_b.fields]
 frame_count = { bits = [31, 18], grade = "established", doc = "14-bit frame count; the driver masks it with 0x3fff after the shift" }
-ust_latch = { bits = [17, 0], grade = "inferred", doc = "Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred" }
+subcode_block_count = { bits = [17, 4], grade = "established", doc = "Count of output subcode blocks" }
+subcode_half = { bits = [0, 0], grade = "established", doc = "Half of the output subcode buffer the hardware is sending" }
 
 [registers.pos_analog_out_a]
 offset = 0x2c

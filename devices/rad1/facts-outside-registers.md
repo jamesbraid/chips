@@ -459,8 +459,8 @@ result, so these show intent, not hardware readback or writable bits.
   `0x20000603`/`0x0000ffff`. All seven decode to the intended rate exactly with the layout in the clock section.
   **Established**, taken from a guest run on an emulator's RAD1 model with the `0xa0` writes logged (the
   words are the driver's; the raw log was not kept). IRIX also writes `0x0200000N` to `0xa0` with no select bit; it loads
-  no generator (**inferred**), and bit 25 and flag bits 10:9 of `0xa0` have **unknown** meaning. The divisor field is
-  9 bits wide (**inferred**: Linux ORs flags above a divisor it never makes wider). Linux brackets each generator
+  no generator (**inferred**), and bit 25 and flag bits 10:9 of `0xa0` have **unknown** meaning. The drivers use eight divisor bits,
+  7:0 ([`clockgen_load`](registers.md#register-clockgen_load)); whether bit 8 belongs to the divisor is **unknown**. Linux brackets each generator
   load with `0x80` = `0xffe20000 | (0x100 << n)` before and `0xffe20000` after, and IRIX does the same
   (**established**); what the bracket does in hardware is **unknown**. The rate before any generator is
   loaded, and what generator 3 clocks, are **unknown**; Linux uses generator 0 for analog input, 1 for analog output and
@@ -793,6 +793,8 @@ is **inferred** to reload from the entry at each lap.
   its parent: type 6's position is `0x10` (type 2's B) and type 7's is `0x08` (type 4's B). Analog input and analog output
   share `0x18` as B, the input in bits 31:18 and the output in bits 17:4. The driver table also holds a 32-bit word per type,
   `0x100` for types 0 to 3 and `0x200` for types 4 to 7, whose use is undecoded (**unknown**).
+  The shift of 4 for types 6 and 7 is used at start only: `rad_update_dev` takes their running count from bits 31:18 of the
+  same word, a fixed shift (**established**; IP30 `rad_dd.o` `0x3f40`).
 - Subcode output channels have no DMA: the two output subcode types (the driver's types `-1` and `-2`, parents types 3 and 5) are
   written through BAR0 windows and enabled by `0x70` bit 6 (see [Subcode channels](#subcode-channels)). The start routine
   refuses them with a console error. Enable bit for the data channels is bit 2 for types 6 and 7 and bit 0 for types 0 to 5;
@@ -824,7 +826,7 @@ is **inferred** to reload from the entry at each lap.
 
 In the IP27 start block mode 12 writes only `0x90` (no `0x84`, `0x88`, `0x8c`, no mux write), a narrower set than modes 7 and 13;
 the later IP30 writes to `0x8c` and `0x88` in the table come from the IP30 object. Shadow `0x7244` for `0x70` first holds `0x580`
-and is then overwritten with `0x1500`. Teardown (`rad_halt`, 6.5-base `0x76d4` to `0x77b8`, 6.5.30 `0x7408` to `0x74e4`): `0x70`
+and is then overwritten with `0x1500`. Teardown (`rad_halt`, 6.5-base `0x76d4` to `0x77b8`, 6.5.30 `0x7408` to `0x74e4`; the 6.5.30 figures are file offsets, and that object's `.text` starts at file offset `0x2368`): `0x70`
 is written with shadow `0x7244` OR `0x100` for every mode except 13, which writes nothing there; mode 12 writes `0x88` = 2 then 0 as well.
 `rad_halt` has the same branch shape in the IP27, IP30 and IP35 objects (a compare with 13 skips the `0x70` store, a compare with 12 reaches the
 `0x88` stores), so board 12 writes both in each (from the branch structure; the store targets were not decoded in the readings, and the
@@ -837,9 +839,19 @@ earlier 6.5-base reading that put the mode 12 `0x88` writes in place of `0x70` d
   times a scalar, where `device[0x1b0]` takes its low 32 bits from register `0x30` (live, or from status-slot `+0x70`) and its
   upper bits and wrap from the kernel's nanosecond clock divided by a software scalar. `device[0x1b0]` advances only while a
   DMA runs. No RAD1 register holds MSC or UST as such. **Established.**
-- A position register's low 18 bits are a UST latch: the driver replaces the low 18 bits of its `0x30`-based UST with them,
-  handling the borrow. A device that advances a position count should latch `0x30` modulo 2^18 into bits 17:0 when it does.
-  That the latch is sampled at the frame the count names is **inferred**.
+- A position-A word's low 18 bits are a UST latch: the driver replaces the low 18 bits of its `0x30`-based UST with them,
+  handling the borrow (**established** as the driver's use; IRIX 6.5.30 IP30 `rad_dd.o`, SHA-256 `e5fa4e36`,
+  `rad_start_dma` `0x36e0` to `0x3740`, `rad_update_dev` `0x3f18` to `0x3fac`, `rad_update_subcode_tx_dev` `0x43bc` to
+  `0x4448`). A device that advances a position count should latch `0x30` modulo 2^18 into bits 17:0 of the A word when it
+  does. That the latch is sampled at the frame the count names is **inferred**.
+- The position-B words `0x08`, `0x10`, `0x18`, `0x20` and `0x28` carry no latch (**inferred**): bits 17:4 are the
+  analog-output count (`0x18`), the output subcode block count (`0x20`, `0x28`, with the buffer half in bit 0) or the
+  input subcode position (`0x08`, `0x10`), and the driver takes no timestamp from a data channel's B word. The one
+  exception is generic code: for the subcode channels (types 6 and 7), whose A word is the parent's B word,
+  `rad_start_dma` and `rad_update_dev` splice bits 17:0 of it into UST, overlapping the subcode position. What hardware
+  puts in bits 3:0 (apart from the buffer-half bit of `0x20` and `0x28`), and in bits 17:4 of `0x08` and `0x10` while only
+  the parent runs, is **unknown**; a read of `0x08` and `0x10` on a board with the channel running would show what those
+  two hold.
 - Type 1 position B ticks (bits 17:4 of `0x18`) are what `rad_start_dma` waits on after the enable. If B never changes within
   50 polls of 10 microseconds but A has moved, the driver clears and sets the enable again, up to six times, and then carries
   on with its timestamps marked invalid; if neither moves it carries on at once. For types 6 and 7 the retry compares bits
@@ -900,7 +912,7 @@ its limit because the model moved only `frames << 18` and left bits 17:4 alone.
 
 ### Subcode channels
 
-- The driver creates ten subcode devices: the two DMA base devices (type 6 under type 2, type 7 under type 4), three AES3-input
+- The driver creates sixteen subcode devices (IP30 `rad_dd.o`, `rad_create_subcodes`): the two DMA base devices (type 6 under type 2, type 7 under type 4), three AES3-input
   and four ADAT-input streams, three AES3-output and four ADAT-output streams. The AES3 streams are **inferred** to be channel
   status, user and validity data and the four ADAT streams the four ADAT user bits, from the counts. Each AES3-input stream is
   `0xc0` words and each ADAT-input stream 16 words.

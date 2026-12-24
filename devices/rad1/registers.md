@@ -1,7 +1,7 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 cf18c57cea1dd5c9eca7a63bbad0f1bd74c587813465628e81bc5353874b6ba2 -->
+<!-- input sha256 546e81a538dddfd7c06e35357548e5cfa7882fd742c3a50062a6ed4b7832fb59 -->
 
 # SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 
@@ -108,7 +108,7 @@ Sample-position register, ADAT input, position B; also the ADAT-input subcode ch
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:18 | `frame_count` | established |  |  | 14-bit frame count; the driver masks it with 0x3fff after the shift |
-| 17:0 | `ust_latch` | inferred |  |  | Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred |
+| 17:4 | `subcode_position` | inferred |  |  | Position of the ADAT-input subcode channel as rad_start_dma reads it (shift 4, mask 0x3fff) |
 
 ### Register `pos_aes_in_a`
 
@@ -126,7 +126,7 @@ Sample-position register, AES3 input, position B; also the AES3-input subcode ch
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:18 | `frame_count` | established |  |  | 14-bit frame count; the driver masks it with 0x3fff after the shift |
-| 17:0 | `ust_latch` | inferred |  |  | Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred |
+| 17:4 | `subcode_position` | inferred |  |  | Position of the AES3-input subcode channel as rad_start_dma reads it (shift 4, mask 0x3fff) |
 
 ### Register `pos_analog_in_a`
 
@@ -144,7 +144,7 @@ Sample-position register, analog input position B in bits 31:18; the analog outp
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:18 | `frame_count` | established |  |  | 14-bit frame count; the driver masks it with 0x3fff after the shift |
-| 17:0 | `ust_latch` | inferred |  |  | Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred |
+| 17:4 | `out_frame_count` | established |  |  | Analog output's position B; rad_start_dma waits for it to change after the enable |
 
 ### Register `pos_adat_out_a`
 
@@ -162,7 +162,8 @@ Sample-position register, ADAT output, position B. The upper 14 bits count frame
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:18 | `frame_count` | established |  |  | 14-bit frame count; the driver masks it with 0x3fff after the shift |
-| 17:0 | `ust_latch` | inferred |  |  | Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred |
+| 17:4 | `subcode_block_count` | established |  |  | Count of output subcode blocks |
+| 0 | `subcode_half` | established |  |  | Half of the output subcode buffer the hardware is sending |
 
 ### Register `pos_aes_out_a`
 
@@ -180,7 +181,8 @@ Sample-position register, AES3 output, position B. The upper 14 bits count frame
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:18 | `frame_count` | established |  |  | 14-bit frame count; the driver masks it with 0x3fff after the shift |
-| 17:0 | `ust_latch` | inferred |  |  | Low bits of the free-running counter at the frame named by frame_count; the driver splices them into its timestamp. Inferred |
+| 17:4 | `subcode_block_count` | established |  |  | Count of output subcode blocks |
+| 0 | `subcode_half` | established |  |  | Half of the output subcode buffer the hardware is sending |
 
 ### Register `pos_analog_out_a`
 
