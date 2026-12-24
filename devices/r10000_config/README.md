@@ -29,7 +29,7 @@ No R14000 or R16000 manual is held, so each item is inferred for those parts.
 | SS | 18:16 | secondary-cache size: 0 is 512 KiB, 1 is 1 MiB, 2 is 2 MiB, 3 is 4 MiB, 4 is 8 MiB, 5 is 16 MiB; 6 and 7 reserved | from SysAD[18:16] |
 | SC | 21:19 | SCClkDiv: on the R10000, 1 to 5 mean divide by 1, 1.5, 2, 2.5, 3; on the R12000, 2 to 5 mean divide by 1.5, 2, 2.5, 3 and 7 is divide by 4 (testing); 0 and 6 are reserved, and 1 is reserved on the R12000 | from SysAD[21:19] |
 | DSD | 24 | R12000 only: delay speculative dirty, read-only, settable only at boot; reserved and zero on the R10000; R14000 and R16000 unknown | from SysAD[24] |
-| (reserved) | 25, 23:22 | read zero | 0 |
+| (reserved) | 25, 23:22 | read zero on the R10000; NEC's editions differ on R12000 bits 23:22, and the IP35 firmware uses both on later parts (see [Revision differences](#revision-differences)) | 0 from a defined mode word on the R10000 and R12000 |
 | DC | 28:26 | primary data cache size, hardwired 011 (32 KiB) | hardwired |
 | IC | 31:29 | primary instruction cache size, hardwired 011 (32 KiB) | hardwired |
 
@@ -59,7 +59,7 @@ Code 0 is reserved in both fields and codes 13 to 15 in EC. Before the mode load
 - **Reset value.** The Cold Reset exception text says Config is initialised with the boot mode bits. DC and IC read the hardwired 011, and the reserved bits read zero. Established (pp. 256 and 336). So the reset value is whatever the board drives: the page cannot give one number, and no board's strap network is documented (see [Board wiring](#where-the-mode-word-comes-from-by-board)).
 - **Soft reset.** The mode bits are not reloaded and Config is kept (CP0 registers are preserved). Established (p. 163). A cold reset is needed to change them.
 - **Initial state of other registers.** After a cold reset every register not in the exception's list is undefined and software must write each general register before reading it (pp. 160 and 336).
-- **Write rule.** The manual names bit 24 (R12000) as read-only (NEC UM4 p. 182, footnote) and the cache size fields as hardwired (NEC UM4 p. 230, Table 11-15). No full write mask for the other fields is given, so which bits software may change after reset is **unknown** for every family member. The manual's Config section (14.14) was re-read for this and gives only the field table with the two hardwired fields and the statement that bits 24:0 come from the mode bits at reset. The only field any shipped or public software is seen to write is K0: the IRIX source, the O2 PROM and Linux all rewrite it, so K0 is writable in practice (established). A mtc0 write test of each field on a part, reading it back after a cold reset, would settle it.
+- **Write rule.** The manual names bit 24 (R12000) as read-only (NEC UM4 p. 182, footnote) and the cache size fields as hardwired (NEC UM4 p. 230, Table 11-15). No full write mask for the other fields is given, so which bits software may change after reset is **unknown** for every family member. The manual's Config section (14.14) was re-read for this and gives only the field table with the two hardwired fields and the statement that bits 24:0 come from the mode bits at reset. The IRIX source, the O2 PROM and Linux all rewrite K0, so K0 is writable in practice (established). The IP27 and IP35 PROMs also write the whole flashed word ([Bring-up](#bring-up)); the word is expected to match what reset loaded, so the passing compare does not show whether any other bit took the write. The register-description table in the IRIX 6.5.7 standalone firmware library marks every Config field read-only, K0 included, although the same source tree writes K0, so it is not a write mask (established as software text). A mtc0 write test of each field on a part, reading it back after a cold reset, would settle it.
 
 ## Bring-up
 
@@ -87,7 +87,7 @@ MemEnd (bit 15) selects big-endian or little-endian for memory and device byte l
 
 | Board | Where | Rating |
 | --- | --- | --- |
-| Origin 200 and 2000 node (IP27) | the word at offset `0x64` of the node boot flash's configuration block; PROM 6.11 and 6.156 both carry `0x1211a785` (180 MHz processor, 90 MHz Hub, 1 MiB; bits 18:16 are 1) | established for the image contents (shipped firmware); that the hardware replays it onto SysAD is inferred |
+| Origin 200 and 2000 node (IP27) | the word at offset `0x64` of the node boot flash's configuration block; PROM 6.11 and 6.156 both carry `0x1211a785` at payload offset `0x64` (180 MHz processor, 90 MHz Hub, 1 MiB; bits 18:16 are 1) | established for the image contents (shipped firmware); that the hardware replays it onto SysAD is inferred |
 | Origin 2000 195 MHz, 4 MiB | `0x1213a785` (bits 18:16 are 3), the encoding from IRIX 6.5.7 configuration data and the SGI service procedure | inferred (decoded from the IRIX data) |
 | Origin 300, Onyx 300, Fuel, Tezro (IP35) | the flash word, and the 500 and 600 MHz rows in [the R14000 page](../r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom) | inferred |
 | O2 | board strap or module word | see the byte-order pages above; the O2 secondary block-size strap is unknown |
@@ -98,8 +98,10 @@ The IP27 flash holds the mode word inside an 80-byte configuration record laid o
 ## Revision differences
 
 - R10000 and R12000: the same fields; bit 24 is reserved on the R10000 and DSD on the R12000. Established.
+- R12000 bits 23 and 22: NEC's fourth edition lists them as reserved. Its third edition (U10278EJ3V0UM00, May 1998, PDF pages 262 and 368) makes bit 22 a disable for secondary-cache data and tag correction, and bit 23 makes an external intervention that hits a CleanExclusive line also return a processor coherency data response. Established as what each edition says; which one a given R12000 revision follows is unknown.
 - R14000: whether bit 24 is DSD, the write mask and the soft-reset behaviour are unknown (no R14000 manual is in the Library, searched by title on 2026-12-17; the nearest source is the R12000 text above, so DSD on the R14000 is inferred at best) ([R14000 unknowns](../r14000/README.md#unknown-and-what-would-settle-it)).
-- R16000: no manual held; the layout is assumed unchanged, inferred.
+- R16000: no manual held. That the R10000 field positions carry over is inferred from the IP35 PROM 6.210. Its Config printer (`0x1fc1dc74`) decodes SS at bits 18:16 and SysClkDiv at bits 12:9, and names divisor codes 6, 7 and 8 as 3.5, 4 and 4.5, the R12000 values. The 700 to 900 MHz rows of its [speed table](../../software/firmware/ip35/ip35-prom-cpu-config-table.md) use those codes, set SB and fit CPU clock = 200 MHz hub clock x (code + 1) / 2.
+- R14000 and R16000 bits 23 and 22: the PROM and flash tool call bit 23 DDR. With implementation byte `0x0f`, bit 23 set and SCClkDiv 1 to 4, the PROM takes the secondary-cache clock as half the CPU clock, otherwise as CPU clock x 2 / (SCClkDiv + 1) ([R14000 page](../r14000/README.md#config-register); PROM 6.210, `0x1fc53e88` to `0x1fc53f9c`, established as firmware behaviour). The PROM's printers take bit 22 as bit 4 of the cache tap, whose low four bits are bits 28:25 of the flashed word, above the 25 loaded bits (established as firmware behaviour, [speed table](../../software/firmware/ip35/ip35-prom-cpu-config-table.md)). The PROM's early check compares bits 24:0, so a part that boots a word with bit 22 or 23 set reads it back in Config (inferred). Unknown: what either bit does inside the processor; an R14000 or R16000 manual would settle it.
 
 ## Unknown, and what would settle it
 
@@ -131,8 +133,9 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 4 hardware-only, 3 model approximations listed below. Partial: whether PROM 6.11 carries the `0x1211a785` word, only PROM 6.156 was checked.
+Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 4 hardware-only, 4 model approximations listed below. Partial: which Config bits software can write after reset on any family member; what Config bits 23 and 22 do inside an R14000 or R16000.
 
-- Config writes: the model keeps every Config bit above K0 on a write (`target/mips/cpu-defs.c.inc`, preserve mask `0xFFFFFFF8`), where this page calls the writable set unknown. Partial: which bits software can write after reset.
-- Reset word: the R10000 model default is K0 3, SC and EC both divide by 2, SS 1 MiB, SB 128-byte, a fallback and no machine's measured word, where this page gives no reset value.
-- R16000: the model requires SS 3 to 5, SB 1 and 128-byte lines (`target/mips/r10k_cpu.c`), where this page only infers the R16000 field layout. Partial: the R16000 mode-word encoding, no R16000 manual held.
+- Config writes: the model keeps every bit above K0 on a write (preserve mask `0xFFFFFFF8`); this page calls the writable set unknown.
+- R10000 without a reset word: the model reads K0 3, SC and EC divide by 2, 1 MiB, 128-byte lines; no machine's measured word.
+- R16000 reset word: the model requires SS 3 to 5 and SB 1; this page only infers the R16000 field meanings.
+- MemEnd: the model takes byte order from its `big-endian` property, not from bit 15 of an R10000 or R14000 word.
