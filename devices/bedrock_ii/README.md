@@ -128,8 +128,8 @@ Origin 300, and a failure case from the vendor's diagnostics (none held).
 - Bit 13 of link control and status is link up. Both public Linux ports skip the node's crosstalk when it is clear.
   Bits 12 and 13 are the two-bit status field, and the meaning of its other values is unknown.
 - The stock PROM reads the register first and tests bit 13 before it touches widget 0 (disassembly). With bit 13
-  clear it skips every widget 0 access. With bit 13 set it reads widget 0's identification and, for a crossbar or
-  bridge part, writes 0xff to widget 0's registers at offsets 0x84 to 0xbc. On either path it writes the register back
+  clear it skips every widget 0 access. With bit 13 set it reads widget 0's identification and, for a part number
+  0xd000, 0xd100 or 0, writes 0xff to widget 0's registers at offsets 0x84 to 0xbc. On either path it writes the register back
   with bit 8 set.
 - Bit 14 (remote power) is named in the header with no text. Its meaning is inferred from the name only.
 - With the I/O brick off or held, bit 13 is inferred to read zero. The public architecture guide says a link whose
@@ -176,7 +176,7 @@ register that firmware provably never wrote.
 | outbound widget access, inbound widget access | 0 and 0 | established (PROM 6.210 register table, entries `II_IOWA` at image offset `0x15fa90` and `II_IIWA` at `0x15faa8`). The PROM then writes `0xff01` to both (widget 0 and widgets 8 to F), so a guest after PROM start sees them enabled; the value on silicon before any store is unknown |
 | inbound device error mask (`+0x400120`) | all ones | established (PROM 6.210 register table, entry `II_IIDEM` at image offset `0x15fac0`); no store to it was found in the decoded part of the PROM, so a guest after PROM start sees the table value; the value on silicon is unknown |
 | miscellaneous error mask | `0x111` (widget 0 and both engines enabled) | established for the value (PROM 6.210 register table, entry `II_IMEM`); that the bits mean "enabled" is inferred from the register description and a later chip's recovery write |
-| translation entries | unknown | a fresh entry reading widget 0 is a model choice |
+| translation entries 1 to 7 | 0 | established (PROM 6.210 register table, entries `II_ITTE1` to `II_ITTE7` at image offset `0x15fb80`); the value on silicon before any store is unknown |
 
 The link control and status word the PROM prints is not a reset value: the PROM prints `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350, read after the PROM had run (established, a PROM line printed early in boot). It rules values out and settles nothing about the register's state at reset.
 
@@ -370,3 +370,26 @@ The reset values come from the stock IP35 PROM 6.210 register table, whose recor
 | board wiring | [Byte order, revisions and wiring](#byte-order-revisions-and-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 11 hardware-only, 18 model approximations listed below. Partial: whether the register offsets match `hubio.h` at the pinned tag (the `references/code/linux-2.5.40` pin directory is empty in this clone).
+
+- Widget identification reset: model `0x2c110049` (revision 2); page table word `0x1c110049` (revision 1). Contradicts the page.
+- Link control reset: model `0x3fc03ff640a` with bits 14 and 13 set; page table word `0x3fc03ff040a` with bit 13 clear. Contradicts the page.
+- Outbound and inbound widget access reset: model all ones; page table value 0. Contradicts the page.
+- Credit-count timeout, crosstalk timeout threshold, CRB timeout and CRB prescaler: model resets zero; registers.md gives 0x3ffffff, 0xfffffff03ffffff, 0xff and 0xffffff. Contradicts the register files.
+- BTE global control reset: model 0; registers.md gives 0x8. Contradicts the register files.
+- PIO request buffers (widget 0 and widgets 8 to F) reset: model 0; registers.md gives 0xf. Contradicts the register files.
+- Request-buffer entries: model zeroes every field at reset; the page says reset initialises only five fields and software must clear the rest.
+- Performance, deallocation, arbitration, spurious-message, PRB counter adjust and debug registers: model resets them to zero; registers.md lists no reset.
+- BTE timing: model moves every line inside the starting write and clears busy at once; the page says busy visibility and throughput are unknown.
+- BTE engine 1 finishing before engine 0's interrupt: model guarantees it; the page only infers it from PROM issue order.
+- BTE poison bit: model logs and starts nothing; the page says the effect is unknown.
+- II error interrupt: model raises none through the interrupt destination register; the page says the II error interrupt goes there.
+- Refused inbound request: model logs and fails with a transaction error; the page says the response is unknown.
+- Inbound device check through the shared window: model refuses when any candidate widget is denied; the page says the device bit's source is unknown without a device number.
+- Inbound requests with crosstalk bit 47 set: model decodes the node in bits 46:39 and accepts only the two interrupt-pending writes; the page does not decode these requests.
+- Error state: model keeps no error bits and never clears an enable after an error; the page describes error clear and hub shutdown behaviour.
+- Link with the peer bridge off: model drives bits 13 and 14 low while the line is low; the page only infers that bit 13 reads zero and gives no value for bit 14.
+- Widget control host port: model sets 0xb on the Origin 350, Onyx 350 and Onyx4 machines; [the host port page](../../software/firmware/ip35/prom-host-xio-port.md) has it from one Onyx 350 capture and only infers it for the other two.
