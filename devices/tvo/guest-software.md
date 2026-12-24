@@ -91,6 +91,9 @@ The handler sends the nine configuration packets when the channel, word 0, is 0x
 it makes for partner ids 0x5f and 0x60 send nothing. The sender emits words 22, 24, 21 and 303 in that order.
 **Established.**
 
+Every load stores word 21, total lines, in the record at +0x90 (0x0c00b8cc to 0x0c00b8d4), whatever word 275 holds.
+The phase mode byte reads that value. **Established.**
+
 For channel 0x5e the record word at +0x180, which also gates the [phase](#requests-11-and-13-phase-packet) and
 [blank](#requests-31-and-60-blank-packet) packets, is set only by this request: word 0 equal to 0x5e and word 275 (byte
 offset 0x44c, read at 0x0c00b77c) not zero; the value stored is 1. The listing has two stores at offset 0x180:
@@ -160,6 +163,13 @@ Each request sends the other's saved value: request 11 takes V from record +0x16
 request 13 for channel 1 or for all channels stores V in a shared word, not at +0x168, so a later request 11 sends the
 older per-channel V. **Established.**
 
+**Before the gate opens** the values are kept. Request 11 stores H at +0x16c (0x0c011758) before it tests the channel.
+Request 13 for channel 0x5e by number stores V at +0x168 (0x0c011bb0) before it applies it. A later request on the other
+axis sends that saved value. With +0x180 not 1, both requests handle 0x5e as an ordinary channel and write its
+video-output registers. A V given for channel 1 or for all channels before the gate opens is in the shared word only,
+so no later packet from request 11 carries it. Request 22 sends no phase packet when it sets the gate: the only phase
+senders are in the request 11 and 13 handlers (0x0c011808 and 0x0c011aac). **Established.**
+
 The mode byte m is 2 when the total line count is at most 625 on the horizontal path, at most 600 on the vertical path,
 and otherwise 1. **Established.**
 
@@ -176,20 +186,23 @@ What the box does with the bytes is **unknown**.
 
 The packet is `03 00 9b 01` to blank and `03 00 9b 00` to unblank, after 0xee, for channel 0x5e with record +0x180 equal
 to 1 ([the same condition as phase](#requests-11-and-13-phase-packet)). `dgBlankChannel` (0x0c006e40) sends 1 when its
-caller's flag word is nonzero or bit 31 of record +0x184 is set. **Established.**
+caller's flag word is nonzero or bit 31 of record +0x184 is set. Partner channels 0x5f and 0x60 send nothing: the
+routine tests for 0x5e alone (0x0c006fd8) and returns for them (0x0c00702c to 0x0c007040). **Established.**
 
 Request 31 has two words, the channel and the blank flag. It stores bit 0 of the flag in record +0x184 bit 31 and calls
 `dgBlankChannel` unless an all-channel temporary blank is in force (0x0c007088). Request 60 has one word (0x0c007124).
 Nonzero adds one to a nesting count and blanks all channels if the count was not already positive. Zero subtracts one and,
 when the count reaches zero, redraws every channel from its stored bit. The genlock and raster-board reset requests (26,
-65) nest the same blank. **Established.**
+65) nest the same blank. The count belongs to request 60 and the stored bit to request 31: 60(1), 60(1), 60(0) leaves
+the channel blanked (0x0c007140 to 0x0c007160), and a 31 sent meanwhile only changes the bit. **Established.**
 
 ### Request 88: data format
 
 The payload is the channel, the format code and a flag. The handler (`DoDGRqstDataFormat`, 0x0c00c280) is the data-format
 request for every channel: it stores the code at record +0xb0 and sets bit 20 of record +0x184 when the flag is zero.
 For channels 0x5e to 0x60 it also sets bits 12-11 of the option mode word to 1 and sends `03 01 99 x` after 0xee, x being
-7, 3, 4, 1, 2, 5 or 6 for codes 3 to 9. Another code sends `03 01 99` and stops. Record +0x180 does not gate it.
+7, 3, 4, 1, 2, 5 or 6 for codes 3 to 9. Another code sends `03 01 99` with no data byte, then stop (0x0c00c3ac to
+0x0c00c978); the length byte is still 3. Record +0x180 does not gate it.
 **Established.** What the codes mean is **unknown**.
 
 ### Request 80: monitor-data read
@@ -236,18 +249,22 @@ of 22000 ticks follows each write. **Established** (`read_edid` 0x0c00da20) unle
    3. control 0xc5, start (0x0c00db24);
    4. read status until bit 7 is 0, at most 10000 reads (0x0c00db54 to 0x0c00db84). No acknowledge bit is tested. Any of
       mask 0x16 set (0x0c00db58) resets the controller (0x0c00db64) and repeats this probe; the count is kept, so a
-      status that always has those bits loops for ever;
+      status that always has those bits loops for ever. No stop is sent for the failed try. A missing acknowledge or a
+      poll that runs out is not a failure.
    5. control 0xc3, stop (0x0c00dbc0).
 
    No offset or other byte follows 0x9a.
 3. Read:
-   1. data 0x9b (0x0c00dc24), with no 0xc1 before it;
+   1. data 0x9b (0x0c00dc24); no control write comes between the last stop and it;
    2. control 0xc5, start (0x0c00dc80); the preceding stop means this is not a repeated start;
    3. one data read, discarded, with no status poll (0x0c00dcb4);
    4. 128 times, for bytes 0 to 127: read status until bit 7 is 0, at most 10000 reads (0x0c00dce0 to 0x0c00dcf8), then
       read data (0x0c00dd00). A poll that runs out still reads;
    5. after the data read of byte 126 only, control 0x40 (0x0c00dd74), then the loop reads byte 127;
 4. control 0xc3, stop (0x0c00ddd4).
+
+The 10000 limit is this routine's. The byte send and receive that the command packets use poll up to 30000 times
+(`i2c_sendbyte` 0x0c00e010, `i2c_recvbyte` 0x0c00e064).
 
 There is no repeated start and no other control write. On the datasheet's description each data read starts the next
 byte, so the read of byte 126 has started byte 127 before 0x40 is written, and the refused byte is the one the last read
