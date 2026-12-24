@@ -1,7 +1,7 @@
 // @generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 54c2ce7bf7c77c3c6d7a3c10c10574afa41d345eba975b0d9c94a25091660681
+// input sha256 247ccc19e801dd6c836a04c5fa51ffeb233c84bb921547013e52ddc740944a94
 // SGI HPC3 Ethernet DMA channels (Indy)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -302,7 +302,7 @@ pub mod piocfg {
         }
     }
 }
-/// Transmit current buffer pointer. The specification's address map (p. 34) gives the access as read; its field text (p. 43) says read/write while adding (established)
+/// Transmit current buffer pointer. The specification's field text (p. 43) calls it a read/write port that should only be updated through descriptor fetc (established)
 pub mod tx_cbp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x16000;

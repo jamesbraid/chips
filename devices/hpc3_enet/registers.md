@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 54c2ce7bf7c77c3c6d7a3c10c10574afa41d345eba975b0d9c94a25091660681 -->
+<!-- input sha256 247ccc19e801dd6c836a04c5fa51ffeb233c84bb921547013e52ddc740944a94 -->
 
 # SGI HPC3 Ethernet DMA channels (Indy)
 
@@ -65,7 +65,7 @@ Receive control and status. The status bits are read only copies of the SEEQ rec
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11 | `rbo` | established |  | HPC3 Chip Specification, revision 1.4, pp. 39-40 | Receive buffer overflow: a frame was longer than its buffer. How it is cleared is not settled; see devices/hpc3_enet/README.md. |
+| 11 | `rbo` | established |  | HPC3 Chip Specification, revision 1.4, pp. 39-40 | Receive buffer overflow: a frame was longer than its buffer. The specification gives two clear methods, a write of one (p. 16) and a read of this register (p. 41); whether both work is not settled, see devices/hpc3_enet/README.md. |
 | 10 | `ch_active_mask` | established |  | HPC3 Chip Specification, revision 1.4, pp. 39-40 | Write only. Written one, it leaves the active bit unchanged in that store. |
 | 9 | `ch_active` | established |  | HPC3 Chip Specification, revision 1.4, pp. 39-40 | One while the channel is active. Software writes one to start it, and HPC3 clears it when the channel stops. A store changes it only when the mask bit is written zero in the same store. Cleared by power-on reset. |
 | 8 | `endian` | established |  | HPC3 Chip Specification, revision 1.4, pp. 39-40 | One for little-endian DMA, zero for big-endian. |
@@ -100,7 +100,7 @@ DMA timing and the SEEQ work-around enables. The timing fields reset to 1111 acc
 | 17:16 | `fix_timeout` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Timeout used by the fixes above. |
 | 15 | `fix_intr` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Work-around enable for the interrupt fix. |
 | 14 | `fix_eop` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Work-around enable for the end-of-packet fix. |
-| 13 | `fix_rxdc` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Work-around enable for the receive descriptor fix. |
+| 13 | `fix_rxdc` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Work-around enable for the receive discard (RxDC) fix. |
 | 12 | `wr_ctrl` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Write each transmit descriptor's inter-packet gap byte into the SEEQ. |
 | 11:8 | `d3` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Cycle count D3. Resets to 1111 (spec p. 42). |
 | 7:4 | `d2` | established |  | HPC3 Chip Specification, revision 1.4, pp. 41-42 | Cycle count D2. Resets to 1111 with D1 and D3 (spec p. 42). |
@@ -119,7 +119,7 @@ PIO timing to the SEEQ. The timing fields reset to 1111 according to the specifi
 
 ### Register `tx_cbp`
 
-Transmit current buffer pointer. The specification's address map (p. 34) gives the access as read; its field text (p. 43) says read/write while adding that it should only be updated through descriptor fetches. The shipped IRIX driver never writes it. The access is therefore unknown; rw is the wider reading.
+Transmit current buffer pointer. The specification's field text (p. 43) calls it a read/write port that should only be updated through descriptor fetches, not PIO. Its address map (p. 34) gives the access as read. The shipped IRIX driver never writes it.
 
 ### Register `tx_nbdp`
 

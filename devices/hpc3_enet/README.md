@@ -29,7 +29,7 @@ board.
 - **IRIX 6.5 base release** (June 1998), the Ethernet driver object `usr/cpu/sysgen/IP22boot/if_ec2.o`
   (SHA-256 `990647b634644a4244a61d50a0b17ee99c48d826f3db6196f878de41d1d206a5`) and its tunables file
   `var/sysgen/mtune/if_ec2`. Called "the IRIX driver" below. The IRIX 6.5.22 driver, the last release for
-  this machine, was not read.
+  this machine, was not compared with the base release here; the [SEEQ sheet](../seeq_8003/README.md) reads its SEEQ programming.
 
 ## Interrupt (established, with two inferred points)
 
@@ -187,7 +187,7 @@ and after a SEEQ overflow stop settles it.
   interrupt (p. 16). The specification says a buffer should hold a full Ethernet frame plus three extra bytes, the
   two pad bytes and the status byte (p. 15), and the write-back formula counts those three in the bytes stored. So the
   programmed count includes them (inferred). Whether overflow is flagged when the frame alone exceeds the count or when frame plus
-  three bytes does is unknown: the specification says only "more than the byte count" (p. 16). Receiving a frame of
+  three bytes does is unknown: the specification says only that a packet with "more than the RBC" bytes overflows (p. 16; the text does not expand RBC). Receiving a frame of
   length count minus 2 and then count minus 3 on a part would settle it.
 - **Inferred, strong:** frames that arrive while the channel is inactive are lost, not held. The SEEQ receive FIFO must be read about every 800 ns on average (the 8003 FIFO is 16 bytes, so 12.8 µs at worst; SEEQ data book p. 8-23). HPC3 resets its own FIFO pointers when
   the channel is set active (p. 13), so nothing buffered before the restart reaches memory. The wire is not
@@ -266,7 +266,7 @@ HPC3 spec pp. 13-14, 16. Established unless marked.
   bits 14 to 0 cleared, which is exactly the low half-word, and calls it "a gio64 bus operation" (p. 13). Linux relies on
   the upper bits surviving: it sets its own in-use flag in bit 24 (`HPCDMA_XIU`, `hpc3.h`) when it queues a frame and
   treats a descriptor as sent only when XIU and `ETXD` are both set (`sgiseeq_tx` and `kick_tx` in `sgiseeq.c`), so
-  HPC3's write must leave bit 24 alone (rating: established). Whether the write is a 16-bit store or a
+  HPC3's write must leave bit 24 alone (inferred; the specification names only bits 14:0 as cleared, p. 13). Whether the write is a 16-bit store or a
   read-modify-write is **unknown**: both leave the upper bits as the CPU last wrote them, and the two differ only if the CPU
   changes the upper half of word 1 while the frame is in flight. Linux does that (it clears `EOX` on the previous
   descriptor of an active chain in `sgiseeq_start_xmit`), so a read-modify-write would be racy, but no source says
@@ -380,7 +380,7 @@ Established, for what each driver does; the sequences are in the interrupt table
 receive descriptor in its interface input counter before it examines the frame's status, length or address (established), so that
 counter includes frames the driver then drops. Linux and the BSDs restart a stopped receive channel at their next unreaped descriptor; IRIX also
 needs the pointer at `0x18000`.
-Whether the PROM drives these channels is **unknown** (not read here; no IP22 or IP20 PROM image is in this checkout); the PROM's network-boot routines would settle it.
+Whether the PROM drives these channels is **unknown**. The decoded IP22, IP24, IP26 and IP28 PROM images in [software/firmware/ip22/generated](../../software/firmware/ip22/generated/) are in this checkout and were not searched for Ethernet channel accesses here; the PROM's network-boot routines would settle it.
 
 ## Algorithms
 
@@ -391,8 +391,7 @@ filter and the multicast hash are in the SEEQ ([seeq_8003](../seeq_8003/README.m
 
 - **Established** (HPC3 spec p. 59 and the Ethernet text): descriptor pointers read wrongly after a pending PIO write, so a read of the receive
   current descriptor pointer needs a dummy read of the PIO configuration register first (above).
-- Three SEEQ work-around enables in `dmacfg` (`fix_rxdc`, `fix_eop`, `fix_intr`, bits 13 to 15) are named work-around enables; every driver
-  turns all three on. What each fixes is not described in the specification text read. The IRIX 6.5.7 driver header comments (established, terse) say bit 13 clears the end-of-packet status when a receive-descriptor-done arrives, bit 14 concerns the receive end-of-packet interrupt and the "end of packet in chip" flag being set, and bit 15 starts the timeout counter after an event the comment does not finish. Linux names none of the three. What each does in the silicon is unknown; a later specification revision would settle it.
+- Three SEEQ work-around enables in `dmacfg` are described in the specification (pp. 42-43, established): `fix_rxdc` (bit 13) clears HPC3's two end-of-packet flags on a receive discard (the SEEQ's RxDC signal; p. 15 says so for a discard in the first 64 bytes), to work around a SEEQ bug; `fix_eop` (bit 14) starts a timeout when the SEEQ reports end of packet, and a packet whose end-of-packet interrupt has not arrived when it expires goes to memory marked bad; `fix_intr` (bit 15) does the same from the end-of-packet interrupt, waiting for the end-of-packet flag. `pgm_timeout` (bits 17:16) sets the one counter both fixes use. Every driver turns all three on; Linux names none of them, and the IRIX 6.5.7 header comments agree in outline but are terse.
 - `dmacfg` D1 is not implemented and behaves as 1 (spec p. 42).
 - The specification's wording for the receive write-back ("the first word of the descriptor") is wrong; the count is word 1 (above).
 - No HPC3 Ethernet erratum beyond these is held.
@@ -439,8 +438,7 @@ Each item says what would settle it. Also listed in [open questions](../../quest
   after flooding a stopped channel.
 - **Which descriptor an overflow stop leaves current**, and whether that descriptor is written back. Route: the same
   overflow capture as above, read against the descriptor memory.
-- **Receive buffer overflow clearing.** The specification says it is cleared by writing one (p. 16) and by a read of
-  the control register (p. 41). NetBSD names reset bit 3 for it with a question mark, and no driver clears it. Route:
+- **Receive buffer overflow clearing.** The specification gives two clear methods, a write of one (p. 16) and a read of the control register (p. 41), calls the bit read only in its field table (p. 40), and does not say whether both methods work. NetBSD names reset bit 3 for it with a question mark, and no driver clears it. Route:
   a hardware test of each method on a frame longer than its buffer.
 - **Width of the transmit done-bit write.** Whether the write is a 16-bit store or a read-modify-write. Routes tried:
   the HPC3 specification (p. 13), Linux and the two BSD drivers, the IRIX 6.5.22 driver's descriptor handling; none
@@ -471,3 +469,9 @@ Each item says what would settle it. Also listed in [open questions](../../quest
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 11 hardware-only, 0 model approximations listed below. Partial: unsettled without a board are the transmit stop state, the receive overflow limit, the channel-active store during reset, the receive write-back width, the receive current descriptor pointer update rule, the transmit pointers at 0x1a000 and 0x1a004, the lost-frame status, the descriptor an overflow stop leaves current, the overflow clear methods, the done-bit write width and the interrupt output level; not settled from the sources read here are the IRIX 6.5.22 descriptor code, whether the shipped IRIX driver restarts without a reset on receive buffer overflow, and whether the PROM drives the channels (the IP22-family decodes were not searched).
+
+No QEMU model of the HPC3 Ethernet channels exists at sgi-origami d21ddde88792, so there are no model approximations to list.

@@ -61,7 +61,7 @@ status_7 = { bits = [7, 7], grade = "established", doc = "Read only copy of the 
 endian = { bits = [8, 8], grade = "established", doc = "One for little-endian DMA, zero for big-endian." }
 ch_active = { bits = [9, 9], grade = "established", doc = "One while the channel is active. Software writes one to start it, and HPC3 clears it when the channel stops. A store changes it only when the mask bit is written zero in the same store. Cleared by power-on reset." }
 ch_active_mask = { bits = [10, 10], grade = "established", doc = "Write only. Written one, it leaves the active bit unchanged in that store." }
-rbo = { bits = [11, 11], grade = "established", doc = "Receive buffer overflow: a frame was longer than its buffer. How it is cleared is not settled; see devices/hpc3_enet/README.md." }
+rbo = { bits = [11, 11], grade = "established", doc = "Receive buffer overflow: a frame was longer than its buffer. The specification gives two clear methods, a write of one (p. 16) and a read of this register (p. 41); whether both work is not settled, see devices/hpc3_enet/README.md." }
 
 [registers.rx_gio]
 offset = 0x15008
@@ -113,7 +113,7 @@ d1 = { bits = [3, 0], grade = "established", doc = "Cycle count D1. Resets to 11
 d2 = { bits = [7, 4], grade = "established", doc = "Cycle count D2. Resets to 1111 with D1 and D3 (spec p. 42)." }
 d3 = { bits = [11, 8], grade = "established", doc = "Cycle count D3. Resets to 1111 (spec p. 42)." }
 wr_ctrl = { bits = [12, 12], grade = "established", doc = "Write each transmit descriptor's inter-packet gap byte into the SEEQ." }
-fix_rxdc = { bits = [13, 13], grade = "established", doc = "Work-around enable for the receive descriptor fix." }
+fix_rxdc = { bits = [13, 13], grade = "established", doc = "Work-around enable for the receive discard (RxDC) fix." }
 fix_eop = { bits = [14, 14], grade = "established", doc = "Work-around enable for the end-of-packet fix." }
 fix_intr = { bits = [15, 15], grade = "established", doc = "Work-around enable for the interrupt fix." }
 fix_timeout = { bits = [17, 16], grade = "established", doc = "Timeout used by the fixes above." }
@@ -154,7 +154,7 @@ width = 32
 reset = "unknown"
 grade = "established"
 from = "HPC3 Chip Specification, revision 1.4, p. 34 (address map, read) and p. 43 (field text, read and write)"
-doc = "Transmit current buffer pointer. The specification's address map (p. 34) gives the access as read; its field text (p. 43) says read/write while adding that it should only be updated through descriptor fetches. The shipped IRIX driver never writes it. The access is therefore unknown; rw is the wider reading."
+doc = "Transmit current buffer pointer. The specification's field text (p. 43) calls it a read/write port that should only be updated through descriptor fetches, not PIO. Its address map (p. 34) gives the access as read. The shipped IRIX driver never writes it."
 
 [registers.tx_nbdp]
 offset = 0x16004

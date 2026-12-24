@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 54c2ce7bf7c77c3c6d7a3c10c10574afa41d345eba975b0d9c94a25091660681 */
+/* input sha256 247ccc19e801dd6c836a04c5fa51ffeb233c84bb921547013e52ddc740944a94 */
 /* SGI HPC3 Ethernet DMA channels (Indy) */
 #ifndef HPC3_ENET_GEN_H
 #define HPC3_ENET_GEN_H
@@ -159,11 +159,10 @@
 #define HPC3_ENET_PIOCFG_P1_INPLACE (HPC3_ENET_PIOCFG_P1_MASK << HPC3_ENET_PIOCFG_P1_SHIFT)
 
 /*
- * Transmit current buffer pointer. The specification's address map (p. 34)
- * gives the access as read; its field text (p. 43) says read/write while adding
- * that it should only be updated through descriptor fetches. The shipped IRIX
- * driver never writes it. The access is therefore unknown; rw is the wider
- * reading.
+ * Transmit current buffer pointer. The specification's field text (p. 43) calls
+ * it a read/write port that should only be updated through descriptor fetches,
+ * not PIO. Its address map (p. 34) gives the access as read. The shipped IRIX
+ * driver never writes it.
  */
 /* tx_cbp: rw32, space hpc3, reset unknown; HPC3 Chip Specification, revision
  * 1.4, p. 34 (address map, read) and p. 43 (field text, read and write) */
