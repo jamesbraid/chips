@@ -200,6 +200,7 @@ Values are the SAL 5.04 PROM's expectations (`shub1snprom.bin`) or the 2.4 SN2 h
 | What does the PROM expect from a peer SHub (`0x1_5003_1540`, `1550`, tree and global barrier words)? | Plain storage; collected in one table | [neighbours](../../software/firmware/snprom/numalink-neighbours.md#the-peer-words-the-two-barriers-touch-in-one-place) |
 | `0x1_008e_1610` | Local compatibility space above 4 GiB, a hole (inferred); the response is unknown; a read-only probe of an idle Altix 350 or a SHub 1 specification would settle it | [address map](../../platforms/sn2/address-map.md#accesses-to-undefined-mmr-offsets) |
 | Flash at `0x7_ff80_0000` | AMD command set, CFI query after autoselect; see the section above | [this page](#junk-bus-window-at-0x7_ff80_0000-the-prom-flash) |
+| How are the SHub 2 nodes of an Altix 4700 IRU wired to its routers, and what does the PROM exchange with peers? | Two router boards (slots 10 and 11) of two NL4 routers each; NI0 goes to slot 10, NI1 to slot 11 | [multi-node page](../../software/firmware/snprom/multi-node.md) |
 | Does the local Hub (Origin 2000 node controller) have a NUMAlink peer? | `NI_STATUS_REV_ID` bit 29 (link up; clear means no peer) | [Hub network registers](../hub_ni/registers-extra.md) |
 
 ## Posted writes, DMA completion, error reporting and byte order (published driver guides)

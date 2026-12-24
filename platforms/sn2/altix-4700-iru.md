@@ -71,18 +71,19 @@ Established from the block diagrams (Figure 3-4 in each guide):
 - Each router is drawn as a box with ports lettered A to H. On the 4700 each of the two router boards carries two router
   boxes (an upper and a lower); on the 450 each carries one. Two ports of each router are labelled "NUMAlink" and lead to
   connectors on the IRU; the other ports are drawn to the blades. The 4700 IRU has eight NUMAlink connectors on its front
-  (007-4823-001 p.107), which is two per router; the figure's lettering is too small to say which port letter is which.
+  (007-4823-001 p.107), which is two per router.
 - Each compute blade has two network interface links, NI0 and NI1, each with its own LED showing the connection between the
   blade and "the router board within the IRU" (007-4823-001 p.108, Figure 7-1). So every compute blade is on both router
   boards, one NI per board: **inferred** (the guide says "the router board", singular, and draws both boards).
 - The base I/O blade has two NUMAlink ports (007-4823-001 p.50).
 - Each connector has a green LED for link established and an amber LED for both ends powered (p.107).
 
-**Unknown:** which router port each blade slot uses (the figure draws the blades by number 1 to 10, while the slot map
-numbers them 0 to 9, and the upper and lower halves are drawn by odd and even blade numbers while Figure 3-3 draws two rows
-of five); the use of the remaining router ports (inter-router links or spares); the router's internal addressing and
-routing. A router register contract is not held: the chips repository's router pages cover the Origin 3000 router. Route:
-a PROM or hardware-discovery dump from a 4700, or an SGI router specification.
+The router port of each blade slot, and the inter-router link (port A to port A on each board), are established on
+[the multi-node page](../../software/firmware/snprom/multi-node.md#the-iru-backplane-wiring-established), from 007-4823-003
+Figure 3-4 and the L1's connection tables; ports G and H are the two front connectors.
+
+**Unknown:** the router's internal addressing and routing. A router register contract is not held: the chips repository's
+router pages cover the Origin 3000 router. Route: a PROM or hardware-discovery dump from a 4700, or an SGI router specification.
 
 Link speed: the Dense router table lists 32 NUMAlink channels at "3.2 GB/s each direction" (007-4823-001 p.66).
 
