@@ -92,7 +92,13 @@ model behaviour, not hardware evidence.
   two latches, bits 24:23 of the control register, are ORed into one level-sensitive cause. Software
   clears a latch by writing zero to its bit (established, [mace] 62, table 27); that
   writing one keeps it follows from the bit being read/write (inferred). The table
-  does not say which button drives which bit. The IRIX volume timer treats bit 24 as volume up (one gain step added) and bit 23 as volume down (established, from reading `a3_do_volume`).
+  does not say which button drives which bit.
+- **Bit 24 is volume up and bit 23 volume down** (established from software: `a3_do_volume` in `a3_dd.o` adds a gain step for
+  bit 24 and subtracts one for bit 23; OpenBSD `mavbreg.h` names `0x01000000` `VOLUME_BUTTON_UP` and `0x00800000`
+  `VOLUME_BUTTON_DOWN`, and its `mavb_button_repeat` lowers DAC1 attenuation for up; Linux `sgio2audio.c` does not handle
+  the buttons). The front of the O2 has one pair labelled "Volume down/up" (established, O2 Workstation Hardware Reference
+  Guide 007-3275-003, figure 1-1, page 2). That the button marked up is the one wired to bit 24 follows from the drivers
+  (inferred); which end of the pair it is, taken from the label's order as the right-hand one, is inferred too.
 - Control register bits 8:2, 15:9 and 22:16 read back the capture write pointer and the two playback read
   pointers, the pointers the engines own (established, [mace] 62, table 27).
 
@@ -512,10 +518,22 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 
 ## Codec topology
 
-- The codec's sync inputs take the video-output horizontal sync and the
-  video-input horizontal sync, plus one external source. Table 36 numbers them
-  Sync[3] to Sync[1] and the diagram draws Sync[2:0]. Which pin is which is
-  unknown (established for the connections, unknown for the labels). Would be settled by the AD1843 data sheet's SYNC pin list read against the table and diagram ([AD1843 page](../ad1843/README.md)), or by an O2 audio-board schematic.
+- **Sync inputs.** SYNC1 to SYNC3 are clock inputs to the codec's three phase-locked loops; clock generator n locks only to
+  SYNCn, and the pins are ignored while a rate is programmed directly (established, [ad1843] pages 9 and 37 to 43). The MACE
+  specification wires Sync[1] to the video output's horizontal sync, Sync[2] to the video input's (A or B) horizontal sync and
+  Sync[3] to an external sync source (established, [mace] 66, table 36; its block diagram writes Sync[2:0]).
+- Table 36's numbers are the SYNC1 to SYNC3 pin numbers (inferred: the same names, and the driver agrees). `a3_dd.o`
+  offers generator 1 "Internal Clock" or "Video Out Clock" and generator 2 "Internal Clock" or "Video In Clock", the video
+  choices only with the video board, and offers generator 3 the internal clock alone (established, `a3_create_mclks` and
+  `a3_create_clockgen`). What feeds the external input on the board is unknown: the MACE specification, the IRIX driver and
+  the O2 hardware guide name no connector; an audio board schematic would settle it.
+- **XCTL0 and XCTL1.** Two pins that follow register 28 bits 8 and 9, for "signaling or controlling external logic"
+  (established, [ad1843] pages 8 and 50). They reset low. The PROM writes register 28 as `0x4400` and `0x7c00`, and the IRIX
+  driver's only register 28 writes are the two in `a3_init_codec`, from a saved word with both bits clear, so O2 software
+  leaves them low (established); no Linux or OpenBSD O2 code sets them, and nothing reads them back. What they connect to
+  is unknown: searched the data sheet, the MACE specification, the IRIX driver, the PROM, the Linux, OpenBSD and NetBSD
+  drivers and the O2 hardware guide. Continuity from the two pins on an audio board would settle it. A model needs no effect
+  for them (inferred).
 - Photographs cited by the source identify an AD1843JS on an analog option board
   (AV1, 030-0728-004, rev C) and a digital board (AV2, 030-1223, rev B). The
   photographs are not stored here. The link from these boards to the O2 board
@@ -660,7 +678,7 @@ reset release with no new command in IRIX), so an early pass is a stale word, no
   reads 1). Settled by register 0 from another O2 or an Analog Devices revision history.
 - Whether silicon applies the 24-to-16-bit clip rule as printed for every input.
   Settled by: playing boundary samples through a real O2 and capturing the codec output.
-- The codec's sync pin labels (Sync[3] to Sync[1] or Sync[2:0]); see Codec topology.
+- What the codec's XCTL0 and XCTL1 pins and its external sync input connect to; see Codec topology.
 - What makes the capture FIFO overflow, and whether it drops or overwrites
   samples (see DMA rings).
 - Which codec output pin feeds which O2 connector: a reading exists but no source confirms the wiring (see Analog routing and levels). Settled by an O2 audio-board schematic, or by continuity from each codec output pin to its connector.
