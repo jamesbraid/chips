@@ -103,14 +103,14 @@ CSR bits 5:4 choose the bank behind the window at `0x80` to `0xBF`:
 | 2 | `0x20` | FPM 0 registers |
 | 3 | `0x30` | FPM 1 registers |
 
-Linux does not describe offsets `0x20` to `0x94`. NetBSD writes DMA-engine reset values to `0x20`, `0x40` and `0x60` right after a soft reset, and that is the only use of the range in the sources. The flash address and data words at the start of the window and the GPIO words at `0xCC` and `0xCE` are named by the drivers and are out of scope for the host interface.
+Linux does not describe offsets `0x20` to `0x94`. NetBSD writes DMA-engine reset values to `0x20`, `0x40` and `0x60` right after a soft reset. NetBSD's mailbox table also places mailboxes 8 to 11 at `0x20` onward. On a 2200 it writes one of them, mailbox 10 (`0x24`), only when the firmware reports the attribute NetBSD takes to mean 2K logins (`0x0100`, which its own comment calls a guess). The flash address and data words at the start of the window and the GPIO words at `0xCC` and `0xCE` are named by the drivers and are out of scope for the host interface.
 
 Banked registers at `0x80` to `0xBF` are diagnostic or timing registers and are not described here.
 
 ## Reset and RISC control
 
-The drivers start a soft reset by writing CSR bit 0, then poll the bit until it clears. Linux bounds that poll at about
-six million iterations of 5 µs. No consumer needs a particular duration. Linux and OpenBSD both do this, and NetBSD
+The drivers start a soft reset by writing CSR bit 0, then poll the bit until it clears. Linux's chip-diagnostic path bounds that poll at about
+six million iterations of 5 µs, and its reset path at 30,000 iterations of 100 µs (below). No consumer needs a particular duration. Linux and OpenBSD both do this, and NetBSD
 does the same from its own reset routine.
 
 After the poll, each driver writes the HCCR reset command and then releases the RISC:
@@ -176,7 +176,7 @@ Linux and NetBSD read mailboxes 1 to 3 after a reset; OpenBSD reads them at atta
 - mailbox 2: `0x5020`, which reads as `P ` (OpenBSD requires it; Linux also accepts zero);
 - mailbox 3: `0x2020`, two spaces.
 
-Mailbox 7 reads `0x0004` after reset. Linux takes that as the QLA2200A RISC ROM version and limits firmware transfers to 128 bytes. No other driver reads it, so whether the fitted part is a 2200A is unknown. The drivers do not read mailboxes 4 to 6 or 8 to 23 after reset, so their values there are unknown.
+Mailbox 7 reads `0x0004` after reset. Linux takes that as the QLA2200A RISC ROM version and limits firmware transfers to 128 bytes. No other driver reads it, so whether the fitted part is a 2200A is unknown. No driver tests mailboxes 4 to 6 or 8 to 23 after reset, so their values there are unknown; Linux records mailbox 4 as product-ID word 3 without testing it.
 
 ## Mailbox commands
 
@@ -209,11 +209,11 @@ The commands the drivers send, with grades:
 | `0x0060` | initialize firmware from the initialization control block | established |
 
 The drivers also send Fibre Channel commands (loop ID, port database, login, name server, link status and others) that
-belong to the Fibre Channel service, not to the host interface. This page decodes only the subset listed under the shipped-binary evidence below.
+belong to the Fibre Channel service, not to the host interface. This page decodes only the subset whose operands are given under [Operands and replies of the loop commands](#operands-and-replies-of-the-loop-commands) and the shipped-binary evidence below.
 
 ### Fibre Channel and recovery commands the drivers send
 
-The opcodes below are named by the pinned drivers (a name in two or three drivers is established, one driver is inferred). Operands and replies are decoded only for `0x20`, `0x22`, `0x29`, `0x32`, `0x38`, `0x39`, `0x52`, `0x64`, `0x69`, `0x6b`, `0x6c` and `0x7e`: the first group below the table, the IRIX ones under the shipped-binary evidence.
+The opcodes below are named by the pinned drivers (a name in two or three drivers is established, one driver is inferred). Operands and replies are decoded for the commands named under [Operands and replies of the loop commands](#operands-and-replies-of-the-loop-commands), and for the IRIX ones under the shipped-binary evidence.
 
 | Opcode | Command | Named by |
 |---|---|---|
@@ -415,7 +415,7 @@ missed by Linux, which is a Linux limitation.
 
 ### Command entry
 
-Request type `0x19` is the command entry for 64-bit segment addresses (established` in `registers.md`, which is the same two-driver agreement). The layout the drivers agree on
+Request type `0x19` is the command entry for 64-bit segment addresses (established in `registers.md`, which is the same two-driver agreement). The layout the drivers agree on
 for the fields they use:
 
 | Offset | Size | Field |
@@ -760,7 +760,7 @@ All of this is established from the pinned Linux, OpenBSD and NetBSD drivers unl
   and read only bits 15 and 3. No consumer sets the others on the 2200, and it is unknown whether they do anything.
 - **Banked window `0x80` to `0xBF`.** The only entries any consumer names are FPM diagnostic `0x96`, RISC hardware config `0xA0`, processor control `0xA4`, memory timing `0xB0` (NetBSD writes `0x1212` to it during reset) and frame-buffer command `0xB8`. All are manufacturer diagnostic or timing registers.
 - **GPIO.** `0xCC` data and `0xCE` enable carry board LED bits `0x00C0` (Linux and OpenBSD name them; inferred).
-- **Gap `0x20` to `0x94`.** Linux has 59 reserved words after mailbox 7. NetBSD's mailbox table puts mailboxes 8 to 11 at `0x20` onward but never uses them on this part, and its reset path writes the DMA-engine control registers that resolve to `0x20`, `0x40` and `0x60`. A register in this range is therefore the only named use.
+- **Gap `0x20` to `0x94`.** Linux has 59 reserved words after mailbox 7. NetBSD's mailbox table puts mailboxes 8 to 11 at `0x20` onward, and on this part writes mailbox 10 only if the firmware attributes have bit `0x0100` (its guess at 2K logins). Its reset path writes the DMA-engine control registers that resolve to `0x20`, `0x40` and `0x60`.
 - **Not the 2300 layout.** Linux's 2300 map puts queue registers and 32 mailboxes at other offsets; NetBSD labels `0x10` as the request-in register "specific to the 2300". On the 2200, `0x10` to `0x16` are mailboxes 0 to 3. Linux's comment calls mailbox 23 (`0xFE`) a probe register; the total window is exactly `0x100` bytes (checked by compiling Linux's field list).
 - **Soft reset side effects.** The drivers rewrite the interrupt control, interrupt status, semaphore and NVRAM port after a soft reset and none reads them first, so their post-reset values are unknown: the drivers' writes give no value. Every consumer re-initializes the queues after a reset, so a later INIT FIRMWARE must work from scratch (established).
 - **Self-test codes.** Linux names mailbox 0 values `0` "firmware alive", `1` "checksum error" and `4` busy (`qla_def.h` lines 1130-1132). Where `0` and `1` appear is unknown. Mailbox 4 after reset is recorded by Linux as product-ID word 3 and never tested.
@@ -890,3 +890,20 @@ kind of reset, or a capture of ring traffic and mailbox commands interleaved.
 - The flash BIOS, the expansion ROM, the frame-buffer and FPM banks, GPIO LEDs, parity and breakpoint diagnostics, and
   manufacturer diagnostic fields.
 - Abort, device reset and bus reset recovery.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 9 hardware-only, 12 model approximations listed below.
+
+- Reset state: the model runs ROM code with the product-ID image after power-on and soft reset; the page leaves that row unknown.
+- Soft reset end: the model reports reset on the first register read only; the page says the window is unknown.
+- Mailbox 7 is 0x0004 (the 2200A value) on every model part; the fitted part is unknown. Partial: whether the I-brick part is a 2200A (no held source settles it).
+- Mailboxes 4 to 6 and 8 to 23 read 0 after reset; the page says unknown.
+- Get Retry Count m3 is the constant 200; the page says Linux reads m3 (inferred, one driver), so the value a real firmware returns is unknown.
+- Interrupt line: asserted when the latch and both icr enables are set; the page says no source states how they combine.
+- Access widths: 32-bit accesses are answered as 16-bit at their address and byte accesses are refused; the page says unknown.
+- Entry status bits 2 to 6 for malformed requests follow a model table; Partial: which bit a real firmware sets for each (no source says).
+- Loop state reports only 0, 1 and 3, with a fixed 100 ms bring-up; the order of states during loop initialisation is unknown.
+- Mailbox 4 and 5 pointer-versus-command rule (command window): a model rule; what the part does on overlapping writes is unknown.
+- Commands 0x29, 0x32, 0x39, 0x52 and 0x6b reply with the model's constants (depth 256, throttle 255, no-op, zero bytes); real replies are unknown.
+- RAM is 64K words and the status state and status-flag words are 0 with no status continuation; the I-brick card's RAM extent and those flags are unknown.
