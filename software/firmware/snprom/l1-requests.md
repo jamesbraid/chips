@@ -789,6 +789,20 @@ Altix 3000 C-brick, is in sysco, `software/firmware/l1/cbrick-console-routing-1.
 a tie; see the neighbour page); what a non-master PROM prints on `r` and whether it prints at all; who calls SAL id `0x5b` and when; the PROM's behaviour when a frame reaches it with header `0x44` while index 4
 has no object bound; which UART device on the L1 is which node (hardware).
 
+## SHub 2 PROM: processor presence, serial and export check
+
+The SHub 2 PROM (`shub2snprom.bin`, snprom 10.54, sha256 `3ea83318...`) sends these to the same target, `0x0ffff006`. The call paths and the evidence are on [the SHub 2 page](../../../devices/shub/shub2-to-shell.md#7-the-last-stage-and-the-console).
+
+| Code | Reply the PROM needs | Grade |
+|---|---|---|
+| `0x0005` | status 0, 3 ints at 1.50.5 or later; anything else halts the boot | established (`0xff4ff29c`, `0xff4ff360`) |
+| `0x0008` | a string; an error only prints a warning | established (`0xff4c759c`); harmless to the boot is inferred (indirect calls not traced) |
+| `0x0010` | status 0, ints: slab count (at most 2), processor count (at most 8), presence and enable per slab. The masks have one bit per slice, and must match the slices that run for them to be counted | established (`0xff4fbe90`, `0xff4ba670`) |
+| `0x0016` | status 0, 1 int, not 0 and not `-1`. For the node's own weight, 0 or an error halts the boot with the message that blames the L1 revision | established (`0xff4ffd20`, `0xff4ff856`) |
+| `0x0017` | any error status (no limit), or status 0 with 2 ints: a limit at least the sum of weights, and a debug flag (0) | established (`0xff4ff040`, `0xff4ffc66`) |
+
+The 4700 model halted at the export check by answering `0x0016` with 0. Real values for `0x0016` and `0x0017` are **unknown**; route: the ARM L1 handlers.
+
 ## Order and replies at a glance
 
 | Order | Code | Arguments | Reply the PROM needs | Grade |

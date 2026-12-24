@@ -14,7 +14,7 @@ Rank is by what an emulator session is likely to need, then by whether the route
 
 | # | Entry | Where | State | Hint |
 |---:|---|---|---|---|
-| 1 | SHub 2: reset path past the memory test, and hardware reset values. | README.md:460 | narrowed | SAL_A vector walk and the callers of `0xff491b90` settled; `0xff4fc2a0` is a presence mask, the export weight word's writer is open |
+| 1 | SHub 2: reset path past the memory test, and hardware reset values. | README.md:460 | narrowed | SAL_A vector walk and the callers of `0xff491b90` settled; `0xff4fc2a0` is a presence mask; the export weight is the node's `0x0016` reply |
 | 2 | SN2 PROM: init path and hardware answers. | README.md:461 | open | stages read, SAL_B on the SHub 1 images remains |
 | 3 | NUMAlink 4 router: values, encodings and programming. | README.md:464 | open | software now |
 | 4 | Altix brick identity: type characters, EEPROM and KLCONFIG contents. | README.md:468 | open | software now |
