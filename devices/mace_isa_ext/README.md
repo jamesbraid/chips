@@ -109,6 +109,13 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 
 ## Board wiring
 
+- **Super I/O part.** The manufacturer is established: the specification says the Super I/O is made by Texas Instruments,
+  with two 16C550-class serial ports and one IEEE 1284 port (printed page 126). No part number is printed there. The
+  public Linux `parport_ip32.c` header names the part TL16PIR552PH and cites a TI product page. That is the driver's
+  own statement, so the part number is **inferred**. The IRIX and PROM binaries carry only driver names (`mace_16c550.c`,
+  `n16c550`) and no part number (established from strings in `ide.IP32` and the PROM image). The O2 hardware guide's
+  parallel connector table (printed page 182) gives no part number; the rest of the guide was not searched. Which part a
+  given board carries is **unknown**; a package marking on a photographed O2 system board would settle it.
 - The external space carries the TI Super I/O at offsets 0 to `0x1ffff` and the Dallas clock at `0x20000`; `0x30000`
   is marked for future expansion (established, [mace] 133, table 68). The clock has a decoded range of 256 registers
   ([mace] 133, section 5.4), so at 256 bytes each it spans `0x20000` to `0x2ffff`. The clock chip's alarm output
