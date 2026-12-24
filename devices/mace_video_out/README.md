@@ -11,6 +11,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 ## Pages
 
 - [MACE video: capture, playback and framelock](mace-video.md)
+- [What IRIX programs on the video channels](../mace_video_in/irix-capture.md)
 
 ## Behaviour checklist
 
