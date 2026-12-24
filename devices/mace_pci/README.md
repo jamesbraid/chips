@@ -134,6 +134,15 @@ The error flags and the address register, what sets them and what each interrupt
 
 - A master abort on a configuration cycle sets flags 31, 19 and 20 and captures the configuration address; clearing 31 clears 19. Bits 20 and 21 and the address stay, invalid, until the next error condition (printed page 162). Bits 20 and 21 are read-only, so writing 0 to the flags does not clear them. The next error presumably sets both afresh, so bit 20 reads 0 after a later I/O or memory abort (inferred from "invalid until the next error").
 - An illegal transaction size to any of the six registers may give unexpected results and sets flag 27.
+- A cycle no device claims: **master abort** is the flag, **received master abort** (bit 31) together with
+  **error address for master abort** (bit 19), which holds the failing address (printed page 163). Bit 31 is
+  established from software for configuration reads (the PROM and `ide.IP32` read the flags after the data, see
+  [the kernel-errors page](kernel-errors.md#a-configuration-read-of-an-absent-device)). The second address-type flag
+  depends on the cycle: a configuration cycle also sets bit 20 (established, printed page 162). A memory-space cycle would
+  set bit 21, "error address to memory space" (inferred from the table's bit names, printed page 163). The
+  specification gives no example for memory or I/O cycles, and an I/O cycle has neither type bit, so its pair is
+  **unknown** beyond bits 31 and 19 (inferred). Settling route: read the flags after a deliberate read of an empty memory
+  address and of an empty I/O address on a part, which needs the owner's approval.
 - A read of an unlisted offset in the 512 KiB block returns all ones in every byte lane and a write is discarded.
 - The error address is valid only while one of flags 16 to 19 is set.
 
