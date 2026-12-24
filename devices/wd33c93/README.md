@@ -29,6 +29,7 @@ so they hold for the part, not for any board measurement.
 - **NetBSD** `sys/dev/ic/wd33c93.c`, `wd33c93reg.h`, `sys/arch/sgimips/hpc/wdsc.c` and `hpcreg.h` (public drivers, used for
   names, the HPC1 offsets and the revision probe). A public NetBSD boot capture of an R3000 Indigo (IP12) reports "WD33C93A SCSI,
   rev=0" and a 200 ns synchronous period at offset 12 for a disk (taken from the published report, not re-read); nothing equivalent was seen for the R4000 board.
+- **HP-1 schematic**, 032-8044-003 revision C, 31 October 1991 (held in the Library): the R3000 board only; no R4000 board drawing is held.
 - Notes from other projects were not used for any fact.
 
 ## Where it sits and how the CPU reaches it (established)
@@ -247,8 +248,8 @@ IRIX registers `wd93intr` as the handler for INT2 local 0 bit 2, vector 2 (`wd93
 [platforms/ip20/interrupts.md](../../platforms/ip20/interrupts.md) and [devices/int2](../int2/README.md)). The handler reads the
 auxiliary status register and calls `handle_intr` only if bit 7 is set. It acknowledges by reading the SCSI status register, which drops INT
 and so the INTRQ line. No shipped code writes an INT2 register to acknowledge the SCSI interrupt (established, from the INT2 page); the
-level therefore follows the chip's INT bit (inferred; the HPC1's part in gating or latching the line is HPC1-page material and
-unread). HPC1's SCSI DMA channel raises no separate interrupt for IRIX: wd93.o registers only vector 2. DMA completion shows up as the
+level therefore follows the chip's INT bit. On the R3000 board INTRQ (pin 12) runs straight to the INT2 `SCSIINT` input (pin 48), so the HPC1 neither
+gates nor latches it (HP-1 schematic sheets 15 and 21, established; inferred for the R4000 board). HPC1's SCSI DMA channel raises no separate interrupt for IRIX: wd93.o registers only vector 2. DMA completion shows up as the
 chip's own status (`0x16`, a transfer count of zero, or a phase change).
 
 The PROM does not use interrupts for SCSI; it polls bit 7 of the auxiliary status register.
@@ -265,9 +266,11 @@ entries.
   the chip is armed before the channel runs; the chip itself starts the data phase after the Select-and-Transfer command.
   Control bits per NetBSD: `0x01` reset (channel and external controller), `0x02` flush, `0x10` direction, `0x80` active.
 - **Chip side:** Control register DMA mode field is 1 (burst demand-mode) when IRIX's burst flag is set and 4 (single-byte) otherwise.
-  In burst mode the chip raises DRQ while its 12-byte FIFO has data or room, and the HPC1 answers with DACK and a read or write cycle on
-  the data register. A model only needs the HPC1 channel to move bytes between memory and the data register at the rate the chip
-  asks; the datasheet and the HPC1 page decide the handshake.
+  In burst mode the chip holds DRQ active while its 12-byte FIFO has data or room, and the DMA controller answers with DACK and RE or WE for as long
+  as DRQ stays active; in single-byte mode DRQ is raised and dropped once per byte (data sheet 6.2.4, established). While DACK is low every transfer is
+  to or from the data register, whatever the address register holds (data sheet 4.1). On the R3000 board the chip's DRQ (pin 9) and DACK (pin 10) run
+  straight to the HPC1's SCSI request and acknowledge pins (HP-1 schematic sheets 13 and 15, established; inferred for the R4000 board). A model only needs
+  the HPC1 channel to move bytes between memory and the data register as the chip asks; the HPC1's strobe timing is on the HPC1 page.
   Under DMA mode 0 (field value 0) every data phase is programmed I/O: software polls DBR and moves each byte through the data register, and Select-and-Transfer follows the same mode field (data sheet 6.2.4 and 7.6.1, established). The IRIX driver uses only modes 1 and 4.
 - **Stop and flush** (`wd93dma_flush`, `kernel.o 0x46e4`): for a read, set `+0x94` bit 1 and poll `+0x94` bit 7 until it clears
   (up to 512 reads), warn if it does not; the stop path writes zero to `+0x94`, and the driver then repairs its descriptor list
@@ -276,8 +279,9 @@ entries.
 - **Reset the chip and the bus** (`wd93_resetbus`, `kernel.o 0x4500`; PROM `0xbfc275d8`): write 1 to `+0x94`, wait 25 microseconds,
   write 0. NetBSD describes bit 0 as "reset DMA channel and external controller" and its controller probe, after the same pulse,
   reads the auxiliary status register and expects exactly `0x80`. So the pulse acts as the chip's master reset (own ID zero, status
-  zero, INT set); whether it also drives SCSI RST on the bus is **inferred** from the driver name and the data sheet's suggestion
-  to wire RST into the reset, and is not shown by any shipped read.
+  zero, INT set). On the R3000 board it is also a SCSI bus reset: the HPC1's SCSI master-reset output passes through an open-collector inverter (U75, 74LS06)
+  onto one net that joins the chip's RESET pin (40) and the bus RST line (HP-1 schematic sheets 13 and 15, established), so a bus RST from any source
+  hardware-resets the chip too. That control bit 0 drives that HPC1 output is inferred from the software; the R4000 board's wiring is inferred to match.
 - The IRIX kernel and the 4.0.5G PROM index descriptors at a 16-byte stride; the 4.0.5D PROM indexes them at 12 bytes (`0xbfc27638`, `n * 12`, against `n << 4`
   in `kernel.o` `wd93_go` `0x4550` and 4.0.5G `0xbfc2d1a8`). Both write the entry address to the next-descriptor register, so the stride is a software
   choice and a model must follow each entry's own next-pointer word, not assume a size (inferred: the hardware's use of that word is the HPC1 page's). In the kernel the words at entry offsets `+0` and `+4` are the count (low 13 bits, flags above) and the
@@ -298,8 +302,11 @@ other code in the SCSI region sits at a constant offset of `+0x2d80` from its 4.
 - The two ports with the lane and auto-increment above, byte access only.
 - Reset (command and hardware): status `0x01` with EAF, `0x00` without, INT within about 1 ms, registers cleared as listed.
 - Select-with-ATN against a present and an absent target: `0x11` then `0x8e` for a present one; for an absent one, with the timeout
-  register zero no interrupt (the PROM's probe times out after 250 ms, count `0x3d090` microseconds, and gives up), with a non-zero timeout status `0x42`.
-  The PROM writes timeout `0x40` after its reset (256 ms at 20 MHz, 320 ms at 16 MHz) and `0x08` around its loop over the targets (`0xbfc12920`, restored at `0xbfc12e00`). The wait in its Select-with-ATN routine (`0xbfc167e4`) counts 250000 nominal microseconds with loop overhead on top, so whether it sees `0x42` at `0x40` is unknown; route: time that loop.
+  register zero no interrupt (the PROM's probe waits at least 250 ms, count `0x3d090`, and gives up), with a non-zero timeout status `0x42`.
+  The PROM writes timeout `0x40` after its reset (256 ms at 20 MHz) and `0x08` (32 ms) around its loop over the targets (`0xbfc12920`, restored at `0xbfc12e00`). Its
+  Select-with-ATN routine (`0xbfc167e4`) calls the wait at `0xbfc168cc` with 250000, which after the CIP phase polls the auxiliary status 31250 times with an
+  8 microsecond delay call (`0xbfc0a9cc`) between polls. The delays make about 250 ms and each pass also runs the poll and the delay routine from PROM, so the wait
+  outlasts even the 256 ms timeout and the PROM sees `0x42` (inferred from the code, not timed).
 - Select-with-ATN-and-Transfer with phase tracking, the command phase register, the transfer count and the HPC1 DMA channel; status
   `0x16` with the status byte in the LUN register. The chip sends the Identify message `1r000ttt` itself (r is source ID bit 7, ttt the
   target LUN register) and then a 6, 10 or 12 byte CDB chosen from the command group in CDB byte 1 (groups 0, 1 and 5; for another
@@ -312,16 +319,13 @@ other code in the SCSI region sits at a constant offset of `+0x2d80` from its 4.
 ## Open questions
 
 - **Whether an R4000 board can fit a WD33C93A, and which board revision fits which variant.** Settled in part (2026-11-27): published `hinv` captures show R4000 Indigos with a WD33C93B (revision C 69, D 26 of 95) and R3000 Indigos with either; the IRIX driver reads index `0x03` after a Reset with own ID `0xa8` as the revision and `hinv` prints it. Open: no capture records the board revision beside the chip, and no capture shows an A on an R4000 board. Route: a capture with `hinv` and the board id word, or a parts list.
-- **The board's clock frequency.** IRIX and the PROM write clock select 2 (16 to 20 MHz) and a selection timeout of `0x40`, which
-  is 256 ms at 20 MHz and 320 ms at 16 MHz. No shipped code names the crystal. The HP-1 schematic (held in the Library) wires the chip's CLK pin to a net named `CLK.20`, which suggests 20 MHz (inferred from the net name; the oscillator was not traced). A Library search for the net name on 2026-12-24 returned no schematic hit (the search was degraded). The [board revisions](../../platforms/ip12/board-revisions.md) page lists 22.579, 24.576 and 3.672 MHz oscillators on the R3000 rows; none is named as the SCSI clock. Route: trace that net, or a timing measurement.
+- **The R4000 board's SCSI clock.** The R3000 board's is 20 MHz: a 40 MHz oscillator (U66) divided by two in a 74ACT74 (U60) makes the net `CLK.20`, which
+  drives the chip's CLK pin (HP-1 schematic sheets 19 and 15, established). Both boards' software writes clock select 2 (16 to 20 MHz) and a selection timeout of `0x40`
+  (256 ms at 20 MHz), so 20 MHz on the R4000 board is inferred. Route: an R4000 board schematic, or its oscillator read off a board.
 - **Exact revision bytes.** `hinv` prints 9, C and D; the driver stores one byte and the shipped header calls it the microcode revision. That the bytes are 9, 12 and 13 is inferred from the print format. Route: a debugger read of the info structure or a capture of the raw byte, or the WD33C93B data sheet, not held.
-- **Whether the HPC1 SCSI control bit 0 pulse also asserts SCSI RST on the bus.** NetBSD says it resets "the channel and the external
-  controller"; IRIX calls the routine `wd93_resetbus`. The effect on the chip (status zero, INT set) is read from NetBSD's
-  probe only. The HPC1 page records the same as unknown. Route: the HPC1 specification, or a bus measurement.
-- **How the HPC1 gates and latches the chip's interrupt request into INT2 local 0 bit 2.** The HPC1 page says only that the line reaches the interrupt controller as local source 2 and that the HPC1 raises none of its own for SCSI; any gating is unknown. Route: the HPC1 specification, or reading INT2 local 0 status with the chip's interrupt masked.
 - **Byte access under little-endian CPU mode and with halfword or word accesses.** Every shipped access is a byte at the big-endian
   lane `+2`; the HPC1 page puts the ports in bits 15:8 of the words at `+0x120` and `+0x124`, with the `+0x121` and `+0x125` byte addresses under little-endian CPU mode (established, from NetBSD's probe and the header). What the other bits of those words read, and halfword access, are unknown. Route: the HPC1 specification, or a read on a board.
-- **Driver flag bytes.** The `scuzzy` table's byte at offset `0x20` (`0x60`) is ORed with the chip type into the driver's flags byte. Bit 5 (`0x20`) tells the driver the DMA map is kept across disconnects, so it advances the map after a partial transfer instead of reloading it; bit 6 (`0x40`) says the PROM understands synchronous SCSI, so on halt the driver turns synchronous mode off per target rather than resetting the chip (established, driver header and source; neither changes anything the chip sees). The per-controller word beside it is still undecoded.
+- **Driver flag bytes.** The `scuzzy` table's byte at offset `0x20` (`0x60`) is ORed with the chip type into the driver's flags byte. Bit 5 (`0x20`) tells the driver the DMA map is kept across disconnects, so it advances the map after a partial transfer instead of reloading it; bit 6 (`0x40`) says the PROM understands synchronous SCSI, so on halt the driver turns synchronous mode off per target rather than resetting the chip (established, driver header and source; neither changes anything the chip sees). The per-controller word beside it is still undecoded; route: trace its readers in `wd93.o`.
 
 ## Register map
 
@@ -337,7 +341,7 @@ after the register summary).
 ## Interrupts
 
 "Interrupt path": the chip's INT bit follows the status register, the IRIX handler on INT2 local 0 bit 2 acknowledges it by reading the status
-register, the PROM polls (established). How the HPC1 gates the line is under Open questions.
+register, the PROM polls (established). The chip's line reaches INT2 without passing through the HPC1.
 
 ## DMA and descriptor formats
 
@@ -381,8 +385,16 @@ Select-and-Transfer in "Select-and-Transfer in the driver, step by step".
 ## Board wiring
 
 The chip sits behind the HPC1 on the Indigo (R3000 IP12 and R4000 IP20): the HPC1 window ports, the `scuzzy` table, INT2 local 0 bit 2 for the
-interrupt and the HPC1 SCSI DMA channel for bulk data (see the sections above). The board's crystal frequency and the HPC1's interrupt gating
-are under Open questions.
+interrupt and the HPC1 SCSI DMA channel for bulk data (see the sections above). The HP-1 schematic (R3000 board, established; 032-8044-003 sheets 13, 15, 19 and 21) wires it as follows:
+
+| Chip pin | Net | Other end |
+|---|---|---|
+| D0 to D7, A0, CS, RE, WE | `SCSI.DATA`, `SCSI.ADR0`, `SCSI.CS-`, `SCSI.RE-`, `SCSI.WE-` | HPC1, a private 8-bit bus |
+| ALE | pulled down | (indirect register addressing) |
+| DRQ, DACK | `SCSI.BREQ-`, `SCSI.ACK-` | HPC1 |
+| INTRQ | `SCSI.INT` | INT2 `SCSIINT` |
+| CLK | `CLK.20` | 40 MHz oscillator divided by two |
+| RESET | bus `RST` | also driven by `SCSI.MR` from the HPC1 through an inverter |
 
 ## Behaviour checklist
 
@@ -407,9 +419,10 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 5 hardware-only, 4 model approximations listed below. Partial: whether the board's SCSI clock is 20 MHz (the CLK.20 net was not reached); whether the PROM's 250 ms select wait outlasts the chip's timeout at `0x40`; the chip-side DMA request handshake, which the HPC1 page owns.
+Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 5 hardware-only, 5 model approximations listed below. Partial: the per-controller driver word beside the `scuzzy` flag byte is not decoded.
 
 - The model is a WD33C93A on the R4000 board too; the page's R4000 captures show only the B.
-- Select timeout fires at once, with no wait for the programmed period, because the model has no clock. Partial: the board clock.
+- A select timeout fires at once, with no wait for the programmed period, because the model has no clock.
 - A Select-and-Transfer data phase always uses the DMA channel, ignoring DMA mode 0.
-- The chip's 12-byte FIFO and DMA request handshake are not modelled. Partial: the handshake, which the HPC1 page owns.
+- The chip's 12-byte FIFO and DMA request handshake are not modelled.
+- The HPC1 control bit 0 pulse leaves the SCSI targets alone; on the R3000 schematic it shares a net with bus RST.
