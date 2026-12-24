@@ -52,8 +52,13 @@ what the chip does. No capture is used.
   plus broadcast and all multicast, or any packet (established, [mace] 71).
 - Link-failure scanning is off by default. When enabled, the hardware scans the
   PHY and raises the link-failure interrupt (established, [mace] 71 and 72).
-- The inter-packet gap counters count in units of two transmit clock periods:
-  40 ns at 100 Mbit and 400 ns at 10 Mbit (established, [mace] 71).
+- The inter-packet gap counters step every 40 ns at 100 Mbit and 400 ns at 10
+  Mbit (inferred). Page 71 calls this twice the transmit clock period, but the two
+  figures are one period of the 25 MHz and 2.5 MHz MII clocks ([mace] 71). The
+  figures are taken over the wording because the IRIX full-duplex default count of
+  21 (`me_fullduplex_ipg`, the shipped IRIX 6.5.30 `master.d/if_me`) then gives
+  840 ns, near the 960 ns Ethernet minimum gap, rather than 1680 ns. A timing of
+  back-to-back frames on a wire would confirm it.
 - The revision field is read-only. It reads 1 for the first revision with
   improved transmit concatenation support (established, [mace] 71).
 
@@ -65,10 +70,15 @@ what the chip does. No capture is used.
 - Flags 3, 4 and 7 each stop DMA and are called fatal (established, [mace] 72).
   Flag 6 means a packet arrived while the cluster FIFO was empty and could not
   be queued (established, [mace] 72).
-- Masking an output does not clear its event. A zero transmit-empty or
-  receive-threshold output enable makes the output inactive, and the event flags
-  stay latched, since the page keeps the flags and the enables separate
-  (inferred from [mace] 72 and 73).
+- The transmit-empty and receive-threshold flags follow their conditions rather
+  than staying latched, although page 72 describes write-one-to-clear for flags 0
+  to 7 (inferred). The IRIX handler loops while any of status bits 7:0 is set. It
+  never writes bit 0 back, only clearing the transmit interrupt enable through
+  `0x24`, and writes bit 5 back only for an invalid cluster
+  (`mace_ether_intr` at 0x1ad4 and `mace_ether_receive` at 0x22d0, IRIX 6.5.30
+  IP32 `if_me.o`; [readings](../mace/readings/IP32-if_me.o.md)). It would never
+  leave the loop if either stayed set. So bit 0 must read clear while its enable
+  is zero, and bit 5 must drop once the refilled FIFO count equals the threshold.
 - The specification names no receive memory-error flag. Whether a receive DMA
   memory error sets any flag is unknown.
 - Bit 30 is a debug bit that latches the hash-select output while receive DMA is
@@ -88,8 +98,12 @@ what the chip does. No capture is used.
   (established, [mace] 73).
 - The receive threshold is compared with the cluster FIFO count. The prose on
   pages 73 and 74 says equal disables the output and unequal enables it
-  (established). The Boolean printed on page 73 says the reverse. The polarity
-  is therefore unresolved, and the prose reading is kept as inferred. Would be settled by programming a threshold on a real part and watching whether the status bit sets when the cluster FIFO count equals it or differs from it.
+  (established, [mace] 73, 74 and 80). The Boolean printed on page 73 says the reverse. The
+  prose is right: unequal is active (inferred). IRIX posts N clusters, sets the
+  threshold to N and enables the interrupt
+  (`mace_hdwrether_init`, DMA control write at 0xdbc, 6.5.30 `if_me.o`). Under
+  the Boolean, the output would be active on the full FIFO and go quiet when a
+  packet took a cluster.
 - The page gives a threshold range of 0 to 16 (established, [mace] 80). Values
   above 16 are not described (unknown).
 - The threshold is also written through an alias at `0x28`, which sets the same
@@ -291,7 +305,8 @@ what the chip does. No capture is used.
   and it does not say which PHY any machine has.
 - Linux's debug build names the ICS1890 among the PHY identifiers it can print
   (established, inferred; `meth.c` debug output). That does not show
-  that any O2 has that part.
+  that any O2 has that part; the photographed boards carry a DP83840A (see Board
+  wiring).
 
 ## Reset
 
@@ -497,10 +512,16 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
 - The Ethernet block drives CRIME interrupt slot 3 (established, [mace] 179, table 90).
 - The block has an MII management bus and a 10 Mbit serial (SIA) interface select (MAC control bit 4 selects MII or SIA, [mace] 71);
   an external PHY is attached through MII.
-- Which PHY a given O2 carries is not established by any held document. The IRIX 6.5.30 probe knows five
-  identifiers (see Bring-up sequence). The public Linux driver names the ICS1890 and its identifier agrees with
-  [that PHY's page](../ics1890/README.md); OpenBSD sees the PHY at MDIO address 8 after settling (established). The PHY's own address strap, and the board's use of the MACE collision and link pins, are
-  unknown; would be settled by an O2 motherboard schematic (not held) or a register 2 and 3 read from a machine.
+- The O2 PHY is a National DP83840A (established for two boards: the part marking
+  `DP83840AVCE` in Library photos `photos/bukosek-o2/o2_motherboard_front.jpg`,
+  and `o2_motherboard_1227_front.jpg`, the latter assembly 030-1227).
+  The QEMU manual page `mace-ethernet.rst` (d21ddde88792) reports OpenBSD and
+  NetBSD dmesg captures of two O2s with a DP83840 at MDIO address 8, revision 1
+  (`dmesgd-2432`, `dmesgd-5290`; read second-hand, the captures are not held).
+  The IRIX probe also accepts
+  other PHYs (see Bring-up sequence); no held source shows an O2 board fitted with
+  one. The board's use of the MACE collision and link pins is unknown; an O2
+  motherboard schematic (not held) would settle it.
 
 ## Driver and specification evidence
 
@@ -542,10 +563,8 @@ receive address-FIFO underflow (bit 6) a DMA-stop event; Linux disables receive 
 **Access width evidence.** Linux, OpenBSD and NetBSD use 64-bit programmed I/O on these registers; none of them establishes physical 32-bit byte
 enables. The inference above that narrow accesses work rests on IRIX's use of 8, 16 and 32-bit accesses, not on the other drivers.
 
-Unknown: whether a delivered receive-threshold status bit (bit 5, `0x20`) clears when the FIFO count reaches the threshold or stays latched until
-write-one-to-clear while the output deasserts; page 73 delays delivery of the condition to status and the pages do not say. Linux's handler refills,
-re-enables receive and explicitly acknowledges the event (`meth.c:452-465`), which does not isolate refill from write-one-to-clear. Would be settled by
-refilling to equality without write-one-to-clear and reading status on hardware.
+A delivered receive-threshold status bit (bit 5) does not stay latched after the FIFO is refilled to the threshold (inferred from the IRIX handler; see Interrupt status).
+Linux also acknowledges it explicitly (`meth.c:452-465`), which works either way.
 
 ## Open
 

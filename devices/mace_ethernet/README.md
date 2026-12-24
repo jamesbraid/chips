@@ -35,12 +35,14 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 7 hardware-only, 23 model approximations listed below. Partial: the receive threshold comparison polarity (printed page 73 conflicts with itself) and whether the status bit stays latched when the count returns to the threshold; the inter-packet gap unit (printed page 71 says twice the transmit clock period but gives 40 ns and 400 ns, which are one period of the MII clock); which PHY the O2 boards carry (the QEMU manual cites DP83840 captures that the library search did not return).
+Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 7 hardware-only, 25 model approximations listed below.
 
 - Interrupt flags 2, 3, 4, 6 and 7 raise the output without an enable; bits 0, 1 and 5 are gated by interrupt enables in DMA control, and bit 0 also needs link up.
 - Interrupt status bit 30 is never set, though the page says it latches the hash-select output while receive DMA is off.
 - Receive interrupt status bit 7 (DMA FIFO overflow) is never raised.
-- Receive threshold uses the inequality, gates the event on the delay counter, and an O2 variant clears on equality.
+- Receive threshold gates the event on the delay counter; the product O2 machine drops status bit 5 when the count returns to the threshold, but the register-test profile with CRIME 1.5 keeps it latched against the IRIX handler's expectation.
+- Transmit-empty stays latched after its enable is cleared, which the IRIX handler loop says hardware does not do.
+- The O2 machine offers an ICS1890 PHY or none, not the DP83840A on the photographed boards.
 - Receive length includes the four-byte FCS, which the page infers from driver code only.
 - Frames over 1514 bytes before FCS are dropped, a limit the page does not give.
 - Only the broadcast and physical-match status flags are set; multicast, carrier, CRC and other receive flags never are.
