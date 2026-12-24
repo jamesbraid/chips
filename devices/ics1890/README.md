@@ -141,8 +141,9 @@ and the two reserved ranges, 7 to 15 and 20 to 31. Each field has its bits, defa
 - A hardware reset needs RESET held low for at least two clock cycles; while it is low the part is in low
   power mode. When it is released the PHY address is latched into register 16 and the reset runs to completion
   (established, ICS1890 revision G datasheet, overview, printed p. 3).
-- A software reset is a one written to register 0 bit 15. The bit clears itself when the reset is complete, and
-  the control register accepts no other command until then (established, printed pp. 3 and 19).
+- A software reset is a one written to register 0 bit 15. The bit clears itself when the reset is complete, within
+  500 ms, and the control register accepts no other command until then (established, printed pp. 3 and 19;
+  [registers.md](registers.md#register-control)).
 - Reset timing: the power-on reset completes within 20 microseconds of VDD reaching 4.5 V; a hardware reset
   isolates the part within 200 ns, needs a pulse of at least 80 ns and leaves the part ready within 640 ns after
   release (established, electrical timing, printed p. 61).
@@ -166,9 +167,10 @@ Not applicable: the datasheet's pin list has no interrupt output. Status is read
 
 ## Error behaviour
 
-- Status bit 4 (remote fault) and bit 1 (jabber detect) latch high and clear on a status read or reset; a
-  latch-high bit shows the current state on the second consecutive read (established, datasheet pp. 18 and 20
-  to 21).
+- Status bit 1 (jabber detect) latches high and clears on a status read or reset. Status bit 4 (remote fault)
+  also latches high, but it stays set until the fault goes away and the register is read, or until reset
+  (established, datasheet pp. 18 and 21 to 22; [registers.md](registers.md#register-status)). A latch-high bit
+  shows the current state on the second consecutive read (established, datasheet p. 18).
 - The jabber function stops the transmitter after a maximum-length packet's time and asserts collision; it can
   be disabled with the jabber-inhibit bit (established, printed p. 16).
 - The 10Base-T receive-pair polarity is detected from link pulses and corrected automatically, and the result
@@ -191,9 +193,10 @@ datasheet p. 24). Which revision an Octane or O2 board carries is under Open que
 ## Algorithms
 
 Auto-negotiation resolves the common abilities in this order, highest first: 100Base-TX full duplex,
-100Base-T4, 100Base-TX, 10Base-T full duplex, 10Base-T (established, ICS1890 revision G datasheet, priority
-resolution table, printed p. 8). The progress monitor in register 17 bits 13 to 11 reports how far the
-arbitration state machine got.
+100Base-T4, 100Base-TX half duplex, 10Base-T full duplex, 10Base-T half duplex (established, ICS1890 revision G
+datasheet, priority resolution table, printed p. 8). The part does not support 100Base-T4 (register 1 bit 15 and
+register 4 bit 9 are permanently zero, printed pp. 21 and 25), so it resolves only the other four modes. The
+progress monitor in register 17 bits 13 to 11 reports how far the arbitration state machine got.
 
 ## Errata and driver workarounds
 
@@ -216,15 +219,18 @@ the Ethernet driver applies after the probe. Each entry names an identity, an op
 mask and a value, and the routine at `0xa8000000200bf3a0` read-modify-writes `(old & ~mask) | (value & mask)`. The ICS1890
 entry (identity `0x15f42`, also applied to `0x15f43`) sets bit 5 of register 18, the 10Base-T operations jabber-inhibit
 bit, for any revision (established, table at `0xa800000020426840` read as data; which bit that is comes from this
-page's register map). The DP83840 entry sets bit 5 of register 23 in the same way. For this part the probe also takes link speed and duplex from register 17
-bits 15 and 14, the same QuickPoll bits the public NetBSD and OpenBSD drivers read. Neither public driver writes
-register 18 bit 5 or register 19 bit 10; they write register 19 as `0x0006` (OpenBSD) or `0x0001` (NetBSD), and the
-datasheet calls bits 2 and 1 reserved.
+page's register map). The DP83840 entry sets bit 5 of register 23 in the same way. For this part the driver's mode
+routine, `ef_phymode`, which is separate from the identity scan, takes link speed and duplex from register 17 bits 15
+and 14, the same QuickPoll bits the public NetBSD and OpenBSD drivers read (established, IP30
+`usr/cpu/sysgen/IP30boot/if_ef.o`, sha256 `fea4df21fb80f8d76322748a4c285164851e6c8ad83cfed09ee2b8109af014a1`, `.text` offsets `0x115c` to `0x1178`). Neither public driver writes
+register 18 bit 5 or register 19 bit 10; they write register 19 as `0x0006` (OpenBSD) or `0x0001` (NetBSD). The
+datasheet calls bits 3 to 1 reserved, so the OpenBSD value sets reserved bits 2 and 1. Bit 0 is the automatic
+100Base-TX power-down, default 1 ([registers.md](registers.md#register-extended_control2)), so the OpenBSD value clears it.
 
 ## Board wiring
 
 - The MII address is set by the LED pins at reset (register 16 bits 10 to 6) and is read-only afterwards
-  (established, datasheet p. 29). The Octane and O2 strapping is not held; see Open questions. The IP30 `if_ef` probe reads only registers 2 and 3 (read in full), and the IP32 PROM's naming routine takes the identifier it is given; neither reads register 0 or 16, so neither shows the strap. The IP32 PROM's own PHY management cycles (the set-up routine named in the PROM page) were not decoded for which registers they read; decoding them is the route to a register 0 or 16 value on an O2, and a boot log that prints them is the route on an Octane.
+  (established, datasheet p. 29). The Octane and O2 strapping is not held; see Open questions. The IP30 `if_ef` identity scan reads registers 2 and 3 (read in full), and the IP32 PROM's naming routine takes the identifier it is given; neither reads register 0 or 16, so neither shows the strap. The IP32 PROM's own PHY management cycles (the set-up routine named in the PROM page) were not decoded for which registers they read; decoding them is the route to a register 0 or 16 value on an O2, and a boot log that prints them is the route on an Octane.
 - The IOC3 reaches the PHY through its MII management port. The IOC3 page records the PHY seen on each board
   (`devices/ioc3/boards.md`). The three public Octane posts report this part at address 1 (see Address on the Octane);
   the Octane2 read above is the only address read directly.
@@ -286,3 +292,21 @@ datasheet calls bits 2 and 1 reserved.
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 6 hardware-only, 13 model approximations listed below.
+
+- Register 16 bit 4 reads one in every state; the page says the read value is unspecified.
+- Register 16 resets to 0x0058 at address 1; the page leaves the reset unknown.
+- Register 17 reads 0x8000 just after reset with the backend link up (speed follows control bit 13); the page leaves the reset unknown (bit 3 has no default, bits 15 and 14 follow pins).
+- Register 18 resets to 0x0010; the page leaves the reset unknown.
+- Register 19 resets to 0x4001; the page leaves the reset unknown (bits 15 and 14 follow pins).
+- Registers 7 to 15 and 20 to 31 read 0xffff; the page says unknown.
+- Reserved bits with unspecified read values read zero (register 16 bits 14:11 and 1, register 18 bits 15 and 13:6, register 19 bits 12:11, 9:5 and 3:1).
+- A software reset completes at once; the page says within 500 ms.
+- Negotiation completes 100 ms after reset release or a restart, against a synthetic partner advertising 0x01e1; the page gives no delay.
+- A register 16 write that sets bit 15 while override is armed consumes the old override and does not arm again; the page does not order the two effects.
+- Power-down release clears latched history (Status 0x0012, expansion 0x0010, QuickPoll 0x07e6); the page says only that it resets all error conditions.
+- Polarity correction, squelch, jabber generation and the electrical tests are not modelled, and selecting their control bits logs unimplemented; the page describes polarity correction as automatic.
+- The o2 machine attaches the part at MII address 8; the page leaves the O2's address unknown, and the QEMU manual page says published O2s report a DP83840.
