@@ -35,7 +35,7 @@ do not settle it, with the route that would. No fact here was measured on a boar
   (page 3).
 - The day register, at `0x7ffc`, carries a battery voltage-level flag in bit 7, `BF`, and a frequency test
   bit `FT` in bit 6 (Table 2, page 6). With FT set and the oscillator running, the seconds register's LSB toggles at 512 Hz (page 5).
-- The layout is the DS1742's with the base moved to `0x7ff8`; Table 2 lists the fields in order. Unused bits (`X`) in minutes, hours, date and month
+- The layout is the DS1742's with the base moved to `0x7ff8`; Table 2 lists the fields in order. Unused bits (`X`) in minutes, hours, day, date and month
   must be written 0 (note under Table 2, page 6):
 
   | Offset | Content |
@@ -95,19 +95,24 @@ which clears W, loads the century bits from that write and transfers the new val
 bits must be written 0. Unknown: whether a clock register write with W clear, or an OSC write without the W handshake, takes effect; the datasheet loads the registers only between a W set and clear.
 Would be settled by writing a seconds value with W clear on a revision-matched part and reading it back. Also unknown: whether the part advances the day-of-week register; the same part would settle it. **Established:** OpenBSD's clock access on the IO9 sets and clears these bits by read-modify-write of the control byte ([DS1742W](../ds1742/README.md#bring-up-sequence)).
 
+**Established**, IRIX 6.5.30 IP35 on the IOC4 (`kernel.o`, IP35boot, sha256 `2e847fdc...`): `rtodc` writes 40h to `0x7ff8`, reads seconds, minutes, hours, date, month and year, then writes 00h (`0x2a65c` to `0x2a720`).
+`wtodc` writes 80h to `0x7ff8`, then seconds, minutes, hours, 00h to the day byte, date, month and year, then 00h to `0x7ff8` (`0x2abac` to `0x2ac04`). **Inferred** from page 5: every IRIX set therefore leaves the century at 00.
+The day value 00 is outside the 01 to 07 range of Table 2. Unknown: what the part stores and later shows for day 00; would be settled by that write and a read-back on a revision-matched part.
+The IP35 PROM monitor first writes bytes `0x0b` and `0x06` to probe the clock layout, which on this part are RAM cells ([PROM clock page](../../software/firmware/ip35/prom-tod-clock.md)).
+
 ## Byte order and the byte bus
 
-**Established:** one byte per address, BCD fields, no multi-byte value. **Established:** byte accesses at natural offsets on a big-endian host and offset XOR 3 on a little-endian host
+**Established:** one byte per address, BCD fields, no multi-byte value. **Established:** byte accesses at natural offsets on a big-endian host. **Inferred:** offset XOR 3 on a little-endian host
 ([IOC4 byte lanes](../ioc4/bytebus-clock.md#byte-lanes)).
 
 ## Error behaviour
 
-**Established** (pages 3, 6 and 7): VCC below VPF deselects the part and blocks all access; BF (day bit 7) reads one while the cell is healthy and zero when it is exhausted, and neither clock nor RAM
+**Established** (pages 3, 5, 6 and 7): VCC below VPF deselects the part and blocks all access; BF (day bit 7) reads one while the cell is healthy and zero when it is exhausted, and neither clock nor RAM
 is then trustworthy; BF is not writable; OSC set means the oscillator is stopped.
 
 ## Timing and ordering
 
-**Established** (pages 4 and 13): R or W stays set across the whole access; R must be clear for at least 500 microseconds for the registers to refresh, and the image catches up within a second; W loads on
+**Established** (pages 4, 5, 13 and 14): R or W stays set across the whole access; R must be clear for at least 500 microseconds for the registers to refresh, and the image catches up within a second; W loads on
 clear; tREC 35 ms after VPF (5 V and 3.3 V parts); the clock counts on its internal copy while frozen.
 
 ## Revision differences
@@ -120,20 +125,21 @@ tops ("Sibling parts"). Which package is on an IO9 is unknown.
 
 **Established:** BCD year 00 to 99 with a century byte 00 to 39 and automatic month-length and leap-year correction valid to 2100 (pages 1 and 3). The part counts two year digits, so the year base
 is software's: IRIX 6.5.30 and OpenBSD use 1968 on the IP35 byte bus, the PROM monitor 1970 ([year base](../ioc4/bytebus-clock.md#year-base)).
-**Inferred** (arithmetic): the part adds a leap day whenever the two-digit year divides by 4 and software leaves the century byte alone, so only a base divisible by 4 keeps the part's leap years on the real ones.
-1968 is, and 1970 is not, so 1968 is the base that suits the part, and a clock set by IRIX reads two years late in the PROM monitor.
+**Inferred** (arithmetic): the datasheet does not state the leap rule. If the part adds a leap day whenever the two-digit year divides by 4, only a base divisible by 4 keeps its leap years on the real ones. 1968 is, and
+1970 is not, so 1968 is the base that suits the part, and a clock set by IRIX reads two years late in the PROM monitor. Unknown: whether the century byte enters the leap rule; would be settled by setting 28 February of year
+00 with century 19 on a part and reading the date a day later.
 Neither number is a property of the chip.
 
 ## Errata and driver workarounds
 
-The datasheet lists no errata. Revision 6/13 replaced the setting-the-clock text, so a driver written to the earlier text may clear the century by writing 00h. The IRIX and PROM year-base
-disagreement is on the year-base page linked under "Calendar arithmetic". Unknown: any workaround IRIX carries for the IO9 part; would be settled by reading the IP35 kernel's clock routines
-for a workaround, which no held page does beyond the year base.
+The datasheet lists no errata. Revision 6/13 replaced the setting-the-clock text (page 16); the earlier text is not held. Under the current text a set that ends by writing 00h also writes century 00, as IRIX does; OpenBSD clears W by
+read-modify-write and writes back the century bits it read. **Established:** IRIX's `rtodc` and `wtodc` carry no workaround specific to this part on the IOC4: they skip the layout probe used on the IOC3, and `rtodc` replaces the
+whole time with 18 May 1998 when a field is above its range ([which map](../ioc4/bytebus-clock.md#which-map)). The IRIX and PROM year-base disagreement is under "Calendar arithmetic".
 
 ## Board wiring
 
-Behind the IOC4 byte bus select 0 on the IO9; address-line wiring, aliases and the fitted package are open ("IO9 board"). The part has no interrupt or DMA line to wire; RST on the DS1744P is not
-known to be connected.
+Behind the IOC4 byte bus select 0 on the IO9; address-line wiring, aliases and the fitted package are open ("IO9 board"). The part has no interrupt or DMA line to wire. Unknown: whether RST is connected if a DS1744P is fitted; would be settled by an IO9 schematic or continuity
+evidence.
 
 ## Sibling parts
 
@@ -163,9 +169,14 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 333d1a3a9f61 on 2026-12-23: 2 gaps fixed, 6 hardware-only, 4 model approximations listed below. Partial: the Analog Devices datasheet, the IO9 page, the IOC4 byte-bus page and the IRIX and OpenBSD cites were not re-checked against their sources in this read; the page's own cross-references were.
+Last read at 31e299e75343 on 2026-12-24: 7 gaps fixed, 8 hardware-only, 9 model approximations listed below.
 
-- Package: the model presents the 32 KiB part as a DS1744 in a 28-pin package, since the IO9 package is unknown.
-- Decode: the model connects all fifteen address inputs to the byte bus with no aliases inside the 32 KiB span.
-- Fresh part: the model starts with OSC set and the clock registers at zero.
-- Year base: the model counts from 1968 for IRIX and OpenBSD and reads the PROM view as 1970.
+- Part: the machines with an IO9 fit a 32 KiB DS1744, though the IO9 package is unknown.
+- Decode: a flat 32 KiB window at IOC4 `0x80000`, with no aliases.
+- Fresh part: the oscillator runs, time comes from `-rtc` (year base 1968 where the board policy sets it), BF reads one, RAM is zero.
+- Leap rule: Gregorian on century and year digits together.
+- Day of week: advanced with the date.
+- W release with a bad field or impossible date is rejected; this includes IRIX's day byte 00, so by the model source (not run) an IRIX clock set is dropped.
+- While W is set, reads return the staged values; a clock write with W clear is dropped.
+- After R clears, the registers catch up at once.
+- Accesses wider than a byte are refused.
