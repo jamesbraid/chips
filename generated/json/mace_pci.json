@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "78d822d5d535aefaa0251e4078949a2ca32e673531689f03c8af403faaed986f",
+ "input_sha256": "4f8ba0a40dc19c4aaf88ddd34b008b4f6dd8740eb8b097cee74a1ba4b1768a48",
  "schema": "defs-flat/1",
  "source": "devices/mace_pci/registers.toml",
  "profile": "public",
@@ -31,6 +31,7 @@
    "stride": 4,
    "space": null,
    "reset": 6,
+   "ro": 8323087,
    "grade": "established",
    "from": "census: 32 sites, 17 routines"
   },

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 78d822d5d535aefaa0251e4078949a2ca32e673531689f03c8af403faaed986f */
+/* input sha256 4f8ba0a40dc19c4aaf88ddd34b008b4f6dd8740eb8b097cee74a1ba4b1768a48 */
 /* O2 MACE PCI host bridge control registers */
 /* Names are MACE_PCI_*; name source: ours (A register carries name_source
  * public when its own name is the spelling a public document prints: the NetBSD
@@ -24,6 +24,7 @@ REG32(MACE_PCI_ERROR_ADDR, 0x0)
  * MACE_PCI_ERROR_FLAGS; Linux asm/ip32/mace.h struct mace_pci error) */
 REG32(MACE_PCI_ERROR_FLAGS, 0x4)
 #define MACE_PCI_ERROR_FLAGS_RESET 0x6u /* established */
+#define MACE_PCI_ERROR_FLAGS_RO 0x7f000fu /* established */
 FIELD(MACE_PCI_ERROR_FLAGS, MASTER_ABORT, 31, 1) /* established */
 FIELD(MACE_PCI_ERROR_FLAGS, TARGET_ABORT, 30, 1) /* established */
 FIELD(MACE_PCI_ERROR_FLAGS, DATA_PARITY, 29, 1) /* established */

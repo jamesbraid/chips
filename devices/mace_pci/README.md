@@ -4,7 +4,7 @@ MACE PCI control block: error capture, interrupt and error enables, read-buffer 
 
 Source: published MACE 2.0 I/O ASIC specification (printed pages 161 to 165), public Linux MACE PCI accessor, and OpenBSD and NetBSD O2 MACE drivers.
 
-The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
+The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). What the IRIX kernel, the PROM and the diagnostics expect of the error flags is in [kernel-errors.md](kernel-errors.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
 
 ## PCI control (`0x1f080008`): reset value and what firmware leaves in it
 
@@ -17,8 +17,8 @@ Also searched as: MACE PCI control reset, `PCI_CONTROL`, interrupt enable bits l
   `0xff000500` (error enables 31:24, parity response bit 10, SERR bit 8; bits 0 to 7 clear) after clearing the error flags; the
   Adaptec diagnostic writes `0xff000503` and reads it back. So a guest that starts from the standalone PROM init finds bits 31:24, 10 and 8 set and
   every PCI input enable (bits 7:0) clear (established, IRIX source `init_pci` in the standalone library and the PROM diagnostics). Enables 0 and 1 from that write do not persist: it belongs to the PCI configuration-space test of the `ide` diagnostics program, not to the boot path, and the test writes `0xff000500` back before it ends (established, IRIX source of the `ide` PCI diagnostic).
-- **The IRIX kernel writes `0xfe0085ff`** in its machine-level reset (`mlreset`): all eight input enables (bits 7:0), SERR and parity
-  bits 8 and 10, arbiter parking bit 15 and error enables 31:25, plus bit 11 when read-multiple prefetch is allowed (`0xfe008dff`)
+- **The IRIX kernel writes `0xfe008dff`** in its machine-level reset (`mlreset`), or `0xfe0085ff` with read-multiple prefetch disabled:
+  all eight input enables (bits 7:0), SERR and parity bits 8 and 10, arbiter parking bit 15, error enables 31:25, and bit 11 for read-multiple prefetch
   (established, IRIX kernel `mlreset`; see [the MACE page](../mace/README.md#pci-error-path-established-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset)).
   A guest that never writes bits 7:0 therefore gets no PCI interrupt through MACE: the input enables are the guest's job.
 
