@@ -4,7 +4,7 @@ The analogue video input of the Visual Workstation is an I2C-controlled video de
 Interface") programs it; the video DMA engine is described in [software/visws/video-io.md](../../software/visws/video-io.md).
 The Philips SAA7111 preliminary specification (30 October 1996) is held in the Library but not the SAA7111A data sheet, so register-field meanings below come from the shipped driver and Linux unless a page of that specification is cited.
 
-Also called: the VIP, "Video Decoder", `chip_7111A` (SGI's driver names), the Visual Workstation's analogue video input decoder, the Philips SAA7111A. These chips are on the Visual Workstation 320 and 540, not the O2; no held evidence puts either on an O2.
+Also called: the VIP, "Video Decoder", `chip_7111A` (SGI's driver names), the Visual Workstation's analogue video input decoder, the Philips SAA7111A. The Visual Workstation 320 and 540 carry this chip too. The O2 analog video module carries a SAA7111-family decoder as well, per the driver's chip number and addresses (inferred); its register writes are on [the SAA7111 on the O2 module](av-module.md) and the module's identification is on [O2 media modules](../../platforms/ip32/media-modules.md).
 
 ## Identification
 
