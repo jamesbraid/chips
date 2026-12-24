@@ -346,8 +346,18 @@ public Linux or OpenBSD consumer of the MicroLAN control register exists. The re
   `(freq_hub / freq_rtc / 2 - 1) << 4 | 0x100000001`, where the two frequencies are the doublewords at `+0x78` (hub) and `+0x80` (real-time) of the boot window (loads at `0x1fc6b64c`
   and `0x1fc6b650`; the layout matches the SN1 configuration header's `ip27config`, whose hub and real-time frequency members sit 24 and 32 bytes into the block).
   With the 200 MHz Bedrock clock the PROM prints and the 1,250 kHz real-time frequency the configuration header names, the division gives 79, so the
-  word is `0x1000004f1`. The routines at `0x1fc6b68c` and `0x1fc6b6b4` clear and set bit 0 of the register. The IRIX 6.5.30 kernel
-  only reads the register (every kernel site in the [access census](../bedrock/census/census-sites.tsv) is a load); no shipped writer of the bare `0x4f0` was found.
+  word is `0x1000004f1`. The routines at `0x1fc6b68c` and `0x1fc6b6b4` clear and set bit 0 of the register. The later global-clock
+  set-up is the IO PROM's, in the next item.
+- Global clock across nodes (established, IO PROM 6.210, image `io7prom.bin`, routine `0xc0000000130e3598`). The routine computes the maximum
+  count from the same two boot-window words as half their quotient, minus 1 (79 at 200 MHz and 1,250 kHz), unless a lookup made at its start
+  returns a value from 3 to 127, which it uses instead. It reads the launching node's local control, clears use-internal, global-clock enable and
+  the maximum count, inserts the new count (`0x4f0` for 79 with the other fields zero) and stores the word to that node and to each node in its lists,
+  after seeding both processor interfaces' counters on each listed node with the launching node's count. It then sets use-internal and global-clock
+  enable on the launching node alone (`0x1000004f1`), reports a listed node whose counters have not passed the seed, and writes `0x100000` (mask enable,
+  complex filtering) to the filter control of the nodes in its first list. The QEMU manual page gives the `0x4f0` then `0x1000004f1`
+  sequence to the IRIX kernel instead, and says its kernel routine is not located in an image.
+- The IRIX 6.5.30 IP35 kernel (`unix.IP35`) only loads the local control, through a pointer to `0x9200000001604200`; a scan of its text found no
+  store to it and no other construction of the offset `0x604200` or `0x604208` (inferred, from a static scan).
 
 ## Open questions and the test that settles each
 
@@ -385,7 +395,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 17 hardware-only, 20 model approximations listed below. Partial: whether the IRIX 6.5.30 kernel stores `0x4f0` to the real-time local control (the QEMU manual page says it does; the access census has no kernel store, but it is built from image hints).
+Last read at d24b4d56c5cb on 2026-12-24: 6 gaps fixed, 17 hardware-only, 20 model approximations listed below.
 
 - Vector launch with no link, or with a nonzero route on a direct pair, latches nothing and logs; the page leaves both unknown.
 - A launch while vector status is valid sets overrun and does not launch; the page does not say what a launch over unread status does.
