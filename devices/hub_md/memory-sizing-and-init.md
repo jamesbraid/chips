@@ -45,7 +45,7 @@ This is the step that decides which of the eight banks exist and how big they ar
    There is **no fault guard** around the probe: it relies on the widening.
 2. **Probe each of banks 0 to 7**, always all eight, no early exit. For one bank it reads the back-door directory
    entry at the bank's base, then: saves the entry and the doubleword after it; writes the pattern
-   `0x5555555555555555` (with bit 63 set) to the entry and zero to the doubleword at +8 (the zero is there so a
+   `0x5555555555555555` with bit 63 (`MD_DIR_FORCE_ECC`) also set, to the entry, and zero with bit 63 set to the doubleword at +8 (the zero is there so a
    floating bus cannot hold the pattern by accident); reads the entry back; restores both. If the 48-bit read-back
    equals the pattern, the bank has premium directory memory; else if the low 16 bits equal the pattern's low 16
    bits, standard; else **the bank is absent**. An absent bank gets size code 0 and the loop moves to the next bank.

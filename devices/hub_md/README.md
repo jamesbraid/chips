@@ -18,8 +18,8 @@ Mapped uncached accesses, the region-present register and the memory configurati
 
 The field layouts, bank-size codes and default constants come from the public Linux SN0 Hub
 memory and directory header (Linux v7.2-rc7). The header
-gives names, masks and shifts. It gives no access types and no reset values. The header's default constants are graded
-inferred. Resets in `registers-extra.toml` come from the IRIX register table (established, not a hardware read; see
+gives names, masks and shifts. It gives no access types and no reset values. The header's composite default for the memory configuration is graded
+inferred; its other default constants are graded established as header values, which software writes rather than reset reads. Resets in `registers-extra.toml` come from the IRIX register table (established, not a hardware read; see
 [Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-established-unless-stated)); the hardware
 reset of every register is unknown.
 
@@ -227,8 +227,7 @@ retools sense, because the table states them).
 **Operational values differ from reset.** The PROM read-modify-writes the register in two places. It reloads both
 flash timings from the flash configuration block (cycle 15, equal to reset; write 4, reset 7) (these are the Origin 200 pair, and the IRIX kernel's own flash-timing store uses them for SN00 boards; the distribution image `firmware/ip27prom.img` (SHA-256 `0dbd5d5f7027e380383ce81523e1f614d58343ca82e07ec48bb4740b287eba0e`, PROM 6.156), whose payload SHA-256 is `c2c69bf33c375b43ec7ac511fab41ddf595be1b6838ae717e58a9a1273437fdd`, carries 8 at payload offset `0x8c` and 1 at `0x9c`, the Origin 2000 pair the kernel stores for non-SN00 boards; read from the file, see [the node configuration page](../../platforms/ip27/node-configuration.md)) and writes the second
 timing pair's write-speed field to a fixed value. It clears the ignore-ECC bit and sets it again only when the
-configuration block disables ECC, so after firmware with ECC on the bit is clear, the opposite of reset. The sizing
-code toggles directory-format bit 28 and forces bit 29 while probing and restores both afterwards.
+configuration block disables ECC, so after firmware with ECC on the bit is clear, the opposite of reset. The IRIX 6.5.7 sizing code (`mdir_config`) sets every bank code to 7 and forces bit 28 while probing; its two small-bank checks also set bit 29 and then restore the register. The final write keeps the earlier bit 29 and takes bit 28 from the probe result (established, IRIX source).
 
 **Directory format on an Origin 200.** Bit 28 resets set (premium). The PROM manual says the Origin 200 does not
 support premium directory memory, and the PROM writes a test pattern into a directory location, reads back which
@@ -242,7 +241,7 @@ must be populated; banks 1 to 3 are optional and may differ in size; bank 3 is t
 4 to 7 although the chip has eight descriptors. Established (firmware report, not a descriptor read): a 1 GB Origin 200
 printed four banks of 256, 512, 128 and 128 MB in index order (PROM `hinv -v` capture posted 2012-06-17 and a
 `hinv -vm` capture posted 2012-11-27); a held 225 MHz Origin 200 reports 2048 MB as four 512 MB banks. Origin 2000 and
-Onyx2 node boards show 512 MB banks on the same Hub (eight 512 MB banks per node on Onyx2 captures; 128 and 256 MB
+Onyx2 captures (IP31 node boards by part number or clock, see the table below) show 512 MB banks on the same Hub (eight 512 MB banks per node on Onyx2 captures; 128 and 256 MB
 banks on a 2013 Origin 2000 PROM capture). These captures were not re-opened.
 
 **Node memory (established, Theory of Operations 007-3439-002 printed pp. 35-36).** An IP27 node wires eight banks,
@@ -468,7 +467,7 @@ Established from IRIX 6.5.7 firmware source and the public Linux header unless s
 
   A real Origin 2000 with 256 MB on node n1 reports two 128 MB banks. The IP27 node manual 007-3439-002 pp. 35-36 gives 64, 128 and 512 MB banks and at most 4 GB a node; that maximum, and bank 0 being 512 MB, rest on that manual alone (established, vendor document).
 - **Bank-size trap.** A bank's size is a three-bit code (4 MB shifted left by the code) in this register and a plain megabyte count in the configuration graph. Writing a code where a count belongs shrinks the bank (128 reads as 5 MB for code 5); writing a count where a code belongs truncates (128 MB becomes 0, which declares the bank absent).
-- **Back-door probe classification.** The directory-entry probe writes a `0x55` byte pattern to the first entry and zero to the second, eight bytes on, reads back only the first, and saves and restores both entries. Low 48 bits matching the pattern means premium-width directory storage, otherwise low 16 bits matching means standard width, otherwise the bank is absent. The two writes go to different addresses and only the first is compared; the zero write disturbs the data lines. The sizing path has no fault guard and widens the decoder first. Two sizing twins fire from different size codes (the 32 MB check from the 64 MB capacity, the 256 MB check from 512 MB). Before probing, the firmware writes every bank to its maximum size with the premium directory format and restores the register afterwards, to widen the decode so the probe cannot reach an address hole.
+- **Back-door probe classification.** The directory-entry probe writes a `0x55` byte pattern to the first entry and zero to the second, eight bytes on, reads back only the first, and saves and restores both entries. Low 48 bits matching the pattern means premium-width directory storage, otherwise low 16 bits matching means standard width, otherwise the bank is absent. The two writes go to different addresses and only the first is compared; the zero write disturbs the data lines. The sizing path has no fault guard and widens the decoder first. Two sizing twins fire from different size codes (the 32 MB check from the 64 MB capacity, the 256 MB check from 512 MB). Before probing, the firmware writes every bank to its maximum size with the premium directory format and afterwards overwrites the register with the probed result, to widen the decode so the probe cannot reach an address hole.
 - **One-wire register width.** The upper phase field starts at bit 27 and is seven bits wide, so the written value occupies bits 33 to 27 and the register is at least 34 bits wide. Truncating the access to 32 bits turns phase value 44 into 12. The control word software writes always has bits 1:0 clear.
 - **Slot register layout per variant.** The SN0 layout of `0x220048` gives a reversed-sense slot, a clock select and a network-synchronisation select; the SN00 layout (Origin 200) has none of them. No reset is declared for either. Bits 3 to 7 sample external signals (controller interrupt, boot-flash ready, clock and network synchronisation inputs). The SN00 bit names in the register table are `SC_MSTSLV` (7), `PCIBAD3` (5), `XJMP_ID` (2), `P_HIGH` (1) and `FPROM_RDY` at both bits 4 and 0, whose note reads "Bits 0 and 4 are same".
 - **Indicator registers.** Both (`0x220050`, `0x220058`) are write-only eight-bit fields resetting to zero; the SN00 pair is at `0x220080` and `0x2200a0`. The firmware's indicator routine writes the register of the calling processor's slice with a single 64-bit store, no read-modify-write. The firmware's character-wait routine reuses the register to flash a device-identifying pattern XORed against `0x80`. OpenBSD writes it twice under a comment about initialising on-board devices, and mainline Linux writes the same value to enable an Ethernet transceiver on a second module, so a value there is not necessarily a progress code.
@@ -571,7 +570,7 @@ The four pairs `0x4e`/`0xa1`, `0x4f`/`0x9d`, `0x50`/`0x9e` and `0x51`/`0x9f` are
 | Section | Answer |
 |---|---|
 | register map | [registers-extra.md](registers-extra.md#registers) and [the Hub register reference](../hub/registers.md) |
-| reset values | Established only. The memory configuration resets to `0x001e_7fbc_3fff_ffff` in the IRIX register table, and the table's other values are in [the Hub register reference](../hub/registers.md) (see [Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-established-unless-stated)); no value is read from hardware, and the header states none. Unknown for silicon: settled by a Hub specification or a read of each register before firmware writes it ([What stays open](#what-stays-open)) |
+| reset values | IRIX table values only, not silicon. The memory configuration resets to `0x001e_7fbc_3fff_ffff` in the IRIX register table, and the table's other values are in [the Hub register reference](../hub/registers.md) (see [Firmware evidence](#firmware-evidence-for-the-memory-and-directory-unit-established-unless-stated)); no value is read from hardware, and the header states none. Unknown for silicon: settled by a Hub specification or a read of each register before firmware writes it ([What stays open](#what-stays-open)) |
 | bring-up sequence | [memory-sizing-and-init.md](memory-sizing-and-init.md) |
 | interrupts | [Behaviour notes](#behaviour-notes) |
 | DMA and descriptor formats | [Byte order, DMA, revisions, errata and wiring](#byte-order-dma-revisions-errata-and-wiring) |
@@ -611,7 +610,7 @@ Checklist: complete
 
 Also searched as: Hub NIC, number-in-a-can, microlan, node-board identity part, DS2505, family code `0x0b`, "Laser:" serial.
 
-On a base Origin 200 (IP29 board) three ASICs each carry a one-wire master: this Hub's, the [Bridge](../bridge/README.md)'s and the [IOC3](../ioc3/README.md)'s MicroLAN engine (inferred, from the board's component list and each part's own register page). They serve different responders: IOC3 supplies the Ethernet address, Bridge the board identity, and the Hub reaches the DS2505-compatible memory that records the PIMM's population, part number, revision and barcode serial (the roles are software expectations from the PROM and IRIX readers described below). Crossbow's NIC register exists, but no source shows its MicroLAN controller doing anything (unknown).
+On a base Origin 200 (IP29 board) three ASICs each carry a one-wire master: this Hub's, the [Bridge](../bridge/README.md)'s and the [IOC3](../ioc3/README.md)'s MicroLAN engine (inferred, from the board's component list and each part's own register page). They serve different responders: IOC3 supplies the Ethernet address, Bridge the board identity, and the Hub reaches the DS2505-compatible memory that records the PIMM's population, part number, revision and barcode serial (the roles are software expectations from the PROM and IRIX readers described below). Crossbow's NIC register exists, but its MicroLAN controller is nonfunctional (established, Crossbow ASIC specification p. 93; see [the Crossbow page](../xbow/README.md)).
 
 The Hub's line carries a Dallas manufacturing-data memory of **family code `0x0b`, the DS2505** (16 Kb add-only memory), not a MAC-address part and not a
 DS2502 (`0x09`). Established, read in full from the public IRIX 6.5.7m source: the PROM's Hub NIC read (`hub_nic_get`) runs the generic search-ROM walk on this register, then
@@ -645,4 +644,18 @@ up, and the rest stay unwritten.
 - The PIMM record behind the one-wire bus. The parts on the bus are DS2505 and DS1982 style identity memories (family
   codes `0x0b` and `0x09`, IRIX source), read as described above.
 - The junk-bus UART behaviour: now written from the IRIX source under "Firmware evidence" (Junk UART at `0x2200c0`).
-- The error-clear and read-to-clear semantics of the error aliases beyond what the census shows.
+- The error-clear and read-to-clear semantics of the error aliases. Clear-on-read is inferred from the routine name (see the error latch aliases above); reading an alias while a latch is set on a machine with a real error would settle it.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 8 hardware-only, 9 model approximations listed below.
+
+- QEMU `hw/misc/sgi-hub.c` at `d21ddde88792` resets `MD_MLAN_CTL` with the done bit clear; the IRIX table says set. Partial: whether the done bit resets set on silicon, which a read of a freshly reset Hub settles.
+- The model drops stores to `MD_MLAN_CTL` bits 1:0. Partial: whether a guest store to bits 1:0 sticks.
+- The model completes a one-wire slot one virtual microsecond after its write; the page leaves slot time unknown and accepts completion at any later time.
+- The model resets `MD_MEMORY_CONFIG` to the Linux default and stores writes, but no write resizes memory or changes access past a bank's size. Partial: the silicon reset, and what an access past a bank's populated size does.
+- The model's memory and directory error latches read zero and never latch. Partial: whether an absent-bank back-door read sets an error latch.
+- The model's performance counters store 20 bits, never count, ignore `MD_PERF_SEL` and reset to 0. Partial: the silicon reset of counters 0 to 5.
+- The model does not store `MD_IO_PROTECT`, `MD_HSPEC_PROTECT`, the protection override, `MD_REFRESH_CONTROL`, `MD_MOQ_SIZE` or the page-migration registers; they read zero and log. The page gives resets of all ones, `0x400` and `0x3212`.
+- The model's IP27 back doors (`hw/mips/sgi/sn0.c`) keep only the low two bytes of each eight-byte entry of a fitted bank, so the bank probe finds standard directory memory, never premium; an absent bank drops writes and reads a fixed `0xa5` pattern, where real data lines float.
+- The model's `MD_SLOTID_USTAT` reads bits 0 and 2 set on an Origin 200, bit 7 set on the master module, and bits 1, 3, 5 and 6 clear. Partial: the values of bits 1, 3, 5 and 6, which the page does not give.
