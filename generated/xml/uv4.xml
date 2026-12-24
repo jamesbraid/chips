@@ -2,7 +2,7 @@
 <!-- generated from devices/uv4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 65ffd04e4c69ebb5a23c1f6d6a7f0dafde152df553eabe34020da68402216481 -->
+<!-- input sha256 d4422fecbec117ef94e9980d7906464fa21f5a424e31c2546a5c6294df6f90fd -->
 <genxml unit="uv4" prefix="UV4" title="UV4 (UV 400 generation, includes the UV4A revision) hub MMR map">
   <doc>Offsets are relative to the hub local MMR window (or the pnode-indexed global window). Offsets, field positions and access letters are definitions in SGI-written Linux platform code. Field positions are the header bitfield structs read least-significant first; reserved and undefined bits are omitted. Role text is a paraphrase of how the kernel uses the register and is inferred. Reset values are unknown: the header states none.</doc>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">
@@ -381,7 +381,7 @@
     <field name="real_time_clock" start="0" size="56" type="uint" grade="established"/>
   </struct>
   <struct name="RH_GAM_ADDR_MAP_CONFIG" size="8" grade="established" register="yes" offset="0x480000" access="rw" reset="unknown">
-    <doc>Header name UVH_RH_GAM_ADDR_MAP_CONFIG. Address map shape: number of node-offset (m) and node-number (n) bits.</doc>
+    <doc>Header name UVH_RH_GAM_ADDR_MAP_CONFIG. Address map shape: number of node-number (n) bits.</doc>
     <field name="n_skt" start="6" size="4" type="uint" grade="established"/>
   </struct>
   <struct name="RH_GAM_GRU_OVERLAY_CONFIG" size="8" grade="established" register="yes" offset="0x480010" access="rw" reset="unknown">

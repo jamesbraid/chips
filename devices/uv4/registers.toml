@@ -555,7 +555,7 @@ offset = 0x480000
 access = "rw"
 width = 64
 grade = "established"
-doc = "Header name UVH_RH_GAM_ADDR_MAP_CONFIG. Address map shape: number of node-offset (m) and node-number (n) bits."
+doc = "Header name UVH_RH_GAM_ADDR_MAP_CONFIG. Address map shape: number of node-number (n) bits."
 [registers.rh_gam_addr_map_config.fields]
 n_skt = { bits = [9, 6], grade = "established", doc = "Access RW in the header." }
 

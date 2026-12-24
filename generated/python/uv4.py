@@ -1,7 +1,7 @@
 """generated from devices/uv4/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 65ffd04e4c69ebb5a23c1f6d6a7f0dafde152df553eabe34020da68402216481
+input sha256 d4422fecbec117ef94e9980d7906464fa21f5a424e31c2546a5c6294df6f90fd
 UV4 (UV 400 generation, includes the UV4A revision) hub MMR map"""
 
 UNIT = 'uv4'
