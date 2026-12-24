@@ -18950,7 +18950,7 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime_init.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_inito","grade":"located","row":103472,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_init.o)`","state":"Partial"}
 {"doc":"devices/crime/README.md#serial-and-edid-routines-crime_i2co-crime_inito","grade":"understood","row":103473,"section":"Serial and EDID routines (`crime_i2c.o`, `crime_init.o`)","state":"Done"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_init.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_inito","grade":"named-only","row":103474,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_init.o)`","state":"To do"}
-{"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103475,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
+{"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":103475,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_init.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_inito","grade":"named-only","row":103476,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_init.o)`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":103477,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/README.md#tlb-pages","grade":"named-only","row":103478,"section":"TLB pages","state":"To do"}
@@ -18980,7 +18980,7 @@
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103502,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103503,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103504,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
-{"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103505,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
+{"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":103505,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103506,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":103507,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":103508,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
