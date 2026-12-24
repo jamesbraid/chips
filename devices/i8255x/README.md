@@ -126,7 +126,7 @@ Established. Ordering that matters: write a command byte, not the whole command 
 ## Revision differences
 
 - The 82557C (section 8.2) presents revision `0x02` whatever its EEPROM holds, and can have its device and vendor id and subsystem id loaded from EEPROM words `0x0a` to `0x0c` (data sheet p. 53). The data sheet marks the registers that changed from the 82557B. Established (data sheet, as cited above).
-- Later parts (82558, 82559, 82551, ICH LAN) add the per-source interrupt masks and the 82559-specific features; the interrupt page notes bits that are "not in the 82557". Linux selects microcode by stepping; the D102E microcode contains fixes for B-step inline receive bugs. Established.
+- Later parts (82558, 82559, 82551, ICH LAN) add the per-source interrupt masks and the 82559-specific features; the interrupt page notes bits that are "not in the 82557". Linux selects microcode by PCI revision: `0x08` (82559 D101M) and `0x09` (D101S) load optional CPUSaver images, and `0x0f` and `0x10` (82551) load the D102E image, which also fixes B-step inline receive bugs, and fail initialisation without it, whatever the stepping within those revisions. ICH parts and every other revision, including `0x0c` to `0x0e`, load none (Linux `e100_request_firmware`). Established.
 
 ## Algorithms
 
@@ -136,9 +136,9 @@ The chip filters multicast with a perfect-match list, not a hash: the Multicast 
 
 Software expectations from Linux `e100.c`; no vendor errata sheet is held.
 
-- 82557 (all steppings up to D100 C): after a link change the driver issues a multicast command "to workaround a 557 lock up".
+- 82557 (PCI revisions `0x00` to `0x02`, steppings D100 A to C): every 2 seconds, link change or not, the driver reissues the Configure and Multicast Setup commands "to workaround a 557 lock up" (`e100_watchdog`, `e100_set_multicast_list`).
 - ICH LAN parts at 10 Mbit half duplex need a software workaround for a transmit hang.
-- ICH parts load no microcode; 82559 D101M and D101S and 82551 load CPUSaver microcode; the D102E image also carries B-step inline-receive fixes and must load.
+- Microcode loads depend on the PCI revision ([Revision differences](#revision-differences)).
 - The PRO/100 and SGI drivers read byte 3 of the SCB as "masked" ([Interrupt-control byte](#interrupt-control-byte-scb-byte-3-command-word-bits-31-to-24)).
 
 ## Board wiring
@@ -172,7 +172,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 11 gaps fixed, 8 hardware-only, 13 model approximations listed below. Partial: the stepping range of the 82557 multicast workaround after a link change (Linux `e100_watchdog` not read); whether D102E microcode must load on every D102E stepping (Linux microcode load path not read); the 20 microsecond stalls in the bring-up sequence (body of `e100_hw_reset` not read).
+Last read at d24b4d56c5cb on 2026-12-24: 13 gaps fixed, 8 hardware-only, 13 model approximations listed below.
 
 - Byte 3 bit 1 (SI) reads back as written; the page says it reads 0. Only the Visual Workstation wrapper clears it on reads.
 - Byte 3 bit 0 (M) reads back as written; the page leaves read-back unknown.
