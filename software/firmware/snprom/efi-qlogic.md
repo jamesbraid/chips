@@ -70,7 +70,7 @@ decompiler lost, so the mailbox numbers below were read from the callers' argume
    - mailboxes `0x37` (set PCI control), `0x34` (set clock rate, `0x50`), then the two ring set-ups through `Map`, `0x52`
      (initialise request queue, 64-bit) and `0x53` (initialise response queue), eight in and out each;
    - for each bus: `0x18` (SCSI bus reset; delay 3, bus number);
-   - `0x30` (set initiator ID), `0x31` (selection timeout), `0x32` (retry count), `0x33` (tag age limit, 8), `0x35` (active
+   - `0x30` (set initiator ID, [section 4](#4-the-initiator-id)), `0x31` (selection timeout), `0x32` (retry count), `0x33` (tag age limit, 8), `0x35` (active
      negation, `0x30`), `0x36` (async data setup, 9), `0x3a` (reset delay), `0x45` (system parameter, 1), `0x4a` (firmware
      features, `0x322`), `0x5a` (data overrun recovery, 2). The numbers are established from the argument registers;
      which parameter each carries was matched to the Linux `qla1280.h` names (inferred).
@@ -109,19 +109,39 @@ the meaning of the DMA-bank writes in step 4 of section 2.
 
 ## 4. The initiator ID
 
-- **Established:** step 4 of section 2 sends mailbox `0x30` ("set initiator ID") in the initialisation at `0x2667f0`. The value is passed
-  in an argument register and this page did not record it.
-- **Established (this check):** image sha256 `51ccf9ad830b...`; the EFI member is the gzip stream at file offset `0x2a5ec0`, which
-  inflates to the 2,495,544-byte ELF. Disassembled with `ia64-linux-gnu-objdump` at ELF `0x1667f0` to `0x16b000` (Ghidra
-  `0x2667f0` to `0x26b000`). The mailbox helper `0x168dd0` is called at `0x16723c`, `0x16747c` and `0x1675ac`. The constants loaded
-  just before those calls are 1, 2 and 8. No load of `0x30` (decimal 48) appears in that range.
-- **Unknown:** which register is mailbox 0 at those calls, and where the `0x30` argument is set. The initiator ID is therefore not
-  settled by this check. Route: a Ghidra decompile of the component (`re-run --ghidra-export ... --decompile-component`) of
-  `0x2667f0` and its callers, or a call site found outside `0x166000` to `0x16b000`.
-- **Unknown:** whether the value is fixed, read from NVRAM or from an environment variable. Established only that steps 3 to 5 of
-  section 2 never access the NVRAM register `0x0e`; the SCSI command path was not searched.
-- **Unknown:** whether initiator ID 0 is legal. No ISP12160 data sheet is held.
+**The PROM's driver uses initiator ID 0 on both channels, a constant of its own.** Read from the decompile
+(`re-run --ghidra-export` with `--decompile-all` on the inflated component) and re-read in the disassembly.
+
+| Fact | Grade |
+|---|---|
+| The initialisation at `0x2667f0` sends `0x30` through `0x26c320`, called at `0x26769c`. `0x26c320` calls the mailbox helper `0x268dd0` once per channel; the channel count is 2 (`0x2685d0`) | established |
+| The helper takes the host structure, an output buffer, an input count, an output count, then mailbox 0 to 3 as its fifth to eighth arguments (its stores at `sp+16` to `sp+22` and the write of register `0x70` from `sp+16`) | established |
+| At `0x26c38c` to `0x26c40c`: input and output count 2, mailbox 0 = `48` (`0x30`), mailbox 1 = (channel number << 7) \| bits 7:4 of the 16-bit word at channel record + `0x18060` | established |
+| The defaults routine `0x2681d0` is the only writer of that word found. It clears bits 7:4 and sets bit 3 in a zero-filled record (the clear is at `0x268250` to `0x268266`), so the word is `0x0008` and the ID is 0 | established |
+| The mailbox 1 values sent are therefore `0x0000` (channel 0) and `0x0080` (channel 1) | established |
+| The value comes from no table, EFI variable or NVRAM: the initialisation overwrites nothing in that word after the defaults | established (no other store to `+0x18060` in the driver) |
+| The pass-through protocol's `Mode.AdapterId` is stored as 0 (`RegisterQlogicScsiPassThru`, `0x188b90`) | established |
+
+The three helper calls at `0x26723c`, `0x26747c` and `0x2675ac` load 1, 2 and 8 as input counts, not mailbox 0 values; the
+`0x30` is in `0x26c320`, outside the range those calls are in.
+
+**Target numbers, not initiator IDs.** A pass-through `Target` is channel * 16 + SCSI ID (`ql_entry`, `0x26d2a0`, takes the channel
+from bit 4 and the ID from bits 3:0; `BuildDevicePath` accepts `Target < 32`). `QlogicScsiPassThruFunction` (`0x189020`)
+returns unsupported when bits 3:0 equal `AdapterId`, so targets 0 and 16 are refused, and `0x269c80` asserts on the same
+comparison with the channel record's ID (established). IDs 1 and 3 seen with the EFI driver on an emulated machine are
+therefore device targets on channel 0, not channels 0 and 1 (inferred: that run was not examined for this page, and no
+`0x30` argument here can be 1 or 3).
+
+**Whether 0 is legal.**
+
+- The driver has no range check: it masks the field to four bits and sends it (established, `0x26c370` to `0x26c40c`). A
+  mailbox failure makes `0x26c320` return 1 and the initialisation fail.
+- The chip accepts 0 on channel 0 and channel 1: inferred from this shipping PROM sending 0 on every initialisation of the SGI
+  boards it runs on. No run on hardware was examined.
+- The held QLogic documents do not state a range for the chip. The ISP12160A data sheet (83216-580-01 A, March 1999, four
+  pages) says nothing about the initiator ID; the QLA12160 hardware installation guide (DC8151101-00 C, page A-5) gives a board
+  default of 7 and no range (established). A programming manual, which would state one, is not held.
 
 ## Sources
 
-Public: Linux `drivers/scsi/qla1280.c` and `qla1280.h` (Linux history tree); NetBSD `sys/dev/ic/ispreg.h` and `isp_pci.c` (`netbsd-src`); the QEMU `sgi-origami` page `docs/system/mips/sgi/hardware/qlogic-isp.rst`. No external URL was fetched.
+Public: Linux `drivers/scsi/qla1280.c` and `qla1280.h` (Linux history tree); NetBSD `sys/dev/ic/ispreg.h` and `isp_pci.c` (`netbsd-src`); the QEMU `sgi-origami` page `docs/system/mips/sgi/hardware/qlogic-isp.rst`. Vendor documents: QLogic ISP12160A data sheet 83216-580-01 A; QLA12160 hardware installation guide DC8151101-00 C. No external URL was fetched.
