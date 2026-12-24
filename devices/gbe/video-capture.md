@@ -23,8 +23,15 @@ revision 1.1, and "MACE spec" the MACE specification.
   the buffer and selects the bypass bit. Other packings are not refused for the screen source.
 - **Inferred**: class 4 is a YUV class, because under it the packing resolver refuses the translation to 16-bit RGB and
   allows the one to 4:2:2 YUV.
-- **Unknown**: the byte order of a converted pixel and the conversion matrix. Nothing read converts or inspects the
-  captured bytes, and the two library defaults above point different ways. One candidate, stated as a hypothesis, is the
+- **Established** (`mvp.o`; `mvp.so` n32 and o32; the server-based `libvl`, sha256
+  `2d559bbdccf5c90a94eff2f4a74382472e93e708b31709abe29cc09e4f4ccadb`; the n32 MIPS IV `libdmedia`, sha256
+  `16b030f77a5175eab128b8d788361af5e46ad8b9930454451fd46edf87d637d5`): none of them converts or reorders a screen
+  source's pixels on the way to the application, which gets the captured block itself from `vlGetActiveRegion`
+  (`0x0c404c10`) or `vlDMBufferGetValid` (`0x0c406430`), although `videod` (sha256
+  `48b7a41bb90989fa1385f57652fcf384c47e3dd52912013fc42840b6629bf131`) holds software converters between differing
+  packings (table at `0x10025c20`) whose use for a screen source was not traced.
+- **Unknown**: the byte order of a converted pixel and the conversion matrix. Nothing on that path converts or inspects
+  the captured bytes, and the two library defaults above point different ways. One candidate, stated as a hypothesis, is the
   MACE 4:2:2:4 YUVA order V, Y, U, A with chroma in every pixel (MACE spec, DMA pixel formats), the only 32-bit YUV
   layout MACE reads. The MACE output channel's published RGB to YUV matrix is MACE's and is not evidence for GBE's.
   Routes tried: spec sections 2.12 and 3.2.8, the MACE spec, both binaries, the public IRIX source tree (GBE field
