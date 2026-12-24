@@ -39,3 +39,10 @@ All behaviour is described once, with the output channel and the shared configur
 | board wiring | [Ports and routing](../mace_video_out/mace-video.md#ports-and-routing), [External connections and signal polarity](../mace_video_out/mace-video.md#external-connections-and-signal-polarity) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 0 gaps fixed, 2 hardware-only, 2 model approximations listed below.
+
+- Reset: the model zero-fills every channel register at reset, but the page gives power-up values only for control, status and the channel-reset bit of the configuration register.
+- Alpha: the model stores `alpha_odd` and `alpha_even` but never applies them: it captures only 8-bit YUV 4:2:2, so the RGBA input that takes the value is not implemented.
