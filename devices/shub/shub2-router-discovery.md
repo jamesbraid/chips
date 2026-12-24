@@ -154,7 +154,7 @@ The first discovery is the pass at progress `0x1c` on the master's lowest presen
 5. The loop-back out of a router port returns to the issuer and is answered by the issuer's own vector target; the pushed-data word `0x1003_8200` low byte is `0x6c` and the geoid equals the controller's answers for the local node, so the local node is dropped rather than counted twice. Established for the code, inferred for the hardware.
 6. The link counters of each crossed link do not rise by more than 50 between reads (error `0xce` for a router, `0x96` for the others). Established.
 7. The line then reads "Found N objects" with the true count. Established for the code.
-8. Each node publishes its object count in SCRATCH1 bits 15:0 and sets bit 22, and the master waits up to 300 s for the other chipsets. The loop is at `0xff450750` to `0xff45085c`; the test of the peer's flag word (`0xff450830`, mask in `r47`, compare against `r48`) was not decoded, so what counts as "peer done" is unknown.
+8. Each node publishes its object count in SCRATCH1 bits 15:0 and sets bit 22, and the master waits up to 300 s for the other chipsets. The loop is at `0xff450750` to `0xff45085c`; what it waits for is on [the multi-node page](../../software/firmware/snprom/multi-node.md#waiting-for-peers-established).
 9. The numbering `0xff455e80` through routers and the router's own table writer `0xff471a80` are unread (section 8; the SHub 2 and TIO writers are on the [routing-table page](shub2-ni-routing-tables.md) and the [neighbour page](shub2-numalink-neighbour.md)), so "the first discovery passes" is only defined here up to step 8.
 
 ## 8b. The halt branch at `0xff4b7c66`
