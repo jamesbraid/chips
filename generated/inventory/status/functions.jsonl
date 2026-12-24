@@ -1801,7 +1801,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":3781,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":3782,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":3783,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":3784,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":3784,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":3785,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":3786,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":3787,"section":"Board-identity record","state":"To do"}
@@ -2008,10 +2008,10 @@
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":4737,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":4738,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":4739,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":4740,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
+{"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":4740,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":4741,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":4742,"section":"DMA direction and the idle bus","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":4743,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":4743,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":4744,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":4745,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":4747,"section":"Bring-up sequence","state":"To do"}
@@ -3014,14 +3014,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":9097,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":9098,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":9102,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":9118,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":9118,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":9119,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":9124,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":9236,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":9237,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":9246,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":9247,"section":"1. Identity","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":9280,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":9280,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":9332,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":9333,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":9354,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -4995,7 +4995,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":21197,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/xio_fc/README.md#firmware-placed-bar-0-and-the-6521-reserve-defect","grade":"named-only","row":21198,"section":"Firmware-placed BAR 0 and the 6.5.21 reserve defect","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":21199,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":21219,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":21219,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":21220,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":21225,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":21337,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -5004,7 +5004,7 @@
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":21348,"section":"1. Identity","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":21378,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":21385,"section":"4. The VL module: enumerate and open","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":21472,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":21472,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":21523,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":21524,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":21558,"section":"","state":"To do"}
@@ -6827,7 +6827,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":32370,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":32371,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":32375,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":32391,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":32391,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":32392,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":32397,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":32420,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
@@ -6844,7 +6844,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":32471,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":32501,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":32507,"section":"4. The VL module: enumerate and open","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":32584,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":32584,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32632,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":32633,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":32667,"section":"","state":"To do"}
@@ -8623,7 +8623,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":43229,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/xio_fc/README.md#firmware-placed-bar-0-and-the-6521-reserve-defect","grade":"named-only","row":43230,"section":"Firmware-placed BAR 0 and the 6.5.21 reserve defect","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":43231,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":43249,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":43249,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":43250,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":43255,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":43368,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -8632,7 +8632,7 @@
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":43379,"section":"1. Identity","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":43409,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":43416,"section":"4. The VL module: enumerate and open","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":43503,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":43503,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":43554,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":43555,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":43589,"section":"","state":"To do"}
@@ -10453,14 +10453,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":54199,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":54200,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":54204,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":54220,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":54220,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":54221,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":54226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":54249,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":54252,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/xio_fc/README.md#firmware-placed-bar-0-and-the-6521-reserve-defect","grade":"named-only","row":54253,"section":"Firmware-placed BAR 0 and the 6.5.21 reserve defect","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":54254,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":54274,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":54274,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54322,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":54323,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":54344,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -12331,7 +12331,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":65818,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/xio_fc/README.md#firmware-placed-bar-0-and-the-6521-reserve-defect","grade":"named-only","row":65819,"section":"Firmware-placed BAR 0 and the 6.5.21 reserve defect","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":65820,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":65838,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":65838,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":65839,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":65844,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":65956,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -12340,7 +12340,7 @@
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":65967,"section":"1. Identity","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":65997,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":66004,"section":"4. The VL module: enumerate and open","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":66091,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":66091,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66143,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":66144,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66178,"section":"","state":"To do"}
@@ -14145,14 +14145,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":76612,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":76613,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":76617,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":76633,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":76633,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":76634,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":76639,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":76744,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":76747,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/xio_fc/README.md#firmware-placed-bar-0-and-the-6521-reserve-defect","grade":"named-only","row":76748,"section":"Firmware-placed BAR 0 and the 6.5.21 reserve defect","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":76749,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":76767,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":76767,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":76818,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":76819,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":76840,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -16025,14 +16025,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":87397,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":87398,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":87402,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":87418,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":87418,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":87419,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":87424,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":87528,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":87531,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/xio_fc/README.md#firmware-placed-bar-0-and-the-6521-reserve-defect","grade":"named-only","row":87532,"section":"Firmware-placed BAR 0 and the 6.5.21 reserve defect","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":87533,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":87551,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":87551,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":87603,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":87604,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":87625,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -17226,9 +17226,9 @@
 {"doc":"","grade":"named-only","row":93992,"section":"","state":"To do"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"named-only","row":94015,"section":"Routines in the IP32 build","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":94016,"section":"Other rows","state":"To do"}
-{"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94017,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
+{"doc":"devices/mace_isa/README.md#reset-values","grade":"named-only","row":94017,"section":"Reset values","state":"To do"}
 {"doc":"","grade":"named-only","row":94018,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":94019,"section":"","state":"To do"}
+{"doc":"devices/mace_isa/README.md#reset-values","grade":"named-only","row":94019,"section":"Reset values","state":"To do"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"named-only","row":94020,"section":"Routines in the IP32 build","state":"To do"}
 {"doc":"devices/mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_","grade":"named-only","row":94021,"section":"Interrupts (established: `mace_intr`, `setmaceisavector`, `mace_mask_*`)","state":"To do"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":94022,"section":"Routines in the IP32 build","state":"Done"}
@@ -17312,7 +17312,7 @@
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94738,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94739,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94740,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94741,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
+{"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":94741,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":94742,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":94743,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":94744,"section":"","state":"To do"}
@@ -17331,7 +17331,7 @@
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94757,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94758,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94759,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94760,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
+{"doc":"devices/mace_ethernet/mace-ethernet.md#dma-control-and-receive-threshold","grade":"named-only","row":94760,"section":"DMA control and receive threshold","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94761,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94762,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":94763,"section":"","state":"To do"}
@@ -17341,11 +17341,11 @@
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94767,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94768,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94769,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94770,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
+{"doc":"devices/mace_ethernet/mace-ethernet.md#interrupt-status","grade":"named-only","row":94770,"section":"Interrupt status","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":94771,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94772,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":94773,"section":"Other rows","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94774,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
+{"doc":"devices/mace_ethernet/mace-ethernet.md#interrupt-status","grade":"named-only","row":94774,"section":"Interrupt status","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"understood","row":94775,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Done"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":94776,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":94777,"section":"","state":"To do"}
@@ -18291,10 +18291,10 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":98985,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":98986,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":98990,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":99006,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":99006,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":99007,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":99012,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":99037,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":99037,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":99087,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":99088,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":99109,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -18993,7 +18993,7 @@
 {"doc":"","grade":"named-only","row":103529,"section":"","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103530,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103531,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
-{"doc":"software/firmware/ip32/prom-firmware-video-i2c.md#panel-identification-0x810103d4-established","grade":"named-only","row":103532,"section":"Panel identification, `0x810103d4` (established)","state":"To do"}
+{"doc":"devices/flat-panel-1600sw/README.md#bring-up-sequence","grade":"named-only","row":103532,"section":"Bring-up sequence","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":103533,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_i2c.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_i2co","grade":"named-only","row":103534,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_i2c.o)`","state":"To do"}
 {"doc":"devices/crime/README.md#serial-and-edid-routines-crime_i2co-crime_inito","grade":"named-only","row":103535,"section":"Serial and EDID routines (`crime_i2c.o`, `crime_init.o`)","state":"To do"}
@@ -20573,7 +20573,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":106733,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106734,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":106735,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":106736,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":106736,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":106737,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":106738,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":106739,"section":"Board-identity record","state":"To do"}
@@ -21879,14 +21879,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":112200,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":112201,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":112205,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":112221,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":112221,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":112222,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":112227,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":112339,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":112340,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":112349,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":112350,"section":"1. Identity","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":112383,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":112383,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":112435,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":112436,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":112457,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -23648,7 +23648,7 @@
 {"doc":"","grade":"named-only","row":119730,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":119731,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":119732,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":119733,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":119733,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":119734,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":119735,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":119736,"section":"Board-identity record","state":"To do"}
@@ -24852,10 +24852,10 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":124932,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":124933,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":124937,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":124953,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":124953,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":124954,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":124959,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":125065,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":125065,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":125117,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":125118,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":125139,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -27018,7 +27018,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":132635,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":132636,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":132637,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":132638,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":132638,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":132639,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":132640,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":132641,"section":"Board-identity record","state":"To do"}
@@ -28527,14 +28527,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":138911,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":138912,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":138916,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":138932,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":138932,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":138933,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":138938,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":139043,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":139044,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":139053,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":139054,"section":"1. Identity","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":139087,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":139087,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":139139,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":139140,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":139161,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -30673,7 +30673,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":147121,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":147122,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":147123,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":147124,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":147124,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":147125,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":147126,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":147127,"section":"Board-identity record","state":"To do"}
@@ -30880,10 +30880,10 @@
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":148083,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":148084,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":148085,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":148086,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
+{"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":148086,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":148087,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":148088,"section":"DMA direction and the idle bus","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":148089,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":148089,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":148090,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":148091,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":148093,"section":"Bring-up sequence","state":"To do"}
@@ -31922,14 +31922,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":152656,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":152657,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":152661,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":152677,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":152677,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":152678,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":152683,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":152710,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":152711,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":152720,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":152721,"section":"1. Identity","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":152753,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":152753,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":152805,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":152806,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":152827,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -34244,7 +34244,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":161160,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":161161,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":161162,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":161163,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":161163,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":161164,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":161165,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":161166,"section":"Board-identity record","state":"To do"}
@@ -34596,10 +34596,10 @@
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":162509,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":162510,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":162511,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":162512,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
+{"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":162512,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":162513,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":162514,"section":"DMA direction and the idle bus","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":162515,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":162515,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":162516,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":162517,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":162519,"section":"Bring-up sequence","state":"To do"}
@@ -35716,14 +35716,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":167935,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":167936,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":167940,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":167956,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":167956,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":167957,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":167962,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":167982,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":167983,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":167992,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":167993,"section":"1. Identity","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":168025,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":168025,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":168077,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":168078,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":168099,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -37891,7 +37891,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":177013,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":177014,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":177015,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":177016,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":177016,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":177017,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":177018,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":177019,"section":"Board-identity record","state":"To do"}
@@ -39227,14 +39227,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":182554,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":182555,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":182559,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":182575,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":182575,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":182576,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":182581,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":182608,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":182609,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":182618,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":182619,"section":"1. Identity","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":182651,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":182651,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":182703,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":182704,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":182725,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -40815,10 +40815,10 @@
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":190311,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":190312,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":190313,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":190314,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
+{"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":190314,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":190315,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":190316,"section":"DMA direction and the idle bus","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":190317,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":190317,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":190318,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":190319,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":190321,"section":"Bring-up sequence","state":"To do"}
@@ -43240,7 +43240,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":199242,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":199250,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":199256,"section":"Behaviour summary","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":199308,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":199308,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":199309,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":199313,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":199333,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
@@ -43249,7 +43249,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":199373,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":199374,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":199407,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":199467,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":199467,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":199485,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":199498,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"understood","row":199513,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"Done"}
@@ -44070,8 +44070,9 @@
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":203676,"section":"3.2 Registers","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":203677,"section":"3.2 Registers","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":203678,"section":"3.2 Registers","state":"To do"}
-{"doc":"devices/tpu/README.md#52-chaining-and-starting-a-job","grade":"named-only","row":203684,"section":"5.2 Chaining and starting a job","state":"To do"}
+{"doc":"devices/tpu/README.md#33-interrupts-and-errors","grade":"named-only","row":203684,"section":"3.3 Interrupts and errors","state":"To do"}
 {"doc":"devices/tpu/README.md#52-chaining-and-starting-a-job","grade":"named-only","row":203685,"section":"5.2 Chaining and starting a job","state":"To do"}
+{"doc":"devices/tpu/README.md#33-interrupts-and-errors","grade":"named-only","row":203692,"section":"3.3 Interrupts and errors","state":"To do"}
 {"doc":"devices/tpu/README.md#33-interrupts-and-errors","grade":"named-only","row":203694,"section":"3.3 Interrupts and errors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":203893,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":203894,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -45308,7 +45309,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":208582,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":208583,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":208584,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":208585,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":208585,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":208586,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":208587,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":208588,"section":"Board-identity record","state":"To do"}
@@ -46541,10 +46542,10 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":214058,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":214059,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":214063,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":214079,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":214079,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":214080,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":214085,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":214106,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":214106,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":214158,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":214159,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":214180,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -48012,10 +48013,10 @@
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":221949,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":221950,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":221951,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":221952,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
+{"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":221952,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":221953,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":221954,"section":"DMA direction and the idle bus","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":221955,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":221955,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":221956,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":221957,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":221959,"section":"Bring-up sequence","state":"To do"}
@@ -48665,7 +48666,7 @@
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":223946,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":223947,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":223948,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":223949,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":223949,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":223950,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":223951,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":223952,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
@@ -49759,7 +49760,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":229456,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":229464,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":229470,"section":"Behaviour summary","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":229521,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":229521,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":229522,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":229526,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":229546,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
@@ -49768,7 +49769,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":229586,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":229587,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":229620,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":229672,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":229672,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":229690,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":229703,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":229718,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -50471,8 +50472,9 @@
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":233568,"section":"3.2 Registers","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":233569,"section":"3.2 Registers","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":233570,"section":"3.2 Registers","state":"To do"}
-{"doc":"devices/tpu/README.md#52-chaining-and-starting-a-job","grade":"named-only","row":233576,"section":"5.2 Chaining and starting a job","state":"To do"}
+{"doc":"devices/tpu/README.md#33-interrupts-and-errors","grade":"named-only","row":233576,"section":"3.3 Interrupts and errors","state":"To do"}
 {"doc":"devices/tpu/README.md#52-chaining-and-starting-a-job","grade":"named-only","row":233577,"section":"5.2 Chaining and starting a job","state":"To do"}
+{"doc":"devices/tpu/README.md#33-interrupts-and-errors","grade":"named-only","row":233584,"section":"3.3 Interrupts and errors","state":"To do"}
 {"doc":"devices/tpu/README.md#33-interrupts-and-errors","grade":"named-only","row":233586,"section":"3.3 Interrupts and errors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":233785,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":233786,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -53376,7 +53378,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":246016,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":246024,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":246030,"section":"Behaviour summary","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":246078,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":246078,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":246079,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":246083,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":246103,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
@@ -53385,7 +53387,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":246143,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":246144,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":246177,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":246233,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":246233,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":246249,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":246257,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":246258,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
@@ -55366,7 +55368,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"understood","row":254801,"section":"Routines in the IP27 `ioc3.o` build","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":254802,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":254803,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":254804,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":254804,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":254805,"section":"Graded register table","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":254806,"section":"Board-identity record","state":"To do"}
 {"doc":"devices/cad-duo-pci-card/README.md#board-identity-record","grade":"named-only","row":254807,"section":"Board-identity record","state":"To do"}
@@ -56935,14 +56937,14 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":261490,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":261491,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip27/entropy-readers.md#kernel-routines-that-read-the-hub-real-time-counter-for-entropy-ip27-build","grade":"named-only","row":261495,"section":"Kernel routines that read the Hub real-time counter for entropy (IP27 build)","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":261511,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":261511,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":261512,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":261517,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":261537,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":261538,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":261547,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":261548,"section":"1. Identity","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":261580,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":261580,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":261632,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":261633,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":261654,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -58359,10 +58361,10 @@
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":269556,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":269557,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":269558,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":269559,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
+{"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":269559,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":269560,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":269561,"section":"DMA direction and the idle bus","state":"To do"}
-{"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":269562,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":269562,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":269563,"section":"Parallel-port DMA","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":269564,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/tl16pir552/README.md#bring-up-sequence","grade":"named-only","row":269566,"section":"Bring-up sequence","state":"To do"}
@@ -60872,7 +60874,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":279163,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":279171,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":279177,"section":"Behaviour summary","state":"To do"}
-{"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":279229,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/tvo/guest-software.md#the-sleep-tick","grade":"named-only","row":279229,"section":"The sleep tick","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":279230,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":279234,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":279254,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
@@ -60881,7 +60883,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":279294,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":279295,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":279328,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"devices/ds1286/README.md#interrupts-and-the-alarm","grade":"named-only","row":279381,"section":"Interrupts and the alarm","state":"To do"}
+{"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":279381,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":279399,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":279412,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"","grade":"named-only","row":279427,"section":"","state":"To do"}
@@ -61736,8 +61738,9 @@
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":283451,"section":"3.2 Registers","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":283452,"section":"3.2 Registers","state":"To do"}
 {"doc":"devices/tpu/README.md#32-registers","grade":"named-only","row":283453,"section":"3.2 Registers","state":"To do"}
-{"doc":"devices/tpu/README.md#52-chaining-and-starting-a-job","grade":"named-only","row":283459,"section":"5.2 Chaining and starting a job","state":"To do"}
+{"doc":"devices/tpu/README.md#33-interrupts-and-errors","grade":"named-only","row":283459,"section":"3.3 Interrupts and errors","state":"To do"}
 {"doc":"devices/tpu/README.md#52-chaining-and-starting-a-job","grade":"named-only","row":283460,"section":"5.2 Chaining and starting a job","state":"To do"}
+{"doc":"devices/tpu/README.md#33-interrupts-and-errors","grade":"named-only","row":283467,"section":"3.3 Interrupts and errors","state":"To do"}
 {"doc":"devices/tpu/README.md#33-interrupts-and-errors","grade":"named-only","row":283469,"section":"3.3 Interrupts and errors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":283668,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":283669,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -62042,6 +62045,7 @@
 {"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"understood","row":292251,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"Done"}
 {"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":292371,"section":"What it sends and expects","state":"To do"}
 {"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":292372,"section":"What it sends and expects","state":"To do"}
+{"doc":"devices/bedrock_xb/README.md#clearing","grade":"named-only","row":294889,"section":"Clearing","state":"To do"}
 {"doc":"devices/l1/text-commands.md#the-service-established","grade":"named-only","row":295493,"section":"The service (established)","state":"To do"}
 {"doc":"devices/bridge/README.md#unclaimed-cycles-the-master-time-out-and-window-behaviour","grade":"named-only","row":296039,"section":"Unclaimed cycles, the master time-out and window behaviour","state":"To do"}
 {"doc":"software/firmware/ip32/prom-r5000.md#what-else-the-reset-path-does-on-an-r5000-418-48-is-the-same-except-for-the-cpu-test","grade":"named-only","row":297822,"section":"What else the reset path does on an R5000 (4.18; 4.8 is the same except for the CPU test)","state":"To do"}
@@ -62317,7 +62321,7 @@
 {"doc":"software/firmware/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":303813,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":303828,"section":"7. The VBOB link (DM2)","state":"To do"}
 {"doc":"platforms/ip30/dual-processor.md#g13-reset-scope-of-mode-bits-22-and-23","grade":"named-only","row":303849,"section":"G13. Reset scope of MODE bits 22 and 23","state":"To do"}
-{"doc":"generated/c/cobalt.h:165","grade":"named-only","row":303851,"section":"","state":"To do"}
+{"doc":"generated/c/cobalt.h:166","grade":"named-only","row":303851,"section":"","state":"To do"}
 {"doc":"software/firmware/ip32/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":303852,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/ip32/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":303853,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/ip32/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":303854,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}

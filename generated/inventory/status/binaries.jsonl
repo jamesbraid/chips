@@ -8,7 +8,7 @@
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":7,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":8,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":9,"section":"IRIX files this repository reads","state":"To do"}
-{"doc":"platforms/ip32/restart-halt-and-power-off.md#o2-ip32-how-irix-restarts-halts-and-powers-off","grade":"named-only","row":10,"section":"O2 (IP32): how IRIX restarts, halts and powers off","state":"To do"}
+{"doc":"devices/mace_isa/README.md#register-layout","grade":"named-only","row":10,"section":"Register layout","state":"To do"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#what-was-read","grade":"named-only","row":11,"section":"What was read","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":12,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
 {"doc":"platforms/ip35/metarouter-route-and-roles.md#what-was-read-and-run","grade":"named-only","row":13,"section":"What was read and run","state":"To do"}
@@ -841,7 +841,7 @@
 {"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3361,"section":"Held images not in the table above","state":"To do"}
 {"doc":"software/firmware/prom-images.md#held-images-not-in-the-table-above","grade":"named-only","row":3362,"section":"Held images not in the table above","state":"To do"}
 {"doc":"devices/mace/README.md#calendar-clock-established-sequences-inferred-chip","grade":"named-only","row":3367,"section":"Calendar clock (established sequences, inferred chip)","state":"To do"}
-{"doc":"devices/at29c040a/README.md#how-the-o2-prom-paces-its-sector-loads","grade":"named-only","row":3368,"section":"How the O2 PROM paces its sector loads","state":"To do"}
+{"doc":"devices/at29c040a/README.md#unloaded-positions-in-a-partial-load-unknown","grade":"named-only","row":3368,"section":"Unloaded positions in a partial load (unknown)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"understood","row":3369,"section":"Where the PROM writes Config","state":"Done"}
 {"doc":"devices/l2/README.md#behaviour-checklist","grade":"understood","row":3370,"section":"Behaviour checklist","state":"Done"}
 {"doc":"devices/crosstown-ktown/README.md#unknowns-and-the-test-that-settles-each","grade":"named-only","row":3371,"section":"Unknowns and the test that settles each","state":"To do"}
@@ -854,4 +854,4 @@
 {"doc":"devices/heart/README.md#heart","grade":"named-only","row":3379,"section":"HEART","state":"To do"}
 {"doc":"devices/crime/README.md#crime","grade":"named-only","row":3380,"section":"CRIME","state":"To do"}
 {"doc":"devices/bcm5704/README.md#why-the-bcm5704-is-the-leading-candidate","grade":"named-only","row":3381,"section":"Why the BCM5704 is the leading candidate","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#numalink-4-router-what-the-prom-programs-and-where-in-the-boot-it-does-it","grade":"named-only","row":3382,"section":"NUMAlink 4 router: what the PROM programs, and where in the boot it does it","state":"To do"}
+{"doc":"devices/itanium2/README.md#what-the-altix-firmware-reads","grade":"named-only","row":3382,"section":"What the Altix firmware reads","state":"To do"}
