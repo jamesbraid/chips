@@ -134,8 +134,7 @@ Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second
   - Below rev 4 the PCI I/O space window is unusable: IRIX's PIO helper fails the mapping (established, [bridge-pci-driver-windows.md](../../software/kernel/bridge-pci-driver-windows.md), "The revision word"), and OpenBSD `xbridge.c` gives a hardware issue in the byte-swap logic as the reason (not re-read here).
   - Attach clears the PCI retry count field of the bus-timeout register (bits 9:0) below rev 4 (established).
   - Below rev 3 interrupt-enable bit 28 is left clear; on exactly rev 2 the receiver check-bit error (bit 20) is armed
-    and further bits are left disabled (inferred: the revision gates and the retry-count clear were read in full, the exact bit
-    list for revision 2 was not re-checked; the reasons are unknown, probably errata, test below).
+    and bits 11 and 15 are left disabled (established, [the attach order](README.md#software-expectation-sequences); the reasons are unknown, probably errata, test below).
 - **Register block.** 32-bit words at slot +4 (established: Linux `bridge_t` places each register at slot +4; every IRIX
   routine uses `lw`/`sw`; only the two translation arrays use 64-bit accesses).
 - **PCI side.** Type-0 configuration at `0x20000` (4 KB per device, 256 B per function), type-1 at `0x28000`,
@@ -304,8 +303,8 @@ All three chips deliver a device interrupt as a posted Crosstalk write to a prog
 2. Per pin n (0 to 7): the vector goes in bits 7:0 of `0x130`+8n and, on Bridge/Xbridge, address bits 47:38 in bits
    17:8 (established; Linux and OpenBSD agree). On PIC the vector is in bits 55:48 and the full address is
    in the register (established; OpenBSD).
-3. Enable the pin in `0x108` (interrupt enable), set the pin's mode bit in `0x118` (so the chip sends an interrupt
-   clear packet when the pin falls, which saves a software clear; Linux and OpenBSD both comment this) and write the
+3. Enable the pin in `0x108` (interrupt enable), under Linux and OpenBSD also set the pin's mode bit in `0x118` (so the chip
+   sends a clear packet when the pin falls, which saves a software clear; IRIX leaves the mode register 0) and write the
    device number for the pin into `0x120` in 3-bit fields (established, IRIX interrupt allocation code). Read the target flush register `0x50`
    to push the posted writes (established).
 4. When the pin goes active the chip sends a write whose data carries the vector, with a set operation, and on the falling
@@ -338,13 +337,13 @@ All three chips present the same three PCI-visible DMA views (established: Linux
 - IRIX sets the direct map to the master Hub's widget and the node of memory it is asked about; add-512-MB is cleared
   unless the translated address is exactly `0x2000_0000` (established, IRIX direct-map setup code). A PROM variant on the IP27 sets
   widget from a slot-code table and offset zero (established).
-- Page-mapped target widget comes from the entry's bits 11:8; what value IRIX writes there was not read: unknown.
+- Page-mapped target widget comes from the entry's bits 11:8, filled from the Crosstalk address's port or the map's recorded port ([translation entries](routing-and-diagnostics.md#translation-entries)).
 - Byte swap: Bridge selects swapping per device in the device register (DMA direct and DMA mapped bits), Xbridge and PIC
   encode it in the PCI address (bit 29 for translated; bit 55 for 64-bit) and Xbridge also in the entry. Which DMA
   address bit means swap, and the default state of the swap controls, are unknown for the chip reset state (no shipped code
   reads a reset value).
 - The Bridge Linux driver clears the I/O and memory swap bits in control at probe; IRIX does not touch them (established).
-  Reset values of those bits are unknown. Settling test: an early-boot read of the Bridge control register before any software write, from a PROM monitor on a halted boot (hardware, not assumed); no held code reads one before writing.
+  The Bridge (rev 4.0) and XBridge (rev 0.5, Table 42) specifications print 0 for both; what silicon resets to is unmeasured. Settling test: an early-boot read of the Bridge control register before any software write, from a PROM monitor on a halted boot (hardware, not assumed); no held code reads one before writing.
 - DMA reaches memory through Crosstalk without translation by Crossbow (inferred, project xbow datasheet statement; the Hub
   translates widget-relative addresses).
 - PIC 64-bit direct DMA in PCI mode uses virtual channel 0 for function 0 and channel 1 for other functions (Linux IP35,
@@ -397,8 +396,8 @@ The PIC `0xb0` row is unknown: the IRIX parity-error accessor reads `0xb0` on a 
   shares the widget in `0x30` bits 19:16. The direct-map offset is `(nasid << 32) >> 31` of the node IRIX asks `xtalk_dmatrans_addr`
   about (compact node 0 unless a hint names another); add-512 is cleared unless the returned address is `0x2000_0000`, and
   `hub_dmatrans_addr` (`0xc00000000003bc88`) returns the address unchanged. The window thus targets any node's memory through the one
-  master Hub. Established. The widget in the ATE target field (entry bits 11:8) was not read: unknown; would be settled by
-  reading `pcibr_dmamap_alloc` and the entry-flags helper.
+  master Hub. Established. The widget in the ATE target field (entry bits 11:8) comes from the address's or the map's port
+  ([translation entries](routing-and-diagnostics.md#translation-entries)); the object code that fills it was not read here.
 - IP27 node PROM: the Bridge initialisation routine at `0x1fc4421c` writes the direct map (word at `+0x84`) as
   `(slot_to_widget(Hub slot id) & 0xff) << 20` at `0x1fc442dc` (offset 0, add-512 clear). The helper at `0x1fc450f4` indexes 32-bit
   tables by slot code; with the machine-type word at physical `0x10000090` nonzero the table at `0x1fcd1e9c` reads 9, 0xa, 0xa, 0xa, 9

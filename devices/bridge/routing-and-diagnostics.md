@@ -45,7 +45,7 @@ the public Linux and OpenBSD drivers where named.
   address behind another window (inferred from the bit layout of 64-bit addresses in [family.md](family.md) "DMA windows";
   the PROM's use of 64-bit ring addressing for the ISP is not itself read from a held source).
 - The 32-bit direct window maps `0x8000_0000 + x` to Crosstalk address `(DIR_OFF << 31) + x`, plus 512 MiB when ADD512
-  is set. IRIX sets the offset from the translated address shifted right by 31 and sets ADD512 only when the translated
+  is set and the offset field is 0 (Bridge specification rev 4.0, direct-map table). IRIX sets the offset from the translated address shifted right by 31 and sets ADD512 only when the translated
   address is exactly `0x2000_0000` (established, see [README.md](README.md)); the IP27 PROM never sets ADD512 (the Octane
   PROM does, because HEART memory starts at `0x2000_0000`). Node memory on an IP27 starts at node offset 0, so a result of
   about 542 MiB (512 MiB plus a PROM load address) means ADD512 was applied to an address that belongs to the 64-bit form.
@@ -208,8 +208,7 @@ and the caller decides. Unknown; a boot of a real Origin 200 with a deliberately
   store that reaches no device at all completes silently on the processor side. The error-address registers (`0x10` and
   `0x18`) are read-only and hold the address "when any error occurs", logging nothing more until cleared (specification
   Table 9). The specification does not name the invalid-address error there, so capture of this error is inferred; the
-  layout (47:32 upper, 31:0 lower) is unverified and the captured value for a reserved-slot store is unknown. This replaces the
-  statement above that the Bridge "latches" the unlisted offset, which the specification does not say.
+  layout (47:32 upper, 31:0 lower) is unverified and the captured value for a reserved-slot store is unknown.
 - Slots `0x170` to `0x1f8` are undefined on the Bridge (the XBridge defines `0x170`, `0x178`, `0x180` and `0x1c0`). With the
   slot + 4 data-half convention, byte address `0x19c` is the data half of undefined slot `0x198`. The Origin 200 processor
   PROM issues one 32-bit zero store to `0x19c` after partition setup, and rejecting it raises a processor exception and stops
