@@ -19,7 +19,6 @@ reset = 0x0
 reset_from = "MACE 2.0 I/O ASIC specification, section 2.3.5.1 (video channel control register, all bits reset to 0)"
 space = "mace_video_out"
 doc = """
----- output channel registers ----
 One channel set, offsets from the start of the output channel window. All
 are 64-bit doubleword accesses. The status register clears the pending
 causes on read; the DMA-active bit is live. The shipped IRIX video driver writes the whole word, changing only its low nine bits; its output recovery routines pulse bit 0."""

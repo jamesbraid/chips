@@ -34,3 +34,21 @@ The output channel, the chip-level configuration register and the facts shared w
 | board wiring | [Ports and routing](mace-video.md#ports-and-routing), [External connections and signal polarity](mace-video.md#external-connections-and-signal-polarity) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 10 gaps fixed, 14 hardware-only, 13 model approximations listed below.
+
+- Reset: every register reads zero after reset except the revision field of `VHW_CFG` (`mace_video_reset` clears the channel registers); the page leaves unwritten registers unknown.
+- Output configuration: a store that sets the enable bit with other changed fields is refused, so the driver's single-store `VIN.CONFIG` and `VOUT.CONFIG` writes fail; the defaults 0x980e35 and 0x980a35 also fail on legal clamping, genlock error correction, SOF counts and the RGBA pixel format. Partial: whether the silicon accepts a same-store enable.
+- Output ports E and F: only off and the YUV source are accepted once a reset is released, and only YUV is emitted; genlock pass-through and alpha are refused on write.
+- Input format: only 8-bit YUV 4:2:2 linear capture; tiled, 10-bit, dithered, RGBA and 16-bit input are refused.
+- Scaling and filters: horizontal and vertical scaling, the non-square filter, the notch filter and output clamping are not modelled; enabling with them set is refused.
+- Genlock delay: zero or more than one line is refused whenever a genlock source is selected; the page leaves those values unknown.
+- Clip register banks: with the channel enabled, a write to the bank the active field uses, or to either bank when no field is open, is refused with a bus error; the page calls the result undefined.
+- FIFO: no FIFO depth and no natural underflow or overflow; the cause is raised only by an explicit test hook.
+- General-purpose input: cause 9 is never raised.
+- Descriptor cut-over: the next descriptor table is read when a field is admitted at start of field; the page leaves the race with a late software write unknown.
+- Timer halves: a 32-bit access to one half reads or writes that half only; the page does not say.
+- Revision code: the test fixture sets it to a synthetic value with no default; the page's value 1 comes from hinv records.
+- Machine wiring: no machine maps the block; accesses read zero and log LOG_UNIMP (`docs/system/mips/sgi/hardware/mace.rst`, Model limits).

@@ -2,7 +2,7 @@
 <!-- generated from devices/mace_video_out/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6b2a702597a15663ab760cc2841b917cb25c69685645b1bed9d71cdd6ff62d8b -->
+<!-- input sha256 097ef0b47604736cea743822c18e75a26648e9b580cb2603bf9f9dd4522d9cf5 -->
 <genxml unit="mace_video_out" prefix="MACE_VIDEO_OUT" title="O2 MACE video output channel and chip-level configuration">
   <doc>MACE video output channel registers and the chip-level hardware configuration word.</doc>
   <space name="mace_video_out" unit="byte"/>
@@ -71,8 +71,7 @@
     <value name="port_cd" value="3" grade="established"/>
   </enum>
   <struct name="CONTROL" size="8" grade="established" register="yes" offset="0x0" access="rw" space="mace_video_out" reset="0x0">
-    <doc>---- output channel registers ----
-One channel set, offsets from the start of the output channel window. All
+    <doc>One channel set, offsets from the start of the output channel window. All
 are 64-bit doubleword accesses. The status register clears the pending
 causes on read; the DMA-active bit is live. The shipped IRIX video driver writes the whole word, changing only its low nine bits; its output recovery routines pulse bit 0.</doc>
     <field name="int_crime_error" start="8" size="1" type="uint" grade="established"/>

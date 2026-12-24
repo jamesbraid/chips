@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6b2a702597a15663ab760cc2841b917cb25c69685645b1bed9d71cdd6ff62d8b */
+/* input sha256 097ef0b47604736cea743822c18e75a26648e9b580cb2603bf9f9dd4522d9cf5 */
 /* O2 MACE video output channel and chip-level configuration */
 #ifndef MACE_VIDEO_OUT_GEN_H
 #define MACE_VIDEO_OUT_GEN_H
@@ -11,7 +11,6 @@
 
 
 /*
- * ---- output channel registers ----
  * One channel set, offsets from the start of the output channel window. All
  * are 64-bit doubleword accesses. The status register clears the pending
  * causes on read; the DMA-active bit is live. The shipped IRIX video driver
