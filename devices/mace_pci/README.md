@@ -231,7 +231,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at eae4dce72f20 on 2026-12-24: 2 gaps fixed, 13 hardware-only, 16 model approximations listed below. Partial: whether a second error replaces the captured error address or keeps the first, and whether a later I/O or memory abort clears bit 20 (the MACE specification text was not retrieved in this read).
+Last read at b2da868a4cdb on 2026-12-24: 0 gaps fixed, 13 hardware-only, 16 model approximations listed below. Partial: whether a second error replaces the captured error address or keeps the first, and whether a later I/O or memory abort clears bit 20 (printed page 162 of the MACE specification states neither).
 
 - Config-data master abort reads all ones; the page leaves the value unknown (inferred from the PCI rule).
 - CONFIG_ADDRESS reads all ones; the page gives no read value for the write-only register.
