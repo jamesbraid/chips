@@ -35,6 +35,7 @@ model behaviour, not hardware evidence.
   on a 64-bit boundary, read and written with 64-bit programmed I/O
   (established, [mace] 61 and 62, table 26). The block decodes at the sub-address
   map's block 000 (established, [mace] 179).
+- Unknown: what a 32-bit or narrower access does. The specification defines 64-bit access only (table 26 text); would be settled by a 32-bit read and write of a register on a real O2.
 - The 64 KiB audio block repeats its registers to fill the block: the specification says
   existing registers are repeated to fill each block ([mace] 181) and does not give the period
   (established for the repeat; the period, 128 bytes or 16 KiB, is unknown). IRIX reads the
@@ -72,7 +73,7 @@ model behaviour, not hardware evidence.
 
 - Every audio cause is a read-only bit in the peripheral status register at
   `0x1f310010`, bits 0 to 7, and the group drives CRIME interrupt slot 6
-  (established, [mace] 125 and 147). The CRIME side is already recorded in
+  (established, [mace] 125 and 147). Bit 0 is the codec response, bit 1 the volume latch, bits 2, 4 and 6 the capture and playback 1 and 2 thresholds, and bits 3, 5 and 7 the capture overflow and playback 1 and 2 memory errors (established, [the ISA register file](../mace_isa/registers.toml)). The CRIME side is already recorded in
   the CRIME unit in the crime repository as `IP5_CAUSES` bit 6.
 - Software reads the peripheral master status, dispatches to the audio
   subsystem, and that subsystem clears its own cause (established, [mace] 61,
@@ -398,8 +399,8 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   established.
 - Gain changes on a DAC take effect at a zero crossing or after a timeout when
   the timing bit is 0, and at the register write when it is 1 (established,
-  [ad1843] register 8). The timeout is 384 conversion samples in one passage
-  (8 ms at 48 kHz, 48 ms at 8 kHz) and 10 to 12 ms in the register text; the two agree only
+  [ad1843] register 8). The timeout is 384 conversion samples on page 14
+  (8 ms at 48 kHz, 48 ms at 8 kHz) and 10 to 12 ms in the register 8 text on page 33; the two agree only
   near a 32 to 38 kHz rate and the sources do not reconcile them (unknown).
   Settled by: timing a gain step on a real O2 with an input that never crosses zero,
   at two sample rates.
@@ -519,12 +520,12 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 ## Further codec and controller facts from the O2 audio datasheet
 
 Ratings follow the source: the AD1843 REV.0 data sheet's own statements are established as statements, derived orderings are inferred. Page
-numbers are given where they were recorded; the other items were not re-checked against the data sheet text for this page.
+numbers are given where they were recorded. The 2026-12-24 cold read re-checked the INIT and register 1 text (AD1843 page 28) and the gain-timing text (pages 14 and 33); the other items were not re-checked against the data sheet text.
 
 **Controller.** The PROM 4.18 start-up chime routine reads control bit 1 (codec present) before writing the control register and gives up if it is
 clear, like the IRIX 6.5.30 probe and NetBSD `mavb_attach` (established). The PROM programs ring base `0x01100000` and IRIX `0x032d8000`, both
 below `0x40000000`; the PROM leaves audio output 1 enabled when the chime ends and IRIX moves the ring base during early boot while audio DMA is
-enabled (inferred from emulator runs of the images, not traced in them, and not hardware evidence). Ring thresholds in control bits 7:5 (MACE p. 64, Table 33, which prints 25, 50 and 75 per cent and no block counts; the block counts are arithmetic on the 128-block ring, inferred):
+enabled (inferred from emulator runs of the images, not traced in them, and not hardware evidence). Ring thresholds in channel control bits 7:5 (MACE p. 64, Table 33). Table 33 gives the direction (established): input channels fire at or above the level, output channels below it. It prints 25, 50 and 75 per cent with no block counts, so the block counts are arithmetic on the 128-block ring (inferred):
 capture 1, 2, 3 mean depth at least 32, 64, 96 blocks and playback 1, 2, 3 mean depth below 32, 64, 96 blocks; 4 empty, 5 nonempty, 6 full, 7 not full;
 the causes are levels recomputed after pointer or control changes and DMA, and channel reset suppresses the output. Unknown whether the MSC sample-pair count
 continues while DMA is disabled: the specification says disabling DMA freezes channel state ([mace] 64) and that MSC counts on every codec delivery or request except in

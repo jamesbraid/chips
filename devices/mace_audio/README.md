@@ -32,3 +32,22 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | board wiring | [Analog routing and levels](mace-audio.md#analog-routing-and-levels), [Codec topology](mace-audio.md#codec-topology) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 4 hardware-only, 14 model approximations listed below.
+
+- Registers repeat every 0x80 bytes; the spec leaves the period open. Partial: the repeat period (128 bytes or 16 KiB).
+- A 32-bit access to the word at offset 0 reads zero and drops writes; offset 4 reads and writes the register. Partial: what a 32-bit access does on silicon.
+- The codec-present bit reads 1 from machine reset, against a spec reset of 0. Partial: why bit 1 is set before the serial clock runs.
+- Engine-owned pointers ignore software writes only while DMA is enabled. Partial: whether an engine-owned pointer ignores software writes while DMA runs.
+- MSC keeps counting while DMA is disabled; only channel reset stops it. Partial: whether MSC counts while DMA is disabled.
+- Capture staging holds 4 pairs; a fifth pair is dropped and the channel stops. Partial: the capture FIFO depth and whether a late pair is dropped or overwritten.
+- Capture memory failures do not set bit 3; only the FIFO overflow does. Partial: whether a capture memory failure is reported through bit 3.
+- Playback never underflows: each block is fetched at the codec request, so the fatal underflow is not modelled. Partial: the physical playback refill latency.
+- Clipping follows the printed rule on every input. Partial: whether silicon clips every input this way.
+- A delayed DAC gain change with no zero crossing applies after 384 conversion samples. Partial: the gain timeout (384 samples or 10 to 12 ms).
+- The codec command is latched once per six-slot group and a read answer appears one group later, 16 slots in 32-slot mode. Partial: the exact response latency in 32-slot mode.
+- INIT clears 400 us after reset release, the low end of the 400 to 800 us range. Partial: the INIT clear time with the board's crystal circuit.
+- Start-up takes exactly 470 ms (474 ms with autocal) and power-down 5 ms. Partial: the codec's start-up and power-down tolerance.
+- A tie at an exact companding decision picks the lower code, and the all-zero law code is valid. Partial: the tie and boundary choice and whether the codec suppresses the all-zero code.
