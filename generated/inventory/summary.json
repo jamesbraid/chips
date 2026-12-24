@@ -67846,15 +67846,15 @@
       "done": 628,
       "grades": {
         "located": 5,
-        "named-only": 224,
+        "named-only": 226,
         "no-software-dependency": 0,
         "understood": 628,
-        "undocumented": 2526
+        "undocumented": 2524
       },
       "out_of_scope": 0,
       "partial": 5,
       "pct_done": "18.6",
-      "pct_mentioned": "25.3",
+      "pct_mentioned": "25.4",
       "pct_partial_or_done": "18.7",
       "reused": 0,
       "rows": 3383,

@@ -413,6 +413,68 @@ The routine that starts queued commands (0x1630c) does the following for each SC
 
 The queue-in array is cleared with `0xff` in all 256 bytes.
 
+### IRIX tagged queueing
+
+IRIX uses tagged queueing (established, IRIX 6.5.7 source). The adapter driver reports it for a LUN whose INQUIRY byte 7 has the command-queue bit (bit 1), with support for queue error mode 0. The disk driver then queues with simple tags (`0x20`) only when the disk's volume header has command queueing enabled and the drive's queue error bit matches. The adapter driver also accepts head-of-queue and ordered tags (`0x21`, `0x22`), and warns when a tagged request goes to a target with disconnect disabled. The tag value on the bus is the command index: after selection the sequencer sends the control byte masked with `0x23` as the queue tag message (words `0x06a` and `0x06b`) and then `ACTIVE_SCB` (`0x06e`, `0x075`). Unknown: whether a given installed O2 disk has queueing enabled in its volume header; reading that header would settle it.
+
+### Reselection in the IRIX sequencer image
+
+Decoded statically from the [1,708-byte image](#sequencer-images-established) with the public assembler's instruction layout (established for what the image reads). Word numbers are sequencer addresses and register numbers are chip offsets; an IRIX byte access on the CPU uses the offset exclusive-or 3. Scratch `0x3a` is the SCB waiting for selection and `0x3b` the SCB on the bus (the IRIX names are `WAITING_SCB` and `ACTIVE_SCB`). Constant sources (`ALLZEROS`) are left out.
+
+| Words | Registers read | Use |
+|---|---|---|
+| `007` to `00a` | `0x3a`, `SSTAT0` `0x0b`, `SCSISEQ` `0x00` | Idle loop. Copies `0x3a` to `0x3b`, then tests `SELDO`, then `SELDI` (to `020`), then `ENSELO` |
+| `020` to `023` | `SIMODE1` `0x11`, `SSTAT0` `0x0b` | Sets `ACTIVE_SCB` to `0xff`, clears and enables bus free; goes to `006` if `SELDI` has gone |
+| `024`, `025` with `165` to `168` | `SSTAT1` `0x0c`, `SCSISIG` `0x03` | Clears `SELDI`, waits for `REQINIT`, waits out `SCSIPERR`, copies the phase to the expected phase and returns it |
+| `026` to `028` | `ACCUM` `0x64` | Message In goes on; Message Out raises `SEQINT` code 2; any other phase goes to `16f` |
+| `02a`, `02b` | `SCSIBUSL` `0x12` | Peeks the byte, unacknowledged: bit 7 must be set (IDENTIFY), bits 2:0 are the LUN |
+| `02c` | `SELID` `0x19`, `ACCUM` | Scratch `0x3c` = `SELID` or LUN |
+| `02d`, `1a9`, `1aa` | `0x3c`, `SINDEX` `0x65` | `SCBPTR` = target ID (`0x3c` shifted right 4) |
+| `02e` to `030` | SCB `0xbf`, `SCBPTR` `0x90`, SCB `0xa1` | The page numbered by the target holds its untagged SCB index, `0xff` for none. Tag enable is bit 5 of SCB byte 1 |
+| `031`, `032` | `SCBPTR`, SCB `0xad` | Makes that SCB active; bit 3 of byte `0x0d` asks for an abort, and `033` then raises ATN |
+| `034`, `13f` to `146`, `13b` to `13e` | `0x3c`, `SXFRCTL0` `0x01`, `SINDIR` `0x6c` (scratch `0x20` + target, and `0x30` or `0x31`), SCB `0xa0`, `FUNCTION1` `0x6e`, `ACCUM` | Sets `SPIOEN`, `CLRSTCNT` and `CLRCHN`; loads `SCSIRATE` from the target's byte; sets `FAST20` from the target's map bit |
+| `035`, `164` | `SCSIDATL` `0x06` | Acknowledges the message byte, then waits at `165` |
+| `036` to `03d` | `ACCUM`, `SCSIBUSL`, `0x3b`, SCB `0xad` | A further Message In byte `0x20` is a queue tag (to `042`). With no tag and no untagged SCB, `048` |
+| `042` to `044` | `SCSIDATL`, `ACCUM`, `SCSIBUSL` | Acknowledges `0x20`, requires Message In, and loads `SCBPTR` from the tag byte on the bus |
+| `045` to `047` | SCB `0xa1`, `0x3c`, SCB `0xa0`, `ACCUM` | The tagged SCB must have tag enable set and byte 0 equal to `SELID` or LUN; then back to `031`, and `035` acknowledges the tag byte |
+| `048`, `049` | none | `SEQINT` codes 8 (no matching SCB) and 9 (first message was not IDENTIFY) |
+| `03e` to `041` | SCB `0xa1`, `0xa3`, `0xb7` | Picks the information-phase loop (`076`) or the data restore (`0a9`) |
+
+`SELID` bits 3:0 take part in both matches, so they must read 0 for a target that put its own ID on the bus (the book's `ONEBIT` is bit 3; inferred). The path reads `SSTAT0`, never `SSTAT2`, `SSTAT3`, `SCSIID` or `SHADDR` before the dispatch at `076`.
+
+### A pending selection and a reselection
+
+A pending selection is held, not cancelled.
+
+- The book has `ENSELO` cleared only by the sequencer or a hard reset (PDF 73, printed 4-4), sets `SELINGO` only after arbitration is won (PDF 84, printed 4-15) and says arbitration retries until it completes (PDF 191, printed 6-3). A SCSI bus reset clears every `SCSISEQ` bit except `SCSIRSTO` (PDF 72, printed 4-3). So a reselection by another target leaves `ENSELO` set and the chip arbitrates again at the next Bus Free (inferred for the AIC-7880; the book does not describe the collision itself).
+- The IRIX sequencer depends on that (established): the reselection path from `020` writes `SCSISEQ` nowhere and leaves `0x3a` alone. Back at idle, `007` to `00a` restore `0x3b` from `0x3a` and spin until `SELDO` while `ENSELO` is set. Only a Bus Free that follows its own `SELDO` makes it write `SCSISEQ` = `0x5a` again (`05b` to `005`).
+- The public Linux sequencer says the same in its opening comment and in `poll_for_work`, which returns to polling the selection while `ENSELO` is set (established, `aic7xxx.seq` lines 51 to 66 and 75 to 85 at the `linux-5.3` pin). Its `bus_free_sel` path clears and later re-arms the selection, only when `SELDI` or `SELDO` vanished before the bus-free interrupt was enabled.
+- Unknown: whether the selection timer restarts, and what `SELINGO` reads while the other device's reselection is in progress. The book's selection and interrupt sections and the two sequencers do not say.
+
+### SCSIRSTI and a reset the chip drives
+
+The chip does not set `SCSIRSTI` for its own `SCSIRSTO`. The book says so directly: "SCSIRSTI will not be set" for a reset that originates from `SCSIRSTO` only (PDF 172, printed 5-10), and `SSTAT1` bit 5 is set when another device asserts RST# (PDF 87, printed 4-18). This is inferred for the AIC-7880. The drivers clear the bit after their own reset anyway, which is defensive and not evidence either way: IRIX writes `CLRSINT1` = `0x20` after it releases `SCSIRSTO`; Linux masks `ENSCSIRST`, asserts `SCSIRSTO` for 25 microseconds, then clears the interrupt causes including `CLRSCSIRSTI` (`aic7xxx_core.c` `ahc_reset_current_bus`, lines 6431 to 6445 at the `linux-5.3` pin). No FreeBSD tree is held; the OpenBSD port of the same driver was the BSD source searched.
+
+### IRIX bus reset
+
+The order below was read in the 6.5.30 IP32 `adp78.o` and in `him.o` and `himdopt.o` of `adphim.a`, and agrees with the IRIX 6.5.7 source except where noted (established). Code addresses are offsets in each object's `.text`. Registers are chip offsets.
+
+A command timeout starts it: the adapter timer runs every 2 s (`adp_timer` `0x4234`), and `adp_timeout_cmds` (`0x2130`) calls `adp_reset` (`0x3ffc`) as a request from the lower layer. On that route nothing pauses the sequencer. Only a request from the upper layer calls `PH_Pause` first, which sets `HCNTRL` `PAUSE` and polls `HCNTRL` `0x87` bit 2.
+
+1. `PH_abort_seq_cmds` (`him.o` `0x6ac`): read `QINCNT` `0x9c`; if non-zero, read `QINFIFO` `0x9b` that many times and read `QINCNT` again.
+2. `PH_reset_scsi_bus` assert (`0x718`): save SCB bytes `0xb0`, `0xb1`, `SIMODE0` `0x10` and `SIMODE1` `0x11`; write `SIMODE0` = 0, `SIMODE1` = 0, `CLRINT` `0x92` = `0x0f`, `SCSISEQ` = `0x01`.
+3. Wait 7 clock ticks (70 ms at 100 Hz) on a timeout, with no register access from this path.
+4. `adp_reset_timer` (`adp78.o` `0x4108`) calls the release half: `SCSISEQ` = 0, `CLRSINT1` `0x0c` = `0x20`, `CLRINT` = `0x0f`, restore `SIMODE0`, `SIMODE1`, `0xb0` and `0xb1`.
+5. `PH_reset_him` (`0x65c`) calls `Ph_ResetChannel` (`0x3bc`): `SCSISEQ` = 0, `CLRSINT0` `0x0b` = `0xff`, `CLRSINT1` = `0xff`, `SXFRCTL0` = `0x12`, `SXFRCTL1` `0x02` = `0x06` with `0x20` for parity and `0x01` for termination, `DFCNTRL` `0x93` = `0x01`, `SIMODE1` = `0xa4`; then each target's scratch byte at `0x20` + ID = `0x8f` if it negotiates and 0 if not (the 6.5.7 source writes only the first kind); then `SCB` byte `0xbf` = `0xff` in pages 0 to 15, or 0 to 127; `SCBPTR` = 0.
+6. `Ph_set_scratchmem` (`himdopt.o` `0x660`): refill the host completion area with `0xff` and reset its index to 4, clear the target busy pages again, set scratch `0x41` = 0 and `0x3a`, `0x3b` = `0xff`, and rewrite the pointers at `0x3d`, `0x42`, `0x56`, `0x5a` and `0x46` to `0x55`.
+7. `SEQADDR0` `0x62` = 0, `SEQADDR1` `0x63` = 0. There is no `SEQRESET`.
+8. `PH_UnPause_hard` (`him.o` `0x29dc`): read `HCNTRL`; return if `PAUSE` reads clear. Otherwise write it clear and read back; if still set, read `INTSTAT` `0x91`, write `CLRINT` = `0x1f` if bits 3:0 are non-zero, write `PAUSE` clear again and read back once.
+9. Arm a timer for `adp78reset_delay`, 1 s by default, then fail the outstanding commands (`adp_reset_cmds`) and issue queued ones (`adp_issue_cmds`).
+
+Nothing after the release polls `SSTAT0`, `SSTAT1`, `SCSISIG` or an interrupt: the waits are the two timers. Because the timeout route never pauses, step 7 writes `SEQADDR` while the sequencer may be running, for example spinning for `REQ` at `165`. The book gives a host access to a running sequencer an automatic pause (PDF 130 and 138), so the write should move execution to the idle loop (inferred). A model that drops or refuses that write leaves the old loop running and never takes another command. Unknown: whether that explains any particular failed recovery; a trace of `SEQADDR` and `PAUSE` across a reset would settle it.
+
+A reset from another device takes a different entry, `Ph_ext_scsi_bus_reset` (`him.o` `0x2e4`): while `SSTAT1` shows `SCSIRSTI` without `BUSFREE`, it clears `SCSIRSTI` and waits 1 ms, up to 100 times; then it writes `SCSISEQ` = 0 and runs the sequence above. So a model that latched `SCSIRSTI` for the chip's own reset after step 4 cleared it would make IRIX reset again.
+
 ## Reset
 
 All reset facts are from the AIC-7870 book and so inferred for the AIC-7880 (PDF 61, 98 to 99, 137, 139 to 140).

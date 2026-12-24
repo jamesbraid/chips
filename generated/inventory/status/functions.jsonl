@@ -17286,7 +17286,13 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":94655,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":94656,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":94660,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94679,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94682,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94683,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":94704,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94706,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94707,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94708,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"located","row":94716,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"Partial"}
 {"doc":"devices/ecplp/README.md#interrupts","grade":"named-only","row":94717,"section":"Interrupts","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":94718,"section":"Where the registers are","state":"To do"}
@@ -18821,11 +18827,18 @@
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":103262,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":103263,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":103277,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103278,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#what-the-shipped-drivers-do","grade":"named-only","row":103279,"section":"What the shipped drivers do","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103281,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103282,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103283,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#the-reset-bus-flag-and-the-delay-after-a-bus-reset","grade":"named-only","row":103284,"section":"The reset-bus flag and the delay after a bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103307,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103309,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":103313,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":103314,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#what-the-shipped-drivers-do","grade":"named-only","row":103316,"section":"What the shipped drivers do","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103324,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":103328,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":103343,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":103345,"section":"Sources","state":"To do"}
@@ -50747,14 +50760,27 @@
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":236017,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":236018,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236019,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236038,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236041,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236042,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236063,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236065,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236066,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236067,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236076,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236077,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#what-the-shipped-drivers-do","grade":"named-only","row":236078,"section":"What the shipped drivers do","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236080,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236081,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236082,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#the-reset-bus-flag-and-the-delay-after-a-bus-reset","grade":"named-only","row":236083,"section":"The reset-bus flag and the delay after a bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236106,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236108,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236112,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236113,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236115,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#what-the-shipped-drivers-do","grade":"named-only","row":236123,"section":"What the shipped drivers do","state":"To do"}
+{"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236131,"section":"IRIX bus reset","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":236187,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":236189,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":236193,"section":"IP30 boot set","state":"To do"}
