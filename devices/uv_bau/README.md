@@ -15,7 +15,7 @@ Grades: the values and bit positions the driver defines are **established** as t
 |---|---|
 | `lb_bau_sb_descriptor_base` | physical page address of the descriptor array and the home node id; one array of 64 sets of 8 descriptors of 64 bytes |
 | `lb_bau_sb_activation_control` | write the set index plus the push bit to start the broadcast; init bit 63 written once at start |
-| `lb_bau_sb_activation_status_0` and `_1` (and `_2` from UV2) | two status bits per set, read to learn completion |
+| `lb_bau_sb_activation_status_0` and `_1` (and `_2` from UV2, which the driver reads only on UV4, for the aux bit) | two status bits per set, read to learn completion |
 | `lb_bau_intd_payload_queue_first`, `_last`, `_tail` (UV1 to UV3) | destination queue bounds; the kernel maintains the tail |
 | `lb_proc_intd_queue_first`, `_last`, soft-ack pending and clear (UV4) | the same on UV4, with hardware managing the tail |
 | `lb_bau_intd_software_acknowledge` (+ alias) | eight pending and eight timeout bits, one per destination ack resource; software writes the alias to acknowledge |
@@ -143,7 +143,7 @@ UV system would settle them. See [questions/uv-open.md](../../questions/uv-open.
 
 | Section | Answer |
 |---|---|
-| register map | [Registers the driver touches](#registers-the-driver-touches) and [descriptor and queue constants](registers.md#words); per-generation register offsets are in [uv1](../uv1/registers.md#registers) to [uv4](../uv4/registers.md#registers) |
+| register map | [Registers the driver touches](#registers-the-driver-touches) and [descriptor and payload words](registers.md#words) and [constants](registers.md#constants); per-generation register offsets are in [uv1](../uv1/registers.md#registers) to [uv4](../uv4/registers.md#registers) |
 | reset values | Unknown: the kernel header states none and the queue and descriptor state is software-owned after init; would be settled by a UV hub reference (none held: UV administration guides 007-5629-005 and 007-5636-006 contain no hub register facts, text search 2026-12-13) or a UV system trace (needs the owner's approval) |
 | bring-up sequence | [Sequence](#sequence-established-tlb_uvc) steps 1 to 3 |
 | interrupts | [Receive step of the sequence](#sequence-established-tlb_uvc) and the `bau_data_config` row in [registers the driver touches](#registers-the-driver-touches) |
@@ -159,3 +159,7 @@ UV system would settle them. See [questions/uv-open.md](../../questions/uv-open.
 | board wiring | Not applicable: the unit is inside the hub and has no board-level pin; the interrupt it raises is a hub APIC message configured by `bau_data_config` |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 5 hardware-only, 0 model approximations listed below. Partial: the removal commit `39297dde7390` is not confirmed (no match in the Library Linux history, and the public-inbox backend was down); the queue entry wording "17 usable" in [registers.toml](registers.toml) disagrees with the queue table above, and fixing it means regenerating the generated tree outside this directory.
