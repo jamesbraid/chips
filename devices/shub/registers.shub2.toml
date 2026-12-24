@@ -741,7 +741,7 @@ doc = "Memory controller timing word. The firmware writes the same value to X an
 
 [add.registers.x_cfg.fields]
 bit_0 = { bits = [0, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48c416 (deposit of one bit at bit 0, routine 0xff48c290)", doc = "Replaced by a one-bit argument in a separate routine that rewrites both registers; the PROM name for bit 0 is a serial-mode flag." }
-ta_dlys = { bits = [39, 8], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff483026 (mask) and 0xff483090 (or of 0x20_3324_1100)", doc = "Timing delays: the firmware replaces the whole field with 0x2033241; the name is the PROM's." }
+ta_dlys = { bits = [39, 8], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff483026 (mask) and 0xff483090 (or of 0x20_3324_1100)", doc = "Timing delays: the firmware replaces the whole field with 0x20332411; the name is the PROM's." }
 
 [add.registers.y_cfg]
 offset = 0x10050
@@ -754,7 +754,7 @@ doc = "Same layout as X_CFG. Offset in the local window (add 0x2_0000_0000); the
 
 [add.registers.y_cfg.fields]
 bit_0 = { bits = [0, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48c416 (deposit of one bit at bit 0, routine 0xff48c290)", doc = "Replaced by a one-bit argument in a separate routine that rewrites both registers; the PROM name for bit 0 is a serial-mode flag." }
-ta_dlys = { bits = [39, 8], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff483026 (mask) and 0xff483090 (or of 0x20_3324_1100)", doc = "Timing delays: the firmware replaces the whole field with 0x2033241; the name is the PROM's." }
+ta_dlys = { bits = [39, 8], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff483026 (mask) and 0xff483090 (or of 0x20_3324_1100)", doc = "Timing delays: the firmware replaces the whole field with 0x20332411; the name is the PROM's." }
 
 [add.registers.x_dqct_cfg]
 offset = 0x10028

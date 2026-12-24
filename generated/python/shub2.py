@@ -1,7 +1,7 @@
 """generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 3efd55b36aa446ee3151829783f8431a5d1d7c29c73d3716c0699f481cfc0242
+input sha256 7065abbb022f2ec46065f8be278268a65ffef98afc6adf742a87b8824fb5a648
 SHub 2 registers outside the I/O interface, differences from SHub 1"""
 
 UNIT = 'shub2'

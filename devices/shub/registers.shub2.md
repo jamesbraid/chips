@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3efd55b36aa446ee3151829783f8431a5d1d7c29c73d3716c0699f481cfc0242 -->
+<!-- input sha256 7065abbb022f2ec46065f8be278268a65ffef98afc6adf742a87b8824fb5a648 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -316,7 +316,7 @@ Memory controller timing word. The firmware writes the same value to X and Y: 0x
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 39:8 | `ta_dlys` | inferred |  |  | Timing delays: the firmware replaces the whole field with 0x2033241; the name is the PROM's. |
+| 39:8 | `ta_dlys` | inferred |  |  | Timing delays: the firmware replaces the whole field with 0x20332411; the name is the PROM's. |
 | 0 | `bit_0` | inferred |  |  | Replaced by a one-bit argument in a separate routine that rewrites both registers; the PROM name for bit 0 is a serial-mode flag. |
 
 ### Register `x_dqct_cfg`
@@ -356,7 +356,7 @@ Same layout as X_CFG. Offset in the local window (add 0x2_0000_0000); the name i
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 39:8 | `ta_dlys` | inferred |  |  | Timing delays: the firmware replaces the whole field with 0x2033241; the name is the PROM's. |
+| 39:8 | `ta_dlys` | inferred |  |  | Timing delays: the firmware replaces the whole field with 0x20332411; the name is the PROM's. |
 | 0 | `bit_0` | inferred |  |  | Replaced by a one-bit argument in a separate routine that rewrites both registers; the PROM name for bit 0 is a serial-mode flag. |
 
 ### Register `y_dqct_cfg`
