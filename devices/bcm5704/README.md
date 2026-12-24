@@ -202,7 +202,7 @@ The register file, reset values, status block, interrupt acknowledge, descriptor
 
 ## Revision differences
 
-PG105 Table 2 lists the 5704C stepping A0 to A3 (chip ids `0x2000` to `0x2003`) and B0 (`0x2100`) with PCI revisions `0x00` to `0x03` and `0x10`. The 5704S needs boot code 3.04 or later to report device id `0x16a8`; earlier boot code reports `0x1648` ([Short answer](#short-answer)). Linux keys its workarounds on the chip id (below), not the PCI revision byte.
+PG105 Table 2 lists the 5704C stepping A0 to A3 (chip ids `0x2000` to `0x2003`) and B0 (`0x2100`) with PCI revisions `0x00` to `0x03` and `0x10` (established, `p.6@PG105`). The 5704S needs boot code 3.04 or later to report device id `0x16a8`; earlier boot code reports `0x1648` ([Short answer](#short-answer); established, `p.7@PG105`, note e). Linux keys its workarounds on the chip id (below), not the PCI revision byte (established, `tg3.c@c339f4010dea`). Which stepping the 330's part is: unknown.
 
 ## Errata and driver workarounds
 
@@ -253,3 +253,13 @@ Checklist: complete
 | The channel field (bits 1:0) of the dual-MAC control register (config `0xb8`) after the 330's boot code has run; its reset value is `00` | a read of offset `0xb8` on a real 330 |
 
 Not yet independently reviewed.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 6 hardware-only, 5 model approximations listed below. Partial: the `tg3.c` line numbers, the 2005 mailing-list message, the SUSE bulletin and the PG105 "2M" figure label were not checked (no local copy of `tg3.c` or the list archive was read, and the held guide was not reopened).
+
+- Chip stepping: the QEMU model fixes chip id `0x2003` (A3); the page says the 330's stepping is unknown.
+- Subsystem id: `model=bcm5704` defaults to `10a9:8013` (copper); the page says no 330 or Origin subsystem id was read.
+- Function 1 interrupt pin: the model writes INTA (`0x01`) in config space for both functions; the page gives INTB for function 1 from PG105.
+- Dual-MAC control at `0xb8`: the model has no such register. A 32-bit read at that config or BAR offset returns generic writable config storage, zero at reset on both functions, so function 1 reads `0x0` rather than `0x4` and the read-only bits can be written.
+- PCI-X function number: the model presents conventional mode unless the `pci-x` property is set; with it set, the PCI-X status word carries no function number on either function, and `tg3` takes a 5704's function number from those bits in PCI-X mode.
