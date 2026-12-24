@@ -58,6 +58,12 @@ IRIX reads the counter as a doubleword, extends it to 64 bits in software and ta
 
 The diagnostic bit that puts the timer into test mode is bit 7 of the miscellaneous control register (see [mace_isa](../mace_isa/README.md)); what test mode does is not published (unknown; the held specification names bit 7 "Test UST Timer", 0 disabled and 1 "Test mode enabled", and says nothing more, printed page 124, and the timer chapter, printed pages 147 and 148, does not mention test mode). Hardware-only: no held source says what the mode does, and the QEMU model has no test mode: its manual page says a write of one to that bit logs `LOG_UNIMP` (`docs/system/mips/sgi/hardware/mace.rst`, misc control row).
 
+**UST test mode (misc control bit 7): effect unknown.** The specification says only "Test mode enabled" (printed page 124).
+The shipped sites re-read do not set it: the LED routine `set_leds` in `kernel.o` (`0x10eac`) and the flash-write sites in
+`ide.IP32` (`0xa00efb50` onward) change only bits 0, 4 and 5 of a value they read first, so bit 7 keeps its read value.
+Settling route: a diagnostic that sets bit 7 and reads the counter on a part, which needs the owner's approval. The
+`ide` diagnostic's timer test was not read for this answer.
+
 ## Errata and driver workarounds
 
 No timer erratum is published. Driver workarounds: IRIX's 64-bit extension of the 32-bit counter and of the video time stamp (a wrap counter incremented when a new snapshot is below the previous one) cover the 32-bit wrap (established, `update_ust` and the video driver's time stamp routine).
