@@ -113,7 +113,7 @@ A model of the part has to supply each of these; each is borrowed from the R1000
 
 ## Reset-mode word in the IRIX flash updater
 
-The IRIX 6.5.30 flash updater (`usr/sbin/flash` in the 6.5.30 root tree, 115,384 bytes, SHA-256 `718e0ea5a60a37c78f585faf0baea8dc5f950e6ec9960b91e73461a151fcc253`, hashed on 2026-12-24) holds 29 supported configurations. The [IP35 CPU-table page](../../software/firmware/ip35/ip35-prom-cpu-config-table.md) records SHA-256 `115461be...` for the same file. This copy does not match that value, so which copy the table page read is unknown. Its lookup matches processor frequency, controller frequency, secondary-cache size and machine selection, then copies that record's reset-mode word into the update image. Established.
+The IRIX 6.5.30 flash updater (`usr/sbin/flash` in the 6.5.30 root tree, 115,384 bytes, SHA-256 `718e0ea5a60a37c78f585faf0baea8dc5f950e6ec9960b91e73461a151fcc253`, hashed on 2026-12-24) holds 29 supported configurations. The [IP35 CPU-table page](../../software/firmware/ip35/ip35-prom-cpu-config-table.md) records SHA-256 `115461be...` for the same file. This copy does not match that value. The [IP30 reset page](../../platforms/ip30/reset-byte-order.md) records `115461be...` for the flash taken from an installed 6.5.30 root disk image, so the table page is inferred to have read that copy; how the two differ is unknown, and comparing the two files would settle it. Its lookup matches processor frequency, controller frequency, secondary-cache size and machine selection, then copies that record's reset-mode word into the update image. Established.
 
 - The 700 MHz, 200 MHz bus, 8 MiB record carries `0x569cad85`, the same as row 10 of the PROM speed table. If reset latches the low 25 mode bits into Config0 as the R12000A manual describes for its own processor, the matching machine input is `0x009cad85`; that latching is inferred for the R16000. The record holds no processor revision, so the tuple match alone does not prove an R16000-specific setting.
 - The updater has no 600 MHz, 200 MHz, 4 MiB record for stored selection 0, and its highest frequency is 900 MHz, so neither the 600 MHz original module nor a 1 GHz machine matches it. This bounds this release's ordinary lookup. It does not show that those machines lack a reset word: an older updater or a service path may cover them.
@@ -174,7 +174,7 @@ No revision-labelled manufacturer manual for the R16000 (or a VR16000) was found
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 4 hardware-only, 10 model approximations listed below. Partial: the Linux pin `c339f4010dea` is not in the local `refs/linux` clone, so `cpu.h` line 77 and `cpu-probe.c` line 1237 were checked at its HEAD only and `c-r4k.c` lines 374-390 were not checked.
+Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 4 hardware-only, 10 model approximations listed below.
 
 - The model's FPU identification is CP1 control register 0 `0x0900`, the R12000 and R14000 value, which this page calls unknown.
 - A Soft Reset keeps WatchLo on the R16000 (model choice); this page calls Soft Reset effect on WatchLo unknown.
