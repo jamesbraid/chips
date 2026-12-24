@@ -40,8 +40,8 @@ what the chip does. No capture is used.
   once as the incoming message dword 2, and has no row for `0x90`. Both rows are
   read-only and reserved. The queue rows otherwise step by 8 (`0x80`, `0x88`), so
   one of the two is probably a misprint of `0x90` (inferred, [mace] 70); the
-  table does not say which. A later revision of the specification, or a read of
-  `0x90` and `0x98` on a part, would settle it. The table
+  table does not say which. A later revision of the specification would settle
+  it. The table
   also lists the incoming message queue at `0x80` and `0x88`, and transmit
   diagnostic words at `0xc0` to `0xf8` for two packets. They are read-only and
   marked diagnostic or reserved. This page gives them no meaning (unknown, [mace] 70).
@@ -102,9 +102,7 @@ what the chip does. No capture is used.
   transmit interrupts (established, [mace] 73). Page 72 calls the memory-error and
   abort flags fatal, so ring empty, user request and link failure (status bits 0 to
   2) are inferred to be the masked ones ([mace] 72 and 73). Whether masking stops a
-  flag from setting or only keeps it off the interrupt output is unknown. Would be
-  settled by sending a packet with the completion-interrupt bit set, then clearing
-  DMA bit 1 and reading interrupt status and CRIME's interrupt status on a real O2.
+  flag from setting or only keeps it off the interrupt output is unknown.
 - Receive DMA runs when bit 15 is set. Clearing it masks the receive interrupt
   (established, [mace] 73).
 - Gathering is requested with bit 11. The page calls it an attempt to gather
@@ -153,7 +151,7 @@ what the chip does. No capture is used.
   or whether the empty comparison masks higher bits. Page 74 gives the full
   condition as the write pointer at the N-1 entry, and page 78 gives a ring of 64
   to 512 entries, so N follows from the ring size mask; neither says where the
-  pointers wrap (unknown, [mace] 74 and 78). Would be settled by running a ring past its last entry on a part and reading the read pointer, or by the chip's RTL.
+  pointers wrap (unknown, [mace] 74 and 78).
 - Linux uses 64 entries (`TX_RING_ENTRIES 64` in `meth.h`), so its driver
   exercises only the 8 KiB ring (established, inferred; [linux]).
 - Linux advances its consumer modulo 64 and compares it with the transmit read
@@ -244,15 +242,13 @@ what the chip does. No capture is used.
   number, a 16-bit partial checksum and a set bit 63 (established, [mace] 81).
 - The four check-sequence bytes are inferred to follow the packet data in wire
   order, like the other received bytes (see Byte order). The page does not state
-  their order. Would be settled by a received frame of known check sequence, read
-  back from the cluster on a real O2.
+  their order.
 - The specification does not say whether the length includes the four-byte check
   sequence; the checksum does include it (see below). Linux, OpenBSD and NetBSD
   all subtract four bytes from the length before passing a packet up, so the
   length includes the check sequence (established, inferred; `meth.c`
   and `if_mec.c` receive paths). The specification text says only that the length
-  "records the true length of the packet in bytes" ([mace] 81). Settled by:
-  receiving a frame of known length on a real O2 and reading the status length.
+  "records the true length of the packet in bytes" ([mace] 81).
 - The sequence number tells software whether a cluster holds more than one
   packet. It can be compared between consecutive clusters, or against the value
   in interrupt status (established, [mace] 81 and 72).
@@ -271,8 +267,7 @@ what the chip does. No capture is used.
 - The specification does not state the byte pairing into 16-bit words. NetBSD's
   consumer implies network-order adjacent bytes, with an odd last byte in bits
   15:8 (inferred; see the evidence section below). The silicon's pairing is not
-  confirmed: a received frame of known bytes and its status checksum on a part
-  would settle it.
+  confirmed (unknown).
 
 ## Receive gathering
 
@@ -310,7 +305,7 @@ what the chip does. No capture is used.
   to 40 and the last octet to bits 7 to 0 (established, inferred;
   `load_eaddr` in `meth.c`, `mec_reset` in `if_mec.c`). That is the reverse of
   the byte map above. Which mapping the chip applies is unresolved, and no capture
-  settles it. Would be settled by programming a known station address and sending the chip a frame addressed to it, with the two byte orders tried in turn, on a real O2.
+  settles it.
 
 ## PHY bus
 
@@ -341,11 +336,11 @@ what the chip does. No capture is used.
   through 75).
 - The cluster FIFO address contents are not initialised (established, [mace] 75).
   Table 46 nonetheless prints a reset of zero for address bits 31:12
-  (established, [mace] 75). Which of the two governs is unknown; a read of the FIFO address word after a reset that follows a write of a non-zero address would settle it.
+  (established, [mace] 75). Which of the two governs is unknown.
 - The reset column of table 38 is headed "Chip Reset". The reset columns of
   tables 39 to 46 are headed "MAC Reset" (established, [mace] 71 to 75). The
   text does not say which reset signal the second heading names, or whether
-  core reset bit 0 clears the fields under it (unknown). Would be settled by writing non-zero values to each field, pulsing bit 0, and reading them back on a real part.
+  core reset bit 0 clears the fields under it (unknown).
 - Reset values are not given for the station addresses, the multicast mask, the
   ring base, the secondary address or the read-start register (unknown, [mace]
   70 and 76).
@@ -359,7 +354,7 @@ what the chip does. No capture is used.
 - Those driver sequences do not isolate what core reset does to the transmit
   read index. Readback after partial or isolated sequences is unknown.
 
-- The printed block diagrams (MACE 2.0 pages 69 and 82) draw the MAC110 core apart from the DMA and FIFO logic and show a global reset input, without tying MAC control bit 0 to each of those reset domains. So the "MAC Reset" column values are established for the domain they name, while that domain's connection to an isolated software write of core-reset bit 0, and its timing, are unknown (established for the diagrams; **unknown** for the fan-out; a readback of the DMA-control and FIFO registers between an isolated pulse and any other write would settle it).
+- The printed block diagrams (MACE 2.0 pages 69 and 82) draw the MAC110 core apart from the DMA and FIFO logic and show a global reset input, without tying MAC control bit 0 to each of those reset domains. So the "MAC Reset" column values are established for the domain they name, while that domain's connection to an isolated software write of core-reset bit 0, and its timing, are unknown (established for the diagrams; **unknown** for the fan-out).
 - Page 75 says the FIFO address register file is preserved by reset, while table 46 prints a reset of zero for its address bits. Reading the stored addresses as unchanged while count and indexes clear is the text's side of that conflict; the table's side is unsettled (**unknown**; see above).
 - NetBSD's reset path writes DMA control zero both before and after the core-reset pulse (`sys/arch/sgimips/mace/if_mec.c`, NetBSD `07004b2a9dac`; established). None of the three public drivers reads DMA-enable back between an isolated pulse and its next DMA-control write.
 - IRIX's Ethernet module (IRIX 6.5.30) pulses the low word of MAC control, releases or replaces its software receive buffers and reposts newly allocated addresses without draining the old FIFO. Its stop path clears only the transmit-enable bit, from a DMA-control read taken after the pulse, so it does not unconditionally disable receive. When a buffer allocation fails it posts fewer than sixteen clusters and sets the receive threshold to the number actually posted (established, read from the module's disassembly). This is what a part must tolerate: the FIFO holds only the freshly posted addresses after the pulse, and a pulse with receive enabled must not leave stale cluster ownership behind (inferred from that sequence; no source states the hardware does this).
@@ -390,7 +385,7 @@ what the chip does. No capture is used.
   interrupt packets out of band, so they bypass pending memory writes. Page 179
   says interrupt messages must be ordered with DMA writes from the same source
   and that no out-of-band signalling is allowed (established, both pages).
-  Which rule applies to a diagnostic write is unknown. Would be settled by a diagnostic interrupt-request write sent while DMA writes are pending, on a real part, watching which reaches CRIME first.
+  Which rule applies to a diagnostic write is unknown.
 - A read returns the transmit status vector. It is written over the first
   doubleword of the transmit message after transmission (established, [mace] 70,
   78 and 79).
@@ -403,7 +398,7 @@ what the chip does. No capture is used.
   read-only and says nothing more.
 
 - CRIME's side of the packet: CRIME 1.5 specification (revision 0.3, 2 June 1997), section 5.7.4, PDF page 110, says MACE updates bits 15:0 of CRIME's Interrupt Status register by sending a 16-bit data-and-mask over the MACE/CRIME interconnect, that those bits are read only in CRIME, and that CRIME holds a level source's state until the source sends a new value (established). So the diagnostic packet's 16 value bits land on those sixteen MACE causes and on nothing else (inferred for the diagnostic port; the register's own table does not say which packet fields its bits feed).
-- Unknown: whether a requested value is later undone by the chip re-sending its normal group value without a change in the producer condition; the sources describe the packet and the on-change rule only. Would be settled by a matching-revision capture of CRIME's interrupt status around a diagnostic write.
+- Unknown: whether a requested value is later undone by the chip re-sending its normal group value without a change in the producer condition; the sources describe the packet and the on-change rule only.
 
 
 ## Byte order
@@ -436,13 +431,13 @@ The specification publishes 64-bit programmed I/O only. The accesses below are w
 
 ## Station-address byte order: what software writes
 
-The specification's filter prose compares the first destination byte received from the wire with station bits 7:0 and then successive bytes with higher octets ([mace] 77). IRIX (the standalone and kernel code, the PROM setup and the 6.5.30 kernel object), Linux and OpenBSD all instead build a 64-bit value of two zero bytes followed by the six station bytes, so on the big-endian CPU the first address byte lands in bits 47:40 (established). No source records a station-register write together with a received unicast frame, so which comparison order the chip applies, or whether the published prose uses a different bit numbering, is **unknown**. Until it is settled, a model should compare in the driver order (first octet at bits 47:40), since every software write uses it (established). A readback of the register does not settle it; writing an asymmetric address in the software-packed form and injecting one frame for that address and one for its byte-reversed twin on a part would.
+The specification's filter prose compares the first destination byte received from the wire with station bits 7:0 and then successive bytes with higher octets ([mace] 77). IRIX (the standalone and kernel code, the PROM setup and the 6.5.30 kernel object), Linux and OpenBSD all instead build a 64-bit value of two zero bytes followed by the six station bytes, so on the big-endian CPU the first address byte lands in bits 47:40 (established). No source records a station-register write together with a received unicast frame, so which comparison order the chip applies, or whether the published prose uses a different bit numbering, is **unknown**. Until it is settled, a model should compare in the driver order (first octet at bits 47:40), since every software write uses it (established). A readback of the register would not settle it.
 
 ## DMA addresses and the CRIME window
 
 - The Ethernet tables describe a 32-bit physical transmit-ring base, receive-buffer addresses and optional transmit-data pointers, and do not say the engine inserts address bit 30 ([mace] 9, 70, 75, 78 to 80, 169 to 178). The CRIME 1.5 specification (revision 0.3, PDF 47 to 52, table 3-4) marks MACE DMA addresses below `0x40000000` reserved, puts CRIME RAM at `0x40000000` to `0x7fffffff` and no-ECC RAM at `0x80000000` to `0xbfffffff` (established).
 - The stock PROM stores low physical addresses (for example a transmit-ring base near `0x01100000`) for the ring base, receive buffers and optional transmit-data pointers, and the older IRIX standalone source does the same. The IRIX 6.5.30 kernel object calls a physical-address helper for its buffers; the object alone does not show which address a linked kernel hands it (established). OpenBSD adds `0x40000000` to MACE DMA addresses explicitly; Linux's ip32 helper adds it only when the device pointer is null, and its Ethernet driver passes a device pointer to the DMA mapping calls (established).
-- **Unknown:** how a low address in a MACE Ethernet descriptor or buffer pointer reaches RAM on an O2 (an undocumented translation in the fitted CRIME or MACE revision, or the PROM relying on another path). Would be settled by a CRIME/MACE-link address capture or a revision-matched specification; none is held. The fitted CRIME revision is itself unknown.
+- **Unknown:** how a low address in a MACE Ethernet descriptor or buffer pointer reaches RAM on an O2 (an undocumented translation in the fitted CRIME or MACE revision, or the PROM relying on another path). Would be settled by a revision-matched specification; none is held. The fitted CRIME revision is itself unknown.
 - A transmit starts with a 128-byte descriptor fetch at the ring base before any payload pointer is read ([mace] 78, 79), so a bad ring base fails at the descriptor fetch, not at payload DMA (inferred from the published format).
 
 ## What the stock PROM and the IRIX Ethernet code do
@@ -507,7 +502,7 @@ Linux and OpenBSD reset the core, write DMA control with both enables clear, pro
   no specification held describes it.
 - Linux prints the revision at probe and does not branch on it (established, `meth.c`). OpenBSD's use of the revision field was not read; settled by reading `if_mec.c` for the revision field.
 - Unknown: the behaviour of a revision above 1, and any other revision 0 differences; would be settled by an
-  earlier or later MACE specification (not held) or by reading the revision of fitted parts.
+  earlier or later MACE specification (not held).
 
 ## Software expectations
 
@@ -592,22 +587,21 @@ Linux also acknowledges it explicitly (`meth.c:452-465`), which works either way
 
 ## Open
 
-- Unknown: whether a diagnostic write feeds back into the Ethernet condition
-  that drives the group, and whether the chip ever sends the group value again
-  without a change. Settled by: reading CRIME's interrupt status around a diagnostic write on a real O2.
-- Unknown: whether any reset clears a diagnostic value that was written (same read after a MAC core reset).
-- Unknown: the effect of the upper 32 bits of a 64-bit write, and the lane rule for
+No held document or software answers these.
+
+- Whether a diagnostic write feeds back into the Ethernet condition that drives
+  the group, and whether the chip ever sends the group value again without a change.
+- Whether any reset clears a diagnostic value that was written.
+- The effect of the upper 32 bits of a 64-bit write, and the lane rule for
   accesses narrower than 64 bits. The specification gives only the 64-bit access rule;
-  IRIX's narrow accesses are under Software expectations. Settled by: a write with a known upper word to each
-  register on a real O2, and a read back at each narrow offset.
-- Unknown: the receive DMA memory-error event. The specification gives a
-  transmit memory-error flag and a receive FIFO overflow flag, but no receive
-  memory-error flag. Settled by: pointing a pushed cluster address at unmapped memory on a real O2 and reading interrupt status.
-- Unknown: the DMA reset that the specification's transmit pointer text (printed page 74) says clears the read pointer. The DMA control table lists
-  no such bit. Settled by: reading the transmit read alias after an isolated MAC core reset pulse, and after each DMA control write, on a part.
-- Unknown: whether the diagnostic interrupt-request register feeds the packet fields as inferred above. No
-  capture of this register is in the repository; settled by writing a one-slot enable and value and reading CRIME's interrupt status.
-- Unknown: whether the DMA enable bits read back as zero after a fatal stop, and
-  what restarts DMA after one (established that fatal flags stop DMA, [mace] 72).
-  The driver code clears its own enables after an underflow, which says nothing
-  about the chip's readback. Settled by: forcing a transmit memory error on a real O2 and reading DMA control.
+  IRIX's narrow accesses are under Software expectations.
+- Whether a failed receive write stops receive DMA. MACE sets no flag for it and
+  CRIME records it (inferred; see [driver-questions.md](driver-questions.md#receive-dma-memory-errors)).
+- The DMA reset that the specification's transmit pointer text (printed page 74)
+  says clears the read pointer. The DMA control table lists no such bit.
+- Whether the diagnostic interrupt-request register feeds the packet fields as
+  inferred above.
+- Whether the DMA enable bits read back as zero after a fatal stop, and what
+  restarts DMA after one (established that fatal flags stop DMA, [mace] 72). The
+  driver code clears its own enables after an underflow, which says nothing about
+  the chip's readback.

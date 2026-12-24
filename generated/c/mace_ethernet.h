@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 90b1b715efc556c07689f879919cda4857daf71f48335ec72a18b59548ff6245 */
+/* input sha256 35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6 */
 /* O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic
  * port */
 #ifndef MACE_ETHERNET_GEN_H
@@ -185,7 +185,7 @@
 /* rx_int_alias: w64, reset 0x0; published MACE 2.0 I/O ASIC specification
  * (printed pages 70 to 81, 173, 175, 179 and 181) */
 #define MACE_ETHERNET_RX_INT_ALIAS_OFFSET            0x28u /* established */
-#define MACE_ETHERNET_RX_INT_ALIAS_RX_INTERRUPT_ENABLE_SHIFT 9 /* inferred */
+#define MACE_ETHERNET_RX_INT_ALIAS_RX_INTERRUPT_ENABLE_SHIFT 9 /* established */
 #define MACE_ETHERNET_RX_INT_ALIAS_RX_INTERRUPT_ENABLE_MASK 0x1ull
 #define MACE_ETHERNET_RX_INT_ALIAS_RX_INTERRUPT_ENABLE_INPLACE (MACE_ETHERNET_RX_INT_ALIAS_RX_INTERRUPT_ENABLE_MASK << MACE_ETHERNET_RX_INT_ALIAS_RX_INTERRUPT_ENABLE_SHIFT)
 /* established */

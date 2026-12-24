@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 90b1b715efc556c07689f879919cda4857daf71f48335ec72a18b59548ff6245 -->
+<!-- input sha256 35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6 -->
 
 # O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 
@@ -68,10 +68,10 @@ Interrupt event flags for the Fast-Ethernet interface, with read-only pointer an
 | 6 | `rx_cluster_fifo_underflow` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the receive cluster FIFO was empty and a packet arrived that could not be queued (printed page 72). |
 | 5 | `rx_threshold` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the selected receive threshold condition is valid (printed page 72). The IRIX interrupt handler requires it to drop once the FIFO is refilled to the threshold (established from software; see driver-questions.md). |
 | 4 | `tx_abort` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the transmitter aborts. DMA stops, the page calls this fatal, and software should read the transmit status vector for the reason (printed page 72). |
-| 3 | `tx_memory_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set on a memory error during a transmit DMA transaction. DMA stops, and the page calls this fatal (printed page 72). |
+| 3 | `tx_memory_error` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set on a memory error during a transmit DMA transaction. DMA stops, and the page calls this fatal (printed page 72). The page names no receive memory-error flag; CRIME records a failed receive write (inferred; see driver-questions.md). |
 | 2 | `tx_link_failure` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the external PHY reports a link failure. Only raised when link-failure scanning is enabled (printed page 72). |
 | 1 | `tx_user_request` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when a transmit message with its completion-interrupt bit set has been sent (printed page 72). |
-| 0 | `tx_ring_empty` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the transmit ring read and write pointers are equal (printed page 72). |
+| 0 | `tx_ring_empty` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Set when the transmit ring read and write pointers are equal (printed page 72). The IRIX handler requires it to read 0 while the transmit interrupt enable is clear (established from software; see driver-questions.md). |
 
 ### Register `dma_control`
 
@@ -111,7 +111,7 @@ Write-only alias of the receive interrupt enable and threshold in DMA control (p
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 9 | `rx_interrupt_enable` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Same meaning as the DMA control bit, with the same unresolved polarity (see DMA control). |
+| 9 | `rx_interrupt_enable` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Same meaning as the DMA control bit (printed page 74). |
 | 8:4 | `rx_interrupt_threshold` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181) | Same meaning as the DMA control field (printed page 74). |
 
 ### Register `tx_ring_ptr`

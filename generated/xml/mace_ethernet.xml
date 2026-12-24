@@ -2,7 +2,7 @@
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 90b1b715efc556c07689f879919cda4857daf71f48335ec72a18b59548ff6245 -->
+<!-- input sha256 35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6 -->
 <genxml unit="mace_ethernet" prefix="MACE_ETHERNET" title="O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)">
   <doc>The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). The incoming message queue (`0x80`, `0x88`, and two more rows printed at `0x98`, one probably meant for `0x90`) has no entry, and the transmit diagnostic words (`0xc0` to `0xf8`) have one array entry of unknown meaning: the specification marks them read-only, diagnostic or reserved.</doc>
   <enum name="dest_filter_mode">
@@ -68,7 +68,7 @@
   </struct>
   <struct name="RX_INT_ALIAS" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x28" access="w" reset="0x0">
     <doc>Write-only alias of the receive interrupt enable and threshold in DMA control (printed page 74). Reads are not described.</doc>
-    <field name="rx_interrupt_enable" start="9" size="1" type="uint" grade="inferred"/>
+    <field name="rx_interrupt_enable" start="9" size="1" type="uint" grade="established"/>
     <field name="rx_interrupt_threshold" start="4" size="5" type="uint" grade="established"/>
   </struct>
   <struct name="TX_RING_PTR" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x30" access="rw" count="2" stride="8" reset="0x0">

@@ -1,7 +1,7 @@
 // @generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 90b1b715efc556c07689f879919cda4857daf71f48335ec72a18b59548ff6245
+// input sha256 35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6
 // O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -451,7 +451,7 @@ pub mod tx_int_alias {
 pub mod rx_int_alias {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x28;
-    pub mod rx_interrupt_enable { // bits 9:9, inferred
+    pub mod rx_interrupt_enable { // bits 9:9, established
         pub const SHIFT: u32 = 9;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {

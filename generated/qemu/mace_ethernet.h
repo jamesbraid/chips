@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 90b1b715efc556c07689f879919cda4857daf71f48335ec72a18b59548ff6245 */
+/* input sha256 35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6 */
 /* O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic
  * port */
 /* Names are MACE_ETHERNET_*; name source: ours (A register carries name_source
@@ -94,7 +94,7 @@ FIELD(MACE_ETHERNET_TX_INT_ALIAS, TX_INTERRUPT_ENABLE, 0, 1) /* established */
  * Linux rx_int_al) */
 REG64(MACE_ETHERNET_RX_INT_ALIAS, 0x28)
 #define MACE_ETHERNET_RX_INT_ALIAS_RESET 0x0ull /* established */
-FIELD(MACE_ETHERNET_RX_INT_ALIAS, RX_INTERRUPT_ENABLE, 9, 1) /* inferred */
+FIELD(MACE_ETHERNET_RX_INT_ALIAS, RX_INTERRUPT_ENABLE, 9, 1) /* established */
 FIELD(MACE_ETHERNET_RX_INT_ALIAS, RX_INTERRUPT_THRESHOLD, 4, 5) /* established */
 
 /* established; name source: public (NetBSD sys/arch/sgimips/mace/if_mecreg.h

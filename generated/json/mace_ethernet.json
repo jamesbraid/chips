@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "90b1b715efc556c07689f879919cda4857daf71f48335ec72a18b59548ff6245",
+ "input_sha256": "35a107564f99fb92742dd75791fa7354e2c501d068c73e8ce5efbebdfa6c5ba6",
  "schema": "defs-flat/1",
  "source": "devices/mace_ethernet/registers.toml",
  "profile": "public",
@@ -466,7 +466,7 @@
    "name": "rx_int_alias.rx_interrupt_enable",
    "hi": 9,
    "lo": 9,
-   "grade": "inferred",
+   "grade": "established",
    "from": "published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)"
   },
   {

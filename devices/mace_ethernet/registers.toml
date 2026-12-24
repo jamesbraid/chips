@@ -65,10 +65,10 @@ doc = """
 Interrupt event flags for the Fast-Ethernet interface, with read-only pointer and sequence aliases. Writing one to a flag bit clears it. Writing zero leaves it unchanged (printed page 72). The interface drives CRIME interrupt slot 3 (printed page 179). Bits not listed read zero."""
 
 [registers.int_status.fields]
-tx_ring_empty = { bits = [0, 0], grade = "established", doc = "Set when the transmit ring read and write pointers are equal (printed page 72)." }
+tx_ring_empty = { bits = [0, 0], grade = "established", doc = "Set when the transmit ring read and write pointers are equal (printed page 72). The IRIX handler requires it to read 0 while the transmit interrupt enable is clear (established from software; see driver-questions.md)." }
 tx_user_request = { bits = [1, 1], grade = "established", doc = "Set when a transmit message with its completion-interrupt bit set has been sent (printed page 72)." }
 tx_link_failure = { bits = [2, 2], grade = "established", doc = "Set when the external PHY reports a link failure. Only raised when link-failure scanning is enabled (printed page 72)." }
-tx_memory_error = { bits = [3, 3], grade = "established", doc = "Set on a memory error during a transmit DMA transaction. DMA stops, and the page calls this fatal (printed page 72)." }
+tx_memory_error = { bits = [3, 3], grade = "established", doc = "Set on a memory error during a transmit DMA transaction. DMA stops, and the page calls this fatal (printed page 72). The page names no receive memory-error flag; CRIME records a failed receive write (inferred; see driver-questions.md)." }
 tx_abort = { bits = [4, 4], grade = "established", doc = "Set when the transmitter aborts. DMA stops, the page calls this fatal, and software should read the transmit status vector for the reason (printed page 72)." }
 rx_threshold = { bits = [5, 5], grade = "established", doc = "Set when the selected receive threshold condition is valid (printed page 72). The IRIX interrupt handler requires it to drop once the FIFO is refilled to the threshold (established from software; see driver-questions.md)." }
 rx_cluster_fifo_underflow = { bits = [6, 6], grade = "established", doc = "Set when the receive cluster FIFO was empty and a packet arrived that could not be queued (printed page 72)." }
@@ -144,7 +144,7 @@ doc = """
 Write-only alias of the receive interrupt enable and threshold in DMA control (printed page 74). Reads are not described."""
 
 [registers.rx_int_alias.fields]
-rx_interrupt_enable = { bits = [9, 9], grade = "inferred", doc = "Same meaning as the DMA control bit, with the same unresolved polarity (see DMA control)." }
+rx_interrupt_enable = { bits = [9, 9], grade = "established", doc = "Same meaning as the DMA control bit (printed page 74)." }
 rx_interrupt_threshold = { bits = [8, 4], grade = "established", doc = "Same meaning as the DMA control field (printed page 74)." }
 
 [registers.tx_ring_ptr]
