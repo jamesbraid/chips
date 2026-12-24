@@ -192,9 +192,11 @@ layout, in two 32-byte pages, each with a check value.
 | 62-63 | check value | CRC-16 check of bytes 32-61 | established (rule, as above) |
 
 The check value is the ones' complement of a CRC-16 with reflected polynomial `0xa001`, initial value 0, computed
-over the page's first thirty bytes (bytes 0-29 for the first page, 32-61 for the second) and stored low byte first. A complete page leaves the residue `0xb001`, which the Linux check also tests ([Bridge routing page](../bridge/routing-and-diagnostics.md)). The
-three records above are stated to recompute to their stored check values, but no raw page dump is held here, so that recomputation is not shown.
-Linux assembles `030-0734-002` and `030-0880-003` from these pages and matches its BaseIO-G prefixes against
+over the page's first thirty bytes (bytes 0-29 for the first page, 32-61 for the second) and stored low byte first. A complete page leaves the residue `0xb001`, which the Linux check also tests ([Bridge routing page](../bridge/routing-and-diagnostics.md)). Unknown: the check bytes stored on
+the three real records above, and so whether those records follow this rule. The owners' listings [4][5] print names,
+barcodes, part numbers and revisions but no check bytes, so values computed from those listings test nothing; a raw
+dump of each record's two pages from a real board would settle it.
+From pages in this layout Linux assembles `030-0734-002` and `030-0880-003` and matches its BaseIO-G prefixes against
 them [9]. OpenBSD also accepts both pages, but it reads such records only on the I/O controller's bus, not on
 the Bridge's [10]. Both drivers are software, so the layout is an expectation about the software, not a
 measurement of the silicon.
@@ -281,7 +283,7 @@ Both SCSI controllers report single-ended, as noted above.
   drawing or by a live interrupt trace on a real board.
 - Which record names the BaseIO-G slot, and the record order. **Unknown.** Settled by a raw dump of both records
   from a real BaseIO-G, or by an IRIX attach trace on a real board.
-- The revision alignment in the four revision bytes. **Unknown.** A raw page dump settles it.
+- The revision alignment in the four revision bytes, and the check bytes each real record stores. **Unknown.** A raw page dump settles both.
 - The SSM2142 drivers and the AES3/ADAT split among RAD1, the CS8412 and the TLC320AD58. **Unknown.**
 - The exact package-suffix characters of the CS8412 marking (read as "-CS" at the photographs' resolution), and how many CS3310 parts a unit carries (one is seen on each photographed board; three are claimed). **Unknown.** A higher-resolution or additional-angle photograph settles the first; a close photograph of each audio position the second.
 - Which keyboard and mouse connector is wired to which chip, beyond the panel-placement inference. **Unknown.**
@@ -364,7 +366,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 11 gaps fixed, 6 hardware-only, 12 model approximations listed below. Partial: whether the three board records recompute to their stored check values (no raw page dump is held here).
+Last read at d24b4d56c5cb on 2026-12-24: 12 gaps fixed, 7 hardware-only, 12 model approximations listed below.
 
 - io6 IOC3 subsystem id `0xffff` is a placeholder; the page calls subsystem ids unknown.
 - MIO IOC3 subsystem id `0xc301`; the page calls subsystem ids unknown, and `0xc301` is a Linux table value.
