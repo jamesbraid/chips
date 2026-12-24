@@ -28,7 +28,7 @@ and does not discriminate, and the Indigo's part is a separate open question ([t
   Cited as "8003 data sheet p. 4-N".
 - **80C03** data sheet: not held. NetBSD's register header cites an LSI Logic 80c03 data sheet, and the archive and aggregator copies tried were not retrievable. Facts about the 80C03-only registers therefore rest on public driver headers and are
   inferred.
-- **HPC3 Chip Specification**, revision 1.4, pp. 13 to 16, 33 and 39 to 40, as used in the HPC3 sheet.
+- **HPC3 Chip Specification**, revision 1.4, pp. 5, 13 to 16, 33 and 39 to 40, as used in the HPC3 sheet.
 - **Linux** `drivers/net/ethernet/seeq/sgiseeq.c` and `sgiseeq.h` at the `references/code/linux` pin (`c339f4010dea`).
 - **NetBSD** `sys/dev/ic/seeq8003reg.h` and `sys/arch/sgimips/hpc/if_sq.c` at the `references/code/netbsd` pin (`0747dc050541`).
 - **OpenBSD** `sys/arch/sgi/hpc/if_sq.c` at the `references/code/openbsd` pin (`7011342f6a72`).
@@ -64,7 +64,7 @@ HPC3 spec p. 33), with the data in the low byte.
 | 6 | Receive status | Receive command |
 | 7 | Transmit status | Transmit command |
 
-On the plain 8003 every write to registers 0 to 5 goes to the station address, because the part has no banks.
+On the plain 8003 every write to registers 0 to 5 goes to the station address, because the part has no banks. Bit 0 of byte 0 is the physical bit: 0 marks a station address and 1 a multicast or broadcast address (p. 4-4). Bit 7 of byte 5 is compared with the last bit of the received destination address (p. 4-5).
 
 ## 80C03 additions
 
@@ -156,13 +156,13 @@ on reset and cleared only when status is loaded for a frame of interest, one who
 5 to 0. While it is zero the register is write-protected. A frame received before the status is read is discarded
 and its status is not loaded.
 
-**RxDC** (receive discard) is asserted, and the FIFO cleared, for an overflow, CRC error, short frame, address
-mismatch or lost status when the matching interrupt enable is clear. When the enable is set, the frame is passed
-with an end-of-frame marker, so errored frames can be received.
+**RxDC** (receive discard) is asserted, and the FIFO cleared, for an overflow, CRC error or short frame when the
+matching interrupt enable is clear (**established**, 8003 data sheet p. 4-7). When the enable is set, the frame is passed
+with an end-of-frame marker, so errored frames can be received. An address mismatch and a status lost because the previous status was not read also assert RxDC, and the command register has no enable for either (**established**, p. 4-7). Reception ends at the first mismatch (p. 4-4). A short frame is one under 64 bytes including the check sequence (p. 4-4).
 
 HPC3 turns these into its own late-discard rules (HPC3 spec p. 15); see the [HPC3 sheet](../hpc3_enet/README.md).
 
-**Inferred:** with the IRIX enables (bits 5 to 1 and bit 0 all set), only address mismatches and lost status
+**Established** (p. 4-7): with the IRIX enables (bits 5 to 1 and bit 0 all set), only address mismatches and lost status
 cause RxDC. Overflowed frames are passed and marked.
 
 **Behind HPC3 (HPC3 spec p. 15, established for HPC3).** An RxDC within the first 64 bytes of a frame makes HPC3 rewind
@@ -217,18 +217,20 @@ significant and byte 7 the most significant (inferred, NetBSD header).
 - After an HPC3 reset the part probe reads register 0 with the transmit command clear, so bank 0 is selected
   (see Identification). The gap between reset and the first register access is the HPC3's reset sequence, on the
   [HPC3 sheet](../hpc3_enet/README.md).
+- The data sheet recommends writing the command registers only in interframe gaps; the command and status registers
+  can be accessed at any time (**established**, 8003 data sheet p. 4-4).
 
 ## Algorithms
 
-The multicast filter is a hash over eight bytes, enabled by control bit 3 (inferred, NetBSD header and IRIX
+The 8003 has no multicast hash: in match mode 3 it receives every frame whose first address bit is 1 (**established**, data sheet p. 4-4). The 80C03 adds a hash over eight bytes, enabled by control bit 3 (inferred, NetBSD header and IRIX
 use). The IRIX driver computes the filter bit for an address as the top six bits of a reflected CRC-32 (polynomial
 `0xedb88320`, register started at all ones, no final inversion) run over the six destination address bytes, so the index is 0 to 63; bit
 *n* goes in filter byte *n* >> 3 at bit position *n* & 7, filter bytes 0 to 5 are written to bank 1 registers 0 to 5 and bytes 6 and 7 to bank 2
 registers 0 and 1 (**established**, IRIX 6.5.7 source for the driver; the chip must agree with the driver, but no held
 document states the chip's own hash, so that is not established). The Linux and BSD drivers never use the filter and the 80C03 data sheet is not held; it, or a board test
 that sets one filter bit and sends frames to addresses whose hashes differ, would settle the chip's own function. A model that
-ignores the hash and accepts only station, broadcast and all-multicast frames is inferred: it drops multicast frames IRIX asked for,
-and a test that joins a group and sends to it would discriminate.
+ignores the hash passes every multicast frame in match mode 3, which IRIX uses with multicast. That is a superset of the
+hashed set; sending to a group that was not joined, and whose filter bit is clear, would discriminate.
 
 ## Revision differences
 
@@ -266,7 +268,7 @@ SEEQ status registers through programmed I/O also clears INT.
 ## Reset
 
 **Established** (8003 data sheet p. 4-8): reset clears both command registers, the transmit status register and
-receive status bits 0 to 5, and sets the old/new bits. Station address registers are not listed as cleared.
+receive status bits 0 to 5, and sets the old/new bits. It also asserts RxDC and TxRET, clears both FIFOs and holds TxRDY low during reset (p. 4-8). Station address registers are not listed as cleared. **Unknown:** the reset values of the station address registers and of the 80C03 control register; see Unknowns.
 **Inferred:** the 80C03's collision counters are zero after reset, because three drivers detect the part by
 reading zero there.
 
@@ -304,7 +306,7 @@ bits 5 to 1, transmit bits 3 to 0; HPC3 spec p. 15), by enabling the overflow in
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [How the drivers program it](#how-the-drivers-program-it) |
 | pixel formats and arithmetic | Not applicable: a network controller carries no pixel data |
-| algorithms | The multicast hash is the IRIX driver's CRC-based function (established; the chip's own function is unknown, see [Algorithms](#algorithms)) |
+| algorithms | The 8003 passes every multicast frame in mode 3, with no hash ([Algorithms](#algorithms)). Unknown: whether the 80C03 hash (control bit 3) narrows multicast reception; would be settled by the 80C03 data sheet or a board test with one filter bit set |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
@@ -330,8 +332,28 @@ These are also listed in [open questions](../../questions/README.md).
 - **Bank 1 and bank 3 reads of registers 0 to 5.** Reads with bank 0 and bank 2 return the counters (above, inferred
   from the drivers' probes). No driver reads with bank 1 selected and none writes bank 3, so no shipped or public
   software depends on them.
-- **Reset values** of the control register and the station address registers.
+- **Reset values** of the control register and the station address registers. Route: a copy of the 80C03 data sheet, or a board read taken before firmware runs (a read after firmware has run is not a reset value).
 - **Width of the total collision counter**, and the bits of its high register above bit 0. Routes tried: the three
   drivers (none reads it), the IRIX driver (reads only registers 0 and 1), NetBSD's header (names LSB and MSB, no width).
 - **Whether NetBSD's configuration bit positions match the part.** They are inferred from that one header, and no
   driver for an Indy writes the register. Route: a copy of the 80C03 data sheet.
+- **Other byte lanes.** Behind HPC3 the unused bits of the register word read back as 0 (**established**, HPC3 spec p. 5). HPC3 ignores the two low address bits and transfers a whole word (p. 5); what a store that misses bits 7:0 does to the register is not stated. The Indigo's HPC1 behaviour is unknown for both. Route: a capture.
+- **Bank 2 register 5.** The NetBSD and OpenBSD header names it reserved, and no source says what a write does. Route: a copy of the 80C03 data sheet.
+- **Control bit 3 in mode 3.** Whether the 80C03 hash narrows multicast reception when bit 3 is set. Route: a copy of the 80C03 data sheet, or a board test that sets one filter bit.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 9 gaps fixed, 3 hardware-only, 12 model approximations listed below.
+
+- Reset clears the control byte; the page gives no reset value for it.
+- Reset clears the gap and configuration bytes; the page gives no reset value for either.
+- Reset keeps the station address and hash bytes; the page does not list them as cleared and gives no value.
+- Control bit 3 has no effect and mode 3 passes every multicast frame, so the 80C03 hash is not modelled.
+- No collision, underflow or carrier loss occurs, so transmit status is always success and registers 0 to 5 read zero.
+- Received frames under 60 bytes are padded and passed as good; the page says a frame under 64 bytes with its check sequence is short.
+- Overflow, CRC, dribble and short statuses are never produced, so the RxDC rule for errored frames is not modelled; accepted frames are delivered whatever the enables say.
+- The HPC1 reads each status at once, so no frame is discarded for an unread status, which the page says the chip does.
+- Gap, control and configuration bytes are stored and not acted on.
+- Writes to registers 0 to 5 in bank 3 and to bank 2 register 5 are dropped; the page gives no effect for either.
+- Stores that miss bits 7:0 are dropped and the other lanes read zero; the page does not say what the HPC1 does with either.
+- No time is modelled, so the 800 ns FIFO service interval is not enforced.
