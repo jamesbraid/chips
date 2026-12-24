@@ -59,7 +59,7 @@ The owner's `hinv -v` output for a BaseIO-G on an Origin 2000 gives the Bridge's
 
 The "rev. 2" in the SCSI row is IRIX's version name for the chip, not the PCI revision byte: `hinv` does not print the byte, so the
 PCI revision of these two controllers on a BaseIO is unobserved. The IRIX driver header ties a PCI revision 5 part to "1040B version 2", so revision 5 is
-the likely byte (inferred; [ISP1040 page](../isp1040/README.md#identity-and-revision)). The same listing prints no PCI subsystem vendor or
+the likely byte (inferred). The [ISP1040 page](../isp1040/README.md#identity-and-revision) reads byte 5 on the reference Octane2's two onboard QL1040B parts, so that value is observed there and only inferred here. The same listing prints no PCI subsystem vendor or
 device for any function, so those ids are unobserved on this board (unknown; a PCI configuration dump of a real board settles it).
 
 RAD1 sits at slot 7 on this listing. The register contract in `devices/rad1/registers.toml` names PCI device 5, but that
@@ -86,13 +86,13 @@ read from photographs are inferred until a board is read directly.
   stereo codec, and a Cirrus Logic CS3310-KS digital volume control. One unit shows a single CS3310; a claim of
   three is not confirmed.
 - Time-of-day part on the base board: ST M48T35Y Timekeeper NVRAM (the SNAPHAT SOIC variant, read from board photographs; 32 KiB, which matches the figure's "TOD/32KB NVRAM" [1]).
-- Flash on the base board: AMD AM29LV800B, 1 MiB (the figure draws a 1 MB flash EPROM with a serial-number region on the Bridge's flash port [1]).
+- Flash on the base board: AMD AM29LV800B, 1 MiB, marked so on one photographed unit [7] (the figure draws a 1 MB flash EPROM with a serial-number region on the Bridge's flash port [1]). Its boot-sector suffix (top or bottom) and speed grade are **unknown**.
 - Board IOC3 support parts drawn in Figure 2-25 [1]: a 64K by 18 SSRAM, the Timekeeper above, a Super I/O that carries the
   two serial ports (SERA and SERB), the IOC3's one-wire part, and the MII link to the MC34440 PHY. No photograph shows the
   base board's Super I/O marking, so its part is **unknown** (a close photograph of the base board settles it). The Bridge has
   its own one-wire part.
-- Two HV51-100 crystal oscillators near the audio section, at 11.2896 MHz and 12.288 MHz. These are the usual
-  master-clock rates for 48 kHz-family digital audio.
+- Two HV51-100 crystal oscillators near the audio section, at 11.2896 MHz and 12.288 MHz. These are 256 times
+  44.1 kHz and 256 times 48 kHz, so the pair covers both audio families (arithmetic; the oscillators' use is inferred).
 - An earlier revision of this section named a Cirrus CS4297 AC'97 codec on the MediaIO. No such marking is
   legible in any photograph, and that identification is wrong.
 - Two Analog Devices SSM2142 balanced line drivers are claimed in one source but are not visible in either set of
@@ -106,7 +106,7 @@ read from photographs are inferred until a board is read directly.
   Fast-20 SCSI port ([1] printed page 67, established), and Figure 2-25 draws two SCSI controllers, so one controller per port is inferred; which
   controller drives which is **unknown** (a `hinv -v` that names the disk bus of a drive on the internal port settles it).
 - **Board layout (Theory of Operations, Figure 2-26; inferred from the figure).** One SCSI controller is cabled to the midplane connector and the other to a board-edge connector; the BaseIO-G variant also draws the MIO connector. The figure does not name the SCSI parts.
-- **MIO block diagram (Figure 2-27 of [1]; inferred from the figure).** The MIO daughtercard's connector joins the 32-bit parent PCI bus to the MIO IOC3 and to the RAD1 audio ASIC. The MIO IOC3 fronts a Mach5 Super I/O the same way the board IOC3 fronts its own Super I/O: the keyboard and mouse leave the IOC3, and the parallel port and both serial ports leave the Mach5. RAD1 drives the audio ports through the TLC320AD58 stereo codec and the CS8412-CS AES3 receiver, and a one-wire board-identity part sits on the MIO IOC3. SGI's text gives most of the audio functions to RAD1. The IOC3 board-identity type for the MIO IOC3 is `0xc301` (serial ports and PS/2, no Ethernet or clock; [the IOC3 page](../ioc3/README.md)). No photograph shows a legible Mach5 marking, so the Mach5 rests on Figure 2-27 alone.
+- **MIO block diagram (Figure 2-27 of [1]; inferred from the figure).** The MIO daughtercard's connector joins the 32-bit parent PCI bus to the MIO IOC3 and to the RAD1 audio ASIC. The MIO IOC3 fronts a Mach5 Super I/O the same way the board IOC3 fronts its own Super I/O: the keyboard and mouse leave the IOC3, and the parallel port and both serial ports leave the Mach5. RAD1 drives the audio ports through the TLC320AD58 stereo codec and the CS8412-CS AES3 receiver, and a one-wire board-identity part sits on the MIO IOC3. SGI's text gives most of the audio functions to RAD1. The Linux table's PCI subsystem ID for the MIO IOC3 is `0xc301` (serial ports and PS/2, no Ethernet or clock; inferred from software, [the IOC3 page](../ioc3/README.md)). No photograph shows a legible Mach5 marking, so the Mach5 rests on Figure 2-27 alone.
 - **Audio-section photographs.** RAD1 is marked `RAD1 REV B / SGI 1996 / made in Korea` on one unit and, at higher resolution on a second, `LSI L2A0470 RAD1 REV B / SGI 099-0142-002`, the same chip. A second, higher-resolution photograph shows the CS8412-CS, the TLC320AD58 and at least one CS3310-KS, and no CS4297 anywhere (inferred from the photographs).
 
 ## Interrupt paths
@@ -166,8 +166,7 @@ The word comes from the board's one-wire identity [8]:
   [Bridge page](../bridge/README.md) records the same two values as they reach the subdevice routine.
 - `0x7a` for the MediaIO's IOC3 at PCI device 6, when the one-wire identity carries the `030-0880` part number.
   So device 6 does not get Ethernet, and IRIX attaches serial, keyboard and mouse there.
-- A separate override writes `0x91` when the IOC3's hardware-graph name contains a particular string. That string
-  is **unknown**, so it is not known whether the override reaches a real board.
+- A separate override writes `0x91` when the IOC3's vertex path matches `Ibrick/xtalk/15/pci/4`, the path of the Origin 3000 I-brick's IO7 IOC3. The [IOC3 boards page](../ioc3/boards.md) reads that match from IRIX's `ioc3_attach`. A BaseIO path such as `.../baseio/pci/2/ioc3` does not match it, so the override does not reach a BaseIO (inferred from the path shape).
 
 The word lives in kernel memory, not in a register, and the values above are software expectations. No hardware
 read confirms them.
@@ -185,22 +184,22 @@ layout, in two 32-byte pages, each with a check value.
 | 0 | format | `0x01` | inferred (established from the Bridge records) |
 | 1-10 | barcode | per-unit serial; this page records no unit's barcode | not a board fact |
 | 11-29 | part number, first part | `030-0734-`, `030-0880-` or `030-1124-`, space padded | established (the `hinv` part strings); inferred (the field layout) |
-| 30-31 | check value | CRC-16 check of bytes 0-29, see below | established (rule, verified below) |
+| 30-31 | check value | CRC-16 check of bytes 0-29, see below | established (rule, [Bridge routing page](../bridge/routing-and-diagnostics.md)) |
 | 32-37 | part number, dash number | `002` or `003`, space padded | inferred |
 | 38-41 | revision | one letter, left aligned, space padded | inferred; alignment unknown |
 | 42-47 | group, capability, variety | `0xff` in all six bytes | inferred |
 | 48-61 | name | `BASEIO` or `MIO`, space padded | established (names from `hinv`); inferred (padding) |
-| 62-63 | check value | CRC-16 check of the second page | established (rule, verified below) |
+| 62-63 | check value | CRC-16 check of bytes 32-61 | established (rule, as above) |
 
 The check value is the ones' complement of a CRC-16 with reflected polynomial `0xa001`, initial value 0, computed
-over the page's first thirty bytes and stored low byte first. A complete page leaves the residue `0xb001`. The
-three records above recompute to their stored check values under this rule, and each page leaves that residue.
+over the page's first thirty bytes (bytes 0-29 for the first page, 32-61 for the second) and stored low byte first. A complete page leaves the residue `0xb001`, which the Linux check also tests ([Bridge routing page](../bridge/routing-and-diagnostics.md)). The
+three records above are stated to recompute to their stored check values, but no raw page dump is held here, so that recomputation is not shown.
 Linux assembles `030-0734-002` and `030-0880-003` from these pages and matches its BaseIO-G prefixes against
 them [9]. OpenBSD also accepts both pages, but it reads such records only on the I/O controller's bus, not on
 the Bridge's [10]. Both drivers are software, so the layout is an expectation about the software, not a
 measurement of the silicon.
 
-IRIX prints a record as the board line of `hinv -mv`: the name right-aligned in sixteen columns, then `Board: barcode`, the barcode left-aligned in ten columns, `part`, the part number and `rev` with the revision, for example `BASEIO Board: barcode HSE188 part 030-0734-002 rev  N` (the field-to-column mapping and the column widths are inferred from about ten real lines). The slot name comes from the record's name, not from the board type (inferred from the name rule above). A real plain BaseIO is inferred to name its slot `baseio`, and so to reach its Timekeeper in the NVRAM write routines, from this name rule; no real plain BaseIO has been tested.
+IRIX prints a record as the board line of `hinv -mv`: the name right-aligned in sixteen columns, then `Board: barcode`, the barcode left-aligned in ten columns, `part`, the part number and `rev` with the revision, for example `BASEIO Board: barcode <serial> part 030-0734-002 rev  N` (the field-to-column mapping and the column widths are inferred from about ten real lines). The slot name comes from the record's name, not from the board type (inferred from the name rule above). A real plain BaseIO is inferred to name its slot `baseio`, and so to reach its Timekeeper in the NVRAM write routines, from this name rule; no real plain BaseIO has been tested.
 
 The name is also the slot's hardware-graph name, lower-cased. On `hinv` listings, `baseio` is the BaseIO-G's slot,
 `menet` and `mscsi` the Origin 2000 option boards, `fibre_channel` the Fibre Channel board, and
@@ -223,7 +222,7 @@ Read in the IRIX 6.5.30 `unix.IP27` (`nic_eaddr` `0xc000000000069ab0`) and the I
 - The routine enumerates the bus with Search ROM (`nic_next` `0xc000000000069128`) and takes the first part whose family byte is `0x04`, `0x06`, `0x08`, `0x09`, `0x0a`, `0x0c`, `0x89` or `0x91` (the compare chain at `0xc000000000069b4c` to `0xc000000000069b74`; PROM `0x11c32a44` to `0x11c32a70`).
   The IP30 PROM accepts the same set ([IP30 PROM environment](../../software/firmware/ip30/prom-environment.md)). For family `0x91` the path sets the serial pointer and goes to the common read.
 - **The read command is `0xf0` with address bytes `0x00` and `0x00`** (three byte writes, `0xc000000000069ba4`, `0xc000000000069bb4`, `0xc000000000069bc4`; PROM `0x11c32aa0`, `0x11c32ab0`, `0x11c32ac0`), the same for every accepted family,
-  then 14 byte reads. The routine does not send Skip ROM (`0xcc`) or Match ROM (`0x55`) here; the part selected by the search is read directly. On the DS2502 `0xf0` is Read Memory ([DS2502](../ds2502/README.md)); that family `0x91` follows the same command is an assumption from the code, because no datasheet for family `0x91` is held.
+  then 14 byte reads. The routine does not send Skip ROM (`0xcc`) or Match ROM (`0x55`) here; the part selected by the search is read directly. On the DS2502 `0xf0` is Search ROM before a part is selected and Read Memory after it ([DS2502](../ds2502/README.md)); that family `0x91` follows the same command is an assumption from the code, because no datasheet for family `0x91` is held.
 - Checks: byte 0 must be `0x8d` (`0xc000000000069c28`), byte 1 must be `0x0a` (`0xc000000000069c44`), and a CRC-16 over bytes 1 to 13 must come out `0xb001` (`0xc000000000069c38`, `0xc000000000069c78`).
   The six address bytes are bytes 11 down to 6 of the 14, in that order (`lbu 11(buf - i)` for i = 0 to 5, `0xc000000000069c88` to `0xc000000000069ca8`).
 
@@ -239,7 +238,7 @@ The plain BaseIO's panel, from the Origin2000 Deskside Owner's Guide [13] (Figur
 | SCSI, external | one 68-pin, single-ended, Ultra SCSI or SCSI-2 | one of the two SCSI controllers | established ([13]) |
 | Real-time interrupt in and out | two jacks, labelled Interrupt in and Interrupt out | Bridge, see Interrupt paths | established ([13]) |
 
-The plain panel shows no keyboard, mouse or parallel connector, which agrees with [3]. The guide's table prints only the Ethernet, serial and SCSI connectors and calls the serial connector a 9-pin DIN; the figure shows 9-pin D-shell connectors, which is what this page records.
+The plain panel shows no keyboard, mouse or parallel connector, which agrees with [3]. The guide's table prints only the Ethernet, serial and SCSI connectors and calls the serial connector a 9-pin DIN; the figure shows 9-pin D-shell connectors, which is what this page records. The real-time jacks come from the figure, not the table.
 
 The BaseIO-G (IO6G) panel, from the Onyx2 guide [2] (Table 2-1, printed page 27) and the theory manual [1]:
 
@@ -287,11 +286,11 @@ Both SCSI controllers report single-ended, as noted above.
 - The exact package-suffix characters of the CS8412 marking (read as "-CS" at the photographs' resolution), and how many CS3310 parts a unit carries (one is seen on each photographed board; three are claimed). **Unknown.** A higher-resolution or additional-angle photograph settles the first; a close photograph of each audio position the second.
 - Which keyboard and mouse connector is wired to which chip, beyond the panel-placement inference. **Unknown.**
   `ls -l /hw/input*` on a real BaseIO-G with a keyboard in one port would settle it.
-- The override string that writes `0x91`. **Unknown.**
 - Whether a given multi-enclosure system fits one BaseIO per enclosure or one for the whole system. The manual allows either: one board per deskside enclosure at most, as few as one for the whole system, and enclosures without one can fit other XIO cards in the BaseIO slot ([1] printed page 69, established). Which a given system uses is configuration-dependent.
 - The pin and input wiring of the PCI interrupt lines of the SCSI controllers and RAD1 on the board. **Unknown.** RAD1's IRIX driver connects no interrupt ([RAD1 page](../rad1/README.md)). A Bridge interrupt-routing capture of a real board settles the rest.
 - The SCSI controllers' PCI revision byte and the PCI subsystem ids of every function (see [PCI placement](#pci-placement-on-a-baseio-g)). **Unknown.** A configuration-space dump of a real board settles them.
 - The PHY part and MII address of the Origin 2000 BaseIO (see [Panel connectors](#panel-connectors)). **Unknown.** A published boot capture of an Origin 2000 settles it.
+- The Bridge revision and the IOC3 PCI revision on each BaseIO board. **Unknown.** The [Bridge family notes](../bridge/family.md) cite published inventories with Bridge revisions 2 to 4 on Origin 200 and 2000 boards without tying them to a board, and the [IOC3 page](../ioc3/README.md) says the Origin 2000 BaseIO revision is unknown. A published `hinv -v` or boot capture of a plain BaseIO would settle both.
 
 ## References
 
@@ -322,8 +321,8 @@ Both SCSI controllers report single-ended, as noted above.
 
 [8] IRIX 6.5.30 IP27 kernel disassembly: the subdevice-enable word and its attach tests, the board-identity
     dispatch that selects `0xbf`, `0xb7` and `0x7a`, the IOC3 interrupt setup with Bridge inputs 4 and 6, the
-    `ei` hardware-graph child and the NVRAM write routines. These readings come from an earlier disassembly
-    pass and have not been re-read in this repository. Treat them as software expectations until they are.
+    `ei` hardware-graph child and the NVRAM write routines. The word-to-prefix pairs, the `0xfa` interrupt test and the
+    pin choice are re-read on the [IOC3 boards page](../ioc3/boards.md), which rates them established. The `ei` name and the NVRAM write routines have not been re-read here, so treat them as software expectations.
 
 [9] Linux mainline `db2ddb871435`, `arch/mips/pci/pci-xtalk-bridge.c` (`bridge_setup_ip27_baseio6g`, selected by
     the Bridge board part `030-0734-` or `030-0880-`) and `drivers/mfd/ioc3.c` (`ip27_baseio6g_setup`,
@@ -362,3 +361,20 @@ The board has no register of its own; the chips on it carry the contract.
 | board wiring | [Interrupt paths](#interrupt-paths), [Panel connectors](#panel-connectors) and [Facts this page leaves open](#facts-this-page-leaves-open) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 11 gaps fixed, 6 hardware-only, 12 model approximations listed below. Partial: whether the three board records recompute to their stored check values (no raw page dump is held here).
+
+- io6 IOC3 subsystem id `0xffff` is a placeholder; the page calls subsystem ids unknown.
+- MIO IOC3 subsystem id `0xc301`; the page calls subsystem ids unknown, and `0xc301` is a Linux table value.
+- SCSI PCI revision byte 5 on BaseIO; the page calls it unobserved.
+- IOC3 PCI revision 1 on BaseIO; the IOC3 page calls the BaseIO revision unknown.
+- Bridge revision 4 on BaseIO; the page lists it as unknown.
+- Flash modelled as top-boot AM29LV800BT, device `0x22da`; the page leaves the suffix unknown.
+- SCSI interrupts follow the Bridge's per-slot INTA rule; the page leaves the board wiring unknown.
+- RAD1 has no interrupt wiring; the page leaves its pin and input unknown.
+- SuperIO output goes to Bridge inputs 4 and 6; the page leaves the pin-D-to-input wiring unknown.
+- Origin 2000 BaseIO IOC3 sets no PHY address (chip default); the page leaves the address unknown.
+- MIO IOC3 has no one-wire identity part; the page's Figure 2-27 reading places one there.
+- One keyboard and mouse pair per IOC3; the page leaves the connector-to-chip mapping unknown.
