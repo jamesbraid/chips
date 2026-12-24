@@ -79,9 +79,8 @@ established from the addresses given unless marked.
   rectangle enclose the pixels to be captured before filtering. That the chip writes W pixels a line is inferred from
   the library handing the buffer on as an image W wide. A statement of how the capture filter pipeline starts a line
   would settle it.
-- **No descriptor DMA** (`mvp.o`): the data word at `+8` is 1, so the start routine copies the five tile words into
-  `VC_4` to `VC_8` (`0x7bc` to `0x7e0`) and writes `VC_3` with the field bit alone; `vc_discdmaenb` is never set.
-  No store to that data word was found (**inferred** that none exists).
+- **No descriptor DMA** (`mvp.o`): the start routine copies ten tile addresses into `VC_4` to `VC_8` and writes `VC_3`
+  with the field bit alone. See [how the buffer reaches GBE](#how-the-buffer-reaches-gbe).
 - **Fields**: software selects the field in `VC_3` bit 0 and reads `vc_oddeven` each interrupt (`0x1a4c`, `0x1ad0`).
 - **Interrupt**: the screen path is driven by the graphics driver's retrace callback (`mvp.o` `0x98a0`), which is
   GBE line compare 0, 4 lines after vertical blank starts.
@@ -91,6 +90,62 @@ filters off, then the flicker and full-screen filters.
 
 **Unknown**: which controls `vidtomem` or `mediarecorder` set for a screen capture. Those programs were not read;
 reading their control calls would settle it.
+
+## Field sizes and the ten-tile limit
+
+- **Established** (`mvp.so` `mvpBufferSize`, `0x4089e0` to `0x408c24`; `mvpPixSize`, `0x407cd0`; the defaults set at
+  `0x40873c` to `0x4088a4`): for a screen source left at its defaults the library sizes one field as W x bytes a pixel
+  x H. A line is W x 4 bytes at 32 bits and W x 2 at 16, lines follow each other with no padding, and nothing is rounded
+  to a tile. `mvpBeginTransfer` (`0x406d4c` to `0x406d74`) hands this byte count to the kernel.
+- **Established** (`mvp.so` table at `0x41a538`, 38-byte records, width at `+30` and field lines at `+32`; `0x407a8c` to
+  `0x407b68`): the default W and H are the timing record's, or a smaller size that the library gets from a query. The
+  table below has the sizes of the four records.
+- **Inferred** (from the sizes and the specification section 2.12.1): the records are the square-pixel and CCIR 601
+  forms of NTSC and PAL.
+
+| Timing | W x H | 32-bit field, bytes (64 KiB tiles) | 16-bit field, bytes (tiles) |
+| --- | --- | --- | --- |
+| NTSC square | 640 x 240 | 2560 x 240 = 614,400 (9.38, so 10) | 1280 x 240 = 307,200 (4.69, so 5) |
+| PAL square | 768 x 288 | 3072 x 288 = 884,736 (13.5, so 14) | 1536 x 288 = 442,368 (6.75, so 7) |
+| 525-line 720 | 720 x 243 | 2880 x 243 = 699,840 (10.68, so 11) | 1440 x 243 = 349,920 (5.34, so 6) |
+| 625-line 720 | 720 x 288 | 2880 x 288 = 829,440 (12.66, so 13) | 1440 x 288 = 414,720 (6.33, so 7) |
+
+- **Established** (`mvp.o` `0x3c84` to `0x3cb4`, `0xbc4` to `0xc0c`): the kernel allows 10 tiles for a screen source and
+  32 for its other transfers. The tile count of a buffer is its size rounded up to 64 KiB, then cut to that limit.
+  Buffer registration refuses a size of zero and has no upper bound (`0x7170` to `0x7180`), and the cut raises no error.
+  A 32-bit field in three of the four timings therefore gets only its first 655,360 bytes listed: 213 full lines and
+  256 pixels of PAL square.
+- **Inferred**: `dms_block_get_tile_list`, which the kernel calls with the cut count, returns the first tiles of a
+  longer block and does not fail. Its body was not found. If it failed, IRIX would report an error for these captures;
+  in neither case do more than ten tiles reach GBE.
+- **Inferred** (`mvp.so` size control, `0x40d1cc` to `0x40d4e8`, read in part; record words `+26` and `+28`): a client
+  can ask for more than the default. The handler limits the source window to 778 x 261, 934 x 311, 856 x 261 or
+  860 x 311 (table order above) and rejects an output larger than its window. At PAL square that bounds a 32-bit field
+  at 934 x 311 x 4 = 1,161,896 bytes, 18 tiles. `mvpMaxBufferSize` (`0x408c60`) returns the larger of the requested and
+  the record size in each direction, so it does not cap a request.
+
+## How the buffer reaches GBE
+
+- **Established** (`mvp.o` `0xc04` to `0xd54`): the kernel builds a list in its own memory, in the specification's entry
+  format: 16-bit entries, each a tile's physical address bits 31:16, first tile first. Each buffer slot has 64 bytes,
+  unused entries up to the limit are zero, and the data cache is written back.
+- **Established** (`mvp.o` `0x7a4` to `0x7e4`; the word at `.data+8` is 1): for a screen source the start routine reads
+  the first five words of that list uncached and writes them to `VC_4` to `VC_8` (entry 0 in `VC_4` bits 31:16), then
+  writes `VC_3` with the field bit alone. The screen interrupt calls it for each field (`0x1cd4`). GBE is never given
+  the list's address and `vc_discdmaenb` is never set.
+- **Established** (`mvp.o` `0x36e4` to `0x38f4`, `0x690`): the driver has the other path. With `.data+8` zero the start
+  routine writes `VC_3` with the list's physical address, `vc_discdmaenb` and the field bit. No store to `.data+8` was
+  found, so it is **inferred** that shipped IRIX never takes it. The specification says list DMA does not work on
+  revision 1.1.
+
+## A field longer than ten tiles
+
+**Unknown**: what GBE does after the tenth tile when no list is loaded. It might stop, wrap, write through a zero or
+stale entry, or set `vc_fieldcorrupt`. Searched: the specification (section 2.12.5 pp. 28 to 29, which only says that
+GBE moves to the next descriptor after filling a page, and the `VC_3` to `VC_8` table pp. 47 to 48, which gives no
+entry count, terminator or cause of a corrupt field), and the driver, which neither refuses the size nor treats these
+captures specially. A corrupt field is counted and `vc_dmavideo` is cleared and set again (`mvp.o` `0x1f94` to
+`0x1fec`). A hardware PAL capture into a marked buffer longer than 640 KiB would settle it.
 
 ## VC_3 status bits and latching
 
