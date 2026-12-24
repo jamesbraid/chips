@@ -709,7 +709,7 @@ reset = 0x01
 reset_from = "ICE1724 datasheet p. 4-6"
 grade = "established"
 from = "ICE1724 datasheet p. 4-6"
-doc = "S/PDIF transmitter enable and capability bits. Bit 6 is read only and reflects the SPDTX pin (92) during reset, in reverse polarity: 1 means the internal transmitter is implemented (the board pulls the pin down), 0 means it is not."
+doc = "S/PDIF transmitter enable and capability bits. Bit 6 is read only and reflects the SPDTX pin (92) during reset, in reverse polarity: 1 means the internal transmitter is implemented (a board pull-down reads as 1; the DM8 board's strap is unknown), 0 means it is not."
 fields = { transmitter_enable = { bits = [7, 7], grade = "established", doc = "Valid only when bit 6 is 1; keep 0 while the transmitter mode fields change" }, transmitter_present = { bits = [6, 6], grade = "established" }, spdif_ids = { bits = [5, 2], grade = "unknown", doc = "Named in the datasheet; the meaning is not given" }, spdif_input = { bits = [1, 1], grade = "established" }, external_output = { bits = [0, 0], grade = "established" } }
 
 [registers.ccs_uart_tx_count]

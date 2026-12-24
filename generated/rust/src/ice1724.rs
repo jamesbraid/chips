@@ -1,7 +1,7 @@
 // @generated from devices/ice1724/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5fe0514ffc498781966111caeda24568c0b13c74e9611e8e82d540a45904b3ca
+// input sha256 4c9b677cc3ef5de2c2301340f5e0487853d7abe905e06c7f3a9b542a354ca5fa
 // VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

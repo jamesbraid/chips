@@ -29,7 +29,7 @@ compared.
   list; the same value is `0x12143036` in the Linux driver's `revo.h` (the Linux constant holds the EEPROM byte order: Linux builds `0x12143036` as `swab16(vendor) << 16 | swab16(device)` from vendor `0x1412` and device `0x3630`, `ice1724.c` lines 2256-2273 at commit `db2ddb87143519e20a95aa36c60b36107b736a58`, and its EEPROM path reads EEPROM bytes 0 to 3 little-endian into the same value; which EEPROM bytes land in which half of config `0x2c` the datasheet does not say, and IRIX compares only the 16-bit value at config `0x2e` with `0x3630`, never the vendor half; established). The
   IRIX driver never tests the sub-vendor word.
 - **Established** (datasheet p. 3-5, PCI2C). With no EEPROM the subsystem word at config `0x2c` keeps its default `0x17241412`: subsystem vendor `0x1412`, subsystem device `0x1724`. The register text says "same as vendor ID" for that case, which would give `0x1412` for both halves; the default-value line is taken (it equals vendor and device IDs of the part). **Established:** the IRIX driver then fails its `0x3630` check and takes the AC'97 path ([AC'97 variant](#the-ac97-variant-inferred-to-be-unused-by-the-dm8)).
-- **Not established.** What the DM8's own EEPROM and config space read. No capture is held. See the questions in
+- **Unknown:** what the DM8's own EEPROM and config space read. No capture is held; a read of a real card's configuration space and EEPROM would settle it. See the questions in
   [questions/README.md](../../questions/README.md).
 
 ## Windows and byte lanes
@@ -164,11 +164,12 @@ the same as the public `revo.h`; the **bit-banging itself is established from th
   4 `0xff`, then register 0 again `0x0f`. Chip 2, in order: register 1 `0x02`, 0 `0x06`, 2 `0x0e`, 3 `0x01`,
   4 to 9 `0xff` each, 10 `0x00`, then register 1 again `0x03`. The function ends with `mad_i2s_mute(ctx, 0)` and
   `mad_gpio_mute(ctx, 0)`.
-- **Mute line polarity (established for the driver, established for the board).** `mad_gpio_mute(ctx, m)` writes GPIO 22 as
+- **Mute line polarity (established for the driver, inferred for the board).** `mad_gpio_mute(ctx, m)` writes GPIO 22 as
   `m == 0` (`0x2a64`, `sltiu a2,a1,1`): 1 when unmuting, 0 when muting. The public Linux `revo.h` (commit
   `db2ddb87143519e20a95aa36c60b36107b736a58`) says the same: bit 22 `0 = all mute, 1 = normal operation`. `mad_i2s_mute` (0x2a88)
-  sets bit 0 of chip 1 register 1 and bit 1 of chip 2 register 1 to mute and clears them to unmute (the shadow bytes at 5498 and
-  5503 are read and written back).
+  sets bit 0 of chip 1 register 1 and bit 1 of chip 2 register 1 to mute and clears them to unmute, taking each value from the shadow
+  byte (5498 and 5503) and writing it to the converter through `mad_gpio_write_spi_register` (`0x2ab0`, `0x2acc`, `0x2afc`, `0x2b1c`).
+  Init ends unmuted, so after it chip 1 register 1 holds `0x02` and chip 2 register 1 holds `0x01` (**established**, code read).
 - **Converter reset polarity (established).** The reset pulse sets MT 0x05 bit 7, waits 10 microseconds and clears it
   (`mad_set_rate`, 0x2324 to 0x236c). Linux's `revo_i2s_mclk_changed` does the same and its comment calls the set state "assert PRST# to
   converters", so bit 7 set asserts the active-low reset (`revo.c`, same commit). Whether the DM8's board wires it so is **inferred**.
@@ -189,7 +190,7 @@ the same as the public `revo.h`; the **bit-banging itself is established from th
 If the sub-device check fails, `mad_create_subsys` writes AC'97 registers `0x18`, `0x1a`, `0x0e` and `0x1c` (`mad_ac97_write`,
 `0x306c`) through MT bytes `0x04` (index), `0x05` (command/status) and halfword `0x06` (data), polling status bits `0x30` and `0x08`
 before and bit `0x20` after, 65536 loops each. **Established** (code read). Which board takes this path is **unknown**; the DM8
-manual's connector list (mic, line in, three line outs, headphone) is the Revolution 7.1 shape.
+manual's connector list (mic, line in, three line outs, headphone) is the Revolution 7.1 shape. A photograph or schematic of the card that carries an AC'97 codec would settle it.
 
 ## Tezro placement
 
@@ -206,9 +207,9 @@ Evidence behind the placement (inferred, published `hinv` listings; nothing here
   prints the bridge's own position), the other has the same bus-1 board list. A third bus must therefore hold the controller, and the
   PCI2050 is the only PCI-to-PCI bridge listed. The slot printed for a function behind a bridge is its device number on the secondary
   bus, because the IRIX bridge driver passes the scan index as the slot (inferred from the listing and the driver).
-- Not established: that the controller is the only device behind the bridge, the secondary-bus IDSEL wiring, and which board (interface
-  board or I/O daughtercard) carries the bridge and the controller. The tower guide shows analog audio jacks on the I/O daughtercard
-  (second-hand).
+- **Unknown:** whether the controller is the only device behind the bridge, the secondary-bus IDSEL wiring, and which board (interface
+  board or I/O daughtercard) carries the bridge and the controller. A Tezro board schematic or a configuration dump of the bridge's
+  secondary bus would settle it. The tower guide shows analog audio jacks on the I/O daughtercard (second-hand).
 - Five Tezro listings show an SGI RAD controller (`10a9:0005`, hinv revision 13.0) beside a MAD line; all five also list the bridge and the
   controller, so RAD does not replace the bridge path. A sixth listing prints a RAD line with neither. Unknown whether RAD and the
   ICE1724 are two audio devices on one machine or two onboard-audio variants; would be settled by the board lists of those listings.
@@ -237,11 +238,11 @@ A sibling statement is never **established** for this chip; where the page leans
 - **Established.** A PCI 2.2 bus master with burst mode. The data path is 32 bits (`AD[31:0]`); DMA address registers use bits 31 to 2.
 - **Established.** Memory-write-and-invalidate is disabled and cache-line size is not supported.
 - **Inferred.** 64-bit buffer addresses are unsupported: the datasheet never mentions dual-address cycles.
-- **Unknown.** The PCI commands the bursts use.
+- **Unknown.** The PCI commands the bursts use. A PCI bus trace of a DMA burst on a real card would settle it.
 - **Established.** `INTA#` is open drain. `REQ#` and `GNT#` are the only arbitration pins (p. 2-3).
 - **Established.** The two register windows are I/O-space BARs.
 - **Established.** CCS registers take byte, word and dword access. The datasheet gives no widths for MT registers. Drivers use byte, word and
-  dword accesses at the map offsets; that is an expectation from the public driver, so the rule itself is unknown.
+  dword accesses at the map offsets; that is an expectation from the public driver, so the rule itself is unknown. A read and write of an MT register at each width on a real part would settle it.
 
 ### Reset and power
 
@@ -279,7 +280,7 @@ A sibling statement is never **established** for this chip; where the page leans
   `PBCLK` is 256x or 64x fs, `PSYNC` is fs and `PMCLK` is 256x or 128x fs. The figures were read as images, so the ratio lists are as drawn.
 - **Inferred** (arithmetic on the figure's ratio lists and the MT01 rate codes, p. 4-14; the figures do not print a code-to-ratio table). The 256x clock is the crystal divided by the one ratio that gives 256 x fs. XIN1 at 24.576 MHz: code 7 (96 kHz) divides by 1, 0 (48k) by 2, 1 (24k) by 4, 2 (12k) by 8, 4 (32k) by 3, 5 (16k) by 6, 3 (9.6k) by 10, 6 (8k) by 12. XIN2: code 11 (88.2k) by 1, 8 (44.1k) by 2, 9 (22.05k) by 4, 10 (11.025k) by 8. Code 14 (192 kHz) is 49.152 MHz by 1, or 24.576 MHz by 1 with the 128x output (MT02 bit 3), as the register text says. Code 15 (64 kHz) needs 49.152 MHz by 3: no ratio on the 24.576 MHz list gives it, and the figure as drawn does not show a path for it from 49.152 MHz either, so the 64 kHz path is unknown.
 - **Established as drawn** (figure 4-3, p. 4-15). With CCS04 bit 6 set, XIN1 passes through a divide-by-two stage before the ratio list, except for one rate-select condition the figure prints as `MT01[3:0] = 08h`. That code selects the XIN2 chain, so the label cannot be meant for XIN1; it is probably `0Eh`, the 192 kHz code (**inferred**, a figure typo). With bit 6 clear XIN1 goes to the ratio list directly.
-- **Established** (p. 4-13). Code 12 is 176.4 kHz and "forces to 128X mode only" (MT02 bit 3); code 15 is 64 kHz; the codes not listed, which include 13, are "reserved". **Inferred.** Linux sets the 128x master-clock bit (MT02 bit 3) for every rate above 96 kHz, and 128 x 176.4 kHz is 22.5792 MHz, the XIN2 frequency, so code 12's clock is XIN2 divided by 1 with the 128x output, by the same pattern as code 14. **Unknown.** What code 13 selects (neither the IRIX driver nor Linux writes it) and the 64 kHz clock path. Would be settled by a later datasheet or a clock measurement on a real part.
+- **Established** (p. 4-13). Code 12 is 176.4 kHz and "forces to 128X mode only" (MT02 bit 3); code 15 is 64 kHz; the codes not listed, which include 13, are "reserved". **Unknown.** The clock path for code 12. Linux sets the 128x master-clock bit (MT02 bit 3) for every rate above 96 kHz, and 128 x 176.4 kHz is 22.5792 MHz, the XIN2 frequency. The figure cannot supply that clock: the ratio list above sends codes above 1011 from XIN1, no XIN1 ratio gives 256 x 176.4 kHz (45.1584 MHz), and the 128x output is a divide by two of the 256x clock, so neither chain yields 22.5792 MHz. The same halving would give code 14 only 12.288 MHz from a 24.576 MHz crystal, against the register text, so the figure may not hold for the 128x cases. A clock measurement on a real part, or a later datasheet's code 12 path, would settle it. **Unknown.** What code 13 selects (neither the IRIX driver nor Linux writes it) and the 64 kHz clock path. Would be settled by a later datasheet or a clock measurement on a real part.
 - **Established.** Every stream, record and S/PDIF output included, runs at one rate (p. 4-1).
 - **Established.** In slave mode the highest accepted master clock is 256x. AC'97 needs 512x.
 
@@ -295,9 +296,9 @@ A sibling statement is never **established** for this chip; where the page leans
   value when it reaches zero, so the buffer wraps (p. 4-19).
 - **Inferred.** The buffer limits the field widths imply, assuming the dword unit: about 2 MiB for the interleaved engine and 256 KiB for
   the stereo engines.
-- **Unknown.** Whether the terminal count reloads after zero, and what its register reads back. The datasheet does not say.
-- **Unknown.** The record burst length. The playback stereo burst is eight cycles, and record is assumed to match (inferred).
-- **Unknown.** The converter output while a stream is stopped, and what stopping mid-buffer does to the address and the count.
+- **Unknown.** Whether the terminal count reloads after zero, and what its register reads back. The datasheet does not say. A read of a terminal-count register on a real part after the count runs out would settle it.
+- **Unknown.** The record burst length. The playback stereo burst is eight cycles, and record is assumed to match (inferred). A bus trace of a record burst would settle it.
+- **Unknown.** The converter output while a stream is stopped, and what stopping mid-buffer does to the address and the count. A measurement of the converter output on a real board would settle it.
 - **Unit (resolved).** The datasheet gives the playback and record counts as dwords less one (pp. 4-19, 4-22). `mad_start_dma` (`0xe48`, read in full) zeroes the buffer with a byte length of `count << 2` and stores `count - 1` in the count register of whichever stream it starts (`0xf48`, `0xf94`, `0xfc8`), so the driver's count is in dwords and the register unit is dwords less one (**established**). That the zeroed length is the whole buffer is **inferred** from the call's argument. Linux (`ice1724.c`, lines 827 to 829 at the commit named under the public-driver cross-check), OpenBSD (`envy.c`, line 2137) and FreeBSD
   (`envy24ht.c`, lines 2082 to 2083) all write dwords less one.
 - **Inferred.** The IRIX driver never writes a terminal-count register and polls the position instead. The notes show no such write.
@@ -320,7 +321,7 @@ A sibling statement is never **established** for this chip; where the page leans
 - **Established for outputs, inferred for inputs (datasheet p. 4-8, CCS14; p. 4-10, CCS1E).** When a GPIO bit's direction is output, a read returns the last value written. The datasheet does not say what an input bit reads; the pin level is the natural reading (inferred).
 - **Established.** GPIO 0 is the AC-link or I2S strap at reset, with AC-link as the default (p. 2-4). GPIO 3 is the EEPROM-present strap, with present as the default (p. 2-4).
 
-- **Established (datasheet pp. 4-5, 4-6, 4-12, 4-17).** The pins that carry reset-time or reset-control state: GPIO 0 is pin 50 and CCS05 bit 7 reflects its power-up level in reverse polarity (p. 4-5); `SPDTX` is pin 92 and CCS07 bit 6 reflects it during reset in reverse polarity: the board's pull-down on the pin reads as bit 6 set, meaning the internal S/PDIF output is implemented (p. 4-6); `SPMCLKIN` is pin 111 (MT01 bit 4, p. 4-12); `PRST#` is pin 105 and MT05 bit 7 asserts it when written to one (p. 4-17).
+- **Established (datasheet pp. 4-5, 4-6, 4-12, 4-17).** The pins that carry reset-time or reset-control state: GPIO 0 is pin 50 and CCS05 bit 7 reflects its power-up level in reverse polarity (p. 4-5); `SPDTX` is pin 92 and CCS07 bit 6 reflects it during reset in reverse polarity: a pull-down on the pin reads as bit 6 set, meaning the internal S/PDIF output is implemented (p. 4-6). Whether the DM8 board pulls the pin down is **unknown**; the card's schematic or a read of CCS07 on a real card would settle it. `SPMCLKIN` is pin 111 (MT01 bit 4, p. 4-12); `PRST#` is pin 105 and MT05 bit 7 asserts it when written to one (p. 4-17).
 - **Established.** GPIO direction bit 2 is forced to input while the test-enable pin (`TESTEN#`) is active (p. 4-9).
 - **Expectation (public Linux board table, inferred for the DM8).** GPIO 1 is the converter serial clock, GPIO 3 the data out, GPIO 5 and 6
   the active-low chip selects of the two converters (GPIO 4 is a third select, below), and GPIO 22 the mute line. The DM8 board wiring is not documented; see [devices/dm8/README.md](../dm8/README.md).
@@ -338,7 +339,7 @@ A sibling statement is never **established** for this chip; where the page leans
   and is tri-stated when idle. `SDA` is bidirectional (p. 4-8).
 - **Established.** CCS13 bit 7 mirrors the GPIO 3 strap at reset. A board with no EEPROM leaves it 0, and the driver then uses defaults.
 - **Established.** Device address `1010000` is reserved for the configuration EEPROM; a 24C02 is named (p. 4-7).
-- **Unknown.** NAK handling, error reporting, and what a read does when no device answers.
+- **Unknown.** NAK handling, error reporting, and what a read does when no device answers. An I2C bus trace on a real board, with and without the EEPROM, would settle it.
 - **Expectation (public Linux driver, inferred here).** The EEPROM layout is:
 
   | Bytes | Contents |
@@ -485,3 +486,28 @@ Related public-driver facts from the same old section, with their cites (not in 
 | board wiring | [GPIO pins and the converter bus](#gpio-pins-and-the-converter-bus) and [Tezro placement](#tezro-placement) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 13 gaps fixed, 11 hardware-only, 21 model approximations listed below. Partial: code 12 clock path (the figure's chains cannot supply 22.5792 MHz).
+- Soft reset (CCS00 bit 7) keeps CCS04 to CCS07 as the VT1720 sibling does, but unlike it reloads no EEPROM and does not hold the chip in reset; the bit does not self-clear.
+- EEPROM image is Revolution-shaped and invented beyond the subsystem pair; the 49.152 MHz crystal and GPIO bytes have no board evidence.
+- CCS07 bit 6 is held at 0, so the model reports no S/PDIF transmitter on the DM8.
+- PRST# (MT05 bit 7) reaches no converter; the PDN pin wiring is unknown.
+- Every complete converter frame is accepted; writes are not ignored while PDN is low.
+- Converter CCLK and select idle high, which the datasheet does not state (Linux expectation).
+- Rate code 13 (1101) keeps the previous rate.
+- MT01 bit 4 is ignored; the crystal and the 128x/256x ratio do not change timing, and the code 12, 13 and 15 clock paths are not modelled.
+- Terminal-count registers read zero, are write-only, and reload and repeat.
+- Undefined bytes inside a wider access (MT14 bits 31:24, CCS1B) read 0, ignore writes and are not logged.
+- MT register access width: any 1-to-4-byte access is served in one step.
+- Underrun and overrun flags are set only by a failed bus transfer; pacing never underruns, a failed playback fetch plays silence and a failed record write is lost.
+- I2C transfers complete at once; a transfer to a silent address is logged, CCS12 is left alone, and there is no NAK.
+- GPIO input bits read 1 (the pull-up); the input level is inferred only.
+- CCS1C bit 0 stops every DMA engine; register access while a clock is stopped is not modelled.
+- PCI D1 is refused and the I/O BARs close outside D0, so D2 and D3hot register answers are not modelled.
+- MT3C resets to 0000 where the datasheet gives x000 (the register file lists the reset as unknown).
+- The ac97 variant's codec is a zero-reset register file with codec ID 0 only; its part is unknown.
+- The AC'97 index ignores MT04 bit 0 (decode is (MT04 & 0x7e) >> 1).
+- MT2C routing stores its value with no effect, the MPU-401 UART does nothing, and peak meters read zero, against the established MT3F read.
+- A masked MT00 source does not latch, so an event while masked is lost (inferred; nothing states it).
