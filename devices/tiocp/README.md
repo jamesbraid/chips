@@ -13,6 +13,11 @@ when the chip type is 3 or the part number is `0xe000` or `0xe010`: the `tiocp` 
 [../pic/census/census.tsv](../pic/census/census.tsv) (43 offsets, 163 access sites). The tool config
 [`tools/configs/tiocp.json`](../../tools/configs/tiocp.json) is the older stub and runs no census of its own; the header
 [`generated/c/tiocp.h`](../../generated/c/tiocp.h) is generated from those same rows.
+In the title of registers.md, "Origin 3000 family Bridge driver" names the binary the offsets were read from (the IP35 `pcibr.o`,
+[coverage](coverage.md)), not a machine that holds a TIOCP. The register at `+0xd8` is `pci_bus_addr_addr` there; the `pci_err_upper`
+note in registers-extra.md calls it `pci_bus_addr`.
+
+No QEMU model exists: at `sgi-origami` `d21ddde88792` the TIO manual page (`docs/system/ia64/tio.rst`, "Model limits") says the TIOCP has none.
 
 ## What the binaries say about the TIO and TIOCP (established)
 
@@ -68,11 +73,13 @@ The PIC's `+0x48` link-layer register has no TIOCP counterpart (the header leave
 test pin control, the buffer address match pairs, the performance monitor blocks, `cp_pcix_timeout`, the **debug control registers at `+0x700` to `+0x730`** (TIOCP only), the PCI-X
 read and write buffers, the manual-parity translation copy at `+0x14000`, the **write request RAM** (`+0x18000`, three banks) and the **read response RAM** (`+0x1c000`, three banks).
 The PIC has the write request RAM too, at the same offsets, and no read response RAM or debug registers.
+The "no code read reaches it" that [registers-extra.md](registers-extra.md) gives for the three write-request banks holds for the IRIX and Linux code only: the SHub 2 PROM writes zero to all of
+them at attach ([attach page](prom-attach.md#tiocp_attach-0xff569f40-established), step 5).
 
 **What the provider adds** (S = SGI Linux v5.3; the PIC differences are in the PIC section):
 
 - **Window layout differs from the PIC.** Seven type-0 configuration windows from `+0x21000` (the first window below is the unused host device),
-  device I/O windows from `+0x200000` and the same again with flush from `+0xa00000`. The Linux header gives six 1 MiB spaces, with device n on window 2n for n below 2 and n + 2 otherwise. The SHub 2 PROM's record gives 2 MiB ranges for windows 0 and 1 (`0x200000..0x5fffff`), 1 MiB for windows 2 and 3, and puts device 3 on the shared memory window ([attach page](prom-attach.md), [the bus record](prom-attach.md#the-bus-record-established)). Which size the bridge decodes, and which window device 3 answers on, are **unknown**.
+  device I/O windows from `+0x200000` and the same again with flush from `+0xa00000`. The Linux header gives six 1 MiB spaces from `+0x200000` and puts device n on space 2n for n below 2 and n + 2 otherwise (`cp_devio(n)` in `tiocp.h`), so devices 0 and 1 start at `+0x200000` and `+0x400000` with 2 MiB each and devices 2 and 3 at `+0x600000` and `+0x700000` with 1 MiB each. The SHub 2 PROM uses the same four windows ([the windows](prom-attach.md#the-windows-established-pcibr_addr_pci_to_xio-0xff555600-and-the-register-helpers)), but puts device 3 on the shared memory window, and its record maps window 3 (`+0x700000`) to PCI `0..0xfffff`. Both are software expectations (**established**); the decode in silicon is unmeasured.
   The PIC has eight configuration windows from `+0x20000` and no device I/O windows.
 - **DMA addresses.** A 64-bit direct address carries a command type in bits 61:60 (1 memory, 3 message-signalled interrupt) where the PIC carries a
   target widget in bits 63:60. The DMA view of memory is `PHYS_TO_TIODMA`, not the PIC's.
@@ -172,17 +179,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 7 hardware-only, 12 model approximations listed below. Partial: (1) no TIOCP model exists at sgi-origami `d21ddde88792` (`docs/system/ia64/tio.rst`), so the bullets below are choices a model would have to make, not the behaviour of one; (2) the generated registers.md title ("as the Origin 3000 family Bridge driver reaches it") and the `pci_err_upper` note in registers-extra.md ("census register `pci_bus_addr`", where the census name is `pci_bus_addr_addr`) disagree with this page; both files come from TOML sources and were not regenerated.
-
-- Empty config slot reads all ones with no fault; the fault-catch path (`0xff4f6910`) is unread.
-- Every register's reset value is zero; no source states one.
-- The TIO revision (0, or 2 and up) is a free choice; it decides `cp_control` bit 30 (revision 2 ends with it clear) and the function scan width. Revision-1 hardware behaviour is unknown.
-- The identity word answers part `0xe000` (`0xe010` is also accepted); the silicon part field is unmeasured.
-- PCI mode (`+0x8` bit 33 clear), not PCI-X.
-- `cp_force_pin` is a one-shot re-send, not a held line; its real effect is unknown.
-- A write of 1 to a `+0x110` status bit clears it (inferred from the error handler; no source states it).
-- What a failing transaction returns or drops, and which capture registers it fills, are unknown.
-- An interrupt writes the vector (bits 63:56 of `cp_int_addr[n]`) to the address in bits 53:0; any other message data is unknown.
-- Device-direct windows are 1 MiB spaces (Linux header) or 2 MiB ranges for windows 0 and 1 (PROM record); the choice is open.
-- `+0x48` and `+0x80000` are absent: reads return zero and writes are ignored.
-- `+0x14000`, the write-request banks at `+0x18000`, `+0x18800` and `+0x19000` and the read-response RAM at `+0x1c000` are plain 8-byte storage.
+Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 7 hardware-only, 0 model approximations listed below.
