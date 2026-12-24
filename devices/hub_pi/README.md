@@ -48,7 +48,7 @@ store sites otherwise (see Open below).
 - **Clear aliases** of error status 0 at `0x438` and `0x458`. The header's comment says a read clears
   the register. PROM 6.156 instead stores a 64-bit zero to `0x438` to discard a stale record (established that the
   store clears status 0); no held code touches `0x458`, so its write behaviour is inferred by symmetry. Whether a nonzero or
-  a narrower store has the same effect, and whether a read also clears, is unknown. The kernel's use of the status 1 alias is recorded in devices/hub/README.md and is not reconciled here.
+  a narrower store has the same effect is unknown. The read-to-clear behaviour rests on that header comment alone. The kernel's use of the status 1 alias is recorded in devices/hub/README.md and is not reconciled here.
 - **Spool compare, CRB timeout, forced check bits and negative-acknowledge** registers at `0x470` to `0x4b8`.
 
 The layouts the header gives for registers the census names are these:
@@ -360,3 +360,7 @@ Checklist: complete
   store sites the census finds in the shipped kernel and PROM: real-time local control, interrupt-modify, the error pending and mask pair, error
   status 0 and 1 for both processors, their two clear aliases and the cached-alias size. A live read, or a Hub specification, would settle
   them.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 3 hardware-only, 0 model approximations listed below. Partial: whether the Hub processor-interface model at sgi-origami d21ddde88792 matches the reset column and the graphics credit registers, which were not compared; whether Figure 2-1 of 007-3439-002 shows one processor interface for both processors (the cached page 6 is Figure 1-5).
