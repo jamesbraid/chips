@@ -44,7 +44,7 @@ later chip of the same family, is in [../ioc4/README.md](../ioc4/README.md).
 
 The scan lists each call that passes the window pointer in an argument register when the callee is not seeded
 (`unresolved.tsv`, summed into [census.md](census/census.md)). The report's "151 rows" counts one per
-argument register that still holds the pointer. The calls are 119 distinct ones (the figure in the census report; its per-build split is not kept). Each callee
+argument register that still holds the pointer. The calls are 119 distinct ones: 50 in IP27, 19 in IP30 and 50 in IP35 (census scan of the listed objects). Each callee
 below was read in the IP27 build (the kernel `unix`, or the `nic.o` object for the two `nic_` routines), and in the IP30
 build where the same routine exists. The IP35 builds have no kernel in the tree, so a routine named only there rests on
 the IP27 body and is inferred.
@@ -60,13 +60,12 @@ the IP27 body and is inferred.
 | `sio_unlock_port` | 1 / 0 / 1 | Loads the lock record that the port record's field at `+32` points to, tests bit 1 of the flag byte at record `+28`, clears that bit and calls `mutex_spinunlock` with the saved level from `+24`; when the bit is clear it clears bit 2 and calls `mutex_unlock` on the record `+8`. The window is not read. The IP30 kernel's copy is the same code; the IP32 `serialio.o` copy (84 bytes) reaches a 32-bit lock record at `+16` of the port record, clears the same two flag bits at record `+16` and calls `splx` or `mutex_unlock`, with no `mutex_spinunlock`. | established (IP27, IP30, IP32); IP35 same object bytes as IP27, inferred |
 | `nic_ioc3_vertex_info` | 1 / 1 / 1 | Takes the vertex in the first argument and two window pointers: the second is window `0x30` (one-wire control) and the third window `0x34` (GPIO control set). When the third is nonzero it stores `0x200000` through it, a write to the GPIO control-set register that sets bit 21; it then calls `nic_vertex_info_set` with the vertex as the third argument. The second pointer is passed on unchanged to `nic_vertex_info_set`, which was not read. The same bit is set by `nic_get_eaddr` (below), and the public Linux driver writes its one-wire enable bit to the same register before using the one-wire port, so the bit is inferred to be the one-wire enable. | established (IP27, store and arguments); IP30 same code at its address, read; bit meaning inferred |
 | `nic_get_eaddr` | 1 / 1 / 1 | Takes the one-wire pointer (window `0x30`) in the first argument, the GPIO control-set pointer (window `0x34`) in the second and an output buffer in the third. When the second is nonzero it stores `0x200000` through it (the same bit as `nic_ioc3_vertex_info`), then calls `nic_eaddr` with the one-wire pointer, up to twice while it returns nonzero, and prints a message on a final failure. The one-wire access lies below `nic_eaddr`, which was not read, so the link to the one-wire register is inferred. | established (IP27 store and call sequence; IP30 same code, read); one-wire link inferred |
+| scan-indirect, named by relocation (`ecpplp.o`) | 7 / 7 / 7 | The scan reports `jalr` through a register, but the relocation that built the register names the callee, at the same addresses in all three objects. `ioc3_write_ireg`: `plp_dma` `0x2f30`, `plpintr` `0x26c0`, `0x2780`, `0x280c`, `0x2828`; it takes a record, bit mask and operation in a0 to a2. `mutex_unlock`: `plp_dma` `0x2ee0`. `us_delay`: `plp_dma_reset` `0x3164`. The window pointer the scan saw is in a register none of the three takes as an argument. | established |
 | indirect | 19 / 2 / 19 | A call through a function pointer loaded from a driver table: IP27 `ioc3_read` loads `80($2)` into `$6` and calls `jalr $6`, after a compare with the constant `0x53435241`. The target is set at run time and no body is read here. | unknown |
 
 The 40 indirect calls sit in the serial driver (`ioc3_serial_intr` 19, `ioc3_read` 6, and two each in `ioc3_open`,
 `ioc3_enable_hfc`, `ioc3_serial_kill`, `ioc3_unmap`, `set_DTRRTS` and `hardware_init`) and in the interrupt dispatcher
 (`ioc3_intrd`, 3). Their targets are unknown. A route is to trace each table's store at attach time.
-
-The calls in the table add to 98, not the 119 the census reports. Unknown: the callees of the other 21 calls; rerunning the census writes the full list to `unresolved.tsv`, which would settle them.
 
 ## Short answers
 
@@ -981,7 +980,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 21 gaps fixed, 14 hardware-only, 14 model approximations listed below. Partial: the 21 of the 119 unresolved window-pointer calls that the callee table does not account for.
+Last read at d24b4d56c5cb on 2026-12-24: 22 gaps fixed, 14 hardware-only, 14 model approximations listed below.
 
 - Configuration `0x1c` and window `0x14` read 0; the Octane2 reads the base address and `0x00500010`; the PCI error record at `0x40` is not implemented.
 - Chip control bits 21:19 read 0 (the Octane2 read 4) and status bits 29 and 30 are never raised.
