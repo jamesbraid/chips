@@ -100,12 +100,22 @@ is what the hardware would send if something answered with an error; whether a H
 for an unroutable vector is **unknown**. Settled by launching a read with route 0 on a single-node Origin 200 with the
 link down and reading `NI_VECTOR_STATUS` at once.
 
+## Link diagnostics in the PROM
+
+Established from the PROM 6.156 disassembly (addresses below are in that image); the routine and command names are strings in it.
+
+- **At discovery** (`hub_link_vector_diag`, `0x1fc2216c`, run for each Hub found, unless diagnostics are off): vector-reads the far Hub's `NI_PORT_ERROR` (`0x608008`); 32 times vector-reads its scratch registers 0 and 1 (`0x600100`, `0x600108`) and vector-writes all ones to its `NI_IO_PROTECT` (`0x600400`); reads the far and near port errors again. A check-bit count (15:8) that rose by more than 5 marks the link bad. It does not set diagnostic bit 0.
+- **`hubsde` command** (`0x1fc2df2c`), peer Hub attached: does a clearing read of the peer's port error (`0x608088`), flips its own `NI_DIAG_PARMS` bit 0, vector-writes all ones to the peer's `NI_IO_PROTECT`, and passes if a second clearing read shows a nonzero check-bit (15:8) or sequence-number (7:0) count.
+- **`rtrsde` command** (`0x1fc2dae8`), peer Hub attached: vector-reads the peer's `NI_DIAG_PARMS`, vector-writes it back with bit 0 flipped, vector-reads it again, and passes if the local `NI_PORT_ERROR` shows either count. So software expects a Hub with the bit set to corrupt its replies as well as its writes.
+
+That bit 0 corrupts what the Hub transmits, counted by the receiver, is inferred from these pass conditions. Unknown: whether a read request (no data) is also corrupted, and what the bit does on the Hub's own receive side; a two-node capture with the bit set and each operation in turn would settle it.
+
 ## Open conflicts inside the public header
 
 These are recorded in the unit rather than resolved.
 
 - **Null-packet timeout.** The header gives this field a shift of 10 and a mask of six bits at bit 16.
-  The shift and the software default put it at 15:10, which is the position used here, graded inferred. The vendor table's reset `0x1bf0` is `6 << 10` plus the burst `0x3f0`, so the table also puts the field at bit 10 (established). No shipped routine of the IP27 kernel or the IP27 PROM reaches `NI_PORT_PARMS` (no census row in either image), so no code settles the width against the header's bit-16 mask; a Hub document would. The header also carries two software default words for this register, `0x1bf0` and `0x7f0` (null-packet timeout 1, for Hub 2.0), which the IRIX source has software write by Hub revision (no shipped routine in the census reaches the register); they are values software writes, not resets, and the table's reset is `0x1bf0`.
+  The shift and the software default put it at 15:10, which is the position used here, graded inferred. The vendor table's reset `0x1bf0` is `6 << 10` plus the burst `0x3f0`, so the table also puts the field at bit 10 (established). The IP27 PROM 6.156 does reach `NI_PORT_PARMS` (established, disassembly): it stores `0x7f0` when the status revision code is 2 and `0x1bf0` otherwise (`0x1fc5712c`), and its router test rewrites only the burst field, bits 9:0 (`0x1fc4fa48`, `0x1fc4fb48`). Neither value nor mask shows where the timeout field ends, so the width against the header's bit-16 mask stays unknown; a Hub document would settle it. The header also carries two software default words for this register, `0x1bf0` and `0x7f0` (null-packet timeout 1, for Hub 2.0), by Hub revision; they are values software writes, not resets, and the table's reset is `0x1bf0`.
 - **Vector parameters, access identifier.** The header's mask covers 49:40. Another source places the
   top bit at 50. This unit follows the header. The three identifiers the 6.5.30 kernel writes (123, 456 and 789) all fit in ten bits, and its reply check masks the status identifier with `0x3ff`, so shipped software never uses bit 50 of either word (established, `vector_write_node`, `vector_read_node` and `vector_exch_node` in [the Hub page](../hub/README.md)); it cannot tell 49:40 from 50:40.
 - **Vector status, source field.** The header's mask covers 60:51. Another source gives it one more
@@ -195,7 +205,7 @@ the eight ASCII characters `SGIrules` (`0x5347_4972_756c_6573`) unlocks protecti
 register (`0x600400`) is 64 bits, reset all ones, one bit per region. The same password appears in the processor and I/O
 interfaces (the table is the only source for the network-interface copy). Diagnostic parameters (`0x600110`): bit 18
 port-timeout reset has no defined reset state, bit 12 forces eight-bit mode at the next link reset (it does not change a
-running link), bit 6 disables the port, bit 0 sends deliberate data errors, other bits reset 0. **Scope of bit 0 (established, from the PROM's local diagnostic in the IRIX source):** it corrupts what this Hub transmits. The diagnostic clears the Hub's own port error, toggles the bit, identifies the attached chip with a vector read of its status, then issues one vector write to that chip and expects the receiving port to show a nonzero check-bit or sequence-number count (15:8 or 7:0 of its port error); that is the whole held use. The counts rise on the receiver of a write, so a write is the traffic known to carry the error. Unknown: whether a read request (no data) or this Hub's reply data is also corrupted, and what the Hub does with the bit on its own receive side; a two-node capture with the bit set and each operation in turn would settle it. Global parameters (58 bits):
+running link), bit 6 disables the port, bit 0 sends deliberate data errors, other bits reset 0. What bit 0 reaches is described under [Link diagnostics in the PROM](#link-diagnostics-in-the-prom). Global parameters (58 bits):
 max retry 57:48 resets `0x3ff`, tail-timeout wrap 47:32 resets `0xfffe`, credit timeout 19:16 and tail timeout 7:4 reset `0xf`.
 Port parameters (16 bits): null-packet timeout 15:10 resets 6, max burst 9:0 resets `0x3f0`.
 
@@ -337,7 +347,7 @@ Checklist: complete
   `mgras_attach` is a separate consumer that reads the register directly on the master node.
 - **Vector status field widths.** The IRIX register table gives the status source and access-identifier fields as 61:51 and 50:40, and the
   vector parameters' access identifier as 50:40; the Linux header's masks cover 60:51 and 49:40 in both. The extra bit has read zero in every
-  vector operation traced on the model, so the difference changes no observed value. Access types for the vector registers match what the 6.5.30 kernel does: it stores `0x600200`, `0x600208` and `0x600210` (write), stores a poison value to `0x600310` and reads it back (read-write), and reads `0x600300` and `0x600380` (read); the table's access types for the protection registers and `NI_PORT_PARMS` cannot be checked this way because no shipped code touches them.
+  vector operation traced on the model, so the difference changes no observed value. Access types for the vector registers match what the 6.5.30 kernel does: it stores `0x600200`, `0x600208` and `0x600210` (write), stores a poison value to `0x600310` and reads it back (read-write), and reads `0x600300` and `0x600380` (read); the PROM also loads and stores `NI_PORT_PARMS` (see the null-packet timeout under [Open conflicts](#open-conflicts-inside-the-public-header)).
 - **Ageing registers.** Eight registers at `0x600500` to `0x600538`, 12 bits each (virtual channel 11:10, congestion control 9:8, age 7:0),
   one pair per requester class (each processor, the block-transfer engine, the I/O interface), with separate memory and programmed-access
   entries (inferred from the header's names).
@@ -353,7 +363,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 14 hardware-only, 17 model approximations listed below. Partial: which register the stock PROM's link diagnostic vector-writes and which port error it reads (the manual page has a vector write of `NI_IO_PROTECT` and a vector read of `NI_PORT_ERROR`; the PROM image was not disassembled here).
+Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 14 hardware-only, 17 model approximations listed below.
 
 - Vector to a route nothing answers: the model leaves the status untouched, so the poll times out; the page leaves the hardware answer unknown.
 - Vector past a Hub-to-Hub peer: the model answers address error (type 4), one of the page's two candidates; the page leaves it unknown.
@@ -364,7 +374,7 @@ Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 14 hardware-only, 17 mode
 - Vector status `0x600300`: a write of zero clears the status; the IRIX register table marks its fields read-write, and the page states no write effect.
 - Port reset bit 0: restarts the whole machine; the page leaves whether it reaches beyond one node unknown.
 - Port reset bit 7 alone: logged, no effect; the page leaves it unknown.
-- Diagnostic bit 0: acts only on a vector write sent to a Router, counting in its check-bit field (15:8), never the sequence field (7:0); a direct Hub-to-Hub link counts nothing. The page leaves reads and reply data unknown.
+- Diagnostic bit 0: acts only on a vector write sent to a Router, counting in its check-bit field (15:8), never the sequence field (7:0); a direct Hub-to-Hub link counts nothing, so there the PROM's `hubsde` and `rtrsde` commands would fail, and the bit never corrupts a reply.
 - Diagnostic bit 6 (port disable): stored, not acted on; the header names it a port disable.
 - Protection and I/O protection: stored, never enforced; an incoming warm reset is not modelled, so protection bit 0 does not gate a reset.
 - Vector overrun (bit 62): never set; the page's software path tests it.
