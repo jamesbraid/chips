@@ -62125,7 +62125,7 @@
 {"doc":"software/firmware/ip32/prom-firmware-start.md#cpu-family-and-caches-established-r10000-read-in-full","grade":"named-only","row":298050,"section":"CPU family and caches (established; R10000 read in full)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-start.md#cpu-family-and-caches-established-r10000-read-in-full","grade":"named-only","row":298073,"section":"CPU family and caches (established; R10000 read in full)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-memory.md#shared-hardware-helpers-established-unless-noted","grade":"named-only","row":298074,"section":"Shared hardware helpers (established unless noted)","state":"To do"}
-{"doc":"software/firmware/ip32/prom-firmware-start.md#cpu-family-and-caches-established-r10000-read-in-full","grade":"named-only","row":298085,"section":"CPU family and caches (established; R10000 read in full)","state":"To do"}
+{"doc":"devices/rm7000a/README.md#boot-time-mode-stream","grade":"named-only","row":298085,"section":"Boot-time mode stream","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-console.md#driver-entry-and-request-protocol-established","grade":"named-only","row":298126,"section":"Driver entry and request protocol (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-software.md#environment-and-nvram-layout-established-unless-marked","grade":"named-only","row":298142,"section":"Environment and NVRAM layout (established unless marked)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-arcs.md#the-tree-build-established-for-the-order-and-the-records","grade":"named-only","row":298162,"section":"The tree build (established for the order and the records)","state":"To do"}
