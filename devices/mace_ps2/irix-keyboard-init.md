@@ -4,7 +4,7 @@ The keyboard model needs the bytes IRIX sends to the keyboard during attach, res
 
 Grades: **established** (read from the shipped code, with address), **inferred** (a reasoned reading), **unknown** (not settled; the route that would settle it is in the last section).
 
-Every address is the `jal` that makes the call, unless it says otherwise. The byte is the second argument to the send routine, taken from the branch delay slot or the instruction before the call. The port column is the first argument.
+Every address is the `jal` that makes the call, unless it says otherwise. A real IRIX 6.5.30 boot on an emulated O2 contradicted an earlier reading of the IP32 branches; the IP32 sections below replace it. The byte is the second argument to the send routine, taken from the branch delay slot or the instruction before the call. The port column is the first argument.
 
 ## Sources
 
@@ -39,7 +39,7 @@ The meanings are the standard PS/2 keyboard command set. This pass did not check
 
 No, not within one init chain. `F0 03` is sent once, straight after the `F5` that begins the chain, and no later `F5` in that chain is followed by a second `F0 03`.
 
-- IP32 attach sends a probe `F5` at `0xa4` (in a loop over the two port indexes), then the keyboard `F5` at `0x1bc`. `F0 03` follows only the keyboard `F5`, at `0x43c` and `0x448`.
+- IP32 attach sends a probe `F5` at `0xa4` (in a loop over the two port indexes), then the keyboard `F5` at `0x1bc`. `F0 03` follows only the keyboard `F5`, at `0x43c` and `0x448`, and only when that `F5` decodes as `FA` (see [How a polled reply is decoded](#how-a-polled-reply-is-decoded)).
 - IP32 reset (`pckm_reinit`) sends one `F5` at `0xc5c`, then `F0 03` at `0xc80` and `0xc8c`.
 - IP30 attach sends one `F5` at `0x234`, then `F0 03` through `default_kbd_setting` at `0x1144` and `0x1150`.
 - IP30 reset sends one `F5` at `0x10b8`, then `F0 03` through `default_kbd_setting` at the same addresses.
@@ -52,64 +52,123 @@ The keyboard core is the same bytes in the same order: `ED`, LED byte, `F0 03`, 
 
 - IP32 close sends the same tail without `F0 03`, and IP30 close sends it with `F0 03`.
 - IP30 sends `F4` twice on attach: once inside `default_kbd_setting` (its bit 0 is clear there), then again unconditionally at `0x260`. IP32 attach sends `F4` once.
-- IP32 reset sends `F8` only when the `F4` reply is non-zero. IP30 reset sends `F8` only when a port flag bit is set. Both are **established** as branches; the meaning of the reply value is **unknown**.
+- IP32 reset sends `F8` only when the keyboard is open (port flag bit 1). IP30 reset sends `F8` only when a port flag bit is set. Both **established**.
 - IP32 attach sets the LED byte to `00` with no state read. IP30 attach also passes `0` (the argument is zero at the call). In IP30 reset the LED byte is the port's stored field, a runtime value.
 - Only IP30 sends `F0 00` (scan code set query, in `pckm_rx`), `E9`, and `FE` (resend, in `valid_data`). IP32 has none of these in its keyboard paths.
 
 ## IP32 (MACE, `mhpckm.o`)
 
+### How a polled reply is decoded
+
+`pckm_pollcmd` (`0x14d4`) only calls `_pckm_pollcmd` (`0x11e4`), which sends the byte, then polls Status (`+0x18`) up to 400 times, 250 us apart. It returns one byte, or -1; no status bits come back. **Established.**
+
+The flag `mace_rev` is bit 4 of the 64-bit register at `0x1f310000`, read once by `pckm_attach` (`0x40` to `0x64`, and `0x394` to `0x39c`): set gives 1, clear gives 0. **Established.**
+
+| Address | Test | Taken | Not taken |
+|---|---|---|---|
+| `0x124c` | `beqz mace_rev` | `mace_rev` 0: go to `0x1264` | `mace_rev` non-zero: test status bit 6 |
+| `0x1258` | `beqz status&0x40` | bit 6 clear: go to `0x1268` | bit 6 set (parity error): `0x1260` |
+| `0x1260` | `bnez resends` (starts at 2) | read and discard the receive buffer, resend (`0x12f0`) | go on to the receive-full test |
+| `0x1268` | `beqz status&0x10` | not full: wait 250 us and poll again; when the 400 polls run out, resend, or return -1 if no resends remain | full: read the receive buffer (`+0x8`) |
+| `0x1290` | `beqz mace_rev` | `mace_rev` 0: at `0x1304`, byte = (data >> 1), with bit 7 set from status bit 6 | byte = data bits 7:0 |
+| `0x1298` | `byte == 0xfe` | resend if any resends remain, else go on | go on |
+| `0x12a0` | `byte == 0xff` | treated as no reply (`0x12cc`) | return the byte (`0x12a8`) |
+
+**Established.** With `mace_rev` 0 and a receive word of `0x18fa` (status `0x18`, bit 6 clear, data `0xfa`) the result is `0x7d`, not `FA`.
+
+Only the polled path shifts. `pckm_intr` passes receive bits 7:0 to `pckm_rx` unchanged (`0x1084`), and so do the two identification reads in `pckm_attach` (`0x3cc`, `0x3e4`) and `check_port`. **Established.** So a part with the flag clear is expected to present a shifted byte only for the first reply after a send (**inferred**; the reason is under [the driver send and reply sequence](mace-ps2.md#send-and-reply-sequence-in-the-irix-and-netbsd-drivers)). To decode as `FA` there, the receive buffer must hold `0xf4` with status bit 6 set.
+
 ### Attach (`pckm_attach`, starts at `0x10`)
 
-| Step | Address | Byte | Port | Condition | Grade |
-|---|---|---|---|---|---|
-| 1 | `0xa4` | `F5` | port index `s0`, loop over 0 and 1 | runs for each port; reply `FA` goes on to `F2` | established (call), inferred (probe role) |
-| 2 | `0x33c` | `F2` | port index `s0` | reply `FA` | established |
-| 3 | `0x1bc` | `F5` | `mh_keyboard_port` | after flush at `0x1b0`; reply `FA` goes to step 4 | established |
-| 4 | `0x424` | `ED` | `mh_keyboard_port` | after the `FA` branch at `0x1c8` | established |
-| 5 | `0x430` | `00` | `mh_keyboard_port` | LED byte is a literal zero (`move a1,zero`) | established |
-| 6 | `0x43c` | `F0` | `mh_keyboard_port` | | established |
-| 7 | `0x448` | `03` | `mh_keyboard_port` | | established |
-| 8 | `0x454` | `FA` | `mh_keyboard_port` | | established |
-| 9 | `0x460` | `FC` | `mh_keyboard_port` | | established |
-| 10 | `0x46c` | `14` | `mh_keyboard_port` | | established |
-| 11 | `0x478` | `FC` | `mh_keyboard_port` | | established |
-| 12 | `0x484` | `76` | `mh_keyboard_port` | | established |
-| 13 | `0x498` | `F4` | `mh_keyboard_port` | after flush at `0x48c` | established |
+For port 0, then port 1 (loop from `0x94` to `0xd8`):
 
-The mouse side of attach sends `F6` at `0x258` to `mh_mouse_port`, and `default_ms_setting` runs from `0x4bc`. Neither is keyboard.
+| Address | Instruction | Taken | Not taken |
+|---|---|---|---|
+| `0xb0` | `beq reply, 0xfa` after `F5` (`0xa4`) | `0x330`: flush, send `F2` (`0x33c`) | reply not `FA`: wait 200 us, next port. No `F2` |
+| `0x348` | `beq reply, 0xfa` after `F2` | `0x3c0`: read the receive buffer twice, 2.5 ms apart | print, next port |
+| `0x3f8` | `beq first, 0xab` | second byte `0x83`: this port is the keyboard | first and second both zero: this port is the mouse |
+
+If neither port is identified, port 0 is the keyboard and port 1 the mouse; if one is, the other port gets the other role (`0xe0` to `0x4e4`). Then:
+
+| Address | Instruction | Taken | Not taken |
+|---|---|---|---|
+| `0x1c8` | `beq reply, 0xfa` after the keyboard `F5` (`0x1bc`) | `0x418`: flush, send `ED 00 F0 03 FA FC 14 FC 76`, flush, `F4` (`0x424` to `0x498`) | `0x1d0`: skip the whole block and go on to the mouse |
+| `0x4a4` | `bne reply, 0xfa` after `F4` | `0x1d0`: go on to the mouse | set keyboard flag bit 0 (present), go on to the mouse |
+| `0x264` | `beq reply, 0xfa` after the mouse `F6` (`0x258`) | `default_ms_setting` (`0x4bc`), set mouse flag bit 0 | mouse type field set to -1 |
+
+The replies to the bytes inside the keyboard block are not checked. **Established** for both tables.
+
+### Mouse setting (`default_ms_setting`, `0x14f0`)
+
+`E8 03 F4`, then, with `pcmouse_mode` 0, `F6 E6 F3 64 E8 03 F4`. Modes 1 and 2 send sample-rate sequences and `F2` instead. **Established**; mode 0 is what the boot trace shows.
 
 ### Reset (`pckm_reinit`, starts at `0xc44`)
 
-Entered for the keyboard only when the port argument equals `mh_keyboard_port` (branch at `0xc54`); otherwise it runs `default_ms_setting`.
+The argument is a port index. When it is not `mh_keyboard_port` (branch at `0xc54`) the routine runs `default_ms_setting` and enables interrupts. For the keyboard it sends, without checking any reply:
 
-| Step | Address | Byte | Port | Condition | Grade |
-|---|---|---|---|---|---|
-| 1 | `0xc5c` | `F5` | port argument (equal to `mh_keyboard_port`) | | established |
-| 2 | `0xc68` | `ED` | port argument | | established |
-| 3 | `0xc74` | LED state | port argument | the last value `pckm_setleds` stored (`.sbss+0x7800`); runtime value | established (source), unknown (value) |
-| 4 | `0xc80` | `F0` | port argument | | established |
-| 5 | `0xc8c` | `03` | port argument | | established |
-| 6 | `0xc98` | `FA` | port argument | | established |
-| 7 | `0xca4` | `FC` | port argument | | established |
-| 8 | `0xcb0` | `14` | port argument | | established |
-| 9 | `0xcbc` | `FC` | port argument | | established |
-| 10 | `0xcc8` | `76` | port argument | | established |
-| 11 | `0xcd4` | `F4` | port argument | | established |
-| 12 | `0xd0c` | `F8` | `mh_keyboard_port` | only when the reply to step 11 is non-zero (branch at `0xd04`) | established (branch), unknown (reply meaning) |
+`F5` (`0xc5c`), `ED`, the stored LED state (`0xc74`), `F0 03` (`0xc80`, `0xc8c`), `FA FC 14 FC 76`, `F4` (`0xcd4`).
+
+Then `beqz flags&2` at `0xd04`: keyboard open, send `F8` (`0xd0c`); not open, skip it. Both paths end in `pckm_enable_interrupt`. **Established.**
+
+### What calls the reset
+
+| Caller | Event | Call |
+|---|---|---|
+| `pckm_rx`, keyboard port (flag bit 2 clear) | a received byte `0xaa` (self-test passed, sent after power-up or hot plug) or `0xfc` (self-test failed), branches `0xd50`, `0xd5c`, `0xde0` | `dtimeout(pckm_reinit, mh_keyboard_port, 1 tick)` at `0xee4` |
+| `pckm_rx`, mouse port | a received byte `0xaa` only (`0xde8`; `0xfc` is taken as data) | `dtimeout(pckm_reinit, mh_mouse_port, 1 tick)` at `0xe04` |
+| `pckm_wput` | a data message: first byte bit 0 resets the mouse (`0x7e8`), bit 1 the keyboard (`0x804`); later bytes are LED values | direct |
+| `pckm_intr` | parity or framing error (status & `0xc0`) with the `nogfxkbd` kernel option set to 1 | both ports, `0x1094`, `0x109c` |
+
+The self-test tests come before the open test, so they act whether or not the device is open. **Established.** The meanings given to `0xaa` and `0xfc` are the standard PS/2 ones (**inferred**). One tick is 10 ms if the clock runs at 100 Hz (**inferred**).
 
 ### Open and close
 
-- `pckm_open` (starts at `0x500`): `ED` at `0x5e4` to `mh_keyboard_port` (its load is at `0x5dc`), with the LED state cleared (`sw zero`). Then the LED state at `0x5f0` and `F8` at `0x5fc` to `mh_keyboard_port`. The trigger for this path is **unknown**.
-- `pckm_close` (starts at `0x60c`): `FF` at `0x690` to `mh_mouse_port`, then `ED` at `0x6c4`, LED state at `0x6d0`, `FA` at `0x6dc`, `FC` at `0x6e8`, `14` at `0x6f4`, `FC` at `0x700`, `76` at `0x70c`, `F4` at `0x71c`, all to `mh_keyboard_port`. There is no `F5` and no `F0` in this path. **Established** from the code; the trigger is **unknown**.
+- `pckm_open` (`0x500`): mouse port (flag bit 2, branch at `0x5b4`) runs `default_ms_setting`. Keyboard port sends `ED 00 F8` (`0x5e4`, `0x5f0`, `0x5fc`).
+- `pckm_close` (`0x60c`): mouse port (branch at `0x684`) sends `FF` only (`0x690`). Keyboard port sends `ED 00 FA FC 14 FC 76 F4` (`0x6c4` to `0x71c`).
 
-### LED update (`pckm_setleds`, at `0x136c`)
+Neither sends `F5` or `F0`, so the scan set chosen at attach or reset stays. **Established.**
 
-`ED` at `0x1388` to `mh_keyboard_port`, with the new LED state as the data byte (state set just before). **Established.**
+### LED update (`pckm_setleds`, `0x136c`)
 
-### Reset and recovery triggers
+Nothing is sent when the value equals the stored one (`0x1378`). Otherwise `ED` (`0x1388`) then the value (`0x139c`); a reply to `ED` other than `FA` is logged and the value is still sent. **Established.**
 
-- `pckm_wput` (`0x734`) calls `pckm_reinit` at `0x7e8` when bit 0 of a message byte is set (branch at `0x7e0`), and at `0x804` when bit 1 is set (branch at `0x7fc`), both to `mh_keyboard_port`. **Established** for the branch, **unknown** for what sends the message.
-- `pckm_intr` (`0xef4`) calls `pckm_reinit` at `0x1094` and `0x109c`. The branch at `0xfe0` compares a global with `s2`, and the global is not resolved in this pass. **Unknown** trigger.
+### The boot trace replayed
+
+The IRIX part of a 6.5.30 boot on an emulated O2 has 215 bytes written to the two ports. That model reads `mace_rev` as 0 and answers each command with an unshifted `FA` (receive word `0x18fa`).
+
+- With `mace_rev` 0 the rules above give `F5` (keyboard), `F5` (mouse), `F5` (keyboard), `F6` (mouse) at attach, which is what the trace shows. The other 211 bytes are keyboard open and close, mouse setting and mouse close sequences from the sections above, including a mouse setting run after a received `AA`, which the unshifted interrupt path explains.
+- With `mace_rev` 1 and the same replies, attach would send `F2` as its second byte, so the trace is not from that path.
+
+The order of the open and close calls is taken from the trace; only attach depends on reply values. An emulator run is evidence about the model, not about the part.
+
+### What a model keyboard must do for IRIX to select set 3
+
+Either read `0x1f310000` bit 4 as 1 and deliver clean bytes, or read it as 0 and deliver every reply to a command in the shifted form. With bit 4 set, attach sends on the keyboard port `F5 F2`, then `F5 ED 00 F0 03 FA FC 14 FC 76 F4`, and the model must:
+
+- answer every byte, data bytes included, with `FA`;
+- follow the `FA` for `F2` with `AB` and `83`, ready 2.5 ms and 5 ms after it;
+- for the mouse port, follow the `FA` for `F2` with `00`.
+
+A later `AA` from the keyboard makes IRIX send `F0 03` again.
+
+## `mace_rev` outside the IRIX kernel
+
+Searched: the IP32 kernel objects and archives, `symmon.IP32`, `ide.IP32` and the PROM image, for constant addresses of `0x1f310000` (and one `ide` address table). Accesses through other computed pointers would be missed. PROM places are file offsets; the firmware segment loads so that file offset `0x9300` is at `0x81000000` (**inferred** from `jal` targets that resolve only there).
+
+| Binary (sha256) | Place | Access |
+|---|---|---|
+| `mhpckm.o` (above) | `0x40` | reads, tests bit 4 |
+| `ide.IP32` (`9c2ded7e65b68405131606bc34389872c89307c8089fe2f7df5b01454aafea13`) | `0xa00ff5f0` | reads, tests bit 4; keeps the inverse as its own flag and shifts replies when bit 4 is clear (`0xa0100684`) |
+| `ide.IP32` | `0xa00e2600` | writes 0 |
+| `ide.IP32` | `0xa00cacc8`, `0xa00cb280` | reads and writes back with bit 0 cleared (bit 4 kept) |
+| `ide.IP32` | `0xa00bc340` | writes an allocated buffer's physical address |
+| PROM (`11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c`) | `0x27f20` | reads, tests bit 4, same inverse flag; the poll routine shifts replies when bit 4 is clear (`0x28fa8`) |
+| PROM | `0x7b8`, `0x7d0`, `0x54b4`, `0x73a4`, `0x13010` | write 1, 0, 0, 0, 0 |
+| `symmon.IP32` (`12d8ecedae658546c92999b23e3a6526e166d7af8d14ff8cc91fc1a67a69d2d7`) | `0xa0020768` | writes 0 |
+| `kernel.o` (`ebf09eeae80f3726d7b324e2d829983adee15f79af215d256b6d33ed24cef3b6`) | `0x9038` | writes the ring buffer address |
+| `ecplp.o` (`10704560a8444e289af222787c8043be8b522e0843ff4921160b878bf74a496e`) | `0x27d4`, `0x27ec` | reads and writes back with bit 0 cleared |
+
+No write found sets bit 4 on purpose. **Established** for the listed accesses. Which level a real O2 reads there is **unknown**; a read of `0x1f310000` on one would settle it.
 
 ## IP30 (IOC3, `ioc3_pckm.o`)
 
@@ -167,8 +226,7 @@ Keyboard path only when the state field matches the port's mode (branch at `0x10
 
 ## Unknown
 
-- IP32 `pckm_intr` reset branches (`0xfe0`, `0xff8`): the compared globals and the value of `s2` are not resolved. Route: trace the globals' GP relocations and the stores that set them.
-- IP32 `pckm_wput` message byte: what sends the message. Route: the STREAMS caller of this device's write side.
+- Bit 4 of `0x1f310000` on a real O2. Route: one read on a machine.
+- IP32 `pckm_wput` reset message: what sends it. Route: the STREAMS caller of this device's write side.
 - IP30 `pckm_rx` `E9` port, and the meaning of the reply checks (`data_check`, `check_port`). Route: read `data_check` and the call sites of `pckm_rx`.
 - Meaning of the set-key argument sequence `FC 14`, `FC 76`. Route: the PS/2 keyboard command set (a held specification, if one is added to `references/`).
-- Reply value meanings for the `F4` and `F8` branches (IP32 reset and IP30 reset). Route: the reply byte checks in `pckm_pollcmd` (IP32 `_pckm_pollcmd` return).

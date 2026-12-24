@@ -5517,7 +5517,7 @@
       "rows": 34,
       "shared_address": 0,
       "table": "functions in IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o",
-      "templated": 31,
+      "templated": 32,
       "to_do": 0,
       "understood_distinct": 0,
       "understood_with_open": 0
@@ -23245,7 +23245,7 @@
       "rows": 34,
       "shared_address": 0,
       "table": "functions in IP30/usr/cpu/sysgen/IP30boot/ioc3_pckm.o",
-      "templated": 31,
+      "templated": 32,
       "to_do": 0,
       "understood_distinct": 0,
       "understood_with_open": 0
@@ -40591,7 +40591,7 @@
       "rows": 24,
       "shared_address": 0,
       "table": "functions in IP32/usr/cpu/sysgen/IP32boot/mhpckm.o",
-      "templated": 19,
+      "templated": 20,
       "to_do": 2,
       "understood_distinct": 1,
       "understood_with_open": 0
@@ -54642,7 +54642,7 @@
       "rows": 36,
       "shared_address": 0,
       "table": "functions in IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o",
-      "templated": 33,
+      "templated": 34,
       "to_do": 1,
       "understood_distinct": 0,
       "understood_with_open": 0
@@ -54742,7 +54742,7 @@
       "rows": 35,
       "shared_address": 0,
       "table": "functions in IP35/usr/cpu/sysgen/IP35boot/ioc4_pckm.o",
-      "templated": 33,
+      "templated": 34,
       "to_do": 0,
       "understood_distinct": 0,
       "understood_with_open": 0
@@ -67890,7 +67890,7 @@
       "rows": 27681,
       "shared_address": 27,
       "table": "functions",
-      "templated": 3905,
+      "templated": 3910,
       "to_do": 23834,
       "understood_distinct": 1255,
       "understood_with_open": 213
@@ -67912,7 +67912,7 @@
       "reused": 0,
       "rows": 18639,
       "table": "functions (distinct names)",
-      "templated": 1496,
+      "templated": 1497,
       "to_do": 16110,
       "understood_distinct": 973,
       "understood_with_open": 181

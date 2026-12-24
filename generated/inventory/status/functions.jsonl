@@ -1831,7 +1831,7 @@
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":3811,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":3812,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":3813,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":3814,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":3814,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":3815,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":3816,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":3817,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -1842,9 +1842,9 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#sources","grade":"named-only","row":3822,"section":"Sources","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":3823,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":3824,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":3825,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":3825,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":3826,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":3827,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":3827,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":3828,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":3829,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":3830,"section":"","state":"To do"}
@@ -1857,7 +1857,7 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#unknown","grade":"named-only","row":3837,"section":"Unknown","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":3838,"section":"Answers","state":"To do"}
 {"doc":"software/firmware/ip27/prom-console-input.md#the-probe","grade":"named-only","row":3839,"section":"The probe","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":3840,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":3840,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":3841,"section":"Graded register table","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":3842,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":3843,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
@@ -1932,7 +1932,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":4028,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":4029,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":4030,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":4031,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":4031,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":4033,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":4034,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":4035,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -2837,7 +2837,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":7361,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":7362,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":7365,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":7367,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":7367,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":7368,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":7370,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":7372,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -4831,7 +4831,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19514,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":19515,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":19516,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":19520,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":19520,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":19521,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":19523,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19525,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -6676,7 +6676,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":30645,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":30646,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":30647,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":30651,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":30651,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":30652,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":30654,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":30659,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -8459,7 +8459,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":41547,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":41548,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":41549,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":41553,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":41553,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":41554,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":41556,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":41558,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -9537,7 +9537,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":49409,"section":"IP27 build","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":49410,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":49411,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":49412,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":49412,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":49413,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":49414,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":49415,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -9546,14 +9546,14 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-close-and-led-update","grade":"named-only","row":49418,"section":"Open, close and LED update","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":49420,"section":"Answers","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":49421,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":49422,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":49422,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/mace/README.md#what-identifies-the-chip-and-its-revision","grade":"named-only","row":49423,"section":"What identifies the chip and its revision","state":"To do"}
 {"doc":"","grade":"named-only","row":49424,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":49425,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":49425,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":49426,"section":"Graded register table","state":"To do"}
 {"doc":"devices/mace_ps2/mace-ps2.md#send-and-reply-sequence-in-the-irix-and-netbsd-drivers","grade":"named-only","row":49428,"section":"Send and reply sequence in the IRIX and NetBSD drivers","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":49430,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":49431,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":49431,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"","grade":"named-only","row":49432,"section":"","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":49433,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49438,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -10302,7 +10302,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":52468,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":52469,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":52470,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":52474,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":52474,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":52475,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":52477,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":52482,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -12167,7 +12167,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":64132,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":64133,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":64134,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64138,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":64138,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":64139,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":64141,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":64143,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -13226,7 +13226,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":71943,"section":"IP27 build","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":71944,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":71945,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":71946,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":71946,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":71947,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":71948,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":71949,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -13235,14 +13235,14 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-close-and-led-update","grade":"named-only","row":71952,"section":"Open, close and LED update","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":71954,"section":"Answers","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":71955,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":71956,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":71956,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/mace/README.md#what-identifies-the-chip-and-its-revision","grade":"named-only","row":71957,"section":"What identifies the chip and its revision","state":"To do"}
 {"doc":"","grade":"named-only","row":71958,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":71959,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":71959,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":71960,"section":"Graded register table","state":"To do"}
 {"doc":"devices/mace_ps2/mace-ps2.md#send-and-reply-sequence-in-the-irix-and-netbsd-drivers","grade":"named-only","row":71962,"section":"Send and reply sequence in the IRIX and NetBSD drivers","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":71964,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":71965,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":71965,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"","grade":"named-only","row":71966,"section":"","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":71967,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":71973,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -13989,7 +13989,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":74950,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":74951,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":74952,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":74956,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":74956,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":74957,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":74959,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":74964,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -15101,7 +15101,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":82671,"section":"IP27 build","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":82672,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":82673,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":82674,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":82674,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":82675,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":82676,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":82677,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -15110,14 +15110,14 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-close-and-led-update","grade":"named-only","row":82680,"section":"Open, close and LED update","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":82682,"section":"Answers","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":82683,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":82684,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":82684,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/mace/README.md#what-identifies-the-chip-and-its-revision","grade":"named-only","row":82685,"section":"What identifies the chip and its revision","state":"To do"}
 {"doc":"","grade":"named-only","row":82686,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":82687,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":82687,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":82688,"section":"Graded register table","state":"To do"}
 {"doc":"devices/mace_ps2/mace-ps2.md#send-and-reply-sequence-in-the-irix-and-netbsd-drivers","grade":"named-only","row":82690,"section":"Send and reply sequence in the IRIX and NetBSD drivers","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":82692,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":82693,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":82693,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"","grade":"named-only","row":82694,"section":"","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":82695,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82701,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -15864,7 +15864,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":85678,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":85679,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":85680,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":85684,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":85684,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":85685,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":85687,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":85692,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -17203,24 +17203,24 @@
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":93966,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":93967,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":93968,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":93969,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":93969,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":93970,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":93971,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":93972,"section":"","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#sources","grade":"named-only","row":93973,"section":"Sources","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":93974,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":93975,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":93975,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ice1724/README.md#register-and-dma-facts-in-the-public-drivers","grade":"named-only","row":93976,"section":"Register and DMA facts in the public drivers","state":"To do"}
 {"doc":"devices/mace/README.md#what-identifies-the-chip-and-its-revision","grade":"named-only","row":93977,"section":"What identifies the chip and its revision","state":"To do"}
 {"doc":"","grade":"named-only","row":93978,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":93979,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":93979,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":93980,"section":"Graded register table","state":"To do"}
 {"doc":"devices/mace_ps2/mace-ps2.md#send-and-reply-sequence-in-the-irix-and-netbsd-drivers","grade":"named-only","row":93981,"section":"Send and reply sequence in the IRIX and NetBSD drivers","state":"To do"}
 {"doc":"","grade":"named-only","row":93982,"section":"","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":93983,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
-{"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":93984,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":93984,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":93985,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":93986,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":93986,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":93987,"section":"Other rows","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":93991,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":93992,"section":"","state":"To do"}
@@ -18133,7 +18133,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":97177,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":97178,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":97179,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":97183,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":97183,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":97184,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":97186,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":97191,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -20603,7 +20603,7 @@
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":106763,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":106764,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":106765,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":106766,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":106766,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":106767,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":106768,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":106769,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -20614,9 +20614,9 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#sources","grade":"named-only","row":106774,"section":"Sources","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":106775,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":106776,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":106777,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":106777,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":106778,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":106779,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":106779,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":106780,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":106781,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106782,"section":"","state":"To do"}
@@ -20629,7 +20629,7 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#unknown","grade":"named-only","row":106789,"section":"Unknown","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":106790,"section":"Answers","state":"To do"}
 {"doc":"software/firmware/ip27/prom-console-input.md#the-probe","grade":"named-only","row":106791,"section":"The probe","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":106792,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":106792,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":106793,"section":"Graded register table","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":106794,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":106795,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
@@ -20704,7 +20704,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":106974,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":106975,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106976,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":106977,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":106977,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":106979,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":106980,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":106981,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -21700,7 +21700,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":110399,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":110400,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":110403,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":110405,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":110405,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":110406,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":110408,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":110410,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -23676,7 +23676,7 @@
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":119758,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":119759,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":119760,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":119761,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":119761,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":119762,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":119763,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":119764,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -23687,9 +23687,9 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#sources","grade":"named-only","row":119769,"section":"Sources","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":119770,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":119771,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":119772,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":119772,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":119773,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":119774,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":119774,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":119775,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":119776,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":119777,"section":"","state":"To do"}
@@ -23702,7 +23702,7 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#unknown","grade":"named-only","row":119784,"section":"Unknown","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":119785,"section":"Answers","state":"To do"}
 {"doc":"software/firmware/ip27/prom-console-input.md#the-probe","grade":"named-only","row":119786,"section":"The probe","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":119787,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":119787,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":119788,"section":"Graded register table","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":119792,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":119793,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -23725,7 +23725,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":119885,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":119886,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":119887,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":119888,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":119888,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":119890,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":119891,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":119892,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -24681,7 +24681,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":123180,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":123181,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":123182,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":123186,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":123186,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":123187,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":123189,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":123191,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -27268,7 +27268,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":132994,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":132995,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":132996,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":132997,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":132997,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":132999,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":133000,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":133001,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -28347,7 +28347,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":137132,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":137133,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":137136,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":137138,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":137138,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":137139,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":137141,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":137143,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -30703,7 +30703,7 @@
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":147151,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":147152,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":147153,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":147154,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":147154,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":147155,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":147156,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":147157,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -30714,9 +30714,9 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#sources","grade":"named-only","row":147162,"section":"Sources","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":147163,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":147164,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":147165,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":147165,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":147166,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":147167,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":147167,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":147168,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":147169,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":147170,"section":"","state":"To do"}
@@ -30729,7 +30729,7 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#unknown","grade":"named-only","row":147177,"section":"Unknown","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":147178,"section":"Answers","state":"To do"}
 {"doc":"software/firmware/ip27/prom-console-input.md#the-probe","grade":"named-only","row":147179,"section":"The probe","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":147180,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":147180,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":147181,"section":"Graded register table","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":147182,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":147183,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
@@ -30804,7 +30804,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":147368,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":147369,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":147370,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":147371,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":147371,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":147373,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":147374,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":147375,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -31745,7 +31745,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":150833,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":150834,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":150837,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":150839,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":150839,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":150840,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":150842,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":150844,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -34496,7 +34496,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":161521,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":161522,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":161523,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":161524,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":161524,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":161526,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":161527,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":161528,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -35538,7 +35538,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":166134,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":166135,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":166138,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":166140,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":166140,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":166141,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":166143,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":166145,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -37921,7 +37921,7 @@
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":177043,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":177044,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":177045,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":177046,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":177046,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":177047,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":177048,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":177049,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -37932,9 +37932,9 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#sources","grade":"named-only","row":177054,"section":"Sources","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":177055,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":177056,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":177057,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":177057,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":177058,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":177059,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":177059,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":177060,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":177061,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":177062,"section":"","state":"To do"}
@@ -37947,7 +37947,7 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#unknown","grade":"named-only","row":177069,"section":"Unknown","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":177070,"section":"Answers","state":"To do"}
 {"doc":"software/firmware/ip27/prom-console-input.md#the-probe","grade":"named-only","row":177071,"section":"The probe","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":177072,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":177072,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":177073,"section":"Graded register table","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"understood","row":177074,"section":"Readings: `IP27/unix`","state":"Done"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":177075,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
@@ -38022,7 +38022,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":177254,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":177255,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"","grade":"named-only","row":177256,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":177257,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":177257,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":177259,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":177260,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":177261,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -39048,7 +39048,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":180665,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":180666,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":180669,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":180671,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":180671,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":180672,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":180674,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":180676,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -40494,7 +40494,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":189374,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":189375,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":189376,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":189377,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":189377,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":189379,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":189380,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":189381,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -41626,7 +41626,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192440,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192441,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192442,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":192443,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192443,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192444,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192445,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192446,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
@@ -41637,9 +41637,9 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192451,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192452,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192453,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":192454,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192454,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192455,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192456,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":192456,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192457,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192458,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":192459,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
@@ -43100,7 +43100,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":198204,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":198205,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":198208,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":198210,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":198210,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":198211,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":198213,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":198215,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -45336,7 +45336,7 @@
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":208610,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":208611,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":208612,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":208613,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":208613,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":208614,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":208615,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":208616,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
@@ -45347,9 +45347,9 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#sources","grade":"named-only","row":208621,"section":"Sources","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#attach-pckm_attach-starts-at-0x10","grade":"named-only","row":208622,"section":"Attach (`pckm_attach`, starts at `0x10`)","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":208623,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":208624,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":208624,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":208625,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":208626,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":208626,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":208627,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":208628,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":208629,"section":"","state":"To do"}
@@ -45362,7 +45362,7 @@
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#unknown","grade":"named-only","row":208636,"section":"Unknown","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":208637,"section":"Answers","state":"To do"}
 {"doc":"software/firmware/ip27/prom-console-input.md#the-probe","grade":"named-only","row":208638,"section":"The probe","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#error-recovery","grade":"named-only","row":208639,"section":"Error recovery","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"named-only","row":208639,"section":"How a polled reply is decoded","state":"To do"}
 {"doc":"devices/ioc3/README.md#graded-register-table","grade":"named-only","row":208640,"section":"Graded register table","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":208644,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":208645,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -45385,7 +45385,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":208737,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":208738,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":208739,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":208740,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":208740,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":208742,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":208743,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":208744,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -46370,7 +46370,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":212218,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":212219,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":212220,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":212224,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":212224,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":212225,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":212227,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":212229,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -47755,7 +47755,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":221134,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":221135,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":221136,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":221137,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":221137,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":221139,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":221140,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":221141,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -48693,7 +48693,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223974,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223975,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223976,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":223977,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223977,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223978,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223979,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223980,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
@@ -48704,9 +48704,9 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223985,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223986,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP30-ioc3_pckm.o.md#readings-ip30usrcpusysgenip30bootioc3_pckmo","grade":"located","row":223987,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":223988,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223988,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223989,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223990,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":223990,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223991,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223992,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":223993,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
@@ -49634,7 +49634,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":228495,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":228496,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":228497,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":228501,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":228501,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":228502,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":228504,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":228506,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -52961,13 +52961,13 @@
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":242824,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242825,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242826,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":242827,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242827,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242828,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242829,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242830,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242831,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242832,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":242833,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242833,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242834,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242835,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242836,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
@@ -52976,7 +52976,7 @@
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242839,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242840,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242841,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
-{"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242842,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":242842,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242843,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"located","row":242844,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-mhpckm.o.md#readings-ip32usrcpusysgenip32bootmhpckmo","grade":"understood","row":242845,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mhpckm.o`","state":"Done"}
@@ -53243,7 +53243,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":245007,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":245008,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":245009,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":245013,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":245013,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":245014,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":245016,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":245021,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -55618,7 +55618,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":255162,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":255163,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":255164,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":255165,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":255165,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":255167,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":255168,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":255169,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -56755,7 +56755,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":259623,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":259624,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":259627,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":259629,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":259629,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":259630,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":259632,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":259634,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -58104,7 +58104,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":268737,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":268738,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":268739,"section":"","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-pckm_reinit-starts-at-0xc44","grade":"named-only","row":268740,"section":"Reset (`pckm_reinit`, starts at `0xc44`)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#led-update-pckm_setleds-0x136c","grade":"named-only","row":268740,"section":"LED update (`pckm_setleds`, `0x136c`)","state":"To do"}
 {"doc":"","grade":"named-only","row":268742,"section":"","state":"To do"}
 {"doc":"devices/hpc1/README.md#serial-windows-keyboard-and-mouse-clock","grade":"named-only","row":268743,"section":"Serial windows, keyboard and mouse, clock","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":268744,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
@@ -59077,7 +59077,7 @@
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":272323,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"located","row":272324,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272325,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":272326,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"located","row":272326,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272327,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272328,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272329,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
@@ -59088,9 +59088,9 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272334,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272335,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"located","row":272336,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":272337,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272337,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"located","row":272338,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272339,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":272339,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272340,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"located","row":272341,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272342,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
@@ -59172,7 +59172,7 @@
 {"doc":"devices/ioc4/readings/IP35-ioc4_pckm.o.md#readings-ip35usrcpusysgenip35bootioc4_pckmo","grade":"located","row":272418,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"located","row":272419,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272420,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":272421,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"located","row":272421,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272422,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272423,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272424,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
@@ -59183,9 +59183,9 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272429,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272430,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"located","row":272431,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"Partial"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":272432,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":272432,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4_pckm.o.md#readings-ip35usrcpusysgenip35bootioc4_pckmo","grade":"located","row":272433,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4_pckm.o`","state":"Partial"}
-{"doc":"devices/ioc4/readings/IP35-ioc4_pckm.o.md#readings-ip35usrcpusysgenip35bootioc4_pckmo","grade":"located","row":272434,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4_pckm.o`","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#how-a-polled-reply-is-decoded","grade":"located","row":272434,"section":"How a polled reply is decoded","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4_pckm.o.md#readings-ip35usrcpusysgenip35bootioc4_pckmo","grade":"located","row":272435,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4_pckm.o.md#readings-ip35usrcpusysgenip35bootioc4_pckmo","grade":"located","row":272436,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-ioc4_pckm.o.md#readings-ip35usrcpusysgenip35bootioc4_pckmo","grade":"located","row":272437,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc4_pckm.o`","state":"Partial"}
@@ -60741,7 +60741,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":278180,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":278181,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":278184,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":278186,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":278186,"section":"What calls the reset","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":278187,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":278189,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":278191,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -61835,7 +61835,7 @@
 {"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":284237,"section":"Question 3: the graphics console keyboard","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#open-and-close","grade":"named-only","row":284244,"section":"Open and close","state":"To do"}
 {"doc":"devices/mace_ps2/irix-keyboard-init.md#answers","grade":"named-only","row":284245,"section":"Answers","state":"To do"}
-{"doc":"devices/mace_ps2/irix-keyboard-init.md#reset-and-recovery-triggers","grade":"located","row":284246,"section":"Reset and recovery triggers","state":"Partial"}
+{"doc":"devices/mace_ps2/irix-keyboard-init.md#what-calls-the-reset","grade":"named-only","row":284246,"section":"What calls the reset","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":284247,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":284248,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":284249,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
