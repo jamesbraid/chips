@@ -803,6 +803,85 @@ The SHub 2 PROM (`shub2snprom.bin`, snprom 10.54, sha256 `3ea83318...`) sends th
 
 The 4700 model halted at the export check by answering `0x0016` with 0. Real values for `0x0016` and `0x0017` are **unknown**; route: the ARM L1 handlers.
 
+## SHub 2 PROM: hub EEPROM, serial number and board type
+
+Three replies a 4700 model must give, read in the SHub 2 PROM (sha256 `3ea83318...`, mapped at `0xff400000`) from its IA-64
+objdump listing. The decompiler was not used and nothing was run. Each message was found by address, then by the `addl rN=imm,r1`
+that reads it; `r1` is the routine's global pointer, `0xff7b8000` for the klconfig and serial routines and `0xff7b8001` for the DIMM
+routine, each taken from its own reference. The run 9 console of the 4700 lane (20261224) is the only run cited.
+
+### Request 0x0006: the hub board area (`init_klcfg_hub`)
+
+- **Message.** `init_klcfg_hub: Could not retrieve EEPROM info on nasid %d` starts at `0xff5d90e8` and is read at `0xff4b9fd0`
+  (established). That routine starts at `0xff4b9880` (inferred from the layout). It is the routine whose `malloc(1024)` call at
+  `0xff4b98a6` matches the "couldn't malloc 1024 bytes" string (established). Its only caller is `0xff4ba86c` (established).
+- **Read path.** `0xff4b9fbc` calls `0xff501830` (established). That calls the node-handle routine `0xff491d90` and then `0xff497800`
+  (established). `0xff497800` opens target `0x0ffff000`, calls the chassis read `0xff496ef0` and the board read `0xff4971c0`, and
+  returns the board read's status (established: `mov r8=r37` at `0xff497906`). The I/O side's `io_mfg_info` message routine calls
+  the same `0xff501830` from `0xff5144cc` (established).
+- **Board read loop.** `0xff4971c0` calls `0xff496c20` (established), which reads in 64-byte chunks. A total length of 0 becomes
+  `0x40000000`, so the loop ends only on the bytes-left count (established: `movl r37=0x40000000` at `0xff496c86`, `mov r49=64` at
+  `0xff496c9c`). The request code is passed in by the caller; the literal 6 that the table lists for these helpers is not set in these
+  routines (inferred from the SHub 2 table above).
+- **Device id and selector.** Not traced. Inferred: device id 1 and selector 2, as the SHub 1 hub read uses. Unknown route: break at the
+  builder `0xff494350` on the call at `0xff496d3c` and read its argument list.
+- **Reply the PROM needs.** Per chunk, the parse call at `0xff496dcc` expects status 0, count 2: an integer (bytes left, stored at
+  sp+196), then a raw block of at most 128 bytes (established: `mov r53=5` and `mov r56=128` at `0xff496da6` and `0xff496dbc`). The
+  raw block must parse as an IPMI-style board area; the SHub 2 parser was not read (inferred from the SHub 1 reader: version byte,
+  length in 8-byte units, sum of the whole area zero).
+- **On failure.** A nonzero status makes `0xff501830` nonzero. The message prints, `st1 [r40]=r0` at `0xff4b9ff0` empties the first
+  byte of the board string, and the code branches to `0xff4b9ab0`, which rejoins the normal path at `0xff4b9ac0` (established for the
+  branches). Not fatal. That the hub component is still added is inferred from the rejoin; the add routine was not read.
+- **No reply.** Unknown on this path: the SHub 2 timeout and die routines were not traced. Route: break at the request `0xff496d3c`
+  and the wait `0xff495020`, and see whether the boot parks.
+- **Run 9.** The message prints after "Switching to RAM and testing CPU", and the boot then reaches "2 CPUs on 1 nodes found" with no
+  park. So the model's answer was a status error or an area the PROM rejected, not silence (inferred). The run 9 log holds no
+  reply for this request, so the exact answer is unknown.
+
+### Request 0x0008: the system serial number
+
+- **Path.** `0xff4b888c` calls `0xff4c74c0` (established), which calls `0xff48ff50` at `0xff4c759c` (established).
+- **Request.** `0xff48ff50` sends code 8 (`mov r43=8` at `0xff48ffdc`) to target `0x0ffff000` (`movl` at `0xff48ff96`), so the frame
+  word is `0x0ffff006` (established). No argument list is built (inferred: the SHub 1 table passes none for `0x0008`).
+- **Reply the PROM needs.** The parse call at `0xff490070` expects status 0, count 1, and a string (tag 1, NUL-terminated)
+  into a 128-byte buffer (established: `mov r40=2`, `mov r41=1` at `0xff490060`–`0xff490076`; the buffer size from `mov r40=128` at
+  `0xff48ff70` is inferred to be the buffer clear).
+- **Success.** `0xff4c75a0` tests status 0 and goes to `0xff4c7660` (established). The text is stored in the record by `0xff4c72b0`,
+  called at `0xff4c770c` (established).
+- **Failure, outside the simulator.** The routine prints `WARNING: unable to retrieve system serial number` (string at `0xff5d9558`,
+  read at `0xff4c75c0`, printed at `0xff4c761c`) and uses the default `00000000` (string at `0xff5d95a0`, read at `0xff4c7630`).
+  Established.
+- **Failure, simulator marker in `cpuid[2]`.** No message; default `N0000105` (string at `0xff5d9590`, read at `0xff4c75cc`). Established.
+- **Harmless.** The routine stores the default and returns; no direct caller on the boot path tests the text (inferred, since
+  indirect calls were not traced). Run 9 shows the warning and `Serial Number:00000000`, so its answer was an error (inferred).
+
+### Request 0x0013: the board type and the DIMM message
+
+- **Path.** The DIMM probe at `0xff4868dc` calls `0xff4824e0` (established). That calls `0xff48f620` at `0xff4825ac` with a 16-bit
+  output at sp+16 (established).
+- **Source.** `0xff48f620` checks a per-node cache (`0xff493920`). On a miss outside the simulator it calls `0xff48ebb0` (established,
+  `0xff48f76c`), which sends code 19 (`mov r43=19` at `0xff48ec20`) to target `0x0ffff000` (`movl` at `0xff48f756`) (established).
+- **Reply the PROM needs.** The parse call at `0xff48ecdc` expects status 0, count 2: an integer into sp+148 (the slot) and an integer
+  into sp+152 (the type) (established: `mov r40=4`, tags 0 and 0). Slot 255 means no slot: the word becomes `0xffff` (established,
+  `0xff482600`). Status -101 retries as `0x0003` at `0xff48e9e0`; any other negative status gives slot 255 (established,
+  `0xff48edb6` to `0xff48edc0`).
+- **Type handling.** A type above 255 sets a PROM flag through `0xff4c9580` and keeps its low 16 bits. A to Z become lowercase
+  (`+32` at `0xff48ed26`). Established.
+- **Which read.** The check tests the 16-bit word at sp+16 (`ld2` at `0xff482730`). The register `0x2_5003_1240` is written from the
+  same word and is not read back by the check (established). It is an L1 reply, not an EEPROM field or a register read.
+- **Accepted values.** `0x0200` (`0xff48273c`) and `0x007b` (`0xff482766`) go on to the stacked-DIMM adjacency check at `0xff4827a0`
+  (established; that check's own message was not re-read here). `0x0a00` (`0xff4829ac`) and `0x0e00` (`0xff4829c0`) return at once
+  (established). Nothing else is accepted.
+- **Anything else.** Prints `UNABLE TO VERIFY DIMM CONFIGURATION: unknown board type` (string at `0xff5d73a9`, read at `0xff482770`
+  through gp `0xff7b8001`) and returns (established). The check looks only at the word; it does not depend on the DIMM records or
+  their count (established for the branches).
+- **Simulator marker.** The whole check is skipped and the routine returns at `0xff482540` (established).
+- **Expected on a real DIMM fit?** Unknown. The PROM accepts four codes, so a blade whose controller answers one of them prints nothing.
+  Nothing in the image says which code a 4700 IA blade answers (inferred from the accepted set). Run 9 printed the message, then
+  reached "DONE" and went on with no park, so the answer was outside the set and not fatal (established for the console and the
+  branches).
+- **Route to the real value.** Break at `0xff48ecdc` (the parse) and read sp+148 and sp+152, or at `0xff482770` for the word that fails.
+
 ## Order and replies at a glance
 
 | Order | Code | Arguments | Reply the PROM needs | Grade |
