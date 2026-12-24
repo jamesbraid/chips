@@ -1,6 +1,6 @@
 # TI TSB12LV22 PCI-to-IEEE 1394 link controller
 
-The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. It implements the IEEE 1394 OHCI 1.00 register interface and carries PCI identity `104c:8009`, revision `01`. On the Origin 3000 and Onyx 3000 I-brick it sits on the IO7 board's head F as PCI device 6. Its register and identity constants are in [devices/tsb12lv22/registers.md](registers.md), generated from [devices/tsb12lv22/registers.toml](registers.toml). Each item there carries its grade and its source.
+The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. It implements the IEEE 1394 OHCI 1.00 register interface and carries PCI identity `104c:8009`, revision `01`. On the Origin 3000 and Onyx 3000 I-brick it sits on the IO7 board's head F as PCI device 6. Its register and identity constants are in [devices/tsb12lv22/registers.md](registers.md), generated from [devices/tsb12lv22/registers.toml](registers.toml). Each item there carries its grade, and the default source is named at the top of that file.
 
 Also searched as: TSB12LV22, OHCI-Lynx, `104c:8009`, FireWire controller, IEEE 1394 OHCI link, I-brick 1394, `ieee1394` driver.
 
@@ -49,8 +49,8 @@ PCI configuration registers a model needs, from the datasheet's reset diagrams (
 | `3c` | interrupt line (read-write), interrupt pin (read-only) | line zero; the pin text says `01` (INTA) and the reset diagram shows zero, which this page takes as an editorial error (inferred) | 12 |
 | `3e` | MIN_GNT, MAX_LAT | the text says 2 and 4 when no serial ROM is detected; the reset diagram shows `0202`. Which is right is unknown; a read on a real part would settle it | 12 |
 | `44` | capability ID `01` (power management), next pointer `00` | `0001` | 13 |
-| `46` | power management capabilities | diagram `4001` (D3hot PME, version 1); the text's "01001b" for the PME support field would give a different value and is taken as an editorial error (inferred) | 13 to 14 |
-| `48` | PM control and status | reset zero. PME_STS (bit 15) is tagged read-clear, and its text says a write of 0 clears it while a write of zero has no effect; the clear polarity is unknown. The PCI power management specification (not held) would settle it | 14 |
+| `46` | power management capabilities | diagram `4001` (D3hot PME, version 1). The per-bit text on p. 14 says only bit 14 reads 1 in bits 15:11 (established); the summary's "01001b" would also set bit 11, so it is taken as an editorial error | 13 to 14 |
+| `48` | PM control and status | reset zero. PME_STS (bit 15) is tagged `rc`. Table 2 defines `c` as cleared by a write of one, and Table 15 says a write of zero has no effect, so write-one-clear is inferred. Table 15's other sentence, "cleared by a write back of 0", conflicts with that. The PCI power management specification (not held) or a write test on a real part would settle it | 7, 14 |
 | `fc` | GPIO control | `00001010`; GPIO0 and GPIO1 default to the bus manager contender and link power status pins | 16 |
 
 BAR 1 is at configuration offset `0x14`. The datasheet says it is the base of memory-mapped TI extension registers and takes its field details from BAR 0 (established, TI p. 11). No extension register is documented, and the size of 2 KiB is inferred from a cross-reference. Its contents are unknown.
@@ -78,7 +78,7 @@ The reset domains, as the datasheet gives them. `X` in a published reset diagram
 | D3hot to D0 | An internally generated reset leaves PM control and status unaffected | Remaining scope and timing of this reset, and the effect of writes to unsupported power states | 14 |
 | 1394 bus reset | Clears NodeID validity and updates the self-ID generation. Sets the bus-reset event and turns off self-ID-complete | The PHY and bus state machine, and every field they affect, need the PHY and 1.00 contracts | 26, 28, 32 |
 
-The datasheet's PM control and status bits 1:0 are the power state field, read and write: the part supports D0 and D3hot, and the D3hot to D0 transition runs an internal reset that leaves this register alone (TI pp. 14, Table 15; established). What a write of D1 or D2 does, and whether the field then holds it, is not stated and is unknown; the PCI power management specification the datasheet cites (revision 1.0, not held) or a write and read-back on a real part would settle it. Cycle timer, posted-write error address, NodeID validity and self-ID count are read and updated by the controller. Their update conditions in response to bus events are not specified here.
+The datasheet's PM control and status bits 1:0 are the power state field, read and write, encoded `00` (D0), `01` (D1), `10` (D2) and `11` (D3hot) (TI p. 14, Table 15). The part supports only D0 and D3hot: the D1 and D2 support bits in the PM capabilities read zero (TI p. 14, Table 14; established). The D3hot to D0 transition runs an internal reset that leaves this register alone (TI p. 14; established). What a write of D1 or D2 does, and whether the field then holds it, is not stated and is unknown; the PCI power management specification the datasheet cites (revision 1.0, not held) or a write and read-back on a real part would settle it. Cycle timer, posted-write error address, NodeID validity and self-ID count are read and updated by the controller. Their update conditions in response to bus events are not specified here.
 
 ### GUID registers
 
@@ -439,3 +439,27 @@ Checklist: complete
 - Reset values of the bits TI's diagrams mark unspecified (listed under Reset); the other registers' reset values are in the table. A register read straight after reset on a real part, before any driver runs, would settle them.
 - DMA, cycle scheduling, SBP-2 and every PHY or bus behaviour beyond the register stage. The OHCI 1.00 specification (not held) for the descriptor formats, and a bus analyser capture or a driver trace on a real part for timing, would settle them.
 - The I-brick's topology beyond what the inventories show: the controller and an internal CD-ROM. No inventory lists a PHY, and none could, because a PHY is not a PCI function.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 10 hardware-only, 19 model approximations listed below.
+
+- Reset is zero for every bit TI leaves unspecified, including node number and bus options 31:28. Partial: the reset values of those bits.
+- MIN_GNT and MAX_LAT read 2 and 4 (text); the reset diagram shows 2 and 2. Partial: which no-ROM value the part reads.
+- Only aligned 32-bit accesses reach the registers; other widths are refused. Partial: byte and halfword behaviour, since TI's Table 2 gives access tags and no byte-lane rule.
+- SoftReset keeps both GUID values and their write-once locks. Partial: whether SoftReset clears a written GUID.
+- Writes of D1, D2 or D3hot to PWR_STATE leave the part in D0 and log, although TI says the part supports D3hot. Partial: what writing `01` or `10` does.
+- One lone PHY answers PHY register 1 only, reset to gap count 63; other PHY registers are refused. Partial: the PHY identity and the register 1 reset value.
+- PHY reads and the bus reset complete synchronously. Partial: PHY completion timing.
+- A bus reset stores a one-node self-ID with S400 speed and link-active bits. Partial: the speed and link bits a real PHY reports.
+- Self-ID quadlets are stored little-endian whatever noByteSwapData holds. Partial: whether device 6's direct-DMA swap bit is set.
+- SoftReset completes before the write returns. Partial: SoftReset completion latency.
+- The cycle timer is plain storage and never counts, although the register description says it counts.
+- Posted-write error address is never written. Partial: the conditions that update it.
+- Link control bits 21 and 20 (cycle master, cycle timer enable) are refused and not stored. Partial: cycle scheduling behaviour.
+- No DMA: setting run or wake starts nothing, and dead and active never set. Partial: DMA and completion behaviour.
+- CSR control writes are refused and the done bit stays set, where the page says a write clears done.
+- Config bytes `4c` to `f2` read zero and ignore writes. Partial: byte treatment in that reserved range.
+- With BAR 1 equal to BAR 0's base, extension accesses reach the OHCI registers. Partial: which decoder answers at a shared base.
+- GUID ROM writes are refused, since no ROM is fitted. Partial: GUID ROM access with no ROM.
+- GPIO writable mask `0x3131b1b1` is a model choice, and interrupt event bit 30 is not stored. Partial: GPIO write effects and the meaning of bit 30.
