@@ -78,7 +78,8 @@ facts are software expectations from their public source.
   5, and bits 16 to 31 (parallel and serial) into slot 4. A group signals CRIME whenever its level changes (established,
   [mace] 125 and 179).
 - Only bits 16, 22 and 28 are read/write (the parallel device request and the two transmit pair requests); every other
-  listed bit is read-only and cleared at its source (established, [mace] 125).
+  listed bit is read-only (established, [mace] 125), so it is cleared at its source (inferred; page 62 says only that
+  interrupts are still cleared within the individual subsystems).
 - Linux treats the edge-triggered sources by reading the status register and writing it back with that bit cleared,
   and unmasks by setting the mask bit; the others only mask (established, `ip32-irq.c`).
 - The keyboard and mouse poll flags (bits 10 and 12) exist so that the hard clock interrupt handler can service those
