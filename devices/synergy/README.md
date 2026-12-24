@@ -23,8 +23,8 @@ stated. The chip's role, placement and the platform around it are in
   stores at offset times four, the value shifted right by 48, 32, 16 and 0; the chip is inferred to take the low 16 bits of each, see
   [Timing and ordering](#timing-and-ordering); a read is one load at the plain offset).
 - Registers the software touches: eight interrupt vector masks (A and B per 64 vectors), `FSB_CONFIG` (`0x450`), a cache-way
-  disable mask for its L4 (`0xae0`), two registers polled as a PIO write barrier (`0x330`, `0x338`), and eight performance
-  registers.
+  disable mask for its L4 (`0xae0`), two registers polled as a PIO write barrier (`0x330`, `0x338`), and four performance
+  registers (the FSB 0 control and counter pairs; the FSB 1 set is defined but the kernel does not use it).
 - Nothing is known of resets or of any register outside those 20 offsets. The questions page lists the routes tried.
 
 ## Bring-up
@@ -58,7 +58,7 @@ uncached space (swizzled and unswizzled, differing in bit 43) and the `r ^ 4` re
 unswizzled view
 ([synergy.md](../../platforms/sn1-ia64/synergy.md), 2.4-series table, "Uncached space has two views"). Rating: inferred
 that Synergy rather than the Bedrock performs the swap; the patent names the bridge logic, and its text names Synergy only
-in passing. Synergy's own registers are 64-bit, accessed whole (one 64-bit store locally; four 64-bit stores remotely).
+in passing. Synergy's registers are 64-bit words: a local write is one 64-bit store and a remote write is four (see [Timing and ordering](#timing-and-ordering)).
 
 ## Error behaviour
 
@@ -110,13 +110,19 @@ Unknown: no Synergy revision, part number or ID register is known; the Linux cod
 register set, which lacks `0xae0`, `0x330` and `0x338` (the 2.4.16 and 2.4.18 patch series add them); would be settled by a Synergy
 specification or a PROM image that reads an ID.
 
+The name also appears on MIPS IP35 nodes: OpenBSD calls local register-space offset `0x04000000` Synergy 0 and reads
+register 0 there as a 16-bit identification register, with the board family in bits 15:12 (4 is Fuel). This is the
+[board-identification word](../../software/firmware/ip35/ip35-board-word-and-config-block.md#1-the-board-identification-word);
+it is inferred not to be a register of this chip, which exists only on the IA-64 node. Unknown: what hardware on a MIPS node
+decodes it; would be settled by a node board schematic or service manual.
+
 ## Errata and driver workarounds
 
 - The kernel's cache flush routine exists because the Synergy's `fc` implementation purges all other caches but not its
   own L4; software walks all eight L4 ways through `0xae0`. Established as the code's behaviour, inferred as the reason;
   see [synergy.md](../../platforms/sn1-ia64/synergy.md#further-facts-from-the-24-series-patches-and-unread-v250-headers).
 - The v2.5.0 and 2.4.18 kernels disagree on how a vector above 127 maps back to a pending bit; the v2.5.0 form clears a
-  different bit than raised the interrupt (a kernel defect, not a hardware erratum), same page.
+  different bit than raised the interrupt (a kernel defect, not a hardware erratum; see [the platform page](../../platforms/sn1-ia64/synergy.md#checked-against-the-linux-25-synergy-code)).
 - The Linux header itself says vectors 65 and 182 are "not strictly accurate".
 
 ## Not applicable rows
@@ -150,3 +156,9 @@ See [questions/sn1-ia64-synergy-registers.md](../../questions/sn1-ia64-synergy-r
 | board wiring | [Where it sits](../../platforms/sn1-ia64/synergy.md#where-it-sits) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 2 hardware-only, 0 model approximations listed below.
+
+No QEMU model of Synergy exists at sgi-origami d21ddde88792, so there are no model approximations to list.
