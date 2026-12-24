@@ -158,11 +158,21 @@ Late init calls `0xff4cc2d0` (the TIO bring-up, "tio_init"; same logic as the SH
    `0xe000` or `0xe010`: a TIOCP, attached when the slot-type word from `0xff4cc5c0` is one of `0x6a 0x5e 0x700 0x800 0x6c 0x2b 0x66 0x6b 0x300 0x7b 0xd00
    0x500` or equals `0x600`; for any other word the branch at `0xff4cc1ec` skips it (established from the listing; what the words mean is not read). Part `0xe020`: a TIOCA, only for slot letters `l`, `^`
    and `b` (`0x6c`, `0x5e`, `0x62`). Corelet 3 is the FPGA (CX) port: `0xb000_be18` is read and must equal `0xf`, then the CX setup
-   (`0xff492850`) runs; "CX PORT init failed" is printed and the next corelet tried on failure. No test for part `0xce00` (TIOCE) exists
-   in the SAL_B code of any of the three images (grep of the listing); TIOCE discovery was not located (unknown).
+   (`0xff492850`) runs; "CX PORT init failed" is printed and the next corelet tried on failure. `tio_init` has no test for part `0xce00` (TIOCE); a TIOCE is found by the
+   widget-id scan instead ([TIOCE discovery](#tioce-discovery-established)).
 4. The TIOCA path (`0xff4caf50`, `0xff585010`) zeroes state, writes `0x90071a00` := 0, reads the TIO revision from `0x90060e80` bits 31:28 and keeps it;
    with revision 1 or 2 (`6 >> rev & 1`) the TIOCA guarded-access method (`0xff59ff90`, see the interrupt section) sets bits 17:12 of `0xb000_8100` to `1` around each
    configuration access in the window `0x300_0000` to `0x301_0000` and restores the value afterwards (read in the decompiler only; inferred).
+
+## TIOCE discovery (established)
+
+Read in the `ia64-linux-gnu-objdump` listing of `shub2snprom.bin`. The widget-id scan `0xff56cc50` (called at `0xff56d48c`) hands each widget to
+`0xff56cb90` (call at `0xff56d15c`), which looks its part and manufacturer up through `0xff58e240` in a table of 16-byte entries at `0xff650b98`:
+part (4 bytes), manufacturer (4 bytes), pointer to a function descriptor. The entry at `0xff650ba8` is part `0xce00`, manufacturer `0x01`, and its
+descriptor (`0xff671860`) enters `0xff588620`, the routine whose messages are prefixed `tioce_attach:`. The entries around it are the TIOCA
+(`0x24/0xe020`) and the two TIOCP parts (`0x24/0xe000`, `0x24/0xe010`). A TIOCE on widget 3 is seen only when the `0xb000_be18` test
+passes and the CX set-up `0xff492850` returns 0; otherwise the scan records id 0 for that widget
+([corelet reads](prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)).
 
 ## ITTE (established for the PROM, unknown for hardware use)
 
@@ -271,8 +281,6 @@ register-level reading exists.
   [bridge interrupts page](bridge-interrupts-prom.md): `tio_nasid << 40 | 1 << 38 | 0x9000_1000 + 0x100 * slot`, a slot of the TIO's own
   interrupt block. The three functions named here earlier are piotrans methods, not allocators. What remains unknown is the data the bridge
   sends and the TIO's conversion of the write.
-- **TIOCE discovery in SAL_B** (no `0xce00` test found) and the SHub 2 PROM's TIOCE provider (`0xff650ac8`). Route: the callers of the type-5
-  provider table.
 - **Meaning of the `0x901d0180` and `0x901d0188` pair, `0x90060700`, `0x90060f00`, the 4-word vectors at `0x90060000`, `0x90060280`,
   `0x90060800`, `0x90060a00` and of the route-table registers.** Route: the PROM's `SH2_`/`TIO_` register-name tables (the SHub 2 record
   table at `0xff61bd38` has no TIO entries; the TIO names sit in the error decoder, `0xff4179c0` and neighbours, which pair a name string with a

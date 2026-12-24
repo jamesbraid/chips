@@ -54,12 +54,14 @@ Quick answers about how the Prism PROM attaches, numbers, counts and drives a TI
   call (`SN_SAL_IOIF_GET_PCIBUS_INFO`) carrying a bus record: bridge type, widget number, persistent bus and segment numbers, the legacy
   I/O and memory window addresses and the widget base. A provider is chosen from the bridge type. Interrupt vectors and the device read-ordering
   records also come from firmware. So these come from firmware answers, not from a register walk.
+- The PROM itself finds each bridge by its widget identification word, a TIOCE (part `0xce00`, manufacturer `0x01`) included (established, [SHub 2 scan](prom-access.md#tioce-discovery-established), [SHub 1 registry](prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)).
 - A TIO's compact node is registered like a SHub's and has hub-device data; its error interrupt is vector `0x36` (`SGI_TIO_ERROR`, a different vector from the SHub's I/O error `0x31`
   and from the PCI bridge error `0x33`; the TIOCA error is `0x35`; the FPGA port's `0x37` is defined but no file read registers or requests it). The handler calls one firmware routine and panics on a
   nonzero result; it does not read TIO error registers. The firmware owns error decode: [what the SHub 2 firmware reads and clears](#what-the-shub-2-firmware-decodes-for-sn_sal_hub_error_interrupt-established).
 - The system controller is involved: resetting the FPGA port's clock is a controller operation
   (`SAL_SYSCTL_OP_TIO_JLCK_RST`, "TIO clock reset"), and the board type of a TIO node comes from the controller
   (the sysco repository's Linux L1 firmware notes name SHub2 and TIO routines).
+  The controller on the TIO's word link is the ARM Linux L1, which sends no reply to the PROM-version request `0x100b` (inferred, [word link](word-link-shub1.md#l1-request-0x100b-over-the-word-link-what-it-asks-and-what-the-prom-does-with-silence)).
 
 ## What the SHub 2 firmware decodes for SN_SAL_HUB_ERROR_INTERRUPT (established)
 
@@ -217,7 +219,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 12 gaps fixed, 8 hardware-only, 9 model approximations listed below. Partial: whether the SHub 1 PROM writes a TIOCA card's interrupt line (configuration offset `0x3c`); how the SHub 2 PROM discovers a TIOCE; which controller firmware answers the TIO's word link.
+Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 8 hardware-only, 10 model approximations listed below.
 
 - `0x901c_0000` is plain storage, so it reads back the stored value; the PROM needs a counter that advances ([counter page](rtc.md)).
 - `node_id` resets to `revision << 28` with part and manufacturer 0; whether hardware reads `0x4422` there is unknown.
@@ -228,3 +230,4 @@ Last read at 1831d0057cd3 on 2026-12-24: 12 gaps fixed, 8 hardware-only, 9 model
 - A trigger address refuses access through the global window, where the TIOCE revision A forced interrupt and a plain-storage reading would put it.
 - An absent corelet reads 0; an invalid ITTE entry and the high window are refused; hardware is unknown for all three.
 - The node-die routine's offsets (`0x1_5003_15xx`, `0x1_101d_0080`, `0x1_2000_0000`) are refused, although a model meets them if a controller request times out.
+- The SN2 L1 model answers `0x100b` on the TIO's link with status 0; the controller inferred to be there sends no reply.

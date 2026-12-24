@@ -82,7 +82,7 @@ The eight identical stores of each word in the third emulator run are one reques
     `sysctl_vec_moduleid_get`, `_slot_get`, `_slab_get` and `_partition_get` (`0xffa80dd0`, `0xffa80f90`, `0xffa81170`, `0xffa81340`) each rebuild the processor's scratch object as a vector object for the TIO's record and send
     request `0x0003` (then `0x000e` for board types `l`, `b`, `{` and `f`), `0x0013`, `0x000e` and `0x0009`. That is the order an emulator run logged on the TIO's link: `0x0003`, `0x000e`, `0x0013`, `0x000e`, `0x0009`.
     The route word is the discovery path: in that run `0x21`, a one-hop path (low nibble 1 is the hop count, the next nibble 2 the turn; the turn's meaning is inferred).
-- Which L1 the TIO's system controller is, and how the word reaches it, is outside the PROM: unknown here.
+- The PROM does not say which L1 program is the TIO's system controller ([below](#l1-request-0x100b-over-the-word-link-what-it-asks-and-what-the-prom-does-with-silence): the ARM Linux L1, inferred). How the word reaches it is unknown.
 
 ## The reply the PROM accepts
 
@@ -111,16 +111,18 @@ The eight identical stores of each word in the third emulator run are one reques
   requests (`0x0003`, `0x000e`, `0x0013`, `0x000e`, `0x0009`). The same routine sends it once per node object: `main` for the local node, class slot `0x2f8` for every other node.
 - **Does the PROM wait for the answer? Yes, and it drops the result (established).** `0xffa90e60` calls `0xffa82c10` (3,000,000 ticks) and then parses the reply with an empty expected list; `sysctl_init` ignores the return value.
   An answer needs header `0x20 | 5` (`0x25`), status 0 and any argument count (a different count only changes a status nobody reads): `25 00 00 00 00 00` is accepted. No answer means the `-24` path above.
-  Whether the controller answers depends on its firmware, and which one sits behind a TIO's word link is not established. The sysco repository reads two 1.62.1 controllers. The ARM Linux L1 (handler `0xcb474`, no
-  brick-type test; it serves among others `F`, Opus TIO, and `^`, TIO test card) sends no reply (established there, from the program and its 1.44.0 and 1.60.3 twins). The ColdFire `2MB image` (Altix 3000 C-brick `5` and Opus `O`; handler `0xffe41134`) answers with status 0 and no arguments, `20|n 00 00 00 00 00`, which is the frame above (established
-  up to the port's write routine; sysco, "The general request set of the ColdFire 2 MB L1"). So a TIO behind an ARM controller leaves the PROM waiting 3 s and running the die routine for the TIO, which it survives; behind a
-  ColdFire controller it is answered and no die routine runs (inferred for both: no log names the controller).
-- **What a model should do.** Pick the controller it claims. Silence mimics the ARM program and needs the SHub-form offsets of the TIO page's section 8 for the die routine's accesses at the TIO's NASID. Status 0 with no
-  arguments is the real reply of the ColdFire image; for an ARM controller it would be inferred and should say so.
+  Whether the controller answers depends on its firmware. **The controller behind a TIO's word link is the ARM Linux L1 (inferred).** The 1.62.1 ARM program
+  names a brick from board records that include the TIO boards (`TIO_IPF_2UINT`, `TIO_AGP_RISER`, `TIO_PCIX_RISER`, `WSINT2_TIOAGP`, `TIOTEST`), while the
+  ColdFire `2MB image` builds only the types `#`, `=`, `5` and `O` and reads no TIO board record (sysco `software/firmware/l1/arm-brick-identity-1.62.1.md` at
+  `ee043a3`). The ARM program's `0x100b` handler (`0xcb474`, no brick-type test) sends no reply (established from the program; its 1.38.4 to 1.60.3 versions
+  are the same). The ColdFire handler that does answer (`0xffe41134`, status 0, no arguments) is in the image that serves the Altix 3000 C-brick and Opus `O`.
+  So the PROM waits 3 s, runs the die routine for the TIO's NASID and goes on. No log from a Prism names the controller.
+- **What a model should do.** Send no reply, and provide the SHub-form offsets of the TIO page's section 8 for the die routine's accesses at the TIO's NASID.
+  A model that answers status 0 with no arguments skips the wait, which real hardware does not.
 
 ## Unknowns and what would settle each
 
 - **The hardware's answer to a stuck or absent controller.** Nothing held; route: a TIO and controller specification.
-- **What the first integer of `0x100b` means (the ColdFire handler logs it as the PR number, after the major and minor; whether the controller does more with it is unread), and which controller family sits behind a TIO's word link** (ARM is silent, ColdFire answers). Route: the controller named in the TIO brick's guide, or a Prism boot log with the controller attached.
+- **What the first integer of `0x100b` means** (the ColdFire handler logs it as the PR number, after the major and minor; whether the controller does more with it is unread). Route: read further uses of it in the ColdFire handler.
 - **The callers of class slot `0x258` (the status helper).** Route: finish the call-site census in the listing.
 - **The SHub 2 image's copy of this layout.** The same slot numbers exist ([the SHub 2 page](prom-access.md)); the bodies were not re-read here.
