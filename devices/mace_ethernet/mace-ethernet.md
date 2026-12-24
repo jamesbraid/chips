@@ -87,13 +87,20 @@ what the chip does. No capture is used.
   (see [driver-questions.md](driver-questions.md)). Whether a failed write stops
   receive DMA is unknown.
 - Bit 30 is a debug bit that latches the hash-select output while receive DMA is
-  disabled. The select is DMA control bits 14 to 9, and select 0 is the least
-  significant mask bit (established from software; see [driver-questions.md](driver-questions.md)).
+  disabled. The select is DMA control bits 14 to 9 ([mace] 72),
+  and select 0 is the least significant mask bit (established from software; see
+  [driver-questions.md](driver-questions.md)).
 
 ## DMA control and receive threshold
 
 - Transmit DMA runs when bit 1 is set. Bit 0 makes the interrupt output follow an
-  empty transmit ring (established, [mace] 73).
+  empty transmit ring (established, [mace] 73). Clearing bit 1 masks the non-fatal
+  transmit interrupts (established, [mace] 73). Page 72 calls the memory-error and
+  abort flags fatal, so ring empty, user request and link failure (status bits 0 to
+  2) are inferred to be the masked ones ([mace] 72 and 73). Whether masking stops a
+  flag from setting or only keeps it off the interrupt output is unknown. Would be
+  settled by sending a packet with the completion-interrupt bit set, then clearing
+  DMA bit 1 and reading interrupt status and CRIME's interrupt status on a real O2.
 - Receive DMA runs when bit 15 is set. Clearing it masks the receive interrupt
   (established, [mace] 73).
 - Gathering is requested with bit 11. The page calls it an attempt to gather
@@ -231,6 +238,10 @@ what the chip does. No capture is used.
   two more bytes of padding sit before the packet (established, [mace] 73 and 80).
 - A status vector holds the length in bits 15:0, status flags, a 5-bit sequence
   number, a 16-bit partial checksum and a set bit 63 (established, [mace] 81).
+- The four check-sequence bytes are inferred to follow the packet data in wire
+  order, like the other received bytes (see Byte order). The page does not state
+  their order. Would be settled by a received frame of known check sequence, read
+  back from the cluster on a real O2.
 - The specification does not say whether the length includes the four-byte check
   sequence; the checksum does include it (see below). Linux, OpenBSD and NetBSD
   all subtract four bytes from the length before passing a packet up, so the
