@@ -46,6 +46,7 @@ Sources: OpenBSD on SGI story, part 5 ("Hardware galore"), the 2009-04-20 and 20
 - The specification's reset values apply to a conforming part: for example `HcRevision` resets to `0x10` (Figure 7-1, p. 109) and the controller reset completes within 10 microseconds (7.1.3, p. 112). Which of them this part meets is not shown by any held source.
 - Established: IRIX resets the controller and writes `HcControl` to zero before any other write, so it relies on no reset value except the fields it overwrites (see the [driver page](../../software/kernel/ip35/usb-ohci-driver.md#controller-bring-up-in-order-usb_ohci_bus_attach-0x218-to-0x74c-read-in-full)).
 - Unknown: the `HcRhDescriptorA` reset value and the exact `NDP` (at least 2: a device attached at root-hub port 2), the PCI command and status words, BAR size and subsystem ids at reset; would be settled by the OPTi data sheet or a raw configuration and register read just after reset on a Fuel with this part.
+- Unknown: the reset state of the legacy bit (`HcRevision` bit 8). The `0x110` in the [Short answer](#short-answer) is a read OpenBSD took at attach, after the PROM had run, not a reset value; would be settled by a register read just after reset, or the data sheet.
 
 ## Bring-up sequence
 
@@ -56,7 +57,7 @@ Sources: OpenBSD on SGI story, part 5 ("Hardware galore"), the 2009-04-20 and 20
 
 - Generic OHCI behaviour: a status bit in `HcInterruptStatus`, its enable in `HcInterruptEnable` and the master enable in `HcControl` must all be set for the part to request an interrupt (section 6.5, printed p. 105). IRIX enables writeback done head, scheduling overrun, resume detect, ownership change, unrecoverable error and, later, root hub status change.
 - Board: the part is single function, bridge input 5, as the [Short answer](#short-answer) says (established for the number). OpenBSD's rule reaches input 5 from device 5 only with pin A or C, so the pin is A or C; INTA by the single-function convention (inferred).
-- Unknown: whether the part's optional system management interrupt (the OHCI legacy interrupt routing) is wired or active on the Fuel; would be settled by the data sheet or a board schematic. IRIX never reads or changes interrupt routing (driver page row 3).
+- Unknown: whether the part's optional system management interrupt (the OHCI legacy interrupt routing) is wired or active on the Fuel; would be settled by the data sheet or a board schematic. IRIX never checks or hands over the OHCI interrupt-routing ownership bit (driver page, bring-up table row 3).
 
 ## DMA and descriptor formats
 
@@ -66,12 +67,12 @@ Sources: OpenBSD on SGI story, part 5 ("Hardware galore"), the 2009-04-20 and 20
 
 ## Byte order
 
-- The registers are 32-bit and IRIX reads and writes them only as 32-bit words with the bridge's word-values setting; descriptors are written as host words with no endian flag on the communication area, with byte-stream mapping for control and interrupt data ([platform page](../../platforms/ip35/usb-ohci.md), answer row 4b). OpenBSD instead sets both swap bits for every device but three. The result is a bridge configuration, not a property of this part, and is the same as for the Lucent part.
+- The registers are 32-bit and IRIX reads and writes them only as 32-bit words with the bridge's word-values setting; descriptors are written as host words with no endian flag on the communication area, with byte-stream mapping for control and interrupt data ([platform page](../../platforms/ip35/usb-ohci.md), answer row 4b). The flags are established; the byte order they produce at the bridge is inferred. OpenBSD instead sets both swap bits for every device but three. The result is a bridge configuration, not a property of this part, and is the same as for the Lucent part.
 - Unknown: whether the 82C861 itself has any byte-order option; would be settled by the OPTi data sheet.
 
 ## Error behaviour
 
-- Generic OHCI: transfer, sequence and system errors write a condition code into the transfer descriptor (4.3.1.3.6, printed pp. 23 to 25, and 4.3.3, p. 32); an unrecoverable error raises its interrupt (6.5, p. 105 ff.). IRIX enables that interrupt and retries a failed register access up to 16 times (established, driver page).
+- Generic OHCI: transfer, sequence and system errors write a condition code into the transfer descriptor (4.3.1.3.6, printed pp. 23 to 25, and 4.3.3, p. 32); an unrecoverable error raises its interrupt (6.5, p. 105 ff.). IRIX enables that interrupt and retries a failed register access up to 16 times (driver page; the count is read, the retry rule itself was not traced, so inferred).
 - Unknown: how the part reports a PCI target or master abort during DMA; would be settled by the OPTi data sheet.
 
 ## Timing and ordering
@@ -121,3 +122,14 @@ Not applicable (algorithms, pixel formats and arithmetic): a USB host controller
 Checklist: complete
 
 Not yet independently reviewed.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 3 hardware-only, 6 model approximations listed below. Partial: whether the Fuel with an Odyssey graphics board in the Short answer is the OpenBSD story's machine (no inline source, and the Library search was degraded and did not reach that story); and the Linux quirk text for `1045:c861` in `ohci-pci.c` at `db2ddb87143519e20a95aa36c60b36107b736a58`, lines 55 to 66 and 203 to 205 (not re-read: no local Linux tree, and the Library search had no hit).
+
+- No OPTi model: `baseio_build_fuel` puts `lucent-ohci` (11c1:5802) on the rev G board only, so the OPTi id, its PROM `0x52` write and its component record are not modelled.
+- Port count: `lucent-ohci` sets `num-ports` to 2; the page leaves the exact `NDP` unknown (at least 2).
+- Root-hub reset: the power-on word leaves NoPowerSwitching clear, so ports are power-switched; the page leaves the `HcRhDescriptorA` reset and the board's power switching unknown.
+- Legacy registers: the model's `HcRevision` carries the legacy bit but the registers at `0x100` to `0x10c` are not modelled; the page leaves whether this part's follow the OpenHCI layout unknown.
+- Interrupt pin: the Fuel build wires device 5 INTA to bridge input 5; the page has pin A or C (inferred).
+- PCI status: an unrecoverable error sets Detected Parity in the model; the page leaves the part's PCI error reporting unknown.
