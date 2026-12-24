@@ -26,10 +26,15 @@ board.
 - **NetBSD**, commit `07004b2a9dac`: `sys/arch/sgimips/hpc/if_sq.c`, `sqvar.h`, `hpcreg.h` and `hpc.c`;
   `sys/dev/ic/seeq8003reg.h`.
 - **OpenBSD**, branch `origin/sgi-is-alive-at-7.9`, file blob `157006abbdf7`: `sys/arch/sgi/hpc/if_sq.c`.
-- **IRIX 6.5 base release** (June 1998), the Ethernet driver object `usr/cpu/sysgen/IP22boot/if_ec2.o`
-  (SHA-256 `990647b634644a4244a61d50a0b17ee99c48d826f3db6196f878de41d1d206a5`) and its tunables file
-  `var/sysgen/mtune/if_ec2`. Called "the IRIX driver" below. The IRIX 6.5.22 driver, the last release for
-  this machine, was not compared with the base release here; the [SEEQ sheet](../seeq_8003/README.md) reads its SEEQ programming.
+- **IRIX 6.5 base release** (June 1998), the Ethernet driver object `usr/cpu/sysgen/IP22boot/if_ec2.o` (SHA-256
+  `990647b634644a4244a61d50a0b17ee99c48d826f3db6196f878de41d1d206a5`) and its tunables file `var/sysgen/mtune/if_ec2`.
+  Called "the IRIX driver" below. The IRIX 6.5.22 driver, the last release for this machine, has been compared with the
+  base release (see [Revision differences](#revision-differences)). Its IP22 `if_ec2.o` (SHA-256
+  `83bafab865f7c61ea68d302781cbc95f1394cbe284c233cd291335eb959e42b0`) is cited below by function address ("6.5.22
+  object"), and the [SEEQ sheet](../seeq_8003/README.md) reads its SEEQ programming.
+- **IRIX 6.5.7 source**: the kernel Ethernet driver and the PROM's polled Ethernet driver.
+- **IP24 PROM 5.3 Rev B10** (SHA-256 `333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae`), cited as
+  "PROM" with its `0x9fc...` run address.
 
 ## Interrupt (established, with two inferred points)
 
@@ -50,7 +55,10 @@ board.
 - The transmit channel raises no interrupt when it stops at end of chain. The specification lists the interrupt bit
   on the last descriptor of a packet (once the frame has gone without collision) and the three error stops as the
   only transmit causes (p. 16, established). IRIX sets the interrupt bit on the last descriptor of every packet it
-  queues (established, 6.5.7 source), so no driver separates the two.
+  queues (established, 6.5.7 source; 6.5.22 object, transmit routine at 0x1cbc). When it appends a packet to the chain it
+  clears end of chain and, normally, the interrupt bit on the previous last descriptor (with packet scheduling on, every
+  other packet keeps it), so usually only the chain's last frame interrupts. No interrupt-driven driver separates the
+  interrupt bit from end of chain on the final descriptor (the polled PROM leaves the bit clear).
 - Reading bit 1 of the reset register gives the interrupt state. Writing the value 2 (bit 1 set) there clears every source
   except receive buffer overflow (HPC3 spec p. 41); the drivers write 2, not 1, because bit 0 is the channel and SEEQ reset.
 - **Inferred:** the output is a level, held until cleared. The specification describes a status bit that
@@ -78,8 +86,10 @@ Driver sequences (established):
   both channels (pp. 40, 44). A store that sets a channel's active bit while the reset bit is still set has no
   stated effect; the specification only says the reset bit must be zero first (p. 41), so the result is unknown. A
   hardware write of the active bit with the reset bit set, read back, would settle it.
-- The driver reset sequence is the same in each source: clear both active bits, write 3 (reset and clear
-  interrupt), wait, then write 0. IRIX waits 10 microseconds; Linux and the BSDs wait 20.
+- The operating-system drivers' reset sequence is the same: clear both active bits, write 3 (reset and clear interrupt),
+  wait, then write 0. IRIX waits 10 microseconds (6.5.22 object, 0x55c); Linux and the BSDs wait 20. The PROM clears
+  both control registers, writes 1, waits 150 milliseconds and writes 0 (PROM 0x9fc19fa0; the delay at 0x9fc31120 takes
+  10 ms ticks).
 - Reset values the specification states (established, HPC3 spec pp. 40-42, 44): the reset bit of the reset register is 1 at power-on
   (`enet_reset` bit 0); both channels' active bits are 0; the DMA timing fields D1 to D3 and the PIO timing fields P1 to P3 (bits 11:0
   of `dmacfg` and `piocfg`) are `1111`. Every other bit has no stated reset value (unknown): the receive and transmit status copies and
@@ -94,7 +104,8 @@ Driver sequences (established):
 
 Reading a descriptor pointer needs a dummy read of the PIO configuration register first. The HPC3
 specification's errata section gives this as the work-around (p. 59). The IRIX driver does it before it
-reads the receive current descriptor pointer.
+reads the receive current descriptor pointer, and in the 6.5.22 object before the next and first-descriptor
+pointers too (0x940, 0xd14).
 
 ## Descriptors (established, with one inferred bit)
 
@@ -102,8 +113,9 @@ reads the receive current descriptor pointer.
   is the count and flags, word 2 is the next descriptor's physical address (HPC3 spec pp. 6-7).
 - A global descriptor endian bit sits outside the Ethernet block (p. 37).
 - Word 1 layouts are in the defs unit (`RX_DESC_CTL` and `TX_DESC_CTL`).
-- Bits 28:24 are reserved and unused by the hardware; Linux and IRIX keep a software in-use flag in bit 24 of a transmit descriptor. Bit 14 of a
-  transmit descriptor is cleared with the count when HPC3 writes the done bit.
+- Bits 28:24 are reserved and unused by the hardware; Linux and the IRIX kernel keep a software in-use flag in bit 24 of
+  a transmit descriptor, and the PROM keeps a 5-bit sequence number in bits 28:24 (established, 6.5.7 PROM source). Bit
+  14 of a transmit descriptor is cleared with the count when HPC3 writes the done bit.
 - **Inferred:** bit 14 of a receive descriptor is an ownership flag in all four drivers, though the
   specification reserves it. The driver sets it when arming the descriptor and treats a clear bit as
   filled. HPC3 does not check it. See the ownership entry in the defs unit.
@@ -170,6 +182,10 @@ end-of-chain, before it writes the next descriptor pointer. Later, when it finds
 compares this register with the descriptor it recorded as last, and treats equal values as the plain "ran out
 of descriptors" case (established, IRIX driver).
 
+The PROM also writes it, with the first descriptor of the receive ring rather than the last, at the same time as the next
+descriptor pointer (PROM 0x9fc1a2d4), and after a stop it reads it and restarts from that descriptor's next pointer unless
+it names the newest tail (PROM 0x9fc1add4 to 0x9fc1ae74, established).
+
 **Inferred, weak:** the hardware updates the pointer to each descriptor it fetches. After a stop at end of
 chain it then names that descriptor, and after a stop for another reason it names an earlier one. This is
 the reading under which IRIX's comparison does what its two messages say. The initialisation write does not
@@ -224,11 +240,12 @@ The comparison is not with the last descriptor the pass reaped. The driver compa
 current descriptor with the descriptor it recorded as the end of the chain, taken before the refill in step 3
 or, when the stop is only seen after the refill, the new last descriptor from step 4. A match means the ring
 ran out of descriptors: the driver restarts from that descriptor's next pointer and loses nothing. Any other
-stop resets the interface, which re-arms the whole ring and discards frames still waiting in it (established,
-IRIX source, the Ethernet interrupt routine). The public source also restarts, without a reset, when a stop
-carries the receive buffer overflow status (a frame longer than its buffer); the steps above, read from the
-shipped driver, do not show that branch, so whether the shipped build has it is unknown, and a binary read of
-that test would settle it.
+stop resets the interface, which re-arms the whole ring and discards frames still waiting in it (established).
+
+A receive buffer overflow stop is one of those other stops. The source has a branch that would restart without a reset on
+the overflow bit, but it tests bit 11 of an 8-bit copy of the control register, so it can never be taken (6.5.7 source).
+The 6.5.22 object keeps the dead test and always reinitialises (0x19d0 to 0x19dc), and the PROM's compiled test is
+likewise constant false (PROM 0x9fc1addc). That the base release behaves the same is inferred.
 
 Linux and the BSDs recover differently. They do not read the current descriptor pointer. They restart at their
 next unreaped descriptor whenever the active bit is clear after a reap (established, from their drivers). Both
@@ -287,7 +304,7 @@ HPC3 spec pp. 13-14, 16. Established unless marked.
   packet in progress) and rewrites the next descriptor pointer with it, so the failed frame is sent again, up to a tunable number of
   tries. In every case it then takes the next descriptor pointer, skips descriptors whose done bit is set, and if it reaches a queued
   descriptor writes that pointer back and sets the transmit active bit. It does not reset the interface. The failed frame is sent
-  again because it has no done bit, which fits the inference above.
+  again because it has no done bit, which fits the inference above. The 6.5.22 object does the same (0x940).
 - The end-of-chain sample bit in the transmit count register shows whether HPC3 has already sampled end of chain
   for the frame in progress (p. 43). NetBSD and OpenBSD append to an active chain by clearing end of chain on the
   old last descriptor, and rely on the completion interrupt to restart the channel if they lost the race.
@@ -295,7 +312,11 @@ HPC3 spec pp. 13-14, 16. Established unless marked.
   after 80 bytes, or after a whole shorter frame, has gone to the SEEQ (p. 14).
 - The transmit pointers at offsets `0x1a000` and `0x1a004` are not in the specification. The IRIX driver reads
   them in its transmit path and interrupt handler: the first descriptor of the packet in progress, and the first
-  descriptor of the previous packet, which its reclaim walks. Their update rules are unknown.
+  descriptor of the previous packet, which its reclaim walks. Software also writes both: the PROM loads them and the next
+  descriptor pointer with one address at initialisation and at every transmit restart (PROM 0x9fc1a300, 0x9fc1a7d0,
+  0x9fc1aaa4). On a restart it picks that address from the two pointers: the one whose frame has no done bit, the older of
+  the two if neither has, or the next descriptor pointer if both have (6.5.7 PROM source). So software expects the pair to
+  cover any unfinished frame. Their update rules in hardware are unknown.
 
 ## Register window of the SEEQ (established)
 
@@ -322,6 +343,10 @@ Established (what each driver writes, not a hardware contract):
   work-around enables on). NetBSD and OpenBSD write the same values (D1 6, D2 2, D3 0, all fixes, timeout 3; P1 1, P2 6, P3 1). Linux writes
   `piocfg` = `0x161` and `dmacfg` = `0x0003e026` at probe. A model needs only to store them: their timing effect is visible to software only
   as throughput.
+- The PROM drives both channels, polled. It writes `piocfg` = `0x161` and `dmacfg` = `0x0001e026` with a 33 MHz GIO64
+  bus, or `0x51` and `0x0001e015` at 25 MHz (PROM 0x9fc19ca0 to 0x9fc19cd8): all three work-arounds, timeout 1. Its
+  receive descriptors have end of packet set and the interrupt bit clear, and its transmit descriptors have the interrupt
+  bit clear (6.5.7 PROM source).
 - Bring-up, as in IRIX's full reinitialisation (above) and the other drivers' reset sequences: reset, program the SEEQ through its window, build the descriptor rings, write each channel's next
   descriptor pointer and then set the channel active. The receive ring is a closed ring with end of chain kept on the last armed descriptor
   (above). Shipped `mtune/if_ec2` gives the IRIX receive ring 30 descriptors, 63 in promiscuous mode, tunable from 10 to 63.
@@ -368,8 +393,9 @@ All established (HPC3 spec pp. 14-16, 39-44) unless noted:
 - **Established** (public IRIX 6.5.7 Ethernet driver and the HPC1 descriptor layout on the [SEEQ page](../seeq_8003/README.md)): the HPC1-based
   Ethernet (the Indigo and the HPC1 GIO Ethernet card) uses a different descriptor, with an owner bit at bit 31 of word 0 (receive; set while the chip owns the buffer) and the remaining byte count
   in its low 13 bits, an end-of-ring bit at bit 31 of word 1, and different register offsets; this page describes the HPC3 form only.
-- **Unknown**: whether the IRIX 6.5.22 driver, the last for the Indy, differs from the base release read here in its descriptor code. Route: read
-  its interrupt routine and descriptor routines against the base release.
+- **Established**: the IRIX 6.5.22 driver, the last for the Indy, handles descriptors as described here for the base
+  release: the 1586 count, bit 14, the end-of-chain move, stopped-channel recovery (6.5.22 object, `if_ecintr` 0x1124),
+  reset (0x55c), initialisation including the write at `0x18000` (0x0) and transmit restart (0x940).
 - **Unknown**: any difference between HPC3 silicon revisions in the Ethernet channels; the one specification revision held states none. Route: a
   later specification revision or an errata notice.
 
@@ -380,7 +406,8 @@ Established, for what each driver does; the sequences are in the interrupt table
 receive descriptor in its interface input counter before it examines the frame's status, length or address (established), so that
 counter includes frames the driver then drops. Linux and the BSDs restart a stopped receive channel at their next unreaped descriptor; IRIX also
 needs the pointer at `0x18000`.
-Whether the PROM drives these channels is **unknown**. The decoded IP22, IP24, IP26 and IP28 PROM images in [software/firmware/ip22/generated](../../software/firmware/ip22/generated/) are in this checkout and were not searched for Ethernet channel accesses here; the PROM's network-boot routines would settle it.
+The PROM's network driver uses both channels without interrupts and needs the pointer at `0x18000` and the transmit
+pointers at `0x1a000` and `0x1a004` (above).
 
 ## Algorithms
 
@@ -445,9 +472,6 @@ Each item says what would settle it. Also listed in [open questions](../../quest
   distinguishes the two (above).
 - **Interrupt output level or pulse.** Whether the output is held until cleared (inferred above). Route: the read of the
   reset register and the interrupt line during a completion on a board, or a specification revision with the pin timing.
-- **IRIX 6.5.22 driver.** The 6.5.22 IP22 object `if_ec2.o` is now held and its SEEQ programming is read (see the
-  [SEEQ sheet](../seeq_8003/README.md)); its transmit and receive descriptor code has not been compared with the base
-  release. Route: read `if_ecintr` and the descriptor routines against the base release.
 
 ## Behaviour checklist
 
@@ -472,6 +496,6 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 11 hardware-only, 0 model approximations listed below. Partial: unsettled without a board are the transmit stop state, the receive overflow limit, the channel-active store during reset, the receive write-back width, the receive current descriptor pointer update rule, the transmit pointers at 0x1a000 and 0x1a004, the lost-frame status, the descriptor an overflow stop leaves current, the overflow clear methods, the done-bit write width and the interrupt output level; not settled from the sources read here are the IRIX 6.5.22 descriptor code, whether the shipped IRIX driver restarts without a reset on receive buffer overflow, and whether the PROM drives the channels (the IP22-family decodes were not searched).
+Last read at d24b4d56c5cb on 2026-12-24: 6 gaps fixed, 11 hardware-only, 0 model approximations listed below. Partial: unsettled without a board are the transmit stop state, the receive overflow limit, the channel-active store during reset, the receive write-back width, the receive current descriptor pointer update rule, the update rules of the transmit pointers at 0x1a000 and 0x1a004, the lost-frame status, the descriptor an overflow stop leaves current, the overflow clear methods, the done-bit write width and the interrupt output level.
 
 No QEMU model of the HPC3 Ethernet channels exists at sgi-origami d21ddde88792, so there are no model approximations to list.

@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 247ccc19e801dd6c836a04c5fa51ffeb233c84bb921547013e52ddc740944a94 -->
+<!-- input sha256 8a9c63f01d892eba78530e6885151c1d4277cae654bb7da7f7514e38cf1398bd -->
 
 # SGI HPC3 Ethernet DMA channels (Indy)
 
@@ -38,8 +38,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `tx_gio` | 0x17008 | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 33 and 43 |
 | `tx_dev` | 0x1700c | rw | 32 |  | hpc3 | unknown | established | HPC3 Chip Specification, revision 1.4, pp. 33 and 43 |
 | `rx_cur_desc` | 0x18000 | rw | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (initialisation and interrupt handler). Not in the HPC3 specification. |
-| `tx_first_cur` | 0x1a000 | r | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification. |
-| `tx_first_prev` | 0x1a004 | r | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification. |
+| `tx_first_cur` | 0x1a000 | rw | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification. |
+| `tx_first_prev` | 0x1a004 | rw | 32 |  | hpc3 | unknown | inferred | IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification. |
 
 ### Register `rx_cbp`
 
@@ -160,15 +160,15 @@ Transmit FIFO head pointer, diagnostic.
 
 ### Register `rx_cur_desc`
 
-Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-of-chain, and reads it after the receive channel stops. How the hardware updates it is not settled; see devices/hpc3_enet/README.md.
+Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-of-chain (the PROM with the first descriptor of the ring), and reads it after the receive channel stops. How the hardware updates it is not settled; see devices/hpc3_enet/README.md.
 
 ### Register `tx_first_cur`
 
-First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it. Its update rule is unknown.
+First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it and the PROM reads and writes it. Its update rule is unknown.
 
 ### Register `tx_first_prev`
 
-First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim transmit descriptors. Its update rule is unknown.
+First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim transmit descriptors, and the PROM reads and writes it. Its update rule is unknown.
 
 ## Words
 

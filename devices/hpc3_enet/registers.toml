@@ -229,27 +229,27 @@ width = 32
 reset = "unknown"
 grade = "inferred"
 from = "IRIX 6.5 base-release Ethernet driver object (initialisation and interrupt handler). Not in the HPC3 specification."
-doc = "Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-of-chain, and reads it after the receive channel stops. How the hardware updates it is not settled; see devices/hpc3_enet/README.md."
+doc = "Receive current descriptor pointer. The specification does not list it. The IRIX driver writes it at initialisation with the descriptor it marks end-of-chain (the PROM with the first descriptor of the ring), and reads it after the receive channel stops. How the hardware updates it is not settled; see devices/hpc3_enet/README.md."
 
 [registers.tx_first_cur]
 offset = 0x1a000
 space = "hpc3"
-access = "r"
+access = "rw"
 width = 32
 reset = "unknown"
 grade = "inferred"
-from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification."
-doc = "First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it. Its update rule is unknown."
+from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification."
+doc = "First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it and the PROM reads and writes it. Its update rule is unknown."
 
 [registers.tx_first_prev]
 offset = 0x1a004
 space = "hpc3"
-access = "r"
+access = "rw"
 width = 32
 reset = "unknown"
 grade = "inferred"
-from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification."
-doc = "First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim transmit descriptors. Its update rule is unknown."
+from = "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification."
+doc = "First descriptor of the previous packet. The specification does not list it. The IRIX driver reads it while the transmit channel is active, to reclaim transmit descriptors, and the PROM reads and writes it. Its update rule is unknown."
 
 [words.RX_DESC_CTL]
 width = 32
