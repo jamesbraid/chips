@@ -91,6 +91,19 @@ The handler sends the nine configuration packets when the channel, word 0, is 0x
 it makes for partner ids 0x5f and 0x60 send nothing. The sender emits words 22, 24, 21 and 303 in that order.
 **Established.**
 
+For channel 0x5e the record word at +0x180, which also gates the [phase](#requests-11-and-13-phase-packet) and
+[blank](#requests-31-and-60-blank-packet) packets, is set only by this request: word 0 equal to 0x5e and word 275 (byte
+offset 0x44c, read at 0x0c00b77c) not zero; the value stored is 1. The listing has two stores at offset 0x180:
+
+| Store | Routine | For channel 0x5e |
+|---|---|---|
+| 0x0c00b798 | request 22, format load | stores 1 under the condition above |
+| 0x0c01092c | request 86, buffer parameters (payload word 2) | skipped: the handler returns at 0x0c010918 |
+
+**Established** for the two stores. That no other instruction writes the word is **inferred**: no other store has an
+immediate offset of 0x180 to 0x183, and the block stores through a record pointer read (resize at +0x50, vampire at
++0x80) do not reach it.
+
 The whole 383-word layout is in the InfiniteReality repository's [LoadFormat table](https://github.com/jamesbraid/kona/blob/main/devices/dg/README.md#the-loadformat-request-383-words).
 The words that matter here, with the firmware's own reads (**established**, `arm1.u` 6.5.30m; the names of words 0, 23
 and 303 to 318 are the host reader's, from that table):
@@ -186,12 +199,7 @@ channels 0 to 7 first write the monitor select to 0x8400 and use the other contr
 another family word, touches no controller (0x0c00d5cc to 0x0c00d6e0). For 0x5e the handler resets the controller and,
 if the reset succeeds, calls `read_edid` (0x0c00da20). **Established.**
 
-| Step | What the controller sees |
-|---|---|
-| Probe, six times | control 0xc1, data 0x9a, control 0xc5, status polled until bit 7 clears, control 0xc3. A status with any of mask 0x16 set resets the controller and starts the six again |
-| Address | data 0x9b, control 0xc5 |
-| Read | one data read discarded, then 128 bytes, each after a status poll (at most 10000 reads); 0x40 to control after byte 126 |
-| Stop | control 0xc3 |
+The writes and polls are listed [in order below](#request-80-bus-sequence).
 
 The bus bytes are 0x9a and 0x9b (7-bit address 0x4d), not the command slave 0x77 or the usual display-data slaves 0x50
 and 0x37, and no offset byte is sent. What answers is **unknown**. The reader keeps data only when bytes 0 to 7 are
@@ -215,6 +223,36 @@ The X server keeps reply word 0 and copies reply bytes 4 to 67 as the monitor's 
 which is zero, so the name is always empty and the bytes read over the two-wire bus never reach a client. **Established**
 (both ends).
 
+### Request 80: bus sequence
+
+Controller 0xa000, channel 0x5e. "Control" is word 0xa001 (written; read as status) and "data" is word 0xa000. A delay
+of 22000 ticks follows each write. **Established** (`read_edid` 0x0c00da20) unless marked.
+
+1. The [controller reset](#request-17-option-start-up) (`i2c_init`, called at 0x0c00d6bc). If it fails, nothing below
+   runs.
+2. Probe, counted six times:
+   1. control 0xc1 (0x0c00da74);
+   2. data 0x9a (0x0c00dacc);
+   3. control 0xc5, start (0x0c00db24);
+   4. read status until bit 7 is 0, at most 10000 reads (0x0c00db54 to 0x0c00db84). No acknowledge bit is tested. Any of
+      mask 0x16 set (0x0c00db58) resets the controller (0x0c00db64) and repeats this probe; the count is kept, so a
+      status that always has those bits loops for ever;
+   5. control 0xc3, stop (0x0c00dbc0).
+
+   No offset or other byte follows 0x9a.
+3. Read:
+   1. data 0x9b (0x0c00dc24), with no 0xc1 before it;
+   2. control 0xc5, start (0x0c00dc80); the preceding stop means this is not a repeated start;
+   3. one data read, discarded, with no status poll (0x0c00dcb4);
+   4. 128 times, for bytes 0 to 127: read status until bit 7 is 0, at most 10000 reads (0x0c00dce0 to 0x0c00dcf8), then
+      read data (0x0c00dd00). A poll that runs out still reads;
+   5. after the data read of byte 126 only, control 0x40 (0x0c00dd74), then the loop reads byte 127;
+4. control 0xc3, stop (0x0c00ddd4).
+
+There is no repeated start and no other control write. On the datasheet's description each data read starts the next
+byte, so the read of byte 126 has started byte 127 before 0x40 is written, and the refused byte is the one the last read
+starts, which is never read: a slave may see 129 bytes clocked. **Inferred.**
+
 ### Controller register selects and the PCF8584 match
 
 The data word 0xa000 reaches the register that the last control byte selected: after 0x80 the own-address register, after
@@ -231,7 +269,7 @@ for the part; the comparison itself is **established**.
 | reset: 0x80, own address, 0xa0, 0x1c, ..., 0xc0 | Figure 5: 0x80, own address (example 0x55), 0xa0, 0x1c, 0xc1. The firmware's last byte leaves the acknowledge bit clear; its start writes set it |
 | data 0x1c, or 0x14 off 0xa000 | clock register: 12 MHz or 6 MHz input, 90 kHz bus |
 | 0xc1, 0xc5, 0xc3 | idle, start, stop with serial output enabled |
-| 0x40 before the last byte | acknowledge bit clear, so the last byte is refused |
+| 0x40 near the end of a read ([request 80's order](#request-80-bus-sequence) differs from the single-byte routine) | acknowledge bit clear, to refuse the last byte |
 | one discarded data read before received bytes | the dummy read after the address |
 | status bit 7 until clear, bit 3 as no acknowledge | PIN, and last received bit |
 | probe gives up on status mask 0x16 | bus error, addressed as slave, lost arbitration |
