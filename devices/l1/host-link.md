@@ -97,14 +97,14 @@ Established at both ends of the link: Linux v2.5.0 `brl1_send` and `brl1_receive
 
 | Element | Value |
 |---|---|
-| Frame delimiter | `0x7e` before and after. The Linux v2.5.0 receiver accepts several flags in a row and lets a flag after a complete frame open the next. Whether the IRIX, OpenBSD and Linux IP35 receivers do is not read here (IRIX `brl1_receive` at `l1.o` `0x1348` is listed in [readings](readings/IP35-l1.o.md) as accesses, calls and branches, including compares with `0x7e`, but not decoded into a state machine, so its flag handling is open); a sender that writes one opening and one closing flag per frame and never shares a flag is safe for all of them, and reading those receive loops would settle it |
+| Frame delimiter | `0x7e` before and after. The Linux v2.5.0 and IRIX receivers accept several flags in a row and let the closing flag of one frame open the next (see the state machine below). OpenBSD's `l1_packet_get` (`sys/arch/sgi/sgi/l1.c`) does not: it takes the first flag as the start and the next as the end, so a doubled flag reads as a short packet. It also compares against the flag after removing the escape, so an escaped `0x7e` in a body ends its frame early (established for that driver). The Linux IP35 port's `brl1_receive_core` (`arch/mips/sgi-ip35/ip35-l1.c`, `linux-ip35` `9f613a321ea0`) returns to idle at every closing flag, so it loses the frame after a shared flag; a doubled flag reads as an empty frame and also loses the frame that follows. It does accept an escaped `0x7e` (established for that driver). A sender that writes exactly one opening and one closing flag per frame satisfies all these receivers, except that OpenBSD still fails on a body or check byte of `0x7e` |
 | Escape | `0x7d`; the escaped byte is xored with `0x20`. Only `0x7e` and `0x7d` are escaped on the node link, in the body and in the check bytes |
 | Check | 16-bit reflected CRC, polynomial `0x8408`, initial `0xffff`, table-driven (`crc = (crc >> 8) ^ table[(crc ^ byte) & 0xff]`, first entries `0x0000, 0x1189, 0x2312, 0x329b`), complemented, sent low byte first. The receiver runs the same update over header byte, body and check bytes and expects the residue `0xf0b8` |
 | Covered bytes | the type and subchannel byte and the body, before escaping |
 | Address and control prefix | none: the byte after the opening flag is the header byte |
 | Payload limit | the Linux sender clamps the body to 127 bytes; its buffer is 264 bytes, enough for two flags, an escaped check and an escaped body. The ColdFire and ARM L1 senders count the header byte inside 127 or 128, so a body of 127 is the safe limit; see sysco for the exact edge |
 
-**Receive state machine** (Linux `brl1_receive`):
+**Receive state machine** (Linux `brl1_receive`; IRIX `brl1_receive` at `l1.o` `0x1348` has the same states and transitions, established):
 
 | State | On flag | On escape | On another byte |
 |---|---|---|---|
@@ -116,7 +116,9 @@ Established at both ends of the link: Linux v2.5.0 `brl1_send` and `brl1_receive
 
 Error codes returned by `brl1_receive`: valid 0, queue full -1, bad CRC -2, protocol -3, no message -4, link error -5
 (UART parity or framing error in LSR), busy -6. Queue full stops reading the UART, which is the only backpressure
-the link has. Established.
+the link has. Established. In the IRIX routine the state after a good frame, a bad CRC or a too-short frame is "flag", so
+the next byte may be a header or another flag; no data leaves the state unchanged, and a line error returns -5
+and sends the receiver to idle (established, `l1.o` `0x1348`, with `read_uart` at `0x12d8`).
 
 ## The type and subchannel byte
 
@@ -138,13 +140,17 @@ must be response or event. The SN2 L1 firmware compares byte 0 of what it receiv
 | 0 to 3 | console for processor 0 to 3 of the node (`SC_CONS_CPU0` to `3`) | established |
 | 4 | system console (`SC_CONS_SYSTEM`, equal to `CPUS_PER_NODE`) | established |
 | 5 to 15 | reserved; incoming packets are discarded | established |
-| 16 | the first command subchannel (`BRL1_CMD_SUBCH`); `sc_open` hands out the first free one from 16 up, so 17 to 31 follow unless taken (31 is taken once `sc_listen` has run) | established |
-| 31 | event subchannel (`BRL1_EVENT_SUBCH`) | established. `sc_listen` in v2.5.0 `l1.c` reserves it, then sends request `0x1007` (`L1_REQ_EVENT_SUBCH`, task general, local target) with the integer 31 so the L1 sends events there. The SN2 kernel's event path uses a subchannel it opens through the PROM (below) |
+| 16 | the first command subchannel (`BRL1_CMD_SUBCH`); `sc_open` hands out the first free one from 16 up, so 17 to 31 follow unless taken (31 is taken once `sc_listen` has run); IRIX stops at 23, below | established |
+| 31 | event subchannel (`BRL1_EVENT_SUBCH`) in Linux; IRIX uses 23, below | established. `sc_listen` in v2.5.0 `l1.c` reserves it, then sends request `0x1007` (`L1_REQ_EVENT_SUBCH`, task general, local target) with the integer 31 so the L1 sends events there. The SN2 kernel's event path uses a subchannel it opens through the PROM (below) |
 
 Console data packets carry plain bytes with no message body; the header byte is stripped on receive and the bytes go to
 the console queue. Message packets keep the header byte and a prepended length in the receive queue. The queues are 128
 bytes (`BRL1_QSIZE`); each of the 32 subchannels has an input queue pointer, and a link has 4 output queues (`BRL1_OQS`).
 `BRL1_IQS` (32) is defined but the link structure does not use it. Established.
+
+IRIX 6.5.30 has 24 subchannels, not 32. `brl1_receive` rejects a header for subchannel 24 to 31 as a protocol error, `sc_open`
+(`l1.o` `0x2924`) hands out 16 to 23, and `sc_listen` (`0x3bfc`) takes 23 for events and sends that number with request
+`0x1007`. A controller model must therefore send events to the subchannel the request names, not to a fixed 31 (established).
 
 ## Message body
 

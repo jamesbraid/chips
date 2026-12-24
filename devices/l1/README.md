@@ -216,7 +216,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 4 hardware-only, 12 model approximations listed below. Partial: whether IRIX `brl1_receive` accepts a flag directly after a flag (not decoded at `0x1348`, see [host-link.md](host-link.md#framing)).
+Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 4 hardware-only, 12 model approximations listed below.
 
 - UART reset values: the model zeroes LCR, IER, MCR, scratch and divisor and reads LSR `0x60`, MSR `0x10`, identity `0x01` (page: unknown).
 - Line status is always `0x60` plus data-ready: no FIFO depth, no error bits, so the `uart_getc` `-2` path never runs.
