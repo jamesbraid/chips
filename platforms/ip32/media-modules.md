@@ -1,6 +1,6 @@
 # O2 media modules: product configurations, camera connector, video routing and published frontend parts
 
-What the published O2 manuals say about the media assemblies (Analog Audio, the Analog Video Option with the O2Cam connector, the Digital Video Option, the Digital Audio PCI board): their composition and external connections, the camera connector's signal classes, how MACE's video inputs and outputs are sourced, the sync roles, and the I2C addresses of the published decoder and encoder candidates. Related: [MACE base](mace-base.md), [CPU module connector](cpu-module-connector.md), [MACE video in](../../devices/mace_video_in/README.md), [MACE video out](../../devices/mace_video_out/README.md), [MACE I2C](../../devices/mace_i2c/README.md).
+What the published O2 manuals say about the media assemblies (Analog Audio, the Analog Video Option with the O2Cam connector, the Digital Video Option, the Digital Audio PCI board): their composition and external connections, the camera connector's signal classes, how MACE's video inputs and outputs are sourced, the sync roles, and and the chips the IRIX video driver probes over I2C. Related: [MACE base](mace-base.md), [CPU module connector](cpu-module-connector.md), [MACE video in](../../devices/mace_video_in/README.md), [MACE video out](../../devices/mace_video_out/README.md), [MACE I2C](../../devices/mace_i2c/README.md).
 
 ## Product configurations
 
@@ -99,7 +99,8 @@ register-bank map. The controller count and second-bank selection remain
 unresolved here. Higher-level address detection is not implemented in the
 controller. The specification does not identify the analog decoder or encoder
 part, assign the camera or decoder to either I2C interface, give device
-addresses, or connect a named connector to one bus. GBE has separate
+addresses, or connect a named connector to one bus; the IRIX driver
+settles the parts and addresses ([below](#module-chips-and-how-irix-identifies-them)). GBE has separate
 software-driven monitor and flat-panel I2C buses. That does not place a camera,
 decoder, or codec on them. This page records only the published physical
 purposes. The [MACE audio page](../../devices/mace_audio/README.md) owns codec
@@ -132,19 +133,61 @@ option's internal component netlist or a complete electrical connection from
 its genlock to MACE or GBE. The optional Digital Audio PCI board's house-sync
 input is a separate connector. Do not use it to fill that gap.
 
+## Module chips and how IRIX identifies them
+
+Source: the IRIX 6.5.30 video driver `mvp.o`, SHA-256 `214b4dfbf57dcdc0dd7a71ff45ce79ae5ab09f2243076c6338436d9d684c5431` (the 6.5.22 object, `58ddaa521dd00da45dd276ae4fed4cf458ce112ee07b1966d764097e62477461`, has identical `.data` and `.rodata`). Addresses below are offsets in its `.text` or, where marked, `.data`. All of this is **established** as what the driver does, unless labelled otherwise.
+
+The driver reaches every module chip through the [MACE I2C master](../../devices/mace_i2c/README.md) at physical `0x1f330000`: both of its board descriptors carry the pointer `0xbf330000` (`.data` `0x908` and `0x998`). Addresses are the 8-bit write byte the driver puts on the bus; a read sends that byte with bit 0 set.
+
+The first board descriptor (`.data` `0x8f8`, the analog video module) lists six chips. The "number" and name are the driver's own.
+
+| Write byte (7-bit) | Driver number and name | Probe read | Register range | `.data` |
+|---|---|---|---|---|
+| `0x88` (`0x44`) | 7185, "Video Encoder" | current byte, no subaddress | `0x3a` to `0x7d` | `0x6a8` |
+| `0x48` (`0x24`) | 7111, "Video Input Processor" | register `0x1f` | `0x00` to `0x1f` | `0x248` |
+| `0x68` (`0x34`) | 5150, "VIVO Interface" | register `0x00` | `0x00` to `0x02`, read-only | `0x8a8` |
+| `0xb6` (`0x5b`) | 182, "U2 Interface" | register `0x00` | `0x00`, read-only | `0x8d8` |
+| `0x56` (`0x2b`) | 9001, "Digital Video Camera" | register `0x0e` (version) | `0x00` to `0x15` | `0x828` |
+| `0x70` (`0x38`) | 9002, "Camera I/O Expander Bus" | register `0x00` | `0x00` | `0x858` |
+
+The second board descriptor (`.data` `0x988`) has one chip: 601, "601 Interface", at `0x40` (`0x20`), probed at register `0x00` (`.data` `0x968`). That it is the Digital Video Option is **inferred** from the name and from that option's CCIR 601 ports.
+
+So the decoder is a Philips SAA7111 and the encoder a Philips SAA7185, not an SAA7121. The part identity is **inferred** from the driver's numbers 7111 and 7185, its register names and ranges, and addresses that match the two Philips specifications (decoder address-select low, encoder first address pair). The exact suffixes are unknown; a photograph of a module would settle them. The [O2 PROM](../../software/firmware/ip32/prom-firmware-video-i2c.md) drives the same two addresses.
+
+Detection (`mvpavio_probe` at `0x6c74`):
+
+1. Reset the I2C master (write 1 to its configuration register, wait, write 0 or 2; `0x8660`).
+2. Read the probe register of every chip in the first board (`0x6968`, `0x6a3c`). A chip is present when the read completes, that is, every byte is acknowledged. The value read is stored but not compared with any expected ID.
+3. If no chip answered, try the second board. A board with at least one answering chip is used; missing chips are only logged.
+4. If neither answers, the driver reports no video-equipped A/V board, returns `ENODEV` (19) from its front-end initialisation (`0x6eb4`) and configures loopback only.
+
+The driver reads no EEPROM and no strap: module and camera identity come only from which addresses acknowledge. The effects are:
+
+| Answering chip | Recorded | `hinv` inventory state bits (`0xa104` to `0xa18c`) |
+|---|---|---|
+| encoder status read succeeds (`0x5038`) | analog module; revision 1 when status bits 7:5 are `100`, else 0 | 11:8 = 1; 15:12 = revision |
+| `0x56` or `0x70` | camera attached | 19:16 = 1 |
+| `0x68` | interface variant 1 | 27:24 = 1 |
+| `0xb6` | interface variant 2 (wins if both answer) | 27:24 = 2 |
+
+Bits 7:4 hold 4 (the driver's revision word at `.data` `0xa2c`) and bits 3:0 the unit number. What the `0x68` and `0xb6` chips physically are, and which O2 module revisions carry each, is **unknown**; a module schematic or board photograph would settle it.
+
+Only the camera chips at `0x56` and `0x70` stand for the O2Cam, so an emulated O2Cam is one that acknowledges them. Its version register value is not checked by the probe.
+
+The driver runs the bus at 400 kHz only when every answering chip allows it (chip flag bit 3, set on the decoder and encoder alone), and at 100 kHz otherwise (`0x6ac0` to `0x6ba8`).
+
 ## Published analog frontend candidates
 
-Two retained manufacturer documents provide concrete component candidates
-for independent board-matching review. The candidates are not tied to
-those exact parts for a fitted O2 module.
+Two retained manufacturer documents give the address choices of the decoder
+and encoder families the driver names.
 
 | Published component | Established address choices | What remains open for O2 |
 |---|---|---|
 | Philips SAA7111, preliminary data, 1996-10-30 | I2C write/read bytes `48/49` or `4a/4b`, selected by an address input. Seven-bit bus addresses are `24` or `25`. | Exact fitted variant/revision, strap, bus and board nets. |
 | Philips SAA7185B, preliminary data, 1996-07-03 | With its serial interface selected, write/read bytes `88/89` or `8c/8d`. Seven-bit bus addresses are `44` or `46`. | Matching encoder suffix/revision, interface/strap and module wiring. |
 
-These are public component facts, not module presence or successful-device
-responses. The match of these parts to a fitted O2 module is open.
+These are public component facts. The driver uses `0x48` and `0x88` from
+these choices.
 
 ## Evidence classes and unresolved board facts
 
@@ -159,7 +202,9 @@ responses. The match of these parts to a fitted O2 module is open.
 | O2Cam uses MACE's secondary digital-camera source. | Inferred | The Technical Report p. 31 identifies its camera port. MACE pp. 15–16 describes a camera source. The board net is not shown. |
 | The manuals present the two video options as alternatives. | Inferred | The Technical Report presents alternatives but does not prove a physical or electrical exclusion. |
 | Digital Video Option connection to MACE general-purpose D1 inputs or outputs. | Unknown | No examined product source provides a board net map. Similar signal names are not enough to select this wiring. |
-| Frontend identities/revisions, I2C assignments, mux nets/reset, and DVO-to-GBE routing. | Unknown | The cited sources omit these details. The bounded driver files checked do not name them. |
+| I2C addresses, bus and detection of the module chips. | Established | IRIX `mvp.o`, [module chips](#module-chips-and-how-irix-identifies-them). A driver reading, not a board net list. |
+| Decoder is a SAA7111 family part, encoder a SAA7185 family part. | Inferred | The driver's chip numbers, register maps and addresses. |
+| Exact suffixes, the `0x68` and `0xb6` chips, mux nets/reset, and DVO-to-GBE routing. | Unknown | A module schematic or board photograph would settle them. |
 
 The connections listed as unknown above are not settled by any public source; a board schematic or an identified-board measurement would settle them.
 
