@@ -280,7 +280,7 @@ A sibling statement is never **established** for this chip; where the page leans
   `PBCLK` is 256x or 64x fs, `PSYNC` is fs and `PMCLK` is 256x or 128x fs. The figures were read as images, so the ratio lists are as drawn.
 - **Inferred** (arithmetic on the figure's ratio lists and the MT01 rate codes, p. 4-14; the figures do not print a code-to-ratio table). The 256x clock is the crystal divided by the one ratio that gives 256 x fs. XIN1 at 24.576 MHz: code 7 (96 kHz) divides by 1, 0 (48k) by 2, 1 (24k) by 4, 2 (12k) by 8, 4 (32k) by 3, 5 (16k) by 6, 3 (9.6k) by 10, 6 (8k) by 12. XIN2: code 11 (88.2k) by 1, 8 (44.1k) by 2, 9 (22.05k) by 4, 10 (11.025k) by 8. Code 14 (192 kHz) is 49.152 MHz by 1, or 24.576 MHz by 1 with the 128x output (MT02 bit 3), as the register text says. Code 15 (64 kHz) needs 49.152 MHz by 3: no ratio on the 24.576 MHz list gives it, and the figure as drawn does not show a path for it from 49.152 MHz either, so the 64 kHz path is unknown.
 - **Established as drawn** (figure 4-3, p. 4-15). With CCS04 bit 6 set, XIN1 passes through a divide-by-two stage before the ratio list, except for one rate-select condition the figure prints as `MT01[3:0] = 08h`. That code selects the XIN2 chain, so the label cannot be meant for XIN1; it is probably `0Eh`, the 192 kHz code (**inferred**, a figure typo). With bit 6 clear XIN1 goes to the ratio list directly.
-- **Established** (p. 4-13). Code 12 is 176.4 kHz and "forces to 128X mode only" (MT02 bit 3); code 15 is 64 kHz; the codes not listed, which include 13, are "reserved". **Unknown.** The clock path for code 12. Linux sets the 128x master-clock bit (MT02 bit 3) for every rate above 96 kHz, and 128 x 176.4 kHz is 22.5792 MHz, the XIN2 frequency. The figure cannot supply that clock: the ratio list above sends codes above 1011 from XIN1, no XIN1 ratio gives 256 x 176.4 kHz (45.1584 MHz), and the 128x output is a divide by two of the 256x clock, so neither chain yields 22.5792 MHz. The same halving would give code 14 only 12.288 MHz from a 24.576 MHz crystal, against the register text, so the figure may not hold for the 128x cases. A clock measurement on a real part, or a later datasheet's code 12 path, would settle it. **Unknown.** What code 13 selects (neither the IRIX driver nor Linux writes it) and the 64 kHz clock path. Would be settled by a later datasheet or a clock measurement on a real part.
+- **Established** (p. 4-13). Code 12 is 176.4 kHz and "forces to 128X mode only" (MT02 bit 3); code 15 is 64 kHz; the codes not listed, which include 13, are "reserved". **Inferred.** For code 12 at 128x, `PMCLK` is the XIN2 crystal undivided: 128 x 176.4 kHz is 22.5792 MHz, and neither 24.576 nor 49.152 MHz divides to it. Figure 4-3 does not draw this: its XIN2 selector label stops at code 11, and its 128x output halves the chain. Its halving also fails code 14 on a 24.576 MHz crystal, which the register text allows. The sibling VT1720 text lets `PMCLK` be "divided down from the internal clock, or 1:1, as needed" (VT1720 datasheet, PDF p. 36). **Unknown.** What code 13 selects (neither the IRIX driver nor Linux writes it) and the 64 kHz clock path. Would be settled by a later datasheet or a clock measurement on a real part.
 - **Established.** Every stream, record and S/PDIF output included, runs at one rate (p. 4-1).
 - **Established.** In slave mode the highest accepted master clock is 256x. AC'97 needs 512x.
 
@@ -489,7 +489,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 13 gaps fixed, 11 hardware-only, 21 model approximations listed below. Partial: code 12 clock path (the figure's chains cannot supply 22.5792 MHz).
+Last read at d24b4d56c5cb on 2026-12-24: 1 gaps fixed, 11 hardware-only, 21 model approximations listed below.
 - Soft reset (CCS00 bit 7) keeps CCS04 to CCS07 as the VT1720 sibling does, but unlike it reloads no EEPROM and does not hold the chip in reset; the bit does not self-clear.
 - EEPROM image is Revolution-shaped and invented beyond the subsystem pair; the 49.152 MHz crystal and GPIO bytes have no board evidence.
 - CCS07 bit 6 is held at 0, so the model reports no S/PDIF transmitter on the DM8.
@@ -497,7 +497,7 @@ Last read at 31e299e75343 on 2026-12-24: 13 gaps fixed, 11 hardware-only, 21 mod
 - Every complete converter frame is accepted; writes are not ignored while PDN is low.
 - Converter CCLK and select idle high, which the datasheet does not state (Linux expectation).
 - Rate code 13 (1101) keeps the previous rate.
-- MT01 bit 4 is ignored; the crystal and the 128x/256x ratio do not change timing, and the code 12, 13 and 15 clock paths are not modelled.
+- MT01 bit 4 is ignored; the crystal and the 128x/256x ratio do not change timing, and the code 12, 13 and 15 clock paths (code 12 inferred above, 13 and 15 unknown) are not modelled.
 - Terminal-count registers read zero, are write-only, and reload and repeat.
 - Undefined bytes inside a wider access (MT14 bits 31:24, CCS1B) read 0, ignore writes and are not logged.
 - MT register access width: any 1-to-4-byte access is served in one step.
