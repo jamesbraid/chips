@@ -26,8 +26,8 @@ No R14000 or R16000 manual is held, so each item is inferred for those parts.
 | SB | 13 | secondary block size: 0 is 16 words, 1 is 32 words | from SysAD[13] |
 | SK | 14 | SCCorEn: 0 retry through the corrector, 1 always through it | from SysAD[14] |
 | BE | 15 | MemEnd: 0 little-endian, 1 big-endian | from SysAD[15] |
-| SS | 18:16 | secondary-cache size: 0 is 512 KiB, then 1 MiB, 2, 4, 8, 16 MiB; 6 and 7 reserved | from SysAD[18:16] |
-| SC | 21:19 | SCClkDiv: 1 to 5 mean divide by 1, 1.5, 2, 2.5, 3; 0, 6, 7 reserved | from SysAD[21:19] |
+| SS | 18:16 | secondary-cache size: 0 is 512 KiB, 1 is 1 MiB, 2 is 2 MiB, 3 is 4 MiB, 4 is 8 MiB, 5 is 16 MiB; 6 and 7 reserved | from SysAD[18:16] |
+| SC | 21:19 | SCClkDiv: on the R10000, 1 to 5 mean divide by 1, 1.5, 2, 2.5, 3; on the R12000, 2 to 5 mean divide by 1.5, 2, 2.5, 3 and 7 is divide by 4 (testing); 0 and 6 are reserved, and 1 is reserved on the R12000 | from SysAD[21:19] |
 | DSD | 24 | R12000 only: delay speculative dirty, read-only, settable only at boot; reserved and zero on the R10000; R14000 and R16000 unknown | from SysAD[24] |
 | (reserved) | 25, 23:22 | read zero | 0 |
 | DC | 28:26 | primary data cache size, hardwired 011 (32 KiB) | hardwired |
@@ -37,7 +37,7 @@ Established for the R10000 (R10000 manual pp. 164-166 and 256; the VR10000 manua
 
 ## Clock-divisor codes
 
-Established (R10000 manual Table 8-1, p. 165; NEC UM4 Tables B-1, B-2 and C-1, pp. 346 and 357).
+Established (R10000 manual Table 8-1, p. 165; NEC UM4 Table 8-1, pp. 181-182, whose footnote makes EC code 12 R12000A only; NEC UM4 Tables B-1, B-2 and C-1, pp. 346 and 357).
 
 | Code | R10000 EC (SysClkDiv) | R12000 EC | R12000A EC | R10000 SC (SCClkDiv) | R12000 SC |
 | ---: | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Code 0 is reserved in both fields and codes 13 to 15 in EC. Before the mode load
 - **Reset value.** The Cold Reset exception text says Config is initialised with the boot mode bits. DC and IC read the hardwired 011, and the reserved bits read zero. Established (pp. 256 and 336). So the reset value is whatever the board drives: the page cannot give one number, and no board's strap network is documented (see [Board wiring](#where-the-mode-word-comes-from-by-board)).
 - **Soft reset.** The mode bits are not reloaded and Config is kept (CP0 registers are preserved). Established (p. 163). A cold reset is needed to change them.
 - **Initial state of other registers.** After a cold reset every register not in the exception's list is undefined and software must write each general register before reading it (pp. 160 and 336).
-- **Write rule.** The manual names bit 24 (R12000) as read-only and the cache size fields as hardwired. No full write mask for the other fields is given, so which bits software may change after reset is **unknown** for every family member. The manual's Config section (14.14) was re-read for this and gives only the field table with the two hardwired fields and the statement that bits 24:0 come from the mode bits at reset. The only field any shipped or public software is seen to write is K0: the IRIX source, the O2 PROM and Linux all rewrite it, so K0 is writable in practice (established). A mtc0 write test of each field on a part, reading it back after a cold reset, would settle it.
+- **Write rule.** The manual names bit 24 (R12000) as read-only (NEC UM4 p. 182, footnote) and the cache size fields as hardwired (NEC UM4 p. 230, Table 11-15). No full write mask for the other fields is given, so which bits software may change after reset is **unknown** for every family member. The manual's Config section (14.14) was re-read for this and gives only the field table with the two hardwired fields and the statement that bits 24:0 come from the mode bits at reset. The only field any shipped or public software is seen to write is K0: the IRIX source, the O2 PROM and Linux all rewrite it, so K0 is writable in practice (established). A mtc0 write test of each field on a part, reading it back after a cold reset, would settle it.
 
 ## Bring-up
 
@@ -128,3 +128,11 @@ The IP27 flash holds the mode word inside an 80-byte configuration record laid o
 | board wiring | [Where the mode word comes from by board](#where-the-mode-word-comes-from-by-board) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 4 hardware-only, 3 model approximations listed below. Partial: whether PROM 6.11 carries the `0x1211a785` word, only PROM 6.156 was checked.
+
+- Config writes: the model keeps every Config bit above K0 on a write (`target/mips/cpu-defs.c.inc`, preserve mask `0xFFFFFFF8`), where this page calls the writable set unknown. Partial: which bits software can write after reset.
+- Reset word: the R10000 model default is K0 3, SC and EC both divide by 2, SS 1 MiB, SB 128-byte, a fallback and no machine's measured word, where this page gives no reset value.
+- R16000: the model requires SS 3 to 5, SB 1 and 128-byte lines (`target/mips/r10k_cpu.c`), where this page only infers the R16000 field layout. Partial: the R16000 mode-word encoding, no R16000 manual held.
