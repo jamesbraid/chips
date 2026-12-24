@@ -42,7 +42,7 @@ Unknown: the data register text says a write starts a write cycle "if bit 1 of t
 
 ## Timing and ordering
 
-Established (pages 149 and 151): standard mode is 100 kHz and fast mode 400 kHz, selected by configuration bit 1. These are the specification's stated rates for the silicon and govern this page; the roughly 65 kHz that the example source's divider gives (see [Engine behaviour](#engine-behaviour-from-the-specifications-example-source)) is that older core's rate, which has no fast-mode logic. Unknown: whether the silicon's divider, or its input clock, differs from the example source so that standard mode really is 100 kHz; would be settled by measuring the clock-line period on an O2 in each mode. the 400 microsecond idle wait above; the interface is two 8-bit registers (page 149). The VINO Design Specification (099-8937-001 version 2.0, printed page 13), whose interface this block is stated to match, has a data access trigger one single-byte transfer with no queue and completion found by polling; that carries over to MACE by the page-149 statement (inferred). The MACE text gives no clock-by-clock phase for status changes. Control bit 2 held at 1 keeps the bus for the next byte after an acknowledged sent byte; 0 on the final byte releases it. A received byte always ends in STOP (the engine never drives acknowledge, see Engine behaviour), so hold has no effect on a read. Writing 0 to bit 0 forces idle and writing 1 has no effect.
+Established (pages 149 and 151): standard mode is 100 kHz and fast mode 400 kHz, selected by configuration bit 1. These are the specification's stated rates for the silicon and govern this page; the roughly 65 kHz that the example source's divider gives (see [Engine behaviour](#engine-behaviour-from-the-specifications-example-source)) is that older core's rate, which has no fast-mode logic. Unknown: whether the silicon's divider, or its input clock, differs from the example source so that standard mode really is 100 kHz; would be settled by measuring the clock-line period on an O2 in each mode. The interface is two 8-bit registers (page 149). The VINO Design Specification (099-8937-001 version 2.0, printed page 13), whose interface this block is stated to match, has a data access trigger one single-byte transfer with no queue and completion found by polling; that carries over to MACE by the page-149 statement (inferred). The MACE text gives no clock-by-clock phase for status changes. Control bit 2 held at 1 keeps the bus for the next byte after an acknowledged sent byte; 0 on the final byte releases it. A received byte always ends in STOP (the engine never drives acknowledge, see Engine behaviour), so hold has no effect on a read. Writing 0 to bit 0 forces idle and writing 1 has no effect.
 
 Established (example source): bit 4 rises from the data write strobe itself, so it is already high when software's first poll follows the write, and falls when the byte and its acknowledge phase finish, or, for a read, when the received byte is ready. IRIX's wait only waits while the bit is already high.
 
@@ -95,3 +95,22 @@ The specification says the chip has two I2C interfaces for external codecs (page
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 8 hardware-only, 14 model approximations listed below. Partial: whether a second I2C bus exists (the Library search came back degraded and did not return the spec's pin list); the access of `config_alias` (the README says rw is inferred, but `registers.toml` grades the item established, and `registers.md` was not regenerated because defs-gen writes the whole repository); the hardware-only items, which stay Unknown: alias write behaviour, the reset level versus edge and bits 3:1 after a pulse, narrower-than-8-byte access, a DATA write with control bit 1 set, repeated START on the silicon, the clock divider, bits 5:4 under a held line, and the MACE 1.0 difference.
+
+- Reset: the model resets on the rising edge of configuration bit 0 and clears configuration only on a cold reset.
+- Configuration reads: bits 5 and 4 read as 1 when the read succeeds, and the read is refused while a transfer owns the bus.
+- Pin overrides: a configuration write with bit 3 or 2 set is refused with a bus error and sets the sticky error.
+- Force idle: control bit 0 written 0 ends the transfer through the bus's end-of-transfer call, where the page says the lines are released without a STOP.
+- Acknowledge status: bit 5 reads 0 after reset and force idle leaves it unchanged, where the page's source sets it to 1 on each state clock while force idle is active.
+- Transfer busy: bit 4 never reads 1 after a DATA access, because each byte completes synchronously.
+- Read-ahead: a DATA read fetches its byte at the read, where the page's source returns a byte already fetched.
+- Hold on receive: with hold set, the next receive acknowledges the previous byte and the transfer continues, where the page says hold has no effect on a read.
+- NACK with hold: a NACK on an address or a sent byte with hold set keeps the selection, where the page says any NACK ends the transaction.
+- Bus error: bit 7 is set by DATA protocol misuse, a refused override write, an incompatible endpoint or a failed bus call, never by a read-back mismatch.
+- DATA write with bit 1 set: refused as a protocol misuse with a bus error, where the page leaves the case unknown.
+- Access width: any access other than an aligned 8-byte one is rejected as a failed memory transaction, where the page leaves narrower access unknown.
+- Alias: the configuration alias at `0x8` reads and writes configuration, where the page leaves its access unknown.
+- Timing: no wire timing, the fast-mode bit is stored with no effect, and there is no repeated START or clock stretching.
