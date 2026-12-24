@@ -259,7 +259,10 @@ IRIX 6.5.5 driver source stores force-hardware-reset together with master interr
   cycle both need a Reset Highest IUS command afterwards (page 20). Established.
 - Board side: INT2 local 0 bit 5 on the Indigo and mappable interrupt 0 bit 5 of INT3 on the Indy and Indigo2 (see Board wiring). The public IRIX 6.5.5
   source for the serial driver is interrupt driven and sets only interrupt-enable bits in WR1 (established).
-- Unknown: whether enabling WR1 bit 1 on a channel whose transmitter is enabled and idle raises transmit pending. The register file's wr1 entry says the line asserts while the buffer is empty; this section says pending is set when the buffer empties. Would be settled by the 1992 manual's WR1 text or a bare-metal test on a real chip.
+- Enabling WR1 bit 1 on a channel that is already idle raises no transmit interrupt: **inferred**. The product specification says IP is never set for a source
+  whose enable bit is clear (page 19), so an earlier emptying of the buffer leaves nothing latched. The IRIX 6.5.5 serial driver (source, own words) and Linux
+  `ip22zilog.c` (`ip22zilog_start_tx`) both write the first character themselves to start transmit interrupts. A bare-metal test on a real chip (set the bit on an idle
+  transmitter, read RR3) would settle it.
 
 ## DMA and descriptor formats
 
@@ -271,6 +274,8 @@ interrupt driven. Unknown: whether the WAIT/REQUEST or DTR/REQUEST pins reach an
 
 - RR1 (Figure 19, page 39): D4 parity error, D5 receive overrun, D6 CRC or framing error, D7 end of frame (SDLC), D0 all sent. The Indigo stand-alone
   diagnostic's pass test, `RR1 & 0x70 == 0`, is exactly the parity, overrun and framing bits (established).
+- RR1 bit 0 reads 0 while a character waits in the transmit buffer with the transmitter off, since that character has not been sent: **inferred** from the bit's name
+  (All Sent, Figure 19) and its use as the drain test by IRIX (6.5.5 source, own words) and the PROM. A bare-metal read of RR1 in that state would settle it.
 - Framing and overrun errors are buffered with the character they hit, and a framing error adds half a bit time before the search for the next start bit
   (page 23). Break is detected at both its start and its end (page 22) and raises an external/status interrupt (page 20). Established.
 - On a receiver overrun the IRIX driver does nothing special in the interrupt path beyond one step (established). In the IP12 `zduart.o` (the R3000 Indigo; the IP20 object is not held in this checkout and was not compared, so that it matches is inferred) the routine `mips_du_getchar` at `0x10002be4`, which the receive routine `du_rx` calls, reads RR0, and when bit 0 says a character is waiting reads RR1; if any of the parity, overrun or framing bits (mask `0x70`) is set it stores the error-reset command `0x30` to WR0 at once, then reads the data port and returns the RR1 bits above the character (disassembly, that routine read in full). What the receive routine then does with the bits is from the public IRIX 6.5.5 serial driver source (own words; the object's `du_rx` was not read in full): an overrun is counted in a per-port counter, and unless the line has input-parity-ignore set the character is kept as received, so an overrun alone never turns it into a NUL byte (only a parity or framing error does, and only with input-parity checking on). The interrupt handler has no special-receive branch of its own: the receive-pending bit of RR3 calls the same routine for every receive cause. A model that latches overrun in RR1 until the error-reset command is therefore enough.
@@ -336,14 +341,12 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 12 gaps fixed, 8 hardware-only, 9 model approximations listed below. Partial: whether enabling WR1 bit 1 raises transmit pending on an idle, enabled transmitter; what RR1 bit 0 reads while a character waits with the transmitter off (the register file gives only the idle and sending cases).
+Last read at d24b4d56c5cb on 2026-12-24: 14 gaps fixed, 8 hardware-only, 7 model approximations listed below.
 
 - WR7 prime resets to `0x20`, a value this page does not carry (ESCC layout).
 - Reset is zero for WR4 bit 2, WR11, WR14 bit 5, RR0 bit 6 and RR1, where the table has those bits set.
 - Local loopback does not put the transmitted byte on TxD, which this page's 1992 text says carries it.
-- Transmit pending is set only as a character leaves, so enabling WR1 bit 1 on an idle channel does not raise it.
 - External and status interrupts are never raised, though the PROM and IRIX enable them on the mouse channel.
 - Channel B's RR2 returns WR2 unmodified; this page says status modifies it.
 - An arriving character is dropped when the FIFO is full; this page says overrun is buffered with the character it hit.
-- RR1 bit 0 reads zero while a character waits with the transmitter off.
 - The other three lanes of each slot read zero and drop writes; the board's behaviour there is unknown.

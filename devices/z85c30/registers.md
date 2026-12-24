@@ -1,7 +1,7 @@
 <!-- generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9e02cbf0fbf7dea9055799ae4c405aabb22169f50c7046240e628b0045eab60b -->
+<!-- input sha256 778f4ecd093a6bef47e88db16a17efc05777aee84eedb0dfb74db355431d37fe -->
 
 # Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo
 
@@ -74,7 +74,7 @@ Transmit and receive status and external status. The PROM and IRIX poll bit 2 be
 
 ### Register `rr1`
 
-Special receive condition status. The PROM spins on bit 0 (all sent) before resetting a channel. A qtest can discriminate: bit 0 reads one when the transmitter is idle and zero while a byte is being sent.
+Special receive condition status. The PROM spins on bit 0 (all sent) before resetting a channel. A qtest can discriminate: bit 0 reads one when the transmitter is idle and zero while a byte is being sent (and, inferred, while one waits with the transmitter off).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -158,7 +158,7 @@ Command and pointer. Bits 2:0 select the register for the next control-port acce
 
 ### Register `wr1`
 
-Transmit and receive interrupt modes. The IRIX driver keeps a copy and ORs in the external-interrupt enable when a modem line must wake it; the PROM writes 1 on the mouse channel (external interrupt only) and leaves the others polled. A qtest can discriminate: with bit 1 set and the transmitter enabled, the channel's interrupt line asserts while the transmit buffer is empty.
+Transmit and receive interrupt modes. The IRIX driver keeps a copy and ORs in the external-interrupt enable when a modem line must wake it; the PROM writes 1 on the mouse channel (external interrupt only) and leaves the others polled. A qtest can discriminate: with bit 1 and master interrupt enable set, the channel's interrupt line asserts when a written byte leaves the transmit buffer; setting bit 1 on an already idle channel raises nothing (inferred, README Interrupts).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

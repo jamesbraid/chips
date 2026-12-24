@@ -99,7 +99,7 @@ width = 8
 reset = "unknown"
 grade = "established"
 from = "data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D"
-doc = "Transmit and receive interrupt modes. The IRIX driver keeps a copy and ORs in the external-interrupt enable when a modem line must wake it; the PROM writes 1 on the mouse channel (external interrupt only) and leaves the others polled. A qtest can discriminate: with bit 1 set and the transmitter enabled, the channel's interrupt line asserts while the transmit buffer is empty."
+doc = "Transmit and receive interrupt modes. The IRIX driver keeps a copy and ORs in the external-interrupt enable when a modem line must wake it; the PROM writes 1 on the mouse channel (external interrupt only) and leaves the others polled. A qtest can discriminate: with bit 1 and master interrupt enable set, the channel's interrupt line asserts when a written byte leaves the transmit buffer; setting bit 1 on an already idle channel raises nothing (inferred, README Interrupts)."
 
 [registers.wr1.fields]
 ext_int_enable = { bits = [0, 0], grade = "established" }
@@ -361,7 +361,7 @@ ro = 0xff
 reset = "unknown"
 grade = "established"
 from = "data sheet figure 19; PROM 4.0.5D 0xbfc17f80 (waits for bit 0 before a channel reset); IRIX serial driver du_rx"
-doc = "Special receive condition status. The PROM spins on bit 0 (all sent) before resetting a channel. A qtest can discriminate: bit 0 reads one when the transmitter is idle and zero while a byte is being sent."
+doc = "Special receive condition status. The PROM spins on bit 0 (all sent) before resetting a channel. A qtest can discriminate: bit 0 reads one when the transmitter is idle and zero while a byte is being sent (and, inferred, while one waits with the transmitter off)."
 
 [registers.rr1.fields]
 all_sent = { bits = [0, 0], grade = "established" }
