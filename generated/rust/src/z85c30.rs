@@ -1,7 +1,7 @@
 // @generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9e02cbf0fbf7dea9055799ae4c405aabb22169f50c7046240e628b0045eab60b
+// input sha256 778f4ecd093a6bef47e88db16a17efc05777aee84eedb0dfb74db355431d37fe
 // Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

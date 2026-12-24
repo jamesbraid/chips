@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 94e2d1f4d96b196e210963c94e346dc6fd7d9519cab25fce904cdb5d1527760b */
+/* input sha256 756588c492d304d3d73b4657202c74506d35d923adf5cfead0fce0a195b1ab9d */
 /* Cobalt (system ASIC of the SGI Visual Workstation 320 and 540): the CPU block
  * with its timer, and the interrupt controller */
 #ifndef COBALT_GEN_H
@@ -156,11 +156,12 @@
  * BoardResetAtPIIX4); other boards reboot through the PIIX4 reset control
  * register. A separate register from the memory block's error status at offset
  * 0x18. The PROM self-test also writes it: a read-modify-write that ORs in bit
- * 0 only when neither of two CMOS marker bytes is 0xa5 (a cold boot: it writes
- * 0xa5 to both, and every boot then zeroes both) (the value read is only ORed,
- * never tested), a store of 3 (bits 1 and 0) right after it stores 0xbb in
- * extended CMOS byte 0x8c, and a store of 1 on a second path whose caller was
- * not traced. What bit 1 does is unknown. Addresses: the Cobalt README.
+ * 0 when neither of two CMOS marker bytes is 0xa5 (it writes 0xa5 to both
+ * first, and the pass that finds them clears them, so warm boots reach the
+ * write too, inferred) (the value read is only ORed, never tested), a store of
+ * 3 (bits 1 and 0) right after it stores 0xbb in extended CMOS byte 0x8c, and a
+ * store of 1 from its serial command `rs`. What bit 1 does is unknown.
+ * Addresses: the Cobalt README.
  */
 /* cpu_reset: rw32, space cpu, reset unknown; SGI NT 4.0 HAL halborg.dll 1.3
  * (Recovery CD-1 v1.1), read as a listing, and the public Linux Visual

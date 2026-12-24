@@ -1,7 +1,7 @@
 // @generated from devices/uv_gru/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 df1e4c14aa0e3f07b0839f1925ca11290173b83c22bed86c4159ef9693b71b91
+// input sha256 70fa64b4a99a55e0d004c55f633bc2ffcff253222d4477a1871e341c026ed0c2
 // UV global reference unit (GRU): chiplet memory map, handles and instruction word
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -33,6 +33,16 @@ pub mod cbe_dw7 {
     pub mod ecause { // bits 51:32, inferred
         pub const SHIFT: u32 = 32;
         pub const MASK: u64 = 0xfffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod idef2upd { // bits 21:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x3fffff;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }

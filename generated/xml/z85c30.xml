@@ -2,7 +2,7 @@
 <!-- generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9e02cbf0fbf7dea9055799ae4c405aabb22169f50c7046240e628b0045eab60b -->
+<!-- input sha256 778f4ecd093a6bef47e88db16a17efc05777aee84eedb0dfb74db355431d37fe -->
 <genxml unit="z85c30" prefix="Z85C30" title="Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo">
   <doc>One Z85C30: two serial channels, A and B, behind four byte-wide bus ports. The CPU addresses a channel's control port and data port directly. Every other register is reached by writing its number into the low three bits of write register 0 through the control port, then reading or writing the control port once more; the pointer clears after that second access. The window space is bytes from the start of one chip's 16-byte block on the Indigo's peripheral controller (big-endian CPU view); the register spaces are the register numbers. Names and bit layouts are the Zilog product specification's. Grades: established means stated by the Zilog product specification or read in full from the Indigo PROM or IRIX serial driver; inferred means a reasoned reading; unknown means nothing held settles it. Reset values are from the SCC/ESCC User's Manual (1992) Table 2-7 for the Z85X30 family and only where every bit is defined; registers with undefined bits stay unknown (README, Reset values). Nothing was measured on a board. The prose is in devices/z85c30/README.md.</doc>
   <space name="z85c30_window" unit="byte"/>
@@ -21,7 +21,7 @@
     <field name="rx_available" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="RR1" size="1" grade="established" register="yes" offset="0x1" access="r" space="z85c30_rr" reset="unknown">
-    <doc>Special receive condition status. The PROM spins on bit 0 (all sent) before resetting a channel. A qtest can discriminate: bit 0 reads one when the transmitter is idle and zero while a byte is being sent.</doc>
+    <doc>Special receive condition status. The PROM spins on bit 0 (all sent) before resetting a channel. A qtest can discriminate: bit 0 reads one when the transmitter is idle and zero while a byte is being sent (and, inferred, while one waits with the transmitter off).</doc>
     <field name="end_of_frame" start="7" size="1" type="uint" grade="established"/>
     <field name="crc_framing_error" start="6" size="1" type="uint" grade="established"/>
     <field name="rx_overrun" start="5" size="1" type="uint" grade="established"/>
@@ -81,7 +81,7 @@
     <field name="pointer" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="WR1" size="1" grade="established" register="yes" offset="0x1" access="w" space="z85c30_wr" reset="unknown">
-    <doc>Transmit and receive interrupt modes. The IRIX driver keeps a copy and ORs in the external-interrupt enable when a modem line must wake it; the PROM writes 1 on the mouse channel (external interrupt only) and leaves the others polled. A qtest can discriminate: with bit 1 set and the transmitter enabled, the channel's interrupt line asserts while the transmit buffer is empty.</doc>
+    <doc>Transmit and receive interrupt modes. The IRIX driver keeps a copy and ORs in the external-interrupt enable when a modem line must wake it; the PROM writes 1 on the mouse channel (external interrupt only) and leaves the others polled. A qtest can discriminate: with bit 1 and master interrupt enable set, the channel's interrupt line asserts when a written byte leaves the transmit buffer; setting bit 1 on an already idle channel raises nothing (inferred, README Interrupts).</doc>
     <field name="wait_dma_enable" start="7" size="1" type="uint" grade="established"/>
     <field name="wait_dma_function" start="6" size="1" type="uint" grade="established"/>
     <field name="wait_dma_on_rx" start="5" size="1" type="uint" grade="established"/>

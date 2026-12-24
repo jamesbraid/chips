@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "247ccc19e801dd6c836a04c5fa51ffeb233c84bb921547013e52ddc740944a94",
+ "input_sha256": "8a9c63f01d892eba78530e6885151c1d4277cae654bb7da7f7514e38cf1398bd",
  "schema": "defs-flat/1",
  "source": "devices/hpc3_enet/registers.toml",
  "profile": "public",
@@ -559,28 +559,28 @@
    "kind": "register",
    "name": "tx_first_cur",
    "offset": 106496,
-   "access": "r",
+   "access": "rw",
    "width": 32,
    "count": 1,
    "stride": 4,
    "space": "hpc3",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification."
+   "from": "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification."
   },
   {
    "unit": "hpc3_enet",
    "kind": "register",
    "name": "tx_first_prev",
    "offset": 106500,
-   "access": "r",
+   "access": "rw",
    "width": 32,
    "count": 1,
    "stride": 4,
    "space": "hpc3",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler). Not in the HPC3 specification."
+   "from": "IRIX 6.5 base-release Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification."
   },
   {
    "unit": "hpc3_enet",

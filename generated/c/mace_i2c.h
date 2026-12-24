@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a073898659f89ab816f5dbdab5d4d67313821235b728ae06bb045b533c6ef944 */
+/* input sha256 fb0644220b008313cdddb5cbbac8deba5bd7b509608bd0123a2ba25ea8207d84 */
 /* O2 MACE two-wire (I2C) bus interface */
 #ifndef MACE_I2C_GEN_H
 #define MACE_I2C_GEN_H
@@ -44,13 +44,10 @@
 #define MACE_I2C_CONFIG_RESET_INPLACE (MACE_I2C_CONFIG_RESET_MASK << MACE_I2C_CONFIG_RESET_SHIFT)
 
 /*
- * Labelled reserved in the register table, with the note that it aliases the
- * configuration register above. Bits 5:0 only (established, printed page 150,
- * table 76). The table gives no access type; rw here follows the alias note
- * (inferred), and no write behaviour is specified (unknown; settled on a part
- * by writing the alias and reading it and the configuration register back).
- * This section records no access to it. Reset is the configuration register's,
- * not given separately.
+ * Labelled reserved in the register table, typed RW, bits 5:0, with the note
+ * that it aliases the configuration register above (established, printed page
+ * 150, table 76). Its reset is the configuration register's. No held software
+ * accesses it.
  */
 /* config_alias: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 149 to 156 and 181; pages 151 to 156 are the example source of
@@ -91,10 +88,11 @@
  * The register text says a write starts a write cycle when control bit 1 is
  * one, and a read starts a new read cycle. Control bit 1 is one for read in
  * table 77 (printed page 150), so the two tables disagree about the write case.
- * The disagreement is not resolved here (see
- * devices/mace_video_out/mace-video.md). The shipped IRIX video driver's read
- * and write routines store the chip address byte and the register number byte
- * through it and read it back after the transfer.
+ * The VINO specification has the same sentence and the same control table, and
+ * IRIX sends every byte with bit 1 clear, so the control table's sense is used;
+ * what a data write with bit 1 set does on silicon is unknown. The shipped IRIX
+ * video driver's read and write routines store the chip address byte and the
+ * register number byte through it and read it back after the transfer.
  */
 /* data: rw64, reset 0x0; census: 5 sites, 1 routines */
 #define MACE_I2C_DATA_OFFSET                         0x18u /* established */

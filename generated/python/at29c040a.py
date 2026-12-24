@@ -1,7 +1,7 @@
 """generated from devices/at29c040a/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 1dd6f62e6fb7ce9e9adc46e478b0bb16a29539e4559d4119d2bf01a88583747c
+input sha256 be7be5a3c9355542789633e66f32117def2bd5749b10b080c819738e292bca4a
 Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command cycles, product identification, polling and timing (O2 system ROM)"""
 
 UNIT = 'at29c040a'

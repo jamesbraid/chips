@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 19300f7ae4fa68e9d96bd9e29c17f5c211eaf7e783a9e5c89cb693d82aa408b4 */
+/* input sha256 faf3c48142c788c4be12770341b4c0d72c78f0622ba3101746071f5691bd7669 */
 /* O2 MACE serial port DMA channels: channel control, ring pointers and depth */
 #ifndef MACE_SERIAL_DMA_GEN_H
 #define MACE_SERIAL_DMA_GEN_H
@@ -58,8 +58,8 @@
  * Read pointer of each channel, in 32-byte blocks. On the transmit channel the
  * DMA engine owns it, and on the receive channel software owns it (established
  * for the ownership text, printed page 128). The printed register tables mark
- * both pointers read/write (printed pages 122 and 127), so whether a software
- * write to the engine-owned pointer is ignored is unknown.
+ * both pointers read/write (printed pages 122 and 127), so the effect of a
+ * software write to the engine-owned pointer is unknown.
  */
 /* channel_read_ptr: rw64, reset 0x0; published MACE 2.0 I/O ASIC specification:
  * register tables (printed pages 122 and 127), serial ring buffer registers and
@@ -93,9 +93,9 @@
 /*
  * Blocks of ring data in use, computed as the write pointer minus the read
  * pointer. Zero is empty and 127 is full (established, printed page 127, table
- * 59). Page 128 says equal pointers mean the ring is full on an input channel
- * and empty on an output channel, which conflicts with the depth-zero reading.
- * See devices/mace_serial_dma/mace-serial-dma.md.
+ * 59). Page 128 says equal pointers mean the ring is full on an input channel,
+ * which conflicts with this; equal as empty is taken (inferred). See
+ * devices/mace_serial_dma/mace-serial-dma.md.
  */
 /* channel_depth: r64, reset 0x0; published MACE 2.0 I/O ASIC specification:
  * register tables (printed pages 122 and 127), serial ring buffer registers and

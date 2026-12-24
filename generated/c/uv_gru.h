@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 df1e4c14aa0e3f07b0839f1925ca11290173b83c22bed86c4159ef9693b71b91 */
+/* input sha256 70fa64b4a99a55e0d004c55f633bc2ffcff253222d4477a1871e341c026ed0c2 */
 /* UV global reference unit (GRU): chiplet memory map, handles and instruction
  * word */
 #ifndef UV_GRU_GEN_H
@@ -26,6 +26,9 @@
 #define UV_GRU_CBE_DW7_ECAUSE_SHIFT                  32 /* inferred */
 #define UV_GRU_CBE_DW7_ECAUSE_MASK                   0xfffffull
 #define UV_GRU_CBE_DW7_ECAUSE_INPLACE (UV_GRU_CBE_DW7_ECAUSE_MASK << UV_GRU_CBE_DW7_ECAUSE_SHIFT)
+#define UV_GRU_CBE_DW7_IDEF2UPD_SHIFT                0 /* inferred */
+#define UV_GRU_CBE_DW7_IDEF2UPD_MASK                 0x3fffffull
+#define UV_GRU_CBE_DW7_IDEF2UPD_INPLACE (UV_GRU_CBE_DW7_IDEF2UPD_MASK << UV_GRU_CBE_DW7_IDEF2UPD_SHIFT)
 
 /*
  * First dword of a control block (the instruction word). Software fills dwords
@@ -73,8 +76,9 @@
 /*
  * Context configuration handle, dword 0: allocates control blocks and data
  * segment to a context and routes its interrupts. Dword 1 is the control block
- * allocation map, dwords 2 to 5 the eight address space ids, dwords 6 and 7 the
- * eight page size availability masks.
+ * allocation map (one bit per two blocks), dwords 2 to 5 eight 32-bit address
+ * space ids, dwords 6 and 7 eight 16-bit page size availability masks (bit n
+ * stands for page size code n of the TFH).
  */
 /* word CCH_DW0: 64 bits */
 #define UV_GRU_CCH_DW0_WIDTH                         64 /* inferred */

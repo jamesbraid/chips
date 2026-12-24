@@ -2,7 +2,7 @@
 <!-- generated from devices/uv_gru/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 df1e4c14aa0e3f07b0839f1925ca11290173b83c22bed86c4159ef9693b71b91 -->
+<!-- input sha256 70fa64b4a99a55e0d004c55f633bc2ffcff253222d4477a1871e341c026ed0c2 -->
 <genxml unit="uv_gru" prefix="UV_GRU" title="UV global reference unit (GRU): chiplet memory map, handles and instruction word">
   <doc>The GRU is reached through memory-mapped handles, not a flat register file. Constants are the driver's layout numbers. Words are the handle and control-block dwords; positions come from the driver's bitfield structs read least-significant first within each 64-bit dword, which the driver's own comments and shift macros confirm for the control-block word and are otherwise inferred from the declared field order and widths under the x86-64 and ia64 ABIs. Role text paraphrases the driver and is inferred.</doc>
   <struct name="CBE_DW7" size="8" grade="inferred">
@@ -10,6 +10,7 @@
     <field name="cbrexecstatus" start="56" size="8" type="uint" grade="inferred"/>
     <field name="cbrstate" start="52" size="4" type="uint" grade="inferred"/>
     <field name="ecause" start="32" size="20" type="uint" grade="inferred"/>
+    <field name="idef2upd" start="0" size="22" type="uint" grade="inferred"/>
   </struct>
   <struct name="CB_DW0" size="8" grade="established">
     <doc>First dword of a control block (the instruction word). Software fills dwords 1 to 7 first, then stores this one with the start bit set and flushes the line; the hardware overwrites status and substatus on completion. Positions agree with the driver's own shift macros for the low fields; the high fields follow the bitfield order.</doc>
@@ -26,7 +27,7 @@
     <field name="icmd" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="CCH_DW0" size="8" grade="inferred">
-    <doc>Context configuration handle, dword 0: allocates control blocks and data segment to a context and routes its interrupts. Dword 1 is the control block allocation map, dwords 2 to 5 the eight address space ids, dwords 6 and 7 the eight page size availability masks.</doc>
+    <doc>Context configuration handle, dword 0: allocates control blocks and data segment to a context and routes its interrupts. Dword 1 is the control block allocation map (one bit per two blocks), dwords 2 to 5 eight 32-bit address space ids, dwords 6 and 7 eight 16-bit page size availability masks (bit n stands for page size code n of the TFH).</doc>
     <field name="dsr_allocation_map" start="32" size="32" type="uint" grade="inferred"/>
     <field name="tfm_done_bit_enable" start="28" size="1" type="uint" grade="inferred"/>
     <field name="cause" start="24" size="4" type="uint" grade="inferred"/>

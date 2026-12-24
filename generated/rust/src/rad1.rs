@@ -1,7 +1,7 @@
 // @generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 cf18c57cea1dd5c9eca7a63bbad0f1bd74c587813465628e81bc5353874b6ba2
+// input sha256 546e81a538dddfd7c06e35357548e5cfa7882fd742c3a50062a6ed4b7832fb59
 // SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -183,9 +183,9 @@ pub mod pos_adat_in_b {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ust_latch { // bits 17:0, inferred
-        pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x3ffff;
+    pub mod subcode_position { // bits 17:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x3fff;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -233,9 +233,9 @@ pub mod pos_aes_in_b {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ust_latch { // bits 17:0, inferred
-        pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x3ffff;
+    pub mod subcode_position { // bits 17:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x3fff;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -283,9 +283,9 @@ pub mod pos_analog_b {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ust_latch { // bits 17:0, inferred
-        pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x3ffff;
+    pub mod out_frame_count { // bits 17:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x3fff;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -333,9 +333,19 @@ pub mod pos_adat_out_b {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ust_latch { // bits 17:0, inferred
+    pub mod subcode_block_count { // bits 17:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x3fff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod subcode_half { // bits 0:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x3ffff;
+        pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -383,9 +393,19 @@ pub mod pos_aes_out_b {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ust_latch { // bits 17:0, inferred
+    pub mod subcode_block_count { // bits 17:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x3fff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod subcode_half { // bits 0:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x3ffff;
+        pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }

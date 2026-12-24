@@ -1,7 +1,7 @@
 // @generated from devices/mbcs/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8504703c9aa43440cbfc321d0c92c2aefa59a0a93bcd661c3c84b69249a9c6fe
+// input sha256 f09f91236b598944b5330521047544999fb0f24499bb21e14a248aa5b9355ad8
 // RASC Core Services (MBCS): the register block a Core Services FPGA bitstream presents on the TIO FPGA port, as SGI's Linux driver defines it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 554160a79abd1990697f4c080356e41decf2845070555b486c7c1c641d515dbf */
+/* input sha256 0cc3a3a2cec196e2f5dc7db746a5a84202284132ec5edb5ef0b69ead47eb761a */
 /* TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it */
 #ifndef TIOCA_GEN_H
 #define TIOCA_GEN_H
@@ -31,7 +31,7 @@
  * initialises the GART, and sets bit 6 (AGP fast write enable) when every
  * function on the bus supports fast writes. Everything else is untouched. Name
  * and offset are the vendor header's definition (struct member ca_control1).
- * Access rw: established as established, because the provider changes single
+ * Access rw: established from software, because the provider changes single
  * bits by reading the register back and writing it (read-modify-write). Reset
  * value unknown: the header, the provider and the SHub 1 PROM reading state
  * none. The SHub 1 PROM clears bits 6:0 in a read-modify-write while attaching,
@@ -101,8 +101,8 @@
  * bit (36) to flush explicitly. On revision A hardware it pulses the flush with
  * the memory parameter cleared first (PV910244: the flush is ignored while the
  * table is cached), then restores the parameter. Name and offset are the vendor
- * header's definition (struct member ca_control2). Access rw: established as
- * established, because the provider changes single bits by reading the register
+ * header's definition (struct member ca_control2). Access rw: established from
+ * software, because the provider changes single bits by reading the register
  * back and writing it (read-modify-write). The flush bit is read back after
  * setting. Reset value unknown: the header, the provider and the SHub 1 PROM
  * reading state none. The SHub 1 PROM clears bits 25:16 and the 13-bit field at
@@ -646,7 +646,7 @@
  * Interrupt mask. The provider clears the GART fetch error bit (enables it);
  * the sense of the mask bit is the provider's use. Name and offset are the
  * vendor header's definition (struct member ca_int_mask). Access rw:
- * established as established (read-modify-write). The provider clears the GART
+ * established from software (read-modify-write). The provider clears the GART
  * fetch error bit to unmask it, so a set bit masks the interrupt: inferred from
  * the unmask comment. Reset value unknown: the header, the provider and the
  * SHub 1 PROM reading state none. The SHub 1 PROM writes 0xffffffffffdfc01e

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 90e5bc9dee54bcc802bfa5b078bc6fc3a89e470cf1c7a7dbc7a90163f2459e1d */
+/* input sha256 78d822d5d535aefaa0251e4078949a2ca32e673531689f03c8af403faaed986f */
 /* O2 MACE PCI host bridge control registers */
 #ifndef MACE_PCI_GEN_H
 #define MACE_PCI_GEN_H
@@ -148,7 +148,7 @@
  * attached bus. Write-only, word accesses only (established, printed page 162,
  * Table 82).
  */
-/* config_addr: w32, reset unknown; census: 15 sites, 6 routines */
+/* config_addr: w32, reset 0x0; census: 15 sites, 6 routines */
 #define MACE_PCI_CONFIG_ADDR_OFFSET                  0xcf8u /* established */
 
 /*
@@ -156,7 +156,7 @@
  * missing device gives a master abort, and the specification gives no value to
  * return for it (established, printed pages 161 to 163).
  */
-/* config_data: rw32, reset unknown; census: 25 sites, 6 routines */
+/* config_data: rw32, reset 0x0; census: 25 sites, 6 routines */
 #define MACE_PCI_CONFIG_DATA_OFFSET                  0xcfcu /* established */
 
 /* established */

@@ -1,7 +1,7 @@
 // @generated from devices/mace_i2c/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a073898659f89ab816f5dbdab5d4d67313821235b728ae06bb045b533c6ef944
+// input sha256 fb0644220b008313cdddb5cbbac8deba5bd7b509608bd0123a2ba25ea8207d84
 // O2 MACE two-wire (I2C) bus interface
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -72,7 +72,7 @@ pub mod config {
         }
     }
 }
-/// Labelled reserved in the register table, with the note that it aliases the configuration register above. Bits 5:0 only (established, printed page 150, (established)
+/// Labelled reserved in the register table, typed RW, bits 5:0, with the note that it aliases the configuration register above (established, printed page (established)
 pub mod config_alias {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x8;

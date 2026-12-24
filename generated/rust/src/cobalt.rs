@@ -1,7 +1,7 @@
 // @generated from devices/cobalt/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 94e2d1f4d96b196e210963c94e346dc6fd7d9519cab25fce904cdb5d1527760b
+// input sha256 756588c492d304d3d73b4657202c74506d35d923adf5cfead0fce0a195b1ab9d
 // Cobalt (system ASIC of the SGI Visual Workstation 320 and 540): the CPU block with its timer, and the interrupt controller
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

@@ -1,7 +1,7 @@
 """generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 cd42e66e99131fd2a133c09d481e0b5fbc65cc93b3dfa3d445af3e5b61e37e2a
+input sha256 5bb0caaed777ef8fef653029ef2bdd2e2d7695a32d9952a39c6b1c2daf2f33fe
 O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port"""
 
 UNIT = 'mace_ethernet'

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 90e5bc9dee54bcc802bfa5b078bc6fc3a89e470cf1c7a7dbc7a90163f2459e1d */
+/* input sha256 78d822d5d535aefaa0251e4078949a2ca32e673531689f03c8af403faaed986f */
 /* O2 MACE PCI host bridge control registers */
 /* Names are MACE_PCI_*; name source: ours (A register carries name_source
  * public when its own name is the spelling a public document prints: the NetBSD
@@ -70,11 +70,13 @@ REG32(MACE_PCI_REV, 0xc)
  * MACE_PCI_CONFIG_ADDR; Linux asm/ip32/mace.h struct mace_pci config_addr; MACE
  * I/O ASIC Specification, chip revision 2.0, table 82 (CONFIG_ADDRESS)) */
 REG32(MACE_PCI_CONFIG_ADDR, 0xcf8)
+#define MACE_PCI_CONFIG_ADDR_RESET 0x0u /* established */
 
 /* established; name source: public (NetBSD sys/arch/sgimips/mace/macereg.h
  * MACE_PCI_CONFIG_DATA; Linux asm/ip32/mace.h struct mace_pci config_data; MACE
  * I/O ASIC Specification, chip revision 2.0, table 82 (CONFIG_DATA)) */
 REG32(MACE_PCI_CONFIG_DATA, 0xcfc)
+#define MACE_PCI_CONFIG_DATA_RESET 0x0u /* established */
 
 #define MACE_PCI_BASE 0x1f080000u /* established */
 

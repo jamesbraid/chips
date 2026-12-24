@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 247ccc19e801dd6c836a04c5fa51ffeb233c84bb921547013e52ddc740944a94 */
+/* input sha256 8a9c63f01d892eba78530e6885151c1d4277cae654bb7da7f7514e38cf1398bd */
 /* SGI HPC3 Ethernet DMA channels (Indy) */
 #ifndef HPC3_ENET_GEN_H
 #define HPC3_ENET_GEN_H
@@ -242,8 +242,9 @@
 /*
  * Receive current descriptor pointer. The specification does not list it. The
  * IRIX driver writes it at initialisation with the descriptor it marks
- * end-of-chain, and reads it after the receive channel stops. How the hardware
- * updates it is not settled; see devices/hpc3_enet/README.md.
+ * end-of-chain (the PROM with the first descriptor of the ring), and reads it
+ * after the receive channel stops. How the hardware updates it is not settled;
+ * see devices/hpc3_enet/README.md.
  */
 /* rx_cur_desc: rw32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
  * driver object (initialisation and interrupt handler). Not in the HPC3
@@ -252,21 +253,24 @@
 
 /*
  * First descriptor of the packet in progress. The specification does not list
- * it. The IRIX driver reads it. Its update rule is unknown.
+ * it. The IRIX driver reads it and the PROM reads and writes it. Its update
+ * rule is unknown.
  */
-/* tx_first_cur: r32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
- * driver object (transmit path and interrupt handler). Not in the HPC3
- * specification. */
+/* tx_first_cur: rw32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
+ * driver object (transmit path and interrupt handler); IP24 PROM 5.3 Rev B10
+ * writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification. */
 #define HPC3_ENET_TX_FIRST_CUR_OFFSET                0x1a000u /* inferred */
 
 /*
  * First descriptor of the previous packet. The specification does not list it.
  * The IRIX driver reads it while the transmit channel is active, to reclaim
- * transmit descriptors. Its update rule is unknown.
+ * transmit descriptors, and the PROM reads and writes it. Its update rule is
+ * unknown.
  */
-/* tx_first_prev: r32, space hpc3, reset unknown; IRIX 6.5 base-release Ethernet
- * driver object (transmit path and interrupt handler). Not in the HPC3
- * specification. */
+/* tx_first_prev: rw32, space hpc3, reset unknown; IRIX 6.5 base-release
+ * Ethernet driver object (transmit path and interrupt handler); IP24 PROM 5.3
+ * Rev B10 writes it (0x9fc1a300 to 0x9fc1a310). Not in the HPC3 specification.
+ */
 #define HPC3_ENET_TX_FIRST_PREV_OFFSET               0x1a004u /* inferred */
 
 /*

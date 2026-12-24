@@ -2,7 +2,7 @@
 <!-- generated from devices/mace_serial_dma/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 19300f7ae4fa68e9d96bd9e29c17f5c211eaf7e783a9e5c89cb693d82aa408b4 -->
+<!-- input sha256 faf3c48142c788c4be12770341b4c0d72c78f0622ba3101746071f5691bd7669 -->
 <genxml unit="mace_serial_dma" prefix="MACE_SERIAL_DMA" title="O2 MACE serial port DMA channels: channel control, ring pointers and depth" from="published MACE 2.0 I/O ASIC specification: register tables (printed pages 122 and 127), serial ring buffer registers and ring placement (printed pages 127 and 128), packet formats (printed pages 129 and 130)">
   <doc>MACE serial DMA block for one serial port: the transmit and receive channel control, read and write pointers and depth. Offsets are from the port block base (constant BASE for port 1, PORT2_BASE for port 2; the two blocks use the same offsets). Index 0 of each register is the transmit channel and index 1 is the receive channel. The ring interrupt causes are in mace_isa, and the packet formats and ring placement are in devices/mace_serial_dma/mace-serial-dma.md.</doc>
   <enum name="serial_ring">
@@ -29,7 +29,7 @@
     <field name="threshold" start="5" size="3" type="serial_threshold" grade="established"/>
   </struct>
   <struct name="CHANNEL_READ_PTR" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification: register tables (printed pages 122 and 127), serial ring buffer registers and ring placement (printed pages 127 and 128), packet formats (printed pages 129 and 130)" register="yes" offset="0x8" access="rw" count="2" stride="32" reset="0x0">
-    <doc>Read pointer of each channel, in 32-byte blocks. On the transmit channel the DMA engine owns it, and on the receive channel software owns it (established for the ownership text, printed page 128). The printed register tables mark both pointers read/write (printed pages 122 and 127), so whether a software write to the engine-owned pointer is ignored is unknown.</doc>
+    <doc>Read pointer of each channel, in 32-byte blocks. On the transmit channel the DMA engine owns it, and on the receive channel software owns it (established for the ownership text, printed page 128). The printed register tables mark both pointers read/write (printed pages 122 and 127), so the effect of a software write to the engine-owned pointer is unknown.</doc>
     <field name="block_index" start="5" size="7" type="uint" grade="established"/>
   </struct>
   <struct name="CHANNEL_WRITE_PTR" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification: register tables (printed pages 122 and 127), serial ring buffer registers and ring placement (printed pages 127 and 128), packet formats (printed pages 129 and 130)" register="yes" offset="0x10" access="rw" count="2" stride="32" reset="0x0">
@@ -37,7 +37,7 @@
     <field name="block_index" start="5" size="7" type="uint" grade="established"/>
   </struct>
   <struct name="CHANNEL_DEPTH" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification: register tables (printed pages 122 and 127), serial ring buffer registers and ring placement (printed pages 127 and 128), packet formats (printed pages 129 and 130)" register="yes" offset="0x18" access="r" count="2" stride="32" reset="0x0">
-    <doc>Blocks of ring data in use, computed as the write pointer minus the read pointer. Zero is empty and 127 is full (established, printed page 127, table 59). Page 128 says equal pointers mean the ring is full on an input channel and empty on an output channel, which conflicts with the depth-zero reading. See devices/mace_serial_dma/mace-serial-dma.md.</doc>
+    <doc>Blocks of ring data in use, computed as the write pointer minus the read pointer. Zero is empty and 127 is full (established, printed page 127, table 59). Page 128 says equal pointers mean the ring is full on an input channel, which conflicts with this; equal as empty is taken (inferred). See devices/mace_serial_dma/mace-serial-dma.md.</doc>
     <field name="blocks" start="5" size="7" type="uint" grade="established"/>
   </struct>
   <constant name="BASE" value="0x1f318000" grade="established"/>

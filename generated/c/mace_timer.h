@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9c6036d99c3545babebfcfdcab92cf7eb9b7c0f6342fc018f30cf7727f5e7053 */
+/* input sha256 e75ffd010977b258f3cb4573494e456953392c328f411cb017435b57c83b982c */
 /* O2 MACE free-running counter, three compare registers and audio and video
  * time stamps */
 #ifndef MACE_TIMER_GEN_H
@@ -64,9 +64,9 @@
  * Audio time stamp pair of the capture channel. A 64-bit read of a pair returns
  * UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last
  * counted sample, and MSC is the sample pair count. MSC is writable so software
- * can clear it (established, printed page 63 and the table on printed page
- * 147). Section 7.2.1 of the same chapter swaps the two offsets in its prose;
- * the table and the figure on page 63 agree with this layout.
+ * can clear it (established, printed page 63 and the register table on printed
+ * page 148). Section 7.2.1 of the same chapter swaps the two offsets in its
+ * prose; the table and the figure on page 63 agree with this layout.
  */
 /* audio_in: rw64, reset unknown; census: 1 sites, 1 routines */
 #define MACE_TIMER_AUDIO_IN_OFFSET                   0x20u /* established */
@@ -81,9 +81,9 @@
  * Audio time stamp pair of the playback 1 channel. A 64-bit read of a pair
  * returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at
  * the last counted sample, and MSC is the sample pair count. MSC is writable so
- * software can clear it (established, printed page 63 and the table on printed
- * page 147). Section 7.2.1 of the same chapter swaps the two offsets in its
- * prose; the table and the figure on page 63 agree with this layout.
+ * software can clear it (established, printed page 63 and the register table on
+ * printed page 148). Section 7.2.1 of the same chapter swaps the two offsets in
+ * its prose; the table and the figure on page 63 agree with this layout.
  */
 /* audio_out1: rw64, reset unknown; census: 1 sites, 1 routines */
 #define MACE_TIMER_AUDIO_OUT1_OFFSET                 0x28u /* established */
@@ -98,9 +98,9 @@
  * Audio time stamp pair of the playback 2 channel. A 64-bit read of a pair
  * returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at
  * the last counted sample, and MSC is the sample pair count. MSC is writable so
- * software can clear it (established, printed page 63 and the table on printed
- * page 147). Section 7.2.1 of the same chapter swaps the two offsets in its
- * prose; the table and the figure on page 63 agree with this layout.
+ * software can clear it (established, printed page 63 and the register table on
+ * printed page 148). Section 7.2.1 of the same chapter swaps the two offsets in
+ * its prose; the table and the figure on page 63 agree with this layout.
  */
 /* audio_out2: rw64, reset unknown; census: 1 sites, 1 routines */
 #define MACE_TIMER_AUDIO_OUT2_OFFSET                 0x30u /* established */

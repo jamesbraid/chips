@@ -12,7 +12,7 @@
 | [at29c040a/](at29c040a/README.md) | AT29C040A: byte-load program cycle, polling and block locks | Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256... |
 | [baseio/](baseio/README.md) | BaseIO and BaseIO-G: the XIO I/O board of the Origin 2000 and Onyx2 | Status: research draft, not independently reviewed. |
 | [bcm5701/](bcm5701/README.md) | Broadcom BCM5701 gigabit Ethernet controller on the IO9 | Also searched as: bcm570x, BCM5700 family, Tigon3 (the "tg" or "bge" driver in IRIX), if_tg. |
-| [bcm5704/](bcm5704/README.md) | Broadcom BCM5704 dual-MAC gigabit Ethernet controller (candidate for the Altix 330's "Broadcom Dual GigE"), under tg3 | The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part whose number no source read prints... |
+| [bcm5704/](bcm5704/README.md) | Broadcom BCM5704 dual-MAC gigabit Ethernet controller (candidate for the Altix 330's "Broadcom Dual GigE"), under tg3 | The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part. |
 | [bedrock/](bedrock/README.md) | Bedrock | Also called: the IP35 node controller, the Origin 3000, Origin 300/350, Onyx 350 and Fuel/Tezro hub ASIC (the SN1... |
 | [bedrock_ii/](bedrock_ii/README.md) | Bedrock I/O interface (II) | The I/O interface is the Bedrock's crosstalk port: the unit a crossbar or XBridge talks to, and the unit that... |
 | [bedrock_lb/](bedrock_lb/README.md) | Bedrock local block (LB) | The local block is the Bedrock unit that holds the node's identity and control registers. |

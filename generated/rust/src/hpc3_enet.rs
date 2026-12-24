@@ -1,7 +1,7 @@
 // @generated from devices/hpc3_enet/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 247ccc19e801dd6c836a04c5fa51ffeb233c84bb921547013e52ddc740944a94
+// input sha256 8a9c63f01d892eba78530e6885151c1d4277cae654bb7da7f7514e38cf1398bd
 // SGI HPC3 Ethernet DMA channels (Indy)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -447,7 +447,7 @@ pub mod rx_cur_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x18000;
 }
-/// First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it. Its update rule is unknown. (inferred)
+/// First descriptor of the packet in progress. The specification does not list it. The IRIX driver reads it and the PROM reads and writes it. Its update  (inferred)
 pub mod tx_first_cur {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1a000;

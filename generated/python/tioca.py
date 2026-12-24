@@ -1,7 +1,7 @@
 """generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 554160a79abd1990697f4c080356e41decf2845070555b486c7c1c641d515dbf
+input sha256 0cc3a3a2cec196e2f5dc7db746a5a84202284132ec5edb5ef0b69ead47eb761a
 TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it"""
 
 UNIT = 'tioca'
