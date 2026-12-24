@@ -13,10 +13,10 @@ Sources:
 - **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16,
   1996. Stored as `references/documents/specs/mace-specification.pdf`. Page
   numbers are the printed ones.
-- Public Linux driver `drivers/input/serio/maceps2.c` at
-  `c339f4010dea`, the pinned `references/code/linux` revision, which was re-read
-  for the software expectations below. These show what software expects. They do
-  not prove hardware behaviour.
+- Public Linux driver `drivers/input/serio/maceps2.c` at `c339f4010dea`, the pinned `references/code/linux`
+  revision, which was re-read for the software expectations below. The open sequence (`0x21` then `0x1a`), the 50 us
+  write poll and the receive-full read are also in the copy at `db2ddb87143519e20a95aa36c60b36107b736a58`. These
+  show what software expects. They do not prove hardware behaviour.
 
 ## Address map and serial frame
 
@@ -106,7 +106,7 @@ how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard 
   write the byte to the Transmit Buffer, then write Control back as the saved low byte ORed with `0x12` (bit 1 transmit enable and bit 4 clock enable). In IRIX all of
   that is `outb` (`0x1154`): the Control write of `0`, the 100 us delay (`0x1198`) and the write-back (`a2 | 0x12 | saved`, with `a2` zero at its only caller,
   `_pckm_pollcmd` at `0x1230`). The idle wait is the separate helper `pckm_sendok` (`0x13d0`), which `outb` calls between the save and the Control write: it
-  polls Status (`+0x18`) every 2 us until bit 2 (transmission in progress) and bit 5 (reception in progress) are both clear, giving up after 20834 polls (about a quarter of a second) and
+  polls Status (`+0x18`) every 2 us until bit 2 (transmission in progress) and bit 5 (reception in progress) are both clear, giving up after 20834 polls (the count is loaded at `0x13e0` and `us_delay(2)` is called at `0x13e8`: about 42 ms of delay plus the reads) and
   returning either way. NetBSD's `macekbc_send_devcmd` does the same steps inline and waits for bit 3 (transmit buffer empty) for up to 1 000 polls
   of 10 us, as Linux does. The 100 us matches the specification's statement that the
   device polls the clock at 100 us intervals. NetBSD's comment calls the Control write of `0` "disable TX/RX, inhibit clock", so bit 4
@@ -161,8 +161,10 @@ description language. What it says is established as printed; that the shipped c
 inferred, since the source carries edited defaults (a commented-out earlier value) and a register order that
 disagrees with table 70. Read in full, it answers several questions the tables leave open:
 
-- Defaults: status resets to `0x08` (transmit buffer empty set) and control to `0x10`; the commented value beside the
-  transmit-empty default is false, so the table's reset of 0 for that bit matches an earlier revision of the source.
+- Defaults: status resets to `0x08` (transmit buffer empty set) and control to `0x10`. The status default does not
+  decide bit 1 (clock enabled): the source drives that bit from the clock-output logic, which gives 1 under the
+  control default, as in the table. The commented value beside the transmit-empty default is false, so the table's
+  reset of 0 for that bit matches an earlier revision of the source.
 - Receive: the receive-full flag is cleared by a read of the receive buffer and by nothing else, and set when the
   stop bit has been sampled whether or not the frame had an error, so a bad frame is stored and flagged. The parity
   and framing flags are rewritten at every received frame (parity starts at 1 and takes the exclusive-or of the data
@@ -259,9 +261,11 @@ programmed I/O.
 - The keyboard bank is at `0x1f320000` and the mouse bank at `0x1f320020`; the interrupt requests are ISA status bits
   9 and 11, which join CRIME slot 5 (established, [mace] 125, 179 and 181). Linux binds them to its keyboard and mouse
   interrupt numbers (established).
-- Both external connectors are 6-pin mini-DIN with the same pinout: pin 1 data, pin 3 ground, pin 4 +5 V power, pin 5
-  clock, pins 2 and 6 reserved (established, SGI *O2 Workstation Hardware Reference Guide*, 007-3275-002, 1996,
-  appendix A, table A-4, printed page 184). The data and clock are the open-collector lines of the port.
+- Both external connectors are 6-pin mini-DIN with the same pinout: pin 1 data, pin 3 ground, pin 4 +5 V power, pin
+  5 clock, pins 2 and 6 reserved (established, SGI *O2 Workstation Hardware Reference Guide*, 007-3275-002, 1996,
+  appendix A, table A-4, printed page 184). The port is isolated from the 5 V interface by an external
+  open-collector buffer (established, [mace] 139), and the clock is an open-collector signal (established, [mace]
+  141).
 - Unknown: the pull-up resistors and where the clock-enable output gates the clock line on the board; would be
   settled by an O2 motherboard schematic (not held; no held guide shows the board circuit).
 
@@ -300,3 +304,4 @@ programmed I/O.
 - The host's inhibit and resume sequence on the clock line, as a hardware
   contract. The send sequence of two drivers is above; the IBM PS/2 electrical
   or protocol source that would confirm it is not in the repository.
+- Whether the receive word's bits 15:8 show the status from before or after a read clears receive-full. Smallest test: with a byte waiting, read the receive word and then status, on a real O2, and compare bit 4 of each.

@@ -32,3 +32,25 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | board wiring | [Board wiring](mace-ps2.md#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 11 hardware-only, 17 model approximations listed below. Partial: the power-up levels of status bits 0 (clock level) and 3 (transmit-empty).
+
+- Status bit 0 (clock level) reads 1 whenever the clock is permitted; the page leaves the external clock level's reset unfixed.
+- Status bit 1 follows the gated clock (clock enable set, reset clear, no inhibit, receive buffer empty); the register text ties it to control bit 4 alone.
+- Transmit-in-progress and reception-in-progress (status bits 2 and 5) are never set, since there is no shift timing.
+- No serial timing: a frame moves as one byte, with no clock period and no 100 us settling.
+- Transmit-empty reads 1 after reset; the table says 0.
+- Transmit-empty returns to 1 as soon as a frame is sent; the design source waits for the device's line-control bit first.
+- Control bit 1 (transmit enable) stays set after a send.
+- A frame arriving while the receive buffer is full or a byte is waiting to send is refused, and the device keeps it.
+- A transmit write while a byte is pending, or with reset set, is refused.
+- Asserting reset drops the pending transmit byte and the received byte at once; bytes still queued in the keyboard or mouse stay.
+- Control bits 6 and 7 are reserved, so the I/O test mode is absent.
+- Peripheral bytes always arrive with good parity and framing, so the error flags stay 0 in a running machine.
+- The receive word's status alias shows status from before the read clears receive-full.
+- The poll bits (10 and 12) are set without the interrupt enables and stay out of the slot 5 request (the mask keeps bits 9 and 11 only).
+- A mouse command is answered before the packets the mouse has streamed, which are dropped; that answer order is inferred from the mouse protocol notes.
+- There is no transmit-enable timeout.
+- Narrower or misaligned reads return 0, such writes are dropped, and both log a guest error.
