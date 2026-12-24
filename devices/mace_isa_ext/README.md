@@ -20,7 +20,7 @@ RAM depending on the model fitted (established, [mace] 121).
 
 ## Which register each slice is
 
-Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC parallel-port register numbers, so data, status, control, EPP address and EPP data. The shipped `ecplp.o` touches exactly those slices, and the roles of `0x300` and `0x400` are by position only (inferred; detail on [the ECP parallel port page](../ecplp/README.md)). ECP block: only the extended control register at `0x8200` is reached by a constant address in shipped code, so the register table lists it alone. The FIFO and configuration slices at `0x8000` and `0x8100` follow the PC ECP layout and no shipped object accesses them (inferred; the census has no site on either). The calendar clock's user RAM (registers 14 and 15 onward) has no rows either, because no held code reaches it by constant address; its spacing is the open question under Errata below.
+Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC parallel-port register numbers, so data, status, control, EPP address and EPP data. The shipped `ecplp.o` touches exactly those slices, and the roles of `0x300` and `0x400` are by position only (inferred; detail on [the ECP parallel port page](../ecplp/README.md)). ECP block: only the extended control register at `0x8200` is reached by a constant address in shipped code, so the register table lists it alone. The FIFO and configuration slices at `0x8000` and `0x8100` follow the PC ECP layout and no shipped object accesses them (inferred; the census has no site on either). Register 14 (`0x20e00`, the first user RAM byte) has one row, `rtc`, from five census sites in three routines. Registers 15 onward have no rows because the census, which does not cover the IP32 PROM, has no site on them; the PROM does use registers `0x37` to `0x3f` at 256-byte spacing (see [the MACE coverage page](../mace/coverage.md#calendar-clock-user-ram-base-register-and-size-established-the-stride-conflicts-with-the-specification)). The spacing the hardware decodes is the open question under Errata below.
 
 ## Reset values
 
@@ -99,8 +99,8 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 - The calendar clock NVRAM routine in IRIX reads one byte at a time with a one-byte step from base register `0x0e`,
   although every other register is 256 bytes apart: the two cannot both describe one chip. The IRIX clock structure
   pads each of the fourteen time and control registers to 256 bytes on this platform but declares the RAM that follows
-  as plain consecutive bytes, while the same header scales its bank 1 register offsets by 256; so the one-byte step is
-  most likely an oversight in the unused NVRAM routine rather than a hardware decode (inferred; no held code calls
+  as plain consecutive bytes, while the same header scales its bank 1 register offsets by 256 (read from the IRIX 6.5.7
+  `sys/ds17287.h` header); so the one-byte step is most likely an oversight in the unused NVRAM routine rather than a hardware decode (inferred; no held code calls
   it). Unknown which the hardware decodes. Settled by the read-back test in
   [the MACE coverage page](../mace/coverage.md#calendar-clock-user-ram-base-register-and-size-established-the-stride-conflicts-with-the-specification):
   write distinct bytes to user RAM registers 14 and 15 at the 256-byte spacing, then read the consecutive addresses.
@@ -109,9 +109,12 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 
 ## Board wiring
 
-- The external space carries the TI Super I/O at offsets 0 to `0x1ffff`, the Dallas clock at `0x20000`, and nothing
-  decoded at `0x30000` (established, [mace] 133, table 68). The clock chip's alarm output connects to the power-on
-  circuit and its interrupt to MACE ([mace] 121 and 133).
+- The external space carries the TI Super I/O at offsets 0 to `0x1ffff` and the Dallas clock at `0x20000`; `0x30000`
+  is marked for future expansion (established, [mace] 133, table 68). The clock has a decoded range of 256 registers
+  ([mace] 133, section 5.4), so at 256 bytes each it spans `0x20000` to `0x2ffff`. The clock chip's alarm output
+  connects to the power-on circuit and its interrupt to MACE ([mace] 121 and 133). Unknown: what an access from
+  `0x28000` to `0x2ffff` returns, past the DS1685's 7-bit register space, and what one at `0x30000` returns; would be
+  settled by reads on real hardware.
 - Parallel connector pinout: IEEE 1284-C, see [mace_isa](../mace_isa/README.md#board-wiring). Serial connector pinout:
   [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#board-wiring).
 
@@ -135,3 +138,12 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 7 hardware-only, 4 model approximations listed below.
+
+- The parallel block and the ECP register at `0x8200` are not modelled: reads return 0 and log as unimplemented, where the page leaves the reset unknown.
+- Unmapped slices in `0x0` to `0x1ffff` also read 0 and log; the page leaves the error behaviour unknown.
+- The clock window decodes register `offset >> 8` in every byte lane; the page leaves the decoding lane unknown.
+- The clock window is 32 KiB (`0x20000` to `0x27fff`), half the specification's range; `0x28000` to `0x2ffff` reads 0 and logs, where the page leaves the value unknown.
