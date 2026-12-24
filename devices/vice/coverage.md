@@ -43,7 +43,7 @@ interrupt enable and reset registers.
 ## Identification (specification, with software expectation for the library)
 
 - The ID register at slot `0x008` is read-only and its reset value is `0xE1` (spec Table 6, p. 40). Bits 3:0 are the
-  revision (1 = Vice-A, 2 = Vice-B "DX", 3 = Vice-C "TRE"), bits 7:4 the ID value `0xE` (spec Table 8, p. 44). Table 6's reset value `0xE1` is revision A while the document describes revision C (3, `0xE3`); the specification does not say which a revision C part resets to (unknown).
+  revision (1 = Vice-A, 2 = Vice-B "DX", 3 = Vice-C "TRE"), bits 7:4 are the ID value. Table 8 names it only against Vice-A (`-001 vy6167`) and prints no number; Table 6's `0xE1` puts `0xE` there, and the specification gives no value for B or C (spec Table 8, p. 44). Table 6's reset value `0xE1` is revision A while the document describes revision C (3, `0xE3` if bits 7:4 stay `0xE`); the specification does not say which a revision C part resets to (unknown).
 - `vice_file` (`libvice.so` `0xd002404`, read in full) chooses the directory the microcode is read from by the chip ID the
   driver returns: `0xe1` selects the first directory, `0xe2` a second whose name ends in "dx", anything else a third whose
   name ends in "tre". The three names line up with the specification's three revision names. That the driver's chip ID is
