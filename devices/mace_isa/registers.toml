@@ -124,7 +124,7 @@ grade = "established"
 name_source = "ours"
 name_cite = "Descriptive spelling of the specification title Parallel Context A (table 52); Linux prints context_a in struct mace_parport"
 doc = """
-Parallel DMA buffer context A. The hardware consumes it and sets the matching valid bit in par_cntl_stat (established, printed page 132, table 65). The reset value is printed as unknown (X). The length field holds the byte count minus one and a buffer must not cross a 4 KiB page boundary. Output buffers may start on any byte, input buffers must be 64-byte aligned (printed page 132)."""
+Parallel DMA buffer context A. The hardware consumes it and sets the matching valid bit in par_cntl_stat (established, printed page 132, table 65). The reset value is printed as unknown (X). The length field holds the byte count minus one and a buffer must not cross a 4 KiB page boundary. Output buffers may start on any byte, input buffers must be 64-byte aligned (printed page 132). The standalone diagnostic walks single bits through bit 63, bits 43 to 32 and bits 31 to 0 of both context registers and expects each to read back (established, diagnostic binary)."""
 
 [registers.par_context_a.fields]
 last = { bits = [63, 63], grade = "established", doc = "1 pulses terminal count to the parallel device after the buffer is filled or drained (printed page 132, table 65)." }

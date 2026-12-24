@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 904996c3da7666904d1f72dab8e12b8bc30f2b55f41844ed935ac1c486c98ba9 */
+/* input sha256 d4c65c7e394a07e2c20563182cec2f625726ed70cc72e0e2fa12bd4b8c3134df */
 /* O2 MACE ISA control block: ring base, miscellaneous control, interrupt status
  * and mask, DP-RAM and parallel DMA */
 #ifndef MACE_ISA_GEN_H
@@ -206,7 +206,9 @@
  * reset value is printed as unknown (X). The length field holds the byte count
  * minus one and a buffer must not cross a 4 KiB page boundary. Output buffers
  * may start on any byte, input buffers must be 64-byte aligned (printed page
- * 132).
+ * 132). The standalone diagnostic walks single bits through bit 63, bits 43 to
+ * 32 and bits 31 to 0 of both context registers and expects each to read back
+ * (established, diagnostic binary).
  */
 /* par_context_a: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2
