@@ -227,7 +227,7 @@ A model that never raises INTR is consistent with every shipped reader. A qtest 
 - **4.0.5G (established).** In 070-8116-005 the get-time routine (`0xbfc32140`), the epoch-reset routine (`0xbfc32330`), the clock access routine (`0xbfc324ec`), the motion test (`0xbfc32628`) and the start-up RAM test (`0xbfc02a68`) are instruction for instruction the 4.0.5D routines
   (compared with absolute addresses masked): the only differences are data and string addresses, and the motion-test flag lives at `0xa8747290` instead of `0xa87456a0`. The same two-attempt structure, the same `0xf423f` read budget and the same messages apply, and there is no failure counter, so an unmoving clock repeats the
   messages on every get-time call in both PROMs. The give-up after six (`errcnt++ >= 6`, silent return) exists only in the later public library source (the PROM's standalone library source (DP8573 clock routines)), not in either shipped Indigo PROM. The SCSI ready wait that
-  depends on the clock is also unchanged (4.0.5G `0xbfc0496c` to `0xbfc04af0`).
+  depends on the clock is also unchanged (4.0.5G `0xbfc04964` to `0xbfc04ad0`).
 
 ## DP8572A against DP8573A
 
@@ -236,7 +236,7 @@ The HP-1 schematic (R3000 Indigo, sheet 16) names the clock **DP8572A** (U61, 32
 | Item | DP8573A | DP8572A | Software on either board |
 |---|---|---|---|
 | Main status bit 7 | general RAM bit | **page select**: 1 maps a second, all-RAM 31-byte page over slots 1 to 31 (main status stays visible) | writes only `0x00` and `0x40` to main status and reads it with word read-modify-write that keeps bit 7 as read; never sets bit 7, so page 1 is never mapped |
-| Slots 12 and 13 | slot 12 RAM, slot 13 a two-bit RAM byte | **Julian-day counters**, units and hundreds (0 to 99, then 0 to 3; roll to 1 at 365 or 366) | never read or written |
+| Slots 12 and 13 | slot 12 RAM, slot 13 a two-bit RAM byte | **day-of-year (Julian date) counter**, BCD: slot 12 the low two digits (0 to 99), slot 13 the hundreds (0 to 3); it rolls from 365, or 366 in a leap year, to 1 (**established**, pages 2-58, 2-59 and 2-64) | never read or written |
 | Real time mode, bits 7:6 | RAM | **crystal select** XT1:XT0 (`00` 32.768 kHz, `01` 4.194304 MHz, `10` 4.9152 MHz, `11` 32.000 kHz); the handbook says the bits power up random | writes `0x18 | leap` always, so the bits are `00`: 32.768 kHz, which is what the board's crystal is. The write is also what makes the part count correctly; a model that never checks this passes |
 | Real time mode, bit 5 | RAM | RAM | never written non-zero |
 | Time save control | bit 6 reads 0, bits 5:0 RAM | bit 6 **low battery flag** (read only, valid when the power-fail interrupt is enabled), bit 5 **power-fail delay enable** (480 us lock-out delay), bits 4:0 RAM | writes only `0x80` (save enable) and `0x00`; the delay enable stays 0, so on a power fail the bus locks out after 30 to 63 us; low battery is never read |
@@ -344,9 +344,9 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 7 gaps fixed, 8 hardware-only, 11 model approximations listed below. Partial: the handbook page 2-84 bring-up steps, and the DP8572A Julian-day counters at registers 12 and 13 (handbook pages 2-51 to 2-68), were not read; the PROM routine addresses were not re-disassembled.
+Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 8 hardware-only, 11 model approximations listed below.
 
-- Power-up: starts as a running clock on the `-rtc` date, mode `0x18` plus the leap count, interrupt control 1 `0x80`, oscillator-fail flag clear, every other register zero (the handbook says random).
+- Power-up: by default a running clock on the `-rtc` date, mode `0x18` plus the leap count, interrupt control 1 `0x80`, oscillator-fail flag clear, other registers zero (handbook: random); `battery-flat` starts it as first power-up.
 - Interrupt control 0 powers up zero (the handbook says random; a board capture would settle it).
 - Registers 1 and 2 with block 0 selected read zero and drop writes (the handbook marks them not applicable).
 - Registers 15 to 18 read zero and drop writes.
