@@ -8,6 +8,8 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 
 Also searched as: MACE I2C, two-wire bus, IIC, the video-port I2C master, the bus the PROM uses to set up the video decoder and encoder, VINO I2C.
 
+The transaction shapes the O2 A/V module's chips see from the IRIX video driver are on [MACE I2C on the O2 A/V module](av-module.md).
+
 Page numbers below are printed pages of the MACE I/O ASIC Specification, chip revision 2.0 (cover dated May 31, page footers July 16 1996). The shipped IRIX driver's detailed register walk is in [the MACE video page](../mace_video_out/mace-video.md#two-wire-bus-interface); this page gives the behaviour.
 
 ## Reset values
