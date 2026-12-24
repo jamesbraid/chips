@@ -138,7 +138,7 @@ facts are software expectations from their public source.
   low stands (established for the code, established for the specification's table); that the board wires each
   bit to the colour the table names is not shown by any source held (unknown; a photograph of the front LED in a known
   boot phase would settle it).
-- Linux reads and writes these registers for its interrupt chip and for the audio ring base only (established).
+- Linux reads and writes the status and mask registers for its interrupt chip, the ring base for the audio driver, and the miscellaneous register for the eight-byte access described below (established, public Linux O2 code).
 
 - The stock IP32 PROM reaches the miscellaneous control register with four-byte accesses at physical `0x1f310008` and `0x1f31000c` (the two halves of the 64-bit register on the big-endian bus), then a read-modify-write that keeps the first word and clears bits 4 and 5 (the LEDs) in the second; the sequence repeats after a callback and the immediate sequence does not sample the identity bit 3 (established, PROM disassembly). Public Linux (64-bit kernel build, an eight-byte stride for the field), OpenBSD and NetBSD use eight-byte reads and writes of this register (established). None measures what MACE does with a four-byte access: whether it accepts it, the byte-strobe placement, or which half a word lands in is **unknown**; a four-byte read at `0x1f310008` and `0x1f31000c` on a part, compared with the eight-byte read, would settle it.
 - The register's reset value is 0x20 (only green LED disable set); bit 2 resets low (identity line held low) and bit 3 (sampled line) reads low at reset (established, printed pages 122 and 124). The calendar-clock module, not the Number-In-a-Can line, holds the system serial number and Ethernet address per printed page 121; the cited pages do not name the fitted identity part or its contents. The one-wire part's timing and content are on [the DS2502 page](../ds2502/README.md).
@@ -191,3 +191,19 @@ password-clear jumper in each position.
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 10 hardware-only, 11 model approximations listed below. Partial: whether DP-RAM holds anything or is read by a routine (the degraded Library search returned no DP-RAM text beyond the specification already cited); the reset of the status and mask registers; what narrower accesses do to the ISA control registers; what writes to read-only status bits and to bit 16 do; whether the ring base may change while serial channels run; which half a four-byte miscellaneous access uses; the parallel DMA length decode; whether the LED bits light the LEDs labelled by colour; the level the fitted board presents on password clear.
+
+- Power-on status reads 0x1400 (PS/2 poll flags 10 and 12 set while idle); the page prints no status reset.
+- Mask resets to 0; the page prints no mask reset.
+- Narrower accesses to ring base, status, mask and parallel DMA log and read zero, and their writes are dropped; the page leaves narrower access unknown.
+- Miscellaneous register takes a bus error on a four-byte access unless the O2 product defaults turn on the word option, which maps 0x1f310008 to a zero high half and 0x1f31000c to the register; the page leaves the half unknown.
+- Poll bits 10 and 12 do not raise CRIME slot 5 when unmasked; the page leaves this unknown.
+- Writes to status bits 0 to 12 and 16 to 19 have no effect and log, including bit 16, which is read/write on the part; the page leaves writes to read-only bits unknown.
+- Writing zero to status bits 22 and 28 clears the serial pair request; the serial page owns that rule.
+- Ring base bits 31:15 change only while serial channels are held in reset; the page leaves the timing unknown.
+- Password-clear bit 1 reads 0 on the O2 catalogue default; the page calls the fitted level unknown.
+- Parallel DMA registers at 0x4000 to 0x4018 are absent and read zero, so the control register reads 0 rather than the specified reset 0x4.
+- DP-RAM at 0x2000 to 0x3ff8 is absent: reads zero and writes are dropped; the page leaves contents unknown.
