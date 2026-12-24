@@ -79,7 +79,7 @@ All points above fit one rule: P and X addresses `a` land at host word `(a - 0xc
 between P/X and Y). The diagnostic's own SRAM-map test (`BAD_SRAM_MAP`) states the relation the DSP is made to
 verify: P and X read the same words at `$e000`-`$efff` and at `$8000`-`$8fff`, and `p:$e000` equals `y:$a000` and `p:$8000` equals
 `y:$c000` over 4K words each, "exclusive-or A14" in its comment. The address constants of that test are present in the image's DSP text
-**[diag image]**; the relation is **[source]** (the comparison code was not decoded). So the P = X and A14-swap relation is established as established over those four 4K ranges, and the host word of each range is established by the host stores above. The rule over
+**[diag image]**; the relation is **[source]** (the comparison code was not decoded). So the P = X and A14-swap relation is established from software over those four 4K ranges, and the host word of each range is established by the host stores above. The rule over
 the whole 32K array is **inferred**: untested are P/X `$c000`-`$dfff` and `$9000`-`$bfff`, Y `$8000`-`$9fff` and `$b000`-`$bfff`, any
 address bits above 14, and the internal memories.
 
