@@ -4,7 +4,7 @@ Question. When a SHub 2 node has one TIO cabled straight to a network port and n
 
 **Method.** The whole image was imported flat at `0xff400000` into Ghidra with the IA-64 module and every function decompiled; each constant, width, compare and call order quoted below was then checked in an `ia64-linux-gnu-objdump` listing of the same bytes. Method tables were dumped from the image (the three chip tables at `0xff5fce08`, `0xff5fd188` and `0xff5fd508`, each slot a pointer to an entry/gp pair). Nothing was run and no hardware was read. The decompiler output is navigation; the grades rest on the listing.
 
-**Grades.** *established*: the access, width, value or branch is read in the listing. *established*: what the PROM needs or tolerates, not a silicon fact (no SHub 2 or TIO register specification is held, so no reset value below is established). *inferred*: reasoned, reason given. *unknown*: not settled, with what would settle it.
+**Grades.** *established*: the access, width, value or branch is read in the listing. *established* also marks what the PROM needs or tolerates, not a silicon fact (no SHub 2 or TIO register specification is held, so no reset value below is established). *inferred*: reasoned, reason given. *unknown*: not settled, with what would settle it.
 
 ## What the PROM walks (established)
 

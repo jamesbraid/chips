@@ -2,7 +2,7 @@
 
 For someone building a SHub 2 model. It picks, from [shub2.md](shub2.md), the rows the shipped SHub 2 firmware (snprom 10.54 build 70399, SAL 1.54; the 10.40 build, SAL 1.40, has the same reset path) needs to get from reset to its first console message, and, for the stretch from there to the `Shell>` prompt, points to [shub2-to-shell.md](shub2-to-shell.md). Every row carries the grade of the [shub2.md](shub2.md) row it summarises, and nobody independent has re-read this summary.
 
-**Grades.** *established*: the access (address, width, direction, value) is read in the instruction listing, or a public Linux v5.3 header defines it. *established*: what the code or the Linux driver needs, not a hardware fact. *inferred*: reasoned, reason given. *unknown*: not settled. No SHub 2 manual is held and no hardware read exists, so **no row has an established reset value**; every "must return" below is established. All offsets are in the local window (`0x2_0000_0000` + offset, bit 63 set), or the global form of [shub2.md section 1](shub2.md#1-address-map) for another node.
+**Grades.** *established*: the access (address, width, direction, value) is read in the instruction listing, or a public Linux v5.3 header defines it. *established* also marks what the code or the Linux driver needs, not a hardware fact. *inferred*: reasoned, reason given. *unknown*: not settled. No SHub 2 manual is held and no hardware read exists, so **no row has an established reset value**; every "must return" below is established. All offsets are in the local window (`0x2_0000_0000` + offset, bit 63 set), or the global form of [shub2.md section 1](shub2.md#1-address-map) for another node.
 
 ## Which chip is in a 3700 Bx2
 
