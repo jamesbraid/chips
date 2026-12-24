@@ -9,6 +9,7 @@ The family covers the R10000, R12000, R14000 and R16000. The identity word that 
 ## Sources and grades
 
 - NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth edition, March 2001, U10278EJ4V0UM00. The register is described on printed pages 235 to 237. Cited below as "the NEC manual". Established means that manual states the fact for the part it names.
+- MIPS, *R10000 Microprocessor User's Manual*, Version 2.0 of October 10, 1996, Library key `r10000-users-manual-2.0`. Cited below as "the R10000 manual". Its errata paragraph and cold-reset list were checked against printed pp. 261-262 and p. 336.
 - Linux `arch/mips/include/asm/mipsregs.h` and `arch/mips/kernel/cpu-probe.c` at commit `db2ddb87143519e20a95aa36c60b36107b736a58`, read in full for the register names and the init code. Inferred means a driver's use of a bit is established, not a statement of what the part does.
 
 The NEC page numbers and field positions were re-read against the manual: Figure 11-21 is on printed p. 235, Table 11-18 on p. 236 and the R12000 additions on p. 237 (printed and PDF page numbers agree).
@@ -31,11 +32,11 @@ The NEC page numbers and field positions were re-read against the manual: Figure
 
 ## Access conflict in the manual
 
-The R10000 manual's errata paragraph for the register says all fields are read-only and every write is ignored, then calls BPMode read-write (version 2.0, printed pp. 261-262). The same section's read sequence writes the index and operation with `mtc0` and says BPState holds the state for a table write, and NEC Table 11-18 marks only BPMode read-write. Reading these together:
+The R10000 manual's errata paragraph for the register says all fields are read-only and every write is ignored, then calls BPMode read-write (printed pp. 261-262). The same section's read sequence writes the index and operation with `mtc0` and says BPState holds the state for a table write, and NEC Table 11-18 marks only BPMode read-write. Reading these together:
 
 - **BPMode** read-write. Established (both manuals).
 - **BPOp, BPIdx, BPState** writable, because the manual's own access sequence needs it. Inferred; the errata sentence contradicts it. Unknown on silicon. A write-and-readback test on a part would settle it.
-- **DBRC** and, on the R12000, **bits 27:23**: the errata sentence would make DBRC read-only. IRIX and Linux write bits 27:23 (established; see above), which suggests they are writable. A write-and-readback test settles all of these.
+- **DBRC** and, on the R12000, **bits 27:23**: the errata sentence would make DBRC read-only. IRIX writes bits 27:23 (established; see [R14000 and R16000](#r14000-and-r16000)), which suggests they are writable. Linux writes only bit 26. A write-and-readback test settles all of these.
 - **Status fields** (ITLBM, BSIdx, BRCV, BRCW, BRCH, MP): read-only. Established by the R10000 errata sentence; NEC Table 11-18 says so explicitly only for ITLBM.
 
 ## R14000 and R16000
@@ -60,6 +61,7 @@ No cited manual describes the Diagnostic register on the R14000 or R16000. What 
 Every access to CP0 register 22 in the held images was found by scanning all executable sections for `mfc0`, `mtc0`, `dmfc0` and `dmtc0` of register 22. Established for all of it (disassembly, not a hardware measurement).
 
 - **IRIX 6.5.30 IP27 and IP30 kernels.** One read routine, one write routine and four setters that change BPMode only (bits 17:16 read, cleared and set to 1, 0, 2 or 3 for `branch_prediction_off`, `_on`, `_taken` and `_fwd_not_taken`). The only writer of other bits is the `r12k_bdiag` handler described above, which touches the bits in `0x0f830000` and keeps the rest. In the IP27 kernel the machine-level reset routine (`mlreset`) calls one of the four setters according to a kernel variable (`r10k_bpmode`, zero in the shipped image, which selects `_on`, BPMode 0; values 1, 2 and 3 select `_fwd_not_taken`, `_off` and `_taken`) at its end, for the first processor (argument zero, after the master set-up) and for every later one (nonzero argument, which skips the set-up and goes straight to the dispatch). The dispatch has no other guard (established, disassembly of the IP27 kernel `mlreset` at `0xc0000000000260e0`, the dispatch at `0x26158` and `0x26184`; the argument's meaning matches the public IRIX 6.5.7 source). Earlier in the same routine it clears performance counters 2 and 3 when the processor implementation is `0x0e` or `0x0f`. Nothing in the IP30 kernel calls the four setters. No path writes BPOp, BPIdx, BPState or DBRC, and no other bit of the register is written.
+- **IRIX 6.5.30 IP35 kernel.** In the `IP35boot` objects and archives the only writes of register 22 are in `kernel.o`: `write_branch_diag` and the four BPMode setters described under [R14000 and R16000](#r14000-and-r16000). The `r12k_bdiag` handler's call in `os.a` member `subr.o` (`0xd30`) is the only relocation against `write_branch_diag`, and no relocation names a setter, so unlike the IP27 kernel nothing here calls them (established, instruction scan and relocation tables).
 - **PROMs.** The IP27 and IP35 PROMs each hold one 64-bit move to and from register 22 as an entry in a table of per-register accessors (one entry for every CP0 register number), not a use specific to this register. In the IP35 PROM (build 6.210) all twelve calls to the read accessor pass a constant, 9, 12, 13, 15, 16 or 30, and both calls to the write accessor pass 9 and 12; no call passes 22. In the IP27 PROM (build 6.156) the read accessor has fourteen direct calls, all constants 9, 12, 13, 15, 16 or 30 except two that pass a register number received as an argument, and the write accessor has two, register 12 and one passing a received number. Those two wrappers are reached only through a function pointer (no direct call to them exists), so the numbers they receive were not traced further, and whether the IP27 PROM can ever pass 22 is unknown; a trace of that pointer's callers, or a PROM console session that reads register 22 by number, would settle it (established for the constants, disassembly). The IP30, IP32 and I/O-board PROMs contain no access to register 22.
 
 ## Field map
@@ -95,7 +97,7 @@ Reserved bits read zero and must be written zero.
 
 ## Reset, access order and the table-read delay
 
-- **Reset.** A cold reset sets the branch prediction bits to 0 (R10000 manual p. 336, the Cold Reset exception's list of defined registers). BPMode is 00 at reset (NEC p. 236); ITLBM is undefined during reset. Established for the R10000 and R12000; the R14000 and R16000 are unknown, as below.
+- **Reset.** A cold reset sets the branch prediction bits to 0 (R10000 manual p. 336, the Cold Reset exception's list of defined registers). BPMode is 00 at reset (NEC p. 236); ITLBM is undefined during reset. Established for the R10000 and R12000; the R14000 and R16000 are unknown, as below. The same list leaves every other register field undefined at cold reset, so the reset state of DBRC, BSIdx, BRCV, BRCW, BRCH and MP is unknown, and so is that of BPOp, BPIdx and BPState unless the list's "branch prediction bits" covers them, which it does not say; a read at cold reset, before any firmware write, on an R10000 or R12000 part would settle it.
 - **Two ways to read the table.** (1) Put `mfc0` of the register in the delay slot of the conditional branch: it returns the predicted next state from the branch stacks before the table updates. (2) Write the index and the read operation with `mtc0`; the write graduates once complete, but the data can arrive late because the register has lower priority for the table than instruction fetch, so the value read may not match the table. To read the real table state, follow the write with a register jump (to a register other than r31) to a following label, then `mfc0`; the jump gives the register priority. Established (NEC manual p. 237).
 - **Errors.** The manual names no exception for this register. It says reserved bits must be written zero, without stating what a non-zero write does (unknown; a write-and-readback test on a part would settle it), and that the functions are local and subject to change without notice.
 
@@ -105,7 +107,7 @@ Reserved bits read zero and must be written zero.
 |---|---|
 | register map | [Field map](#field-map), [registers.md](registers.md) |
 | reset values | [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay), [R14000 and R16000](#r14000-and-r16000) |
-| bring-up sequence | Not a defined sequence: the manual gives none. What software writes at start-up is in [What shipped code writes](#what-shipped-code-writes) (IRIX `mlreset`) and [R14000 and R16000](#r14000-and-r16000) (Linux and IRIX control-bit writes) |
+| bring-up sequence | The manual gives no start-up sequence; its only sequence is the table access in [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay). What software writes at start-up is in [What shipped code writes](#what-shipped-code-writes) (IRIX `mlreset`) and [R14000 and R16000](#r14000-and-r16000) (Linux and IRIX control-bit writes) |
 | interrupts | Not applicable: the register raises no interrupt and has no interrupt bit |
 | DMA and descriptor formats | Not applicable: a processor register, not a bus master |
 | byte order | Not applicable: a 64-bit coprocessor register moved with mfc0 and mtc0, with no memory byte order |
@@ -119,3 +121,16 @@ Reserved bits read zero and must be written zero.
 | board wiring | Not applicable: a register inside the processor, with no pin or board connection |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 2 hardware-only, 8 model approximations listed below. Partial: whether DBRC and R12000 bits 27:23 are writable (IRIX writes bits 27:23, against the manual's errata sentence that every field is read-only).
+
+- R10000 DBRC (bit 22) is read-only in the QEMU model; the manual leaves its writability open. Partial: DBRC writability on an R10000 part.
+- R12000 bits 27, 25:23 and 22 are read-only in the QEMU model, though IRIX writes bits 27:23. Partial: whether those bits read back as written on an R12000 part.
+- R14000 uses the R10000 nine-bit BPIdx (11:3) and a writable bit 26 in the QEMU model; the R14000 layout is unknown here. Partial: R14000 index width and bit 27 writability.
+- R16000 uses the same nine-bit BPIdx and writable bit 26 in the QEMU model (mask 0x0403CFFB); the index width is unknown here. Partial: R16000 index width.
+- R16000 reset is zero in the QEMU model, with no reset value on the page. Partial: R16000 reset value from a cold-reset read on a part.
+- The QEMU model returns a table read at once; the manual says the value can lag until the table port frees (printed p. 237). Partial: whether a table read lags on a part.
+- The QEMU model drops writes to non-writable bits without an error; the manual does not say what a nonzero write does. Partial: result of a nonzero write to a reserved bit.
+- The QEMU model never updates the status fields (ITLBM, BSIdx, BRCV, BRCW, BRCH, MP) and reads them as zero. Partial: whether they count and update on a part.
