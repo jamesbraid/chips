@@ -277,6 +277,9 @@ routine reads them, and is otherwise not part of this page.
   is the rightmost. The memory map gives the range as 0x78000 to 0x780FC at a stride of 4. The register table prints the
   upper bound with an extra digit, 0x0780FC, which is a typo.
 
+What IRIX programs into the video capture registers below, what it assumes about the captured pixels, and the
+`VC_3` status and latching questions are in [GBE video capture](video-capture.md).
+
 - `0x16080000` (`0x80000`): VC_0, video capture left and right edges (references/documents/specs/gbe-specification.pdf, section 3.2.8, p. 47). Established.
   Bits 11:0 hold vc_left and bits 23:12 hold vc_right. Both edges are inclusive and reset to zero.
 
