@@ -9,7 +9,7 @@ how software reaches it, what the shipped IP20 PROM and kernel do with it, and w
 its clock check.
 
 Labels follow [AGENTS.md](../../AGENTS.md): **established** is a data sheet page, or a shipped object or the public IRIX source read in full (the grades in `registers.toml` use it that way);
-**inferred** is reasoned; **unknown** is unsettled. **Established** are as in [AGENTS.md](../../AGENTS.md), and so is **inferred**. Prose also tags a fact **established** when it states what shipped software does rather than what the chip does; such a fact is established by the
+**inferred** is reasoned; **unknown** is unsettled. Prose also tags a fact **established** when it states what shipped software does rather than what the chip does; such a fact is established by the
 reading, and its toml grade is `established`. Nothing was measured on a board.
 
 Also called: DP8572A, DP8573, "the Indigo RTC", "the TOD clock", "the battery clock", "the NVRAM clock chip" (the part behind HPC1 at `0x1fb80e00`).
@@ -45,7 +45,7 @@ The software contract is the **DP8573A**, although the R3000 board's schematic n
   `0x4df8` (its two static helpers, the clock read at `0x50e0` and write at `0x518c`, have no symbols), the bad-clock flag helpers at
   `0x5254`, `0x526c` and `0x5288`, `chktimedrift` `0x529c`.
 - **PROM 070-8116-004**, SGI Version 4.0.5D Rev A IP20, Aug 19 1992 (sha256 `e6e1f1ed...ba97f82f`), addresses in the `0xbfc00000` window. The
-  4.0.5G Rev B image (070-8116-005, sha256 `ae35c097...d939bd`) was compared routine by routine in the review; see "4.0.5G and IP12".
+  4.0.5G Rev B image (070-8116-005, sha256 `ae35c097...d939bd`) was compared routine by routine in the review; see "IP12 and 4.0.5G".
 - **NetBSD sgimips** `dev/dpclock.c` and `dev/dp8573areg.h`: register names, the 4-byte stride and the lane offset (3 on IP12 and IP20),
   and a time-save read sequence. NetBSD matches the clock at `0x1fb80e00` for both boards (and at `0x1fbc0000` for the older IP6/IP10).
 
@@ -112,7 +112,7 @@ All established from the data sheet unless marked.
 - **Compare RAM.** A compare byte only participates when its enable bit in interrupt control 1 is set; with the bit clear the comparison counts as equal and
   the byte is plain RAM. All six enables clear (what IRIX and the PROM write) means no alarm ever fires and all six bytes are RAM.
 - **Periodic flags** (periodic flag bits 0 to 5) set at each rollover whether or not the matching interrupt is enabled, and clear on any read or any write of the register
-  (handbook page 2-77; the register description on page 2-82 calls bits 0 to 5 read-only, so a write only clears them). **Established.** The periodic interrupt flag
+  (handbook page 2-77; the register description on page 2-81 calls bits 0 to 5 read-only, so a write only clears them). **Established.** The periodic interrupt flag
   (main status bit 2) sets only for a periodic event whose enable bit in interrupt control 0 is set: disabling the periodic interrupts masks it, though not the
   periodic flag register's bits (page 2-77). Once set it stays set, even if the enables are cleared afterwards, until a one is written to it. The alarm flag
   (bit 3) sets when the enabled compares all match, whether or not the alarm interrupt enable is on (page 2-77, and page 2-82 for the unmasked status bits), and also clears
@@ -271,8 +271,7 @@ The register contract tests worth writing (each is one line of the table above):
 
 The chip has no reset pin (pin list, handbook page 2-74), so "reset" is the first application of power. **Established** (handbook pages 2-75 and
 2-80, 2-81): the control registers, counters and RAM read random; the oscillator-fail flag (periodic flag bit 6) is set and the real-time mode
-start/stop bit (bit 3) is clear. The same bit 6, written, selects single-supply mode when one and battery-backed mode when zero, and it powers up as
-one. The data sheet defines a read of bit 6 as the oscillator-fail flag and says nothing of the written select reading back, so a model returns the flag and keeps the select separately (inferred). Interrupt control bits 5:0 of register 3 and 6:7 of register 4 clear on entry to standby when real-time mode bit 4 is clear (page 2-82).
+start/stop bit (bit 3) is clear. The same bit 6, written, selects single-supply mode when one and battery-backed mode when zero. The handbook says the chip sets it to one on initial power-up and after an oscillator failure (page 2-81, **established**). The data sheet defines a read of bit 6 as the oscillator-fail flag and says nothing of the written select reading back, so a model returns the flag and keeps the select separately (inferred). Interrupt control bits 5:0 of register 3 and 6:7 of register 4 clear on entry to standby when real-time mode bit 4 is clear (page 2-82).
 **Established:** the IP20 PROM reads the mode byte before writing anything (the get-time routine at `0xbfc2c390`) and treats bits 3 and 4
 clear as a stopped clock, so the data-sheet state sends it down the epoch-write path. What a flat-battery Indigo board actually reads is **Unknown**
 (see "Unknown", last list). A model that starts all zero with the oscillator-fail flag set is making a choice within the data sheet's "random"; the board capture above would settle the real values.
@@ -280,7 +279,7 @@ clear as a stopped clock, so the data-sheet state sends it down the epoch-write 
 ## Bring-up sequence
 
 The data sheet's initialisation procedure for a battery-backed part (handbook pages 2-83 and 2-84, **established**): enter and leave test mode
-writing zero to the test register (periodic flag bit 7, register `0x1f`), loop up to about three seconds writing the start bit until the
+writing zero to the test register (chip register 31, `0x1f` in the handbook's hex addressing, offset `0x7f`), with periodic flag bit 7 set around the write, loop up to about three seconds writing the start bit until the
 oscillator-fail flag reads zero, write zero to periodic flag bit 6 to select battery-backed mode (only possible once the fail flag is zero), set
 interrupt control 1 bit 7 to enable the power-fail pin and set mode bit 4 to keep it enabled in standby. **Established:** the shipped
 kernel and PROM write sequences ("What the IRIX kernel does", above) clear periodic flag bit 6 and bit 7 with their store of zero to the periodic
@@ -301,8 +300,7 @@ oscillator wait or the fail-flag check; the only liveness test is the PROM's hun
 
 ## Timing and ordering
 
-- The counters tick every 10 ms from the 32.768 kHz crystal through the prescaler; a write to a running counter needs the clock stopped, or a write
-  made 16 microseconds after the hundredths periodic interrupt, because the chip does not synchronise bus writes (**established**, page 2-76).
+- The counters tick every 10 ms from the 32.768 kHz crystal through the prescaler; setting the whole clock is best done with the clock stopped (start bit clear), as the kernel and PROM do. A single counter does not need the clock stopped, and stopping it for that would reset the prescaler and lose time. The handbook's best method for writing a running clock is to wait for the 1/100 second periodic interrupt, wait a further 16 microseconds, then write (**established**, page 2-76).
 - Reads race the counters: use the periodic-flag rollover test, the periodic interrupt or the time save latch (page 2-76).
   **Established:** both IRIX and the PROM use the latch (write `0x80` then `0` to time save control).
 - Bus cycle times (read and write strobe widths, address setup) are in the AC characteristics (pages 2-73 and 2-74); the HPC1 generates the cycle, so
@@ -343,3 +341,19 @@ on both boards ("Interrupt routing (unknown)"). The part number on the R4000 boa
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 7 gaps fixed, 8 hardware-only, 11 model approximations listed below. Partial: the handbook page 2-84 bring-up steps, and the DP8572A Julian-day counters at registers 12 and 13 (handbook pages 2-51 to 2-68), were not read; the PROM routine addresses were not re-disassembled.
+
+- Power-up: starts as a running clock on the `-rtc` date, mode `0x18` plus the leap count, interrupt control 1 `0x80`, oscillator-fail flag clear, every other register zero (the handbook says random).
+- Interrupt control 0 powers up zero (the handbook says random; a board capture would settle it).
+- Registers 1 and 2 with block 0 selected read zero and drop writes (the handbook marks them not applicable).
+- Registers 15 to 18 read zero and drop writes.
+- Register 13 returns its two bits with the rest zero.
+- A word read returns zero above the register byte (what the board returns there is unknown).
+- An access that does not cover lane `4n+3` reads zero and is dropped (no source says what the board does).
+- Day of week: Sunday is 1 (the handbook gives no numbering).
+- No INTR or MFO output: status bit 0 mirrors the periodic flag only, power-fail bit 1 reads zero, and the alarm compare never sets bit 3, though on the chip an enabled match does (page 2-77).
+- Time save bit 7 is not cleared on power fail, which the handbook says it is (page 2-81); the power-fail path is not modelled.
+- Test mode (periodic flag bit 7 and register 31) is stored and ignored; the handbook says bit 7 stays clear for normal use (page 2-81).

@@ -1,7 +1,7 @@
 """generated from devices/dp8573a/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 b06bdfa5b33973a06ff0a49b670a1f2d472217a16d296d256d50d13cee43f1d0
+input sha256 d23fe1eeea842b3c15b13b9f17a45a9c01368a6a04b4091c4e2552818d3c0031
 National DP8573A real-time clock and battery-backed RAM (Indigo, R3000 and R4000 boards)"""
 
 UNIT = 'dp8573a'

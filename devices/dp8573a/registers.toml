@@ -21,7 +21,7 @@ doc = "Register block 1 (main status bit 6 set): real time mode, output mode and
 
 [constants]
 WINDOW_SIZE = { value = 0x80, grade = "established", doc = "Bytes the 32 four-byte slots occupy, from the clock base." }
-LANE_OFFSET = { value = 3, grade = "established", doc = "Byte of each 4-byte slot that carries the register on a big-endian CPU. The header shifts word accesses by 0 on the R4000 board and by 24 on the older R3000 and 4D-generation boards." }
+LANE_OFFSET = { value = 3, grade = "established", doc = "Byte of each 4-byte slot that carries the register on a big-endian CPU. The header shifts word accesses by 0 on the R4000 board and by 24 otherwise (its comment names an older board, and NetBSD uses that lane on the older boards); the R3000 Indigo uses 3, per NetBSD." }
 RT_RUN = { value = 0x18, grade = "established", doc = "Real time mode bits the IRIX header calls run: start (bit 3) plus interrupt-in-standby (bit 4). The kernel and PROM treat a clock whose mode register has neither bit set as not running." }
 RT_RS = { value = 0x40, grade = "established", doc = "Main status bit 6, register select, as the header names it." }
 RT_TIMSAV_ON = { value = 0x80, grade = "established", doc = "Time save control bit 7, time save enable." }

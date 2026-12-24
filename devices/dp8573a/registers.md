@@ -1,7 +1,7 @@
 <!-- generated from devices/dp8573a/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b06bdfa5b33973a06ff0a49b670a1f2d472217a16d296d256d50d13cee43f1d0 -->
+<!-- input sha256 d23fe1eeea842b3c15b13b9f17a45a9c01368a6a04b4091c4e2552818d3c0031 -->
 
 # National DP8573A real-time clock and battery-backed RAM (Indigo, R3000 and R4000 boards)
 
@@ -243,7 +243,7 @@ Block 1. Bits 0 to 5 enable the compare of seconds, minutes, hours, day of month
 | `BAD_CLOCK_FLAG` | 0x1 | established |  | Bit of the hours compare RAM byte the IRIX kernel uses as its software flag that the clock date is not trustworthy. |
 | `EPOCH_YEAR` | 0x7b2 | established |  | Calendar year the year counter counts from in both IRIX and the PROM: the counter holds BCD years since 1970. |
 | `INT1_INIT` | 0x80 | established |  | Interrupt control 1 value both IRIX and the PROM write: only the power-fail interrupt enable set, all alarm compares off. |
-| `LANE_OFFSET` | 0x3 | established |  | Byte of each 4-byte slot that carries the register on a big-endian CPU. The header shifts word accesses by 0 on the R4000 board and by 24 on the older R3000 and 4D-generation boards. |
+| `LANE_OFFSET` | 0x3 | established |  | Byte of each 4-byte slot that carries the register on a big-endian CPU. The header shifts word accesses by 0 on the R4000 board and by 24 otherwise (its comment names an older board, and NetBSD uses that lane on the older boards); the R3000 Indigo uses 3, per NetBSD. |
 | `RAM_TEST_A` | 0xa5 | established |  | Pattern the PROM writes to the hours compare RAM byte in its start-up RAM test. |
 | `RAM_TEST_B` | 0x5a | established |  | Pattern the PROM writes to the day-of-month compare RAM byte in the same test. |
 | `RT_RS` | 0x40 | established |  | Main status bit 6, register select, as the header names it. |
