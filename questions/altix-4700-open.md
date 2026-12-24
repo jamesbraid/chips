@@ -13,8 +13,9 @@ Status: **unknown** for everything below. What is established is on [the IRU pag
 - **Which bridge on which expansion blade.** PIC, TIOCP and TIOCE all have providers in SGI's Linux code; no document says the
   two-slot PCIe blade carries a TIOCE or the three-slot PCI-X blade a TIOCP or PIC. Route: a boot capture's bus list with ASIC types,
   or the PROM's bus-record builder.
-- **Base I/O chips.** The IA blade's disk, SATA/SAS, Ethernet and USB controllers and their bridge; the guide lists connectors only.
-  Linux names the IOC4 for the IO9 and IO10 cards of the earlier machines, not for the IA blade.
+- **Base I/O chips.** The IA2 blade's SAS, Ethernet and IDE parts are [named](../software/firmware/snprom/io-discovery.md#what-the-base-io-blade-ia2-carries);
+  their bus positions, their subsystem ids and the USB controller are not. Route: `lspci -nnvv` or the EFI `pci` command on
+  a 4700 or 450.
 - **Slab numbering.** Which slab number a SHub, a TIO and a router carry within a blade or router board (the location string
   has a slab field).
 - **Compute board codes.** Which of `IP69`, `IP63` and the printed `IP73_667` is which blade, and whether any is SHub 2.

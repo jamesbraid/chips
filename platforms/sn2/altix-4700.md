@@ -55,7 +55,7 @@ ship identical blades is still inferred (the shared graphics option guide `007-4
 | SHub generation 2 on the compute blades | established for the 4700 (007-3938-005 p.50) |
 | NUMAlink 4 router ASIC, four per 4700 IRU, two per 450 IRU | established as a part; registers not held |
 | TIO PCI-X and PCIe bridges on the expansion blades | inferred (README) |
-| PIC, IOC4 on the IA blade | unknown: the guide lists connectors, not chips |
+| IA blade chips | SAS1068, BCM5704S, SiI 0680 ([what the blade carries](../../software/firmware/snprom/io-discovery.md#what-the-base-io-blade-ia2-carries), with labels); no IOC4 expected (inferred) |
 
 ## Short answers
 
@@ -65,7 +65,7 @@ ship identical blades is still inferred (the shared graphics option guide `007-4
 
 ## Open
 
-- The IA blade's chips and the way its SAS/SATA and Ethernet attach (guide prints connectors only).
+- Where the IA blade's chips sit behind its bridges, and its USB controller ([what is known](../../software/firmware/snprom/io-discovery.md#what-the-base-io-blade-ia2-carries)).
 - Which blades carry a TIO. The kernel gives each TIO its own node number and NASID (established, [discovery](altix-4700-discovery.md#the-configuration-graph)); which blade holds one is unknown, see [the open questions](../../questions/altix-4700-open.md).
 
 Further pages: [the IRU, blades and routers](altix-4700-iru.md), [how Linux discovers them](altix-4700-discovery.md), and [graphics attachment](graphics-attachment.md).

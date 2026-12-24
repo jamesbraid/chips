@@ -102,3 +102,35 @@ byte comes from is unknown; answering `0x0009` with the same number on the node'
 - **PCIe (TIOCE).** The widget scan attaches it, and the PROM presents a host bridge with one virtual bridge per port
   ([G1](../../../platforms/sn2/altix-4700-io-chain.md#g1-how-a-tioce-is-found-and-attached)). Its configuration addresses
   were not read (unknown; route: the accessors from `0xff589d50`). A base I/O boot does not need it.
+
+## What the base I/O blade (IA2) carries
+
+SGI's guide gives the blade's connectors: one or two disks, a DVD drive, two half-height PCI/PCI-X slots, two Ethernet
+ports, one SAS/SATA port and four USB ports (007-4823-003 printed pages 17 and 60). The chips come from two other sources: a
+SUSE certification of one 4700 ([bulletin 92466](https://suse.com/yes/92466.htm), SLES 10 SP1, PROM 1.38), which does not
+say which blade each device sits on, and the guide's `lsiutil` sample from an IA2 blade (007-4823-003 printed pages 18 and 19).
+
+| Part | PCI id | Label |
+|---|---|---|
+| SAS controller: LSI SAS1068, revision B0 | `1000:0054` | established for the part (guide, bulletin); id from `pci.ids` 2026.10.01 |
+| Ethernet: two Broadcom BCM5704S ports (driver `tg3`), one dual-function part | `14e4:16a8` | established that a certified 4700 has them (bulletin); inferred that they are the blade's two ports and one chip |
+| DVD: Silicon Image SiI 0680 IDE | `1095:0680` | established for the part (bulletin); inferred that it is the blade's DVD bridge |
+| Optional 2D graphics card: ATI FireMV 2200 PCI in a slot | not looked up | inferred (bulletin lists the card; guide page 16 draws a 2D card in the blade) |
+| USB host | unknown | the guide prints four ports only; NEC uPD720101 is what the Altix 330 carries |
+| IOC4 | none expected | inferred: the bulletin lists no `sgiioc4` or IOC4, and the console runs through the system controller |
+
+The subsystem ids of these parts on SGI's blade are unknown. The PROM's own EFI drivers bind them as follows (established
+from the driver images in FIT entry 14): `drv_lsisas.efi` accepts `1000:0054`
+([its PCI tests](efi-lsisas.md)); `drv_b57undi64.efi` has device table entries for `14e4:16a8` with subsystem
+`14e4:16a8` and for `14e4:1648` with any subsystem. The archive holds no IDE or USB driver.
+
+**Where they sit (inferred).** The sample names the controller `01/00/01/0`, which reads as segment 1, bus 0, device 1,
+function 0. That is corelet 0's base number for board type `0x0300` with PCI domains on, and bridge device 0. For this board
+type the PROM marks devices 0 to 2 valid on corelet 0 and devices 0 and 1 on any other corelet
+([slots from the board type](../../../devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-established), mask meaning
+inferred). Which positions the Ethernet, IDE and USB parts and the two slots take is unknown; a 4700 `lspci` or the EFI
+`pci` command on real hardware would settle it.
+
+**Smallest model for a Linux login on a SAS disk (inferred):** one TIO on NI0, its controller answering board type `0x0300`,
+a TIOCP on corelet 0, and an LSI SAS1068 at bridge device 0. The other parts can be absent: an empty configuration window
+returns `0xffff_ffff`.
