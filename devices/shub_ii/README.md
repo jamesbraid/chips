@@ -822,16 +822,25 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1130410d85e2 on 2026-12-21: 4 gaps fixed, 14 hardware-only, 11 model approximations listed below.
+Last read at d24b4d56c5cb on 2026-12-24: 0 gaps fixed, 14 hardware-only, 20 model approximations listed below.
 
-- A block transfer finishes inside the control write and, with notify, stores 0 at the notification address; no busy state is visible between the start and the end.
-- The model refuses a control value other than zero fill (0x01, 0x11) or a notified copy (0x10), and a source, destination or notify address with bits 63:49 or 37:36 set.
-- The engines' second local window form (`0x141_0000`, used only by the PROM's credit top-up) is not decoded, although the page leaves it unknown; the model's manual states both a local form at `0x100_0000` and that this form is undecoded.
-- Every II register is a stored cell that resets to zero, including the inbound access words (the page infers all ones for the device mask) and the local access protection register (the header says all nodes allowed); only ILCSR bit 13 is forced.
-- A big window through a translation entry with the I/O bit set, and a window no widget answers, are refused; the page leaves both unknown.
-- An inbound PIC request is refused when its widget's bit in IIWA is clear; the device mask, CRB capture, marking and deallocation, and inbound ordering are not modelled, and every inbound write is coherent and immediate.
-- The direct-map register's add-512-MiB bit (bit 17) is ignored; the model takes only the 17-bit offset field. The PROM never sets it.
-- A translated-window entry that names a widget other than the direct map's is refused on the linked path, and the entry's flag bits (coherent, MSI, prefetch, barrier) have no effect; the page gives the target as entry bits 11:8.
-- A 64-bit direct address is refused if its target widget is 0 or bit 54, bits 53:48 or bit 47 is set, and its prefetch, precise and barrier attributes do nothing; the page lists bit 54 as defined and never set, leaves bits 53:48 unlisted and bit 47 unknown.
-- The II does not compare an inbound packet's destination widget with its own widget number (the model has one port), and a packet's node field (bits 46:36) picks the memory through the dma-memory link instead of having to equal the SHub's own NASID, which the model's manual says it must.
-- A transfer reaches the II as pieces of at most 8 bytes with no command word, transaction number, data size or byte-enable header, and a PCI read is never held back for want of a response buffer; the page says a read with none assigned retries forever.
+- Every II cell the model holds resets to 0 (BTE source, destination and notify addresses excepted), including ILAPR, which the page infers resets to all ones.
+- IIDEM (`0x400120`) is absent from the model's register table, so any access is refused. The page infers all ones.
+- IMEM (`0x4001e8`, misc error mask) is absent from the model's table, so the BTE clean-up and handler accesses are refused. The page says the handler needs it to read back and accept its write.
+- BTE source, destination and notify reads before the first write are refused with a bus error; length and control read 0. The page says a read of any defined register must complete.
+- A block copy or zero fill completes inside the control write, and busy is never visible. The page leaves timing unknown.
+- With notify set, the notification word is written 0, and failed transfers are refused rather than reported. The page leaves the success word unknown.
+- A zero-length length write leaves busy clear. The register text says a write sets busy.
+- The control register reads back the last mode written, 0x10 after a copy. The page gives no read value.
+- A control value other than zero fill (0x01, 0x11) or a notified copy (0x10) is refused, as is a source, destination or notify address with bits 63:49 or 37:36 set.
+- ILCSR bit 13 follows the XIO peer and the other bits are stored. The page leaves their reset unknown.
+- The IWC `dma_byte_swap` bit is stored with no effect on DMA. The page leaves its effect unknown.
+- Inbound requests check only the IIWA bit, not IIDEM; CRB capture, marking, deallocation and inbound ordering are not modelled. A refusal reaches the requester as a bus error, and the page leaves that outcome unknown for a write.
+- A big window through an entry with the I/O bit set, to widget 1, or to a widget nothing answers is refused. The page leaves the I/O bit's effect unknown.
+- ILAPR is stored but not enforced on PIO. `registers.md` says a PIO access is performed only if the requester's region bit is set.
+- The `0x141_0000` local window form is decoded as the II block. The page leaves unknown whether hardware does so; the model's manual still says it is not decoded.
+- The direct-map register's add-512-MiB bit (bit 17) is ignored. The PROM never sets it.
+- A translated-window entry naming a widget other than the direct map's is refused on the linked path, and the entry's flag bits (coherent, MSI, prefetch, barrier) have no effect.
+- A 64-bit direct address is refused if its target widget is 0 or bit 54, bits 53:48 or bit 47 is set, and its prefetch, precise and barrier attributes do nothing.
+- The II does not compare an inbound packet's destination widget with its own widget number, and does not require the node field (bits 46:36) to equal the SHub's NASID.
+- A transfer reaches the II as pieces of at most 8 bytes with no packet header, and a PCI read is never held back for want of a response buffer.
