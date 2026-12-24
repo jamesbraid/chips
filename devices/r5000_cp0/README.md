@@ -26,3 +26,20 @@ Nothing here was read from silicon.
 | board wiring | Unknown: which O2 module nets feed ModeIn, BigEndian, VccOk and Int*[5:0]; would be settled by an R5000 module schematic or a CRIME 1.1 specification (see [the connector page](../../platforms/ip32/cpu-module-connector.md)) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 0 gaps fixed, 10 hardware-only, 12 model approximations listed below.
+
+- K0 reset is 2 (uncached) in the QEMU R5000 model; the manual leaves it undefined. Partial: K0 reset value, settled by a raw read after cold reset on a part.
+- SE reset is 0 in the model; the manual leaves it undefined. Partial: SE reset value, and whether stream bit 12 loads it, settled by a raw read on a part.
+- Config bit 3 is read-only zero in the model; Figure 6-16 shows it as 0 and the prose calls bits 3:0 software controlled. Partial: whether Config bit 3 is software writable, settled by a write and read on a part.
+- Status resets to BEV and ERL only, with CU, FR and KSU zero; the manual leaves unset fields undefined. Partial: CU, FR and KSU after cold reset, settled by a raw read on a part.
+- PageMask resets to 0 (4 KiB) through the model's memset; the manual gives no reset value. Partial: PageMask after cold reset, settled by a raw read on a part.
+- SS is fixed at code 1 (1 MiB) with the secondary cache present and no stream read. Partial: the O2 module's SS and SC bits, settled by its boot-mode stream.
+- EC 0 and EP 0 are the O2 straps in o2.c with no source. Partial: the O2 module's EC and EP, settled by its boot-mode stream.
+- Count runs at half PClock on the O2 model. Partial: the O2 Count rate, settled by a measured Count against a known clock.
+- WatchLo and WatchHi accept writes with no watch exception. Partial: whether the part implements them, settled by a write and read on a part.
+- Config1 exists in the model as metadata (FP, WR, MMU 47), against the register map row's "no Config1".
+- A MIPS IV floating-point instruction with XX clear in user mode raises Reserved Instruction in the model; the Status section says Unimplemented Operation with the FPE code.
+- LLAddr takes the physical address after a load-linked that hits the data TLB; Appendix F says the virtual address, and the page grades that established.
