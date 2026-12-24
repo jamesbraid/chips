@@ -561,7 +561,7 @@ board-13 points the driver shows:
   register (`0x604200` in the local block). It keeps a flag that is set when
   `(value & 0xf000) == 0x4000` (`UST_BEDROCK_FLAG_MASK`, `UST_BEDROCK_FLAG_VALUE`).
   **Established**. Bit 14 is undefined in the local block
-  ([bedrock-local-block.md](../bedrock_lb/README.md)).
+  ([the Bedrock local block page](../bedrock_lb/README.md)).
 - The board-13 reset routine raises the interrupt level, then writes `0x40` with
   `6` and then `2` when the flag is set or the brick type is 55, 56, 57, 69 or 81.
   Otherwise it writes `4` and then `0`. It then stores a software UST offset.
