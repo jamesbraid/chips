@@ -2,7 +2,7 @@
 <!-- generated from devices/dm5/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fa52017559dfeef09128f02498f36831c60e4bcc5d5832a4813606ab1fa6ac37 -->
+<!-- input sha256 67b203561ec67059790b74480c2ec9c48d30696d66237624e57403e5f9d15f80 -->
 <genxml unit="dm5" prefix="DM5" title="DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command set of its control chip, reached over the VPro option port's two-wire bus" from="shipped VPro X module and kernel driver, read as listings">
   <doc>The DM5 has no PIO window, DMA or interrupt. The only host access is a message to one two-wire slave (7-bit address 0x77: 0xee to write, 0xef to read) on the VPro Dual Channel Display option port. Each message is: a length byte equal to the payload byte count plus 2, a zero byte, one command byte, then the payload bytes. This unit lists the command bytes the shipped VPro X module sends, as registers of the address space denali_cmd (offset = command byte, one entry per command, width 8; the payload length is in the doc); each denali_cmd entry is write-only and its doc gives the payload layout. It also lists the option card's clock part registers the kernel touches before a message. The same command bytes and framing are used by the InfiniteReality firmware for the HD GVO breakout box (see the TVO unit, devices/tvo/README.md in this repository); the meaning of each command inside the box is unknown. Every item is established read from the shipped X module and kernel driver. No reset value is known. No hardware was read.</doc>
   <space name="denali_cmd" unit="byte"/>
@@ -11,25 +11,25 @@
     <doc>Presence probe: sent with no payload (the bytes 2, 0, 0x40) and followed by polling for a status of 10. After a 300 microsecond wait the kernel reads replies up to ten times, ten microseconds apart, until the first reply byte is 10 (a first byte of 5 is read as 10); ten misses mean no DM5.</doc>
   </struct>
   <struct name="FORMAT_INFO" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0x98" access="w" space="denali_cmd" reset="unknown">
-    <doc>Payload 14 bytes. Format info block, sent last of the ten requests. 14 bytes: the high and low byte of seven words of the combination block (the timing words the display format carries). Which word is which is not shown by the software.</doc>
+    <doc>Payload 14 bytes. Format info block, sent last of the ten requests. 14 bytes: the high and low byte of each of the six raster words at combination block offsets 0x14a4 to 0x14b8, then one byte each from 0x14bc and 0x14c0. The values per format are in the unit README.</doc>
   </struct>
   <struct name="FORMAT_SELECT" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0x99" access="w" space="denali_cmd" reset="unknown">
-    <doc>Format selector, one byte, taken from the combination block.</doc>
+    <doc>One byte, the colour-space code from combination block word 0x1488 (dmconf colorspace: 1 CCIR601 10-bit, 2 CCIR601 8-bit, 3 Rec. 709 10-bit, 4 Rec. 709 8-bit, 5 REC240 10-bit, 6 REC240 8-bit). It is not the format selector word.</doc>
   </struct>
   <struct name="BLANK" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0x9b" access="w" space="denali_cmd" reset="unknown">
     <doc>Blanking: 1 when the screen control asks for blanking, 0 otherwise.</doc>
   </struct>
   <struct name="REG_9D" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0x9d" access="w" space="denali_cmd" reset="unknown">
-    <doc>One byte taken from the combination block. Role unknown.</doc>
+    <doc>One byte, the decimation filter choice from combination block word 0x14c8 (dmconf decimationfilter: 0 off, 1 narrow, 2 SMPTE). What the box does with it is unknown.</doc>
   </struct>
   <struct name="REG_A0" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0xa0" access="w" space="denali_cmd" reset="unknown">
     <doc>Payload 2 bytes. Two bytes: an index and a value. The loader sends the index 3 and then the index 2, each with the value 1 for high definition and 2 for standard definition.</doc>
   </struct>
   <struct name="REG_A1" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0xa1" access="w" space="denali_cmd" reset="unknown">
-    <doc>One byte, sent fourth of the ten requests: 176 for high definition when the combination block word the X module tests (named on the VPro repository DM5 page) is 1, otherwise 128; for standard definition 8 when that word is 1, otherwise 11.</doc>
+    <doc>One byte, sent fourth of the ten requests: the value depends on the sync source (combination block word 0x300: 1 external, 0 internal). High definition sends 176 for external and 128 for internal; standard definition sends 11 for external and 8 for internal.</doc>
   </struct>
   <struct name="REG_A2" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0xa2" access="w" space="denali_cmd" reset="unknown">
-    <doc>Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition), the same fourteen-byte timing block as the format info command, then a trailing byte (1 for standard definition; otherwise 5 for format selectors 2, 3, 5, 7, 10 and 15 and 4 for the rest). For standard definition the last timing pair is reduced by 1 when the selector is 12.</doc>
+    <doc>Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition), the same fourteen-byte timing block as the format info command, then a trailing byte (1 for standard definition; otherwise 5 for format selectors 2, 3, 5, 7, 10 and 15 and 4 for the rest; standard definition is selectors 12 and 13). For standard definition the last timing pair is reduced by 1 when the selector is 12.</doc>
   </struct>
   <struct name="REG_A4" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0xa4" access="w" space="denali_cmd" reset="unknown">
     <doc>Payload 2 bytes. Two bytes: a value and an index. The loader sends (1, 7) and (3, 10) for high definition and (3, 7) and (1, 9) for standard definition.</doc>
@@ -38,10 +38,10 @@
     <doc>Payload 4 bytes. Input rectangle origin: the high and low byte of the x position, then of the y position. Sent by the loader and again whenever the input window moves.</doc>
   </struct>
   <struct name="CLOCK_CTL" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0x0" access="w" space="option_clock" reset="unknown">
-    <doc>Clock part register 0: the kernel writes 16 before a message to the control chip (and 0 or 0x30 around other option-port transfers); the presence probe writes 0x10 for channel 0 and 0x20 for channel 1.</doc>
+    <doc>Clock part register 0: unless the board record says a DM5 was found by the direct probe, the kernel writes 0x10 (0x20 for channel 1) before a message to the control chip and 0x30 after it; 0 or 0x30 is written around other option-port transfers. The presence probe writes 0x10 for channel 0, 0x20 for channel 1 and 0x30 afterwards.</doc>
   </struct>
   <struct name="CLOCK_ROUTE" size="1" grade="established" from="shipped VPro X module and kernel driver, read as listings" register="yes" offset="0x5" access="rw" space="option_clock" reset="unknown">
-    <doc>Clock part register 5: the kernel reads it and writes it back with bit 5 cleared before a message to the control chip; the presence probe clears it for channel 0 and sets it for channel 1. What the bit does is unknown.</doc>
+    <doc>Clock part register 5: before a message to the control chip the kernel reads it and writes it back with bit 5 cleared for channel 0 and set for channel 1; the presence probe does the same. What the bit does is unknown.</doc>
   </struct>
   <constant name="CLOCK_ADDR_BYTE" value="0x1f" grade="established"/>
   <constant name="IOCTL_I2C_CMD" value="0x6f640021" grade="established"/>

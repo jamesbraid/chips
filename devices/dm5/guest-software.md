@@ -4,7 +4,7 @@
 
 | Layer | What it does for the DM5 | Grade |
 |---|---|---|
-| Kernel (VPro driver) | owns the option port's two-wire controller: probes the control chip and the option card at start-up, and carries the X module's two-wire requests (request number 0x6f640021; command 16 writes the chip, 15 reads it). It builds the message framing and, on the option port, first switches the clock part's registers 0 and 5 | established (VPro notes; the framing read again in the VPro page) |
+| Kernel (VPro driver) | owns the option port's two-wire controller: probes the control chip and the option card at start-up, and carries the X module's two-wire requests (request number 0x6f640021; command 16 writes the chip, 15 reads it). It builds the message framing and, on the option port, switches the clock part's registers 0 and 5 around a message | established |
 | X module (`odyssey.so`) | on a combination load for a head whose board has the option card, sends the ten loader requests; on input-window changes sends the rectangle; on the blanking control sends the blank request | established |
 | `dmconf` | the command-line and Motif tool that picks a VPro format and a DM5 format, writes the combination and loads it; rejects an area not inside the VPro area | established; published (007-4515-001 p. 9) |
 | `gfxinfo` | prints the "DM5 attached" lines | established; published (p. 10) |
@@ -14,12 +14,10 @@
 ### What the loader reads (established, VPro X module and kernel driver, read as listings)
 
 The DM5 loader in the X module reads the combination block at byte offsets `0x1484` (format selector), `0x148c` and `0x1490`
-(input rectangle origin), `0x1488`, `0x14a4` to `0x14b8` (six timing words), `0x14bc`, `0x14c0`, `0x14c8` and `0x300`. The
+(input rectangle origin), `0x1488`, `0x14a4` to `0x14b8` (six timing words), `0x14bc`, `0x14c0`, `0x14c8` and `0x300` ([what each holds](README.md#format-selector-and-the-bytes-taken-from-dmconf)). The
 Odyssey board record words are at `+0x1d0` (loader enable) and `+704` (the word that is 4 for "DM5 attached" or a channel number).
 
-The kernel's clock-part prelude (a read of the option card's clock part register 5, then writes of register 0 as 16 and of register 5 with bit 5 cleared, before a
-control message to the chip; the presence probe's routing step writes 0x10 or 0x20 and sets or clears bit 5 by channel) runs when the board record word at `+704` is not 4 and is skipped when it is 4, the value the attach-time probe stores for "DM5 attached"; in the skipped case the routine takes a second pair of locks instead
-(established: the VPro repository's DM5 page (`devices/display/dm5-option.md` in the odsy repository), which reads `odsy_i2c_cmd` at `0x2914` in full). So for a DM5 found by the attach-time probe the prelude is not run, and for a word of 1 or 3 (a channel of a dual-channel card) it is.
+The kernel's clock-part steps around a control message run when the board record word at `+704` is not 4. It reads the clock part's register 5, then for a word with bit 1 set (3, channel 1) writes register 0 as 0x20 and register 5 with bit 5 set, and otherwise writes register 0 as 0x10 and register 5 with bit 5 cleared; after the message it writes register 0 as 0x30. A word of 4, which the direct probe stores for "DM5 attached", skips all of this and takes a second pair of locks instead (established: IRIX 6.5.30 `odyssey.a`, `odsy_i2c_cmd` in `odsy_ddc.o` at `0x291c` to `0x2b20` and `0x2c8c`).
 
 ## 2. What a guest needs
 
@@ -29,7 +27,7 @@ control message to the chip; the presence probe's routing step writes 0x10 or 0x
 
 ## 3. How Discreet selects it
 
-Carried from the Discreet application notes; the Discreet programs were not re-read, so every row is **inferred**.
+The table is carried from the Discreet application notes and its rows are **inferred**. The Flame 9.5.14 program (`bin/flame_IRIX_6.5_64`, from `Flame9514.sw`, sha256 `7b8c8bf073919a187538c7f78357f0aa0c13c9fc114470f65e471f590bc98108`) holds the value names `dm5` and `hdgvo` side by side (file offsets `0x4dbe198`, `0x4dbe1a0`) and the command `/usr/gfx/gfxinfo | grep -q DM5` among its video-preview strings (`0x404e8d8`) (**established**). That Flame runs that command to decide whether a DM5 is there, so that with no box it finds none, is **inferred** from the strings; no `dmconf` string is in the program.
 
 | Item | What the notes say |
 |---|---|

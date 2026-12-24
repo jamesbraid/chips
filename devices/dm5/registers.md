@@ -1,7 +1,7 @@
 <!-- generated from devices/dm5/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fa52017559dfeef09128f02498f36831c60e4bcc5d5832a4813606ab1fa6ac37 -->
+<!-- input sha256 67b203561ec67059790b74480c2ec9c48d30696d66237624e57403e5f9d15f80 -->
 
 # DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command set of its control chip, reached over the VPro option port's two-wire bus
 
@@ -42,11 +42,11 @@ Presence probe: sent with no payload (the bytes 2, 0, 0x40) and followed by poll
 
 ### Register `format_info`
 
-Payload 14 bytes. Format info block, sent last of the ten requests. 14 bytes: the high and low byte of seven words of the combination block (the timing words the display format carries). Which word is which is not shown by the software.
+Payload 14 bytes. Format info block, sent last of the ten requests. 14 bytes: the high and low byte of each of the six raster words at combination block offsets 0x14a4 to 0x14b8, then one byte each from 0x14bc and 0x14c0. The values per format are in the unit README.
 
 ### Register `format_select`
 
-Format selector, one byte, taken from the combination block.
+One byte, the colour-space code from combination block word 0x1488 (dmconf colorspace: 1 CCIR601 10-bit, 2 CCIR601 8-bit, 3 Rec. 709 10-bit, 4 Rec. 709 8-bit, 5 REC240 10-bit, 6 REC240 8-bit). It is not the format selector word.
 
 ### Register `blank`
 
@@ -54,7 +54,7 @@ Blanking: 1 when the screen control asks for blanking, 0 otherwise.
 
 ### Register `reg_9d`
 
-One byte taken from the combination block. Role unknown.
+One byte, the decimation filter choice from combination block word 0x14c8 (dmconf decimationfilter: 0 off, 1 narrow, 2 SMPTE). What the box does with it is unknown.
 
 ### Register `reg_a0`
 
@@ -62,11 +62,11 @@ Payload 2 bytes. Two bytes: an index and a value. The loader sends the index 3 a
 
 ### Register `reg_a1`
 
-One byte, sent fourth of the ten requests: 176 for high definition when the combination block word the X module tests (named on the VPro repository DM5 page) is 1, otherwise 128; for standard definition 8 when that word is 1, otherwise 11.
+One byte, sent fourth of the ten requests: the value depends on the sync source (combination block word 0x300: 1 external, 0 internal). High definition sends 176 for external and 128 for internal; standard definition sends 11 for external and 8 for internal.
 
 ### Register `reg_a2`
 
-Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition), the same fourteen-byte timing block as the format info command, then a trailing byte (1 for standard definition; otherwise 5 for format selectors 2, 3, 5, 7, 10 and 15 and 4 for the rest). For standard definition the last timing pair is reduced by 1 when the selector is 12.
+Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition), the same fourteen-byte timing block as the format info command, then a trailing byte (1 for standard definition; otherwise 5 for format selectors 2, 3, 5, 7, 10 and 15 and 4 for the rest; standard definition is selectors 12 and 13). For standard definition the last timing pair is reduced by 1 when the selector is 12.
 
 ### Register `reg_a4`
 
@@ -78,11 +78,11 @@ Payload 4 bytes. Input rectangle origin: the high and low byte of the x position
 
 ### Register `clock_ctl`
 
-Clock part register 0: the kernel writes 16 before a message to the control chip (and 0 or 0x30 around other option-port transfers); the presence probe writes 0x10 for channel 0 and 0x20 for channel 1.
+Clock part register 0: unless the board record says a DM5 was found by the direct probe, the kernel writes 0x10 (0x20 for channel 1) before a message to the control chip and 0x30 after it; 0 or 0x30 is written around other option-port transfers. The presence probe writes 0x10 for channel 0, 0x20 for channel 1 and 0x30 afterwards.
 
 ### Register `clock_route`
 
-Clock part register 5: the kernel reads it and writes it back with bit 5 cleared before a message to the control chip; the presence probe clears it for channel 0 and sets it for channel 1. What the bit does is unknown.
+Clock part register 5: before a message to the control chip the kernel reads it and writes it back with bit 5 cleared for channel 0 and set for channel 1; the presence probe does the same. What the bit does is unknown.
 
 ## Constants
 

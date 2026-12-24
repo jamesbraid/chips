@@ -1,7 +1,7 @@
 // @generated from devices/dm5/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 fa52017559dfeef09128f02498f36831c60e4bcc5d5832a4813606ab1fa6ac37
+// input sha256 67b203561ec67059790b74480c2ec9c48d30696d66237624e57403e5f9d15f80
 // DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command set of its control chip, reached over the VPro option port's two-wire bus
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -12,12 +12,12 @@ pub mod probe {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x40;
 }
-/// Payload 14 bytes. Format info block, sent last of the ten requests. 14 bytes: the high and low byte of seven words of the combination block (the timin (established)
+/// Payload 14 bytes. Format info block, sent last of the ten requests. 14 bytes: the high and low byte of each of the six raster words at combination blo (established)
 pub mod format_info {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x98;
 }
-/// Format selector, one byte, taken from the combination block. (established)
+/// One byte, the colour-space code from combination block word 0x1488 (dmconf colorspace: 1 CCIR601 10-bit, 2 CCIR601 8-bit, 3 Rec. 709 10-bit, 4 Rec. 70 (established)
 pub mod format_select {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x99;
@@ -27,7 +27,7 @@ pub mod blank {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x9b;
 }
-/// One byte taken from the combination block. Role unknown. (established)
+/// One byte, the decimation filter choice from combination block word 0x14c8 (dmconf decimationfilter: 0 off, 1 narrow, 2 SMPTE). What the box does with  (established)
 pub mod reg_9d {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x9d;
@@ -37,7 +37,7 @@ pub mod reg_a0 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xa0;
 }
-/// One byte, sent fourth of the ten requests: 176 for high definition when the combination block word the X module tests (named on the VPro repository DM (established)
+/// One byte, sent fourth of the ten requests: the value depends on the sync source (combination block word 0x300: 1 external, 0 internal). High definitio (established)
 pub mod reg_a1 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xa1;
@@ -57,12 +57,12 @@ pub mod input_rect {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xa9;
 }
-/// Clock part register 0: the kernel writes 16 before a message to the control chip (and 0 or 0x30 around other option-port transfers); the presence prob (established)
+/// Clock part register 0: unless the board record says a DM5 was found by the direct probe, the kernel writes 0x10 (0x20 for channel 1) before a message  (established)
 pub mod clock_ctl {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x0;
 }
-/// Clock part register 5: the kernel reads it and writes it back with bit 5 cleared before a message to the control chip; the presence probe clears it fo (established)
+/// Clock part register 5: before a message to the control chip the kernel reads it and writes it back with bit 5 cleared for channel 0 and set for channe (established)
 pub mod clock_route {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x5;

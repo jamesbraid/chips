@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 fa52017559dfeef09128f02498f36831c60e4bcc5d5832a4813606ab1fa6ac37 */
+/* input sha256 67b203561ec67059790b74480c2ec9c48d30696d66237624e57403e5f9d15f80 */
 /* DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command
  * set of its control chip, reached over the VPro option port's two-wire bus */
 #ifndef DM5_GEN_H
@@ -23,16 +23,18 @@
 
 /*
  * Payload 14 bytes. Format info block, sent last of the ten requests. 14 bytes:
- * the high and low byte of seven words of the combination block (the timing
- * words the display format carries). Which word is which is not shown by the
- * software.
+ * the high and low byte of each of the six raster words at combination block
+ * offsets 0x14a4 to 0x14b8, then one byte each from 0x14bc and 0x14c0. The
+ * values per format are in the unit README.
  */
 /* format_info: w8, space denali_cmd, reset unknown; shipped VPro X module and
  * kernel driver, read as listings */
 #define DM5_FORMAT_INFO_OFFSET                       0x98u /* established */
 
 /*
- * Format selector, one byte, taken from the combination block.
+ * One byte, the colour-space code from combination block word 0x1488 (dmconf
+ * colorspace: 1 CCIR601 10-bit, 2 CCIR601 8-bit, 3 Rec. 709 10-bit, 4 Rec. 709
+ * 8-bit, 5 REC240 10-bit, 6 REC240 8-bit). It is not the format selector word.
  */
 /* format_select: w8, space denali_cmd, reset unknown; shipped VPro X module and
  * kernel driver, read as listings */
@@ -46,7 +48,9 @@
 #define DM5_BLANK_OFFSET                             0x9bu /* established */
 
 /*
- * One byte taken from the combination block. Role unknown.
+ * One byte, the decimation filter choice from combination block word 0x14c8
+ * (dmconf decimationfilter: 0 off, 1 narrow, 2 SMPTE). What the box does with
+ * it is unknown.
  */
 /* reg_9d: w8, space denali_cmd, reset unknown; shipped VPro X module and kernel
  * driver, read as listings */
@@ -62,10 +66,10 @@
 #define DM5_REG_A0_OFFSET                            0xa0u /* established */
 
 /*
- * One byte, sent fourth of the ten requests: 176 for high definition when the
- * combination block word the X module tests (named on the VPro repository DM5
- * page) is 1, otherwise 128; for standard definition 8 when that word is 1,
- * otherwise 11.
+ * One byte, sent fourth of the ten requests: the value depends on the sync
+ * source (combination block word 0x300: 1 external, 0 internal). High
+ * definition sends 176 for external and 128 for internal; standard definition
+ * sends 11 for external and 8 for internal.
  */
 /* reg_a1: w8, space denali_cmd, reset unknown; shipped VPro X module and kernel
  * driver, read as listings */
@@ -75,8 +79,9 @@
  * Payload 16 bytes. Sixteen bytes: a leading 5 (6 for standard definition), the
  * same fourteen-byte timing block as the format info command, then a trailing
  * byte (1 for standard definition; otherwise 5 for format selectors 2, 3, 5, 7,
- * 10 and 15 and 4 for the rest). For standard definition the last timing pair
- * is reduced by 1 when the selector is 12.
+ * 10 and 15 and 4 for the rest; standard definition is selectors 12 and 13).
+ * For standard definition the last timing pair is reduced by 1 when the
+ * selector is 12.
  */
 /* reg_a2: w8, space denali_cmd, reset unknown; shipped VPro X module and kernel
  * driver, read as listings */
@@ -100,18 +105,20 @@
 #define DM5_INPUT_RECT_OFFSET                        0xa9u /* established */
 
 /*
- * Clock part register 0: the kernel writes 16 before a message to the control
- * chip (and 0 or 0x30 around other option-port transfers); the presence probe
- * writes 0x10 for channel 0 and 0x20 for channel 1.
+ * Clock part register 0: unless the board record says a DM5 was found by the
+ * direct probe, the kernel writes 0x10 (0x20 for channel 1) before a message to
+ * the control chip and 0x30 after it; 0 or 0x30 is written around other
+ * option-port transfers. The presence probe writes 0x10 for channel 0, 0x20 for
+ * channel 1 and 0x30 afterwards.
  */
 /* clock_ctl: w8, space option_clock, reset unknown; shipped VPro X module and
  * kernel driver, read as listings */
 #define DM5_CLOCK_CTL_OFFSET                         0x0u /* established */
 
 /*
- * Clock part register 5: the kernel reads it and writes it back with bit 5
- * cleared before a message to the control chip; the presence probe clears it
- * for channel 0 and sets it for channel 1. What the bit does is unknown.
+ * Clock part register 5: before a message to the control chip the kernel reads
+ * it and writes it back with bit 5 cleared for channel 0 and set for channel 1;
+ * the presence probe does the same. What the bit does is unknown.
  */
 /* clock_route: rw8, space option_clock, reset unknown; shipped VPro X module
  * and kernel driver, read as listings */

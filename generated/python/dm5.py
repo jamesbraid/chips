@@ -1,7 +1,7 @@
 """generated from devices/dm5/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 fa52017559dfeef09128f02498f36831c60e4bcc5d5832a4813606ab1fa6ac37
+input sha256 67b203561ec67059790b74480c2ec9c48d30696d66237624e57403e5f9d15f80
 DMediaPro DM5 graphics-to-video-out option (VBOB daughterboard): the command set of its control chip, reached over the VPro option port's two-wire bus"""
 
 UNIT = 'dm5'
