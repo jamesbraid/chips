@@ -21,8 +21,19 @@ revision 1.1, and "MACE spec" the MACE specification.
   map at `0x4090c0`): for a screen source the library sets colour space class 4 and the default memory packing that
   selects MACE DMA format 0 (32-bit RGBA). The capture path programs no MACE channel, so that format code only sizes
   the buffer and selects the bypass bit. Other packings are not refused for the screen source.
-- **Inferred**: class 4 is a YUV class, because under it the packing resolver refuses the translation to 16-bit RGB and
-  allows the one to 4:2:2 YUV.
+- **Established** (`mvp.so` `0x40873c`, `0x4096e0` with its table at `0x418e68`, `0x409810`; the constants in the IRIX
+  `dmedia/vl.h`): class 4 is `VL_COLORSPACE_YUV` (4), full-range YUV, not `VL_COLORSPACE_CCIR601` (2). The library's
+  colour space control turns the client's constant into its own class and back (RGB 1 and class 3, CCIR601 2 and class 5,
+  YUV 4 and class 4, RP175 3 and class 7), and the screen source's default store writes class 4. This is what the
+  library tells a client, not a measurement of the range GBE emits.
+- **Established** (`mvp.so` `0x4088b0`, `0x4090c0` with its table at `0x418be8`): the default packing is token 22,
+  `VL_PACKING_ABGR_8` (`vl.h` notes that it is really OpenGL's RGBA order), which selects MACE format 0. A client that
+  asks for `VL_PACKING_4444_8` (57) on a YUV colour space gets token 23, `VL_PACKING_AUYV_4444_8`, instead
+  (`0x409538` to `0x409560`), which selects MACE format 5.
+- **Established** for the DIVO video option, which is other hardware (DIVO owner's guide 007-3524-004, pp. 81, 92 and
+  110): `VL_PACKING_4444_8` is bytes R, G, B, A in an RGB colour space and V, Y, U, A (V is Cr, U is Cb) in a YUV one, and
+  is the older `VL_PACKING_ABGR_8` and `VL_PACKING_AUYV_4444_8` respectively. The Digital Media Programming Guide
+  007-1799-060 (p. 40) adds only that a packing token does not say whether its data is YUV or YCrCb.
 - **Established** (`mvp.o`; `mvp.so` n32 and o32; the server-based `libvl`, sha256
   `2d559bbdccf5c90a94eff2f4a74382472e93e708b31709abe29cc09e4f4ccadb`; the n32 MIPS IV `libdmedia`, sha256
   `16b030f77a5175eab128b8d788361af5e46ad8b9930454451fd46edf87d637d5`): none of them converts or reorders a screen
@@ -31,9 +42,9 @@ revision 1.1, and "MACE spec" the MACE specification.
   `48b7a41bb90989fa1385f57652fcf384c47e3dd52912013fc42840b6629bf131`) holds software converters between differing
   packings (table at `0x10025c20`) whose use for a screen source was not traced.
 - **Unknown**: the byte order of a converted pixel and the conversion matrix. Nothing on that path converts or inspects
-  the captured bytes, and the two library defaults above point different ways. One candidate, stated as a hypothesis, is the
-  MACE 4:2:2:4 YUVA order V, Y, U, A with chroma in every pixel (MACE spec, DMA pixel formats), the only 32-bit YUV
-  layout MACE reads. The MACE output channel's published RGB to YUV matrix is MACE's and is not evidence for GBE's.
+  the captured bytes, and the two library defaults above do not settle it: a YUV colour space with the packing token that
+  names RGBA order. The candidate, stated as a hypothesis, is V, Y, U, A with chroma in every pixel: it is what the DIVO
+  guide gives for that four-byte packing in YUV, and the MACE format 5 layout (MACE spec, DMA pixel formats). The MACE output channel's published RGB to YUV matrix is MACE's and is not evidence for GBE's.
   Routes tried: spec sections 2.12 and 3.2.8, the MACE spec, both binaries, the public IRIX source tree (GBE field
   masks and a register test only). Would settle it: an SGI document for the capture output format, or a shipped
   program that interprets captured screen bytes.
