@@ -18,7 +18,7 @@ Decompiler output was used for navigation only; every E below was checked agains
 
 All under the DM2 1.1.3ml root. Addresses are L virtual addresses (release build) or K30 `.text` offsets, unless a claim says D.
 The debug build D was compiled from the same sources with `-g -DDEBUG`. Its code is contiguous and its DWARF names every structure member, enum constant and many locals. L has the same data layout (E: the `.data` tables line up at a fixed offset of 0x13c40, for example the genlock source-type table at L 0x41da58 and D 0x431698) and its code is reordered, so L addresses are scattered. Names that come only from D's DWARF are marked "(D names)". The debug build also contains code the release build lacks; where that matters it is said.
-K27 and K35 were checked only for the same constants (TX base 0x3800, doorbell 0x38ec, RX base 0x3880, RX release 0x38f4, timeout 250); each appears at the same shape. Their handler bodies were not read.
+K27 and K35 were checked only for the same constants (TX base 0x3800, doorbell 0x38ec, RX base 0x3880, RX release 0x38f4, timeout 250); each appears at the same shape. Their ioctl and interrupt text was compared with K30 afterwards: IP27 matches instruction for instruction apart from addresses and offsets, except that its interrupt code does not multiply the UST counter by 12 (established), IP35 by calls and constants (inferred same behaviour); see [interrupts](interrupts-status.md) section 9.
 The LVDS fact (cables A and B at seven times the video clock) is from guide 007-4317-001 as cited in the scoping datasheet; not re-read here.
 No VBOB operating code is shipped. The package carries the VBOB's 68000-family bootloader (`ucode/vbob/bootloader.bin`, version 1.1) and FPGA images. The `VERSION` file names `vbob_a.bin` and `vbob_b.bin` (1.3.21), which the update scripts flash from `vbob_ndci_a.bin` and `vbob_ndci_b.bin`; none of those is present. Everything below is therefore the host side of the protocol. What the VBOB does with a message is U unless the host's own handling shows it.
 
@@ -228,4 +228,3 @@ All **E** unless noted.
 - `vbob_flash`, `vbob_update1/2`, bootloader S-records: the flash and boot protocol over the same ioctl.
 - `ddSetControls` callers of kinds 1, 7, 9: which ML control drives which message, and the argument meanings.
 - The special-routing selector table for kind 6 (`xhdSetSpecialVbobRouting` was read for its reply handling only).
-- K27 and K35 handler bodies (constants only). Settled by reading the same handler in the IP27boot and IP35boot objects of the 1.1.3ml set (the sha256 table in [dma.md](dma.md)).

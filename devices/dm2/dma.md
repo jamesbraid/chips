@@ -87,7 +87,7 @@ this fills the table's index range up to at least 0x9000000 >> 14. The size read
 - **E.** Guard pages: after writing a slot's entries the routine invalidates one page before the buffer, at `board_address - 0x4000` (only when `board_address >= 0x4000`; 0x254e4 to 0x25524),
   and one page after it, at `board_address + page_count * 0x4000` (0x25550 to 0x25580).
   An unmapped access then fails with the map-RAM-invalid error instead of reading a neighbour. **I (hazard):** for a full 1024-page buffer in slot 0 of pipe 0 the "before" page is the last page of pipe 1 slot 3, whose entry it overwrites. Whether callers ever fill a slot completely is **U**.
-- **I.** The page loop takes one list element per 16 KiB chunk and counts chunks as `(size + 16383) >> 14` (0x216b0 to 0x216b8), ignoring the offset of the buffer inside its first page, and the entry carries no sub-page offset. So the driver can only be correct for 16 KiB-aligned buffers. Whether the ML layer guarantees that is **U** (settled by the allocation path in `libdigvid.so`).
+- **I.** The page loop takes one list element per 16 KiB chunk and counts chunks as `(size + 16383) >> 14` (0x216b0 to 0x216b8), ignoring the offset of the buffer inside its first page, and the entry carries no sub-page offset. So the driver can only be correct for 16 KiB-aligned buffers. The library asks for more: every path record in `libdigvid.so` (for example at L `0x41fb50`, `0x41fbe0`) holds `0x10000` for both component and buffer alignment, and L `0x410f18` to `0x410f2c` advertises them as the OpenML path alignment capabilities, so the advertised requirement is 64 KiB (**established**). The application allocates the buffers (`dv_memtovid` takes the path alignment from `mluFindPathToJack` and `memalign`s with it, `0x100035c0` and `0x10005b70`); no address check was seen in the library's send path, and whether `libML` rejects a misaligned buffer was not read.
 
 ## 3. Registers `xtdigvid_dma` stores to
 
@@ -206,6 +206,6 @@ Hardware error causes reach the XG error handler instead (scoping page, section 
 | Byte order the board applies to a map-RAM store | same |
 | What the start branch in step 8 does with `interleaved` (`pipe+0xa50`), `ffmode` (`pipe+0xa52`) and `progressive` (`pipe+0xa5e`); their names are in [the pipe timing note](pipes-timing.md), section 3 | `xtdigvid_configure_raster` (0x72cc) and the ML module's raster setup in `libdigvid.so` |
 | Whether the IP30 build's missing abort store is deliberate | the diagnostics programs, or a boot of both drivers; no shipped text states it |
-| 16 KiB alignment of user buffers, and whether a full 1024-page slot is ever used | the ML module's buffer allocation in `libdigvid.so` |
+| Whether a full 1024-page slot is ever used | an application or library path that sizes a buffer at 16 MiB |
 | Timer tick unit of the 200 passed to `fast_itimeout` | the kernel's timer API, not shipped with the driver; or the timeout's observed duration |
 | Map RAM size against the used index range | the register at `0x64`: bits 5:3 give the size, decoded in [gif-registers.md](gif-registers.md) (row `0x64`); a real board's value is not known |

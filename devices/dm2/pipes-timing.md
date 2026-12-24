@@ -71,7 +71,14 @@ The raster ioctl `0x68647604` copies 28 bytes from the user buffer (offset 8) in
 
 E for the offsets (the copy and the DWARF member order) and for the library's values. This resolves the DMA note's three unknown flag halfwords: **+0xa50 is `interleaved`, +0xa52 is `ffmode`, +0xa5e is `progressive`** (the DMA note's start step 8 and the interrupt note's field-interrupt step can now be read with those names; the logic they describe is unchanged).
 Kernel checks in `xtdigvid_configure_raster` (K30 0x7518, 0x77ac to 0x77e8; E): an odd `line_length` returns EINVAL (22); `progressive` set with `interleaved` clear returns 22; `line_length`, `field_length1` and `field_length2` must each be below 4096.
-`determineInterlaceMode` (D 0x416120): the row's own `interlace_mode` member is the default (1 only for the 1035-line row); for a non-progressive path the library computes the standard's default field-2 start line minus field-1 start line and compares it with the path's `videostarty2 - videostarty1`; a smaller default difference gives 0, a larger one gives 1 (E for the compare, **I** for "field order implied by the video start lines"). The kernel compares `interlace_mode` with `videodominance` (`xor` at K30 0x9e88 and 0x9fd0); what that equality selects is **U**.
+`determineInterlaceMode` (D 0x416120): the row's own `interlace_mode` member is the default (1 only for the 1035-line row); for a non-progressive path the library computes the standard's default field-2 start line minus field-1 start line and compares it with the path's `videostarty2 - videostarty1`; a smaller default difference gives 0, a larger one gives 1 (E for the compare, **I** for "field order implied by the video start lines"). What `xtdigvid_configure_raster` does with these (**established**, K30):
+
+- Field lengths: with `progressive` clear, `videodominance` 0 takes `field_length1` as the first (dominant) field and `field_length2` as the second; 1 swaps them (0x9e4c to 0x9e60, 0x9fb4).
+- Line step, interleaved and interlaced: `interlace_mode` equal to `videodominance` gives steps (1, 2) for start addresses 1 and 2; different gives (2, 1) (0x9e80 to 0x9e94, 0x9fbc, 0x7884). Otherwise both steps are 1.
+- Top-to-bottom (`line_order` 0): interleaved interlaced with equal values puts start address 1 at 0 and start address 2 one line (`line_length * 4` bytes) in; with different values the two are exchanged. Non-interleaved and progressive start both at 0 (0x9e64 to 0x9e78, 0x9fc8 to 0x9fec).
+- Bottom-to-top (`line_order` 1), in units of one line: interleaved with unequal field lengths, start n = first + second - step n (0x9f04 to 0x9f34); interleaved with equal lengths, start 1 = 2 * first - step 1 and start 2 = 2 * second - step 2 (0x7b38 to 0x7b70); non-interleaved interlaced, first - step 1 and second - step 2 (0x9ea4 to 0x9f00); progressive with unequal field lengths (the library sends `field_length2` = 0), `field_length1 - 1` and 0 (0x78a8 to 0x78c8).
+- Registers: the start addresses go to `0x80001c` and `0x800024` (pipe 0), `0x800044` and `0x80004c` (pipe 1). Video control (`0x80002c`, `0x800054`) is `line_length`, the dominant field length at bit 12, bit 24 set when `interlace_mode` is 0 and bit 25 when `progressive`; video control 2 (`0x800034`, `0x80005c`) is the other field length (0x7a48 to 0x7ae8).
+- DMA control shadow: bit 12 follows `line_order`, bit 9 `interleaved` (pipe 0 also sets it for `ffmode`), bit 10 `ffmode` (0x78f0 to 0x7cec, 0x9f38).
 
 ## 4. Field parity: chosen and reported
 
@@ -138,6 +145,5 @@ Notes. The table's `frame_rate` for the 525 row is 30.0, not 29.97, and for the 
 | Value of word 0 (the board timestamp counter) in the first status entry of a stream | a capture of the ring across a start, or the GIF configuration |
 | What FIF = 1 means in the video standard's terms; what the F flag (bit 1) selects | the GIF configuration, or a capture of FIF against a known source |
 | Whether video enable starts the pixel clock at once or at the next field boundary | a capture of the ring across a start, or the VIF and HDOC netlists |
-| What equality of `interlace_mode` and `videodominance` selects in the raster routine | reading the rest of `xtdigvid_configure_raster` (K30 0x72cc to 0xa0a0, cord-reordered) |
 | VIF 0x1810 bit 5 and the control bit 7 pulse (debug build only) | the VIF netlist |
 | Whether the VBOB derives its output raster from the 0x22 record as arithmetic on the clock code | the VBOB operating code (not shipped) |

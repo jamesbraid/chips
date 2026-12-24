@@ -391,8 +391,7 @@ shipped files (21 plus 21 files). **E.**
 **Files no string in `libdigvid.so` names.** `diag_hdoc.xla.mcs`, `diag_ixcc.mcs`, `diag_oxcc.mcs`,
 `diag_packer.xla.mcs`, `diag_unpacker.xla.mcs`, `diag_vif.xla.mcs`, `ixcc_2.mcs` and `oxcc_2.mcs` (E: no
 matching string in L's `.rodata` or `.srdata`). Their size classes match the table, so they would load
-through the same path under another caller. Who selects them is **U**; the diagnostic programs of the same
-install set are the candidates and were not read here.
+through the same path under another caller. They are loaded by the diagnostic `usr/diags/ml_xtdigvid/bin/xtdigvidtst`, whose load lists (file offsets `0x14568` to `0x148f8`) pair them with `gif_1.xla`, `clink` and the normal images through `xthd_program_xilinx` (established). The only other naming found in the install root is `usr/dmedia/ucode/vbob/VERSION.TOI`, which lists an `oxcc_2.mcs` among the VBOB's own images.
 
 **Order and state across a boot.** The sequence at `xhdInit` is: GIF, reset ioctl (argument 3), the seven
 others in the order above, reset ioctl (argument 4), then the library's `xhdSendPIO` and `xhdWriteWord`
@@ -436,7 +435,6 @@ the vectors, the water marks and the request timeout, and expects the cause word
 | FPGA parts and families | I | Header structure of the images (section 7). The public Xilinx configuration documents, read after, would settle the family; the part number needs the owner's guide or the board |
 | READY bit meaning (bit 7 of the 0x800004-offset ports) and whether OXCC and IXCC (kind 2) ever report it | U | Library code never reads it for kind 2. Settled by the receiving logic or a capture |
 | ~~Whether the reset ioctl argument 4 is the call that reaches `xtdigvid_init_gif`~~ | E | settled: section 6.1 |
-| `diag_*`, `ixcc_2`, `oxcc_2` consumers | U | Read the diagnostic programs of the same install set (`usr/diags/ml_xtdigvid/bin`) |
 | Whether `hdoc_hd_fast` or `hdoc_hd` goes with a real board's part number | I | A board capture of the `Part` field; the scoping datasheet's captures list only `030-1653-002` |
 | Behaviour of a failed load on the board (what the board does if INIT never comes) | U | Library prints and returns -1; nothing reads the board afterward. Needs a capture |
 

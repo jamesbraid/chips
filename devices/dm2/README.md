@@ -217,8 +217,8 @@ unknown when this page was first written and have since been read. The rows belo
 
 | Unknown | Size | What settles it |
 |---|---|---|
-| Rest of the DMA start path and the video interrupt service: the 97,484-byte symbol `xtdigvid_dma` is split by its log blocks and read, and the remaining questions are in [dma.md](dma.md) section 9 (meaning of `pipe+0x838` words, the `interleaved`, `ffmode` and `progressive` branches, the 16 KiB alignment) | a handful of fields | software route: `xtdigvid_configure_raster` and the ML module's raster and buffer set-up in `libdigvid.so` |
-| Payloads of the event record and the unnamed words the ioctls store. The `xtdigvid_ioctl` dispatch itself is read, command by command, in the kudzu repository, `software/video/dm2-ioctl.md` | listed in its section 8 | that page names the routine for each |
+| Rest of the DMA start path and the video interrupt service: the 97,484-byte symbol `xtdigvid_dma` is split by its log blocks and read, and the remaining questions are in [dma.md](dma.md) section 9 (meaning of `pipe+0x838` words, the `interleaved`, `ffmode` and `progressive` branches in the start routine) | a handful of fields | software route: that branch of `xtdigvid_dma` |
+| The unnamed words the ioctls store. The `xtdigvid_ioctl` dispatch itself is read, command by command, in the kudzu repository, `software/video/dm2-ioctl.md` | listed in its section 8 | that page names the routine for each |
 | GIF register slots | about 100 slots, about 55 with a decoded software formula or written constant ([gif-registers.md](gif-registers.md) section 8) | the rest have a name and a read/write mask from the diagnostic and no software use; only the Owner's Guide block descriptions or the bitstream would give their meaning |
 | Status entry layout beyond the flag word | 0x80 bytes per entry, two words known (counter, flags; flag bit order is read, [interrupts-status.md](interrupts-status.md) section 6) | nothing in shipped software reads bytes 0x08 to 0x7f; a capture of ring memory would show what the board writes (hardware route) |
 | VBOB replies: the request side is read ([vbob.md](vbob.md) sections 2 and 4: about 12 message kinds in 24-byte frames and what the host does with each reply byte); what a real box sends is not | the box's reply bytes | `vbob_config` and `vbob_flash` may exercise the info reply (kind 12); otherwise a capture on a live box. The model's replies are the implementer's choice |
@@ -230,7 +230,7 @@ unknown when this page was first written and have since been read. The rows belo
 
 **DM2 on Octane2: yes, at the level of the contract software relies on, and no physical hardware is needed to learn it.** Established: the widget identity, the NIC check, the 16 MiB window,
 the XG control/interrupt/error contract, the map-RAM page table, the GIF identity and its programming handshake, the seven-FPGA download path, the two-pipe status-ring and interrupt
-structure, and the shape of the VBOB control channel. What is not yet known is bounded and sits in code already in hand (section 9 and [dma.md](dma.md) section 9: a few fields of the DMA start path and of the event record). Nothing on the DM2 board runs on a CPU: its "firmware" is FPGA configuration that the software downloads and never
+structure, and the shape of the VBOB control channel. What is not yet known is bounded and sits in code already in hand (section 9 and [dma.md](dma.md) section 9: a few fields of the DMA start path). Nothing on the DM2 board runs on a CPU: its "firmware" is FPGA configuration that the software downloads and never
 interprets, so an implementation has no firmware to source. The VBOB box does have a CPU (a bootloader is shipped, its operating code is not); the model stops at the XIO side with a virtual VBOB endpoint (section 7), so that CPU is out of scope and the box's replies are chosen by the implementer, not measured. Two things remain beyond software evidence: the widget revision and reset values, and the VBOB-side behaviour beyond the messages the library sends. Both are decisions for the implementer
 (documented as chosen, not as measured).
 
@@ -298,7 +298,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 19 gaps fixed, 18 hardware-only, 12 model approximations listed below. Partial: the line count the library uses as image height 1 on an interleaved path; whether the media library guarantees 16 KiB-aligned buffers; what equality of `interlace_mode` and `videodominance` selects in `xtdigvid_configure_raster`; the event record's payloads and the name of event 256; the IP27 and IP35 interrupt and VBOB handler bodies (compared by constants only); which diagnostics load the `diag_*`, `ixcc_2` and `oxcc_2` images; how Flame codes its project depth and its default colour space.
+Last read at d24b4d56c5cb on 2026-12-24: 8 gaps fixed, 18 hardware-only, 12 model approximations listed below. Partial: the default frame depth of a new Flame project; whether Flame's project setup changes the initial colour space (601, variant 0) before use; which code posts video event 128.
 
 - Widget ID reads revision 0, part `0xc102`, manufacturer 682; status bit 5 reads clear; every unlisted register resets to 0.
 - `0x64` reads `0x09` (32 K map-RAM entries), though the diagnostic accepts only the 64 K size code; `0x800084` reads `0x47494601`.

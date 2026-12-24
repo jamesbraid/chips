@@ -37,7 +37,7 @@ The board writes a 0x80-byte status entry per event into a ring in host memory. 
 | raster `msc_increment` | progressive 1; SINGLE_FIELD 1; INTERLEAVED 1 with frame forcing on, else 2 | D 0x410778 to 0x4107a4 |
 | `output_repeat_buffers` | repeat NONE 0; FIELD 1; FRAME 2 if SINGLE_FIELD else 1 | D 0x411160 to 0x4111d8 |
 
-The `frameSize` rule for INTERLEAVED uses `H1` alone, so **I** that `H1` is then the whole interleaved frame's line count (a half-height buffer would be wrong); settled by `mluComputePathParamsFromTiming` in `libMLU.so.1` or a dump of a path's parameters. `field_length1` and `field_length2` in the raster block are the video heights (ML_VIDEO_HEIGHT_1/2), not the image heights, so for the timing rows in [the timing note](pipes-timing.md) section 6 they are the field line counts.
+For an INTERLEAVED path `H1` is the line count of the whole frame: OpenML defines image height 1 as the frame height for progressive or interleaved buffers and as the first field's height for non-interleaved interlaced ones (established, OpenML ML SDK Programmer's Guide 007-4504-002, printed p. 78), which is why `frameSize` uses `H1` alone. `field_length1` and `field_length2` in the raster block are the video heights (ML_VIDEO_HEIGHT_1/2), not the image heights, so for the timing rows in [the timing note](pipes-timing.md) section 6 they are the field line counts.
 
 How many status entries the board writes per field, and whether a completed slot gets an entry of its own, are board behaviour that no shipped software states (**U**, interrupt note section 6.3).
 
@@ -116,6 +116,5 @@ The library does not repair duplicates. `checkForSequenceLost` (D 0x4129b0, L 0x
 | The rate of the board's UST counter (word 0) and of the host UST tick | the host kernel's UST clock definition, or a capture of word 0 against a known clock |
 | The register at window `0x80008c`: that it is the UST counter that word 0 samples (only its write of 0 and the use of word 0 as an offset are read) | the GIF configuration, or a capture of word 0 across the write |
 | Meaning of the F flag (bit 1) in video terms, and of FIF = 1 | a capture of the flags against a known source |
-| `H1` for INTERLEAVED paths (whole frame or first field) | `mluComputePathParamsFromTiming` in `libMLU.so.1`, or a printed path parameter dump |
 | `ust_to_nano` body and unit | the host kernel (not shipped in these objects); the unit is inferred from the library's use |
 | Whether an input path stamps the same way | the input pipe uses the same completion routine (E), but no input-path test was traced |

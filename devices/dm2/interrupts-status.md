@@ -199,14 +199,19 @@ Bits 20 to 31 have no table entry and no test (E for both).
 Order (E): host timestamp sampled into +0xac8 and the word-0 extension of section 5 (0x38338-0x383b4); field counter +0xaa0 incremented, previous
 value saved at +0xac0 (0x350f0-0x35100); if the pipe's `progressive` halfword (+0xa5e, see [the pipe timing note](pipes-timing.md), section 3) is zero, the counter is checked against FIF ([section 6.2.1](#621-the-field-parity-check)); if the
 DMA control shadow (+0xa08) has bit 16 set, post event `0x100` with a 16-byte payload on the stack: the field counter, and an
-`ust_to_nano(12 * extended word 0 + board->0x30)` (0x35590-0x355fc; E for the code, [UST and MSC note](ust-msc.md) section 5; the
-payload meaning is **U**). For pipe 1 while dma_enabled, the signal-loss
+`ust_to_nano(12 * extended word 0 + board->0x30)` (0x35590-0x355fc; E for the code, [UST and MSC note](ust-msc.md) section 5). The debug
+library's event thread reads these two words as the field's MSC and UST and prints them as a field interrupt
+(`libdigvid.so` debug build `0x413c58`, `0x413f08`; established). For pipe 1 while dma_enabled, the signal-loss
 watchdog is cancelled and re-armed first (0x38f5c-0x39004, section 8).
 
 Posted event codes in the routine, E from the `li a1` before each `xtdigvid_post_event` call: 32 (0x35858, 0x36b6c), 256 (0x355fc),
 512 (0x35f78). Names: the object's event-name strings sit beside the compares for 32 (TRANSFER_ERROR(BUFFERS_ABORTED)),
-512 (CLINK_DATA_RCVD) and 128 (SYNC_GAINED), so those are E; 64 is SYNC_LOST by position among the strings (I); the
-name of 256 is **U** (the string list holds `TRANSFER_COMPLETE(ust/msc)` which suits its payload, I at best).
+512 (CLINK_DATA_RCVD), 128 (SYNC_GAINED), 64 (SYNC_LOST, K30 0x12680) and 8 (TRANSFER_COMPLETE(ust/msc), 0x12810), so
+those are established. 256 has no trace string; it is the field-interrupt event.
+
+Payloads (established, K30 posting sites and the debug library's event thread `0x413780`): 8 carries a 32-bit transfer
+length beside its MSC and UST; 256 the field's UST and MSC; 512 a 128-byte copy from the routine's buffer whose first 24
+bytes are the CLINK frame; codes 1, 2, 4, 32 and 64 carry none. The library ignores 128.
 
 #### 6.2.1 The field-parity check
 
@@ -339,7 +344,7 @@ caller or a computed event code are the likely routes.
 **Software watchdog (E).** Each F_INTR on pipe 1 while dma_enabled cancels `untimeout(id at +0xa364)` and re-arms
 `fast_itimeout(xtdigvid_siglost_abort, pipe, xtdigvid_siglost_timer, plhi)`, storing the new id at +0xa364 (0x38f5c-0x39004);
 a failed arm logs "fast_itimeout siglost failed". If no field interrupt arrives in time, `xtdigvid_siglost_abort` runs
-(K30 0x2e524, read in full): it posts event 64 (SYNC_LOST by position among the name strings, **I**; 0x2e77c), prints at debug level 1 and
+(K30 0x2e524, read in full): it posts event 64 (SYNC_LOST, section 6.2; 0x2e77c), prints at debug level 1 and
 above, compare-and-swaps 3 into the +0xa00 word (0x2e7f4-0x2e800), and writes the DMA control shadow +0xa08 to window `0x800014` (pipe 0) or
 `0x80003c` (pipe 1) followed by `sync` (0x2e83c-0x2e848). The
 routine as read loads the shadow and stores it back with no bit change, so it rewrites the register with whatever the shadow already
@@ -359,9 +364,16 @@ called from `xtdigvid_gv_intr_0_handler` and `_1_handler` the same way as in K30
 stride shifts (K27 three, K35 two), the `0xa368` pipe-size constant, `14464` and `14580` for the CLINK words, `0x4720` for
 the wake variable, `0x80`, `0x40`, `0x10` flag tests, the field counter at +2720 and the extended MSC at +2736. In all three objects
 the init constants `0x8ff`, `0x7ff`, `0x900`, `0x800` lui forms, the `0x64` and `0x74` ori forms and four `li 2048` appear the same number of
-times. This is **I** that the logic and the base programming are the same on the three builds; the K27 and K35 bodies were not read
-instruction by instruction (a function-by-function diff of the three objects would settle it). The counts are not all equal: K35 references the extended-MSC offset (+2736) ten times against six in K27
-and K30, a difference the page does not explain.
+times. The bodies were then compared by disassembly:
+
+- **IP27** (established): the ioctl text (`0xb174` to `0x10c3c` against K30 `0xac88` to `0x10750`, 5770 instructions each)
+  differs only in text and data offsets and the CPU-id load offset. The interrupt range (`0x2ea44` to `0x3e1f0` against `0x2e524` to `0x3dce8`) differs
+  only in the CPU-id load offset, data and text offsets, and the absence of the two multiplications by 12 (K30 `0x316dc`,
+  `0x35598`).
+- **IP35** (inferred to behave the same apart from the UST source): compared by normalised diff, call list, constants and
+  `sync` sites, not line by line. Hardware constants and `sync` counts match. It adds node and chip-type calls in board
+  reset, extra clearing and trace blocks, has no multiplication by 12, and branches on chip type for the UST source (`0x35ac8` to
+  `0x35b50`, [DM3](../dm3/README.md) section 2), which is why it references the extended-MSC offset more often.
 
 ## 10. Where this page differs from the scoping datasheet
 
@@ -385,8 +397,8 @@ and K30, a difference the page does not explain.
 | Meaning and trigger of CURRENT_VALID_0 and _1 | the GIF configuration; the dump names them and nothing tests them |
 | Whether the interrupt packet needs any register acknowledge | a transaction capture; the driver writes none |
 | ~~XG control bit 17 re-enable site~~ | settled in section 2: `xtdigvid_init_xg` only |
-| Event 256's name; event 128's poster | the library's event table and a scan of libdigvid for the 128 literal |
-| Pipe field +0x830 and the payload of event 0x100; pipe fields +0xa50 to +0xa5e are named in [the pipe timing note](pipes-timing.md), section 3 | reading the DMA start routine and `xtdigvid_dma_abort` (the scoping datasheet's separate open item) |
+| Which code posts event 128 (no literal 128 post in K30) | a computed event code or a user-space poster; the library ignores it |
+| Pipe field +0x830; pipe fields +0xa50 to +0xa5e are named in [the pipe timing note](pipes-timing.md), section 3 | reading the DMA start routine and `xtdigvid_dma_abort` (the scoping datasheet's separate open item) |
 | Watchdog unit | the clock tick rate of the host kernel on the target build |
 
 Nothing here needs a physical system to describe what the shipped driver does: the ring, its map RAM addresses, the tail

@@ -116,20 +116,20 @@ Each is a sample set written out as the bytes in memory, first byte first. The s
 constant `0x1001b108` and sampling `0x4440`, which is the 4:4:4 8-bit natural-order packing: three bytes per pixel,
 `R G B` for RGB memory (the guide draws the same three bytes as V Y U for video data), no padding. The module loads
 `packer_444_8` and `unpacker_444_8` for it, the same pair it loads at initialisation (E, B). Grade: the translation from VIO packing 0 is E (V);
-that Flame sends 0 is E for the depth value 0x82 and I for the claim that an 8-bit project, the default, is the one coded 0x82
+that Flame sends 0 is established for depth 0x82, the 8-bit depth; that a new project is 8-bit is inferred
 (see "How it was determined").
 
 **How it was determined.**
 
 1. `VideoVIOConfigureVideo` (F, `0x11317940`) builds the video setup. Its packing comes from `convertIFFtoVIOPacking` (F,
-   `0x11316600`, called at `0x11317cfc`) applied to a depth value derived from the project's frame resolution (E for the call; the
-   routine between `VideoGetFrameResolution` and the conversion, reached through a table, was not followed, so the derivation of
-   the depth value is U). The packing is a property of the project's frame depth, not a separate setting in the configuration file
+   `0x11316600`, called at `0x11317cfc`) applied to the depth of the project's current frame resolution: `VideoGetFrameResolution` (F,
+   `0x112ffe40`), then the frame-resolution depth accessor of `libDLcommon.so` (sha256 `1b8aa1c3...c7af`, `0x6bcc80`), called at F
+   `0x11317ce4` to `0x11317cfc` (established). The packing is a property of the project's frame depth, not a separate setting in the configuration file
    (I: no keyword for it was found in the executable's strings).
 2. `convertIFFtoVIOPacking` returns, for a frame depth of 0x82, the VIO packing 0 on every platform (E). Depth 0x86 returns 0 for HD
    projects or platform type 3 or 4, 4 for platform type 5 and 3 for types 6 and 8. Depth 0x88 returns 3 except on platform type
-   4 with HD video, where it returns 0. The depth names behind 0x82, 0x86 and 0x88 are not in the executable's exported
-   symbols, so which depth is 8, 10 or 12 bit is U; 0x82 is I as the 8-bit one because it maps the same way everywhere.
+   4 with HD video, where it returns 0. The depth-to-name and depth-to-size tables of `libDLcommon.so` (`0x6d8740`,
+   `0x6d8fc0`) give 0x82 as 8-bit, 24 bits per pixel; 0x86 as 12-bit, 48; and 0x88 as 10-bit, 32 (established).
 3. `DlMlControlBase::toImagePacking` (V, `0x0b591c40`) turns the VIO packing into the library constant: 0 gives `0x1001b108`, 1 gives
    `0x2111b10a`, 3 gives `0x4001b001`, 4 gives `0x2111b20c`, and 2 is not supported by this module (it raises an error). `toImageSampling` (`0x0b591e00`)
    gives `0x4220` for 1 and `0x4440` for 0, 3 and 4. E (disassembly and the decompiler agree).
@@ -149,7 +149,10 @@ representation, standard and range is I, from G1 Table 5-2's list of names). Wit
 matching standard for any index; clear, it returns the RGB full-range value (`0x212`, `0x232`, `0x222`) for the odd indices 1, 3, 5, 7, 9 and 11 only, and raises an error for the even
 (CbYCr) ones. Whether any caller sets the flag is U; it is a plain data byte in the library.
 `convertIFFToVIOColorspace` (F, `0x113169c0`) maps Flame's standard (601, 709 or 240) and a 0 to 3 variant to those indices: 601 maps 0, 1, 2, 3 to 0, 1, 2, 3; 709 maps 0, 1, 2, 3 to 4, 6, 5, 7;
-240 maps them to 8, 10, 9, 11 (E). Which variant and standard a default project uses is U here.
+240 maps them to 8, 10, 9, 11 (E). The standard's static initial value is 601 (F `.data` `0x13430314`, returned by
+`0x11301d40`; established), and the variable that holds the variant is in zero-filled storage, so variant 0 until set (inferred).
+Unknown: whether project or configuration loading changes either before first use (the executable calls the setter at three sites);
+settled by following those callers or a trace of a new project.
 
 ## 5. Rules a model needs
 
@@ -162,14 +165,14 @@ matching standard for any index; clear, it returns the RGB full-range value (`0x
 4. For `4444_10_10_10_2`: one big-endian word, fields as the table in section 2; the reversed variant swaps the field positions.
 5. For the 16-bit padded formats: big-endian words, mask or shift to the sample, ignore the padding.
 6. The image dimensions come from the VBOB timing record and the raster controls ([pipes note](pipes-timing.md)); a frame is the active width by the two field heights
-   summed. The placement of a frame in a DMA slot (line order, second start address) is not settled by any register read so far ([DMA note](dma.md)).
+   summed. Line order and the two start addresses of a frame in a DMA slot are in [pipes and timing](pipes-timing.md) section 3.
 
 ## 6. Not settled
 
 | Unknown | What would settle it |
 |---|---|
-| Which Flame project depth is coded 0x82, 0x86 and 0x88, and the default project depth | the executable's depth table (its strings name only the movie-library packings); a project-creation trace |
-| Flame's default colour-space number and standard for a new project | the configuration reader's default values in the executable |
+| The default depth of a new Flame project | the static initialiser of the default frame resolution in `libDLcommon.so` and the project-creation code, or a project-creation trace |
+| Whether project setup changes the initial colour space (601, variant 0) | the callers of the colour-space setter in the executable, or a trace of a new project |
 | Whether the DM2's 444 12 in 16 formats use the signed range and sign-extended right variant that the DIVO guide draws for the four-component siblings (the three-component layout itself is I) | a figure in a DM2 guide edition not held here; otherwise a loaded packer image's behaviour |
 | Which VL token each `_3214` constant is (the non-R figures C-2, C-4, C-14, C-16, C-17 draw the layouts; the pairing goes through the image name, section 1) | the VL header, or a capture of one transfer per constant |
 | Whether the DM2 interprets the `4:4:4` memory side exactly as the HD I/O figures draw it | the guides only state that the DM names map onto the VL names; the board's own documentation of the pixel path is not held |
