@@ -67,7 +67,7 @@ Established (page 151): the configuration register's four writable bits (reset, 
 
 ## Software expectations
 
-Established (IRIX 6.5.7 source, the Indy VINO video diagnostic, which drives the same two-register interface): reading a register of the VINO camera controller is force bus idle, control `0x5` (hold, write direction, not idle), the chip address (`0x56`, or `0xae` for the other camera type) and a wait for transfer done and acknowledge, the register number (`0x0e` is the version register) and the same wait, control `0x0` and force idle, control `0x5`, the chip address with bit 0 set, control `0x3` and a wait for transfer done, then one data read and control `0x0`; the diagnostic expects `0x10` from the version register. NetBSD's `macereg.h` (lines 75 to 85) names the two-wire aperture and OpenBSD's `macebus.h` (lines 30 to 121) declares the block's placement; neither defines a second controller or an endpoint (established). IRIX video and audio drivers and the PROM use control and data as above; the audio driver reaches the same bus ([video page](../mace_video_out/mace-video.md#two-wire-bus-interface)). The standalone register test and its pass criteria are in [the same section](../mace_video_out/mace-video.md#the-register-test-in-the-standalone-diagnostics). Linux has no driver for this block; the Linux SGI I2C code drives the Indy VINO controller.
+Established (IRIX 6.5.7 source, the Indy VINO video diagnostic, which drives the same two-register interface): reading a register of the VINO camera controller is force bus idle, control `0x5` (hold set and write direction; bit 0 is written one, which has no effect), the chip address (`0x56`, or `0xae` for the other camera type) and a wait for transfer done and acknowledge, the register number (`0x0e` is the version register) and the same wait, control `0x0` and force idle, control `0x5`, the chip address with bit 0 set, control `0x3` and a wait for transfer done, then one data read and control `0x0`; the diagnostic expects `0x10` from the version register. NetBSD's `macereg.h` (lines 75 to 85) names the two-wire aperture and OpenBSD's `macebus.h` (lines 30 to 121) declares the block's placement; neither defines a second controller or an endpoint (established). IRIX video and audio drivers and the PROM use control and data as above; the audio driver reaches the same bus ([video page](../mace_video_out/mace-video.md#two-wire-bus-interface)). The standalone register test and its pass criteria are in [the same section](../mace_video_out/mace-video.md#the-register-test-in-the-standalone-diagnostics). Linux has no driver for this block; the Linux SGI I2C code drives the Indy VINO controller.
 
 ## Errata and driver workarounds
 
@@ -100,18 +100,21 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 6 hardware-only, 13 model approximations listed below.
+Last read at eae4dce72f20 on 2026-12-24: 1 gaps fixed, 6 hardware-only, 16 model approximations listed below.
 
-- Reset: the model resets on the rising edge of configuration bit 0 and clears configuration only on a cold reset.
-- Configuration reads: bits 5 and 4 read as 1 when the read succeeds, and the read is refused while a transfer owns the bus.
-- Pin overrides: a configuration write with bit 3 or 2 set is refused with a bus error and sets the sticky error; the standalone register test toggles both bits and would fail.
-- Force idle: control bit 0 written 0 ends the transfer through the bus's end-of-transfer call, where the page says the lines are released without a STOP.
-- Acknowledge status: bit 5 reads 0 after reset and force idle leaves it unchanged, where the page's source sets it to 1 on each state clock while force idle is active.
-- Transfer busy: bit 4 never reads 1 after a DATA access, because each byte completes synchronously.
-- Read-ahead: a DATA read fetches its byte at the read, where the page's source returns a byte already fetched.
-- Hold on receive: with hold set, the next receive acknowledges the previous byte and the transfer continues, where the page says hold has no effect on a read.
-- NACK with hold: a NACK on an address or a sent byte with hold set keeps the selection, where the page says any NACK ends the transaction.
-- Bus error: bit 7 is set by DATA protocol misuse, a refused override write, an incompatible endpoint or a failed bus call, never by a read-back mismatch.
-- DATA write with bit 1 set: refused as a protocol misuse with a bus error, where the page leaves the case unknown.
-- Access width: any access other than an aligned 8-byte one is rejected as a failed memory transaction, where the page leaves narrower access unknown.
-- Timing: no wire timing, the fast-mode bit is stored with no effect, and there is no repeated START or clock stretching.
+- Reset: the model resets on the rising edge of configuration bit 0 and keeps configuration bits 0 and 1 as written through that warm reset; only a cold reset clears them. Partial: whether a reset through bit 0 clears configuration bits 3:1 on a part.
+- Configuration reads: bits 5 and 4 read 1 whenever the read succeeds, and the read fails while a transfer owns the bus. Partial: whether bits 5:4 read 0 with a slave holding a line low.
+- Pin overrides: a configuration write with bit 3 or 2 set fails with a bus error and sets the sticky error; no line is driven.
+- Timing: no wire timing, and the fast-mode bit is stored with no effect. Partial: whether standard mode runs at 100 kHz on the silicon.
+- Repeated START: none. A DATA read after a write-direction START fails with a bus error and a STOP. Partial: whether revision 2 silicon issues a repeated START.
+- Force idle: writing control bit 0 as 0 on an owned bus ends the transfer through the bus end-of-transfer call; the page's engine releases the lines with no STOP.
+- Acknowledge status: bit 5 reads 0 after reset, force idle leaves it unchanged, and it is not loaded from the line after a received byte, where the page's engine sets it to 1 under force idle and loads the data line at each acknowledge slot.
+- Transfer busy: bit 4 is set only while the model is busy inside an access, so a guest never reads it as 1.
+- Read-ahead: a DATA read fetches its byte at the read, not from an earlier read cycle.
+- Hold on receive: with hold set, the next receive acknowledges the previous byte and the transfer continues. A control write with direction receive, hold clear and bit 0 set, while an acknowledge is pending, ends the transfer.
+- NACK with hold: a NACK on an address or a sent byte keeps the selection when hold is set.
+- Bus error: bit 7 is set by DATA protocol misuse, a refused override write, an incompatible endpoint or a failed bus call, never by a read-back mismatch, because the lines are not sampled.
+- DATA write with the direction bit set to read: refused as a protocol misuse with a bus error, where the example source latches the byte. Partial: what the silicon does with such a write.
+- Access width: any access other than an aligned doubleword is a bus error with no side effect. Partial: whether a narrower access reaches the register on a part.
+- Revision: the model implements revision 2.0 only. Partial: any MACE 1.0 difference in this block; a library search for a 1.0 specification returned no hit.
+- Endpoints: no machine maps the block, and the only endpoint is the qtest fixture, which stands for no O2 part. The decoder at 0x48 and the encoder at 0x88 are not modelled.
