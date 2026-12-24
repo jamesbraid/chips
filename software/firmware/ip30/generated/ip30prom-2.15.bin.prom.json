@@ -4,7 +4,7 @@
 "kind":"prom",
 "schema":"sgi-prom",
 "segments":[
-{"checks":[],"compression":"none","entry":null,"file":"segments/image.bin","format":"flat","id":null,"length":"0xca842","load":null,"name":"image","offset":"0x0","parent":null,"regions":[{"address":"0xbfc00000","grade":"inferred","kind":"vectors","length":"0x3c0","name":"vectors","offset":"0x0"},{"address":"0xbfc003c0","grade":"inferred","kind":"code","length":"0x564c8","name":"code","offset":"0x3c0"},{"address":"0xbfc56888","grade":"inferred","kind":"data","length":"0x38","name":"data","offset":"0x56888"},{"address":"0xbfc568c0","grade":"inferred","kind":"code","length":"0x73f82","name":"code2","offset":"0x568c0"}],"sha256":"ac7199c46b83e1be5071eb45b6349f781727d1e6c716d52514e125546a7a23d2","stored_length":"0xca842"}
+{"checks":[],"compression":"none","entry":"0xbfc00000","file":"segments/image.bin","format":"flat","id":null,"length":"0xca842","load":"0xbfc00000","name":"image","offset":"0x0","parent":null,"regions":[{"address":"0xbfc00000","grade":"inferred","kind":"vectors","length":"0x3c0","name":"vectors","offset":"0x0"},{"address":"0xbfc003c0","grade":"inferred","kind":"code","length":"0x564c8","name":"code","offset":"0x3c0"},{"address":"0xbfc56888","grade":"inferred","kind":"data","length":"0x38","name":"data","offset":"0x56888"},{"address":"0xbfc568c0","grade":"inferred","kind":"code","length":"0x73f82","name":"code2","offset":"0x568c0"}],"sha256":"ac7199c46b83e1be5071eb45b6349f781727d1e6c716d52514e125546a7a23d2","stored_length":"0xca842"}
 ],
 "strings":[
 {"address":{"address":"0xbfc1a9c8","offset":"0x1a9c8","segment":"image"},"grade":"established","kind":"banner","text":"SGI Version 6.4 Rev 2.5 IP30 Jan 15, 1997"},

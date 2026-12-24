@@ -3,7 +3,7 @@
 "device_accesses":[],
 "functions":[
 {"address":{"address":"0x81800000","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81800000","name_kind":"placeholder","size":"0x6c"},
-{"address":{"address":"0x8180006c","segment":"ip19"},"aliases":["notimplemented"],"confidence":90,"departures":{"callees_only_in_binary":2,"constants_only_in_binary":["0x1fff0","0x4000080","0xfeeddead"]},"grade":"inferred","kind":"function","method":"string-anchor","name":"arcs_common","name_kind":"working-label","size":"0x1e4"},
+{"address":{"address":"0x8180006c","segment":"ip19"},"aliases":["arcs_common"],"confidence":90,"departures":{"callees_only_in_binary":2,"constants_only_in_binary":["0x1fff0","0x4000080","0xfeeddead"]},"grade":"inferred","kind":"function","method":"string-anchor","name":"notimplemented","name_kind":"working-label","size":"0x1e4"},
 {"address":{"address":"0x81800250","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81800250","name_kind":"placeholder","size":"0x88"},
 {"address":{"address":"0x818002d8","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_818002d8","name_kind":"placeholder","size":"0x48"},
 {"address":{"address":"0x81800320","segment":"ip19"},"confidence":0,"grade":"unknown","kind":"function","method":"address","name":"fn_81800320","name_kind":"placeholder","size":"0x10"},
