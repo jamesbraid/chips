@@ -15,8 +15,8 @@ Also searched as: MACE PCI control reset, `PCI_CONTROL`, interrupt enable bits l
   leaves any bit set.
 - **The O2 PROM does not turn the PCI inputs on.** The standalone library's PCI set-up writes the whole register with
   `0xff000500` (error enables 31:24, parity response bit 10, SERR bit 8; bits 0 to 7 clear) after clearing the error flags; the
-  Adaptec diagnostic writes `0xff000503` and reads it back. So a guest that starts from the PROM finds bits 31:24, 10 and 8 set and
-  every PCI input enable (bits 7:0) clear (established, IRIX source `init_pci` in the standalone library and the PROM diagnostics).
+  Adaptec diagnostic writes `0xff000503` and reads it back. So a guest that starts from the standalone PROM init finds bits 31:24, 10 and 8 set and
+  every PCI input enable (bits 7:0) clear (established, IRIX source `init_pci` in the standalone library and the PROM diagnostics). Enables 0 and 1 from that write do not persist: it belongs to the PCI configuration-space test of the `ide` diagnostics program, not to the boot path, and the test writes `0xff000500` back before it ends (established, IRIX source of the `ide` PCI diagnostic).
 - **The IRIX kernel writes `0xfe0085ff`** in its machine-level reset (`mlreset`): all eight input enables (bits 7:0), SERR and parity
   bits 8 and 10, arbiter parking bit 15 and error enables 31:25, plus bit 11 when read-multiple prefetch is allowed (`0xfe008dff`)
   (established, IRIX kernel `mlreset`; see [the MACE page](../mace/README.md#pci-error-path-established-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset)).
@@ -46,7 +46,7 @@ Software order, as the PROM and the IRIX kernel do it (established, IRIX standal
 2. Scan devices 1 to 3 through the configuration ports: write command 0, size each base address register by writing all ones and reading back, assign addresses from a shared allocator, then set the command register. The PROM's detailed result for the two onboard SCSI functions is in [the platform page](../../platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space).
 3. Install the PCI error handler on CRIME vector 7 and enable the inputs the drivers use (bits 7:0).
 
-Linux follows the same shape: it clears the error address and error flags, then writes the control register with `0xff008500` (error enables 31:24, parity response, SERR, parking), leaving the eight input enables clear (established, `arch/mips/pci/pci-ip32.c`, `mace_init`). Nothing in the specification requires the order. Writing the read-only error address is thus done by Linux and NetBSD alike (see [the register conflicts](../../questions/mace-register-conflicts.md)).
+Linux follows the same shape: it clears the error address and error flags, then writes the control register with `0xff008500` (error enables 31:24, parity response, SERR, parking), leaving the eight input enables clear (established, `arch/mips/pci/pci-ip32.c`, `mace_init`). Nothing in the specification requires the order. The specification marks the error address read-only, yet Linux and NetBSD both write it at attach. Whether that write is discarded or clears the address is unknown (see [the register conflicts](../../questions/mace-register-conflicts.md)).
 
 ## Interrupts
 
@@ -191,7 +191,7 @@ Chip wiring is established from the specification (printed pages 164, 166 and 17
 | PCI device (as the public drivers number them) | Function | INTA to CRIME bit | Rating |
 |---|---|---|---|
 | 1 | onboard SCSI controller 0 | 8 (input 0) | INTA established by the chip tables |
-| 2 | onboard SCSI controller 1 | 9 (input 1) | INTA established; the second chip's physical pin is unknown (settled by an O2 schematic); the table 87 label says INTB# |
+| 2 | onboard SCSI controller 1 | 9 (input 1) | Input 1 to CRIME 9 established; the physical pin the second chip drives is unknown (an O2 schematic would settle it), and table 87 labels the input INTB# |
 | 3 | the PCI option board | 10 (input 2), INTB to INTD on 13 to 15 | established (chip wiring); inferred (connector wiring) |
 | 4 and 5 | chip slots one and two, no slot on the stock board | 11 and 12 | established (chip wiring); inferred (absence of a slot) |
 
@@ -217,3 +217,19 @@ Unknown: slot width and signalling voltage; would be settled by an O2 schematic 
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 12 hardware-only, 11 model approximations listed below. Partial: whether table 82 prints reset 0 for CONFIG_ADDRESS and CONFIG_DATA (the register file says unknown); whether bit 20 of the error flags stays set until reset or until the next error; whether the second error keeps the first captured address (the MACE manual page cites page 162 for first-error-only, which the library search did not reach).
+
+- Config-data master abort returns all ones; the page calls the value unknown, inferred from the PCI rule.
+- Error-address writes are discarded; the page leaves discard versus clear open.
+- Only error flags 31, 27, 20 and 19 are ever set; the other error bits are not implemented.
+- Error-flag bit 25 (interrupt test) sends no interrupt and does not read back; the page says it sends one.
+- Control bits 9, 11 to 14 and 16 to 23 are refused with a bus error; IRIX writes bit 11 in `0xfe008dff`.
+- Arbiter levels, parking and read-ahead have no effect; grant timing is unknown on the page.
+- Flush writes have no effect, since the model keeps no read buffers; invalidation latency is unknown on the page.
+- Device 2 INTA is wired to input 1; the physical pin is unknown on the page.
+- Device 3 INTB to INTD (inputs 5 to 7) are not routed; the page gives the chip wiring as established.
+- Only a master abort raises CRIME bit 7; the page says each error enable in bits 24 to 31 does.
+- Byte and halfword CONFIG_DATA accesses use Linux's lane rule; the specification gives no lane rule.
