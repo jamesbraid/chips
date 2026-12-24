@@ -181,10 +181,10 @@ The offsets and bit positions are in the defs unit. The pages below were read di
 These facts come from the AIC-7870 book's selection pages (PDF pp. 73, 76 and 84–87) and from the public Linux and OpenBSD timeout handlers (Linux `drivers/scsi/aic7xxx/aic7xxx_core.c` lines 1712 to 1770 and OpenBSD `sys/dev/ic/aic7xxx.c` lines 1212 to 1233, at the commits above). Every fact is inferred for the AIC-7880. The line and page numbers come from the reading that supplied this section; they have not been rechecked against the book or the driver files here.
 
 - The chip sets `SSTAT0.SELINGO` while it waits for the selected target's BSY response. A successful selection clears `SELINGO` and sets `SSTAT0.SELDO`. `SELINGO` is `SSTAT0` bit 4 and `SELDO` bit 6 in the book's bit summary (inferred; PDF 65), in the defs unit.
-- `ENSELO` is cleared by software or by reset. A successful selection does not clear it.
+- The book has `ENSELO` cleared by the sequencer or a hard reset (PDF 73, printed 4-4), and has a SCSI bus reset clear every `SCSISEQ` bit except `SCSIRSTO` (PDF 72, printed 4-3). A successful selection does not clear it.
 - With the selection timer disabled, a pending selection stays pending until software cancels it.
 - With the timer enabled, expiry releases SEL and sets `SSTAT1.SELTO` once. `SELTO` does not complete a command and does not clear `SELINGO`. Software clears `SELINGO` separately through `CLRSINT0`. The Linux and OpenBSD timeout handlers both make that separate clear.
-- The timer interval is chosen by the two `STIMESEL` bits of `SXFRCTL1`. `SXFRCTL1` is at 0x02, `STIMESEL` is bits 4:3 and `ENSTIMER` bit 2 (PDF 75-76, printed 4-6 and 4-7; inferred for the AIC-7880). The public Linux driver documents 256, 128, 64 and 32 ms for `STIMESEL` 0 to 3 (established, inferred; `aic7xxx_osm.c` lines 303 to 311 and 352). The book's scan prints `256 s` for the first entry and `ms` for the other three. Adaptec's own IRIX interface header labels the four settings 256, 128, 64 and 32 ms, and the IRIX driver comment says it stays with the 256 ms default (established, IRIX 6.5.7 source), so 256 ms is the reading used and `256 s` is taken as a misprint (inferred). Whether the AIC-7880 itself times out at 256 ms is unknown; an AIC-7880 book or a measured selection to an absent ID would settle it.
+- The timer interval is chosen by the two `STIMESEL` bits of `SXFRCTL1`. `SXFRCTL1` is at 0x02, `STIMESEL` is bits 4:3 and `ENSTIMER` bit 2 (PDF 75-76, printed 4-6 and 4-7; inferred for the AIC-7880). The public Linux driver documents 256, 128, 64 and 32 ms for `STIMESEL` 0 to 3 (established, inferred; `aic7xxx_osm.c` lines 303 to 311 and 352). The book's scan prints `256 s` for the first entry and `ms` for the other three. Adaptec's own IRIX interface header labels the four settings 256, 128, 64 and 32 ms, and the IRIX driver comment says it stays with the 256 ms default (established, IRIX 6.5.7 source), so 256 ms is the reading used and `256 s` is taken as a misprint (inferred). The register map (`stimesel`) and the [register-map questions](../../questions/aic7880-register-map.md) keep the first value unknown, so the 256 ms reading is partial. Whether the AIC-7880 itself times out at 256 ms is unknown; an AIC-7880 book or a measured selection to an absent ID would settle it.
 - Unknown: the late-enable behaviour of `ENSTIMER` during a pending selection, and whether changing `STIMESEL` restarts the interval. The book does not settle either.
 - `ENRSELI` enables the reselection indication `SELDI`, which the book shows with `TARGET` clear. The reselection timing and the IDENTIFY hand-off are not in the extract (inferred; PDF 73, 80, 84 and 192).
 - Selection addresses a target ID only. The LUN travels in the IDENTIFY message the initiator sends in Message Out: `0x80` plus the LUN with disconnect not permitted, `0xc0` plus the LUN with disconnect permitted, LUN in the low three bits. The chip does not build it; the sequencer or driver supplies it (established; Linux `scsi_message.h` lines 18-22 and `aic7xxx_core.c` lines 2850-2878, OpenBSD `aic7xxx.c` lines 2352-2364; book PDF 80 and 191).
@@ -446,7 +446,7 @@ Decoded statically from the [1,708-byte image](#sequencer-images-established) wi
 
 A pending selection is held, not cancelled.
 
-- The book has `ENSELO` cleared only by the sequencer or a hard reset (PDF 73, printed 4-4), sets `SELINGO` only after arbitration is won (PDF 84, printed 4-15) and says arbitration retries until it completes (PDF 191, printed 6-3). A SCSI bus reset clears every `SCSISEQ` bit except `SCSIRSTO` (PDF 72, printed 4-3). So a reselection by another target leaves `ENSELO` set and the chip arbitrates again at the next Bus Free (inferred for the AIC-7880; the book does not describe the collision itself).
+- The book has `ENSELO` cleared by the sequencer or a hard reset (PDF 73, printed 4-4), sets `SELINGO` only after arbitration is won (PDF 84, printed 4-15) and says arbitration retries until it completes (PDF 191, printed 6-3). A SCSI bus reset clears every `SCSISEQ` bit except `SCSIRSTO` (PDF 72, printed 4-3). So a reselection by another target leaves `ENSELO` set and the chip arbitrates again at the next Bus Free (inferred for the AIC-7880; the book does not describe the collision itself).
 - The IRIX sequencer depends on that (established): the reselection path from `020` writes `SCSISEQ` nowhere and leaves `0x3a` alone. Back at idle, `007` to `00a` restore `0x3b` from `0x3a` and spin until `SELDO` while `ENSELO` is set. Only a Bus Free that follows its own `SELDO` makes it write `SCSISEQ` = `0x5a` again (`05b` to `005`).
 - The public Linux sequencer says the same in its opening comment and in `poll_for_work`, which returns to polling the selection while `ENSELO` is set (established, `aic7xxx.seq` lines 51 to 66 and 75 to 85 at the `linux-5.3` pin). Its `bus_free_sel` path clears and later re-arms the selection, only when `SELDI` or `SELDO` vanished before the bus-free interrupt was enabled.
 - Unknown: whether the selection timer restarts, and what `SELINGO` reads while the other device's reselection is in progress. The book's selection and interrupt sections and the two sequencers do not say.
@@ -593,27 +593,30 @@ The unknowns are stated in the sections above. The register-map ones are collect
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 34 hardware-only, 22 model approximations listed below.
+Last read at b2da868a4cdb on 2026-12-24: 2 gaps fixed, 37 hardware-only, 25 model approximations listed below. Partial: whether `STIMESEL` 0 is 256 ms or 256 s.
 
-- `SXFRCTL0` writes with `FAST20` (also `DFPEXP`, `SCAMEN`) set are refused, though the IRIX and Linux drivers use `FAST20`.
-- `SIMODE0` refuses `ENSELINGO`, `ENSWRAP` and `ENDMADONE`, and `SIMODE1` refuses `ENATNTARG` and `ENPHASECHG`.
-- `QINFIFO` stops the chip on an ID of 16 or more, a full write or an empty read with internal SCB RAM; the book ignores the last two and reads the high ID bits as zero.
-- Unpaused host access is an error for `SCSIDATL`, `SCSIBUSL` and `SCSISIGO`; there is no Automatic Access Pause.
-- Unassigned offsets read `0xff` and stop the chip.
-- Data phases are asynchronous and narrow only, one command at a time.
+- `SXFRCTL0` writes with `FAST20`, `DFPEXP` or `SCAMEN` set are refused, though the IRIX and Linux drivers use `FAST20`.
+- `SIMODE0` refuses `ENSELINGO`, `ENSWRAP` and `ENDMADONE`; `SIMODE1` refuses `ENATNTARG` and `ENPHASECHG`.
+- With internal SCB RAM, `QINFIFO` stops the chip on an ID of 16 or more, a full write or an empty read, where the book ignores the last two; with external RAM a full write is dropped. A sequencer write to `QINFIFO` stops the chip.
+- No Automatic Access Pause: an unpaused host access to `SCSIDATL`, `SCSIBUSL` or `SCSISIGO` is an error.
+- Unassigned offsets read `0xff` and stop the chip; `0x8f` reads zero.
+- A host write to `DSLATTIME` (`0x85`) stops the chip, so `HADDLDSEL` never selects the high host address page.
+- A sequencer write to `0x8f` while running stops the chip; host writes are ignored.
+- `SLEEPCTL` (`0x1c`) reads zero and drops writes, each logged; the sleep mode is absent.
+- Data phases are asynchronous and narrow only, one command at a time, with no tagged queueing.
 - `SBLKCTL` resets to `0xc2` (the `WIDEPS#` strap is unknown); revision reads 0 and subsystem IDs zero.
-- Config `0x40` reads zero on the O2, so `RAMPSM` and `MPORTMODE` read 0.
-- `SEECTL` grants at once, `SEERDY` is always set (no 800 ns), and `SEEDI` follows `SEEMS`.
+- Config `0x40` reads zero on the O2, so `RAMPSM`, `MPORTMODE` and `REXTVALID` read 0, and no Linux Ultra fix-up is applied.
+- `SEECTL` grants at once (`EXTARBACK` reads 0), `SEERDY` is always set (no 800 ns), and `SEEDI` follows `SEEMS`.
 - `STIMESEL` is 256/128/64/32 ms, and setting `ENSTIMER` during a selection starts the interval then.
 - Selecting its own ID, or an own ID of 8 to 15 while narrow, stops the chip.
 - `SCBPTR` above 15 aliases page `SCBPTR & 0x0f`; four-byte window writes are taken least significant byte first.
 - `CHIPRST` zeroes scratch RAM and the SCSI status bits; PCI reset also zeroes sequencer and SCB RAM.
 - The return stack is a four-entry circle, zeroed at reset, with no overflow or underflow error.
-- `FUNCTION1` resets to input 0, and a write to `ALLONES` is refused.
+- `FUNCTION1` resets to input 0 (reads `0x01`), and a write to `ALLONES` stops the sequencer.
 - Opcodes `0x6` and `0x7` are illegal instructions; the `FLAGS` updates and the `JC`/`JNC` transfer effects are model choices.
 - A breakpoint pauses before the instruction runs.
 - The sequencer is untimed by default; the clocked option uses 100 or 125 ns per instruction.
-- FIFO thresholds are 3, 16, 24 and 32 quad words, and `DFTHRSH` stays set above the level.
+- FIFO start thresholds are 3, 16, 24 and 32 quadwords (selector 0 is 3, where the page's table conflicts); `DFTHRSH` stays set above the level.
 - `FIFORESET` clears `HDONE` and can cancel the active command; `DFCNTRL` bit 7 is refused and `WIDEODD` does nothing.
 - `DFDAT` writes with `SCSIEN` and `SDMAEN` set feed the CDB in COMMAND phase.
-- A zero `STCNT` sets `SDONE` in command DMA.
+- A zero `STCNT` in command DMA sets `SDONE`.
