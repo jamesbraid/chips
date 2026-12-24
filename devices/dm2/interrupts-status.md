@@ -1,6 +1,6 @@
 # DM2 video interrupts and the status ring
 
-Status: **draft, not independently reviewed.** Part of the [DM2 scoping datasheet](README.md).
+Status: **draft.** The instruction reading of the parity check and the resync message was checked for internal consistency (not re-disassembled) by the independent review of QEMU PR 3049, comment 135293; the rest of the page is not independently reviewed. Part of the [DM2 scoping datasheet](README.md).
 Grades: **E** established (read from shipped code; established only where a published manual or a measurement is cited) (the cited instructions were read), **I** inferred (reasoning given), **U** unknown (what would settle it given). **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md).
 Decompiler output was not used. Every address is a `.text` offset in the IP30 object unless a column says otherwise.
 
@@ -243,8 +243,8 @@ The compared values:
 - **Flag word.** The second word of the status-ring entry, in host memory, as returned by the `ll` that clears VALID
   (0x34e78 for the first entry, 0x361c8 for later ones) and kept in a stack slot (0x34f20, 0x361e4). No register is read.
 - **Counter.** The 64-bit field counter at +0xaa0. The field-interrupt increment comes first: load, save the old value
-  to +0xac0, add one, store (0x350f0-0x35100). A walk of the service routine's branches
-  that stops at the store at 0x35100 reaches neither 0x35570 nor the check.
+  to +0xac0, add one, store (0x350f0-0x35100). No path from the service routine's entry
+  to that store at 0x35100 passes 0x35570 or the check, so the check runs after the increment.
 
 The check:
 
