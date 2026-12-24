@@ -184,7 +184,7 @@ is not used).
 the field's value 15 is slot R1 and 14 is slot R2 (values 0 to 13 map to no
 slot); for a MetaRouter values 0 through 7 are slots 8 down to 1 (`slots.c`,
 the PROM's discovery code). So the Origin 2000 module's R1 Router reports `0xf` and R2 reports
-`0xe` in bits 11:8; the field is set per board.
+`0xe` in bits 11:8 (inferred from the decode above; no held capture shows the strap values); the field is set per board.
 
 **`RR_PROTECTION_CONFIG` fields.**
 
@@ -344,7 +344,7 @@ starting the test. `rbist ae` loads the clock chain and the 110-bit array chain.
 Both reset the Router. The selected result chain survives reset so the later
 `rbist lr` or `rbist ar` command can unload it after the Router returns. A
 completed run reports status 2. Any other status is incomplete or failed for
-acceptance. The logic result chain contains a 62-bit signature, but the
+acceptance. The status is a two-bit field at the end of either result chain: in the first 64-bit word unloaded it reads 2 as bit 62 set and bit 63 clear (the PROM's self-test code and scan-chain layout, IRIX 6.5.7). The logic result chain contains a 62-bit signature, but the
 inspected PROM narrows it to a 32-bit integer before printing it. Array results
 expose and print 12 result bits. The PROM compares neither result with an
 expected Router value and emits no Router pass/fail result. Deterministic opaque
@@ -665,7 +665,7 @@ The lookup, hop by hop, as the PROM's table construction implies it:
    it by the destination's local bits (node number bits 3:0) or meta bits
    respectively; and takes the 4-bit field for exit port *x* from the entry. That
    field is the turn count at the next chip relative to the port the link enters
-   it on, and it replaces *d* in the outgoing header.
+   it on, and it replaces *d* in the outgoing header. The meta-identifier-valid bit (protection configuration bit 11) is not part of this test in this reading; what it does when clear is unknown (see below).
 3. A Hub, being the endpoint, is where a route ends; a Hub's own table gives the
    direction for the first Router.
 
@@ -889,9 +889,9 @@ the fitted-board identity record records.
 | Field | Value | Grade |
 |---|---|---|
 | Name | `ROUTER-IR1` | established for `030-0841-002` by Tyson's `hinv -m` (below), which prints the hyphen; the later `030-0841-003` boards print `ROUTER_IR1` |
-| Part | `030-0841-002` | established as the IP27-era board by HMM-408-B |
+| Part | `030-0841-002` | established as a Router board by HMM-408-B; its use with IP27 is inferred (see [Boards](README.md#boards)) |
 | Revision | `G` | one capture: Tyson's `hinv -m` of an IP31 Origin 2000 still fitted with two `030-0841-002` Routers at revision G (comp.sys.sgi.hardware, 4 December 2001, `<9uhh6o$j75@dispatch.concentric.net>`, in the project's Usenet mirror) |
-| Group, capability, variety | `0xff` ×6 | established, every captured Router record |
+| Group, capability, variety | `0xff` ×6 | established for 030-0841-003 (three captures, see [Boards](README.md#boards)); inferred for 030-0841-002, where no held capture shows these bytes |
 
 ## What stays open
 

@@ -122,3 +122,29 @@ This page holds board facts and the public message-layer facts. Register behavio
 | board wiring | [Boards](#boards) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 3 hardware-only, 21 model approximations listed below. Partial: whether real R1 and R2 boards read straps 0xf and 0xe.
+
+- Routing is static: the model forwards only by guest-written tables; adaptive routing is not modelled (page: unknown).
+- Revision field reads 1 in the status register; the production part's value is unknown (page: unknown).
+- Force-local and meta-identifier-valid both clear: the model refuses every lookup (page: meta-valid effect unknown).
+- Unwritten routing-table entries read as zero and refuse lookups; the chip's reset contents are unknown (page: undefined).
+- Reply-source field is always zero; the chip's value is unknown (page: unknown).
+- Exchange is modelled as conditional on scratch 1 holding zero; the page leaves conditional or unconditional open.
+- A link reset completes at once with no timing; the real duration is unknown (page: unknown).
+- An unconnected port after a link reset reads reset-failed set; the page leaves which reading holds open.
+- A forced eight-bit bit takes effect only at the next link reset (page: timing unknown).
+- Reset permits and port reset masks are stored but never consulted (page: whether fences apply to link resets is unknown).
+- Retry and sequence counters never move, so the retry-limit shutdown never happens; a link reset changes no counter (page: unknown).
+- Histogram bucket 3 keeps ticking while a link is down (page: unknown).
+- Histogram buckets 0 to 2 never count, and selectors 0 and 2 are refused (page: sampling event unknown).
+- Histogram halving on overflow is all four buckets at once; zero clears all, a nonzero write clears its set bits (page: rounding, order and write rules unknown).
+- The bad-direction bit is never latched; vector nybbles 0 or above 6 and directions 6 to 15 are refused with no answer (page: triggers unknown).
+- A vector to an unmapped address gets no answer (page: response unknown).
+- No interrupt line to the Hub; error state is seen only by polling (page: interrupt pin unknown).
+- One-wire accepts only equal divider phases at 44, 47 or 49 and four standard slots; the family byte is 0x0b (page: unequal phases unverified, family byte not stated).
+- BIST ready reads 1 as soon as reset ends; the delay is unknown (page: unknown).
+- Ages, virtual channels, credits and DAMQ are not modelled; a message is forwarded at once (page: the timing facts are established but unmodelled).
+- Chip-input straps read 15 for R1 and 14 for R2; the strap values on real boards are unknown (page: inferred).
