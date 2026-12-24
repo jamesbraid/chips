@@ -83,9 +83,11 @@ of each register after PROM hand-off on an Origin 300 with the PROM-written ones
 One reset fact is stated: the port sideband register is not cleared on reset (the header, inferred from a comment).
 The PROM table nevertheless lists 0 for sideband, as it does for the other registers; that is the table's initial
 value, and the header's statement is the only source on whether a reset clears it.
-The QEMU model presents zero in every register after reset except the sideband word, which it keeps. That is an
-emulator choice made for a deterministic start, not a hardware value; it differs from the table's `0x100` for channel
-control and the header macro for port parameters, which the PROM rewrites at bring-up anyway.
+The QEMU model (sgi-origami d21ddde88792, the Network interface section of `docs/system/mips/sgi/hardware/bedrock.rst`)
+resets channel control to `0x100` and port parameters to the table's `0x7a3ff1bf0`, keeps the sideband word and zeroes
+every other stored register (port status is computed from the cable on each read). Those zeros are an emulator choice
+made for a deterministic start, not a hardware value. The PROM rewrites channel control and port parameters at bring-up
+anyway.
 
 ## Bring-up and software expectations
 
@@ -132,8 +134,9 @@ a read of PI pending 1 bit 62 on hardware before and after the error counts are 
   window (007-4365-002 printed page 38).
 - Link training time, and the far end's port status while it is reset, are unknown; would be settled by a hardware
   capture timing port status after power-on, with the peer reset and released.
-- A peer that vanishes mid-run leaves its port down until a link or port reset (the architecture guide's sentence above),
-  not merely until the peer returns.
+- Unknown: whether a peer that vanishes mid-run leaves its port down until a link or port reset, or only until the peer
+  returns. The architecture guide's sentence above covers a retry limit, not a vanished peer; would be settled by a
+  Bedrock specification.
 
 ## Byte order, DMA and revisions
 
@@ -161,8 +164,8 @@ Rating: established unless marked.
 
 - The header macro value is `0x7a3ff1bf0` (burst `0x3f0`). The PROM writes `0xffffffffa3ff1990` at `0x1fc6779c`, which
   decodes to burst `0x190`, null timeout 6, retries `0x3ff`, data-available select 0, first error 1, squash 0 and the
-  four virtual-channel error enables (from the sign extension). Bit 28 and bits 63:35 are undefined and not stored. The
-  burst differs from the header default.
+  four virtual-channel error enables (bit 31 from the literal, bits 32 to 34 from the sign extension). Bit 28 and bits
+  63:35 are undefined and not stored. The burst differs from the header default.
 - Port status: OpenBSD reads bit 18 as "more nodes than M mode holds" (`sginode.c` 100-103, `hub.h` 218). It is reserved on
   Bedrock, which uses the local block's region-size field (47:46, N mode value 2); real Origin 300s print "Machine is in
   M mode" (OpenBSD list capture). The Itanium code reads bit 1 as link up and skips statistics when clear
@@ -308,3 +311,24 @@ hardware, with its cable and far-end state recorded, would settle the port statu
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 5 hardware-only, 16 model approximations listed below.
+
+- Port status bits 0 and 2 read 0 on a live link (page: unknown). Partial: whether bits 0 and 2 change on a live link.
+- A cabled port that is down or training reads 0 in bits 1:0 (page: unknown). Partial: what bits 1:0 read while the link is down or training.
+- An uncabled port reads bit 0 set and bit 1 clear. The page infers bit 0 from Tezro text; the model header cites a one-node console the page does not hold. Partial: whether an uncabled port reads bit 0 set.
+- The link comes up as soon as a cable is present and both ends are powered (page: training time unknown). Partial: link training time and far-end status during reset.
+- A port reset (bit 1) resets the far Bedrock; a link reset (bit 0) alone does nothing (page: what the peer does with a link reset is not stated). Partial: what the far end does with a port reset and with a link reset.
+- Local reset (bit 2) is not gated by reset enable (page: unknown). Partial: whether reset enable gates local reset.
+- A warm reset arriving with reset enable clear latches link reset in (port errors bit 52) and does not reset (page: refusal unstated). Partial: what a refused link reset does.
+- The port error interrupt follows the register level with no latch, so clearing the errors drops it (page: latch unknown). Partial: whether a latch holds the interrupt.
+- A read of port error clear clears the latched errors (page: unknown). Partial: whether a read clears latched errors on the Bedrock.
+- Nonzero writes to port errors and port sideband are stored (page: unknown). Partial: what those writes do.
+- Reset enable, diagnostic parameters, channel age, port errors, port header A and B and the routing tables reset to zero (page: hardware reset unknown; the PROM table is not a hardware read). Partial: their reset values.
+- Channel test (0x680028) is not modelled; reads return zero and writes are dropped (page gives fields, not behaviour). Partial: channel test behaviour.
+- Port header A and B are never captured and read zero (page: error header capture). Partial: capture contents and timing.
+- Error counters never increment; the only errors are those a register write stores and link reset in from a refused warm reset (no link protocol). Partial: when counts increment on hardware.
+- Channel control, channel age, diagnostic parameters and port parameters are stored with no effect on traffic (page names the fields only). Partial: their behaviour.
+- Routing tables are stored and never consulted (page: exit-port meaning unknown). Partial: what an exit port value selects.
