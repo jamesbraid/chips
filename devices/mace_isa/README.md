@@ -83,7 +83,7 @@ facts are software expectations from their public source.
   and unmasks by setting the mask bit; the others only mask (established, `ip32-irq.c`).
 - The keyboard and mouse poll flags (bits 10 and 12) exist so that the hard clock interrupt handler can service those
   ports without taking their interrupts; the specification's handler example tests them (established, [mace] 133 and
-  134, section 5.7.1). Whether the polls also raise the slot 5 group when unmasked is not stated (unknown); see
+  134, section 5.7.1). Whether the polls also raise the slot 5 group when unmasked is not stated (unknown; would be settled by reading the CRIME slot 5 source on a part with only a poll bit set and unmasked, both port interrupt enables clear); see
   [mace_ps2](../mace_ps2/mace-ps2.md#interrupt-requests).
 - The per-source meanings and which block owns each: audio in [mace_audio](../mace_audio/mace-audio.md#interrupts),
   PS/2 in [mace_ps2](../mace_ps2/mace-ps2.md#interrupt-requests), serial in
@@ -129,7 +129,7 @@ facts are software expectations from their public source.
 ## Byte order
 
 - The bus is big-endian only (established, [mace] 170, section 10.1.1.1). Registers are 64-bit words.
-- The ISA registers behind the Super I/O are 8-bit, one per 256-byte slice (see [mace_isa_ext](../mace_isa_ext/README.md)).
+- The ISA registers behind the Super I/O are 8-bit, one per 256-byte slice (established, [mace] 133; see [mace_isa_ext](../mace_isa_ext/README.md)).
 
 ## Error behaviour
 
@@ -138,7 +138,7 @@ facts are software expectations from their public source.
 - The miscellaneous register's flash write enable sends writes to a bit bucket when clear (established, [mace] 124),
   and the flash interface accepts single-byte writes only; reads may be one to eight bytes (established, [mace] 133).
 - The specification defines only 64-bit access ([mace] 122). Shipped software also uses 4-byte accesses, with the high
-  word at `+0` and the low word at `+4`: the PROM reads bit 1 at `0x1f31000c`, and `ide.IP32` writes the ring base as two
+  word at `+0` and the low word at `+4` (offsets from each register's own address): the PROM reads bit 1 at `0x1f31000c`, and `ide.IP32` writes the ring base as two
   words (`0xa00e25fc`) and reads it back the same way (`0xa00ff5f0`) (inferred from software; that real O2s run this code
   as intended is inferred). What a byte or halfword access does is unknown; a hardware capture would settle it. The
   sites re-read for this answer are 64-bit or 4-byte: the LED routine `set_leds` in `kernel.o` (`0x10eac`) uses `ld` and
@@ -154,12 +154,12 @@ facts are software expectations from their public source.
 
 - The mask and status registers are separate: software reads status, dispatches, and the owning block clears its
   cause (established, [mace] 61 and 125).
-- The specification gives no latency for any bit of the status register.
+- The specification gives no latency for any bit of the status register (established, [mace] 125).
 
 ## Revision differences
 
 - The specification (revision 2.0) has no ISA revision notes and its bug list is for the PCI host bridge only
-  ([mace] 167).
+  (established, [mace] 167).
 - IRIX tests bit 4 of the ring-base register as a revision flag for its PS/2 driver, and `ide.IP32` tests the same bit
   (`0xa00ff60c`); the bit is reserved in the specification (established; see
   [mace_ps2](../mace_ps2/mace-ps2.md#revision-differences)).
@@ -182,8 +182,8 @@ facts are software expectations from their public source.
   source says 1 illuminates, and NetBSD's header comments say the same. The code agrees with the specification, so active
   low stands (established for the code, established for the specification's table).
 - The board has one front LED that shows red, green or amber (both), and bit 4 drives red and bit 5 green (inferred).
-  SGI's troubleshooting chart reads solid red as CPU module failure, solid amber as system board failure, blinking amber
-  as memory diagnostic failure and solid green as running (*O2 Workstation Hardware Reference Guide*, 007-3275-003,
+  SGI's troubleshooting chart (established, from the guide's figures) reads solid red as CPU module failure, solid amber as system board failure, blinking amber
+  as memory diagnostic failure and takes solid green as the starting point for display, keyboard and mouse faults (*O2 Workstation Hardware Reference Guide*, 007-3275-003,
   Figures 4-1 and 4-2, printed page 102). The code matches under active low: reset `0x20` leaves only red lit; the first
   stage and the firmware entry clear both bits ([sloader](../../software/firmware/ip32/prom-sloader.md),
   [start](../../software/firmware/ip32/prom-firmware-start.md)); the memory-test failure loop toggles both
@@ -197,7 +197,7 @@ facts are software expectations from their public source.
 
 ## Errata and driver workarounds
 
-- None in the specification for this block ([mace] 167 lists host-bridge bugs only).
+- None in the specification for this block (established, [mace] 167 lists host-bridge bugs only).
 - IRIX reads ring-base bit 4 as a revision flag (see above).
 - In the output path `ecplp.o` can wait between setting the enable bit and writing the first context: when the external
   variable `plpwardelay` is nonzero, `plp_io`
@@ -218,7 +218,7 @@ facts are software expectations from their public source.
   table A-2, printed pages 182 and 183).
 - Bits 4 and 5 of the miscellaneous register drive the red and green halves of the front LED, active low (inferred; see
   [Software expectations](#software-expectations)).
-- A jumper on the system board disables the PROM's maintenance password (see
+- A jumper on the system board disables the PROM's maintenance password (the PROM's reaction is established from software; the jumper's wiring to bit 1 is inferred; see
   [Password-clear input](#password-clear-input)).
 
 ## Password-clear input
@@ -258,16 +258,18 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 11 gaps fixed, 9 hardware-only, 11 model approximations listed below. Partial: whether DP-RAM holds anything or is used by any driver; the mask register's power-on value; what byte and halfword accesses to the control registers do; what writing one to status bit 16 does; whether the ring base may change while serial channels run; whether the parallel diagnostic counter reads bytes left or bytes left minus one; whether the poll flags raise CRIME slot 5 when unmasked; which register a gap offset aliases; what `plp_war_delay` works around.
+Last read at b2da868a4cdb on 2026-12-24: 8 gaps fixed, 11 hardware-only, 13 model approximations listed below.
 
-- Power-on status reads 0x1400 (PS/2 poll flags 10 and 12 set while idle); the page prints no status reset.
-- Mask resets to 0; the page infers this only from what IRIX expects.
-- Byte, halfword and word accesses to ring base, status, mask and parallel DMA log and read zero, and writes are dropped, though `ide.IP32` uses word accesses to the ring base.
-- Miscellaneous register takes a bus error on a four-byte access unless the O2 product defaults turn on the word option, which maps 0x1f310008 to a zero high half and 0x1f31000c to the register.
-- Poll bits 10 and 12 do not raise CRIME slot 5 when unmasked; the page leaves this unknown.
-- Writes to status bits 0 to 12 and 16 to 19 have no effect, and writing one to any of them logs; this includes bit 16, which is read/write on the part and which `plpintr` and Linux clear by writing zero.
-- Writing zero to status bits 22 and 28 clears the serial pair request; the serial page owns that rule.
-- Ring base bits 31:15 change only while serial channels are held in reset; the page leaves the timing unknown.
-- Password-clear bit 1 reads 0 on the O2 catalogue default, which the 4.18 PROM takes as the bypass jumper being on.
-- Parallel DMA registers at 0x4000 to 0x4018 are absent and read zero (control reads 0, not 0x4), though IRIX `ecplp.o` and Linux drive them.
-- DP-RAM at 0x2000 to 0x3ff8 is absent: reads zero and writes are dropped; the page leaves contents unknown.
+- Mask resets to 0 in the model; the page leaves the mask reset unknown. Partial: the mask's power-on value.
+- Status powers on as 0x1400 in the model (poll bits 10 and 12 set while the PS/2 ports are idle); the page prints no status reset. Partial: the status value after reset.
+- Poll bits 10 and 12 do not raise CRIME slot 5 when unmasked. Partial: whether the polls raise slot 5 when unmasked.
+- Misc bits 6, 7 and 8 (DP-RAM enable, timer test, SA20 enable) are not modeled: writes are logged and dropped, reads are zero. The page states them as established.
+- DP-RAM is absent: reads are zero and writes are dropped. Partial: DP-RAM contents after reset and which software reads them.
+- Parallel DMA registers at 0x4000 to 0x4018 are absent and read zero; the control register reads 0 where the page gives reset 0x4 (established).
+- No parallel engine exists, so status bits 16 to 19 never set. The page gives their meanings as established.
+- Writes to status bits 0 to 12 and 16 to 19 are logged and have no effect. Partial: what writing one to bit 16 does.
+- Ring base changes to bits 31:15 are refused, and logged, while any serial channel is out of reset. Partial: whether the ring base may change while serial channels run.
+- Byte, halfword and word accesses to ring base, status and mask read zero and writes are dropped, so the word writes to ring base in `ide.IP32` do nothing, against the page's inferred expectation. Partial: what narrow accesses do on a part.
+- Miscellaneous register with the O2 word option: the high half of a 4-byte read is zero and the low half is the register; without the option a 4-byte access is a bus error. Partial: the high-half value of a 4-byte read.
+- Miscellaneous bit 1 takes its level from the launcher, with no QEMU default. Partial: the level a board in normal use reads, and which jumper position gives it.
+- Gap offsets read zero and do not alias another register. Partial: which register each gap offset aliases.
