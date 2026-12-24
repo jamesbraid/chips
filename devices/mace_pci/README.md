@@ -139,7 +139,9 @@ The error flags and the address register, what sets them and what each interrupt
 
 Established: IRIX treats a master abort on configuration as the normal outcome of an empty slot and drops it without a message; it reads an all-ones configuration word as "no device".
 
-Unknown: the value the configuration data port returns on a master abort (the specification gives none); would be settled by reading `CONFIG_DATA` for an empty slot on a real O2. PCI 2.1 has a master-aborted read return all ones, and the IRIX all-ones "no device" test relies on that (established), so a model should return all ones until a read says otherwise (inferred).
+Unknown: the value the configuration data port returns on a master abort (the specification gives none); would be settled by reading `CONFIG_DATA` for an empty slot on a real O2. PCI 2.1 has a master-aborted read return all ones, and the IRIX all-ones "no device" test relies on that (established), so a model should return all ones until a read says otherwise (inferred). The PROM and `ide.IP32` do not depend on the data value: after the data read they test bit 31 of the error flags and, if it is set, return all ones themselves (inferred from software, [kernel-errors](kernel-errors.md)).
+
+Unknown: the value a read of `CONFIG_ADDRESS` returns. The specification lists the register write-only and gives no read value; would be settled by a read of `CONFIG_ADDRESS` on a real O2.
 
 Unknown: what a second error does to the captured address; would be settled by two deliberate master aborts, without clearing the flags between them, and a read of the address after each on real hardware. The specification's "if the first error condition detected is a master abort" (printed page 162) introduces an example and states no first-error-only rule. The IRIX kernel handler clears the flags after reading them and so does not depend on it.
 
@@ -220,18 +222,21 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 12 hardware-only, 13 model approximations listed below. Partial: whether a second error overwrites the captured error address or the first one is kept.
+Last read at eae4dce72f20 on 2026-12-24: 2 gaps fixed, 13 hardware-only, 16 model approximations listed below. Partial: whether a second error replaces the captured error address or keeps the first, and whether a later I/O or memory abort clears bit 20 (the MACE specification text was not retrieved in this read).
 
-- Config-data master abort returns all ones; the page calls the value unknown, inferred from the PCI rule.
-- Error-address writes are discarded; the page leaves discard versus clear open.
-- A second master abort keeps the first captured address while bit 19 is set; the page calls this unknown.
-- Error-flag bit 20 stays set through a later I/O-window abort; the page infers the next error sets it afresh.
+- Config-data master abort reads all ones; the page leaves the value unknown (inferred from the PCI rule).
+- CONFIG_ADDRESS reads all ones; the page gives no read value for the write-only register.
 - Only error flags 31, 27, 20 and 19 are ever set; the other error bits are not implemented.
-- Error-flag bit 25 (interrupt test) sends no interrupt and does not read back; the page says it sends one.
-- Control bits 9, 11 to 14 and 16 to 23 are refused with a bus error; IRIX writes bit 11 in `0xfe008dff`.
-- Arbiter levels, parking and read-ahead have no effect; grant timing is unknown on the page.
-- Flush writes have no effect, since the model keeps no read buffers; invalidation latency is unknown on the page.
-- Device 2 INTA is wired to input 1; the physical pin is unknown on the page.
-- Device 3 INTB to INTD (inputs 5 to 7) are not routed; the page gives the chip wiring as established.
-- Only a master abort raises CRIME bit 7; the page says each error enable in bits 24 to 31 does.
-- Byte and halfword CONFIG_DATA accesses use Linux's lane rule; the specification gives no lane rule.
+- Bit 20 stays set through a later I/O-window abort; the page infers the next error sets it afresh.
+- A second master abort keeps the first captured address while bit 19 is set; the page calls this unknown.
+- Interrupt test (flag 25) sends no interrupt and reads 0, though the model reports revision 1; the page says it sends one and on revision 1 stays set.
+- Control bits 9, 11 to 14 and 16 to 23 are refused with a bus error, so the whole write fails; IRIX's `0xfe008dff` is refused.
+- The parking bit (15) is stored and has no effect; the page leaves grant timing unknown.
+- Flush writes do nothing, since the model keeps no read buffers; invalidation timing is unknown on the page.
+- Only a master abort raises CRIME bit 7; the page says each enable in control bits 24 to 31 does.
+- Only the INTA pin of devices 1 to 3 is routed (inputs 0 to 2); device 3's INTB to INTD, which the page wires to inputs 5 to 7, are not.
+- Device 2's INTA goes to input 1; the page leaves the physical pin unknown.
+- Byte and halfword CONFIG_DATA accesses use Linux's lane rule, which the page marks unknown.
+- The lower 1 GiB bus-master view, which the page calls byte swapped, is an identity alias on the `o2` machine; without `pci-native-word-swap` or `o2-storage-diagnostic` it is refused.
+- The native view reverses bytes within each aligned word on the `o2` machine (`pci-native-word-swap`) and is an identity alias without it; the page leaves the byte mapping unknown.
+- Base address and expansion ROM register writes are refused with a bus error outside the onboard SCSI controllers' BAR0, BAR1 and unimplemented registers, the option card's BARs and a qtest card; the page describes no such refusal.
