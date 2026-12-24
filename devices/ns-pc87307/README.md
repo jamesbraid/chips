@@ -38,7 +38,7 @@ Each logical device has the standard Plug and Play registers (activate at 0x30, 
 and 0x61, interrupt select at 0x70, interrupt type at 0x71, two DMA selects at 0x74 and 0x75) with per-device reset values
 and read-only bits, and a few device-specific configuration registers at 0xf0 and 0xf1 (Tables 2-12 to 2-20, pp.30-34). A
 device is active only while its activate bit and its function enable bit in the power management block are both set (FER1
-for devices 0 and 2 to 6, FER2 bit 7 for the GPIO ports); a hard reset sets both function enable registers to 0xff.
+for devices 0 and 2 to 6, FER2 bit 7 for the GPIO ports); a hard reset sets both function enable registers to 0xff. The function enable tables (pp.173-174) name no bit for the mouse controller (device 1), so whether its activate bit alone gates it or the KBC bit (FER1 bit 0) gates it too is unknown; would be settled by clearing that bit on a real board and testing the mouse.
 
 ## What the firmware, the HAL and Linux do to it
 
@@ -58,7 +58,7 @@ Sources: [boot-path.md](../../software/firmware/visws/boot-path.md), [nt-hal.md]
 - **PROM, serial.** UART 1 is the PROM's console and UART 2 its second port, both 16550 compatible, initialised with line
   control 0x80, divisor (12 for 9600), line control 3, interrupt enable 0, modem control 3 and FIFO control 7.
 
-- **Floppy status register A (port 0x3f0).** The PROM's `dir fd(0)\` on a one-file FAT12 disk lists the file without an "IO error" when this register does not read with bit 7 permanently set; with bit 7 always set (the value of an unclaimed port) the same command fails on the Visual Workstation 320 (established; seen on an emulator run, not on hardware, so the requirement is that the register be claimed by the floppy controller and not read as an unclaimed port). The reading is that the PROM waits for bit 7 (interrupt pending) after a READ ID command; the emulator run is the only source for the port and bit, and the PROM's floppy register list in [boot-path.md](../../software/firmware/visws/boot-path.md) omits `0x3f0`, so the disassembly has not confirmed it. The datasheet says status register A is valid only in the PS/2 drive mode and that in the PC-AT mode all its bits are tri-state on a read (Section 5.3.1, p. 70); the part resets to PC-AT mode (`sioc1` bit 2 = 1, [registers.md](registers.md)), and no held software writes `sioc1`. What a real board returns at `0x3f0` in the PC-AT mode is unknown (an open ISA bus may read all ones); it would be settled by a PROM `ioread` of `0x3f0` before and after a READ ID on a real board (last-resort read, owner's approval), or by finding the routine's read of `0x3f0` in the 1.1005 floppy driver.
+- **Floppy status register A (port 0x3f0).** The PROM's `dir fd(0)\` on a one-file FAT12 disk lists the file without an "IO error" when this register does not read with bit 7 permanently set; with bit 7 always set (the value of an unclaimed port) the same command fails on the Visual Workstation 320 (inferred; seen on an emulator run of the model, not on hardware, so the requirement is that the register be claimed by the floppy controller and not read as an unclaimed port). The reading is that the PROM waits for bit 7 (interrupt pending) after a READ ID command; the emulator run is the only source for the port and bit, and the PROM's floppy register list in [boot-path.md](../../software/firmware/visws/boot-path.md) omits `0x3f0`, so the disassembly has not confirmed it. The datasheet says status register A is valid only in the PS/2 drive mode and that in the PC-AT mode all its bits are tri-state on a read (Section 5.3.1, p. 70); the part resets to PC-AT mode (`sioc1` bit 2 = 1, [registers.md](registers.md)), and no held software writes `sioc1`. What a real board returns at `0x3f0` in the PC-AT mode is unknown (an open ISA bus may read all ones); it would be settled by a PROM `ioread` of `0x3f0` before and after a READ ID on a real board (last-resort read, owner's approval), or by finding the routine's read of `0x3f0` in the 1.1005 floppy driver.
 
 
 ## Board wiring
@@ -128,7 +128,7 @@ the software touches. Valid end state for software: no dependency. The strap lev
 
 - Unknown: PC87307 or PC97307 on the board; would be settled by a read of the identification register (index 0x20: `0xc0` for the PC87307, `0xcf` for the PC97307, datasheet pp.34 and 35), a last-resort read needing the owner's approval, or a package photograph.
 - Unknown: the strap settings CFG0 (whether devices 0, 2 and 3 wake active), CFG1, CFG3 and CFG2, SELCS; would be settled by a read of 0x21, 0x22 and the `pmc2` register on a real board or the board schematic.
-- Unknown: whether the part's clock keeps time and has a battery, and whether its keyboard controller is the one the board uses (the PROM and the HAL use the PIIX4's clock for the time; see [Clock and straps](#clock-and-straps)); would be settled by a PROM `dumpcmos` capture over several power cycles on a real board and its schematic.
+- Unknown: whether the part's clock keeps time and has a battery, and, as a separate question, whether its keyboard controller is the one the board uses (inferred yes, see [Clock and straps](#clock-and-straps)). The PROM and the HAL use the PIIX4's clock for the time; the clock question would be settled by a PROM `dumpcmos` capture over several power cycles on a real board and its schematic.
 - Floppy registers software reads (established): the PROM's driver names the digital output (`0x3f2`), main status (`0x3f4`) and data rate (`0x3f7`) registers ([boot-path.md](../../software/firmware/visws/boot-path.md)), the order not traced, and an emulator run shows it also reading status register A (`0x3f0`, above). Linux 2.6.23's floppy driver reads the main status (`0x3f4`), the data FIFO (`0x3f5`) and the digital input register (`0x3f7`, bit 7 is the disk-change line), writes the digital output, data rate select and configuration control registers, and never reads status registers A and B (`0x3f0`, `0x3f1`; it claims `0x3f2` to `0x3f5` and `0x3f7`). It finds the drive types in the clock RAM byte `0x10` (high nibble drive 0), which on this board is the PIIX4's clock (inferred; the 307's own RAM is 64 bytes). Unknown: what drives the board's floppy connector carries; would be settled by a trace of the floppy driver on a real board, or the VisWS floppy cable's documentation.
 - Unknown: what the board connects to the chip selects, the watchdog output and the multiplexed pins; would be settled by the board schematic.
 - Unknown: the wiring of the GPIO pins that carry the board revision, and what the pull-up and output type bits are set to; would be settled by the board schematic or a read of the GPIO configuration registers on a real board.
@@ -136,7 +136,7 @@ the software touches. Valid end state for software: no dependency. The strap lev
 ## Reset values
 
 - Reset values for each configuration register are the datasheet's, in `registers.md` in this directory (Tables 2-12 to 2-20, pp.30-34, and the bitmaps in 2.4 to 2.11). None was read from a board. Established as datasheet statements.
-- On a hard reset the strap pins choose the wake state (pp.24-25): with the base address straps at 11 the part wakes in the Config state at index 0x2e, data 0x2f; FDC, KBC and RTC wake active or inactive by CFG0; the clock multiplier, when configured, wakes enabled; every other logical device wakes inactive. The Plug and Play soft reset changes only the Activate registers (p.24). The function enable registers reset to 0xff (see the logical devices section).
+- On a hard reset the strap pins choose the wake state (pp.24-25): with the base address straps at 11 the part wakes in the Config state at index 0x2e, data 0x2f; FDC, KBC and RTC wake active or inactive by CFG0; the clock multiplier, when configured, wakes enabled; every other logical device wakes inactive. The soft reset (index 0x02 bit 0) restores the logical devices' configuration registers to their reset values, except the device-specific ones at 0xf0 and 0xf1 (inferred: Table 2-5, p.27, and the soft reset columns of Tables 2-12 to 2-20, pp.30-34, say so, while the prose on p.24 says it affects only the Activate registers). The function enable registers reset to 0xff (see the logical devices section).
 - Strap-dependent values (`sioc1`, `sioc2`, `pmc2`) are in [the disagreements section](#where-sources-disagree-or-say-more-than-the-datasheet); the board's straps are unknown (see Unknowns).
 - Established: the PROM writes each device's activate register explicitly and never reads a reset value, so no shipped software relies on one.
 
@@ -198,3 +198,15 @@ the software touches. Valid end state for software: no dependency. The strap lev
 Not applicable (algorithms, pixel formats and arithmetic): the part computes nothing visible to software beyond what its device chapters define; floppy CRC and UART parity checks are internal and reported only as the error bits above.
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 7 model approximations listed below.
+
+- The mouse controller is gated by the keyboard controller's FER1 bit; the datasheet names no bit for it.
+- pmc2 resets to 0x87 (CFG3,2 = 11, multiplier stable); the straps are unknown.
+- sioc1 resets to 0x06; the SELCS and CFG1 straps are unknown.
+- Clock device activates at reset and is 128 bytes of plain RAM with no time registers or bank 1; the datasheet's part has a clock and 242 bytes of RAM (p.1), and CFG0 is unknown.
+- Floppy device resets inactive; the page leaves CFG0 unknown.
+- Status register A (0x3f0) reads zero in bits 6:0 and follows the interrupt in bit 7; the PC-AT board read is unknown.
+- Chip select pins are not modelled; the board's use of them is unknown.
