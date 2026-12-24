@@ -78,7 +78,7 @@ the module there is no `xtalk/13` entry.
   interface to four PCI bus slots". **Established** that one Bridge-class widget sits behind port 13. Linux treats a Bridge (part `0xc002`, manufacturer `0x036`)
   or XBridge (`0xd002`, `0x024`) at ports 9 to 15 as a PCI host (`ip30-xtalk.c`, whose widget probe walks 15 down to 9). For the `-005` assembly the
   1997 report describes, Bridge rather than XBridge is **inferred** from "Bridge ASIC". For `-007` and `-009` it is **unknown**.
-- **Revision.** **Unknown.** `hinv -mv` prints no ASIC line for any board. The onboard Bridge is revision 3 (revision field 3 is revision C), which says
+- **Revision.** **Unknown.** `hinv -mv` prints no ASIC line for any board. The onboard Bridge is revision 3, which is revision C ([Bridge family page](../bridge/family.md): captured Octane `hinv` lines), which says
   nothing about this one: the photographed PCI shoehorn carries revision D, so Bridges on one machine need not match, and the assembly spans revisions A to E.
   The settling route is the first item under "Unknown" below. IRIX maps a card's PCI I/O window only on a Bridge whose revision word is at least `0xc0024`
   (revision 4, D; [the window rules](../../software/kernel/bridge-pci-driver-windows.md)), **established**. A model that reports revision 3 for this widget therefore makes IRIX fail
@@ -126,8 +126,7 @@ established for Linux's code and unknown for IRIX. The Bridge's own interrupt re
 - Software behaviour: IRIX's `pcibr_intr_bits` (IP30 `unix` `0xa800000020049bdc`, read in full; the IP27 kernel's copy at `0xc000000000078108` is identical)
   takes the device number `n` kept at byte `+0x21c` of the device record, maps pin A or C to Bridge input `n` and pin B or D to input `n ^ 4`, and returns 0 when `n`
   is not below the slot count passed in. A board may override it through `pcibr_hints_intr_bits` (`0xa8000000200499c8`), but nothing in the IP30 kernel calls that function (no call site in its disassembly), and the kernel registers no board callback for `030-0952-` (the string is absent; `030-1062-` and `030-1275-` are present, so the search can find a prefix). The IP30 startup code's only Bridge hints are for the system board's widget 15 (device 2 hosts slot 4). So no IRIX hint overrides the pin rule for the module (**established**, shipped IP30 kernel; the 6.5.7 source has no such callback either).
-  IRIX accepts a cage Bridge whose revision word is at least `0xc0024` ([questions/README.md](../../questions/README.md), "PCI cage Bridge"), so shipped software expects
-  Bridge revision 4 or later, or an XBridge. That is an expectation, not a reading. **Established.**
+  IRIX maps a cage Bridge's PCI I/O window only when its revision word is at least `0xc0024` (revision 4) or the chip is an XBridge (**established**). That its memory and configuration windows work on any revision is **inferred** from the compares read ([the window rules](../../software/kernel/bridge-pci-driver-windows.md)). So shipped software expects revision 4 or later for I/O on this module. That is an expectation, not a reading.
 
 ## Behaviour checklist
 
@@ -163,3 +162,16 @@ Checklist: complete
   sentence), 65 and 66 (the `ioconfig.conf` table). PDF pages run 12 above the printed ones.
 - SGI *OCTANE Technical Report*: printed pages 1-2, 2-19, 2-21, 3-10, 6-14, 6-15 and 7-5.
 - Public `hinv -mv` captures of Octane and Octane2 machines, a public Linux tree (`arch/mips/pci/pci-xtalk-bridge.c`, `arch/mips/sgi-ip30/ip30-xtalk.c`) and OpenBSD `sys/arch/sgi/xbow/xbridge.c`.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 9 hardware-only, 8 model approximations listed below. Partial: the hinv counts are not reconciled (53 inventories at line 62, 56 archived files at line 120), and the archive was not re-counted; the OpenBSD interrupt-map header wording (line 106) was not located in the lines read.
+
+- Bridge revision: the model reports revision 4 for the cage (`bridge_revision`); the page calls it unknown.
+- Board identity: the model reports part 030-0952-005 revision E with a synthetic barcode, which names no real unit.
+- Devices 0 and 4 to 7: the model reserves them, so no card answers there; the page calls whether they respond unknown.
+- Slot wiring: the model maps slot N to device N (first slot 1), a wiring the page itself calls unsettled.
+- Interrupt pins: the model applies the default pin rule with no board override; no trace of this board is held.
+- Slot width: the model drives every slot as 32 bit; the page calls which slots are 64 bit unknown.
+- Flash selects: both read high when empty (`flash-empty-reads-high`); the page calls an empty select's answer unknown.
+- Reset values and error behaviour: the cage uses the shared Bridge model's defaults; the page calls both unknown.
