@@ -1,7 +1,7 @@
 <!-- generated from devices/at29c040a/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1dd6f62e6fb7ce9e9adc46e478b0bb16a29539e4559d4119d2bf01a88583747c -->
+<!-- input sha256 be7be5a3c9355542789633e66f32117def2bd5749b10b080c819738e292bca4a -->
 
 # Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command cycles, product identification, polling and timing (O2 system ROM)
 
@@ -146,7 +146,7 @@ Data bytes written to the command address 0x5555 in the software command sequenc
 | `T_DS_MIN_NS` | 0x32 | established |  | Data setup, at least 50 ns. |
 | `T_ID_PAUSE_US` | 0x2710 | established |  | Pause after the product identification entry or exit sequence, and after each lockout write: 10 ms. |
 | `T_OEHP_MIN_NS` | 0x96 | established |  | OE high pulse for toggle bit polling, at least 150 ns, met by the toggling input. |
-| `T_WC_MAX_US` | 0x2710 | established |  | Write cycle time: the sector erase and program completes within 10 ms of the end of the load period. Reads during the cycle are polls. |
+| `T_WC_MAX_US` | 0x2710 | established |  | Write cycle time: the sector erase and program completes within 10 ms of the last byte load (page 9 waveform). Reads during the cycle are polls. |
 | `T_WPH_MIN_NS` | 0x64 | established |  | Write pulse width high, at least 100 ns. |
 | `T_WP_MIN_NS` | 0x5a | established |  | Write pulse width (WE or CE), at least 90 ns. |
 | `VCC_POWER_ON_DELAY_TYP_US` | 0x1388 | established |  | After VCC reaches the sense level the part times out about 5 ms (typical) before programming. |

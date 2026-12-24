@@ -2,7 +2,7 @@
 
 Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256 `7ab4ab1a1f0ab72b9b868464a53df8dea64dbeadda2d56a676d6beef7e7c92a7`, the digikey-hosted copy, now held in the Library under the same hash). Every page citation below was checked. Also called the O2 system PROM flash, the boot flash, the 29C040A or "flash PROM" (512 KiB, 4 Mbit, socketed at U203 on the photographed boards). The part has no register file, but its command cycles, identity bytes, polling bits and
 timing are mapped in `devices/at29c040a/registers.toml` (reference `devices/at29c040a/registers.md`, QEMU header `generated/qemu/at29c040a.h`). Two published O2 board photographs show it at U203 (inferred; see
-[o2-prom-rom.md](../../software/firmware/ip32/prom-rom.md)). The base board note in [baseio.md](../baseio/README.md) records an AMD AM29LV800B
+[prom-rom.md](../../software/firmware/ip32/prom-rom.md)). The base board note in [baseio.md](../baseio/README.md) records an AMD AM29LV800B
 on a different board instead.
 
 Source: Atmel, *AT29C040A: 4-megabit (512K x 8), 5-volt only, 256-byte sector Flash Memory*, revision
@@ -41,14 +41,16 @@ Source: Atmel, *AT29C040A: 4-megabit (512K x 8), 5-volt only, 256-byte sector Fl
 
 The datasheet therefore gives no single guaranteed result for a sector that is only partly loaded. A
 measurement on a physical part, or a later revision of the datasheet that resolves the contradiction,
-would settle it. No O2 software depends on it: the kernel writer and the PROM writer always load all 256
-positions of a sector, and the diagnostic writes a whole sector back (sections below). Anything that models the
+would settle it. No O2 software depends on it: the kernel writer loads all 256 positions of each sector and the
+diagnostic writes a whole sector back. The one partial load found is the last sector of the PROM's writes of a `0x3f0`
+`env` segment, which leaves 16 bytes unloaded past the segment end and below `post1` at `0x4400`
+([pacing](#how-the-o2-prom-paces-its-sector-loads)). Anything that models the
 part must pick a value for an unloaded byte; `0xff` is the only one the datasheet writes down (p. 2), and it is a
 choice, not a measured result.
 
 ## Partial loads, repeated bytes and the 10 ms bound
 
-- The write cycle time `tWC` is at most 10 ms (p. 9). Pages 2 and 9 do not say whether the 10 ms runs from the last byte load or from the end of the 150 microsecond load window. For a full 256-byte sector the two readings differ by at most 150 microseconds. Unknown: which start point `tWC` uses for a partial load; would be settled by a read of a physical part or an Atmel statement not in revision 0333I.
+- The write cycle time `tWC` is at most 10 ms (p. 9). The page 9 waveform draws it from the rising edge of the last `WE` pulse (byte 255), so the 150 microsecond load window is inside the 10 ms (established for a full sector; inferred for a partial load, which the figure does not draw).
 - A load of fewer than 256 positions ends only by the 150 microsecond rule above. No page gives a different trigger for a partial load.
 - The datasheet says nothing about a byte loaded twice at one position inside a sector load, or about a load of `0xff` at a position. Unknown: whether the last write wins and whether `0xff` counts as loaded; would be settled by a read of a physical part. Page 2's "erase then program the whole sector" wording means a zero bit can return to one, so a program always replaces all 256 bytes of the sector (established, p. 2).
 - A byte write to a different sector during a load: the datasheet requires A8 to A18 to hold the sector address on every write pulse (p. 9 note 1) and does not say what happens otherwise. Unknown: whether the cycle aborts, programs the first sector or corrupts it; would be settled by a read of a physical part.
@@ -63,7 +65,7 @@ choice, not a measured result.
 
 ## Completion time and part grades (established, pp. 2, 9, 13)
 
-- The write cycle completes within 10 milliseconds of the final byte load (pp. 2 and 9).
+- The write cycle completes within 10 milliseconds of the final byte load (p. 9 waveform).
 - The ordering table identifies `AT29C040A-12TC` (120 ns) and `AT29C040A-15TC` (150 ns) as commercial TSOP parts
   (p. 13).
 
@@ -123,19 +125,24 @@ steps at `0x23c8`, also read in full. For one sector:
   says is the state it ships in (page 3); it is **inferred** that the O2 fitted part is in that state, and a part with protection on would
   ignore these writes.
 - The shipped IP32 flash header gives a 256-byte flash page, a 512 KiB flash and a 16 KiB protected segment at its start. In the
-  6.5.7 source the protection is a software check: a flash programmer in the O2 PROM source refuses any address below that size, and the
-  programmable area, which holds the environment segment, starts after it (established, own words). No O2 flash code read issues the boot
-  block lockout sequence (the kernel routine, the PROM writer and the diagnostic all use plain program cycles), so nothing read sets the part's own
-  lockout for that segment; whether a fitted part has the lockout set is **unknown**, settled by the identification-mode read at `0x00002` described
-  under [Board wiring](#board-wiring).
+  6.5.7 source the protection is a software check in one writer only: the PROM first stage's serial recovery loader refuses any address
+  below that size, and the programmable area, which holds the environment segment, starts after it (established, own words). The
+  kernel's flash-write request behind `syssgi` accepts any 256-byte-aligned offset in the flash, offset 0 included, and applies no
+  such check (6.5.7 kernel source; established).
+- No O2 flash code read issues the boot block lockout sequence, and IRIX's installer rewrites the first 16 KiB: `flashinst` runs in
+  whole-flash mode from offset 0 ([prom-software.md](../../software/firmware/ip32/prom-software.md#the-container-header-and-what-writes-it)).
+  Between the PROM 4.8 and 4.18 images, 25 of the 64 sectors there differ, 19 of them in the last byte that the kernel compares
+  (file offsets `0x100` to `0x40ff`; image hashes on that page), so an upgrade on a part with the lower lockout set would time out. SGI
+  therefore expects the lower boot block of a fitted part to be unlocked (inferred, established).
 
-The IRIX `flash` and `flashinst` tools on the same media are the Everest and Origin PROM updaters and were not read for the O2.
+The IRIX `flash` tool on the same media is the Everest and Origin PROM updater and was not read for the O2. `flashinst` is the O2's installer
+command, read on [prom-software.md](../../software/firmware/ip32/prom-software.md#the-container-header-and-what-writes-it).
 
 ## How the O2 PROM and the stand-alone diagnostic program it (established)
 
 Read from the public IRIX 6.5.7 source tree, own words, and then read again in the PROM 4.18 image (SHA-256 `11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c`, the build IRIX 6.5.30 ships with) at the addresses in [the pacing section](#how-the-o2-prom-paces-its-sector-loads). The same writer is the one behind the PROM's environment rewrite ([prom-environment.md](../../software/firmware/ip32/prom-environment.md)).
 
-- **PROM writer.** It sets and clears the flash write enable (bit 0 of the same MACE ISA control word the kernel uses) around the whole segment rewrite. It stores each 32-bit word as four byte writes, most significant byte first, in ascending addresses through the whole 256-byte sector. After the 256th byte it spins a fixed count of 2048 loop iterations (a software delay, not a calibrated time), re-reads the byte it just wrote and compares the whole byte. It repeats the wait and compare until they match, with no timeout, so a part that never completes hangs the PROM. It never writes the `0xaa`, `0x55`, `0xa0` prefix, which agrees with the kernel routine above.
+- **PROM writer.** It sets and clears the flash write enable (bit 0 of the same MACE ISA control word the kernel uses) around the whole segment rewrite. It stores each 32-bit word as four byte writes, most significant byte first, in ascending addresses, a whole 256-byte sector at a time except for a short last one. After the 256th byte it spins a fixed count of 2048 loop iterations (a software delay, not a calibrated time), re-reads the byte it just wrote and compares the whole byte. It repeats the wait and compare until they match, with no timeout, so a part that never completes hangs the PROM. It never writes the `0xaa`, `0x55`, `0xa0` prefix, which agrees with the kernel routine above.
 - **Partial sectors.** The segment-rewrite routine copies the whole header out of the flash and writes it back; a comment in the source gives the reason as avoiding the problem of crossing a flash sector. That fits the part's rule that a sector is reprogrammed as a whole (p. 2).
 - **Stand-alone diagnostic.** The IP32 `ide` MACE flash test has an `unlock_flash` routine. It saves the last 256-byte sector of the part, writes the six-cycle software data protection disable sequence (`0xaa`, `0x55`, `0x80`, `0xaa`, `0x55`, `0x20` to the two command addresses), writes the sector back, waits 7 ms and tests the result. Its test assigns instead of comparing, so it cannot report a failure. Its warning text says the part is destroyed if the routine is run more than 10,000 times, which is the part's typical endurance (p. 1). Its existence says that a diagnostic needed to turn protection off; it does not say any shipped part had it on.
 - **Header constants.** The kernel header gives the flash base `0x1fc00000`, a 256-byte page, a 512 KiB size and a 16 KiB protected segment at the start, with the programmable area starting after it.
@@ -164,9 +171,9 @@ The same five-instruction spin setup and loop is also in the 4.18 flash dump, th
 - Clocks: the PROM's nominal Count table has 90 and 100 MHz entries (180 and 200 MHz R5000) and 87.37 and 97.5 MHz entries (R10000 at 175 and 195 MHz) in every version ([prom-r5000.md](../../software/firmware/ip32/prom-r5000.md), established); the CRIME specification's processor table lists 175 and 195 MHz (p. 5-13).
 - The one uncached read and the stores around it: unknown. The MACE specification (pp. 121 and 133) and the CRIME specification (section 5.6, pp. 5-14 to 5-17) give the PIO handshake but no ISA cycle count, so the cost is not held. The part's own read access is 120 or 150 ns (p. 6), a floor. To reach 150 microseconds the gap would need the read, or the few tens of instructions, to cost about 116 microseconds on top of the 34 above. Nothing held suggests a PIO access is that slow, but that is not measured.
 
-The loop therefore does not reach 150 microseconds: reaching it would take 13 to 15 cycles per iteration, 27 000 cycles at 180 MHz (150 microseconds times 180 MHz, over 2048). If the first read-back matches, the next sector's first byte load arrives roughly 10 to 40 microseconds after the previous sector's last one, inside the 150 microsecond byte-load window, with a different sector address on A8 to A18 (p. 9 note 1). **Inferred** (code established; cycle counts from the manuals; the read cost unknown).
+The loop therefore does not reach 150 microseconds: reaching it would take 13 to 15 cycles per iteration, 27 000 cycles at 180 MHz (150 microseconds times 180 MHz, over 2048). The first read-back therefore comes roughly 10 to 70 microseconds after the sector's last byte load, inside the 150 microsecond byte-load window. **Inferred** (code established; cycle counts from the manuals; the read cost unknown).
 
-**What the read-back returns inside the window is unknown.** The datasheet does not say whether a read during the byte-load window returns the old array byte or the latched byte (p. 2 describes a read as a polling operation only once programming has been initiated). A read-back that returns the old byte, with old and new bytes equal in the last position, matches at once and sends the PROM on to the next sector inside the window. One that differs makes the PROM spin and read again until the part's polling data (I/O7 complemented, p. 3) clears at the end of the cycle, so about 10 ms of repeats. Unknown: which one a part does, and what it does with a load to a different sector inside the window (see "Partial loads, repeated bytes and the 10 ms bound" above); would be settled by a read of a physical part. Nothing in the PROM waits for the 150 microsecond window to end.
+**A read inside the window is a poll** (inferred). The DATA polling and toggle bit waveforms let `OE` fall 10 ns (`tOEH`) after the last `WE` rise and show status on I/O7 and I/O6 from the first such read, with no 150 microsecond wait (p. 11). The text says a read is a poll "once a programming operation has been initiated" (p. 2) and does not say that initiation waits for the window to end. So the PROM's read-back gets I/O7 complemented even when the old and new last bytes are equal, and it spins and re-reads until the cycle ends, about 10 ms, before the next sector. Were it the old byte instead, an unchanged last byte would match at once and the next sector would be loaded into an open window, which the datasheet does not cover. Unknown: whether such a read also ends the load window early, so that a further byte within 150 microseconds is refused; no O2 writer loads a byte after reading. Would be settled by a read of a physical part. Nothing in the PROM waits for the 150 microsecond window to end.
 
 **DATA polling and the toggle bit** (established for the code): the only poll is the whole-byte equality of the one read-back after a full sector, which acts as DATA polling on the last loaded byte once the cycle has started (inferred, as for the kernel above: the part returns I/O7 complemented until done). The code never reads twice at one address for the toggle bit I/O6, and it has no minimum wait other than the spin. A partial last sector gets no read-back at all.
 
@@ -217,8 +224,8 @@ The loop therefore does not reach 150 microseconds: reaching it would take 13 to
   shows a polling cycle or returns at once; would be settled by a read of a physical part with a lockout set.
 - A gap of more than 150 microseconds between byte loads ends the load and starts programming whatever has been loaded (p. 2,
   established). The result for unloaded bytes is the contradiction recorded above.
-- A write while a program cycle is running: the datasheet says a read is effectively a poll (p. 2) and says nothing of a write.
-  Unknown: whether it is ignored, corrupts the cycle or restarts the load; would be settled by a read of a physical part, or a later
+- A write while a program cycle is running is outside the datasheet's use of the part: a new read or program access can begin once the
+  end of the cycle has been detected (p. 2, established), and until then a read is a poll. Unknown: whether such a write is ignored, corrupts the cycle or restarts the load; would be settled by a read of a physical part, or a later
   Atmel revision that says so.
 - With the MACE write enable clear, byte writes never reach the part (MACE specification, Table 54, p. 124 and section 5.5,
   p. 133; established).
@@ -227,7 +234,7 @@ The loop therefore does not reach 150 microseconds: reaching it would take 13 to
 
 - Byte loads: write pulse at least 90 ns, pulse high at least 100 ns, address setup 10 ns and hold 50 ns, data setup 50 ns and
   hold 10 ns (p. 8); each load must start within 150 microseconds (`tBLC`) of the previous one (pp. 2 and 9).
-- The sector program takes at most 10 ms (`tWC`) from the end of loading (pp. 2 and 9). Both IRIX writers wait before they read
+- The sector program takes at most 10 ms (`tWC`) from the last byte load ([p. 9 waveform](#partial-loads-repeated-bytes-and-the-10-ms-bound)). Both IRIX writers wait before they read
   back: the kernel 7 ms then 1 ms steps, the PROM a counted spin of 2048 iterations (established; [how it paces its sector loads](#how-the-o2-prom-paces-its-sector-loads)).
 - Software data protection commands obey the same byte-load timing (p. 3). Enabling or disabling protection takes effect at the end of
   the sector program that follows the command (p. 10, notes 2 and 3), which is why the enable and disable sequences are followed by a
@@ -273,9 +280,11 @@ The loop therefore does not reach 150 microseconds: reaching it would take 13 to
   bits are NIC and password-clear bits (MACE Table 54, p. 124).
 - **Boot block.** The kernel's 16 KiB protected segment has the position and size of the part's lower boot block (first 16 KiB, p. 4).
   That the two are the same thing is inferred from size and position; the software side of the protection is described under the kernel section.
-- Unknown: the protection and boot block lockout state of a fitted O2 part (the datasheet's factory state is protection off, p. 3, and
-  neither IRIX writer uses the prefix, which agrees; lockout is not stated anywhere); would be settled by a read of the part in
-  identification mode (locations `0x00002` and `0x7fff2`) on a real board.
+- A fitted part is expected to have software data protection off (factory state, p. 3; no IRIX writer sends the prefix) and the lower
+  boot block unlocked ([the installer rewrites it](#how-the-shipped-irix-o2-kernel-programs-it-established)); both inferred.
+- Unknown: the upper boot block lockout of a fitted part. The PROM images end below it (4.18 at `0x69600`), and the only write found
+  there is the diagnostic's last-sector rewrite, whose test cannot report failure. Would be settled by a read of location `0x7fff2` in
+  identification mode on a real board.
 - Unknown: the connection of `CE`, `OE`, `WE` and the upper address lines on any O2 board revision; would be settled by a schematic
   or a continuity record of a board.
 
@@ -302,13 +311,13 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 15 hardware-only, 15 model approximations listed below. Partial: whether a read inside a byte-load window returns the old or the latched byte; whether a write during a program cycle restarts the load; what a load to another sector does to a partly loaded sector; whether a locked block's program attempt polls; whether I/O7 at other addresses is true data during a cycle; the wiring of CE, OE, WE and the upper address lines on any board; the protection and lockout state of a fitted part.
+Last read at d24b4d56c5cb on 2026-12-24: 7 gaps fixed, 15 hardware-only, 15 model approximations listed below. Partial: whether a read inside a byte-load window also ends the window; whether a write during a program cycle is ignored, corrupts it or restarts the load; what a load to another sector does to a partly loaded sector; whether a locked block's program attempt polls; whether I/O7 at other addresses is true data during a cycle; the wiring of CE, OE, WE and the upper address lines on any board; the upper boot block lockout state of a fitted part.
 
 - Unloaded bytes of a partly loaded sector read `0xff`; the datasheet says `0xff` on p. 2 and indeterminate on p. 9.
 - The 150 microsecond load gap is not timed; a load ends only on a guest read, a byte for another sector or an emulator exit with the write enable clear.
 - A byte for another sector programs the staged sector at once, with no 10 ms cycle.
 - A byte loaded twice replaces the staged value, and `0xff` counts as loaded.
-- A read during a load ends it and starts the 10 ms cycle, returning poll values.
+- A read during a load ends the load, so a further byte is dropped until the cycle ends.
 - A program cycle takes the full 10 ms unless a byte for another sector or an emulator exit completes it; the datasheet gives it as a maximum.
 - A write during a busy cycle is dropped and logged as a guest error, with no bus error.
 - A protected write without the prefix polls with I/O7 the complement of the written byte.
@@ -317,5 +326,5 @@ Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 15 hardware-only, 15 mode
 - Software identification, the disable sequence and the lockout sequence are refused at their third byte with a bus error, and the identity reads are not modelled.
 - The 12 V hardware identification mode, the OE, CE and WE program inhibits and the 15 ns noise filter are not modelled.
 - A partial load that follows the enable prefix turns protection on when it completes, and a prefix mismatch loses the prefix bytes already written.
-- A partial load's 10 ms cycle counts from the last byte loaded.
+- A multi-byte write to the flash window is refused with a bus error.
 - A quit is treated as power-off: a running cycle and a load with the write enable clear are programmed, and a load with it set or a half-sent prefix is dropped. Power loss is not modelled; the datasheet does not say what a power cut leaves.
