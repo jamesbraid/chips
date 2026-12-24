@@ -2,7 +2,8 @@
 
 A router has no address of its own. A node sends it a "vector" request: a read or write of one 64-bit register, carried
 along a route of output-port nibbles, with the reply captured in registers of the node's SHub (or TIO). The names and
-numbers below are the SN2 PROM's own register tables; they are not in any Linux header
+numbers below are the SN2 PROM's own register tables. The router's are in no Linux header read; the older 2.4 SN2 header
+names several of the node's (sources in [../shub/registers.toml](../shub/registers.toml))
 ([README.md](README.md) explains the table format and why). Grades as in [AGENTS.md](../../AGENTS.md). The register list here is
 what [../shub/](../shub/README.md) absorbs (see the last section for what it still lacks).
 
@@ -22,8 +23,8 @@ PROM's vector routine builds a TIO address for an odd NASID).
 | `VEC_STATUS` | `0x1_1007_4100` | `0x1007_4100` | `STATUS_VALID` 63, `OVERRUN` 62, `SOURCE` 59:46 (SHub 1) or 61:46 (SHub 2), `PIO_ID` 45:35, `ADDRESS` 34:3, `TYPE` 2:0 |
 | `VEC_STATUS_ALIAS` | `0x1_1007_4108` | `0x1007_4108` | the same fields, flags mark it read-only; reading it probably does not clear `STATUS_VALID` (inferred from the name and flags) |
 
-`ADDRESS` is the router register number (it is a doubleword number in bits 34:3, so the field takes the byte offset
-directly). `PIO_ID` is a tag the request carries and the reply repeats. `TYPE` in `VEC_PARMS` selects read (0) or
+`ADDRESS` is the router register number, a byte offset that is a multiple of 8: the command word takes
+`number & 0x7_ffff_fff8`, so bits 34:3 of the request are bits 34:3 of the number. `PIO_ID` is a tag the request carries and the reply repeats. `TYPE` in `VEC_PARMS` selects read (0) or
 write (1; established in the SHub 1 image, where the write routine was read: [below](#shub-1-sal-504-the-vector-request-as-the-image-sends-it)). The reply's `TYPE` is a status
 code (below).
 
@@ -63,7 +64,9 @@ The 64-bit route is sixteen nibbles, lowest nibble first. The routine's first ni
 network ports the request leaves by: the value minus one is stored in `NI_PORT` (so 1 and 2 are valid). The rest of the
 route (shifted down one nibble) goes into `VEC_ROUTE`. If it is then zero, the routine sets nibble 8 of `VEC_ROUTE` to
 `0xf` first; why is **unknown**. The PROM's own limit is sixteen hops: "Max vector length 16 exceeded on path 0x%lx".
-Every later nibble is the output port number at the next router (inferred). The reply's route comes back in
+Every later nibble is the absolute output port at the next router (established that the SHub 1 PROM stores
+absolute ports, inferred that the router reads them so;
+[boot-sequence.md](../../software/firmware/snprom/boot-sequence.md)). The reply's route comes back in
 `VEC_RETURN` (the routers build it on the way; the PROM keeps it for the return route, inferred from the name).
 
 ## SHub 1 (SAL 5.04): the vector request as the image sends it
@@ -91,8 +94,8 @@ three of them (`VEC_DATA`, `VEC_PARMS`, `VEC_ROUTE`) a different base (the globa
 5. Write `0xdeadbeefdeadbeef` to `VEC_RDDATA` (read) or the data to `VEC_DATA` (write), the route to `VEC_ROUTE`: the route
    with its first nibble dropped (`route >> 4`), or, when that is zero, the value `0xf00000000` (nibble 8 set to 0xf).
 6. Write `VEC_PARMS` = `START` (bit 62) `| PIO_ID << 35 | (address & 0x7_ffff_fff8) | NI_PORT << 1 | TYPE`, with
-   `NI_PORT` = first route nibble minus one (**the node-bring-up page's wording "(hops - 1) * 2" is wrong: it is
-   (first nibble - 1) * 2**). Read: `0x40000e4000000000` (PIO_ID `0x1c8`, TYPE 0). Write: `0x400003d800000001` (PIO_ID
+   `NI_PORT` = first route nibble minus one (the `vec_parms` description in [../shub/registers.toml](../shub/registers.toml) words this
+   field as `(hops - 1) * 2`; the image computes (first nibble - 1) * 2). Read: `0x40000e4000000000` (PIO_ID `0x1c8`, TYPE 0). Write: `0x400003d800000001` (PIO_ID
    `0x7b`, TYPE 1). The write type bit is therefore established, not inferred.
 7. Up to 1024 passes: wait 100 us; read the error summary; **if bit 16 is clear** read `LB_ERROR_DETAIL_1` (`0x1_1005_0200`)
    and, when its low byte is `0xe9` (read) or `0xea` (write), clear `0x1_1007_1100` and the five detail words; then read
@@ -181,8 +184,8 @@ errors" and "Hub chip's llp interface is down". Bit meanings were not extracted 
 
 [../shub/registers.toml](../shub/registers.toml) now has `VEC_DATA`, `VEC_ROUTE`, `VEC_PARMS`, `VEC_RDDATA`, `VEC_STATUS`, the
 `NI_LLP_*` block and the SHub 1 node routing tables; [../shub/registers.shub2.toml](../shub/registers.shub2.toml) has the SHub 2
-vector and link registers it adds. Not found in either: `VEC_RETURN`, `VEC_STATUS_ALIAS`, the node's `NI_ERROR_*` registers and the
-SHub 2 node routing tables listed above.
+vector and link registers it adds, and the SHub 2 node routing tables. Not found in either: `VEC_RETURN`, `VEC_STATUS_ALIAS` and the
+node's `NI_ERROR_*` registers.
 
 The firmware state word the PROM keeps at `0x1_101d_0080` has an analogue in the router: the chip-match routines pass
 a register number to the PROM's shared code, `0x101d0080` for the SHub 2 entry, `0x901d0080` for TIO and 4096 for the

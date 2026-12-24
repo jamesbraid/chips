@@ -26,8 +26,9 @@ Software takes a router-wide lock before changing it. The lock method is slot `0
 - **Release (established).** Write 0 to `0x1030`.
 - **What this implies (inferred).** The loop never stores a 1. A read of `0x1038` that returns bit 0 clear must
   therefore also set it: the alias is a read-and-set variant of `SCRATCH3`, and `0x1030` is the plain register that
-  clears it. A router model needs exactly that: bit 0 of `SCRATCH3` set by a read of the alias, cleared by a write of
-  0 to `0x1030`. The Origin 3000 router had `_WZ` and `_SZ` scratch aliases (README); this is the first use found.
+  clears it. A model that does that (bit 0 of `SCRATCH3` set by a read of the alias, cleared by a write of
+  0 to `0x1030`) gives exclusion; one that always reads bit 0 clear also satisfies the PROM
+  ([below](#router-access-from-a-shub-1-node-sal-504)). The Origin 3000 router had `_WZ` and `_SZ` scratch aliases (README); this is the first use found.
 - **Timeout path.** On failure the callers print `router lock of %I failed`; the clock routine then also prints
   `unable to program clock routing`. The same -9 is used by other callers of the generic loop (it is not router
   specific).
@@ -118,7 +119,8 @@ Order (established as code; the data-flow of the inputs is partly decoded):
    the routine carries on without it), then `PROTECTION_CONFIG` (`0x1003018`): read, bits 30:22 (nine `FORCE_LOCAL_LUT` bits:
    the local block and the eight ports) all set to bit 15 of the router's flag halfword (the PROM prints it as `floc`;
    set only by the three-level-topology case below, so 0 for a one- or two-router stand-in, inferred) and bits 21:8 (`NODE_ID`) set to the router's own NASID; written back.
-   Then `SCRATCH0` (`0x1000`) read and bit 40 set (written back): a marker. What reads it is unknown. Then unlock (a
+   Then `SCRATCH0` (`0x1000`) read and bit 40 set (written back): a marker that selects compare mode on a later pass
+   ([inputs](#inputs-of-the-table-writer)). Then unlock (a
    failed unlock prints `distribute_numbers: router unlock 0x%lx from %I failed`).
 
 The mode is chosen by the descriptor, not by an argument; see [inputs of the table writer](#inputs-of-the-table-writer).
@@ -174,7 +176,7 @@ gets flag bits 1 and 14:12 = 3 (`0x3002`): a repeater, six translation writes. H
 **not traced**, so which value an accepting stand-in needs is unknown.
 
 **Per-configuration values (inferred from the Altix 350 guide statements in
-[the section above](#altix-350-how-modules-attach-to-routers-007-4660-002) and from the code).** The writer is reached
+[the Altix 350 section](#altix-350-how-modules-attach-to-routers-007-4660-002) and from the code).** The writer is reached
 only for a router the PROM advertised. Up to eight modules need no router (rings), so a 2-module system and a 3 to
 8-module ring have no router record: the table writer is never called, `0xff467320` counts 0 routers and the node
 writers see a router count of 0. Nine to sixteen modules have one router (single plane) or two (dual plane); then each
@@ -295,7 +297,8 @@ Established as call structure (SHub 2 10.54), not traced as a timeline:
   and `0x338` calls are in `0xff502d50` itself, at `0xff502ef0` and `0xff5030c0`. That is where
   the clock routing is set; it is run from the PROM's klconfig numbering, not from the discovery crawl.
 - `0xff4e7470` runs `Erecting partition fences` (`nl4r_fence_ports`); the clear of "MIP" state
-  (`nl4r_mip_clear`) runs when a link is found down. Neither was read.
+  (`nl4r_mip_clear`) runs when a link is found down. Neither SHub 2 routine was read (the SHub 1 fence routine's register
+accesses are [below](#router-access-from-a-shub-1-node-sal-504)).
 
 The order between the three paths (the tables, the clock walk, the fences) was not traced; the call graph shows each is
 a separate routine, none calls another.
@@ -317,7 +320,7 @@ Established by comparing what was read:
   (SHub 2 reads the field widths from a register), and the 4.43 image's version does not call node slot `0x160` or
   write `0x2008` (listing comparison, 4.43 against 5.04). The lock, init, `RTC_SOURCE` loop and unlock are in both.
 - `nl3r_config_global` (SHub 1) is not the NL4 routine: it reads register `0x20` (`RR_GLOBAL_PARMS0` in the Origin 3000
-  router header), replaces bits 4:1 with `(port - 1) * 2` and writes it back, then does the same record clean-up. It
+  router header), replaces bits 4:1 with `port - 1` and writes it back, then does the same record clean-up. It
   takes no lock. `nl3r_config_port` makes one vector read of the port's `+0x88` register (the Origin 3000 router's
   `ERROR_CLEAR`, which is read here; a read-to-clear is possible and not established). That `0x20` bits 4:1 select the
   clock source port is inferred from the parallel with the NL4 routine. The runtime names this method `nl3r_clock_port`. Every other
@@ -363,8 +366,8 @@ inferred from the SHub 2 tables, and the NL4 table has eight ports
 3. Still zero: first-time router set-up `0xffa66460`. Writes `RTC_SOURCE` (`0x1001900`) `0x888888888`, `0x1010` 0,
    `0x1001938` 1; read-modify-write `0x20` clearing bits 20:16 and 12:8; for ports 1 to 8 (port base
    `0x8000000 + (n - 1) * 0x1000000`) read-modify-write `+0x18d0` (each of four bytes: low six bits cleared, bit 0
-   set) and set bit 29 of `+0x1840`; ten virtual-channel credit registers (`0x2000010`, `0x2000030` ... `0x20000f0`,
-   `0x2000120`, `0x2000140`, each at `+0`, `+8`, `+0x10`, `+0x18`) written `0x111111111`; ten age registers (`0x2000400`,
+   set) and set bit 29 of `+0x1840`; 40 virtual-channel credit registers (`0x2000010`, `0x2000030` ... `0x20000f0`,
+   `0x2000120`, `0x2000140`, each at `+0`, `+8`, `+0x10`, `+0x18`) written `0x111111111`; the ten `D_COUNT_INIT` registers (`0x2000400`,
    `0x2000408`, `0x2000428`, `0x2000430`, `0x2000438`, `0x2000440`, `0x2000410`, `0x2000418`, `0x2000420`, `0x2000448`)
    written `0x10101010`.
 4. Ask the router's own system controller for its module id, slot and slab (`0xffa80dd0`, `0xffa80f90`, `0xffa81170`) over
@@ -390,7 +393,7 @@ back, call node slot `0x160` and write its result to `0x2008`, unlock. `nl4r_ini
 (the platform clock period divided by 10, minus 1) to `RTC_INTRN_CNTRL` (`0x1001908`), sets bits 3:0 of `RTC_SOURCE` to
 `0xf`, writes the result of node slot `0x160` to `0x2008`, and writes `0x8000000000000000` to the 16 registers `0x4f00` to
 `0x4f78` (`MCAST_REP_GATHER_BUF`). `nl4r_config_port` (`0xffaab070`), per port n: `+0x2200` 0, `+0x2210` 0,
-`+0x2100` 1, `+0x18a0` 0, `+0x18a8` 0, `+0x2218` `0x5c0000000006`. The router table writer (`0xffa67cb0`) also calls `nl4r_config_port` itself for ports 1 to 8, after each port's tables, whenever it programs a router whose NASID is not final, so those six writes happen in the crawl's distribution as well as in the board walk; `nl4r_config_global` and `nl4r_init_global` were not found at that site.
+`+0x2100` 1, `+0x18a0` 0, `+0x18a8` 0, `+0x2218` `0x5c0000000006`. The router table writer (`0xffa67cb0`) also calls `nl4r_config_port` itself for ports 1 to 8, after each port's tables, in write-everything mode ([inputs](#inputs-of-the-table-writer)), so those six writes happen in the crawl's distribution as well as in the board walk; `nl4r_init_global` is called there too (step 7 above); `nl4r_config_global` was not found at that site.
 
 **Table writes (`0xffa67cb0`, slot `0x1d8`, with `0xffa695f0`; established as the registers written).** For each port: local
 table at `port base + 0 + 8 * entry` (512 entries), global table at `+0x1000` (256), neighbour table at `+0x1800` (8),
@@ -458,12 +461,12 @@ The router registers above (`RTC_SOURCE`, `RTC_INTRN_CNTRL`) carry the clock bet
   numbering, whether the PROM accepts the router), the three-level topology and ring cases that set bits 15 and 4 of the flag halfword (set by `0xffa547e0`
   and `0xffa49fc0`), and what `FORCE_LOCAL_LUT` and `LB_DATELINE` do in the router. The writer's inputs themselves are settled
   ([above](#inputs-of-the-table-writer)).
-- The order of the three router phases (table distribution, clock walk, fences) in one boot, and the fence routine.
+- The order of the three router phases (table distribution, clock walk, fences) in one boot, and the SHub 2 fence routine.
 - What the direction nibble in a table entry selects: **partly settled** in the SHub 1 image, whose route programmer
   calls the value "turns" and stores `(out - in)` modulo the port count for each router
   ([boot-sequence.md](../../software/firmware/snprom/boot-sequence.md#numalink-discovery-with-a-linked-port-the-neighbour-crawl-sal-504));
   `0xf` is "no route". The node-end values 0 and 4 are settled as code and inferred as meaning
-  ([below](#the-terminal-hop-values-0-and-4)); open: whether the SHub 2 routine `0xff4663d0` differs (its SHub 1
+  ([above](#the-terminal-hop-values-0-and-4)); open: whether the SHub 2 routine `0xff4663d0` differs (its SHub 1
   counterpart is `0xffa5a670`), and what the chip does with 4.
 - Whether any guest behaviour is changed by the router tables a model leaves empty: a model that answers register 0 and
   accepts these writes lets the PROM run; whether the PROM then checks routes by sending traffic through the router was
