@@ -129,6 +129,20 @@ The widget offset `0x4000_0000` is past the 256 MiB small window of the corelet,
 
 **Bus and segment numbers (`0xff54e770`).** The PROM keys a table of ten-byte module identifiers (`%s.%d` built from the module id and the corelet's slab, `0xff58ecc0`); each new key takes the next block of 16 bus numbers (`index * 16`; with more than 12 keys and no PCI domains the value wraps down by 200). The bus number is that plus `bs_brick_busnum`. With PCI domains **off** (the PROM's I/O global at `+0x10` is 0) `bs_persist_segment` is 0 and `bs_persist_busnum` is that number; with domains **on** the number becomes the segment and `bs_persist_busnum` is 0. Which setting a 10.54 boot takes: not read (the variable behind it is the PROM's own configuration).
 
+### The bus base per board type and corelet (established)
+
+`0xff58f3e0(board type, widget, slab)` searches 19 entries of 17 words at `0xff650be8` (type, then one bus base per widget
+0 to 15) and `tiocp_widget_to_bus` passes `bs_ioboard`, `bs_xid` and the slab (read in the listing and the table bytes).
+Type `0x6c` uses a second table at `0xff6510f4`. Bases for corelets 0, 1, 2 (a zero means none):
+
+| Board type | 0 | 1 | 2 |
+|---|---|---|---|
+| `0x300`, `0x500`, `0xd00`, `0x6a`, `0x6b` | 1 | 2 | 3 |
+| `0x5e`, `0x62`, `0x66`, `0x2b`, `0x700`, `0x800` | 2 | 1 | 3 |
+| `0x600` | 2 | 1 | 0 (widget 3 has 3) |
+| `0x7b` | 1 | 2 | 0 (widget 3 has 3) |
+| `0x400` | 0 | 0 | 0 (widget 3 has 1) |
+
 **Slots from the board type (`0xff569f40`, decompile with the compares re-read in the listing).** `bs_first_slot` is 0 throughout; the last slot (`+0xe9`), valid-devices mask (`+0xa8`) and last-reset slot (`+0xea`) are set from the slot-type word and the corelet number, "has base I/O" being `0xff556a60` (true when an entry in the node's board list has bit 4 of byte 9 set):
 
 | Slot-type word | Corelet | Last, mask, reset |

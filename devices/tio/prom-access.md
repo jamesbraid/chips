@@ -16,6 +16,8 @@ Nothing was run and no hardware was read. Names in quotes are strings the image 
 
 Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Reset values are unknown throughout: the PROM writes each register before it relies on it, or ignores it.
 
+How the node finds the TIO in the first place, and what an I/O-less boot lacks, is on [the I/O discovery page](../../software/firmware/snprom/io-discovery.md).
+
 ## How the PROM addresses a TIO (established)
 
 - Every register access is one 8-byte uncached load or store, through two helpers (`0xff4207a0` load, `0xff420840` store; listing:

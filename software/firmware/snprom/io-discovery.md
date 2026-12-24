@@ -1,0 +1,104 @@
+# SHub 2 PROM: how I/O behind a TIO is found, and what a model must show it
+
+Question. An Altix 4700 node reaches the EFI shell under the stock SHub 2 PROM with an empty "Altix IO Topology Information"
+table and no devices. What must a model add for the PROM to find a base I/O blade, attach its bridges and publish a disk?
+The image is `shub2snprom.bin` of snprom 10.54 (SAL 1.54, sha256
+`3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`, flat at `0xff400000`). This page collects the answers and
+links the page that carries each derivation. Addresses on linked pages that say they were not re-derived keep that status.
+
+Labels: **established** (read in the listing or a named page), **inferred** (reason given), **unknown** (route given). No
+value here is a hardware reset value.
+
+## The blade is found over NUMAlink, not through the SHub's XIO port
+
+- **A TIO is a NUMAlink node (established).** The crawl follows each network port that passes the PROM's port test, reads
+  the far chip's identification word through the SHub's vector engine and counts part `0x4422` as an "iochipset"
+  ([one directly cabled TIO](../../../devices/shub/shub2-numalink-neighbour.md)). With nothing cabled the port test fails, the
+  console prints `shub2_port_status: ... failed` for NI0 and NI1 and `Found 1 objects (1 chipsets, 0 routers, 0 iochipsets)`,
+  and no bridge or bus record is ever built. That the empty topology table follows from this is inferred: the table prints the
+  PROM's bus records.
+- **No XIO scan of the SHub (inferred).** The SHub 2 image holds no immediate and no aligned 8-byte table entry for the I/O
+  interface registers at offsets `0x40_0100` to `0x40_04ff`. The SHub 1 image of the same build holds both (99 words in that range,
+  the first at `0xffc07600`, and immediates such as `0x40_0198`). Its SHub 2 interrupt allocator also refuses to
+  serve a bridge: the provider method at `0xff569960` prints "Unexpected Shub2 provider call" and halts
+  ([bridge interrupts](../../../devices/tio/bridge-interrupts-prom.md#the-call-established)). An offset computed at run time
+  would escape the search.
+
+So there is no SHub 2 "TIO attach register". The registers that decide whether a TIO exists are the SHub's network-interface
+link block and its vector engine.
+
+### What the SHub is asked, in order (established)
+
+Offsets are in the node's own window; the
+[neighbour page](../../../devices/shub/shub2-numalink-neighbour.md#the-contract-for-a-directly-cabled-tio) has the address
+forms and the full table.
+
+| # | Access | Value for a cabled TIO on NI0 |
+|---|---|---|
+| 1 | port test per port n: `0x5000_0048 + 0x2000 n`, `0x5000_0000 + 0x2000 n`, `0x5000_1040/1050/1060/1070 + 0x2000 n` | bit 35 clear; low nibble `0xe`; bits 22:16 non-zero. Any other nibble means the port is down |
+| 2 | vector request: `0x1007_4100` (status), `0x1006_7080` (command), `0x1006_7000` (write data), `0x1006_7100` (route), `0x1007_4000` (read data) | command idle (bit 63 clear), then a reply with status bit 63 set, the request's id and address echoed |
+| 3 | first vector read: offset 0 of the far chip, route `1` | part `0x4422` in bits 27:12, revision 31:28, bit 56 = the TIO port the cable is on |
+| 4 | vector reads of `0xd000_0048 + 0x2000 n`, `0x901d_0080`, `0x901d_0188`, `0x901d_0100`, then the TIO's port test (`0xd000_0000` low nibble **9**) | as the neighbour page's rows 11 and 12 |
+| 5 | four controller requests about the TIO's module through `0x9003_8000` to `0x9003_8180` | see below |
+| 6 | a second crawl step, route `0x11`, out of the TIO and back to the SHub | must be answered |
+| 7 | numbering and table distribution by vector write, then `0x9006_0e80` gets the node number (1 by default, inferred) | storage |
+
+### First direct accesses once the TIO is numbered (established)
+
+Taking the node-number split V (read from `0x2_2011_0000`) as 0, and TIO node 1:
+
+| Address | What | Model value |
+|---|---|---|
+| `0x8000_0140_8000_0000` | chip identification, chiplet 1 | `0x4422` in bits 27:12 |
+| `0x8000_0140_9006_0700`, `..._901c_0000` | first early-init stores | storage; the counter must advance |
+| `0x8000_0100_0000_0000 + n * 0x1000_0000` | corelet n's identification word, n = 0 to 2, 4-byte load | see below |
+| `0x8000_0140_b000_be18` | FPGA-port test for corelet 3 | not `0xf` |
+
+The order of the early and late init stores is on [the TIO PROM page](../../../devices/tio/prom-access.md#order-of-events-established-unless-marked).
+
+### Empty corelets (established for the PROM, unknown for hardware)
+
+- Corelets 0 to 2: any word whose part (bits 27:12) is not `0xe000`, `0xe010` or `0xe020` is skipped by the bring-up
+  (`0xff4cc146`), and the widget scan (`0xff56cc50`) finds no registry entry for it. Return 0; `0xffff_ffff` also matches
+  nothing.
+- Corelet 3: the word at `0xb000_be18` must have a low nibble other than `0xf`
+  ([the scan](../../../platforms/sn2/altix-4700-io-chain.md#the-lookup-and-who-runs-it-established)). Return 0, not all ones.
+
+### The controller behind the TIO
+
+The PROM asks the TIO's system controller over the word mailbox at `0x9003_8000 + 0x80 i`
+([registers](../../../devices/shub/shub2-router-discovery.md#9-tio-mailbox-registers), established). A mailbox that never
+answers halts the calling processor during discovery (established for the code).
+
+| Request | Reply needed | Label |
+|---|---|---|
+| `0x0013` | status 0, two integers: the blade's slot, and the board type `0x0300` for a base I/O blade | request and reply form established ([board type](../../../platforms/sn2/altix-4700-io-chain.md#e1-what-the-ia-blade-reports-to-the-prom)); `0x0300` for this blade inferred |
+| `0x0003`, `0x000e`, `0x0009` | the module's rack and bay, slab, partition | established that they are sent |
+
+The partition byte the PROM stores in the TIO's pushed data (bits 15:8 of `0x901d_0100`) must equal byte 5 of the local
+node's record, or the TIO's later set-up at `0xff42c980` does not run (established on the neighbour page). Where the local
+byte comes from is unknown; answering `0x0009` with the same number on the node's link and the TIO's is the obvious model
+(inferred).
+
+## Bridges, configuration space and bus numbers
+
+- **Which bridge (inferred: TIOCP).** Board type `0x0300` is on the TIOCP accept list and not on the TIOCE path
+  ([I/O chain](../../../platforms/sn2/altix-4700-io-chain.md#the-accepted-values-decoded-established-as-constants-the-product-readings-are-inferred)),
+  and a certified 4700 lists "2 64-bit/133MHz PCI-X" ([SUSE bulletin 92466](https://suse.com/yes/92466.htm)). A corelet is
+  attached as a TIOCP when its identification word has part `0xe000` or `0xe010` and manufacturer `0x24` (established).
+- **PCI-X register writes at attach (established):** [the attach page](../../../devices/tiocp/prom-attach.md). No read is
+  compared with a reset value.
+- **Configuration windows (established),** offsets from the corelet window: type 0 at
+  `0x21000 + 0x1000 * d + 0x100 * f + reg` for bridge device d = 0 to 3; type 1 by storing `bus << 16 | device << 11` to
+  `+0xc8` and accessing `0x28000 + 0x100 * f + reg`. The OS sees bridge device d as PCI device d + 1
+  ([the storage contract](../../../devices/tiocp/storage-contract.md#order-of-accesses-to-the-bridge-and-to-a-disk-controller-behind-it)).
+- **Memory windows (established):** PCI memory BARs are placed in `0x70_0000` to `0x3ffe_ffff` and reached at corelet
+  window + `0x4000_0000` + PCI address, which lies beyond the 256 MiB small window and so needs a TIO big-window (ITTE)
+  entry.
+- **Bus and segment numbers (established):** the PROM gives each new module-and-slab key a block of 16 and adds a per-board,
+  per-corelet base ([the table](../../../devices/tiocp/prom-attach.md#the-bus-base-per-board-type-and-corelet-established)).
+  For board type `0x0300` the base is 1, 2 and 3 for corelets 0, 1 and 2, so the first blade's corelet 0 is number 1. With
+  PCI domains that number is the segment and the bus is 0.
+- **PCIe (TIOCE).** The widget scan attaches it, and the PROM presents a host bridge with one virtual bridge per port
+  ([G1](../../../platforms/sn2/altix-4700-io-chain.md#g1-how-a-tioce-is-found-and-attached)). Its configuration addresses
+  were not read (unknown; route: the accessors from `0xff589d50`). A base I/O boot does not need it.
