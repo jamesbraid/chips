@@ -17289,6 +17289,7 @@
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94679,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94682,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94683,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#how-the-ip32-prom-issues-a-read","grade":"named-only","row":94693,"section":"How the IP32 PROM issues a read","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":94704,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94706,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":94707,"section":"IRIX bus reset","state":"To do"}
@@ -50763,6 +50764,7 @@
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236038,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236041,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236042,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/README.md#how-the-ip32-prom-issues-a-read","grade":"named-only","row":236052,"section":"How the IP32 PROM issues a read","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236063,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236065,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236066,"section":"IRIX bus reset","state":"To do"}
@@ -62141,12 +62143,14 @@
 {"doc":"software/firmware/ip32/prom-software.md#console-paths-and-input","grade":"named-only","row":298323,"section":"Console paths and input","state":"To do"}
 {"doc":"software/firmware/ip32/prom-software.md#arcs-vectors-and-the-system-parameter-block-established","grade":"named-only","row":298336,"section":"ARCS vectors and the system parameter block (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-software.md#arcs-vectors-and-the-system-parameter-block-established","grade":"named-only","row":298337,"section":"ARCS vectors and the system parameter block (established)","state":"To do"}
+{"doc":"devices/aic7880/README.md#how-the-ip32-prom-issues-a-read","grade":"named-only","row":298376,"section":"How the IP32 PROM issues a read","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-keyboard.md#probes-and-port-set-up-established","grade":"named-only","row":298450,"section":"Probes and port set-up (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-keyboard.md#probes-and-port-set-up-established","grade":"named-only","row":298451,"section":"Probes and port set-up (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-keyboard.md#probes-and-port-set-up-established","grade":"named-only","row":298452,"section":"Probes and port set-up (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-keyboard.md#send-and-retry-established","grade":"named-only","row":298455,"section":"Send and retry (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-keyboard.md#send-and-retry-established","grade":"named-only","row":298457,"section":"Send and retry (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-console.md#signals-and-timeout-0x8100e240-to-0x8100e42c-established-for-the-signal-table","grade":"named-only","row":298543,"section":"Signals and timeout (`0x8100e240` to `0x8100e42c`; established for the signal table)","state":"To do"}
+{"doc":"devices/aic7880/README.md#how-the-ip32-prom-issues-a-read","grade":"named-only","row":298551,"section":"How the IP32 PROM issues a read","state":"To do"}
 {"doc":"software/firmware/ip32/prom-environment.md#checks-against-the-shipped-image","grade":"named-only","row":298573,"section":"Checks against the shipped image","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-gbe.md#identity-values-the-prom-checks-and-the-board-strap-software-expectations","grade":"named-only","row":298703,"section":"Identity values the PROM checks, and the board strap (software expectations)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-assets.md#palette","grade":"named-only","row":298719,"section":"Palette","state":"To do"}

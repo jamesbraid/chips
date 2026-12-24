@@ -475,6 +475,35 @@ Nothing after the release polls `SSTAT0`, `SSTAT1`, `SCSISIG` or an interrupt: t
 
 A reset from another device takes a different entry, `Ph_ext_scsi_bus_reset` (`him.o` `0x2e4`): while `SSTAT1` shows `SCSIRSTI` without `BUSFREE`, it clears `SCSIRSTI` and waits 1 ms, up to 100 times; then it writes `SCSISEQ` = 0 and runs the sequence above. So a model that latched `SCSIRSTI` for the chip's own reset after step 4 cleared it would make IRIX reset again.
 
+### How the IP32 PROM issues a read
+
+Read in the 4.18 PROM code and in its own 1,696-byte [sequencer image](#sequencer-images-established), which is not the IRIX one (established unless graded otherwise). Code addresses are in the loaded firmware segment, function names are analysis labels, and `w` numbers are sequencer words.
+
+**Disconnect and IDENTIFY.** The PROM allows disconnect. An initialised byte at `0x81059678` holds 3; its bit 1 puts every target into the allowed map (`0x8101a5e0` to `0x8101a65c`), the complement of the map is written to scratch `0x32` and `0x33` (`0x8101adc0` to `0x8101adf8`), and the command block built at `0x8101a6d4` sets the disconnect-enable bit `0x40` and clears tagging. The sequencer (`w060` to `w064`, sent at `w075`) sets DiscPriv when that block bit is set and the target's bit in the scratch map is clear, then ORs in `0x80`. A normal PROM command therefore sends `0xC0 | LUN`.
+
+**Reselection.** Enabled. `w005` and `w053` write `SCSISEQ` = `0x5a`, which includes `ENRSELI`, when a selection is armed, and `w059` leaves `0x12` (`ENRSELI`, `ENAUTOATNP`) after the selection succeeds. The idle loop (`w007` to `w00a`) tests `SELDI`, and `w020` to `w04a` handle the reselecting target as [the IRIX image does](#reselection-in-the-irix-sequencer-image).
+
+**Messages in** (handler `w106`, plus the status path):
+
+| Message | What the sequencer does |
+|---|---|
+| `0x00` COMMAND COMPLETE | Accepted after the status byte (`w0d0`). Status 0 completes the command with `INTSTAT` = `0x02` (`w0e0`); any other status writes `0x51` (`w0e4`) |
+| `0x02` SAVE DATA POINTER | Saves the data position, ACKs, returns to the phase loop (`w10d` to `w113`) |
+| `0x04` DISCONNECT | If the block and the map allow it: clears `SCSIRATE`, ACKs, waits for `REQINIT` or `BUSFREE`, requires `BUSFREE`, goes idle (`w114` to `w118`, `w16d` to `w173`). Otherwise treated as unknown |
+| `0x03` RESTORE POINTERS | ACKs and waits for the next `REQ` (`w135` to `w137`) |
+| `0x08` NO OPERATION | ACKs (`w134`) |
+| `0x01` extended | Only MODIFY DATA POINTER (length 5, code 0) is handled here, if the block allows it (`w119` to `w131`). Every other extended message, including SDTR and WDTR, writes `0x71` (`w132`) for the driver (`0x8101c378`) |
+| `0x07` MESSAGE REJECT and all others | Writes `0x41` (`w10c`) for the driver (`0x8101cc5c`) |
+
+**`intstat 0x50` in the timeout message.** The low nibble is clear, so no interrupt is pending. The high nibble 5 is the sequencer code for a check condition, left from `w0e4` (`0x51`) after the driver cleared `SEQINT`; the book says the code is valid only while `SEQINT` is set, so what the chip reads back afterwards is unknown and the retained value is inferred. It does not describe the command that timed out.
+
+The driver side:
+
+- `adp_poll_status` (`0x81019c44`) loops once per millisecond: pause (`0x8101d1cc`), read `INTSTAT` (`0x8101d370`), call `0x810245d0` if `CMDCMPLT` is set or `0x81024688` if any of bits `0x0d` is set, unpause (`0x8101d270`). The timeout message (`0x81019df0` to `0x81019e28`) prints the last value read.
+- For code 5, `0x81024688` writes `CLRINT` = `CLRSEQINT` and calls `0x8101b6e0`. That reads the status byte from scratch `0x3c`, completes the command with it (no automatic request sense; the layer above issues one), sets the target's rate byte back to need-negotiation (`0x8f`) if it negotiates, ACKs the message through `SCSIDATL` and writes `SEQADDR0` = 0 and `SEQADDR1` = 0 to restart the idle loop.
+
+So a timeout that shows `0x50` means the sequencer raised nothing after the last check condition (inferred): it is idle waiting for a reselection it has not seen, or spinning in a wait such as `w162` (`REQINIT`) or `w171` (bus free after DISCONNECT). After DISCONNECT the image needs `SSTAT1` `BUSFREE`, then `SELDI` with `ENRSELI` set, an IDENTIFY in message-in with bit 7 set, and `SELID` bits 3:0 zero. Reading `SEQADDR` and `SCSIBUSL` on the model at the timeout would tell the cases apart.
+
 ## Reset
 
 All reset facts are from the AIC-7870 book and so inferred for the AIC-7880 (PDF 61, 98 to 99, 137, 139 to 140).
