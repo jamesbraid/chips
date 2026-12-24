@@ -20,8 +20,11 @@ Also searched as: MC, memory controller, SGI MC chip, IP20 MC, Indy MC, `SYSID`,
 - **Empty GIO slot and the graphics window.** With `abort_en` (`cpuctrl1` bit 4) set, a GIO cycle that gets no answer ends with `time` set in `gio_err_stat` and the
   address in `gio_err_addr`; with it clear the bus hangs. The specification has no exception for the graphics window, and no source says a graphics-window read
   latches nothing. IRIX's bus-error handler treats `time` or `prom` as fatal (a signal for a user process, a panic in the kernel) unless the access was marked as a
-  probe, and a probe returns without reading these registers. **Established** for the register behaviour and the handler; the graphics-window exemption is **unknown**
-  (it would be settled by a read of an empty graphics window on a board with `abort_en` set).
+  probe, and a probe returns without reading these registers. **Established** for the register behaviour and the handler. Two readers of the graphics window expect no
+  bus error: a comment in Linux's GIO probe (`arch/mips/sgi-ip22/ip22-gio.c`, `ip22_gio_id`) says the graphics slot's pipelining cannot be turned off and that an empty
+  pipelined slot returns the transfer size as data instead of a bus error (**established** as what the comment states, Indy and Indigo2), and the Indigo PROMs probe it
+  with unguarded loads ([GIO page](../../platforms/ip20/gio.md#graphics-boards-no-product-id-probed-by-touching-the-board), **inferred**). Whether `time` and the
+  interrupt are still raised is **unknown** (settled by a read of an empty graphics window on a board with `abort_en` set).
 - **Which Indy or Indigo2 `SYSID`?** `0x13` for the Indy and the R4x00 Indigo2 alike (revision nibble 3 from logs; bit 4 EISA-present set is **inferred**, no log prints the register), `0x15` for the R8000 Indigo2; the
   two boards are told apart by the HPC3 system-ID register, not by `SYSID`. `0x10` (revision 0) has no source for any of them and the IP22 PROM refuses revision 0.
   See [SYSID on the Indy and Indigo2](#sysid-on-the-indy-and-indigo2).
@@ -277,7 +280,7 @@ Every offset in `registers.toml` matches the specification's table on page 24 (b
 | `lock_memory`, `eisa_lock` | `0x10c`, `0x114` | 1 | Established (specification section 5). `eisa_lock` is dead on the Indigo (no EISA). | Reset; store/readback. |
 | `dma_gio_mask`, `dma_gio_sub` | `0x154`, `0x15c` | `unknown` | Established: set mask bits take the GIO address bit from the substitution register. Whether it applies to each address the engine generates is `unknown`. | Readback; with mask all ones the transfer lands on the substitution address. |
 | `dma_cause` | `0x164` | `unknown` | Established. Plain read/write; hardware sets bits 0 to 5; zero clears and drops the interrupt. | Complete bit after a DMA; interrupt output only with `dma_ctl.irq_enable`. |
-| `dma_ctl` | `0x16c` | `unknown` | Established: the bit positions of PTE size, page size, cache line, `irq_enable`, `tlb_translate`, slave limit and TLB limit. `slave_count_down` is `inferred` (its position is source only). Page size 16 KiB, cache line values 0 to 2 and the meaning of both limits are `unknown`. | `tlb_translate` selects physical vs virtual; all fields store. |
+| `dma_ctl` | `0x16c` | `unknown` | Established: the bit positions of PTE size, page size, cache line, `irq_enable`, `tlb_translate`, slave limit and TLB limit. `slave_count_down` is `inferred` (its position is source only). Page size 16 KiB, the effect of the cache line field and the meaning of both limits are `unknown`. | `tlb_translate` selects physical vs virtual; all fields store. |
 | `dma_tlb_hi/lo[4]` | `0x184` + 0x10 × n, `0x18c` + 0x10 × n | `unknown` | Established. | A segment with no valid entry stops with `tlb_miss`. |
 | `rpss_ctr` | `0x1004` | 0 | Established (specification section 5). | Rate follows `rpss_divider`. |
 | `dma_memadr`, `dma_size`, `dma_stride`, `dma_gio_adr`, `dma_gio_adrs`, `dma_mode`, `dma_stdma`, `dma_run` | `0x2004`, `0x2014`, `0x201c`, `0x2024`, `0x202c`, `0x2034`, `0x2044`, `0x204c` | `unknown` | Established (the zoom field width is inferred). | A fill DMA writes the constant over the range; `dma_run.running` clears when done. |
@@ -323,19 +326,20 @@ then polls `dma_run` bit 6 or waits for the interrupt. `dma_memadrd` and `dma_me
 
 **Walking memory (established unless marked).**
 - A transfer is `height` lines of `width` bytes. After each line the memory address moves by `stride` bytes counted from the end of the
-  line to the start of the next (negative to go bottom to top). Each line is sent `zoom` times (the field is the kernel descriptor's y zoom, 1023 at most, in bits 25:16 of `dma_stride`; the one diagnostic that uses it programs the graphics board for `zoom` rows from a single memory line, so the line is repeated: established. That the memory address rewinds to
-  the start of the line for each repeat, and that stride is applied once per line, not per repeat, is inferred: no held diagnostic combines a zoom above 1 with more than one line. A test that settles it: two lines of distinct bytes, zoom 2, a nonzero stride, and a record of the bytes the slave receives). A transfer longer than 64 KiB is split by
+  line to the start of the next (negative to go bottom to top). Each line is sent `zoom` times (the field is the kernel descriptor's y zoom, 1023 at most, in bits 25:16 of `dma_stride`; the zoom diagnostics (LG1 and Express) program the board for `zoom` rows from a single memory line, so the line is repeated: established. None reads the pixels back, and all use one line and stride 0. That the memory address rewinds to
+  the start of the line for each repeat, and that stride is applied once per line, not per repeat, is inferred: no held diagnostic combines a zoom above 1 with more than one line (the Newport DMA test sets zoom 1). A test that settles it: two lines of distinct bytes, zoom 2, a nonzero stride, and a record of the bytes the slave receives). A transfer longer than 64 KiB is split by
   software into 32 KiB lines.
 - The memory side has byte granularity: any start address and any byte width (the fill diagnostic proves a two-byte fill across a word
   boundary writes only those two bytes). The graphics side is whole words; the engine aligns memory data to the slave (inferred from the
   skip-byte diagnostic, which starts at an offset inside a word, and from the GIO 64 byte-count cycle's "starting byte" field).
 - `dma_mode.increment` clear walks memory downward from the start address (the LG1 and Express decrement diagnostics point at the last byte of their buffer, with increment clear, and compare the data they read back with the source, which fits a byte-granular downward walk in both directions; the Express one says it tests word-aligned decrementing only. Established; what order the slave sees is not checked).
-  With `dma_ctl.slave_count_down` set the engine also tells the slave to count down (GIO 64 specification, chapter 4, byte-count cycle, "DMA
-  count direction": the slave decrements instead of increments after each data cycle); inferred that this is what `slave_count_down` means.
+  With `dma_ctl.slave_count_down` (bit 9) set the engine also tells the slave to count down (GIO 64 specification, chapter 4, byte-count cycle, "DMA
+  count direction": the slave decrements instead of increments after each data cycle). The IRIX 6.5.7 standalone DMA utility's definitions name bit 9 as a
+  slave-decrement enable (`[source]`); that it drives this GIO cycle field is inferred.
 - The GIO side is a normal GIO transaction: slave address, byte count, then data (GIO 32 specification section 2.5, GIO 64
   chapter 4). A slave that implements a port, like the Express board's, ignores the incrementing address. The programmed GIO address
   is passed through `dma_gio_mask` and `dma_gio_sub` first: bits set in the mask come from the substitution register. Whether the
-  replacement is applied to the first address only or to every address generated is unknown. The GIO address the engine will use next is
+  replacement is applied to the first address only or to every address generated is unknown; the Express and LG1 mask diagnostics do not tell the two apart. The GIO address the engine will use next is
   readable in `dma_gio_adr` after a stop (the context-switch diagnostic saves it and restarts with it).
 - Fill mode (`dma_mode.fill`, inferred from driver use): no GIO access. The 32-bit constant in `dma_gio_adrs` is written to memory at the walked addresses; each
   byte takes the byte lane of its own memory address (a two-byte fill beginning on the last byte of a word writes that lane of the
@@ -357,7 +361,9 @@ lines first), checks it, and uses the page frame number in the entry (R4000 Entr
 bit 2; the whole 4-byte layout is in the next paragraph). The 16 KiB page case is not exercised by any held binary (unknown). The Diagnostics 5.2 `ide` image and the 4.0.5G PROM program 8-byte entries (`dma_ctl.pte_width` set) with a 2 MiB segment mask, so the segment formula holds for both entry sizes [binary]; but their table builder writes the same word twice at a four-byte pitch, so the 8-byte entry layout itself is still unknown. Causes, all in `dma_cause`, stopping the transfer: no valid segment match (`tlb_miss`, bit 1), entry valid bit clear
 (`pte_invalid`, bit 0), dirty bit clear (`pte_not_dirty`, bit 2), translated address with no memory behind it (`phys_not_memory`, bit 4), page-table address with no memory behind
 it (`table_not_memory`, bit 5), numbered as in [registers.md](registers.md) `dma_cause`. The kernel always fills a spare entry for the segment after the last one when it uses fewer than four entries (high word = last segment plus 4 MiB, low word = 2) [binary]; the reason, that the engine looks up the following segment even for a negative stride without reading it, is `[source]` only. `dma_ctl` carries the entry size, the page size and the cache line size so the engine can decode the table;
-translation needs MC revision 1 or later (revision 0 translates nothing and the kernel then runs the older descriptor path).
+translation needs MC revision 1 or later (revision 0 translates nothing and the kernel then runs the older descriptor path). The cache line field, bits 3:2, codes 4, 8, 16
+and 32 words as 0 to 3 (**established** as the software's definition: the same standalone utility's definitions, and the shipped decoding text for 3; [registers.md](registers.md)
+still rates codes 0 to 2 unknown).
 
 **The 4-byte page-table entry (established for the layout, inferred for what the engine ignores).** The engine reads the process's own page-table
 entries, the same words the CPU's TLB refill uses, so the entry is the R4000 EntryLo word with the kernel's software bits above it. Layout for the Indigo
@@ -381,7 +387,10 @@ and, if `irq_enable` is set, asserts `int_dma_done`. The error causes set their 
 reaches INT2 as local-interrupt 0 bit 4 ([routing table](../../platforms/ip20/interrupts.md)); software drops it by writing zero to `dma_cause`.
 `dma_run` bits 5:0 repeat the cause bits; `complete` together with an error cause is a known quirk (software trusts `complete`). To
 resume after fixing a fault, software writes zero to `dma_cause` and 1 to `dma_stdma`; the engine continues from the state left in
-`dma_memadr`, `dma_size`, `dma_count` and `dma_gio_adr` (or software rewrites `dma_gio_adrs`). Writing 0 to `dma_stdma` stops a
+`dma_memadr`, `dma_size`, `dma_count` and `dma_gio_adr` (or software rewrites `dma_gio_adrs`). A resume continues inside a partly sent line rather than
+restarting it (**inferred**): the Express stop/restart diagnostic stops a 768-byte single-line transfer, writes 1 to `dma_stdma` and compares everything the board
+received; the context-switch one stops a 512-byte line, restores the registers after another transfer, restarts through `dma_gio_adrs` and compares the same way
+(IRIX 6.5.7 standalone diagnostics, `[source]`). Both also pass if the stop came before the first byte (each transfer waits for the sync source) or after the last, and no log of a run is held. Writing 0 to `dma_stdma` stops a
 running transfer; `running` clears when the engine has drained; the kernel does this after a wait of 500000 one-microsecond polls (about half a second, restarted after each repaired fault) [binary]. The
 context-switch diagnostic stops a transfer, saves the registers `dma_memadr`, `dma_size`, `dma_stride`, `dma_count`, `dma_gio_adr`,
 `dma_mode`, `dma_gio_mask`, `dma_gio_sub`, `dma_cause`, `dma_ctl`, runs another transfer, writes them back and restarts with
@@ -473,12 +482,12 @@ interrupt output; a physical transfer to a window with no memory sets `phys_not_
 fields; which registers the defaults registers load; whether the GIO substitution applies per address; whether `pte_not_dirty` is checked
 for both directions; the exact register values after a stop; the meaning of unspecified bits.
 
-**Source only.** No held binary covers the mask and substitution semantics, `slave_count_down`, cache line values 0 to 2, 16 KiB pages,
+**Source only.** No held binary covers the mask and substitution semantics, `slave_count_down`, what cache line codes 0 to 2 do in the engine, 16 KiB pages,
 the defaults registers, the `dma_count` fields, stop semantics for `complete`, fill byte lanes, the sync input or interrupt on error causes; their basis is the public IRIX tree alone
 (inferred or unknown, as each register's `from` line tags: `[binary]` read in a shipped object or image, `[source]` the public tree only, which the Indigo QEMU pages do not cite, `[public]` the published specification).
 `MCdma` also accepts a second argument of `0x55` (virtual transfer, interrupt off, a progress-watching wait instead of the fixed poll); no source says what it is for.
 The specification's page 25 line for `DMA_MEMADRDS` reads "GIO64 address, set default and start DMA", which disagrees with the register's name and the diagnostic's use of it as a memory address, so `dma_memadrds` stays `inferred` (established that the lines disagree).
-Whether `pte_not_dirty` is raised on a host-to-graphics transfer through a valid, not-dirty entry is inferred: the shipped diagnostic's text for the bit, "write-protected page", fits a write to memory, and the host-to-graphics trigger is the source's claim alone.
+Whether `pte_not_dirty` is raised on a host-to-graphics transfer through a valid, not-dirty entry is inferred: the shipped diagnostic's text for the bit, "write-protected page", fits a write to memory. The Express diagnostic's write-protect case sends host-to-graphics through a not-dirty entry but does not settle it: its repair loop runs only while the cause is reported, and a completion with no cause also passes (IRIX 6.5.7 standalone diagnostic, `[source]`). The 6.5 kernel's fault handler requires the modified bit only for graphics-to-host. Settled by a host-to-graphics transfer through such an entry on a board, then `dma_cause`.
 Held code covers mode `0x5a` fill and `0x54`/`0x56` host-board; the `ide` helper ORs caller bits into `0x54`, so a caller could set snoop and long burst together.
 
 ## Reset sequence, refresh, interrupt delivery and parity (specification)
@@ -512,7 +521,7 @@ The R10000 issues speculative loads and stores, and one that reaches an address 
 
 - Whether the MC interrupt is a level held until the status write, or a pulse. Settled by reading the interrupt state before and after the status write on a board.
 - Whether an uncached read of an address nothing decodes returns data on the bus before the bus-error pin asserts, and what the value is. Whether the pin asserts for every CPU read error, and whether `int_en` gates it, are also unknown: read an unmapped address with `int_en` clear, then set, and see whether the CPU takes a bus-error exception or only the interrupt (the specification gives bus error on reads and an interrupt on writes, section 4 page 22, for unused physical addresses only).
-- Whether `cpu_err_addr` and `gio_err_addr` hold the first or the last error when several occur before software clears them. The specification calls them the address of the last error; an overwrite on a second error is therefore expected, but no source states what a second error does to a latched address (**unknown**).
+- Whether `cpu_err_addr` and `gio_err_addr` hold the first or the last error when several occur before software clears them. The specification says each register "will contain the address of any" parity or bus error, valid only while a status bit is set (sections 5.14 and 5.16, pages 35 and 36); "last error" in [registers.md](registers.md) is not its wording. What a second error does to a latched address is **unknown** (settled by two faulting reads of different unmapped addresses with no clear between, then a read of the register).
 
 ## Errata and workarounds
 
@@ -576,7 +585,7 @@ Everything below is **unknown** after the held sources; each says what would set
 - **What an access to the EISA ranges returns on the Indigo**, and whether the second and third HPC windows (`0x1fb00000`, `0x1f980000`, `0x1f900000`) answer on a stock board. Settled by a read on an empty-slot Indigo.
 - **Whether a `wr_st` restart reloads `cpuctrl0.little` from the EEPROM** ([byte-order page](#cpuctrl0-byte-order-and-reset-bits)). Settled by a capture of CPUCTRL0 after a flip toward little-endian, or a register-level MC description.
 - **`sysid` bit 4 on the Indy and Indigo2**, and revisions 2 and 4 ([SYSID](#sysid-on-the-indy-and-indigo2)). Settled by a read of the read-only register on an Indy and an Indigo2 (physical test, proposal required) or a boot capture that prints it.
-- **Whether the graphics window is exempt from the GIO timeout** (short answers above). Settled by a read of an empty graphics window with `abort_en` set.
+- **Whether a read of an empty graphics window latches a GIO time-out** (short answers above). Settled by such a read on a board with `abort_en` set, then `gio_err_stat`.
 
 ## Behaviour checklist
 
@@ -601,7 +610,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 3 gaps fixed, 13 hardware-only, 25 model approximations listed below. Partial: whether `int_en` gates the six INT2 lines (the LG1 conflict); whether the graphics window latches a GIO time-out; whether a second time-out overwrites `gio_err_addr`; whether `wr_st` reloads `little` from the EEPROM; the revision of an Indigo and bit 4 of `sysid` on an Indy or Indigo2; what a valid bank with no SIMM returns; what a wrong-endian or unused-offset access returns; whether the dirty bit is checked for host-to-graphics reads; the layout of 8-byte entries and 16 KiB pages; whether a resume continues inside the stopped line; what a GIO time-out leaves in the engine; whether `dma_gio_mask` applies to every address; whether a zoom repeat ignores the stride.
+Last read at d24b4d56c5cb on 2026-12-24: 6 gaps fixed, 12 hardware-only, 25 model approximations listed below. Partial: whether `int_en` gates the six INT2 lines (the LG1 conflict); whether the graphics window latches a GIO time-out; whether a second time-out overwrites `gio_err_addr`; whether `wr_st` reloads `little` from the EEPROM; the revision of an Indigo and bit 4 of `sysid` on an Indy or Indigo2; what a valid bank with no SIMM returns; what a wrong-endian or unused-offset access returns; whether the dirty bit is checked for host-to-graphics reads; the layout of 8-byte entries and 16 KiB pages; what a GIO time-out leaves in the engine; whether `dma_gio_mask` applies to every address; whether a zoom repeat ignores the stride.
 
 - INT2 lines reach the CPU whether `cpuctrl0` bit 13 is set or not; the page's two sources conflict.
 - No `cpu_err_stat` error raises the bus-error interrupt; the specification says a write to an unused region raises it, and a Linux comment says any bus error does.
@@ -626,5 +635,5 @@ Last read at 1831d0057cd3 on 2026-12-24: 3 gaps fixed, 13 hardware-only, 25 mode
 - 8-byte page-table entries and 16 KiB pages are refused (the page leaves both layouts unknown).
 - `pte_not_dirty` is checked on memory writes only; host-to-graphics reads skip the dirty check (the page leaves this open).
 - A GIO time-out or a refusing board ends the transfer with no cause bit (the page leaves what the engine keeps unknown).
-- A resume after a repaired fault restarts the stopped line (the page says it continues from the saved state).
+- A resume after a repaired fault restarts the stopped line (the page infers that it continues inside the line).
 - A clear `dma_mode` increment bit or a set `dma_ctl` bit 9 (`slave_count_down`, inferred) is refused and logged.
