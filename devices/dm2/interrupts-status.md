@@ -119,7 +119,7 @@ Offsets are from the pipe record (pipe 0 at board + 0x50, pipe 1 at board + 0xa3
 | +0xa00 | one 64-bit error word, set by compare-and-swap from 0: low half 2 plus a boolean in the high half on a transfer error, low half 3 on a signal-loss abort | E for the stores (0x3582c, 0x2e800); roles **I** |
 | +0xa08 | DMA control shadow; written to window `0x800014` (pipe 0) or `0x80003c` (pipe 1) | 0x2e83c-0x2e848, 0x67e0 |
 | +0xaa0 | field counter, incremented once per field interrupt | 0x350f0-0x35100 |
-| +0xab0 | extended media stream counter (64-bit) | 0x34f78, 0x383b4 |
+| +0xab0 | extended ring word 0, the board timestamp counter (64-bit) | 0x34f78, 0x383b4 |
 | +0xab8 | previous value of +0xab0 | 0x3837c |
 | +0xac0 | previous field counter | 0x350f8 |
 | +0xac8 | host timestamp taken at the field interrupt | `get_ust_nano` target at 0x38364 |
@@ -196,7 +196,7 @@ Bits 20 to 31 have no table entry and no test (E for both).
 
 ### 6.2 F_INTR
 
-Order (E): host timestamp sampled into +0xac8 and the MSC extension of section 5 (0x38338-0x383b4); field counter +0xaa0 incremented, previous
+Order (E): host timestamp sampled into +0xac8 and the word-0 extension of section 5 (0x38338-0x383b4); field counter +0xaa0 incremented, previous
 value saved at +0xac0 (0x350f0-0x35100); if the pipe's `progressive` halfword (+0xa5e, see [the pipe timing note](pipes-timing.md), section 3) is zero, the counter is checked against FIF ([section 6.2.1](#621-the-field-parity-check)); if the
 DMA control shadow (+0xa08) has bit 16 set, post event `0x100` with a 16-byte payload on the stack: the field counter, and an
 `ust_to_nano(12 * extended word 0 + board->0x30)` (0x35590-0x355fc; E for the code, [UST and MSC note](ust-msc.md) section 5; the
@@ -286,10 +286,10 @@ caller or a computed event code are the likely routes.
 a failed arm logs "fast_itimeout siglost failed". If no field interrupt arrives in time, `xtdigvid_siglost_abort` runs
 (K30 0x2e524, read in full): it posts event 64 (SYNC_LOST by position among the name strings, **I**; 0x2e77c), prints at debug level 1 and
 above, compare-and-swaps 3 into the +0xa00 word (0x2e7f4-0x2e800), and writes the DMA control shadow +0xa08 to window `0x800014` (pipe 0) or
-`0x80003c` (pipe 1) followed by `sync` (0x2e83c-0x2e848). The scoping datasheet says this routine sets an abort bit in the shadow. The
+`0x80003c` (pipe 1) followed by `sync` (0x2e83c-0x2e848). The
 routine as read loads the shadow and stores it back with no bit change, so it rewrites the register with whatever the shadow already
-holds. Where an abort bit would be set in the shadow (the DMA abort routine at 0x14484 is the candidate) is **U**; settled by reading
-`xtdigvid_dma_abort`. Default `xtdigvid_siglost_timer` is 175 (scoping datasheet); its unit is **U** (clock ticks of the host kernel, not
+holds. The abort bit is ORed into the written value by `xtdigvid_dma_abort` (K30 0x14bcc, [dma.md](dma.md) section 3.1), not by this
+routine, and never stored in the shadow. Default `xtdigvid_siglost_timer` is 175 (scoping datasheet); its unit is **U** (clock ticks of the host kernel, not
 stated by the driver).
 
 **Not a ring flag (U).** The "locked" state of the genlock input and the VBOB sync detector are not reported through the ring
@@ -332,7 +332,6 @@ and K30, a difference the page does not explain.
 | ~~XG control bit 17 re-enable site~~ | settled in section 2: `xtdigvid_init_xg` only |
 | Event 256's name; event 128's poster | the library's event table and a scan of libdigvid for the 128 literal |
 | Pipe field +0x830 and the payload of event 0x100; pipe fields +0xa50 to +0xa5e are named in [the pipe timing note](pipes-timing.md), section 3 | reading the DMA start routine and `xtdigvid_dma_abort` (the scoping datasheet's separate open item) |
-| Where the abort bit in the DMA control shadow is set | reading `xtdigvid_dma_abort` (0x14484) |
 | Watchdog unit | the clock tick rate of the host kernel on the target build |
 
 Nothing here needs a physical system to describe what the shipped driver does: the ring, its map RAM addresses, the tail

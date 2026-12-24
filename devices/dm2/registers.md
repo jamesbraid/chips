@@ -1,7 +1,7 @@
 <!-- generated from devices/dm2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5938d0cf5a235acdd6c0e1e7b6fbf7245bec108f0227950246449393a39eac33 -->
+<!-- input sha256 6ddf11c39fb5d184f3c6f53a6cae8d54659b93daa43a9462b92b424612accc1c -->
 
 # DMediaPro DM2 (XT-DIGVID) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 
@@ -83,7 +83,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `hdoc_resync_wndw` | 0x80206c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `hdoc_data_rden` | 0x802074 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `hdoc_fifo_wen_sel` | 0x80207c | rw | 32 | 2 |  | unknown | established | shipped diagnostic tables |
-| `hdoc_diag_regs` | 0x8020b4 | rw | 32 | 8 |  | unknown | inferred | shipped diagnostic tables |
+| `hdoc_diag_regs` | 0x8020b4 | rw | 32 | 8 |  | unknown | established | shipped diagnostic tables |
 | `clink_tx_message` | 0x803804 | w | 32 | 12 |  | unknown | established | shipped kernel driver and media library readings |
 | `clink_pgen_lo` | 0x803864 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `clink_pgen_hi` | 0x80386c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
@@ -286,7 +286,7 @@ GIF FPGA programming and status register. Read layout (this register): DONE and 
 
 ### Register `gif_reset`
 
-GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; the FPGA load path polls for a value of 0x80. The meaning of the bits is unknown.
+GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; it is never read (the READY poll of an FPGA download is at this offset ORed with a nonzero block offset). The meaning of the bits is unknown.
 
 ### Register `gif_prog_control`
 
@@ -299,13 +299,14 @@ Per-FPGA programming control (register number 0x08), for the seven FPGAs behind 
 
 ### Register `pipe_dma_control`
 
-Per-pipe DMA control word, indexed by pipe (pipe 0 at register number 0x10, pipe 1 at 0x38). The driver keeps a shadow and rewrites the whole word. Bits 3:0 are per-slot valid latches and bit 4 is abort; both are ORed into the written value and never kept in the shadow (established from the driver's own assertion). Bit 16 is the pipe interrupt enable (inferred from trace names). Bits 12, 10 and 9 are set and cleared by the raster configuration; their roles are inferred. The valid bits are inferred to be write-one-to-set latches. The initial shadow is 0xea040 for pipe 0 and 0xa040 for pipe 1. The diagnostic stores bits 14:5 (and 20:17 on pipe 0). The diagnostic calls pipe 0 the IDMA engine and pipe 1 the ODMA engine; the contract pages assign pipe 0 to video out (HDOC side) and pipe 1 to video in (VIF side), which is inferred.
+Per-pipe DMA control word, indexed by pipe (pipe 0 at register number 0x10, pipe 1 at 0x38). The driver keeps a shadow and rewrites the whole word. Bits 3:0 are per-slot valid latches and bit 4 is abort; both are ORed into the written value and never kept in the shadow (established from the driver's own assertion). Bit 16 is the pipe interrupt enable (inferred from trace names). Bits 12, 10 and 9 are set and cleared by the raster configuration; their roles are inferred. Bit 15 is set or cleared by the driver's sdma-control ioctl, which the media library never issues; its role is unknown. The valid bits are inferred to be write-one-to-set latches. The initial shadow is 0xea040 for pipe 0 and 0xa040 for pipe 1. The diagnostic stores bits 14:5 (and 20:17 on pipe 0). The diagnostic calls pipe 0 the IDMA engine and pipe 1 the ODMA engine; the contract pages assign pipe 0 to video out (HDOC side) and pipe 1 to video in (VIF side), which is inferred.
 
 Array of 2 registers, stride 40.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 16 | `int_enable` | inferred |  | shipped kernel driver and media library readings |  |
+| 15 | `sdma_control` | established |  | shipped kernel driver and media library readings |  |
 | 12 | `cfg_bit12` | inferred |  | shipped kernel driver and media library readings |  |
 | 10 | `cfg_bit10` | inferred |  | shipped kernel driver and media library readings |  |
 | 9 | `cfg_bit9` | inferred |  | shipped kernel driver and media library readings |  |
@@ -631,7 +632,7 @@ Array of 2 registers, stride 8.
 
 ### Register `hdoc_diag_regs`
 
-Eight diagnostic-only registers, register numbers 0x20b0 to 0x20e8. The diagnostic names, in order, LFIFO_TEST_PATTEN, OXCC_DATA_HI, OXCC_DATA_LO, LFIFO_DATA, VIF_LB_TEST_PATTERN_LO, VIF_LB_TEST_PATTERN_HI, DEFAULT_Y (0x20e0) and DEFAULT_C (0x20e8). Only the last two numbers are tied to names; the assignment of the others to slots follows the listing order and is inferred. Roles unknown. Diagnostic mask 0.
+Eight diagnostic-only registers, register numbers 0x20b0 to 0x20e8. The diagnostic names, in order, LFIFO_TEST_PATTEN, OXCC_DATA_HI, OXCC_DATA_LO, LFIFO_DATA, VIF_LB_TEST_PATTERN_LO, VIF_LB_TEST_PATTERN_HI, DEFAULT_Y (0x20e0) and DEFAULT_C (0x20e8). Each name is paired with its register number by the diagnostic's own table entry. Roles unknown. Diagnostic mask 0.
 
 Array of 8 registers, stride 8.
 
@@ -765,7 +766,7 @@ Input colour-converter LUT control (block base, register number 0x2800). Per com
 
 ### Register `ixcc_prog_lut_data`
 
-Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; whether the entry index auto-increments is unknown.
+Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; that the entry index auto-increments is inferred, because a run of words goes to this one address.
 
 ### Register `ixcc_prog_offset`
 
@@ -947,12 +948,12 @@ Word 1 of a status-ring entry, the flag word. Bit numbers and names come from th
 
 ### Word `RING_ENTRY_W0`
 
-Word 0 of a 0x80-byte status-ring entry. The service routine treats bits 23:0 as a device media stream counter (MSC) and extends it to 64 bits, detecting a wrap by an unsigned compare with the previous value. The code only works if bits 31:24 read as zero (inferred; the driver does not check). The name MSC is inferred from the driver's own strings.
+Word 0 of a 0x80-byte status-ring entry. The service routine treats bits 23:0 as the board's timestamp counter, the source of each buffer's UST, and extends it to 64 bits, detecting a wrap by an unsigned compare with the previous value. The code only works if bits 31:24 read as zero (inferred; the driver does not check). The driver's strings call it UST/MSC, but the MSC it reports is the host's own field counter.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:24 | `reserved_zero` | inferred |  | shipped kernel driver and media library readings |  |
-| 23:0 | `msc` | inferred |  | shipped kernel driver and media library readings |  |
+| 23:0 | `ust_count` | established |  | shipped kernel driver and media library readings |  |
 
 ### Word `VBOB_MSG_HEADER`
 
@@ -1112,8 +1113,8 @@ A vector is a value recorded from a source. An example only shows the layout.
 |---|---|---|---|
 | `widget_control` | 0x4200 | vector | const_bit9=1, const_bit14=1, xg_error_int_enable=0 |
 | `xg_water_mark` | 0x3f40 | vector | fixed_low=16192, mark_a=0, mark_b=0, forced_zero=0 |
-| `pipe_dma_control` | 0xa040 | vector | slot_valid=0, abort=0, cfg_bit9=0, cfg_bit10=0, cfg_bit12=0, int_enable=0 |
-| `pipe_dma_control` | 0xea040 | vector | slot_valid=0, abort=0, cfg_bit9=0, cfg_bit10=0, cfg_bit12=0, int_enable=0 |
+| `pipe_dma_control` | 0xa040 | vector | slot_valid=0, abort=0, cfg_bit9=0, cfg_bit10=0, cfg_bit12=0, sdma_control=1, int_enable=0 |
+| `pipe_dma_control` | 0xea040 | vector | slot_valid=0, abort=0, cfg_bit9=0, cfg_bit10=0, cfg_bit12=0, sdma_control=1, int_enable=0 |
 | `gif_ident` | 0x47494600 | example | magic=4671814, version=0 |
 | `FPGA_PROG_WRITE` | 0x100 | vector | data=0, clock=1, strobe=0 |
 | `FPGA_PROG_WRITE` | 0x200 | vector | data=0, clock=0, strobe=1 |

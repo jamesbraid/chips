@@ -4,8 +4,8 @@ Status: **draft, not independently reviewed.** Part of the [DM2 scoping datashee
 which carries the board identity and the rest of the register map. This page is the whole path by which the
 user-space ML module puts eight FPGA configurations onto the board, and what it reads back to decide each
 load worked. Labels follow [AGENTS.md](../../AGENTS.md): **E** established (read from shipped code; established only where a published manual or a measurement is cited), **I** inferred, **U** unknown. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md).
-Section 9 lists every U with what would settle it. Section 10 lists where this page corrects the scoping
-datasheet.
+Section 9 lists every U with what would settle it. Section 10 notes what the scoping
+datasheet took from this page.
 
 ## Evidence
 
@@ -442,24 +442,8 @@ the vectors, the water marks and the request timeout, and expects the cause word
 
 ## 10. Scoping datasheet, section 6: what the routines show
 
-From reading the routines in full. The scoping datasheet itself is not edited here.
-
-- It says the GIF programming finishes with "ten more clock pairs and poll DONE for up to ten tries, 20 units
-  apart". The spacing is 120 units, and the wait comes before each read (section 3).
-- It says the GIF byte is written to "bits 7:0 with bit 9 then bits 9:8 set ... eight times per byte". That is
-  right; the stores are `b|0x200` then `b|0x300`, and the start of the load also sends one clock pair with
-  data 0 (section 3).
-- It says the other seven FPGAs "write the control word at `0x80000c` with bit 7 set (and cleared), wait, poll
-  `0x800004` for the value `0x80`, and send bytes to `0x880004`". The control word is written three times
-  (set, clear, set), the polls are of the GIF's `0x120000` bits, the per-byte READY poll is at
-  `0x800004 | off`, and the data port is `0x880004 | off`, with a different port per FPGA. OXCC and IXCC send
-  their bytes to `0x800004 | off` without a READY poll (section 4).
-- It says the `xthd_fpga_info` records hold "a pointer to the name, a kind 0, 1 or 2, a byte count, and mask
-  words" and that the table's contents were not dumped. The contents are in section 1: four more words
-  (select, port offset, DONE mask, INIT mask).
-- Its section 9 row for `xthd_fpga_info` is settled by section 1 of this page.
-- It says delays are "in the unit of the library's delay helper, microseconds by **I**". The helper stores
-  to the error-cause register; see section 2.
+The [scoping datasheet](README.md) section 6 has since taken up the corrections these routines forced (the 120-unit wait before each
+DONE read, the three control-word writes, the per-FPGA data ports and the dumped table); this page holds the evidence.
 
 ## 11. Attach and first-use order, with addresses (K30; the GIF ident is not read at attach)
 

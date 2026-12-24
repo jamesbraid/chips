@@ -154,7 +154,7 @@ offset = 0x800004
 access = "rw"
 width = 32
 grade = "established"
-doc = "GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; the FPGA load path polls for a value of 0x80. The meaning of the bits is unknown."
+doc = "GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; it is never read (the READY poll of an FPGA download is at this offset ORed with a nonzero block offset). The meaning of the bits is unknown."
 
 [registers.gif_prog_control]
 offset = 0x80000c
@@ -171,9 +171,9 @@ width = 32
 count = 2
 stride = 0x28
 grade = "established"
-doc = "Per-pipe DMA control word, indexed by pipe (pipe 0 at register number 0x10, pipe 1 at 0x38). The driver keeps a shadow and rewrites the whole word. Bits 3:0 are per-slot valid latches and bit 4 is abort; both are ORed into the written value and never kept in the shadow (established from the driver's own assertion). Bit 16 is the pipe interrupt enable (inferred from trace names). Bits 12, 10 and 9 are set and cleared by the raster configuration; their roles are inferred. The valid bits are inferred to be write-one-to-set latches. The initial shadow is 0xea040 for pipe 0 and 0xa040 for pipe 1. The diagnostic stores bits 14:5 (and 20:17 on pipe 0). The diagnostic calls pipe 0 the IDMA engine and pipe 1 the ODMA engine; the contract pages assign pipe 0 to video out (HDOC side) and pipe 1 to video in (VIF side), which is inferred."
-fields = { slot_valid = { bits = [3, 0], grade = "established" }, abort = { bits = [4, 4], grade = "established" }, cfg_bit9 = { bits = [9, 9], grade = "inferred" }, cfg_bit10 = { bits = [10, 10], grade = "inferred" }, cfg_bit12 = { bits = [12, 12], grade = "inferred" }, int_enable = { bits = [16, 16], grade = "inferred" } }
-tests = [{ value = 0xea040, kind = "vector", expect = { slot_valid = 0, abort = 0, cfg_bit9 = 0, cfg_bit10 = 0, cfg_bit12 = 0, int_enable = 0 } }, { value = 0xa040, kind = "vector", expect = { slot_valid = 0, abort = 0, cfg_bit9 = 0, cfg_bit10 = 0, cfg_bit12 = 0, int_enable = 0 } }]
+doc = "Per-pipe DMA control word, indexed by pipe (pipe 0 at register number 0x10, pipe 1 at 0x38). The driver keeps a shadow and rewrites the whole word. Bits 3:0 are per-slot valid latches and bit 4 is abort; both are ORed into the written value and never kept in the shadow (established from the driver's own assertion). Bit 16 is the pipe interrupt enable (inferred from trace names). Bits 12, 10 and 9 are set and cleared by the raster configuration; their roles are inferred. Bit 15 is set or cleared by the driver's sdma-control ioctl, which the media library never issues; its role is unknown. The valid bits are inferred to be write-one-to-set latches. The initial shadow is 0xea040 for pipe 0 and 0xa040 for pipe 1. The diagnostic stores bits 14:5 (and 20:17 on pipe 0). The diagnostic calls pipe 0 the IDMA engine and pipe 1 the ODMA engine; the contract pages assign pipe 0 to video out (HDOC side) and pipe 1 to video in (VIF side), which is inferred."
+fields = { slot_valid = { bits = [3, 0], grade = "established" }, abort = { bits = [4, 4], grade = "established" }, cfg_bit9 = { bits = [9, 9], grade = "inferred" }, cfg_bit10 = { bits = [10, 10], grade = "inferred" }, cfg_bit12 = { bits = [12, 12], grade = "inferred" }, sdma_control = { bits = [15, 15], grade = "established" }, int_enable = { bits = [16, 16], grade = "inferred" } }
+tests = [{ value = 0xea040, kind = "vector", expect = { slot_valid = 0, abort = 0, cfg_bit9 = 0, cfg_bit10 = 0, cfg_bit12 = 0, sdma_control = 1, int_enable = 0 } }, { value = 0xa040, kind = "vector", expect = { slot_valid = 0, abort = 0, cfg_bit9 = 0, cfg_bit10 = 0, cfg_bit12 = 0, sdma_control = 1, int_enable = 0 } }]
 
 [registers.pipe_start_addr1]
 offset = 0x80001c
@@ -548,8 +548,8 @@ access = "rw"
 width = 32
 count = 8
 stride = 8
-grade = "inferred"
-doc = "Eight diagnostic-only registers, register numbers 0x20b0 to 0x20e8. The diagnostic names, in order, LFIFO_TEST_PATTEN, OXCC_DATA_HI, OXCC_DATA_LO, LFIFO_DATA, VIF_LB_TEST_PATTERN_LO, VIF_LB_TEST_PATTERN_HI, DEFAULT_Y (0x20e0) and DEFAULT_C (0x20e8). Only the last two numbers are tied to names; the assignment of the others to slots follows the listing order and is inferred. Roles unknown. Diagnostic mask 0."
+grade = "established"
+doc = "Eight diagnostic-only registers, register numbers 0x20b0 to 0x20e8. The diagnostic names, in order, LFIFO_TEST_PATTEN, OXCC_DATA_HI, OXCC_DATA_LO, LFIFO_DATA, VIF_LB_TEST_PATTERN_LO, VIF_LB_TEST_PATTERN_HI, DEFAULT_Y (0x20e0) and DEFAULT_C (0x20e8). Each name is paired with its register number by the diagnostic's own table entry. Roles unknown. Diagnostic mask 0."
 from = "shipped diagnostic tables"
 
 # ---------------------------------------------------------------------------
@@ -570,7 +570,7 @@ access = "rw"
 width = 32
 space = "xcc_prog"
 grade = "established"
-doc = "Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; whether the entry index auto-increments is unknown."
+doc = "Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; that the entry index auto-increments is inferred, because a run of words goes to this one address."
 
 [registers.ixcc_prog_offset]
 offset = 0x802814
@@ -933,9 +933,9 @@ kind = { bits = [1, 0], grade = "established", enum = "fpga_kind" }
 [words.RING_ENTRY_W0]
 width = 32
 grade = "established"
-doc = "Word 0 of a 0x80-byte status-ring entry. The service routine treats bits 23:0 as a device media stream counter (MSC) and extends it to 64 bits, detecting a wrap by an unsigned compare with the previous value. The code only works if bits 31:24 read as zero (inferred; the driver does not check). The name MSC is inferred from the driver's own strings."
+doc = "Word 0 of a 0x80-byte status-ring entry. The service routine treats bits 23:0 as the board's timestamp counter, the source of each buffer's UST, and extends it to 64 bits, detecting a wrap by an unsigned compare with the previous value. The code only works if bits 31:24 read as zero (inferred; the driver does not check). The driver's strings call it UST/MSC, but the MSC it reports is the host's own field counter."
 [words.RING_ENTRY_W0.fields]
-msc = { bits = [23, 0], grade = "inferred" }
+ust_count = { bits = [23, 0], grade = "established" }
 reserved_zero = { bits = [31, 24], grade = "inferred" }
 
 [words.RING_ENTRY_FLAGS]

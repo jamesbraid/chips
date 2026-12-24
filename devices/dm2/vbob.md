@@ -123,7 +123,7 @@ Kinds 7 and 9 write registers 0xa6 and 0xa7 (bit 7 set; L 0x4100cc `li v0,167`):
 | 18 | 4 if `sampling_rate` (td+0x38, a double) equals the constant 74.18, 5 if it equals 74.25, else 1 | |
 
 E for every byte and member offset; the names are the library's. The clock compare is an exact double compare against the truncated 74.18 (L 0x4203a8), not 74.25/1.001, and the table carries 74.18 for every 59.94-family HD row (E). So code 4 means the 74.25/1.001 MHz pixel clock (**I**, from the rows' frame rates), 5 means 74.25 MHz, and 1 means "other": the 27 MHz standard-definition rows and the 148.5 MHz rows. With a custom format (ctx 0x6c4 non-zero) the row is ML 10 (1080 5994i) with members replaced by the result of ioctl `0x6864761f` (E, `xhdGetCustFormatDefs`, L 0x40f010).
-The [pipe and timing note](pipes-timing.md) section 4 derives the frame and field period from these bytes and lists the rows.
+The [pipe and timing note](pipes-timing.md) section 6 derives the frame and field period from these bytes and lists the rows.
 
 **TV standard (kind 1).** [4]: 1 or 2 from a boolean argument (callers not traced; which standard is which is **U**).
 
