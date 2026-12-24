@@ -46,7 +46,7 @@ IRIX turns the offload off when the PCI revision byte is 0, because that revisio
 scheduler is enabled.
 
 Kick: software writes the new produce index (`ETPIR`, descriptor number times 128) after filling the descriptor; the
-consume index (`ETCIR`) comes back in the same units. **Established.** `ETCIR` bit 31 reading idle is **inferred** from its name.
+consume index (`ETCIR`) comes back in the same units. **Established.** `ETCIR` bit 31 is the engine-idle bit: OpenBSD masks it off and an idle Octane2 reads `0x80000000` ([Octane2 register reading](README.md#octane2-register-reading)), **established**.
 
 ## Receive ring and receive buffer (established)
 
@@ -89,9 +89,7 @@ Field tables: `EMCR_FORMAT`, `EISR_FORMAT`. Notes the tables cannot carry:
   **Established** that all three program 0 initially. **Unknown:** the unit of `ERTR` (an 11-bit count) and what the chip does
   while it counts; settled by the IOC3 specification, or by timing receive interrupts on hardware with `ERTR` non-zero. The
   serial receive timer is different and is known: see "Serial receive timer" on the [peripherals page](ports.md).
-- **Receive threshold.** `ERCSR` bits 8:0 hold a buffer count. IRIX writes its buffer count divided by a tunable. Driver evidence favours the first reading (**inferred**): Linux sets 15 of 64 buffers and OpenBSD sets one below the number of buffers it supplies, commenting that it fires when the available descriptors reach the limit; the exact at-or-below comparison is **unknown**. Whether `rx_thresh` means "free buffers fell to the count" or "frames
-  delivered reached the count" is **unknown** from IRIX alone (the driver only treats the source as "go and drain the ring");
-  a reading of the IOC3 specification or a controlled test on hardware settles it.
+- **Receive threshold.** `ERCSR` bits 8:0 hold a buffer count. IRIX writes its buffer count divided by a tunable and treats the source only as "go and drain the ring". Driver evidence favours "free buffers fell to the count" over "frames delivered reached the count" (**inferred**): Linux sets 15 of 64 buffers and OpenBSD sets one below the number it supplies, commenting that it fires when the available descriptors reach the limit. The exact at-or-below comparison is **unknown**; the IOC3 specification or a controlled test on hardware would settle it.
 - **Fatal sources.** IRIX reinitialises the interface on `rx_oflo`, `rx_buf_oflo`, `rx_mem_err`, `rx_par_err`,
   `tx_buf_uflo`, `tx_mem_err` and `tx_par_err`. It only counts `tx_rtry`, `tx_ex_def`, `tx_lcol` and `tx_giant`, and reads the
   counter register on `tx_coll_wrap` and `tx_defer_wrap`. **Established.**

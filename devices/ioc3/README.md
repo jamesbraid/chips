@@ -62,9 +62,11 @@ the IP27 body and is inferred.
 | `nic_get_eaddr` | 1 / 1 / 1 | Takes the one-wire pointer (window `0x30`) in the first argument, the GPIO control-set pointer (window `0x34`) in the second and an output buffer in the third. When the second is nonzero it stores `0x200000` through it (the same bit as `nic_ioc3_vertex_info`), then calls `nic_eaddr` with the one-wire pointer, up to twice while it returns nonzero, and prints a message on a final failure. The one-wire access lies below `nic_eaddr`, which was not read, so the link to the one-wire register is inferred. | established (IP27 store and call sequence; IP30 same code, read); one-wire link inferred |
 | indirect | 19 / 2 / 19 | A call through a function pointer loaded from a driver table: IP27 `ioc3_read` loads `80($2)` into `$6` and calls `jalr $6`, after a compare with the constant `0x53435241`. The target is set at run time and no body is read here. | unknown |
 
-The 40 indirect calls sit in the serial driver (`ioc3_serial_intr` 19, `ioc3_read` 6, and one or two each in `ioc3_open`,
-`ioc3_enable_hfc`, `ioc3_serial_kill`, `ioc3_unmap`, `set_DTRRTS` and `hardware_init`, two each) and in the interrupt dispatcher
+The 40 indirect calls sit in the serial driver (`ioc3_serial_intr` 19, `ioc3_read` 6, and two each in `ioc3_open`,
+`ioc3_enable_hfc`, `ioc3_serial_kill`, `ioc3_unmap`, `set_DTRRTS` and `hardware_init`) and in the interrupt dispatcher
 (`ioc3_intrd`, 3). Their targets are unknown. A route is to trace each table's store at attach time.
+
+The calls in the table add to 98, not the 119 the census reports. Unknown: the callees of the other 21 calls; rerunning the census writes the full list to `unresolved.tsv`, which would settle them.
 
 ## Short answers
 
@@ -141,11 +143,11 @@ is of the role, with the evidence in the row.
 | `0x20` | interrupt enable set | 4 | rw | `ioc3_write_ireg` stores it on every build; the IP30 build's `ioc3_pending_intrs` also loads it (a census load site, routine not read in full), and the Linux interrupt handler reads it, so a read returns the enabled set (established) | established (store); inferred (read) |
 | `0x24` | interrupt enable clear | 4 | w | `ioc3_write_ireg` (below) | established |
 | `0x28` | control | 4 | rw | `ioc3_attach` writes `0x7ae5e`; `hardware_init` polls bit 22 and bits 21:19 | inferred |
-| `0x2c` | external interrupt output | 4 | w | `eiattach` writes 0 | inferred |
+| `0x2c` | external interrupt output | 4 | rw | `eiattach` writes 0; the firmware's serial DMA diagnostic read-modify-writes it, and bit 31 reads the output level (see "Short answers") | inferred |
 | `0x30` | one-wire control | 4 | rw | `nic_access_mcr32` (below) | established |
 | `0x34` | GPIO control set | 4 | w | `ioc3_attach` writes `0xc0`; `ef_phyunreset` writes `0x20`; `eiattach` writes `0x10000`; `nic_ioc3_vertex_info` and `nic_get_eaddr` store `0x200000` through the pointer they are handed (the window `0x34` address, from the call sites in `ioc3_attach` and `ef_ioc3eaddr`) | inferred |
 | `0x38` | GPIO control clear | 4 | w | `eiattach` writes `0x2` | inferred |
-| `0x3c` | GPIO data | 4 | | no census routine touches it; the IP27 PROM console setup stores 0 to it and the IP30 register diagnostic masks it to nine pins (`0x1ff`) and does not write-test it because reads return pin state (established). Settling test: the GPIO data register definition and any user of it in the public Linux driver for this chip (not checked out in this repository, see references/documents/INDEX.md); absent a user, the end state is unknown with no software dependency in anything held | unknown |
+| `0x3c` | GPIO data | 4 | rw | no census routine touches it; the IP27 PROM console setup stores 0 to it and the IP30 register diagnostic masks it to nine pins (`0x1ff`) and does not write-test it because reads return pin state. On an Octane2 it reads the same nine bits as the pin registers `0x40` to `0x60` ([Octane2 register reading](#octane2-register-reading)) | established |
 | `0x40 + 4n` | GPIO pin n | 4 | w, rw | `ef_phyunreset` drives pin 5; `ioc3_set_proto` writes 0 or 1 to a pin number kept in the port's record | inferred |
 | `0x80` to `0x98` | parallel-port DMA: buffer address high and low, count and flags, control (`0x8c`), the same three for context B | 4 | rw | `plp_dma`, `plp_dma_reset`, `plp_stop_dma`, `plpintr` (`ecpplp.o`), read in full; roles in [devices/ioc3/coverage.md](coverage.md) | established for `0x80` to `0x88` and `0x90` to `0x98`; inferred for the `0x8c` bits |
 | `0x9c` | keyboard and mouse control | 4 | rw | `pckm_attach` stores `0xc00000`; `pckm_sendok` polls bits 0 and 1; `pckm_restart` sets bit 18 or 19 | established |
@@ -161,7 +163,7 @@ is of the role, with the evidence in the row.
 | `0x2017f` | UART A register 7 | 1 | w | `set_baud_ti` stores a computed value | inferred |
 
 **64 register kinds** (the parallel-port DMA words count as one family, the GPIO pins as one family): **45 established, 15
-inferred, 4 unknown** as graded by the code alone; the coverage pass ([devices/ioc3/coverage.md](coverage.md)) moves the parallel-port DMA family and `0x2015a` out of unknown. The unknowns left are `0x3c` and the role of `0x124`. [registers.toml](registers.toml) and [registers.md](registers.md) are generated from the census and grade every block established because a load or store in a shipped routine reaches that offset with that width (their header says so); that is a grade of the access, not of the register's role, which the counts here rate. So `0x28` (`sio_cr`) and `0x2c` (`int_out`) are established in the toml for the access and inferred here for the role, and `0x124` (EBIR) is established in the toml from three census sites (a register dump read, and the diagnostic's save, field test and restore) while its role beyond the diagnostic's field layout (bits 4:0, 12:8, 22:14 and 31:23) is unknown.
+inferred, 4 unknown** as graded by the code alone; the coverage pass ([devices/ioc3/coverage.md](coverage.md)) moves the parallel-port DMA family and `0x2015a` out of unknown. The one unknown left is the role of `0x124` (`0x3c` has since been settled by the [Octane2 register reading](#octane2-register-reading)). [registers.toml](registers.toml) and [registers.md](registers.md) are generated from the census and grade every block established because a load or store in a shipped routine reaches that offset with that width (their header says so); that is a grade of the access, not of the register's role, which the counts here rate. So `0x28` (`sio_cr`) and `0x2c` (`int_out`) are established in the toml for the access and inferred here for the role, and `0x124` (EBIR) is established in the toml from three census sites (a register dump read, and the diagnostic's save, field test and restore) while its role beyond the diagnostic's field layout (bits 4:0, 12:8, 22:14 and 31:23) is unknown.
 
 ### Interrupt registers (`0x1c`, `0x20`, `0x24`): established
 
@@ -216,7 +218,7 @@ each) and builds port B's pointers from port A's: the register block moves from 
   read the TX consumer, mask `0xff8` and store it to the TX producer and to a record copy; read the RX producer, mask
   `0xff8` and store it to the RX consumer and a record copy. Then the UART: 0 to registers 3 and 1, `set_baud_ti`, 3 to
   register 3, 1 then 7 to register 2, 0 to register 4. Then 0 to the shadow and `0xa0` to the RX timer, and the record's
-  control word `0x10180` to the control register. Before the first control write it waits for UART register 5 bit 5 to be set,
+  control word `0x100180` (receive threshold 384 and the high-speed polling bit 20) to the control register. Before the first control write it waits for UART register 5 bit 5 to be set,
   3 microseconds a try (established).
 - **Ring base** (`hardware_init`, only for port A's configuration record): `ring_dmatrans` returns the bus address of the 4 KB
   ring buffer. `hardware_init` stores the high word at window offset +0xb0 and the low word ORed with 1 at +0xb4. Inferred: bit 0 selects 4 KB rings (a
@@ -314,10 +316,10 @@ The driver holds the register block base `0xf0` (record +816) and the chip windo
 - **Run time** (offsets are from the register block, `0xf0`): `ef_intr` (`0x1e14`) reads block +0x4 and stores the same value back; `ef_fill` (`0x1964`) stores `index << 3` to block +0x20;
   `ef_transmit` (`0x2868`, returns 0, 7, 127 or 132) stores `index << 7` to block +0x44; `ef_reclaim` (`0x904`) reads block +0x40 and shifts it right 7; `ef_getcdc`
   (`0x1de8`) splits block +0x30 into its low and high 16 bits.
-- **Buffer RAM** (`ssram_discovery` `0x790`, `if_ef.o`, read in full): `if_efattach` maps it separately from the register window, with `pciio_piotrans_addr` on space 8 at offset `0x40000`, length `0x20000` (call at `0x420`; the attach mapping of `0x20180` bytes in `ioc3_attach` covers registers only, so it does not reach this RAM), and passes that pointer in. The routine ORs `0x1200` into `0xf0`, writes `0x5555` at the start of the RAM and `0xaaaa` `0x20000` bytes further on (offset `0x60000`, past the mapped length), and reads both back. If both read back it records `0x1200` in the driver's record (`+976`); if either fails it records `0x200` and clears bit 12 (`0x1000`) of `0xf0` again. Established for the accesses and the two outcomes; the meaning of bits 12 and 9 is inferred (bit 12 stays set only when the upper test word reads back, so it looks like an enable for the upper half of a larger RAM).
+- **Buffer RAM** (`ssram_discovery` `0x790`, `if_ef.o`, read in full): `if_efattach` maps it separately from the register window, with `pciio_piotrans_addr` on space 8 at offset `0x40000`, length `0x20000` (call at `0x420`; the attach mapping of `0x20180` bytes in `ioc3_attach` covers registers only, so it does not reach this RAM), and passes that pointer in. The routine ORs `0x1200` into `0xf0`, writes `0x5555` at the start of the RAM and `0xaaaa` `0x20000` bytes further on (offset `0x60000`, past the mapped length), and reads both back. If both read back it records `0x1200` in the driver's record (`+976`); if either fails it records `0x200` and clears bit 12 (`0x1000`) of `0xf0` again. Established for the accesses and the two outcomes. Bit 9 is the buffer-RAM parity enable and bit 12 selects the larger RAM size ([ethernet.md](ethernet.md#bring-up-order-established-irix-657-source-the-6530-objects-stores-agree-wherever-the-chip-page-lists-them); names from the IOC3 header, so inferred as hardware meanings).
 - Grades: established `0xf0`, `0xf8`, `0xfc`, `0x100`, `0x104`, `0x110`, `0x118`, `0x120`, `0x128`, `0x12c`, `0x130`, `0x134`, `0x138`, `0x13c`,
   `0x140`, `0x144`, `0x148`, `0x14c`, `0x150`. inferred `0xf4` (acknowledge by write: from the read-back pattern), `0x108`, `0x10c`
-  (stored 0 at reset only), `0x114`, `0x11c`. unknown `0x124` for its role (the access is established: read by the register dump routine and saved, tested and restored by the diagnostic; see the note under the register count).
+  (stored 0 at reset only), `0x114`, `0x11c`. unknown `0x124` for its role (the access is established: read by the register dump routine and saved, tested and restored by the diagnostic; see the note under the register count). These grades rate the shipped objects alone; [ethernet.md](ethernet.md) reads the roles of `0xf4`, `0x108`, `0x10c`, `0x114` and `0x11c` from the IRIX source.
 
 ### One-wire port (`0x30`, established: `nic_access_mcr32`)
 
@@ -538,7 +540,7 @@ slots of `.srdata` are `spl7`, `ioc3_poll`, the `.rodata` base, `pci_ioc3_enet_v
 
 These come from the public driver headers and published SGI manuals, which name the hardware contract the drivers
 expect. Each row's grade is in [devices/ioc3/registers-extra.toml](registers-extra.toml) (constants `SIO_IR_SRC_*`,
-`INT_OUT_*`, `SIO_CR_*`, `PORT_CTL_*`, `GPPR_*`, `GPCR_S_*`). A verification pass re-read the Linux header `arch/mips/include/asm/sn/ioc3.h`, the multifunction driver `drivers/mfd/ioc3.c`, the LED driver and OpenBSD `sys/arch/sgi/pci/ioc.c` at the pinned commits. The interrupt source bits, the interrupt-output register fields and tick, the control register fields, the serial port control bits, the GPIO pins and the subsystem-ID table below match those files. Each stays **inferred**, because a driver is established. The items below that name no public file, and the manual-sourced items, were not confirmed.
+`INT_OUT_*`, `SIO_CR_*`, `PORT_CTL_*`, `GPPR_*`, `GPCR_S_*`). A verification pass re-read the Linux header `arch/mips/include/asm/sn/ioc3.h`, the multifunction driver `drivers/mfd/ioc3.c`, the LED driver and OpenBSD `sys/arch/sgi/pci/ioc.c` at the pinned commits. The interrupt source bits, the interrupt-output register fields and tick, the control register fields, the serial port control bits, the GPIO pins and the subsystem-ID table below match those files. Each stays **inferred**, because a driver is not a measurement of the chip. The items below that name no public file, and the manual-sourced items, were not confirmed.
 
 - **Address map inside the window.** Three alias pages give one port or one register a view without the rest of the
   chip: `0x04000` for the interrupt-output register alone, `0x08000` for port A's DMA registers and `0x0c000` for port
@@ -623,7 +625,7 @@ older `ioc3-eth.c` copies that were not compared line by line.
 |---|---|---|---|
 | offsets `0x1c` to `0x150` | as in the table | Linux header and OpenBSD `iocreg.h` agree on every offset the census reached, including port A at `0xb8` to `0xd0` and port B at `0xd4` to `0xec` | agree |
 | command write | ORs `0x8146` | Linux names `0x8000` (drop on parity error), `0x100` (SERR), `0x40` (parity response) plus standard bits | agree |
-| control `0x28` | writes `0x7ae5e` at attach | neither driver writes it | IRIX-only; the Linux field layout (bit 0 reset, 7:1 and 14:8 DMA poll bases) is not checked against the value. Grade: established that `ioc3_attach` stores `0x7ae5e` to `0x28` (re-read in the IP35 `ioc3.o`, sha256 `5e69438504a0ae29b9076f965733428688412611a0ec55cfc086d4036d689035`, store at 0x544; the same value is read in the other two builds); inferred for every field reading of the value, which rests on the Linux header alone and is unchecked because the Linux tree is not checked out; settled by reading the Linux `ioc3.h` control-register field list against the value, bit by bit |
+| control `0x28` | writes `0x7ae5e` at attach | neither driver writes it | IRIX-only; under the Linux field layout (bit 0 reset, 7:1 and 14:8 DMA poll bases, 18:15 strobe length) the value reads as poll bases `0x2f` and `0x2e` and strobe length `0xf`. Grade: established that `ioc3_attach` stores `0x7ae5e` to `0x28` (re-read in the IP35 `ioc3.o`, sha256 `5e69438504a0ae29b9076f965733428688412611a0ec55cfc086d4036d689035`, store at 0x544; the same value is read in the other two builds); inferred for every field reading of the value, which rests on the Linux header's field layout (matched in "Hardware-side facts") |
 | UART byte lane | register 3 at UART+3, registers 0 and 1 at +0 and +1 | Linux uses `offset ^ 3`, so line control at +0; OpenBSD gives the UART bases `0x20178` and `0x20170` and applies the same `^ 3` | **agree after the exclusive-or**: the IRIX order is the natural register order seen through a swapped path (see [devices/ioc3/coverage.md](coverage.md)); which routine sets the swap is unknown |
 | PHY reset | pin 5 low 10 microseconds, high, 500 microseconds | both name pin 5 PHY reset (mask `0x20`) | agree |
 | MII | busy `0x800`, read trigger `0x400`, phy at bit 5 | same in both | agree |
@@ -662,9 +664,21 @@ walked by a generic test. Everything below is **established** from that table, n
 - The 16550 shadow registers (`0xd0`, `0xec`) are a live mirror of the UART lines, not a stored register; the table lists 0 for
   them. IRIX reads carrier from them, so a reset read of the idle lines is inferred, not 0.
 - Unknown: the reset value of every register the table omits (the byte-wide UART, parallel and keyboard configuration
-  files belong to the external Super I/O part; the subsystem identity at config `0x2c`) and whether the zero defaults were measured;
+  files belong to the external Super I/O part) and whether the zero defaults were measured;
   would be settled by IOC3 specification 4.5.1 (not held; text and artifact searches of the Library found no IOC3 specification) or
   by reading each register after a PCI reset on hardware before any write.
+
+## Octane2 register reading
+
+The PROM command monitor on one Octane2 (chip revision 1) read configuration space and part of the register block after firmware initialisation (`docs/system/mips/sgi/hardware/ioc3.rst` in QEMU `sgi-origami` 632d1149b12c, "Measurements"). **Established** as readings of that unit; none is a reset value.
+
+- Configuration: `0x04` `0x02800146`, `0x08` `0xff000001`, `0x0c` `0x00002800`, `0x10` the base address, `0x14` and `0x18` 0, `0x1c` the same value as the base address (meaning unknown), and `0x20` to `0x3f` repeat `0x00` to `0x1f`. So `0x2c` returns the latency word and `0x3d` reads 0: the chip has no subsystem identity registers (**inferred** from the repeat).
+- Window `0x00` to `0x10` read the configuration header; `0x14` read `0x00500010`, although configuration `0x14` read 0.
+- `0x1c` `0x60000804` (receive high water on both ports, and bits 29 and 30) with `0x20` 0.
+- `0x28` `0x00678000`: strobe length `0xf`, requester field 4, arbiter idle set, both UART port fields 0.
+- `0x30` `0x3`; `0x34` and `0x38` both `0x002000f3`, so the clear address reads the control word.
+- `0x3c` `0x12d`, matching the nine pin registers `0x40` to `0x60` bit for bit.
+- `0xf0` `0x00201200` (arbiter idle 21, buffer RAM size 12, parity 9); `0x130` `0x80000000` (idle, index 0); `0x148` `0x21` (PHY address 1); `0x14c` `0x7809`.
 
 ## Register map
 
@@ -678,7 +692,7 @@ One 32-bit PCI memory base address (config `0x10`, 1 MB) covers every window; of
 | `0x40000` to `0x7ffff` | Ethernet buffer RAM for diagnostics: 256 KB of address space, 128 KB of 16-bit RAM (see "Error behaviour") |
 | `0x80000`, `0xa0000`, `0xc0000`, `0xe0000` | byte-bus device selects 0 to 3, byte-wide; select 0 is the Origin 200 clock, 1 and 2 the Octane clock's address and data ports |
 
-Configuration space: identity `0x00`, status and command `0x04`, revision and class `0x08`, latency `0x0c`, base address `0x10`, subsystem identity `0x2c`, error address `0x40` and `0x44` ([boards.md](boards.md#configuration-space-and-the-chip-window)). Accesses are 32-bit words except the SuperIO window and byte-bus selects, which are byte-wide; a wider access to those is unsettled ("Error behaviour"). The IRIX header also carries a second, lower set of SuperIO offsets for Indy-class machines (ports at `0x18` and `0x20`); every Origin and Octane build selects the layout above. The SuperIO block is an external part behind the byte bus that the chip fronts, which is why its reset and strobe timing live in `0x28` (inferred from the board block diagram in 007-3439-002).
+Configuration space: identity `0x00`, status and command `0x04`, revision and class `0x08`, latency `0x0c`, base address `0x10`, a repeat of `0x00` to `0x1f` at `0x20` to `0x3f` (there is no subsystem identity register, see [Octane2 register reading](#octane2-register-reading)), error address `0x40` and `0x44` ([boards.md](boards.md#configuration-space-and-the-chip-window)). Accesses are 32-bit words except the SuperIO window and byte-bus selects, which are byte-wide; a wider access to those is unsettled ("Error behaviour"). The IRIX header also carries a second, lower set of SuperIO offsets for Indy-class machines (ports at `0x18` and `0x20`); every Origin and Octane build selects the layout above. The SuperIO block is an external part behind the byte bus that the chip fronts, which is why its reset and strobe timing live in `0x28` (inferred from the board block diagram in 007-3439-002).
 
 ## Bring-up sequence
 
@@ -695,7 +709,7 @@ Minimum for a console: the command word, `0x28`, the pin registers and one byte-
 
 - **Two outputs.** The Ethernet block has its own status and enable pair (`0xf4`, `0xf8`) and its own PCI line, A. The rest of the chip shares one status register `0x1c` and enable pair `0x20`/`0x24` and uses a second line; the status register has no Ethernet bit. IRIX picks the Bridge input for that second line, one of the two inputs B and A the board can wire it to, by the rule in [boards.md](boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses); OpenBSD maps Ethernet to pin A and the SuperIO line to D for an on-board chip. **Established.**
 - **Level.** A line is asserted while status AND enable is non-zero. The IP27 and IP35 builds of IRIX (with the polling workaround built in) compute that AND from `0x1c` and their own shadow of the enabled bits and do not read `0x20`. The IP30 build's pending routine has a load of `0x20` (census site; the routine was not read in full), the source's other branch reads `0x1c` and `0x20`, and its register header names both enable words as readable by kernel code, so `0x20` reads back the enabled set (established); what `0x24` returns on a read is unknown, settled by a read on hardware.
-- **Sources of `0x1c`**, per port (A at bits 0 to 8, B at 9 to 17): transmit ring empty, receive ring full, receive high-water, receive timer expired, carrier-detect change, clear-to-send change, 16550 pass-through (bits 6, 15), explicit transmit completion, DMA PCI error. Then parallel pass-through 18, parallel contexts A and B 19 and 20, parallel PCI error 21, keyboard and mouse 22, real-time output pulse 27 and input pulse 28. The board test of the Origin 300 expects the receive-timer source at bit 3 (port A) or 12 (port B) once the timer has run out (established).
+- **Sources of `0x1c`**, per port (A at bits 0 to 8, B at 9 to 17): transmit ring empty, receive ring full, receive high-water, receive timer expired, carrier-detect change, clear-to-send change, 16550 pass-through (bits 6, 15), explicit transmit completion, DMA PCI error. Then parallel pass-through 18, parallel contexts A and B 19 and 20, parallel PCI error 21, keyboard and mouse 22, real-time output pulse 27 and input pulse 28. An Octane2 also read bits 29 and 30 set ([Octane2 register reading](#octane2-register-reading)). Unknown: what raises them; an IOC3 specification or a read on hardware while provoking sources would settle it. The board test of the Origin 300 expects the receive-timer source at bit 3 (port A) or 12 (port B) once the timer has run out (established).
 - **Acknowledge.** See "Acknowledge rules" under "Hardware-side facts", and [interrupts.md](interrupts.md) for the evidence, the per-bit table with ratings and OpenBSD's service sequence. Receive high-water (bits 2, 11) is also level-following in effect: IRIX 6.5.30's ring console enables it, never writes it back, and a model that latched it stormed, so the bit falls when software consumes entries below the mark (**inferred** from that run on an emulated machine).
 - **Ethernet sources** (`0xf4`, bit meanings in [ethernet.md](ethernet.md#mac-control-and-interrupt-bits)): bits 0 to 5 receive timer, receive threshold, receive overflow, receive buffer overflow, receive memory error, receive parity error; bit 16 transmit empty; bits 17 to 26 retry limit, excessive deferral, late collision, giant frame, transmit buffer underflow, explicit completion, collision-counter wrap, deferral-counter wrap, transmit memory error, transmit parity error. IRIX enables all but bit 16 (`0x7fe003f`), takes `0xf4` as write-one-to-clear and writes back the whole word it read. Linux enables the receive timer and no other receive source, so a receive delivery must raise the timer source.
 - **Parallel.** The pass-through completes a transfer: IRIX quiets the service bit in the port's extended control register first, then writes bit 18 and masks it; the two context bits are written to `0x1c` directly. The service and fault enables are the PC ECP register's: bit 2 set disables DMA and all service interrupts, bit 4 clear enables the falling-FAULT interrupt in ECP mode (Texas Instruments TL16PIR552 datasheet SLLS222A, Table 20, printed page 45; **established** for that part, which the datasheet identifies on the Fuel, Origin 200 and Octane boards, and inferred for other boards). IRIX holds both set while idle and clears bit 2 when it arms DMA, which agrees (inferred).
@@ -781,7 +795,7 @@ Not applicable (pixel formats and arithmetic): the chip handles no pixel, texel 
 ## Revision differences
 
 - **PCI revision byte** (config `0x08` low byte): IRIX keeps it, reports it in the hardware inventory and acts on it once: revision 0 turns transmit checksum offload off ("Errata and driver workarounds"). Any other revision difference is unknown, settled by IOC3 specification 4.5.1 or by register reads from parts of known revision.
-- **Revisions seen.** Revision 1 with 128 KB buffer RAM on all 31 published OpenBSD Origin 200 boots (established on those machines); the same revision carried for the MENET boards and the Origin 300 IO-8 (inferred from a carried summary); a PROM diagnostic records config word `0x08` as `0xff000000` for a revision 0 part (established); silicon revision C (a photographed part marked `L2A0366 / IOC3 Rev. C / SGI 1996 / 099-0126-003`) reports PCI revision 1, so the two numbers are different scales. Octane and Origin 2000 BaseIO revisions: unknown, settled by a published `hinv -v` or boot capture of those machines.
+- **Revisions seen.** Revision 1 with 128 KB buffer RAM on all 31 published OpenBSD Origin 200 boots (established on those machines); the same revision carried for the MENET boards and the Origin 300 IO-8 (inferred from a carried summary); a PROM diagnostic records config word `0x08` as `0xff000000` for a revision 0 part (established); silicon revision C (a photographed part marked `L2A0366 / IOC3 Rev. C / SGI 1996 / 099-0126-003`) reports PCI revision 1, so the two numbers are different scales. An Octane2's chip reads revision 1 ([Octane2 register reading](#octane2-register-reading)). Classic Octane and Origin 2000 BaseIO revisions: unknown, settled by a published `hinv -v` or boot capture of those machines.
 - **Specification revisions.** The IRIX header tracks IOC3 specification 4.4, the IRIX Ethernet driver cites 4.5 (23 February 1996), the IP30 register diagnostic cites 4.5.1 and the Linux driver 4.51; no difference between them shows in the headers (established). The specification itself is not held.
 - **Board differences** (functions enabled, PHY, interrupt input, buffer RAM size, clock part and select, one-wire part) are per board, not per chip revision: [boards.md](boards.md).
 - Unknown: whether any register behaviour differs between PCI revisions 0 and 1 beyond the checksum complement; would be settled by IOC3 specification 4.5.1 or by running the register diagnostic on a revision 0 part.
@@ -858,8 +872,8 @@ what the diagnostic demands, read from its disassembly and source line reference
   one-wire parts: one on the IOC3 and one on the Bridge's own board-identity line. The timekeeper's address and data nets run into the SuperIO block and the IOC3 as one shared address bus and
   one shared data bus (established on the vendor diagram; the SuperIO sitting on the byte bus is inferred).
 - **Dual-serial PCI card** (assembly 030-1657-003, IOC3 rev C): two nine-pin serial connectors and no Ethernet connector, magnetics or PHY (photograph); OpenBSD's board table entry for `030-1657-` enables ports A and B only.
-- **Origin 300 IO-8**: IOC3 at 00:04.0, identity `10a9:0003`, PCI revision 1, on the 33 MHz head-F bus; the subsystem vendor and device fields are unresolved (unknown; a real IO-8 PCI config
-  dump would settle them). OpenBSD's population mask for it is `0x17` (Ethernet, serial A, serial B, parallel; keyboard/mouse bit `0x08` and one-wire-identity bit `0x20` clear). The Origin 300
+- **Origin 300 IO-8**: IOC3 at 00:04.0, identity `10a9:0003`, PCI revision 1, on the 33 MHz head-F bus; the chip has no subsystem registers of its own (inferred from the [Octane2 register reading](#octane2-register-reading));
+  software takes the identity from the board. OpenBSD's population mask for it is `0x17` (Ethernet, serial A, serial B, parallel; keyboard/mouse bit `0x08` and one-wire-identity bit `0x20` clear). The Origin 300
   guide 007-4365-002 (printed pp. 9, 12, 14) shows no rear-panel parallel connector although OpenBSD selects the parallel driver, and OpenBSD `ioc.c` lines 530-546 take the MAC from the
   brick EEPROM through L1, with no IOC3-attached identity part (established; observed in the public posting at MARC 139223952727384).
 - **Octane IOC3 parts**: a TL16PIR552PH marking is seen on a photograph of a revision D board of the 030-1467- family and on a 030-0887-003 rev F photograph, so the 16-byte FIFO (TI SLLS222A p. 40) applies to those specimens
@@ -883,14 +897,15 @@ is generated from the binaries alone; the field tables are the words in [registe
 
 - **Why interrupts are polled while the top interrupt bits are enabled** (`ioc3_write_ireg`): the mechanism is read in full; the
   reason is in no string or comment the binary carries. Route: a hardware note.
-- **`0x8c` bit 29** (parallel-port DMA control). The device swap bit question is answered in devices/ioc3/coverage.md: IRIX clears it for the IOC3 window; the remaining question there is why the byte lanes mirror Linux's.
+- Unknown: what the chip does with `0x8c` bit 29 set (the IRIX header names it the transfer direction, [coverage.md](coverage.md#parallel-dma-register-bits-as-the-irix-header-defines-them)); would be settled by setting it on hardware.
+- Unknown: why IRIX's byte offsets mirror Linux's although IRIX leaves the Bridge device swap bit clear ([coverage.md](coverage.md#the-byte-lane-question-settled-at-the-pci-level-one-residue)); would be settled by reading the Bridge registers on hardware.
 - Unknown: the unit of the Ethernet receive timer `ERTR` (an 11-bit count) and what the receive-threshold interrupt counts; would be settled by the IOC3 specification, or by timing receive interrupts on hardware with `ERTR` non-zero ([ethernet.md](ethernet.md)).
 - Unknown: the condition that raises the `tx_empty` interrupt beyond its name; would be settled by the IOC3 specification, or by enabling it on hardware and sending one frame ([ethernet.md](ethernet.md)).
-- Unknown: what the chip returns at configuration offsets `0x14` to `0x3f` (Linux's Bridge driver answers them itself); would be settled by a configuration read on hardware or the IOC3 specification ([boards.md](boards.md)).
-- Unknown: the PHY address on the Origin 2000 BaseIO and the PCI revision of Octane and Origin 2000 BaseIO chips; would be settled by a published boot capture or `hinv -v` of those machines ([boards.md](boards.md)).
+- Unknown: what configuration offset `0x1c` means, what a write to `0x20` to `0x3f` does and what the chip decodes above `0x3f` besides the error address (the reads up to `0x3f` are in the [Octane2 register reading](#octane2-register-reading)); would be settled by the IOC3 specification or reads and writes on hardware.
+- Unknown: the PHY address on the Origin 2000 BaseIO and the PCI revision of classic Octane and Origin 2000 BaseIO chips; would be settled by a published boot capture or `hinv -v` of those machines ([boards.md](boards.md)).
 - The Bridge input the SuperIO line reaches on each board is established that IRIX and Linux share (input 4 on the BaseIO and Octane system board, 3 on the Origin 200 board, 6 on the MediaIO; IRIX's source is the board callbacks, see [boards.md](boards.md)); OpenBSD takes the first empty slot, which need not match on a BaseIO (inferred). Unknown: the physical wiring; would be settled by a board wiring drawing or an interrupt trace on hardware.
-- Unknown: the hardware restart rule of the serial receive timer, the PS/2 clamp settings and reset values, and the pull direction of the parallel status inputs on real boards; would be settled by the IOC3 specification or reads and bus traces on hardware ([ports.md](ports.md)).
-- **Keyboard and mouse:** the bit meanings are now in [ports.md](ports.md); the reset values and the three clamp settings stay
+- Unknown: the hardware restart rule of the serial receive timer, the PS/2 reset values, and the pull direction of the parallel status inputs on real boards; would be settled by the IOC3 specification or reads and bus traces on hardware ([ports.md](ports.md)).
+- **Keyboard and mouse:** the bit meanings, clamps included, are now in [ports.md](ports.md); the reset values stay
   unknown there.
 - **Subdevice masks:** `0x91` is `Ibrick/xtalk/15/pci/4`. Which string selects each other board is on [boards.md](boards.md);
   the unknowns left there are the real Bridge interrupt wiring and the Origin 2000 BaseIO PHY address.
@@ -963,3 +978,22 @@ The datasheet these sections draw on is the project's own earlier working note, 
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 1831d0057cd3 on 2026-12-24: 21 gaps fixed, 14 hardware-only, 14 model approximations listed below. Partial: the 21 of the 119 unresolved window-pointer calls that the callee table does not account for.
+
+- Configuration `0x1c` and window `0x14` read 0; the Octane2 reads the base address and `0x00500010`; the PCI error record at `0x40` is not implemented.
+- Chip control bits 21:19 read 0 (the Octane2 read 4) and status bits 29 and 30 are never raised.
+- A read of the enable clear address `0x24` returns 0.
+- PS/2 write-pending never reads set, and byte pacing (1 ms) and the re-latch of status bit 22 are model choices.
+- Transmit checksum is computed whole by the model instead of summed into the driver's preloaded field.
+- Received frames get four zero bytes in place of the FCS, in both the count and the checksum.
+- The receive threshold compares free buffers at or below `ERCSR`; a non-zero `ERTR` raises no receive-timer source.
+- Writes to the collision counters and buffer index are stored while the MAC is stopped; buffer-RAM bit 17 write generates parity.
+- Receive-ring-full is a level; the receive timer is not restarted by later characters and fires on an empty ring; pause freezes it.
+- Serial DMA is gated by bus-master enable, stops when a `0x28` port field is elsewhere, and discards shadow writes.
+- Loopback with flow control reports clear-to-send with RTS clear.
+- Interrupt output posts bit 27 on every rising edge and runs nothing for diagnostic mode or unsupported counts.
+- Parallel DMA completes at once, does not set ECR bit 2 at terminal count, and treats any host backend as a ready printer.
+- DMA and sub-word register access use a modelled byte-lane view; reset values are model choices (mostly zeros) and the UART clock pre-divider survives reset.

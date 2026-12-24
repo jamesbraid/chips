@@ -30,9 +30,9 @@ drops when the intersection empties, so it follows every write to either registe
 status bit (the IP27 and IP35 builds of IRIX AND `0x1c` with their own shadow of the enabled bits; the IP30 build and the source's other branch AND it with a read of `0x20`; established).
 
 The two enable addresses are one mask behind two aliases: write-one-to-set at `0x20`, write-one-to-clear at `0x24`. IRIX (the IP30 build's pending routine and the source's other branch) and Linux read
-the set address, so it reads back the live mask (established). No source reads the clear address for its value, so what it returns is **unknown**;
+the set address, so it reads back the live mask (established). No source reads the clear address for its value, so what `0x24` returns is **unknown**;
 it would be settled by a read on hardware. The pin-control set and clear pair (`0x34`, `0x38`) is the same shape and no
-driver reads either for its value either: OpenBSD reads the set address once, straight after writing the MicroLAN enable
+driver reads either for its value either (an Octane2 reads the control word at both, see [Octane2 register reading](README.md#octane2-register-reading)): OpenBSD reads the set address once, straight after writing the MicroLAN enable
 bit, and discards the result (`ioc.c` lines 193-195), which reads as a flush of a posted write (inferred). Returning the live
 word from all four addresses is the conservative reading, because a driver that samples the mask breaks if they return
 zero and none depends on reading zero.
@@ -76,6 +76,8 @@ two and the edge handler for every other source, keyboard bit 22 included. IRIX 
 | 2, 11 (receive high water) | Level: follows whether the receive ring holds the mark's worth of entries; falls when software consumes below the mark | **Inferred**: IRIX 6.5.30's ring console enables it and never writes a one to it, which only works if it falls by itself (measured on an emulated machine, not hardware) |
 | 1, 10 (receive ring full) | Level or latch not known | **Unknown**; no guest we run enables it; would be settled by enabling it on hardware with a full ring and reading it after software makes room |
 | every other bit | Latched; write-one-to-clear | **Inferred**: nothing contradicts it and nothing states it |
+
+The `SIO_IR_SRC_A_RX_FULL` description in `registers-extra.toml` calls receive ring full a level; no source backs that, so follow this table.
 
 A write of a one to a level-following bit does nothing and the bit follows its source.
 

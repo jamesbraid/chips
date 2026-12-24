@@ -100,7 +100,7 @@ The chip page listed `0x84` to `0x98` as unread. `plp_dma` (`ecpplp.o` `0x2c40`)
 | `0x80` | context A buffer address, upper 32 bits | `plp_dma` stores the high half of the first descriptor's 64-bit address | established |
 | `0x84` | context A buffer address, lower 32 bits | stores the low half | established |
 | `0x88` | context A count and flags | stores the descriptor's 32-bit count ORed with `0x40000000` when another descriptor follows, with `0xc0000000` when it is the last | role established; the flag names (valid, last) are **inferred** from that pattern |
-| `0x8c` | DMA control | `plp_dma` sets bit 31 and clears bit 29; `plp_stop_dma` clears bits 31 and 29 with one mask; `plp_dma_reset` sets bit 30 and writes it back later | bit 31 is enable and bit 30 a reset pulse: **inferred**; bit 29: **unknown**. `plpintr` was re-read in the IP27 object: it clears bit 31 (AND with `0x7fffffff`) and neither tests nor sets bit 29 or 30, so that half of the test is done and found nothing. `plp_dma` clears bit 29 and no routine read sets it. Remaining test: any per-bit definition of this control word in the public Linux IOC3 header that names the seven words above; failing that, bit 29 stays unknown and nothing in IRIX depends on it beyond clearing it |
+| `0x8c` | DMA control | `plp_dma` sets bit 31 and clears bit 29; `plp_stop_dma` clears bits 31 and 29 with one mask; `plp_dma_reset` sets bit 30 and writes it back later | bit 31 is enable, bit 30 reset and bit 29 direction, **established** as the header's definition ([below](#parallel-dma-register-bits-as-the-irix-header-defines-them)). `plpintr` was re-read in the IP27 object: it clears bit 31 (AND with `0x7fffffff`) and neither tests nor sets bit 29 or 30, so that half of the test is done and found nothing. `plp_dma` clears bit 29 and no routine read sets it. |
 | `0x90`, `0x94`, `0x98` | the same three for context B | `plp_dma` loads the next descriptor into B, using the next-descriptor pointer at descriptor +16; `0xc0000000` again marks the last | established |
 
 The descriptor `plp_dma` walks, as the code reads it: 64-bit buffer address at +0, 32-bit count at +8, physical pointer
@@ -155,7 +155,7 @@ for the polling. Route: a published hardware note. Valid end state otherwise.
 | item | route | discriminating test |
 |---|---|---|
 | Why the device swap bit is clear for the IOC3 window yet IRIX and Linux offsets mirror each other | the routine is identified (above); the PROM's control stores leave bits 23:22 clear (above), so the remaining path is the large-window state or fixed lane mirroring | read the device register bit 13 and the control register bits 23:22 on running IRIX and before it loads |
-| `0x8c` bit 29 and the exact meaning of bit 30 | silicon, or a published IOC3 data sheet | set bit 29 alone and observe the transfer |
+| what the chip does with `0x8c` bit 29 set | silicon, or a published IOC3 data sheet | set bit 29 alone and observe the transfer |
 | Reset values | no routine reads one; an IRIX diagnostic's default table is the only declared source ([README](README.md#reset-expectations)) | read everything after a PCI reset |
 | Requester numbers 5 to 7 and 13 to 15 | silicon only | provoke each master's error and read config `0x40` |
 | Per-slot subdevice masks | settled: `0x91` is `Ibrick/xtalk/15/pci/4`, the rest in [boards.md](boards.md) | none |

@@ -80,7 +80,7 @@ Sources and ratings by column:
   128 KB buffer RAM (**established** for those machines, established). A published MENET PROM listing is carried as showing revision
   1 for every IOC3 on that board, and the Origin 300 IO-8 as revision 1 (**inferred**, carried). A part marked silicon revision
   C reports PCI revision 1 (carried; the two numbers are different scales). A PCI revision 0 part existed: the PROM's
-  configuration diagnostic records `0xff000000` for configuration word `0x08` of such a part (carried). Revisions of Octane and
+  configuration diagnostic records `0xff000000` for configuration word `0x08` of such a part (carried). An Octane2 chip reads revision 1 ([Octane2 register reading](README.md#octane2-register-reading)). Revisions of classic Octane and
   Origin 2000 BaseIO chips: **unknown**, settled by a published `hinv -v` or boot capture of those machines.
 - **PHY by board.** The driver finds the PHY by scanning addresses 0 to 31 and reading identifier registers 2 and 3; the
   IRIX 6.5.30 probe accepts the identifiers listed on the chip page.
@@ -112,8 +112,8 @@ Sources and ratings by column:
   **Established** for the shipped objects searched.
 - **Window alias.** The IOC3 header lays the register window out so that window offsets `0x00` to `0x18` repeat the
   configuration header: identity, status and command, revision, latency, base address, then the low and high error address at
-  `0x14` and `0x18`, with the interrupt status register following at `0x1c`. **Inferred** that the window really mirrors the
-  configuration registers (a header layout, not a read); the error-address record format is the one in the next bullet.
+  `0x14` and `0x18`, with the interrupt status register following at `0x1c`. On an Octane2 window `0x00` to `0x10` read the
+  configuration words (**established**) and `0x14` read `0x00500010` while configuration `0x14` read 0 ([Octane2 register reading](README.md#octane2-register-reading)); the error-address record format is the one in the next bullet.
 - **Error address word.** Bit 0 valid, bits 4:1 the master that faulted, bit 5 more than one error, bits 31:6 address bits.
   Master numbers: 0 and 1 serial A transmit and receive, 2 and 3 serial B, 4 parallel, 8 Ethernet transmit descriptor read, 9
   and 10 transmit buffer 1 and 2 reads, 11 receive descriptor read, 12 receive buffer write. **Established** (IRIX header);
@@ -121,5 +121,5 @@ Sources and ratings by column:
 - **`0x20` to `0x3f`.** No IRIX or OpenBSD routine reads them. Linux's Bridge driver does not pass these reads through: it
   returns the board's subsystem identity at `0x2c` (vendor `0x10a9` in the low half), the value `0x00000100` at `0x3c` (interrupt
   pin A, line 0), zero for everything else outside `0x00` to `0x10` and `0x40` to `0x44`, and ignores writes to `0x14` to
-  `0x3f` and from `0x48` up (**established** as Linux's behaviour). **Unknown:** what the chip itself returns at `0x14` to `0x3f`
-  in configuration space; settled by a configuration read on hardware or the IOC3 specification. Nothing shipped depends on it.
+  `0x3f` and from `0x48` up (**established** as Linux's behaviour). The chip itself, on an Octane2, reads 0 at `0x14` and `0x18`, the
+  base address value at `0x1c` and a repeat of `0x00` to `0x1f` at `0x20` to `0x3f` ([Octane2 register reading](README.md#octane2-register-reading)). **Unknown:** what writes there do and whether other boards' chips read the same; settled by configuration accesses on hardware.

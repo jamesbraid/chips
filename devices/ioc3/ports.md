@@ -12,7 +12,7 @@ one-wire and serial drivers) or a published capture, and a driver is established
   **Established** (header and driver).
 - **Arming.** Bit 31 of the serial receive counter-index register arms the timer. The timer starts at the first received byte
   after arming, and an expiry raises the receive-timeout interrupt; the driver then drains the ring and re-arms. **Established**
-  as established (driver order); the exact hardware restart rule is **unknown**, settled by the IOC3 specification or a
+  (driver order); the exact hardware restart rule is **unknown**, settled by the IOC3 specification or a
   bus trace of an idle line.
 - **Zero hold time.** When a program asks the IRIX 6.5.7 serial driver for no input buffering (`SIOC_ITIMER` 0, as Smoke 5.0
   does on its deck port), the driver's receive-timeout routine (`ioc3_rx_timeout` in `sio_ioc3.c`) programs a threshold of one
@@ -34,9 +34,9 @@ Bit tables are the words `KM_CSR_FORMAT` (offset `0x9c`) and `KM_RD_FORMAT` (off
   slot order and flags.
 - **Control.** Bits 5:4 and 9:8 read the data and clock lines, bits 7:6 and 11:10 pull them low, bits 15:14 report idle,
   bits 17:16 a timeout, bits 19:18 enable that timeout and bits 23:20 clamp the lines. IRIX attach writes `0xc00000` (clamp both
-  ports with the third setting, bits 23:22), then sets the timeout-enable bit of each port it finds. A stuck port is freed by
-  pulling the clock low for 1.6 ms. **Established** (driver). The meaning of the three clamp settings beyond that is
-  **unknown**, settled by the IOC3 specification.
+  ports after three characters, bits 23:22), then sets the timeout-enable bit of each port it finds. A stuck port is freed by
+  pulling the clock low for 1.6 ms. **Established** (driver). Bits 20 and 21 hold the keyboard or mouse clock low after one received
+  character and bits 22 and 23 after three (`KM_CSR_FORMAT`; the one-character pair is **inferred** from the header names). What two clamps on one port do is **unknown**, settled by the IOC3 specification.
 - **Behaviour the Linux serio driver relies on** (`drivers/input/serio/ioc3kbd.c`, Linux `db2ddb87143519e20a95aa36c60b36107b736a58`; established). The controller is a bit-level line engine, not an 8042. It waits for the port's
   write-pending bit to clear before each transmit write; its only initialisation write to the control register sets the keyboard and mouse hold-clock-low-after-three-characters bits, which arms receive; on the one
   shared keyboard and mouse interrupt (status bit 22) it reads both receive registers and dispatches whichever carries valid flags, oldest first; and a read of a receive register drains it: the accumulated
@@ -162,6 +162,5 @@ objects, and neither Linux nor OpenBSD drives the IOC3 parallel port.
 - **Completion and error.** The context carrying the last flag draining asserts terminal count and raises the pass-through interrupt: the driver quiets the service condition in the ECR first, acknowledges bit 18,
   pulses `0x8c` bit 30 high then low to reset the state machine, and polls the chip-control arbiter diagnostic fields until the parallel master is idle. A PCI error raises bit 21 instead: the driver disables DMA, reads the busy flags to find the
   active context, takes the residual from that context's count register and resets. Bit 18 follows its sub-block (level) while bits 19 and 20 latch.
-- **Unknown: ECR bits 2 and 4 polarity.** The IRIX driver holds both set while the port idles in compatibility mode and touches bit 2 around a DMA transfer, and a vendor comment describes the arming
-  conditions with them at zero; the exact active sense is not settled. A model can set the service condition at terminal count and drop it on the next ECR write without reading either bit.
+- **ECR bits 2 and 4.** On the TL16PIR552 bit 2 set disables DMA and every service interrupt, the part sets it itself at terminal count, and bit 4 clear enables the falling-FAULT interrupt in ECP mode ([tl16pir552](../tl16pir552/README.md#interrupts-and-dma), **established** for the part). IRIX holds both set while idle and clears bit 2 to arm DMA. For a board with another part it is **inferred**. Unknown: which IOC3 event stands for the part's terminal count; a register trace of a DMA transfer on hardware would settle it.
 
