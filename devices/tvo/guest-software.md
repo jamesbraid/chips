@@ -28,7 +28,7 @@ checksum is read from `kona.so` 0x5341a0 and is **inferred** to be the same in `
 | 31, 60 | 2 words, 1 word | 0x0c007088, 0x0c007124 | [blank packet](#requests-31-and-60-blank-packet) |
 | 80 | 1 word, channel | 0x0c00d5cc | [monitor-data read](#request-80-monitor-data-read) |
 | 88 (0x58) | channel, format code, flag | 0x0c00c280 | [data format](#request-88-data-format) |
-| 91, 92 | 42 words, 1 word | 0x0c011d8c, 0x0c011e0c | a host-supplied command (the X module sends [command 0xa1](#request-22-format-word-positions-and-the-nine-packet-condition) before an HD GVO load); its reply |
+| 91, 92 | 42 words, 1 word | 0x0c011d8c, 0x0c011e0c | [a host-supplied command and its reply](#requests-91-and-92-host-command-and-reply) (the X module sends [command 0xa1](#request-22-format-word-positions-and-the-nine-packet-condition) before an HD GVO load) |
 
 Rules the X module applies to the TVO (read from the module's listing; the module is not in the registry, so
 there is no firmware-registry citation): it refuses a TVO on a first-generation Onyx and on any target whose channel count is not
@@ -228,6 +228,42 @@ For channels 0x5e to 0x60 it also sets bits 12-11 of the option mode word to 1 a
 0x0c00c978); the length byte is still 3. Record +0x180 does not gate it.
 **Established.** What the codes mean is **unknown**.
 
+### Requests 91 and 92: host command and reply
+
+Request 91 (`DoDGRqstVBOBCommand`, 0x0c011d8c) has 42 words: a payload count n, a command byte, then up to 40 payload
+bytes, one per word in the low byte. On the wire it is start, 0xee, n + 2, 00, the command byte, the n payload bytes,
+stop. No send's result is tested and n is not bounded. **Established.**
+
+Request 92 (`DoDGRqstGetVBOBReply`, 0x0c011e0c) ignores its one word. Each receive call (`i2c_recvbyte`, 0x0c00e054)
+polls status bit 7 at most 30000 times and returns -1, reading nothing, if it stays set. A plain call then reads the
+data word once. A "last byte" call writes 0x40 to the control word, then reads the data word twice with no poll between,
+and keeps the second value. **Established.**
+
+1. Start with 0xef, two last-byte calls into the same byte, stop. That is four data reads; the fourth is kept as the
+   length L. A time-out here does not end the request, and a byte no call wrote holds old stack contents.
+2. If L is 0 or 0xef, reply word 0 is 0 and nothing more is read.
+3. Otherwise start with 0xef again and make one call whose value is discarded (a last-byte call only when L is 1).
+4. L, capped at 40, becomes reply word 0. L calls follow, the one with index L - 2 (counting from 0) a last-byte call;
+   byte i goes to reply word i + 1. Then stop. A time-out here sets word 0 to 0 and ends the loop.
+
+The reply is type 0x1f, 0xa4 bytes (41 words). Words the loop did not write hold old stack contents. **Established.**
+
+A stand-in that gives a new reply byte on every data read would make the firmware take the fourth byte as the length
+(**inferred** from the four reads). What the box sends, and whether it restarts its reply at the second start, is
+**unknown**; the box's operating firmware or a bus capture would settle it.
+
+### The sleep tick
+
+The firmware's sleep (`sleep`, 0x0c00437c) busy-waits until the free-running counter at ARM address 0x2000b0 has
+advanced by its argument, allowing for wrap. One tick is one count of that counter. **Established.**
+
+The host reads the same counter as the host interface's real-time clock (offset 0x200). SGI's pipe diagnostic zeroes it,
+sleeps a quarter second, and divides the count by the elapsed microseconds (`irsaudit` 6.5.30m,
+`probe_hip_clock_speed`, 0x1004cd0c). It fails a rate outside 20 to 60 MHz and warns "running too slow, DO NOT SHIP"
+below 45 MHz. So 22000 ticks is 0.37 to 0.49 ms at 45 to 60 MHz, and at most 1.1 ms in a pipe the diagnostic passes
+(**established** as what software expects). **Unknown:** the exact frequency; a count against a time base on a pipe, or
+the host-interface board's clock source on a schematic, would settle it.
+
 ### Request 80: monitor-data read
 
 The one payload word is the channel. On a display board whose family word is 1, channel 0x5e uses controller 0xa000;
@@ -262,7 +298,7 @@ which is zero, so the name is always empty and the bytes read over the two-wire 
 ### Request 80: bus sequence
 
 Controller 0xa000, channel 0x5e. "Control" is word 0xa001 (written; read as status) and "data" is word 0xa000. A delay
-of 22000 ticks follows each write; the tick length is unknown (the firmware's sleep routine is not read).
+of 22000 [ticks](#the-sleep-tick) follows each write.
 **Established** (`read_edid` 0x0c00da20) unless marked.
 
 1. The [controller reset](#request-17-option-start-up) (`i2c_init`, called at 0x0c00d6bc). If it fails, nothing below

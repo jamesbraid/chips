@@ -116,7 +116,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 11 gaps fixed, 1 hardware-only, 5 model approximations listed below. Partial: the firmware's sleep tick length; the reply framing of requests 91 and 92 (checked only against the QEMU manual page).
+Last read at d24b4d56c5cb on 2026-12-24: 13 gaps fixed, 2 hardware-only, 5 model approximations listed below.
 
 No TVO model exists at sgi-origami d21ddde88792 (the manual page says the option is not modelled), so these are the values a model would have to pick.
 
@@ -124,5 +124,5 @@ No TVO model exists at sgi-origami d21ddde88792 (the manual page says the option
 - The box acknowledges every serial byte; the page does not know how the box answers.
 - Monitor-data reads at 7-bit address 0x4d get no answer, so the header check fails.
 - Writes to the clock words (voc << 8) + 624, 625 and 627 are stored and ignored.
-- Reply reads (requests 91 and 92) return no reply.
+- Reply reads (request 92) return no reply.
 
