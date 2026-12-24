@@ -292,7 +292,8 @@ count; the arithmetic was read but the dialog frame, captions and the other dial
 below 11 (11 is the count in the jump table), returns at once when a status register read through `0x81004d70` from
 `0xbf300000` has bit 1 clear (inferred: no audio hardware), reads the `volume` variable (string `0x810493dc` / `0x810488bc`),
 and does nothing when it parses to 0. Otherwise it clamps the value to 255, turns it into an attenuation
-`17 - volume / 17` and applies it through `0x81001590`. It then renders the tune into a heap buffer and feeds it to the
+`17 - volume / 17` and applies it through `0x81001590`, which also resets the codec, powers it up and clears the speaker and
+headphone mutes ([the codec writes in order](../../../devices/mace_audio/mace-audio.md#prom-start-up-codec-writes)). It then renders the tune into a heap buffer and feeds it to the
 audio ring at `0xbf30xxxx` in chunks (the DMA and ring layout are not read here). The start-reason dispatch (`0x81000848`, table `0x8104938c` / `0x8104886c`) handles 8 start reasons (established):
 
 | Reason | Meaning | Chime |
@@ -350,9 +351,8 @@ descriptive, not the PROM's. In tune 0 the voices start 6013 units apart (voice 
 
 **Not settled.** The unit mix is not consistent on its face: the renderer advances 8 bytes (two words) per sample but
 offsets the start by 4 bytes per unit, and the buffer is sized at 4 bytes per unit of total length. The pitch of the
-rendered note therefore depends on a sample rate the code does not state, and which unit the word 2 offsets and the
-buffer size count (samples or words) is **unknown**. So are the output sample rate (44 100 Hz and a 16-bit stereo ring
-are plausible, **inferred** from the 88 200-sample voices lasting 2 s), the final conversion to the ring format, and
+rendered note depends on the DAC rate, which the codec set-up programs as 34000 Hz (established), and on which unit the word 2 offsets and the
+buffer size count (samples or words) is **unknown**. So are the final conversion to the ring format and
 whether a physical O2 sounds as the model's audio path would.
 
 ## Locating the tables
