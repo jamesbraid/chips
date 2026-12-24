@@ -1,7 +1,7 @@
 // @generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 4eac2702ae1fe938e38f910161adda16e79eb5bd9e148fe5328abdeb3a0eb3b8
+// input sha256 5fedb3f8df007f6d2571486ddea7aebd033c90e203a827fd7cc6ce51fcd22b4e
 // Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

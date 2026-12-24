@@ -1,7 +1,7 @@
 <!-- generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4eac2702ae1fe938e38f910161adda16e79eb5bd9e148fe5328abdeb3a0eb3b8 -->
+<!-- input sha256 5fedb3f8df007f6d2571486ddea7aebd033c90e203a827fd7cc6ce51fcd22b4e -->
 
 # Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers
 
@@ -128,7 +128,7 @@ SCSI sequence control. Each bit enables one hardware selection or reselection se
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 7 | `temodeo` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 72, 73, 64 (printed 4-3, 4-4, 3-10); sibling | 0 makes ENSELO start a selection out; 1 makes it start a reselection out |
-| 6 | `enselo` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 72, 73, 64 (printed 4-3, 4-4, 3-10); sibling | starts a selection (initiator) or reselection (target) sequence; SSTAT0 reports the wait for BSY; cleared by software or by reset, and a successful selection does not clear it |
+| 6 | `enselo` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 72, 73, 64 (printed 4-3, 4-4, 3-10); sibling | starts a selection (initiator) or reselection (target) sequence; SSTAT0 reports the wait for BSY; cleared by the sequencer, a SCSI bus reset or a hard reset; a successful selection does not clear it |
 | 5 | `enseli` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 72, 73, 64 (printed 4-3, 4-4, 3-10); sibling | lets the logic answer a selection by an initiator; sets SSTAT0 SELDI and TARGET |
 | 4 | `enrseli` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 72, 73, 64 (printed 4-3, 4-4, 3-10); sibling | lets the logic answer a reselection by a target; sets SSTAT0 SELDI and clears TARGET |
 | 3 | `enautoatno` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 72, 73, 64 (printed 4-3, 4-4, 3-10); sibling | asserts ATN during a selection out; ATN clears on a one written to CLRATNO or at bus free, and a zero written here does not clear it |

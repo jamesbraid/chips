@@ -28,7 +28,7 @@ doc = "SCSI sequence control. Each bit enables one hardware selection or reselec
 
 [registers.scsiseq.fields]
 temodeo = { bits = [7, 7], grade = "inferred", doc = "0 makes ENSELO start a selection out; 1 makes it start a reselection out" }
-enselo = { bits = [6, 6], grade = "inferred", doc = "starts a selection (initiator) or reselection (target) sequence; SSTAT0 reports the wait for BSY; cleared by software or by reset, and a successful selection does not clear it" }
+enselo = { bits = [6, 6], grade = "inferred", doc = "starts a selection (initiator) or reselection (target) sequence; SSTAT0 reports the wait for BSY; cleared by the sequencer, a SCSI bus reset or a hard reset; a successful selection does not clear it" }
 enseli = { bits = [5, 5], grade = "inferred", doc = "lets the logic answer a selection by an initiator; sets SSTAT0 SELDI and TARGET" }
 enrseli = { bits = [4, 4], grade = "inferred", doc = "lets the logic answer a reselection by a target; sets SSTAT0 SELDI and clears TARGET" }
 enautoatno = { bits = [3, 3], grade = "inferred", doc = "asserts ATN during a selection out; ATN clears on a one written to CLRATNO or at bus free, and a zero written here does not clear it" }
