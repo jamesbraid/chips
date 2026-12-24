@@ -82,6 +82,8 @@ choice, not a measured result.
 - Reads at `0x00000` and `0x00001` return manufacturer `0x1f` and device `0xa4`.
 - Exit: write `0xf0` to `0x5555`, then wait 10 milliseconds (pp. 5 and 12).
 - The board photographs do not show this mode or its use on an O2.
+- Hardware mode (established, p. 5): with `A1` to `A18` low and 12.0 V (plus or minus 0.5 V) on `A9`, `A0` selects the manufacturer code (low) or the device code (high). An external programmer can use it (p. 3).
+- Device code use (established, p. 3): system software can read the device code and pick the sector size for program operations, so one board can take 256 Kbit to 4 Mbit parts.
 
 ## Register map
 
@@ -187,7 +189,7 @@ The loop therefore does not reach 150 microseconds: reaching it would take 13 to
 - Product identification mode does not survive power-down (p. 12, note 3, established). Whether power-up always starts in array
   read mode is not stated.
 - Hardware data protection at power-up: programming is inhibited below about 3.8 V on `VCC`, and the part waits a typical 5 ms after
-  `VCC` reaches that level before it will program (p. 3, established).
+  `VCC` reaches that level before it will program (p. 3, established). At any time, holding `OE` low, `CE` high or `WE` high inhibits program cycles, and a pulse under 15 ns (typical) on `WE` or `CE` does not start one (p. 3, established).
 - Unknown: whether the array read mode is the state every power-up begins in; would be settled by a read of a physical part
   after power-up, or an Atmel statement not in revision 0333I.
 
@@ -297,3 +299,23 @@ The loop therefore does not reach 150 microseconds: reaching it would take 13 to
 Not applicable (algorithms, pixel formats and arithmetic): the part computes nothing; its command sequences are in the sections above.
 
 Checklist: complete
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 15 hardware-only, 15 model approximations listed below. Partial: whether a read inside a byte-load window returns the old or the latched byte; whether a write during a program cycle restarts the load; what a load to another sector does to a partly loaded sector; whether a locked block's program attempt polls; whether I/O7 at other addresses is true data during a cycle; the wiring of CE, OE, WE and the upper address lines on any board; the protection and lockout state of a fitted part.
+
+- Unloaded bytes of a partly loaded sector read `0xff`; the datasheet says `0xff` on p. 2 and indeterminate on p. 9.
+- The 150 microsecond load gap is not timed; a load ends only on a guest read, a byte for another sector or an emulator exit with the write enable clear.
+- A byte for another sector programs the staged sector at once, with no 10 ms cycle.
+- A byte loaded twice replaces the staged value, and `0xff` counts as loaded.
+- A read during a load ends it and starts the 10 ms cycle, returning poll values.
+- A program cycle takes the full 10 ms unless a byte for another sector or an emulator exit completes it; the datasheet gives it as a maximum.
+- A write during a busy cycle is dropped and logged as a guest error, with no bus error.
+- A protected write without the prefix polls with I/O7 the complement of the written byte.
+- During a cycle, reads at addresses other than the last loaded byte return the stored array bytes with I/O6 toggling.
+- A locked boot block drops programs, logged as a guest error, and does not poll.
+- Software identification, the disable sequence and the lockout sequence are refused at their third byte with a bus error, and the identity reads are not modelled.
+- The 12 V hardware identification mode, the OE, CE and WE program inhibits and the 15 ns noise filter are not modelled.
+- A partial load that follows the enable prefix turns protection on when it completes, and a prefix mismatch loses the prefix bytes already written.
+- A partial load's 10 ms cycle counts from the last byte loaded.
+- A quit is treated as power-off: a running cycle and a load with the write enable clear are programmed, and a load with it set or a half-sent prefix is dropped. Power loss is not modelled; the datasheet does not say what a power cut leaves.
