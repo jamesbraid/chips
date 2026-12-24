@@ -62,9 +62,9 @@ the unit. These facts describe the TI part alone.
 
 - In configuration mode (ECR mode `111`) offsets 0 and 1 of the ECPCS select the read-only CNFGA and CNFGB, and offset 2 is
   still the ECR (TI p. 43). In the other modes offset 0 is the mode's own data register; offset 1 is CNFGB only in
-  configuration mode.
+  configuration mode. Table 15 lists no register at ECPCS offset 1 in the other modes, so what that offset reads or accepts there is **unknown**; would be settled by a bounded test on a board.
 - Standard mode resets the FIFO (p. 41). The datasheet calls bidirectional mode the same as standard except for the direction
-  bit (p. 41), so it also resets the FIFO (inferred; the QEMU model empties its test FIFO on entry to either mode). In the test FIFO mode a write while the FIFO is full overruns, and a read while it is
+  bit (p. 41), so it also resets the FIFO (inferred; the QEMU model empties its test FIFO on every ECR write that leaves the part in mode 000 or 001). In the test FIFO mode a write while the FIFO is full overruns, and a read while it is
   empty underruns, without stalling; the FULL and EMPTY bits of the ECR keep reporting the FIFO state (p. 45).
 
 ## Reset values
@@ -75,7 +75,7 @@ Established for the TI part only (SLLS222A, pp. 1, 5, 43 to 45); never read on a
   registers; control outputs are open-drain in Centronics mode and push-pull otherwise (p. 5).
 - DSR: Table 16 (p. 43) gives bits 1 and 0 a default of 0; the bit 7 cell reads "Default" without a value and bits 6 to 3 show no default (they follow the input pins), so the register's
   reset value is not fully stated. DCR: bits 7 and 6 set, bits 5 to 0 clear, so `0xc0` (Table 17, p. 44, default column); INIT is active low, so this reset value
-  leaves the INIT output active. The QEMU model resets its control register to 0 for every part, which differs from the datasheet.
+  leaves the INIT output active.
 - ECR: Table 20 (p. 45) has no reset column. The mode summary (Table 14, p. 42) names mode `000`, standard Centronics, as the default, which fixes bits 7 to 5; the other bits' reset values
   (DMAEN, SERVICEINTR, FULL, EMPTY) are not stated. Inferred: DMAEN clear, since DMA is off in the default mode.
   The datasheet says the FIFO is disabled after a reset (p. 47), so FIFO empty set is a reasonable reading but is inferred, and
@@ -109,12 +109,12 @@ Established for the TI part only (SLLS222A, pp. 1, 5, 43 to 45); never read on a
 - Interrupt rules (established for the part, pp. 45 to 47). ECR bit 2 (SERVICEINTR) set disables DMA and every service interrupt;
   clearing it enables the selected condition and raises the interrupt at once if that condition already holds. The conditions are:
   DMA terminal count received with DMAEN set; in programmed I/O, 12 or more free FIFO bytes (forward) or 12 or more queued bytes
-  (reverse); FAULT falling with ERRINTREN clear; and ACK rising with DCR bit 4 set (the datasheet's name for it differs, inferred
-  to be the same enable). At terminal count the part sets SERVICEINTR itself, which stops the DMA. DMA starts only when DMAEN is 1
+  (reverse); FAULT falling with ERRINTREN clear, or ERRINTREN cleared while FAULT is asserted (p. 47); and ACK rising with DCR bit 4
+  set (Table 17 calls the bit INT2EN and p. 47 calls the enable ACKINTEN; inferred to be one bit, since both enable the rising-ACK interrupt). At terminal count the part sets SERVICEINTR itself, which stops the DMA. DMA starts only when DMAEN is 1
   and SERVICEINTR is 0. PINTR is a 3-state output that pulses low and then returns to high impedance so lines can be shared (p. 46; pin
   description p. 5; pulse width 80 to 100 ns in ECP mode, p. 11).
 - What the IRIX driver arms (established, IP35 `ecpplp.o`; see the [IOC3 interrupt table](../ioc3/interrupts.md) for the bit ratings): it connects `plpintr` to IOC3 shared-interrupt-status bits 18 to 21, which are the parallel pass-through (18), DMA context A done (19), context B done (20) and a PCI error on the port's DMA (21), and calls the IOC3 interrupt-register write routine for the pass-through bit (the IOC3 interrupt notes have the sequence). That the pass-through bit follows the part's service interrupt, which ECR bit 2 gates, is inferred. The DMA is not a channel of the part or an ISA channel: IRIX fills the two IOC3 parallel DMA contexts at `0x80` to `0x98` and starts them with bit 31 of the control word at `0x8c`, setting ECR bit 3 (DMA enable) and clearing ECR bit 2 on the part ([IOC3 parallel DMA registers](../ioc3/coverage.md#parallel-port-dma-registers-0x80-to-0x98-roles-established-by-two-agreeing-sources)). CNFGB's "DMA 3" and "IRQ7" are the part's report and no held software acts on them.
-- The IOC3's interrupt polarity for this path: the driver writes no polarity control. It only clears the status bits by writing the IOC3 status register `0x1c`. The part's own output is a low pulse (above), so how the IOC3 and the board turn it into the level or latch behind the pass-through bit is **unknown**; would be settled by the IOC3 specification or a Fuel schematic. The QEMU model holds a service level from terminal count of a context marked last until the next ECR write, does not set ECR bit 2 at terminal count, and starts DMA on ECR bit 3 without checking bit 2; no measured level backs the first and the datasheet states the other two differently (inferred).
+- The IOC3's interrupt polarity for this path: the driver writes no polarity control. It only clears the status bits by writing the IOC3 status register `0x1c`. The part's own output is a low pulse (above), so how the IOC3 and the board turn it into the level or latch behind the pass-through bit is **unknown**; would be settled by the IOC3 specification or a Fuel schematic. The QEMU model holds a service level from terminal count of a context marked last until the next ECR write, does not set ECR bit 2 at terminal count although the datasheet says the part does, and starts DMA only when ECR bit 3 is set and bit 2 is clear, as the datasheet requires. No measurement backs the level (inferred).
 - The Fuel IOC3 input to the Bridge, the board IRQ routing beyond the IOC3 and the assertion path through any bridge are **unknown** (the IOC3's PCI interrupt pin per board is on the [IOC3 board table](../ioc3/README.md#board-wiring)).
 - Whether the part's DMA request and acknowledge lines reach the IOC3 is **unknown**; the IRIX transfer path does not need them if the IOC3 contexts feed the FIFO through the super-I/O bus (inferred). No Fuel DMA address, descriptor, translation or byte-swap rule is established beyond the IOC3 page.
 
@@ -203,3 +203,24 @@ Checklist: complete
 - The two UART channels and their register contract.
 - EPP timing and the full IEEE 1284 electrical behaviour beyond the cited register effects.
 - Use of the part on revisions G and H of the Fuel board, except as the inference above.
+
+## Cold read
+
+Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 9 hardware-only, 16 model approximations listed below.
+
+- ECR SERVICEINTR resets to 0; the page leaves it unknown.
+- CNFGB bit 6 reads 0; the page leaves the IRQ-line sample unknown.
+- DSR reads 0x78 with no backend and 0xd8 with one; board pull-ups are unknown.
+- DSR PRINT and TIMEOUT never set; a DSR write is logged, not a TIMEOUT clear.
+- Outside test mode ECR FULL reads 0 and EMPTY reads 1.
+- ECP address FIFO at PPCS offset 0 in ECP mode is not modeled; the write lands in the data latch.
+- Forward CFIFO and ECP writes go straight to the backend; a mode change cannot discard queued bytes.
+- DCR bits 5 to 0 are stored only: no line is driven, no tristate, no ACK interrupt.
+- DCR reserved bits 7 and 6 read back what was written.
+- A DMA context completes within the write that satisfies its last start condition; terminal count of a context marked last sets the service line, not ECR bit 2.
+- Context-done and error sources pulse; service is a held level cleared by any ECR write.
+- EPP registers at PPCS offsets 3 to 7 are not modeled: reads 0, writes dropped.
+- Every Fuel board gets the part; the page establishes it on revision B only.
+- Test-FIFO underrun reads return 0; the datasheet gives no value. Partial: the byte a test-mode read returns from an empty FIFO.
+- Test-FIFO overrun drops the oldest byte. Partial: which byte survives a write to a full FIFO.
+- ECPCS offset 1 outside configuration mode is writable CNFGB storage. Partial: what offset 1 reads and accepts outside configuration mode, since Table 15 lists nothing there.
