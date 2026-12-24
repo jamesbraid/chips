@@ -32,7 +32,7 @@ Source for every row: MACE I/O ASIC Specification, chip revision 2.0, July 16 19
 | error flags | bits 1 and 2 (fast back-to-back, DEVSEL medium) read 1, so the table gives `0x6`; the register summary on page 162 says 0 | the bit-level values in Table 84 are established; the whole-word reset `0x6` is **inferred**, because the register summary on page 162 says 0 and the bit-3:2 placement also disagrees with the public Linux header (bits 7:6), see [the register conflicts](../../questions/mace-register-conflicts.md). Use `0x6` for the whole word (inferred: the bit-level table is more specific than the summary, and bits 0 to 3 are read-only status). No held source settles bits 1 to 3; a read of the register on a real O2 before firmware writes it would (owner approval). Because of that conflict and the DEVSEL placement, a test should assert only the bits it needs, not the whole word |
 | control | 0: every interrupt enable, parity, SERR, arbiter and parking bit clear | established |
 | flush / revision | the table gives 0 for the register but a read returns the bridge revision (0 on MACE 1.0, 1 on MACE 2.0): the value read is never a reset value | established |
-| CONFIG_ADDRESS, CONFIG_DATA | 0 in table 82; the specification says nothing else | established for the table, no measured value |
+| CONFIG_ADDRESS, CONFIG_DATA | 0 for both: table 82 (printed page 162) prints `0x0` | established (the printed value; not measured on a part) |
 
 What firmware leaves is not a reset value; see the PCI control section above.
 
@@ -132,7 +132,7 @@ Established: the link between CRIME and MACE is big-endian, 64-bit doublewords s
 
 The error flags and the address register, what sets them and what each interrupt enable does, are in [the MACE page](../mace/README.md#error-reporting-for-a-refused-or-timed-out-cpu-access). In short (established, printed pages 161 to 163):
 
-- A master abort on a configuration cycle sets flags 31, 19 and 20 and captures the configuration address; clearing 31 clears 19. Bits 20 and 21 and the address stay but are invalid until the next error.
+- A master abort on a configuration cycle sets flags 31, 19 and 20 and captures the configuration address; clearing 31 clears 19. Bits 20 and 21 and the address stay, invalid, until the next error condition (printed page 162). Bits 20 and 21 are read-only, so writing 0 to the flags does not clear them. The next error presumably sets both afresh, so bit 20 reads 0 after a later I/O or memory abort (inferred from "invalid until the next error").
 - An illegal transaction size to any of the six registers may give unexpected results and sets flag 27.
 - A read of an unlisted offset in the 512 KiB block returns all ones in every byte lane and a write is discarded.
 - The error address is valid only while one of flags 16 to 19 is set.
@@ -141,7 +141,7 @@ Established: IRIX treats a master abort on configuration as the normal outcome o
 
 Unknown: the value the configuration data port returns on a master abort (the specification gives none); would be settled by reading `CONFIG_DATA` for an empty slot on a real O2. PCI 2.1 has a master-aborted read return all ones, and the IRIX all-ones "no device" test relies on that (established), so a model should return all ones until a read says otherwise (inferred).
 
-Unknown: what a second error does to the captured address; would be settled by two deliberate master aborts with a read between on real hardware. No shipped software depends on it.
+Unknown: what a second error does to the captured address; would be settled by two deliberate master aborts, without clearing the flags between them, and a read of the address after each on real hardware. The specification's "if the first error condition detected is a master abort" (printed page 162) introduces an example and states no first-error-only rule. The IRIX kernel handler clears the flags after reading them and so does not depend on it.
 
 ## Timing and ordering
 
@@ -220,10 +220,12 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 12 hardware-only, 11 model approximations listed below. Partial: whether table 82 prints reset 0 for CONFIG_ADDRESS and CONFIG_DATA (the register file says unknown); whether bit 20 of the error flags stays set until reset or until the next error; whether the second error keeps the first captured address (the MACE manual page cites page 162 for first-error-only, which the library search did not reach).
+Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 12 hardware-only, 13 model approximations listed below. Partial: whether a second error overwrites the captured error address or the first one is kept.
 
 - Config-data master abort returns all ones; the page calls the value unknown, inferred from the PCI rule.
 - Error-address writes are discarded; the page leaves discard versus clear open.
+- A second master abort keeps the first captured address while bit 19 is set; the page calls this unknown.
+- Error-flag bit 20 stays set through a later I/O-window abort; the page infers the next error sets it afresh.
 - Only error flags 31, 27, 20 and 19 are ever set; the other error bits are not implemented.
 - Error-flag bit 25 (interrupt test) sends no interrupt and does not read back; the page says it sends one.
 - Control bits 9, 11 to 14 and 16 to 23 are refused with a bus error; IRIX writes bit 11 in `0xfe008dff`.

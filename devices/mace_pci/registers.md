@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 90e5bc9dee54bcc802bfa5b078bc6fc3a89e470cf1c7a7dbc7a90163f2459e1d -->
+<!-- input sha256 78d822d5d535aefaa0251e4078949a2ca32e673531689f03c8af403faaed986f -->
 
 # O2 MACE PCI host bridge control registers
 
@@ -20,8 +20,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `error_flags` | 0x4 | rw | 32 |  |  | 0x6 (MACE 2.0 I/O ASIC specification, Table 84; the register summary on printed page 162 gives 0, so the whole-word reset is inferred (see README)) | established | census: 32 sites, 17 routines |
 | `control` | 0x8 | rw | 32 |  |  | 0x0 (MACE 2.0 I/O ASIC specification, Table 85) | established | census: 9 sites, 5 routines |
 | `rev` | 0xc | rw | 32 |  |  | unknown | established | census: 4 sites, 4 routines |
-| `config_addr` | 0xcf8 | w | 32 |  |  | unknown | established | census: 15 sites, 6 routines |
-| `config_data` | 0xcfc | rw | 32 |  |  | unknown | established | census: 25 sites, 6 routines |
+| `config_addr` | 0xcf8 | w | 32 |  |  | 0x0 (MACE 2.0 I/O ASIC specification, Table 82) | established | census: 15 sites, 6 routines |
+| `config_data` | 0xcfc | rw | 32 |  |  | 0x0 (MACE 2.0 I/O ASIC specification, Table 82) | established | census: 25 sites, 6 routines |
 
 ### Register `error_addr`
 
@@ -44,7 +44,7 @@ Error flags. Bits 23 to 31 and bit 4 clear when written as zero; writing one pre
 | 23 | `read_buffer_overrun` | established |  | census: 32 sites, 17 routines |  |
 | 22 | `signaled_system_error` | established |  | census: 32 sites, 17 routines | Read-only, resets to 0 (printed page 163, table 84). The public Linux ip32 header calls bit 22 reserved. |
 | 21 | `memory_space_addr` | established |  | census: 32 sites, 17 routines | Read-only. The failing access was to memory space (printed page 163, table 84). |
-| 20 | `config_space_addr` | established |  | census: 32 sites, 17 routines | Read-only. The failing access was to configuration space (printed page 163, table 84). |
+| 20 | `config_space_addr` | established |  | census: 32 sites, 17 routines | Read-only. The failing access was to configuration space (printed page 163, table 84). Stays set when bit 31 is cleared, invalid until the next error condition (printed page 162). |
 | 19 | `master_abort_addr` | established |  | census: 32 sites, 17 routines | Error Address for Master Abort, read-only: set together with bit 31 and says the captured address belongs to a master abort (printed page 163). |
 | 18 | `error_addr_target_abort` | established |  | census: 32 sites, 17 routines | Read-only. The captured error address belongs to a target abort (printed page 163, table 84). |
 | 17 | `error_addr_data_parity` | established |  | census: 32 sites, 17 routines | Read-only. The captured error address belongs to a data parity error (printed page 163, table 84). |

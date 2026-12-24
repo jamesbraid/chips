@@ -43,7 +43,7 @@ error_addr_retry = { bits = [16, 16], grade = "established", doc = "Read-only. T
 error_addr_data_parity = { bits = [17, 17], grade = "established", doc = "Read-only. The captured error address belongs to a data parity error (printed page 163, table 84)." }
 error_addr_target_abort = { bits = [18, 18], grade = "established", doc = "Read-only. The captured error address belongs to a target abort (printed page 163, table 84)." }
 master_abort_addr = { bits = [19, 19], grade = "established", doc = "Error Address for Master Abort, read-only: set together with bit 31 and says the captured address belongs to a master abort (printed page 163)." }
-config_space_addr = { bits = [20, 20], grade = "established", doc = "Read-only. The failing access was to configuration space (printed page 163, table 84)." }
+config_space_addr = { bits = [20, 20], grade = "established", doc = "Read-only. The failing access was to configuration space (printed page 163, table 84). Stays set when bit 31 is cleared, invalid until the next error condition (printed page 162)." }
 memory_space_addr = { bits = [21, 21], grade = "established", doc = "Read-only. The failing access was to memory space (printed page 163, table 84)." }
 signaled_system_error = { bits = [22, 22], grade = "established", doc = "Read-only, resets to 0 (printed page 163, table 84). The public Linux ip32 header calls bit 22 reserved." }
 read_buffer_overrun = { bits = [23, 23], grade = "established" }
@@ -98,6 +98,8 @@ offset = 0xcf8
 access = "w"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "MACE 2.0 I/O ASIC specification, Table 82"
 name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONFIG_ADDR; Linux asm/ip32/mace.h struct mace_pci config_addr; MACE I/O ASIC Specification, chip revision 2.0, table 82 (CONFIG_ADDRESS)"
 from = "census: 15 sites, 6 routines"
@@ -109,6 +111,8 @@ offset = 0xcfc
 access = "rw"
 width = 32
 grade = "established"
+reset = 0x0
+reset_from = "MACE 2.0 I/O ASIC specification, Table 82"
 name_source = "public"
 name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONFIG_DATA; Linux asm/ip32/mace.h struct mace_pci config_data; MACE I/O ASIC Specification, chip revision 2.0, table 82 (CONFIG_DATA)"
 from = "census: 25 sites, 6 routines"
