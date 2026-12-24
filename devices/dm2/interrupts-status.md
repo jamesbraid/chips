@@ -220,19 +220,74 @@ All K30. E unless graded.
   pre-correction value as the previous counter (0x3a0a4-0x3a0d4). Both pipes; skipped only when `progressive` is set (0x35570-0x35574).
   So the first interrupt of a stream expects FIF = 1 after a seed of 100 and FIF = 0 after 101.
 - **Effect.** The counter is the MSC, so a correction is one extra MSC count. Nothing is dropped, aborted or rewritten on the board,
-  and no event is posted for it (0x3a0a4-0x3a2a0). A correction after buffers have completed would widen one buffer's MSC step
+  and no event is posted for it (0x3a0a4 to the rejoin at 0x3557c). A correction after buffers have completed would widen one buffer's MSC step
   from 2 to 3, which the library reports as sequence lost (**I**, from [pipes and timing](pipes-timing.md) section 2).
 - **Triggers.** The board's FIF has the other phase from the seed, or the driver handled fewer field entries than the board
   saw fields, by an odd number (entries lost or merged). An even number lost goes unnoticed (**I**, from the one-bit compare).
 - **The message is a trace record, not a console message.** "in:" or "out: Resyncing device MSC" goes into a driver-private
-  history buffer (0x3a0d8-0x3a238, 0x3bb64 on), never to `cmn_err` or `printf`. A record is written only if the word at
-  `.data` + 0x14 (initially 1) is nonzero, the pipe's bit of the halfword at `.data` + 0x18 (initially 3) is set and the word at
-  `.data` + 0x160 (initially 0) is nonzero. That last word is set when the buffers are allocated by a kernel-debugger command
-  (0x3f394, registered at 0x3f0b0) or by its restart command (0x3f7c8). So a clean SYSLOG or console says nothing about parity.
+  history buffer, never to `cmn_err` or `printf`, so a clean SYSLOG or console says nothing about parity. Recording is **on
+  by default**: the driver allocates the buffer and enables it at registration (instruction reading below). E.
 - **Real hardware: U.** The board is not given the counter, so FIF must come from the board's own notion of the field. **I**
   (weak): it follows the video field, with 1 at the interrupt that ends field 1. A field-1-first stream that starts on field 1
   and a field-2-first stream that starts on field 2 would then both match their seed, which would explain the 101. Settled by
   a ring capture across a field-1-first and a field-2-first start against a known video source, or the GIF configuration.
+
+##### Instruction reading of the parity check and the resync message
+
+K30 (sha256 `952c3d9ecca0864360619236b807e38c58f5025a90e85745b956ee7a275d772b`), `.text` offsets, read from `objdump -dr`
+output. Everything here is **established** as this driver's behaviour unless labelled otherwise. It says nothing about the board.
+Offsets `+0x...` are in the pipe record.
+
+The compared values:
+
+- **Flag word.** The second word of the status-ring entry, in host memory, as returned by the `ll` that clears VALID
+  (0x34e78 for the first entry, 0x361c8 for later ones) and kept in a stack slot (0x34f20, 0x361e4). No register is read.
+- **Counter.** The 64-bit field counter at +0xaa0. The field-interrupt increment comes first: load, save the old value
+  to +0xac0, add one, store (0x350f0-0x35100). A walk of the service routine's branches
+  that stops at the store at 0x35100 reaches neither 0x35570 nor the check.
+
+The check:
+
+| Address | Operation |
+|---|---|
+| 0x35570-0x35578 | load the halfword `progressive` (+0xa5e); if zero, branch to the check at 0x3a0a4. The delay slot reloads the flag word |
+| 0x3a0a4-0x3a0b0 | load the counter; mask the flag word with 0x40 (FIF) and reduce it to 0 or 1; take the counter's low bit |
+| 0x3a0b4 | if the two are **equal**, branch to 0x3557c: nothing is stored or called |
+| 0x3a0c0 | mismatch: store counter + 1 at +0xaa0 |
+| 0x3a0d4 | store the value from before this correction at +0xac0, replacing the one 0x350f8 saved |
+| 0x3a0d8-0x3a0e0 | load the word `xtdv_log_intrs` (`.data` + 0x14); if zero, branch to 0x3557c |
+| 0x3a0e4 onward | pipe 1 goes to 0x3bb64 ("in:"), pipe 0 continues ("out:"). Each record is skipped unless the pipe's bit of the halfword `xtdv_dump_event_log_types` (`.data` + 0x18; bit 0 pipe 1, bit 1 pipe 0) and the word `XTDV_log` (`.data` + 0x160) are both nonzero |
+
+The records are the message string (0x3a21c for "out:", 0x3bc78 for "in:"), then values that include the FIF bit, the
+corrected counter and its low bit. For each, the calls are `update_ust`, `get_ust_nano`, `mutex_spinlock_spl` and
+`mutex_spinunlock`; the stores go to the buffer's count (`XTDV_cnt`), the record itself (`XTDV_hist`) and stack
+temporaries. Nothing on any path to the rejoin calls `cmn_err`, `printf` or `xtdigvid_post_event`. Both outcomes rejoin
+at 0x3557c (or at 0x35580 from 0x3c134, the load done in the delay slot), where the ordinary field event is posted if enabled, carrying the
+corrected counter.
+
+The buffer and its enable:
+
+- **0x3f394 is not a call to a print function and is not a debugger command.** It is the entry of the unnamed routine that
+  allocates the buffer (4096 records of 32 bytes for each configured processor). `xtdigvid_idbg_register` calls it
+  directly (address built at 0x3f0ac-0x3f0c0, `jalr` at 0x3f0c4), between its `idbg_addfunc` calls, and
+  `xtdigvid_reg` calls `xtdigvid_idbg_register` unconditionally (0x90).
+- **Defaults.** The object's `.data` holds `xtdv_log_intrs` = 1, `xtdv_dump_event_log_types` = 3 and `XTDV_log` = 0.
+  The allocator then sets `XTDV_log` to 1 (0x3f5ec-0x3f5f4); it leaves 0 only if an allocation fails. The object's
+  relocated references show no store to the other two words. So, after a normal load, a correction **is** recorded
+  without anyone touching the debugger. `XTDV_log` is cleared by the free routine (0x3f660, called at
+  `xtdigvid_idbg_unregister`) and cleared and set again by `XTDV_restart` (0x3f834, 0x3f8bc).
+- **Readers.** `xtdigvid_idbg_register` registers the debugger commands `xtdvlog` (0x40434), `xtdvslog` (0x4048c),
+  `xtdvsdump` (0x404e0), `sortxtdvlogs` (0x401ac) and `resetxtdvlogs` (`XTDV_restart`) with `idbg_addfunc`
+  (0x3f0d4-0x3f1dc). The first two print through the routines at 0x3fd20 and 0x3f8d8 with `qprintf`, the debugger's
+  print. The two `printf` calls inside 0x3fd20 (0x40104, 0x40164 and after) report a failed allocation and print no record.
+
+Conclusions:
+
+- On a mismatch the driver corrects the counter and saves the old value, with no SYSLOG or console message:
+  **established**. "Only increments a counter" is wrong if it means that nothing is recorded: with the default settings
+  it also writes history records.
+- The resync message goes only to the driver-private buffer, read from the kernel debugger: **established**. That the
+  buffer is off by default: **refuted**, it is enabled at registration.
 
 ### 6.3 Head and tail
 
