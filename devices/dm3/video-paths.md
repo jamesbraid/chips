@@ -289,19 +289,19 @@ no clock function).
   `ust_to_nano(E + host_ust_at_zero)`, where `host_ust_at_zero` is a host UST sample taken when the driver stores 0 to
   `ust_msc_counter` (window `0x80008c`) at every transfer start. **The IP35 and IP27 builds apply no scale to `E`; the
   IP30 build multiplies it by 12** (K30 `0x316e0` and `0x3559c`; the two sites have no counterpart in K35 or K27,
-  an instruction search of the three objects finds the multiply-by-12 form only at those two sites in K30, equal counts of general multiplies and of loads of 12 in all three, and K35 at 0x31684 and 0x35b24 passing the counter on unscaled; a scale by another route is not ruled out without a full trace, so this is established). So on an IP35 host the board's counter
+  an instruction search of the three objects finds the multiply-by-12 form only at those two sites in K30, equal counts of general multiplies and of loads of 12 in all three, and K35 at 0x31684 and 0x3baf0 passing the counter on unscaled; a scale by another route is not ruled out without a full trace, so this is established). So on an IP35 host the board's counter
   is expected to run at the host UST rate, where on the Octane2 it is one twelfth of it. The absolute rate of either
   is **unknown**, and whether the hardware differs between the DM2 and the DM3 or only the host's UST clock does
   is **unknown**.
 - **UST, host-derived path** (K35 on chimera types 1, 2, 4 and 5: Origin 350, Onyx 350 and Onyx 4 nodes): the interrupt
-  service samples the host clock (`update_ust`, `get_ust_nano` into `sp+16`) after two type tests, not at entry, and
-  stores it at `2736(s7)`; the event's UST is expected to be the stored word with no scaling and no board offset
-  (`xtdigvid_post_event`, K35 `0x10d68` to `0x10d84`). The ring's word 0 is not used for UST on these hosts.
-  Established (K35 `0x34f28` to `0x34fdc` the sample; `0x3bc80` loads it and the delay-slot store at `0x3bc88`
-  writes it; `0x10d68` to `0x11cec` the event path). The link from that store to the event is **inferred**, not traced; the
-  `jalr t9` at `0x34f28` is `get_nasid`, resolved from relocations, not by running it. That the stored word then travels
-  through the slot record unchanged to the event is **inferred** from the trace names `Use sw_ust_at_intr` and
-  `Use sw_ust_at_status_dma` and the matching IP30 flow.
+  service takes a host clock sample (`update_ust`, `get_ust_nano`) on entry for the first ring entry of a pass, after
+  two type tests, and a fresh one before copying each later entry. At the field interrupt the sample takes the place of
+  `E` (`2736(s7)`, previous value in `2744(s7)`), so the completion table of [dma.md](dma.md) section 6 applies to
+  these samples, and the event reports the chosen value with no scaling and no board offset. The ring's word 0 is not
+  used for UST on these hosts. Established (K35 `0x34f28` to `0x34fdc` and `0x367c8` to `0x36810` the samples;
+  `0x353e8` to `0x353f0`, `0x355e4` and `0x3bc88` the stores; `0x31bdc` the completion copy into `2704`; `0x10d68` to
+  `0x10d84` the event path in `xtdigvid_post_event`; the `jalr t9` at `0x34f28` is `get_nasid`, resolved from
+  relocations, not by running it).
 - The completion routine picks among three (MSC, UST source) pairs by the pipe's mode flags (progressive,
   frame-forcing, interleaved), the F flag against the counter's parity, and whether the last field interrupt was less
   than 1 ms ago. The full table, with the formulas `c`, `p`, `E`, `E_p`, `p - 1`, `c + 1`, `2E_p - E` and

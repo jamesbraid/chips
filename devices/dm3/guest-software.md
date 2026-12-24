@@ -31,8 +31,8 @@ SGI"):
 | `xtdigvid_siglost_timer` | 175 | input-pipe signal-loss watchdog, in host ticks |
 | `xtdigvid_enable_event_log` | 1 | per-CPU trace history |
 | `xtdigvid_debug_level` | 0 | message level (the "400MB/s XIO slot" warning prints regardless) |
-| `xtdigvid_hub_io_crb_enable`, `xtdigvid_hub_io_crb_cnt` | 1, `0xf 0x4 0xf` | Origin 2000 build only |
-| `xtdigvid_xbow_arb_reg_enable` | 1 | Octane2 and Origin 2000 builds only; **the Tezro, Onyx 350 and Origin 3000 build has no such variable and writes no arbitration register** (found by constant and pattern search, not a full trace) |
+| `xtdigvid_hub_io_crb_enable`, `xtdigvid_hub_io_crb_cnt` | 1, `0xf 0x4 0xf` | the enable is Origin 2000 build only; all three builds range-check the count at registration and only the Origin 2000 build reads it again |
+| `xtdigvid_xbow_arb_reg_enable` | 1 | Octane2 build only; **the Tezro, Onyx 350 and Origin 3000 build has no such variable and writes no arbitration register** (found by constant and pattern search, not a full trace) |
 
 ## 2. Probe and attach
 

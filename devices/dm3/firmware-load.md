@@ -46,6 +46,9 @@ Each of the seven FPGAs behind the GIF owns a 0x800-byte region of the GIF regis
 port offset: its **status port** is word 1 of the region (`0x800004 | off`) and its **data port** is the same with bit
 19 set (`0x880004 | off`). The select word's role as a one-hot target and bit 7 of the control word as a program
 strobe level are **inferred**; the values and the pulse shape are established.
+The GIF's port offset is 0, but it loads through `fpga_prog`, so no ready poll is made at `0x800004` (`gif_reset`): the
+bit 7 polls are at `0x800004 | off` with `off` of `0x800` and above (established, L libdigvid `.text` 0x4170f0). The register map's note that the
+load path polls `gif_reset` for `0x80` means those ports.
 
 ## 2. File format
 

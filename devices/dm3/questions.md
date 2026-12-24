@@ -15,7 +15,7 @@ owner's agreement could run it as a single read-only step. Software and document
 | A4 | What `+0x64` bits 2:0 are (strap, fuse or register) and the map-RAM size and type codes | a model needs a value for each | hardware, one read of `+0x64`; software: the size code table is in B6, the type strings are known, the subsystem field strap or register nature is not |
 | A5 | What assemblies `030-1927-003`, `-004` and `030-1928-004` differ in, and which is "the DM3" | whether a model needs variants | document or board photograph; published `xtdigvid_hinv` output giving name, part and serial |
 | A6 | Hub widget numbers on Onyx 350 and Origin 350 (inferred 0xb; 0xa on a Tezro, established) | the test vectors for control word `0x24` | a verbose PROM trace of such a machine, or one read of the Bedrock I/O widget control word; no register of the DM3 is read |
-| A7 | Which chimera type (1, 2, 4, 5) an Onyx 350 module reports. Inferred 2: a retained Onyx 350 graphics-module console capture prints "8-brick attached to module 001c01" ([the brick-class note](../../software/firmware/ip35/ip35-prom-l1-brick-class.md) section 1, item 4), and the kernel maps the brick character `8` to type 2. Only types 0 and 3 skip the UST sample, so for 1, 2, 4 and 5 alike the board's UST path is used and the exact value does not change a model | the capture is a console line, not an L1 reply; an L1 brick-type query on that machine (read-only) would confirm it |
+| A7 | Which chimera type (1, 2, 4, 5) an Onyx 350 module reports. Inferred 2: a retained Onyx 350 graphics-module console capture prints "8-brick attached to module 001c01" ([the brick-class note](../../software/firmware/ip35/ip35-prom-l1-brick-class.md) section 1, item 4), and the kernel maps the brick character `8` to type 2. Only types 0 and 3 skip the UST sample, so for 1, 2, 4 and 5 alike the host-clock UST path is used and the exact value does not change a model | the capture is a console line, not an L1 reply; an L1 brick-type query on that machine (read-only) would confirm it |
 | A8 | `+0x0c` status bit 5: what it encodes | the "400MB/s XIO slot" warning | one read of `+0x0c` on a Tezro (800 MB/s port) and an Octane2 (400 MB/s port) |
 | A9 | Whether an Origin 350 can host a DM3, and if so in which XIO slot and widget number | the IP35 driver (K35) runs on Origin 350 hosts, so a model needs to know whether that topology exists; [placement.md](placement.md) section 9 lists it as unknown | document: the Origin 350 sales configuration list for that system; a published `hinv` of an Origin 350 with an `XT-DIGVID` board; software: none |
 
@@ -86,7 +86,7 @@ carried to K35 on that basis, and should be re-read in K35 by a second reader:
 
 1. The body of `xtdigvid_dma` (start order, valid-bit writes, timers). The abort routine's store is in K27, K30 and K35 alike; the second self-abort inside `xtdigvid_dma` is in K27 and K35 only (README section 2). Whether the body differs elsewhere was not re-traced.
 2. The unnamed video interrupt service routine (flag decode order). Differs in UST sampling, which happens after two type tests
-   rather than at entry, and in the store of that sample to `2736(s7)`, both read in K35; the link from that store to the event is inferred.
+   rather than at entry, and in the store of that sample to `2736(s7)`, both read in K35 and traced to the posted event.
 3. `xtdigvid_ioctl` (command dispatch, the CLINK send and receive cases, the reset case). The reset case and the CLINK send were
    read in K35; the rest by constants only.
 4. `xtdigvid_post_event`: differs in the UST branch, read in K35; the remainder carried.
@@ -111,13 +111,10 @@ Each is derived in this unit and none is confirmed by a second reader. Addresses
    slot's relocation, inferred), so the initial value is 0; the allocation was not traced to a loader.
 5. K35 and K27 contain no multiply by 12 of the extended counter where K30 has two (K30 0x316e0 and 0x3559c). An instruction search
    for the shift-subtract-shift form finds it twice in K30 and nowhere in K27 or K35, with equal counts of multiplies and of loads of 12
-   in all three, and K35 at 0x31684 and 0x35b24 passes the counter unscaled. Not a full trace.
-6. For chimera types other than 0 and 3 the service samples the host clock (`update_ust`, `get_ust_nano` into `sp+16`) after two type
-   tests, not at entry (K35 0x34f28 to 0x34fdc). The first test is on `get_chimera_type` of the value `get_nasid` returns, for 3; the second
-   is `get_chimera_type` again, for 0. The `jalr t9` at 0x34f28 is `get_nasid`: `t9` is built at 0x34e84 to 0x34e9c from relocations that
-   name it. The sample is loaded at 0x3bc80 and stored to `2736(s7)` by the delay-slot store at 0x3bc88, reached from the branches at
-   0x3bb3c and 0x3bb44. The link from that store to the event posted by `xtdigvid_post_event` (0x10d68 to 0x11cec) is **inferred**; the
-   loads of `2736(s7)` at 0x353e8, 0x35b24, 0x3982c and 0x3baf0 were not traced to it.
+   in all three, and K35 at 0x31684 and 0x3baf0 passes the counter unscaled. Not a full trace.
+6. Resolved. For chimera types other than 0 and 3 the service takes host clock samples (K35 0x34f28 to 0x34fdc, 0x367c8
+   to 0x36810), stores one to `2736(s7)` at the field interrupt (0x355e4, 0x3bc88), and the completion copy (0x31bdc) and
+   `xtdigvid_post_event` (0x10d68 to 0x10d84) carry it to the event unscaled.
 7. K35 has no Xbow arbitration write and no `xtdigvid_xbow_arb_reg_enable`, and K35's register-touching routines have the same
    constants as K30's (the method of README section 2; a second reader should re-run it, and read the K35 bodies of the five routines
    of section G). Both negatives come from constant and pattern search, not a full trace.

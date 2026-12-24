@@ -157,7 +157,8 @@ The completion routine stores `(status & 4) | 2` in the slot status and releases
 where `c` is the field counter; `fresh`, true when less than 1 ms (1,000,000 ns) of host time has passed since the last
 field interrupt was processed; the mode halfwords `progressive`, `ffmode`, `interleaved` from the raster block. With `p` the
 previous field counter, `E` the extended ring word 0 and `E_p` its previous value, the pair assigned to the buffer is
-(established; K30 addresses in the last column):
+(established; K30 addresses in the last column). On K35 node types other than 0 and 3, `E` and `E_p` are instead host clock
+samples in nanoseconds, used unscaled ([video-paths.md](video-paths.md) section 8):
 
 | Mode | Condition | MSC | UST source | K30 |
 |---|---|---|---|---|
