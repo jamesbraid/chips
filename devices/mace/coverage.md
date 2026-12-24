@@ -107,8 +107,8 @@ that IRIX means the same), then move bytes one at a time at the
   (the branch at `0x214`) does not set it, so on that path the value comes from the caller and is unknown. A second block (`0x6f0` to `0x700`)
   loads the byte at `0xbf3a3f07`, adds one and stores it back at the same lane-7 address (register `0x3f`). It runs when bit 22 (`0x400000`)
   of the CP0 Status value saved at `0x558` and restored at `0x618` is set (the branch at `0x694`). These addresses are not in the span the
-  kernel loop covers, and under a one-byte step they would not be one slot each. The `firmware` segment (74,635 words from file offset `0x9348`,
-  load base `0x81000000`) has 13 `lui 0xbf3a` sites; a decode of the loads and stores that use each result gives only the time, alarm and
+  kernel loop covers, and under a one-byte step they would not be one slot each. The `firmware` segment (74,634 words from file offset `0x9348`,
+  address `0x81000048`) has 13 `lui 0xbf3a` sites; a decode of the loads and stores that use each result gives only the time, alarm and
   A, B and C registers (displacements `0x000` to `0xc00`) and the bank-1 registers `0x4800` to `0x4b00`, never `0x0e00` to `0x3f00`. Grade:
   **inferred** that the register file is at 256-byte spacing and that the kernel loop's step of one byte lands every index on register
   `0x0e`, because the PROM's use is software evidence and no read-back was measured. What the PROM keeps in registers `0x37` to `0x3f`

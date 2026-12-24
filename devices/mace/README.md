@@ -564,14 +564,15 @@ word `SHDR`, a length word at +4 (`0x4000`, `0x400`, `0x4d44`, `0x5fffc`, `0x388
 a version string at +0x2c ("1.0" for the first three, "4.18" for `firmware` and `version`) and a per-segment check word at +0x34
 (`0x8cb4693c`, `0x131811ae`, `0xc516c9e5`, `0x82b4a297`, `0x012d56b7`; the public decompiler calls these checksums, not verified here). Only the
 `firmware` record carries two more words, the load address `0x81000000` at +0x38 and the code length `0x48e70` (298608 bytes) at
-+0x3c; the code starts at +0x40, file offset `0x9348`. This first subsection is plain code: all 74,652 words from `0x9348` for 298608 bytes
-decode as instructions and all 4,989 `jal` and `j` targets lie inside `0x81000000` to `0x81048e70`. The rest of the segment (file
-offset `0x521b8` on, up to the next record) holds the strings and tables, as further subsections with their own headers that
++0x3c. The segment begins eight bytes before the record, at file offset `0x9300`, with a branch over the header, and `0x9300` loads at
+`0x81000000`; the code starts at file offset `0x9348`, address `0x81000048`. This first subsection is plain code: the 74,634 words from
+`0x9348` to `0x52170` (`0x9300` plus the length) decode as instructions and all 4,989 `jal` and `j` targets lie inside `0x81000000` to
+`0x81048e70`. The rest of the segment (file offset `0x52170` on, up to the next record) holds the strings and tables, as further subsections with their own headers that
 were not decoded here (the public decompiler documents three subsections with separate load addresses); the message text
 ("checksum", "date", "boot [-f FILE] [-n] [ARGS]") is readable there. The first instructions copy
 the arguments, build a stack at `0xa13fc000` and call `0x81040d28`. Loading the body at `0x81000000` (a KSEG0 address) is what makes
 absolute branches resolve; read at any other base the code looks like data. No decompression is involved; the scan only needs a PROM
-image entry with this base. The `sloader` and `post1` segments (which start with code in place of the extra two words) were not decoded here, except the `sloader` stores to calendar-clock user RAM read for [the coverage page](coverage.md); a decode of both for MACE and CRIME accesses is not done. Counted over the 298608 bytes at `0x9348`
+image entry with this base. The `sloader` and `post1` segments (which start with code in place of the extra two words) were not decoded here, except the `sloader` stores to calendar-clock user RAM read for [the coverage page](coverage.md); a decode of both for MACE and CRIME accesses is not done. Counted over the words from `0x9348` to `0x52170`
 (established): 20 `lui` loads of the CRIME window base (`0xb400....`) and 74 of the MACE bases `0xbf08` (13), `0xbf28` (8), `0xbf30` (10), `0xbf31`
 (16) and `0xbf32` (27). Also in the segment and not counted in the 74: 24 `lui 0xbf33`, 13 `lui 0xbf3a`, and one each of `0xbf10`, `0xbf18`
 and `0xbf20`; which routines reach them is under "Bring-up sequence"; their roles are not read. The layout agrees with the independent public decompiler of this image (its notes give the same load address,

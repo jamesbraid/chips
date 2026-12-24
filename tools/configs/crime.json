@@ -160,12 +160,12 @@
    "dis": "work/dis/ip32-prom-segment.s",
    "path": "root/firmware/ip32prom.image",
    "kind": "raw",
-   "offset": "0x9348",
+   "offset": "0x9300",
    "length": 298608,
    "vma": "0x81000000",
    "arch": "mips:isa64",
    "split": "jr31",
-   "note": "IP32 PROM firmware segment: file offset 0x9348, 298608 bytes, plain code at 0x81000000 (devices/mace/README.md, IP32 PROM image layout)",
+   "note": "IP32 PROM firmware segment: file offset 0x9300, 298608 bytes, loaded at 0x81000000; a branch and the segment header, then code from 0x81000048 (devices/mace/README.md, IP32 PROM image layout)",
    "const_windows": [
     {
      "lo": "0xffffffffb4000000",
