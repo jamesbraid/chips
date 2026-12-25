@@ -64,8 +64,8 @@ not settled, with the route that would settle it. No fact here was measured on a
   bytes. **Unknown**: the true width of one select's decode window (a schematic or an IOC3 byte-bus description
   would settle it) and whether the IOC3 forwards wider accesses.
 - **Established**: on the O2 the same part is directly mapped through MACE, one register per 0x100
-  bytes in byte lane 7 (IRIX 6.5.30 and Linux both address it that way). That the part is a DS1685-family
-  die is **inferred** from the register set. The path is covered in [coverage-mace.md](../mace/coverage.md) and
+  bytes in byte lane 7 (IRIX 6.5.30 and Linux both address it that way). The MACE 2.0 specification names it an external
+  Dallas DS1687 (printed page 121); no held reading of a board confirms the fitted part. The path is covered in [coverage-mace.md](../mace/coverage.md) and
   the MACE README, not here.
 
 ## Banks and the update cycle
@@ -460,7 +460,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 9 gaps fixed, 9 hardware-only, 10 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
+Last read at 5fc579d8fb4f on 2026-12-25: 1 gaps fixed, 9 hardware-only, 10 model approximations listed below.
 
 - Power-up state: the model starts in bank 0, binary (BCD on O2), 24-hour, RAM zero and VRT/VRT2 set; the datasheet gives none of these.
 - Reset: the model keeps bank, SET and RAM and clears PAB, though no PAB value is stated for an ordinary power-up.
