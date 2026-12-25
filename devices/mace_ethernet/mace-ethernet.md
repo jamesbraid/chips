@@ -75,7 +75,9 @@ what the chip does. No capture is used.
 - The interface drives CRIME interrupt slot 3 (established, [mace] 179).
 - Flags 3, 4 and 7 each stop DMA and are called fatal (established, [mace] 72).
   Flag 6 means a packet arrived while the cluster FIFO was empty and could not
-  be queued (established, [mace] 72).
+  be queued (established, [mace] 72). What happens to the frame, and what
+  software does, is under
+  [Receive cluster underflow](driver-questions.md#receive-cluster-underflow).
 - The transmit-empty and receive-threshold flags follow their conditions rather
   than staying latched, although page 72 describes write-one-to-clear for flags 0
   to 7 (established from software; see [driver-questions.md](driver-questions.md)). The IRIX handler loops while any of status bits 7:0 is set. It
@@ -102,7 +104,8 @@ what the chip does. No capture is used.
   transmit interrupts (established, [mace] 73). Page 72 calls the memory-error and
   abort flags fatal, so ring empty, user request and link failure (status bits 0 to
   2) are inferred to be the masked ones ([mace] 72 and 73). Whether masking stops a
-  flag from setting or only keeps it off the interrupt output is unknown.
+  flag from setting or only keeps it off the interrupt output is unknown. See
+  [what gates the flags](driver-questions.md#what-gates-the-threshold-and-link-failure-flags).
 - Receive DMA runs when bit 15 is set. Clearing it masks the receive interrupt
   (established, [mace] 73).
 - Gathering is requested with bit 11. The page calls it an attempt to gather
@@ -589,6 +592,12 @@ Linux also acknowledges it explicitly (`meth.c:452-465`), which works either way
 
 No held document or software answers these.
 
+- When within a frame receive cluster underflow is set, whether a short frame
+  can wait for a cluster, and whether the flag returns after an acknowledge with
+  no new frame (see
+  [driver-questions.md](driver-questions.md#receive-cluster-underflow)).
+- Whether the core reset stops link-failure scanning, and whether a masked flag
+  still sets its status bit.
 - Whether a diagnostic write feeds back into the Ethernet condition that drives
   the group, and whether the chip ever sends the group value again without a change.
 - Whether any reset clears a diagnostic value that was written.

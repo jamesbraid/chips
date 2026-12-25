@@ -1,7 +1,8 @@
 # O2 MACE Ethernet: what drivers and diagnostics settle
 
 This page answers questions the [register page](mace-ethernet.md) leaves open:
-transmit abort, forced collisions, the receive threshold, the registers from
+transmit abort, forced collisions, the receive threshold, receive cluster
+underflow, what gates the threshold and link-failure flags, the registers from
 `0xa0` to `0xf8`, the multicast hash test bit, receive status flags and receive
 memory errors. An O2 model implementer needs each of them.
 
@@ -103,6 +104,75 @@ register (established as a software requirement).
   requirement, [ko] 0x1bc0 to 0x1bd0).
 - This overrules the register page's reading that a disabled output leaves its
   event latched. What the other flags do is unchanged.
+
+## Receive cluster underflow
+
+Status bit 6 is the flag for a frame the block could not queue because the
+cluster FIFO was empty ([mace] 72). Unlike flags 3, 4 and 7, page 72 does not
+say it stops DMA.
+
+- **When it is set.** It takes both an empty FIFO and an arriving frame
+  (established, [mace] 72). The IRIX driver reads the flag the same way, as an
+  empty cluster list (established from software, IRIX source). That it does not
+  wait for the internal receive buffers to fill is inferred: that event has its
+  own fatal flag, bit 7. The point within the frame at which it is set is
+  **unknown**.
+- **The frame.** It is dropped (inferred). Page 72 says it could not be queued,
+  and the IRIX driver counts an input error for the flag (established from
+  software, [ko] 0x137c to 0x1390). The block diagram draws two 256-byte
+  receive buffers in front of memory ([mace] 82), so whether a short frame can
+  wait there for the next posted cluster is **unknown**.
+- **Further frames.** Each later frame that finds the FIFO empty sets the flag
+  again (inferred from "new packets arrived", [mace] 72). Whether it comes back
+  after an acknowledge with no new frame is **unknown**. Page 72 words it as an
+  event, and bit 5 as a condition that is valid, which favours no (inferred).
+  Linux acknowledges the flag and turns receive DMA off until its receive pass,
+  with a comment that more underflow interrupts would otherwise loop the handler (established from
+  software, `meth.c` at `db2ddb871435`, unchanged in substance since
+  2.6.12-rc2). The comment does not say whether traffic causes them.
+- **DMA, count and pointers.** Receive DMA keeps running (inferred, [mace] 72;
+  the IRIX driver goes on receiving without rewriting DMA control). The count
+  stays zero and neither index moves: hardware never underflows the FIFO and
+  takes an entry only when DMA into its cluster completes (inferred, [mace] 75
+  and 80).
+- **IRIX driver.** It first takes the completed clusters and reposts, then
+  shortens the receive interrupt delay by one count if it is above zero, counts
+  an input error and an underflow, and writes `0xc0` to `0x0c`, which clears
+  bits 6 and 7 (established from software, [ko] 0x1310 to 0x1390 and 0x1b44 to
+  0x1b64). It resets the block for bit 7 only ([ko] 0x1394 to 0x13b8). It tracks
+  the five-bit read alias ([ko] 0x2098), so it can tell sixteen used clusters
+  from none without this flag.
+- **Diagnostics and PROM.** The diagnostic's loopback packet test checks bits
+  3, 7 and 5 and not bit 6 (established, [ide] 0xa00db614, 0xa00db638 and
+  0xa00db65c). The standalone network driver in the IRIX source never reads
+  interrupt status; the stock PROM binary was not traced for it.
+- **Linux.** Its receive loop compares a four-bit read index with its own, so
+  after all sixteen clusters fill the two look equal. With the flag set it steps
+  the index back by one, takes fifteen clusters and reposts them; the last one
+  follows on the next pass (established from software, `meth.c` receive path).
+  Without the flag, the threshold condition stays true and nothing is reposted.
+
+A silicon observation, or a later specification or erratum, would settle the
+unknowns here.
+
+## What gates the threshold and link-failure flags
+
+| Flag | Receive DMA enable | Transmit DMA enable | MAC core reset |
+| --- | --- | --- | --- |
+| 5, receive threshold | masked when clear (established, [mace] 73) | no dependence (inferred) | no dependence (inferred) |
+| 2, link failure | no dependence (inferred) | masked when clear (inferred, [mace] 73) | **unknown** |
+
+- Page 73 says a clear receive enable masks "receive interrupts", and a clear
+  transmit enable masks "non-fatal transmit interrupts". Whether masking keeps
+  the status bit clear or only keeps it off the interrupt line is **unknown**.
+- Bit 2 is established as the link-failure flag, raised when the PHY reports a
+  failed link and MAC control bit 7 enables the scan ([mace] 71 and 72). Only
+  its masking by the transmit enable is inferred: page 72 lists it as a
+  transmit condition and does not call it fatal.
+- The core reset drives the MAC110 core ([mace] 71). The cluster FIFO belongs to
+  the receive DMA logic, outside that core ([mace] 80 and 82), hence bit 5's
+  entry. The document does not say whether the link scan runs while the core is
+  in reset.
 
 ## Registers from 0xa0 to 0xf8
 
