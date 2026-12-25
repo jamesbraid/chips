@@ -22,7 +22,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | interrupts | [Interrupts](mace-audio.md#interrupts) |
 | DMA and descriptor formats | [DMA rings](mace-audio.md#dma-rings), [Sample words in memory](mace-audio.md#sample-words-in-memory) |
 | byte order | [Byte order](mace-audio.md#byte-order) |
-| error behaviour | [DMA rings](mace-audio.md#dma-rings) (underflow and overflow are fatal until channel reset) |
+| error behaviour | [DMA rings](mace-audio.md#dma-rings) (FIFO underflow and overflow are fatal until channel reset; a full or empty ring is not an error) |
 | timing and ordering | [Serial link](mace-audio.md#serial-link), [Reset and startup](mace-audio.md#reset-and-startup), [Time stamps](mace-audio.md#time-stamps) |
 | revision differences | Unknown: whether MACE 1.0 audio differs from 2.0 (the 2.0 specification records no audio change); would be settled by a MACE 1.0 specification (none held, Library search found none) or a first-revision O2 register capture - see [Revision differences](mace-audio.md#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations and workarounds](mace-audio.md#software-expectations-and-workarounds), [Bring-up sequence](mace-audio.md#bring-up-sequence) |
@@ -42,7 +42,7 @@ Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 4 hardware-only, 14 model
 - The codec-present bit reads 1 from machine reset, against a spec reset of 0. Partial: why bit 1 is set before the serial clock runs.
 - Engine-owned pointers ignore software writes only while DMA is enabled. Partial: whether an engine-owned pointer ignores software writes while DMA runs.
 - MSC keeps counting while DMA is disabled; only channel reset stops it. Partial: whether MSC counts while DMA is disabled.
-- Capture staging holds 4 pairs; a fifth pair is dropped and the channel stops. Partial: the capture FIFO depth and whether a late pair is dropped or overwritten.
+- Capture staging holds 4 pairs; a fifth pair is dropped and the channel stops. A full ring should not take this path: it loses pairs without stopping the channel ([DMA rings](mace-audio.md#dma-rings)). Partial: the capture FIFO depth and whether a late pair is dropped or overwritten.
 - Capture memory failures do not set bit 3; only the FIFO overflow does. Partial: whether a capture memory failure is reported through bit 3.
 - Playback never underflows: each block is fetched at the codec request, so the fatal underflow is not modelled. Partial: the physical playback refill latency.
 - Clipping follows the printed rule on every input. Partial: whether silicon clips every input this way.

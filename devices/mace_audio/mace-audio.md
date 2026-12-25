@@ -26,6 +26,8 @@ model behaviour, not hardware evidence.
 - **[a3]** The IRIX 6.5.30 O2 audio driver object `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`, read from its
   symbols and disassembly. It shows what software expects of the board and does not prove
   the wiring. Its port table is in [software/kernel/audio-drivers.md](../../software/kernel/audio-drivers.md).
+- **[kdsp]** The IRIX 6.5.30 audio framework archive `IP32/usr/cpu/sysgen/IP32boot/kdsp.a`, member `kdsp_di.o`,
+  read from its disassembly. Addresses given for it are offsets in that member's text.
 - **[linux]** Linux `sound/mips/sgio2audio.c` and `sound/mips/ad1843.c` at `db2ddb87143`.
 - **[g711]** ITU-T G.711 (11/1988), tables 1a/1b (A-law) and 2a/2b (mu-law).
 
@@ -102,6 +104,42 @@ model behaviour, not hardware evidence.
 - Control register bits 8:2, 15:9 and 22:16 read back the capture write pointer and the two playback read
   pointers, the pointers the engines own (established, [mace] 62, table 27).
 
+### What IRIX does with the causes
+
+All addresses are text offsets in `a3_dd.o` unless `kdsp_di.o` is named.
+
+- The driver installs one handler, `a3_err_intr` at `0x2618`, on CRIME slot 6 (`a3_start_subsys` calls
+  `setcrimevector` at `0x378`) (established).
+- The handler reads the peripheral status register (`0x262c`) and tests only bit 1, the volume latch (`0x2638`).
+  With the bit clear it returns (`0x263c` to `0x269c`). With it set it removes bit 1 from the peripheral mask
+  (`0x2644` to `0x2668`) and schedules the volume routine `a3_do_volume` (`0x268c`), which adds bit 1 back once
+  the buttons are released (`0x21a0` to `0x21c4`). It has no branch for bit 0 or bits 2 to 7, so it does nothing
+  for capture overflow or a playback error (established).
+- The audio bits the driver adds to the mask at `0x1f310018` are bit 1 alone. The word is `2` in the device
+  record's initial data (offset 480), ORed in by `a3_start_subsys` (`0x388` to `0x3b8`), cleared to zero first if
+  a volume latch cannot be cleared (`0x420` to `0x430`), and removed by `a3_shutdown` (`0x26e4` to `0x270c`).
+  So the threshold causes (2, 4, 6) and the error causes (3, 5, 7) are never enabled (established; the other
+  writers of the mask, listed on [the MACE page](../mace/README.md), set bits outside 0 to 7).
+- The driver still fills each channel's threshold field: `a3_create_device` picks 6 (full) for capture and 4
+  (empty) for both playbacks (`0xc18`, `0xd90`, `0xda8`, stored at `0xcb4`), and `a3_start_dma` writes it with DMA
+  enable (`0x2a2c` to `0x2a3c`; `0x2c0` capture, `0x280` playback) (established). With the causes masked this
+  interrupts nothing.
+- Ring progress is polled. `kdsp_timercallback` (`kdsp_di.o` `0x0`) calls `a3_update_subsys` (`0x2df8`), which
+  reads the control register and takes the three engine pointers from its alias fields (`0x2e10` to `0x2e58`),
+  then `a3_update_dev` (`0x2e6c`) and `a3_writeback_rb` (`0x2f4c`), which turn them into ring progress and write
+  the software-owned pointer (`0x2f8c`). None of these reads the peripheral status register, and `kdsp.a` never
+  forms an address in the MACE audio or peripheral blocks (established).
+- **Nothing restarts a running channel.** The only channel-reset pulse is in `a3_start_dma` (`0x29dc` to `0x2a04`:
+  write `0x400`, wait 5 us, write 0), on the path taken when the driver's running flag is clear. With the flag set
+  it re-reads the hardware pointer and rewrites the software pointer (`0x2930` to `0x2990`). `a3_stop_dma`
+  (`0x2ab8`) writes 0, which freezes the channel without resetting it. The framework calls start when it makes a
+  connection (`connlist_insert`, `kdsp_di.o` `0x89fc`) and stop when it deletes one (`connlist_delete1`,
+  `0x91ac`) (established). A channel the engine stopped with a fatal error would therefore stay stopped until its
+  connection is closed and another one starts it (inferred from these paths).
+- A playback underflow is not detected either: the driver has no test for one, and the specification assigns it
+  no peripheral status bit (established for the driver; [mace] 125 lists only threshold and memory-error causes
+  for playback).
+
 ## DMA rings
 
 - Ring address: the shared base in bits 31:15 of the ring-base register, then
@@ -125,24 +163,24 @@ model behaviour, not hardware evidence.
 - A playback underflow, where the ring is not empty and the outgoing FIFO was
   not refilled in time, is fatal. No pointer moves, DMA does not restart on
   late data, and only a channel reset clears it (established, [mace] 66).
-- A capture overflow stops the channel like a playback underflow does. The
-  spec text for it is the interrupt cause alone: "DMA has stopped, fatal
-  error" ([mace] 125). It gives no recovery step, and the channel reset bit
-  is the only documented way back to idle, flushing the FIFOs ([mace] 64,
-  table 33). The Linux driver registers an error handler for each of the three
-  channels, named `Capture Overflow` for capture, that disables the channel
-  and starts it again, and its start path pulses the channel reset first
-  (`snd_sgio2audio_error_isr`, `snd_sgio2audio_dma_start`; established, [linux]), which agrees with the reset-only recovery.
-- Unknown: what makes the capture FIFO overflow. A full ring stops the write
-  pointer from advancing ([mace] 66), the codec keeps delivering pairs, and
-  the cause then fits an overflow of the internal FIFO behind the stalled
-  ring (inferred). The FIFO depth, whether a late pair is dropped or
-  overwritten, and whether the sample counter keeps counting past the stop
-  are not in any source held; a capture run past a full ring on a real O2, reading the error bit, pointers and counter, would settle them. No shipped code reads the cause: the IRIX
-  driver `a3_dd.o` reads the status register only for the volume bit.
-  Smallest test: start capture and never advance the read pointer; poll
-  status bit 3, the depth register and the write pointer every few
-  milliseconds until the cause sets, then reset the channel.
+- The capture error is the internal DMA FIFO overflowing: "DMA has stopped, fatal error" ([mace] 125, peripheral
+  status bit 3) (established). The specification names no latch-clearing write for bit 3; the status register
+  is read-only and audio causes are cleared inside the audio block ([mace] 62). Channel reset, which flushes the
+  FIFOs and drops the channel's interrupt output ([mace] 64, table 33), is the only documented way out (inferred).
+  The Linux driver handles the cause by stopping the channel and starting it again with a reset pulse
+  (`snd_sgio2audio_error_isr`, `snd_sgio2audio_dma_start`; established, [linux]).
+- **A full capture ring is not that error** (inferred). The specification treats full as an ordinary state: DMA
+  starts again by itself when software moves its pointer off full ([mace] 66), and MSC keeps counting pairs
+  while the ring is full ([mace] 63). Its fatal FIFO case for playback is likewise a ring that could be serviced
+  but was not refilled in time ([mace] 66), and its video FIFO overflow is memory failing to keep up with the
+  stream ([mace] 35 and 36). So while the ring is full the write pointer holds one block short of the read
+  pointer, the full-threshold condition is true, pairs that do not fit are lost, and capture resumes when the
+  read pointer advances. Bit 3 is for the engine failing to drain its FIFO into a ring that has room.
+- For the IRIX driver a full ring is harmless apart from the lost samples: it sees 4,064 bytes waiting, copies
+  them and moves the read pointer (inferred from the polled path above).
+- Unknown: the capture FIFO depth, how long memory must stall to overflow it, and whether pairs that arrive
+  during a full ring are dropped or partly held. The audio, peripheral and interrupt chapters of [mace] were
+  searched, and no shipped driver read here reads bit 3 other than Linux's handler.
 - Channel reset holds the control register at `0x400` and clears the registers,
   the FIFO and the MSC count. Disabling DMA freezes the channel state without
   changing it (established, [mace] 64, table 33).
@@ -590,9 +628,8 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 
 ## Software expectations and workarounds
 
-- The IRIX audio driver (`a3_dd.o`) reads the peripheral status register only for the volume bit, never reads the
-  capture overflow cause, and masks the level-triggered volume interrupt in the ISA mask to silence it
-  (established; [the MACE page](../mace/README.md#other-sequences-established)).
+- The IRIX audio driver enables and tests the volume cause alone and polls the ring pointers
+  ([What IRIX does with the causes](#what-irix-does-with-the-causes)).
 - Workarounds: Linux restarts a channel from its error handler by disabling it, pulsing channel reset and enabling
   it again, and pads each codec access with a 200 microsecond wait. No published errata for the audio block exists
   in the MACE 2.0 specification (no errata section, [mace] 167 lists host-bridge bugs only), so the list of
@@ -679,6 +716,6 @@ reset release with no new command in IRIX), so an early pass is a stale word, no
 - Whether silicon applies the 24-to-16-bit clip rule as printed for every input.
   Settled by: playing boundary samples through a real O2 and capturing the codec output.
 - What the codec's XCTL0 and XCTL1 pins and its external sync input connect to; see Codec topology.
-- What makes the capture FIFO overflow, and whether it drops or overwrites
-  samples (see DMA rings).
+- The capture FIFO depth, the stall that overflows it, and what happens to pairs while the ring is full (see
+  DMA rings).
 - Which codec output pin feeds which O2 connector: a reading exists but no source confirms the wiring (see Analog routing and levels). Settled by an O2 audio-board schematic, or by continuity from each codec output pin to its connector.
