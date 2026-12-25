@@ -272,18 +272,18 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 3223e009a651 on 2026-12-24: 8 gaps fixed, 11 hardware-only, 13 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
+Last read at 5fc579d8fb4f on 2026-12-25: 0 gaps fixed, 12 hardware-only, 13 model approximations listed below.
 
-- Mask resets to 0 in the model; the page leaves the mask reset unknown. Partial: the mask's power-on value.
-- Status powers on as 0x1400 in the model (poll bits 10 and 12 set while the PS/2 ports are idle); the page prints no status reset. Partial: the status value after reset.
-- Poll bits 10 and 12 do not raise CRIME slot 5 when unmasked. Partial: whether the polls raise slot 5 when unmasked.
-- Misc bits 6, 7 and 8 (DP-RAM enable, timer test, SA20 enable) are not modeled: writes are logged and dropped, reads are zero. The page states them as established.
-- DP-RAM is absent: reads are zero and writes are dropped. Partial: DP-RAM contents after reset and which software reads them.
-- Parallel DMA registers at 0x4000 to 0x4018 are absent and read zero; the control register reads 0 where the page gives reset 0x4 (established).
-- No parallel engine exists, so status bits 16 to 19 never set. The page gives their meanings as established.
-- Writes to status bits 0 to 12 and 16 to 19 are logged and have no effect. Partial: what writing one to bit 16 does.
-- Ring base changes to bits 31:15 are refused, and logged, while any serial channel is out of reset. Partial: whether the ring base may change while serial channels run.
-- Byte, halfword and word accesses to ring base, status and mask read zero and writes are dropped, so the word writes to ring base in `ide.IP32` do nothing, against the page's inferred expectation. Partial: what narrow accesses do on a part.
-- Miscellaneous register with the O2 word option: the high half of a 4-byte read is zero and the low half is the register; without the option a 4-byte access is a bus error. Partial: the high-half value of a 4-byte read.
-- Miscellaneous bit 1 takes its level from the launcher, with no QEMU default. Partial: the level a board in normal use reads, and which jumper position gives it.
-- Gap offsets read zero and do not alias another register. Partial: which register each gap offset aliases.
+- The mask resets to 0; the page leaves the mask reset unknown.
+- Status powers on as 0x1400 (poll bits 10 and 12 set while the PS/2 ports are idle); the page prints no status reset.
+- Poll bits 10 and 12 do not raise CRIME slot 5 when unmasked; the page leaves this unknown.
+- Miscellaneous bits 6, 7 and 8 (DP-RAM enable, timer test, SA20 enable) are not modelled: writes are logged and dropped, reads are zero. The page states them as established.
+- DP-RAM is absent: reads are zero and writes are dropped; the page leaves its contents unknown.
+- The parallel DMA registers at 0x4000 to 0x4018 are absent and read zero, so the control register reads 0 where the page gives reset 0x4.
+- No parallel engine exists, so status bits 16 to 19 never set.
+- Writes to status bits 0 to 12 and 16 to 19 are logged and have no effect, including bit 16, which is read/write on the part.
+- Ring base changes to bits 31:15 are refused, and logged, while any serial channel is out of reset; the page leaves this unknown.
+- Byte, halfword and word accesses to ring base, status and mask read zero and their writes are dropped, so the word writes to the ring base in `ide.IP32` do nothing.
+- The miscellaneous register takes a 4-byte access only with the O2 word option (zero high half, register in the low half); without it the access is a bus error.
+- Miscellaneous bit 1 follows the `password-clear-input` machine property, which defaults to 0; the page infers a board in normal use reads 1.
+- Gap offsets read zero and do not alias another register.
