@@ -6054,7 +6054,7 @@
 {"doc":"platforms/ip20/audio-microcode.md#folded-dma-mode-and-the-unexplained-hpc1-bits","grade":"named-only","row":28446,"section":"Folded DMA mode and the unexplained HPC1 bits","state":"To do"}
 {"doc":"platforms/ip20/audio-microcode.md#folded-dma-mode-and-the-unexplained-hpc1-bits","grade":"named-only","row":28454,"section":"Folded DMA mode and the unexplained HPC1 bits","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":28464,"section":"IRIX 6.5","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":28465,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":28465,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":28466,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":28470,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":28474,"section":"IRIX 6.5","state":"To do"}
@@ -6077,7 +6077,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28545,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28548,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28550,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":28553,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28555,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":28557,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28562,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28563,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28564,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -11070,7 +11072,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":59017,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":59019,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":59024,"section":"IP30 boot set","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":59028,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":59028,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":59029,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":59033,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":59037,"section":"IRIX 6.5","state":"To do"}
@@ -11093,7 +11095,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59108,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59111,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59113,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":59116,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59118,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":59120,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59125,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59126,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59127,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -14734,7 +14738,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":81111,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":81113,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":81118,"section":"IP30 boot set","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":81122,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":81122,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":81123,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":81127,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":81131,"section":"IRIX 6.5","state":"To do"}
@@ -14757,7 +14761,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81202,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81205,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":81210,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81212,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":81214,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81219,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81220,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81221,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -16626,7 +16632,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":92133,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":92135,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":92140,"section":"IP30 boot set","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":92144,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":92144,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":92145,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":92149,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":92153,"section":"IRIX 6.5","state":"To do"}
@@ -16649,7 +16655,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92224,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92227,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92229,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":92232,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92234,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":92236,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92241,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92242,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92243,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -17512,7 +17520,7 @@
 {"doc":"devices/mace_audio/mace-audio.md#sample-rates","grade":"named-only","row":95152,"section":"Sample rates","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#codec-topology","grade":"named-only","row":95153,"section":"Codec topology","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#sample-rates","grade":"named-only","row":95154,"section":"Sample rates","state":"To do"}
-{"doc":"devices/mace_audio/mace-audio.md#sample-rates","grade":"named-only","row":95155,"section":"Sample rates","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":95155,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95156,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":95157,"section":"","state":"To do"}
 {"doc":"devices/ad1843/README.md#common-questions-answered-o2-use","grade":"named-only","row":95158,"section":"Common questions, answered (O2 use)","state":"To do"}
@@ -17540,13 +17548,13 @@
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95180,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95181,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95182,"section":"Other rows","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95183,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":95183,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"understood","row":95184,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"Done"}
 {"doc":"devices/mace_audio/mace-audio.md#sample-rates","grade":"named-only","row":95185,"section":"Sample rates","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#sample-rates","grade":"named-only","row":95186,"section":"Sample rates","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95187,"section":"Other rows","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95188,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95189,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":95188,"section":"What IRIX does with the causes","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":95189,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95190,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":95191,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":95192,"section":"","state":"To do"}
@@ -19112,7 +19120,7 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":103709,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":103710,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":103711,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":103712,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":103712,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":103713,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":103717,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":103721,"section":"IRIX 6.5","state":"To do"}
@@ -19135,7 +19143,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103792,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103795,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103797,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":103800,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103802,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":103804,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103809,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103810,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103811,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -22554,7 +22564,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":117113,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":117115,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":117120,"section":"IP30 boot set","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":117124,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":117124,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":117125,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":117129,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":117133,"section":"IRIX 6.5","state":"To do"}
@@ -22577,7 +22587,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117204,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117209,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":117212,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117214,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":117216,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":117220,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":117221,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117223,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -25475,7 +25487,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":129378,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":129380,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":129385,"section":"IP30 boot set","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":129389,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":129389,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":129390,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":129394,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":129398,"section":"IRIX 6.5","state":"To do"}
@@ -25498,7 +25510,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129469,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129472,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129474,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":129477,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129479,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":129481,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":129485,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":129486,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129488,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -29119,7 +29133,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":143826,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":143828,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":143833,"section":"IP30 boot set","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":143837,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":143837,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":143838,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":143842,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":143846,"section":"IRIX 6.5","state":"To do"}
@@ -29142,7 +29156,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143917,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143920,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143922,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":143925,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143927,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":143929,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":143933,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":143934,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143936,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -39887,7 +39903,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":187182,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":187184,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":187189,"section":"IP30 boot set","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":187193,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":187193,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":187194,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":187198,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":187202,"section":"IRIX 6.5","state":"To do"}
@@ -39910,7 +39926,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187273,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187276,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187278,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":187281,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187283,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":187285,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":187289,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":187290,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187292,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -41866,7 +41884,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":192785,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":192786,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":192789,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":192833,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":192833,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":192834,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":192838,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":192842,"section":"IRIX 6.5","state":"To do"}
@@ -41889,7 +41907,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192913,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192916,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192918,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":192921,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192923,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":192925,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":192929,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":192930,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192932,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -47240,7 +47260,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":219097,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":219099,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":219104,"section":"IP30 boot set","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":219108,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":219108,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":219109,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":219113,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":219117,"section":"IRIX 6.5","state":"To do"}
@@ -47263,7 +47283,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219188,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219191,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219193,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":219196,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219198,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":219200,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":219204,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":219205,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -48901,7 +48923,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":224282,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":224283,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":224286,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":224330,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":224330,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":224331,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":224335,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":224339,"section":"IRIX 6.5","state":"To do"}
@@ -48924,7 +48946,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224410,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224413,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224415,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":224418,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224420,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":224422,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":224426,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":224427,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224429,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -52369,7 +52393,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":240378,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":240379,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":240382,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":240426,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":240426,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":240427,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":240431,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":240435,"section":"IRIX 6.5","state":"To do"}
@@ -52392,7 +52416,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240506,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240509,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240511,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":240514,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240516,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":240518,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240523,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240524,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240525,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -57555,7 +57581,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":266571,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":266573,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":266578,"section":"IP30 boot set","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":266582,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":266582,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":266583,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":266587,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":266591,"section":"IRIX 6.5","state":"To do"}
@@ -57578,7 +57604,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266662,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266665,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266667,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":266670,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266672,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":266674,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":266678,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":266679,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266681,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -59426,7 +59454,7 @@
 {"doc":"devices/scan/README.md#the-command-record","grade":"named-only","row":272807,"section":"The command record","state":"To do"}
 {"doc":"devices/router/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":272808,"section":"What this census covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established","grade":"located","row":272809,"section":"Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (established)","state":"Partial"}
-{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":272852,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":272852,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":272853,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":272857,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":272861,"section":"IRIX 6.5","state":"To do"}
@@ -59449,7 +59477,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272932,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272935,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272937,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":272940,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272942,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":272944,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":272948,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":272949,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272951,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
