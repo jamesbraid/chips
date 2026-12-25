@@ -108,7 +108,7 @@ the loop at 195 sends scratch `0x3b` to `DFDAT`.
 ## The PROM sequencer program
 
 PROM 4.18 (`ip32prom.image`) holds a 1,696-byte program, 424 instructions, at image offset `0x629d0` (address
-`0x810596d0`), SHA-256 `41a35ffa9d41e9651705312d7257816fe872eaa27e81c503f5fdcbc36f2181ac` (established). The bytes match
+`0x810596c0`), SHA-256 `41a35ffa9d41e9651705312d7257816fe872eaa27e81c503f5fdcbc36f2181ac` (established). The bytes match
 the sequencer array in the public IRIX 6.5.7 standalone source.
 
 It is the IRIX program with three instructions removed, at IRIX addresses 099, 09a and 0a1 (established: with branch

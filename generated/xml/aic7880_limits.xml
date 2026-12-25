@@ -2,7 +2,7 @@
 <!-- generated from devices/aic7880/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 210d849abbd0c7690d023da448e589ceebd93c7fe8cda9d61ef7ed5447f0a394 -->
+<!-- input sha256 d2baac2f4b6229c1dfc7b353eacdcc0acd2154e71c369ddd5f13d89f936922d1 -->
 <genxml unit="aic7880_limits" prefix="AIC7880_LIMIT" title="Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes" from="Adaptec AIC-7870 Data Book (sibling, applied to AIC-7880)">
   <doc>The PCI identity of the AIC-7880 and the sizes of its register block, SCB array, queues, sequencer RAM and FIFOs. The names are our own; the values come from the cited AIC-7870 data book, applied to the AIC-7880 as its sibling, and from the public Linux driver's PCI ID table.</doc>
   <constant name="DATA_FIFO_BYTES" value="0x100" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 174 (printed 5-12); sibling"/>

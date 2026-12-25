@@ -1,7 +1,7 @@
 <!-- generated from devices/aic7880/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 210d849abbd0c7690d023da448e589ceebd93c7fe8cda9d61ef7ed5447f0a394 -->
+<!-- input sha256 d2baac2f4b6229c1dfc7b353eacdcc0acd2154e71c369ddd5f13d89f936922d1 -->
 
 # Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes
 
@@ -17,7 +17,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
 | `DATA_FIFO_BYTES` | 0x100 | inferred | Adaptec AIC-7870 Data Book, PDF p. 174 (printed 5-12); sibling | data FIFO capacity, 32 quad words |
-| `PCI_DEVICE_ID` | 0x8078 | established | Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (AIC7870 is 0x7078, AIC7880 is 0x8078); Adaptec AIC-7870 Data Book, PDF p. 108 (printed 4-39), which gives 0x7078 for the AIC-7870 | PCI device ID the public ID table and the shipped driver's registration give the AIC-7880: the AIC-7870 book's 0x7078 with the high byte 0x80; the same sources also list 0x8178 for a board with this chip family, and the O2 chips' own value is not captured |
+| `PCI_DEVICE_ID` | 0x8078 | established | Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (AIC7870 is 0x7078, AIC7880 is 0x8078); Adaptec AIC-7870 Data Book, PDF p. 108 (printed 4-39), which gives 0x7078 for the AIC-7870 | PCI device ID the public ID table and the shipped driver's registration give the AIC-7880: the AIC-7870 book's 0x7078 with the high byte 0x80; the same sources also list 0x8178 for a board with this chip family, and a published O2 hinv lists device 0x8078 for both onboard chips |
 | `PCI_VENDOR_ID` | 0x9004 | established | Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (every entry carries vendor 0x9004); Adaptec AIC-7870 Data Book, PDF pp. 106-107 (printed 4-37 to 4-38) | PCI vendor ID of the chip, 0x9004 (Adaptec); the VENDORID register reads it |
 | `QUEUE_ENTRIES_EXTERNAL` | 0xff | inferred | Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling | queue-in and queue-out FIFO depth with RAMPSM set |
 | `QUEUE_ENTRIES_INTERNAL` | 0x10 | inferred | Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling | queue-in and queue-out FIFO depth with RAMPSM clear |

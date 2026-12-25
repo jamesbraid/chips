@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 210d849abbd0c7690d023da448e589ceebd93c7fe8cda9d61ef7ed5447f0a394 */
+/* input sha256 d2baac2f4b6229c1dfc7b353eacdcc0acd2154e71c369ddd5f13d89f936922d1 */
 /* Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes */
 /* Names are AIC7880_LIMITS_*; name source: ours. */
 #ifndef HW_AIC7880_LIMITS_REGS_H

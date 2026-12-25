@@ -1,7 +1,7 @@
 <!-- generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5fedb3f8df007f6d2571486ddea7aebd033c90e203a827fd7cc6ce51fcd22b4e -->
+<!-- input sha256 930ad8616d2c201c7690578de2d32462c5237eac35f80756d4049c2370362a3e -->
 
 # Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers
 
@@ -159,7 +159,7 @@ SCSI transfer control 1. Holds the bit-bucket and wrap controls, the parity chec
 | 7 | `bitbucket` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 75, 76, 58 (printed 4-6, 4-7, 3-4); sibling | initiator mode only: read and discard bus data, or drive zeros on writes, with no stops on FIFO full or empty |
 | 6 | `swrapen` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 75, 76, 58 (printed 4-6, 4-7, 3-4); sibling | lets STCNT wrap past zero so a transfer can exceed 24 bits; SWRAP status is set at each wrap |
 | 5 | `enspchk` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 75, 76, 58 (printed 4-6, 4-7, 3-4); sibling | enables SCSI parity checking in selection, reselection and information transfer; an error sets SSTAT1 SCSIPERR, and with it clear SCSIPERR reads zero |
-| 4:3 | `stimesel` | inferred | t256=0, ms128=1, ms64=2, ms32=3 | Adaptec AIC-7870 Data Book, PDF pp. 75, 76, 58 (printed 4-6, 4-7, 3-4); sibling | selection time-out interval. The book prints 00 as `256 s` (checked on the page image, printed page 4-7); the public Linux driver documents 256 ms. Whether it is 256 ms or 256 s is unknown. |
+| 4:3 | `stimesel` | inferred | t256=0, ms128=1, ms64=2, ms32=3 | Adaptec AIC-7870 Data Book, PDF pp. 75, 76, 58 (printed 4-6, 4-7, 3-4); sibling | selection time-out interval. The book prints 00 as `256 s` (checked on the page image, printed page 4-7); the public Linux driver and Adaptec's IRIX interface header give 256 ms, so `256 s` is taken as a misprint (inferred). The AIC-7880's measured interval is unknown. |
 | 2 | `enstimer` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 75, 76, 58 (printed 4-6, 4-7, 3-4); sibling | enables the hardware selection timer; on expiry SEL is released and SSTAT1 SELTO is set; when clear, SEL stays on until the sequencer clears it |
 | 1 | `actnegen` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 75, 76, 58 (printed 4-6, 4-7, 3-4); sibling | enables active negation on REQ, ACK and the data outputs during information transfer |
 | 0 | `stpwen` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 75, 76, 58 (printed 4-6, 4-7, 3-4); sibling | drives the termination power control output to the level DEVCONFIG STPWLEVEL selects; also usable as a general-purpose control bit |
