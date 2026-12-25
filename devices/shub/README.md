@@ -70,7 +70,7 @@ A 55-bit free-running counter at `rtc` (clock source, delays, user-mapped by the
 
 ## TLB purge
 
-`ptc` makes the SHub purge a translation range on all processors of a node (**inferred** from the name "purge translation cache"; the kernel's use is the only evidence). The kernel's use is the global TLB flush on SN2: for each node that has a processor running the address space it does the register stores, waits for the PIO write status to drain, and recovers from a deadlock by repeating the stores one node at a time in physical mode. The local node uses the processor's own global purge instruction on SHub 1. On SHub 1 the purge uses two stores per page (control word, address word); on SHub 2 one store (address and region id in the address). After every group of up to 32 (SHub 1) or 7 (SHub 2) nodes it waits for the write count to drain; on a deadlock indication it drops to one node per group. The hardware's purge behaviour (does the SHub issue the purge in the local node's processors too, is it acknowledged) is **unknown**.
+`ptc` makes the SHub purge a translation range on all processors of a node (**inferred** from the name "purge translation cache"; the kernel's use is the only evidence). The kernel's use is the global TLB flush on SN2: for each node that has a processor running the address space it does the register stores, waits for the PIO write status to drain, and recovers from a deadlock by repeating the stores one node at a time in physical mode. The local node uses the processor's own global purge instruction on SHub 1. On SHub 1 the purge uses two stores per page (control word, address word); on SHub 2 one store (virtual address in the data, region id in the store address). After every group of up to 32 (SHub 1) or 7 (SHub 2) nodes it waits for the write count to drain; on a deadlock indication it drops to one node per group. No chip document says what the hardware does (does the SHub issue the purge in the local node's processors too, is it acknowledged): **unknown**; the SHub 2 decode and effect inferred from the kernel are under [TLB purge](shub2.md#tlb-purge-ptc).
 
 ## Linux global TLB purge (SH_PTC)
 
@@ -273,9 +273,9 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 10 hardware-only, 24 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
+Last read at 5fc579d8 on 2026-12-25: 2 gaps fixed, 10 hardware-only, 25 model approximations listed below.
 
-Model approximations (QEMU `sgi-origami` d21ddde88792). SHub 1:
+Model approximations (QEMU `sgi-origami` 21d94fe2eb65). SHub 1:
 
 - `shub_id` resets to NASID 0, revision 3; the chip word takes its revision from it.
 - `SH_SCRATCH1` and its alias are one word, first writer wins.
@@ -304,3 +304,4 @@ SHub 2 (the `altix4700` machine and the `x-shub2-test` fixture):
 - The lock words at `0x188` and `0x208` are read-to-set.
 - The front-side bus configuration reads 0 (200 MHz).
 - Plain rows reset to 0; the rack and slot word and the UART event words read 0, and the L1 transmitter is never busy.
+- The purge register, the Linux interrupt and event rows and the vector engine are not modelled: an access is refused.
