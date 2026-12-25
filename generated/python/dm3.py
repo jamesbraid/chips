@@ -1,7 +1,7 @@
 """generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 bd84755148813408551b151540dd3c27339f1d56a5f7c6067b2c1a93a5e39699
+input sha256 3b2b18c31db96a2c3fd8d65958a85dc7d2af5144b481cb3760acb9f3847790ea
 DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts"""
 
 UNIT = 'dm3'

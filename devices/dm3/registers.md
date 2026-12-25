@@ -1,7 +1,7 @@
 <!-- generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bd84755148813408551b151540dd3c27339f1d56a5f7c6067b2c1a93a5e39699 -->
+<!-- input sha256 3b2b18c31db96a2c3fd8d65958a85dc7d2af5144b481cb3760acb9f3847790ea -->
 
 # DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 
@@ -105,7 +105,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `ixcc_prog_offset` | 0x802814 | rw | 32 | 4 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40af80, 0x40b024, 0x40b108, 0x40b278 (xhdCommitPathControls) |
 | `ixcc_prog_misc` | 0x802834 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b308 (xhdCommitPathControls) |
 | `ixcc_prog_alpha` | 0x80283c | rw | 32 | 2 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b38c, 0x40b42c (xhdCommitPathControls); debug build 0x40e114 to 0x40e170 |
-| `ixcc_prog_coeflo` | 0x80284c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b4e4, 0x40b5a4 (xhdCommitPathControls) |
+| `ixcc_prog_coeflo` | 0x80284c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b4e4, 0x40b5a4 (xhdCommitPathControls); dm2-library 1.1.3 libdigvid.so (sha256 aacf8d4a) xtdigvid_ixcc_reg_values 0x41a3b0, 56-byte rows: 1 at 0x41a3e8, 3 at 0x41a458, 4 at 0x41a490, 9 at 0x41a5a8 |
 | `ixcc_prog_coefhi` | 0x802854 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b4cc, 0x40b588 (xhdCommitPathControls) |
 | `ixcc_prog_coefind` | 0x80285c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b534, 0x40b690 (xhdCommitPathControls) |
 | `oxcc_prog_lut_control` | 0x803004 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x407158, 0x4071c4, 0x4072cc (xhdLUTDownload) |
@@ -115,7 +115,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `oxcc_prog_around` | 0x803044 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b714 (xhdCommitPathControls) |
 | `oxcc_prog_pack8` | 0x80304c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b7e0 (xhdCommitPathControls) |
 | `oxcc_prog_dec` | 0x803054 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b87c (xhdCommitPathControls); debug build 0x40fb38 to 0x40fb80 |
-| `oxcc_prog_coeflo` | 0x80305c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40bb0c, 0x40bbcc (xhdCommitPathControls) |
+| `oxcc_prog_coeflo` | 0x80305c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40bb0c, 0x40bbcc (xhdCommitPathControls); dm2-library 1.1.3 libdigvid.so (sha256 aacf8d4a) xtdigvid_oxcc_reg_values 0x41a730, 56-byte rows: 1 at 0x41a768, 3 at 0x41a7d8, 4 at 0x41a810, 9 at 0x41a928 |
 | `oxcc_prog_coefhi` | 0x803064 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40baf4, 0x40bbb0 (xhdCommitPathControls) |
 | `oxcc_prog_coefind` | 0x80306c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40bb5c, 0x40bcd4 (xhdCommitPathControls) |
 
@@ -942,7 +942,7 @@ Word 1 of a status-ring entry, the flag word. Bit numbers and names come from th
 | 4 | `overflow` | established |  | shipped kernel driver and media library readings | pipe 0: a transfer error; pipe 1: a sequence-lost message with no event posted |
 | 3 | `trs_error` | established |  | shipped kernel driver and media library readings | pipe 1 only: logged, not counted as an error |
 | 2 | `input_off` | established |  | shipped kernel driver and media library readings | pipe 1 only: with in_change, the input signal went away |
-| 1 | `f` | established |  | shipped kernel driver and media library readings | passed to the completion routine as a boolean |
+| 1 | `f` | established |  | shipped kernel driver and media library readings; IP30 xtdigvid.o (sha256 952c3d9e) .text 0x36b0c, 0x3358c, 0x33a9c, 0x340c0 | passed to the completion routine as a boolean and compared with the field counter's low bit; which parity the board writes is unknown |
 | 0 | `valid` | established |  | shipped kernel driver and media library readings | entry present; cleared by the host before anything else |
 
 ### Word `RING_ENTRY_W0`

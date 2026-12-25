@@ -87,7 +87,7 @@ from its name. "Pipe 0" is the output pipe (video 1), "pipe 1" the input pipe (v
 | Bit | Mask | Name | What the service routine does |
 |---|---|---|---|
 | 0 | `0x1` | VALID | entry present; the host clears it first |
-| 1 | `0x2` | F | passed to the completion routine as `fbit`; compared with the field counter's parity ([dma.md](dma.md) section 6); video meaning **unknown** |
+| 1 | `0x2` | F | passed to the completion routine as `fbit`; compared with the field counter's parity; what the board writes is **unknown** ([dma.md](dma.md) section 6) |
 | 2 | `0x4` | INPUT_OFF | pipe 1 only: with IN_CHANGE means the input signal went away |
 | 3 | `0x8` | TRS_ERROR | pipe 1 only: logged and ignored |
 | 4 | `0x10` | OVERFLOW | pipe 0: a transfer error. Pipe 1: "hw seq lost", logged, no event |

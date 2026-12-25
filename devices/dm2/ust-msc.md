@@ -18,7 +18,7 @@ Names used below: pipe 0 is output, pipe 1 input; "pipe + 0xNNN" is an offset in
 
 ## The chain in one paragraph
 
-The board writes a 0x80-byte status entry per event into a ring in host memory. The driver's interrupt routine reads each entry, (1) completes any DMA slot whose DONE bit is set, then (2) if F_INTR is set, bumps the field counter and extends ring word 0 to 64 bits. The completion step copies a pair of values, chosen from the counter state, into the slot record; the driver then posts a transfer-complete event (event type 8) whose header carries them: `msc` as stored and `ust` after a conversion to nanoseconds. The library's event thread copies the event's `ust` and `msc` into the buffer-complete message unchanged. The library's own clock is not used (question 2) and the library does no arithmetic on the values except a lost-sequence check (question 3).
+The board writes a 0x80-byte status entry per event into a ring in host memory. The driver's interrupt routine reads each entry, (1) completes DMA slots in slot order while the next slot's DONE bit is set, then (2) if F_INTR is set, bumps the field counter and extends ring word 0 to 64 bits. The completion step copies a pair of values, chosen from the counter state, into the slot record; the driver then posts a transfer-complete event (event type 8) whose header carries them: `msc` as stored and `ust` after a conversion to nanoseconds. The library's event thread copies the event's `ust` and `msc` into the buffer-complete message unchanged. The library's own clock is not used (question 2) and the library does no arithmetic on the values except a lost-sequence check (question 3).
 
 ## 1. Slots per buffer on an output path, and the field size
 

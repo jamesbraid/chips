@@ -253,6 +253,36 @@ side here is 4:2:2 YCrCb. 16384 is 1.0.
   (4899, 9617, 1868), (-2828, -5551, 8379) over 16384; RGB_F 10-bit is (7175, -6008, -1167), (4195, 8235, 1599),
   (-2421, -4754, 7175). The rounding rule is **unknown**.
 
+The four 4:4:4 rows for 601, against 4:2:2 YCrCb video. A row is 14 big-endian signed words (56 bytes), so row `n` is at
+the table base plus `56 n`. Release library (L, sha256 `aacf8d4a...`): `xtdigvid_ixcc_reg_values` 0x41a3b0 and
+`xtdigvid_oxcc_reg_values` 0x41a730. Debug build (sha256 `a6bcd5d2...`): 0x42cea8 and 0x42d228. All sixteen rows of both
+tables are identical in the two builds. **Established** (read as data).
+
+| Direction and row | Memory | L address | Debug address | Words 0 to 13 |
+|---|---|---|---|---|
+| input 1 | RGB_F, 10 bits | 0x41a3e8 | 0x42cee0 | 26226, 19133, 0, -13359, 19133, -6438, 0, 19133, 33148, 19133, 512, 64, 512, 64 |
+| input 4 | RGB_F, 8 bits | 0x41a490 | 0x42cf88 | 26149, 19077, 0, -13320, 19077, -6419, 0, 19077, 33050, 19077, 512, 64, 512, 64 |
+| input 3 | RGB_H, 10 bits | 0x41a458 | 0x42cf50 | 22458, 16384, 0, -11439, 16384, -5512, 0, 16384, 28384, 16384, 512, 64, 512, 0 |
+| input 9 | RGB_H, 8 bits | 0x41a5a8 | 0x42d0a0 | the same as input 3 |
+| output 1 | RGB_F, 10 bits | 0x41a768 | 0x42d260 | 7175, -6008, -1167, 4195, 8235, 1599, -2421, -4754, 7175, 14030, 1025, 129, 1025, 129 |
+| output 4 | RGB_F, 8 bits | 0x41a810 | 0x42d308 | 7196, -6026, -1170, 4207, 8260, 1604, -2428, -4768, 7196, 14071, 1025, 129, 1025, 129 |
+| output 3 | RGB_H, 10 bits | 0x41a7d8 | 0x42d2d0 | 8379, -7016, -1363, 4899, 9617, 1868, -2828, -5551, 8379, 16384, 1025, 129, 1025, 0 |
+| output 9 | RGB_H, 8 bits | 0x41a928 | 0x42d420 | the same as output 3 |
+
+The row number is one byte of `xthd_ixcc_config_table` (L 0x419f30, debug 0x42ca28) or `xthd_oxcc_config_table` (L
+0x41a170, debug 0x42cc68), 576 bytes each, `0xff` for a combination with no row. With `b` = 1 for 8-bit memory, `v` and
+`m` = 1 for 4:4:4 or 4:4:4:4 video and memory (0 for 4:2:2 and 4:2:2:4), `S` and `T` the colour space of video and
+memory (0 YCrCb, 1 RGB_H, 3 RGB_F; the switch accepts no code that gives 2) and `M`, `N` the colour model of video and
+memory (0 is the 601 codes, **inferred** from the coefficients):
+
+- input byte index: `b + 2m + 4v + 8T + 32S + 64N + 192M`, `S` below 2 (L `xhdCommitPathControls` 0x40aed4 to 0x40af58;
+  debug 0x40dc28 to 0x40dcb8);
+- output byte index: `b + 2v + 4m + 8S + 16T + 64M + 192N`, `S` below 2 (L 0x40b198 to 0x40b1e4; debug 0x40f5c8 to
+  0x40f658).
+
+**Established** for the index arithmetic and the bytes; the colour-space codes decode in the debug build's switch at
+0x4159a0 and the sampling codes at 0x416040.
+
 The diagnostic loads a different pair of images (`ixcc_2`, `oxcc_2`) with a different register layout; registers.toml
 keeps both in separate address spaces (`xcc_prog` and `xcc_diag`). Nothing but the diagnostic selects the `_2` images.
 
@@ -361,8 +391,17 @@ DEVICE_ERROR.
 
 The library posts SEQUENCE_LOST only when the MSC of a completed buffer exceeds the previous one by more than the buffer
 step (2 for interleaved interlaced frames, 1 for progressive and single-field); a repeated MSC is silent, and UST is not
-compared (established, L `checkForSequenceLost` 0x40ca20, debug build 0x4129b0; the same code is described in
-[dm2/ust-msc.md](../dm2/ust-msc.md)).
+compared. **Established**, L (sha256 `aacf8d4a64dcd34b523c4b2b7bc66153104b710171d42f7e65a588bcb95bc2ca`):
+
+- `checkForSequenceLost` at 0x40ca20 picks the step (0x40ca20 to 0x40ca38) and, for a completed buffer, is true only when
+  `last < msc - step` (`dsubu` 0x40ca44, `slt` 0x40ca50, branch 0x40ca58). Debug build (sha256 `a6bcd5d2...`): 0x4129b0,
+  compare 0x412a64.
+- The transfer-complete call is at 0x40d42c (debug 0x414470). It is skipped until one buffer has completed with a non-zero
+  MSC, and `last` is then set to every completed buffer's MSC (debug 0x4145e4).
+- A second call, at 0x40d1dc, tests a field-interrupt event against `last < msc - step - 1`. The library masks that
+  event during a transfer ([interrupts.md](interrupts.md) section 7).
+
+What the board must do per field so that the MSC steps by exactly that much is in [dma.md](dma.md) section 6.
 
 ## 10. Geometry rules
 

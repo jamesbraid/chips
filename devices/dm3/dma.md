@@ -140,7 +140,7 @@ a software event; (6) release resources, return the errno.
   only if bits 31:24 read 0, **inferred**). Word 1 (offset 4): the flag word, bit 0 VALID; the flags are in
   [interrupts.md](interrupts.md) section 5. Offsets 0x08 to 0x7f are copied and never read by any shipped software
   (**unknown**; "no software dependency" is a valid end state).
-- **Protocol.** The board writes an entry, sets VALID last, raises the pipe's video interrupt. The host clears VALID with an
+- **Protocol.** The board writes an entry, sets VALID last (**inferred**), raises the pipe's video interrupt. The host clears VALID with an
   atomic and-with-`-2` on word 1 of the entry at its tail, copies the entry to a host mirror, decodes it, advances the tail
   modulo 16 and repeats until it meets an entry without VALID. No register is written to acknowledge the interrupt. The board's
   write index is not visible; the wrap, and what happens when the next entry still has VALID set, are **unknown**. VALID is
@@ -184,6 +184,42 @@ arrive a field period apart. If two are served less than 1 ms apart, a completio
 `p - 1` pair: the MSC sequence repeats a value and then skips, and the library reports a lost sequence although no field
 was lost (**inferred** from the table above and the check in [video-paths.md](video-paths.md) section 9). A real board
 cannot raise fields that close; only interrupt latency of nearly a whole field could make the driver see them so.
+
+### What the board has to deliver per field
+
+This is what the DM3's software needs, not an observation of the board. K30 (sha256
+`952c3d9ecca0864360619236b807e38c58f5025a90e85745b956ee7a275d772b`) addresses are `.text` offsets; L is the release
+`libdigvid.so`.
+
+| Rule | Grade | Where |
+|---|---|---|
+| One entry with F_INTR (bit 7) for each field of an interlaced pipe: the driver adds 1 to its field counter per such entry, and the library expects 2 per interleaved frame | established | K30 0x350f0 to 0x35100; L 0x40ca20 |
+| FIF (bit 6) alternates: after the increment the driver compares it with the counter's low bit and adds 1 more on a difference | established | K30 0x3a0a4 to 0x3a0d4 |
+| FIF on the first field entry of a stream. The counter starts at 100 or 101 ([video-paths.md](video-paths.md) section 8), so FIF = 1 or 0 respectively avoids the one extra increment. Which the board sends, and what a pipe reset does to it, are not settled | unknown | K30 0x3a0a4; a capture of the ring |
+| Word 0 of the F_INTR entry is the 24-bit counter the driver turns into UST | established | K30 0x38368 to 0x383b4 |
+| Word 0 holds the time of that field, read from the driver's use of it | inferred | K30 0x38368 to 0x383b4 |
+| Field entries are one field period apart. The driver measures no period; this follows from the video timing and the confidence test's UST limit | inferred | [dm2/ust-msc.md](../dm2/ust-msc.md) section 4 |
+| VALID (bit 0) is written after the rest of the entry: the host takes VALID as "entry complete" | inferred | K30 0x34e78, 0x361c8 |
+| DONE_n (bits 8 to 11) in arming order. The driver tests only the slot at its completion counter (pipe + 0x838), which starts at 0 with the arming counter and advances modulo 4; a DONE for a later slot is not looked at | established | K30 0x36ec0, tests 0x371bc to 0x371e4, advance 0x371fc to 0x3720c; reset 0x16c28; arming 0x25af0 |
+| DONE_n on the last field of the frame the slot holds. No code tests which field carries it; one slot holds one interleaved frame | inferred | [dm2/ust-msc.md](../dm2/ust-msc.md) section 1 |
+
+A frame for which no slot is armed still advances the counter, so the next buffer's MSC jumps by more than the step and
+the library reports it (**inferred** from the rows above).
+
+### What the F flag means
+
+**Established:** bit 1 of the entry that carries the DONE is passed to the completion routine as a boolean `F` (K30
+0x36b0c to 0x36b20, call 0x36e88) and compared there with `par`, the low bit of the field counter (K30 0x3358c, 0x33a9c,
+0x340c0). The DONE is handled before the same entry's F_INTR, so `par` is the parity of the last earlier field entry, in
+FIF's sense.
+
+**Inferred:** `F` is a field parity in FIF's sense. In every interleaved and single-field row of the table above the
+chosen MSC has parity `F`, extrapolating by one field where needed, so `F` names the field whose stamp the buffer gets.
+The frame-forcing rows choose the other parity.
+
+**Unknown:** which parity the board writes for an interleaved frame. "`F` equals the previous field entry's FIF" makes
+the completion take the newest stamp (`c`, `E`) when not `fresh`; the other value takes the one before it (`p`, `E_p`).
+The MSC steps by 2 with either value held constant, so no shipped check requires either. A ring capture would settle it.
 
 ## 7. Errors and abort
 
