@@ -455,7 +455,7 @@ and the L1 path is a serial console only.
 
 **EFI.** The SHub 1 EFI drives only OHCI ([EFI page](../../software/firmware/snprom/efi.md#usb-keyboard-and-mouse)), so a
 UHCI card gives no keyboard at the shell (inferred from the absent driver). The keyboard works with or without a graphics
-head; a screen needs a VGA device and, for Linux to use it, `VGACons` ([VGA page](../../software/firmware/snprom/efi-vga.md)).
+head; a screen needs a VGA device. Linux uses the lowest-addressed one unless `VGACons` names another ([VGA page](../../software/firmware/snprom/efi-vga.md#the-primary-flag-without-vgacons)).
 
 **RHEL 5.11 ia64** (`kernel-2.6.18-398.el5.ia64.rpm`, sha256 `6f5929462b0d`, `/boot/config-2.6.18-398.el5`):
 

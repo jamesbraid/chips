@@ -60,9 +60,8 @@ what the chip does is inferred. The full reading is in [platforms/sn2/prism.md](
   so whether one describes the graphics adapter is unknown.
   Partly answered by reading the 5.04 EFI and SAL_B ([the VGA page](../software/firmware/snprom/efi-vga.md)): the EFI adds one 41-byte
   VGA device record for each PCI function of class `0x030000` that carries its VGA mini-port protocol and appears in `ConOutDev`
-  (primary flag only for the device named by the `VGACons` shell variable); the SAL_B code runs a VGA-class device's expansion ROM
-  through the BIOS emulator unless the POD variable `NoBiosEmu` is set. Still unknown: whether the boards carry a ROM, and whether
-  any shipped default sets `VGACons`.
+  (primary flag on the device named by the `VGACons` shell variable, or else on the lowest-addressed one); the SAL_B code runs a VGA-class device's expansion ROM
+  through the BIOS emulator unless the POD variable `NoBiosEmu` is set. Still unknown: whether the boards carry a ROM.
   Partly answered by a Ghidra comparison of SAL 4.65 (snprom 10.15) and SAL 5.04 (10.54), recorded in
   [the Prism platform page](../platforms/sn2/prism.md#sal-465-against-sal-504-ghidra-read-2026-11-22): the two need the same L1
   requests, CPU rows and TIO and TIOCA discovery, so 5.04 is enough for a model (inferred; neither has been seen booting a Prism).

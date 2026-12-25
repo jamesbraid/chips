@@ -166,7 +166,7 @@ SAL_PROC from `+0x70` and the SAL global pointer from `+0x78` (`LibInitSalAndPal
   system table GUID, then walks its entries for type 0 and takes `sal_proc` and `gp` (this is the only table the SN code reads itself). Matches section 2: type 0 must be present and
   its pointers valid.
 - `sn_scan_pcdp` (line 316, only with `CONFIG_VT` and `CONFIG_VGA_CONSOLE`): `efi.hcdp`, the HCDP/PCDP table; skipped if absent or
-  revision below 3 (the PROM writes 3); it looks for a primary-console VGA descriptor on PCI. So the PCDP carries the VGA choice made by `SnSelectVGAConsole`.
+  revision below 3 (the PROM writes 3); it looks for a primary-console VGA descriptor on PCI. So the PCDP carries the VGA choice made by `SnSelectVGAConsole`, or the [default](efi-vga.md#the-primary-flag-without-vgacons) when there is none.
 - `sn_setup` (line 370 on): calls `ia64_sn_set_os_feature(OSF_PCISEGMENT_ENABLE)` and `OSF_ACPI_ENABLE` (SN SAL calls) before
   `acpi_table_init()`, because an ACPI-capable PROM rebuilds the DSDT as a result. That the 5.04 PROM does so is **unknown**.
 - ACPI itself is read through the generic `efi.c` and `acpi.c`; SMBIOS and MPS are not used by the SN code.

@@ -53,16 +53,22 @@ The PCI root bridge object the EFI builds per segment and bus ([efi-shub2.md](ef
 
 ## 4. The PCDP entry that tells Linux about the VGA console
 
-`PcdpSetup` (`0x20e60`) runs only when `NoVGA` is unset. It reads `ConOutDev` (`0x1ac3e8`), lists every handle that carries the VGA mini-port protocol (`LocateHandleBuffer`, error text "LocateHandleBuffer returned error %r"), keeps those whose device path matches a `ConOutDev` instance, and for each calls `PcdpAddPciDevice` (`0x207c0`) with the handle's PCI location (`PciIo.GetLocation`) and a primary flag that is set when the location equals the `VGACons` selection. It prints "Kernel VGA console device selected: [%04x:%02x:%02d.%02d]" or "...: NONE", and "INTERNAL ERROR: Could not find specified VGA console in the EFI Console list!" when a selection matches no handle. The table is the HCDP/PCDP configuration table of [efi.md](efi.md#3-configuration-tables-and-where-sn2-data-lives) (signature `HCDP`, revision 3, 2 KiB).
+`PcdpSetup` (`0x20e60`) runs only when `NoVGA` is unset. It reads `ConOutDev` (`0x1ac3e8`), lists every handle that carries the VGA mini-port protocol (`LocateHandleBuffer`, error text "LocateHandleBuffer returned error %r"), keeps those whose device path matches a `ConOutDev` instance, and for each calls `PcdpAddPciDevice` (`0x207c0`) with the handle's PCI location (`PciIo.GetLocation`) and a primary argument. That argument is 1 only when a `VGACons` selection is non-zero and its segment, bus, device and function all equal the handle's (compares at `0x211d0` to `0x212bc`); otherwise it is 0 (`0x211f0` to `0x2121c`). The table is the HCDP/PCDP configuration table of [efi.md](efi.md#3-configuration-tables-and-where-sn2-data-lives) (signature `HCDP`, revision 3, 2 KiB).
+
+### The primary flag without `VGACons`
+
+**A record is marked primary with or without `VGACons`** (established). When the selection is zero, or matches no handle, `PcdpSetup` (`0x21410` to `0x2142c`) calls the routine at `0x1feb0` with index 0 (call at `0x2151c`). That routine walks the device records, clears bit 0 of every record's flags and writes the header back (`0x200fc` to `0x2012c`), picks the record with the lowest segment, bus, device and function, and sets bit 0 on it (`0x202a0` to `0x202dc`). A selection that matched no handle first prints "INTERNAL ERROR: Could not find specified VGA console in the EFI Console list!". On success `PcdpSetup` prints "Default " (`0x214c0`) and then "Kernel VGA console device selected: [%04x:%02x:%02d.%02d]"; with no record it prints "...: NONE". So `VGACons` only chooses which card is primary. With one VGA card the table is the same either way.
+
+The routine does not call the table checksum routine (`0x1f910`), so on the default path the flag is set after the checksum was computed (established from the calls). **Inferred:** the table then sums to 1, not 0. That matches two runs of a model, whose checksum bytes differ by one and whose records are otherwise equal. An all-zero location (0000:00:00.0) is never picked, because the walk starts above it (inferred from the compares).
 
 Each device record is 41 bytes; the field layout is the DIG64 PCDP one that Linux's `sn_scan_pcdp` and `drivers/firmware/pcdp.h` define, matched here against the stores in `PcdpAddPciDevice` (`0x20b10` to `0x20de6`):
 
 | Offset | Field | Value written |
 |---|---|---|
 | 0 | type | `0x0a` (console output, VGA) |
-| 1 | flags | 1 when this is the `VGACons` device, else 0 |
+| 1 | flags | bit 0 primary: set for the `VGACons` device, or else by the default routine above |
 | 2 | length | 41 (stored at the end) |
-| 4 | efi_index | the device's index in `ConOutDev` |
+| 4 | efi_index | the device's index in `ConOutDev`, shifted left 3 and OR 2 (`0x20b4c`, `0x20b5c`); what the 2 means is unknown |
 | 6 | interconnect | 1 (PCI) |
 | 8 | PCI interface length | 34 |
 | 10..13 | segment, bus, device, function | from `PciIo.GetLocation` |
@@ -73,7 +79,7 @@ Each device record is 41 bytes; the field layout is the DIG64 PCDP one that Linu
 | 38 | flags, translation | 2 and 3 (memory and I/O translation both valid) |
 | 40 | VGA address-space descriptor count | one byte copied from the builder's frame; value not decoded |
 
-Linux copies `mmio_tra` (uncached) and `ioport_tra` into its VGA console base addresses (`arch/ia64/sn/kernel/setup.c`, `sn_scan_pcdp`, linux-sn2 `master-epic-sn2` `641358e48ce9`), and only for a record whose primary flag is set and whose type is console-VGA. So **no `VGACons`, no primary entry, no Linux VGA console**: established, matching the statement that Linux prints "Disabling VGA console" without one. Field offsets are inferred from Linux's structures; the type, length, interconnect and translation constants are established.
+Linux copies `mmio_tra` (uncached) and `ioport_tra` into its VGA console base addresses (`arch/ia64/sn/kernel/setup.c`, `sn_scan_pcdp`, linux-sn2 `master-epic-sn2` `641358e48ce9`), and only for a record whose primary flag is set and whose type is console-VGA. So Linux gets a VGA console without `VGACons`, on the lowest-addressed card, and prints "Disabling VGA console" only when the table has no VGA record: established from the two pieces of code, not run. Field offsets are inferred from Linux's structures; the type, length, interconnect and translation constants are established.
 
 ## 5. Option ROM and the x86 BIOS emulator
 
@@ -91,6 +97,8 @@ All five were read in the listing. Which stage reaches the routine for a TIOCA b
 
 **What the EFI does with the ROM (established).** `AltixPciDeviceInit` (`0x185f40`) runs for each PCI function: SAL `0x57` for the PROM's device record, whose seven address slots (six BARs and the ROM) it copies into the `EFI_PCI_IO` BAR table; then `GetOpRomInfo` (`0x187740`) writes `0xfffffffe` to the expansion ROM BAR (config `0x30`, or `0x38` for a header-type-1 device) and reads it back to get the size (a read of 0 or `0xffffffff` means no ROM); and, when a size came back, `LoadOpRomImage` (`0x1879b0`) copies the ROM into pool memory image by image (a `0xaa55` signature at each 512-byte step, the PCI data structure's length at `+0x10` in 512-byte units, last-image bit `0x80` at `+0x15`) and publishes it as the PCI I/O `RomImage` and `RomSize`. `PciRomGetRomResourceFromPciOptionRomTable` (`0x186870`) can override that from the PCI option ROM table (GUID `7462660f-...`, only when the hand-off record's count word is non-zero; it is 0 in the SHub images read). Nothing in the EFI executes x86 code or EFI drivers from the image on this path; the only EFI loader of driver images is the type `0x22` archive ([efi.md](efi.md#1-the-container)). A model must tolerate the `0xfffffffe` write to the ROM BAR on every function, whether or not a ROM exists.
 
+**Display start-up registers.** The EFI writes no ATI register (established for its text path). The card's ROM does, run by SAL_B as above; whether SAL_B writes any display register itself was not searched. The held ATI ROMs are the Onyx4 FireGL ones, not Prism ones. Their text mode 3 set turns on `CRTC_GEN_CNTL` bit 25 and ends by writing 0x20 to port 0x3c0; the sequence is in voyager `software/ucode/option-roms.md`, section "Text mode 3" (commit `2c6e2008f01d`). A function with no ROM BAR gets none of these writes, so a model without a ROM must itself present the reset state the EFI assumes: colour text mode, screen unblanked (inferred).
+
 ## The contract for a card or a model
 
 What the 5.04 EFI needs to show its text console, one line per requirement (established unless marked):
@@ -100,7 +108,7 @@ What the 5.04 EFI needs to show its text console, one line per requirement (esta
 3. Config writes of `0xfffffffe` to offset `0x30` accepted; a ROM BAR that reads 0 means "no ROM".
 4. The card in colour text mode at power-up or after the ROM: 80x25, text memory at legacy `0xb8000` (2 bytes per cell, so at least 4,000 bytes), CRTC index/data at ports `0x3d4`/`0x3d5` (miscellaneous output with the I/O address select bit set), cursor-location registers `0x0e` and `0x0f`. Legacy access must be routed to the card through the TIOCA's legacy I/O and memory windows (SAL `0x52` and the legacy memory base).
 5. Nothing else: no EDID, no mode set, no video BIOS call, no framebuffer protocol. If the card has a ROM, SAL_B posts it first (unless `NoBiosEmu`), so a model that provides a ROM must provide one the x86 interpreter can run.
-6. For Linux: the user (or a PROM default that this page did not find) must set `VGACons` to the card's location, or no primary entry exists.
+6. For Linux: nothing more. `VGACons` is needed only to choose a card other than the lowest-addressed one ([the default](#the-primary-flag-without-vgacons)).
 
 **Reset state of an emulated standard VGA core: unknown.** A core that resets with the miscellaneous-output I/O select bit clear answers the CRTC at `0x3b4`/`0x3b5`, not `0x3d4`/`0x3d5`, and one that resets in a different memory map does not decode `0xb8000`. Whether a particular core comes up in the state item 4 asks for is a property of that core, not of the PROM; the PROM provides no step that would set it other than the ROM.
 
@@ -114,10 +122,9 @@ What the 5.04 EFI needs to show its text console, one line per requirement (esta
 
 | Unknown | Route |
 |---|---|
-| Whether any shipped Prism PROM or kernel sets `VGACons` or has a default, and so which device Linux treats as the primary VGA console | the variable store of a booted Prism, or the ProPack flash package's default variables; `SetConsoleVariables` and the EFI variable defaults were not searched for `VGACons` writes |
 | Whether the PROM's per-device routine (`0xffb3ef90`) runs for a TIOCA bus, and when | trace the callers `0xffb2bf0c`, `0xffb3514c`, `0xffb439ac` back to the bus object's method table |
 | What the emulator rewrites in the BARs while posting, and the ROM size and shadow limits it accepts | read `biosemu_post_vbios` (`0x33e0`) from `0x3540` and `xf86InitInt10`'s ROM copy (`0x5150`) |
-| Whether a FireGL X2 or X3 carries a ROM, and its length | a ROM image, a board photograph or a ProPack flash package; none is held |
+| What a Prism graphics card's own ROM contains | a ROM image from a Prism card or a ProPack flash package. None was found in the chips or voyager image trees, the PROM flash image (no ATI PCI data structure) or one Library search |
 | Whether `ConPlatform` adds the `VgaClass` device to `ConOut` so the shell's output is mirrored on the screen (expected from the sample implementation, not read) | read `ConPlatformTextOutDriverBindingStart` in the EFI |
 | Cursor-shape registers (`VgaClass` enable-cursor helper `0xbbce0`) and the exact attribute handling | decode `0xbbce0` and `0xbbe10` |
 | Whether the EFI ever produces UGA Draw through a path not found by GUID reference (a driver in a card's option ROM would) | a ROM image, or a search of the sample implementation's driver list against this image |
