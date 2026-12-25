@@ -408,7 +408,8 @@ Unknown:
   Radeon 9800 XT (`4E4A`). Grade of the verdict: **inferred**, strong; it becomes established when a Prism `lspci -nn`
   prints `1002:4e4b`.
 - The X3-256 as R420 (`4A4D`) is established as the driver's name-to-chip pairing only; ATI's FireGL X3-256 is R420-based
-  per the driver table, and the sample lspci block in the guides does not cover it.
+  per the driver table, and the sample lspci block in the guides does not cover it. A published capture of a real Prism
+  (okqubit.net prism-linux.txt, lines 120 and 140) has an R420 FireGL X3 at `1002:4a4d` (established), so not every Prism has an R350.
 - **Chip table in the driver (table text established; board mapping not).** `fglrx_drv.o` (8.12.1) holds rows of the form
   `name (family device-ID)`: `FireGL X2-256/X2-256t (R350 4E4B)`, `FireGL X3-256 (R420 4A4D)`, `FireGL X1 (R300 4E47)`, and
   V-series and T2 rows for RV350 `4154`, RV370 `5B64`, RV380 `3E54`, RV410 `5E48` and R423 `5550`. The table has no `X2PRO`
@@ -450,7 +451,12 @@ and the L1 path is a serial console only.
 | The IO10 is not the USB source: it carries an IOC4 and a VSC 7174, a serial connector and Ethernet ([IO10 page](io10-board.md)), and the guides list the USB card beside it (007-4701-002, base compute module contents) | established for the separate card; that no IO10 has any USB function is inferred |
 | In the 2019 public 4.14.83 boot log ([Firmware](#firmware)), `0001:01:02.0` to `.2` are two OHCI functions and an EHCI function (BARs of 4 KiB, 4 KiB and 256 bytes) behind the bridge at `0001:00:02.0`, `104c:ac28` in the 3.8.13 log of the same thread | established, as posted |
 | That is the deskside daughter board: a TI bridge in bus 1 slot 2 with a NEC [µPD720101](../../devices/upd720101/README.md) behind it. The log prints no vendor id for the USB functions | inferred (slot, BAR sizes, function set) |
-| The rackmount four-port card is the same NEC part (`1033:0035` twice, `1033:00e0`) as SGI's USB card on the [Origin 350 family](../ip35/usb-ohci.md) | inferred; no Prism capture prints it |
+| A published capture of a real Prism prints the four-port USB card's chip IDs: `1033:0035` (rev 41) at `02:02.0` and `02:02.1`, and `1033:00e0` (rev 02) at `02:02.2`. Source: okqubit.net prism-linux.txt (Library hinv/okqubit-prism-linux.txt, sha256 66988923935b...), lines 117 to 119 and 137 to 139. The capture has six graphics pipes and Linux 2.4.21 with fglrx 8.12.1 | established |
+| The NEC [µPD720101](../../devices/upd720101/README.md) identification stays inferred: the IDs match that part, the same one SGI's USB card on the [Origin 350 family](../ip35/usb-ohci.md) uses, but the capture does not name it | inferred |
+| The capture's USB functions sit at bus 02 device 02, which agrees with the bus 2 slot 2 placement above | established |
+| The capture prints no subsystem IDs, so they stay unknown here; neither the PROM nor the capture settles them | unknown |
+| Keyboard and mouse in the capture (okqubit.net prism-linux.txt, lines 383 to 404): the keyboard is "NOVATEK Generic USB Keyboard" on `usb1:2.0`, bus 1 behind the OHCI at `02:02.0` (IRQ 60); the mouse is `0461:4d22` on `usb2:2.0`, bus 2 behind the OHCI at `02:02.1` (IRQ 61) | established |
+| The `0x4a5/0x7003` device the kernel reports as not claimed (line 396) is the keyboard: it is address 2 on bus 1, the device `usb1:2.0` names on line 399 | established |
 | The same machine also had a UHCI and EHCI add-in card at `0004:00:01.0` to `.2`, and its `uhci_hcd` keyboard worked under 4.14.83 while the functions behind the bridge could not be enabled (BARs unassigned) | established, as posted; the card's ids are not printed |
 
 **EFI.** The SHub 1 EFI drives only OHCI ([EFI page](../../software/firmware/snprom/efi.md#usb-keyboard-and-mouse)), so a
