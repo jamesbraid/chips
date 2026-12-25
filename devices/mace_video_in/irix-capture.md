@@ -4,7 +4,7 @@ How IRIX 6.5.30 uses the capture side on an O2: buffer layouts, default filters,
 enabled, the camera's identity registers and the pixel fill the hardware leaves to software. The registers are on the
 [MACE video page](../mace_video_out/mace-video.md).
 
-Sources, all from the 6.5.30 IP32 tree: `mvp.o`, the kernel driver (sha256
+Sources are from the 6.5.30 IP32 tree: `mvp.o`, the kernel driver (sha256
 `214b4dfbf57dcdc0dd7a71ff45ce79ae5ab09f2243076c6338436d9d684c5431`), and the n32 `mvp.so`, the video library's device
 module (sha256 `f27c4fb092655b855155dbd87e4002e021282f9fc6d8167d88e4ea2a5c23ec2c`). Addresses name these two.
 
@@ -152,9 +152,92 @@ So a model must accept a store that sets an enable bit together with other chang
   [readings](../mace/readings/IP32-mvp.o.md)): for a video channel the driver writes the next-descriptor register as the
   physical address of a 64-byte block ORed with a flag byte from the path (`+1139` or `+1140`). It returns an error for
   a flag of `0xff` (`0x5cc`).
-- **Unknown**: what the library or driver puts in those path bytes. The register's valid and field-select bits are
-  specified ([mace] table 12, [registers.toml](registers.toml)). Settled by reading the writers of path `+1139` and
-  `+1140` in `mvp.o` and `mvp.so`.
+- **Established** (`mvp.o` `mvptransfer_setup_controls`, `0x3968` to `0x39a8` and `0x3a94` to `0x3aa0`): for
+  input capture type 0 (interleaved, [below](#path-bytes-in-this-mode)) `+1139` is 6 and `+1140` is 7, which in the register's bits ([mace] table 12) are a valid
+  descriptor for the next odd and the next even field. With the driver variable `mvpcapture_any` set, both are 4,
+  either field (`0x397c`, `0x3980`).
+
+## The second field of an interleaved capture
+
+`mvp.o` puts both fields of a frame in one buffer: the buffer's descriptor is queued once with one field's select and
+line offset, and at the next VSYNC interrupt again with the other. Which field it believes it is on comes from the
+media stream counter (MSC) in the timer block, not from any channel register. Addresses below are in `mvp.o` unless
+another file is named.
+
+### The counter it reads
+
+- **Established** (`mvp.o` `mvptransfer_getustmsc`, `0x18cc` to `0x193c`; `a3_dd.o`, the audio driver, sha256
+  `d78116d803856ce6f151ea25ce7762fb384911b242ef000dfcb6df1fb6e1ef60`, `a3_get_rb_mscust`, `0x2fc0` to `0x302c`): both
+  drivers read the channel's timer doubleword and take bits 63:32 as the MSC and bits 31:0 as UST.
+- **Inferred**: the hardware returns that order. The [timer page](../mace_timer/README.md) has UST in bits 63:32, from
+  [mace] table 25 (page 56) and section 7.2.1 (page 148), which says so twice. The same section also puts the MSC at
+  offset `0x20` and UST at `0x24`, the reverse of table 75 and, on a big-endian link, what the drivers do. A read of a
+  running pair on an O2 would settle it.
+
+### The branches
+
+The handler (`mvptransfer_interrupt`, `0x250c`) reads the channel status on entry, then the pair. "Parity" is MSC bit 0.
+The dominant field is path byte `+2986`, 0 for odd. A "gap" is an MSC that is not exactly one more than at the previous
+interrupt; it is tested from state 5 upward (`0x2634`, `0x2658`).
+
+| Condition | Address | Action |
+|---|---|---|
+| Gap, status bit 2 (done) set | `0x2688`, `0x2b2c` | MSC is replaced by the previous one plus the UST difference divided by the path's period word `+1480` (`0x36c0`, `0x3790`), at least 1; gap flagged (`0x26a0`) |
+| MSC unchanged, done clear | `0x2694`, `0x2b84` | previous MSC plus 2; gap flagged |
+| Other gap, done clear | `0x269c` | MSC kept; gap flagged |
+| Status bit 1 (VSYNC) set | `0x2708`, `0x2b1c` | dispatch on the state byte `+1127` |
+| State 4, first VSYNC | `0x2c8c` | state 7 |
+| State 7, parity equals `+2986` | `0x2d48` | wait |
+| State 7, parity differs | `0x2e5c`, `0x2dec` | take a buffer and call `mvptransfer_startup` (`0x2310`): queue it for field `1 - parity` (`0x233c`), set `CONTROL` (`0x2384`), queue it again for field `parity` (`0x23c0`), state 8 |
+| State 8, done clear | `0x308c`, `0x309c` | no descriptor; state 13 |
+| State 8, done set | `0x3328` to `0x3354`, `0x3524` | counted as an error; state 11, which joins state 13 at the next VSYNC |
+| State 13, parity differs from `+2986` | `0x2be0`, `0x3028` | take the next buffer (`0x304c`), remember it in `+1532` (`0x35d0`), queue it for field `1 - parity` |
+| State 13, parity equals `+2986`, no gap | `0x3028` to `0x3040`, `0x32c8` to `0x3300` | **queue the buffer in `+1532` again for field `1 - parity`** and clear `+1532` |
+| State 13, parity equals `+2986`, gap, input path | `0x3038`, `0x303c` | take the next buffer instead |
+
+- **Established**: the reuse needs all of parity equal to `+2986`, no gap, `+1133` not zero (`0x32c8`) and `+1532` not
+  zero (`0x32d8`).
+- **Established** (`mvptransfer_sendbuff`, `0x16ec` to `0x172c`): a buffer goes back to the client at a VSYNC whose
+  parity equals `+2986`, or at any gap. So a gap at every VSYNC returns each buffer with one field, as complete.
+- **Established** (`0x2ed4`, `0x2f68`): in state 13 a VSYNC without the done bit is counted as an error
+  (`mvptransfer_too_many_errors`, `0x34`). Bit 0 (DMA active) is not tested on the input path; the tests are in the
+  stop state (`0x28c0`) and the output path's state 6 (`0x2e0c`).
+- **Established** (`0x35a8`, `0x365c`, when path word `+1172` is zero, as it is here): after queuing in state 13 it
+  reads the next descriptor register back and counts a clear valid bit as an error.
+
+### Path bytes in this mode
+
+**Established** (`mvptransfer_setup_controls`, `0x3968` to `0x39a8`, `0x3a94` to `0x3aa0`) for the input path with
+capture type byte `+2985` of 0 and `mvpcapture_any` clear: `+1133` = 1 (a buffer takes a second field), `+1134` = 0,
+`+1139` = 6 (odd), `+1140` = 7 (even), `+1143` = 2.
+
+**Inferred**: `+2985` of 0 is interleaved capture. It is the only input type that puts an odd and an even field in one
+buffer.
+
+**Inferred**, from the first descriptor a 6.5.30 `vidtomem` capture writes (field select odd, offset `0xb40`, then even,
+offset 0): `+2986` is 0, so odd is dominant, and `+2993`, the field written at offset 0 (`0x61c` to `0x630`), is 1.
+
+### The sequence it expects
+
+**Inferred**, from the branches above, with status bit 10 (sync present) set and the MSC rising by one per field:
+
+| VSYNC | MSC bit 0 | Done bit | Driver queues | Field that takes it | Buffer returned |
+|---|---|---|---|---|---|
+| first | either | ignored | nothing | | |
+| S, the first after it with bit 0 set | 1 | ignored | buffer 0 odd, then buffer 0 even | S+1, S+2 | |
+| S+1 | 0 | clear | nothing | | |
+| S+2 | 1 | set (field S+1) | buffer 1 odd | S+3 | |
+| S+3 | 0 | set (field S+2) | buffer 1 even | S+4 | buffer 0 |
+
+It then repeats from S+2.
+
+- **Inferred**: a descriptor queued by the handler at the VSYNC of field N is meant for field N+1, and MSC bit 0 at
+  that interrupt is field N's ID (0 odd). Done clear at S+1 is what rules out the first descriptor landing in field S.
+- **Inferred**: the first descriptor is copied out of the register when `CONTROL` enables DMA, or the second one
+  overwrites it before any field starts. The specification describes only the copy at the end of a field (pages 34 and
+  44). A trace of the valid bit across the enable on an O2 would settle it.
+- **Unknown**: whether the silicon's MSC bit 0 names the field that just started or the one that just ended; table 25
+  says only that it is a field ID updated at the end of a field. The same hardware read would settle it.
 
 ## Camera version and size registers
 
