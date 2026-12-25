@@ -4488,7 +4488,7 @@
 "plan.py":["the cx bricks with their a f partner the r bricks with plane level and role # and the links with brick port connector letter peer and peer port or one line per cable id"],
 "play_dsp_tune":["id drives the boot shutdown and diagnostic chimes on ip and ip established"],
 "play_hello_tune":["at id in id and id in id established", "id and id play the boot shutdown and diagnostic chimes across ip ip ip and ip established"],
-"plp_dmaxfr":["id id refills with one # bit store to id a or id b id and then id with that context s bit added to the wanted word id"],
+"plp_dmaxfr":["id id refills with one # bit store to id a or id b id"],
 "plp_reset_dmacntxts":["id id sets and clears channel reset at id marks both contexts free and sets both the next to fill and the expected context to a established"],
 "plpintr":["id acts on the status id saved not on the live register or on what it still wants", "id id id works on that saved value", "id prints it when the saved status has a done bit but not the one for the expected context id id"],
 "pmc2":["pmc resets to # cfg # # multiplier stable"],
