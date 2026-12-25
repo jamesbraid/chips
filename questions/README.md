@@ -231,6 +231,8 @@ Problems in the list, not fixed here.
 - **RAD register contract in this workspace.** *[route: software now]* devices/rad1/README.md records only the probe, windows and board dispatch of `rad_dd.o`. The register
   offsets, DMA engines, subcode and clock paths are not read here. Next: read `rad_start_device`, `rad_create_device`, `rad_set_*_if_params`
   in the IP35 and IP30 objects.
+- **RAD status pointer, position update and UST latch.** *[settled-unknown; route: missing source: a RAD register specification]* How the drivers use the pointer and position A to refill is read ([devices/rad1](../devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30)). Open: the clock that counts the status interval, whether the status-slot pointer is the fetch or converter address, whether position A moves per frame, burst or fetch, and which of the two the UST latch marks.
+  Settled-unknown: needs a document or source we do not hold. Routes tried: the IP30 driver, mixer and audio library objects, the public Linux driver, the document library.
 - **Fuel and Octane support for the DM8; Fuel support for the RAD board.** *[settled-unknown; route: missing source: hinv captures or SGI support lists]* The Fuel evidence is a single user's hinv; the IP30 build
   carries `mad_dd.o` but no SGI document lists the Octane as a host (software/kernel/audio-survey.md).
   Settled-unknown: needs a document or source we do not hold. What would settle it: hinv captures or SGI support lists.

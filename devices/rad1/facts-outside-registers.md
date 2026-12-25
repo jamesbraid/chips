@@ -232,6 +232,61 @@ emulator; the emulator reads show what IRIX did and what the driver code compute
   Whether position register A counts frames or words is **unknown** (the driver credits frames and reads register A bits
   31:18 into the stream counter `device[0x308]`, which suggests frames; **inferred**).
 
+### Refill point, pointer and position use (IRIX 6.5.30 IP30)
+
+Objects: `rad_dd.o` (SHA-256 `e5fa4e36`), `kdsp_di.o`, a member of `kdsp.a` (SHA-256 `4b9c93c2`), and the n32
+`libaudio.so.1` (SHA-256 `41c4c1c0`). Object addresses are `.text` offsets; the library address is a virtual address.
+The ring is the 4 KiB analog output ring: 1024 words, 512 stereo frames.
+
+**The driver does not refill a lap behind.** It keeps the write index a short lead ahead of the status-slot pointer.
+
+- **Established.** Each tick consumes every completed status slot and keeps only the newest (`rad_update_subsys`,
+  `rad_dd.o` `0x2be8` to `0x2c84`, copy at `0x2f34` to `0x2f44`). `rad_update_dev` takes the pointer and position A from
+  that copy, not from BAR0, and stores `(pointer - ring start) >> 2` as the read index (`0x3f1c` to `0x4000`). Position
+  registers play no part in choosing where to write.
+- **Established.** `kdsp_timercallback` (`kdsp_di.o` `0x74` to `0x90`, `0x3e0` to `0x414`) computes fill as write index
+  minus read index, adding the ring size when negative, and moves `lead - fill` words, or nothing when that is negative.
+  The lead is 32 words (`rad_create_device`, `rad_dd.o` `0x128c`) plus the clock generator's field `0x1d8` in frames. That
+  field is the sample rate divided by 512, rounded down to even (`kdsp_mclk_update_cg`, `kdsp_di.o` `0x75c4` to `0x75e4`;
+  96 if zero). At 44.1 kHz stereo the lead is 204 words, 102 frames, 2.31 ms; at 48 kHz it is 216 words, 108 frames,
+  2.25 ms. A channel start seeds the write index with the field alone, 86 frames at 44.1 kHz (`rad_start_dma`,
+  `rad_dd.o` `0x33e0` to `0x33f8`).
+- **Established.** When the source port has too few frames, `transfer_samps` (`kdsp_di.o` `0x62c`) writes zeros to the
+  rest of the move (`0xa90` to `0xa9c`), except under two connection flags that clip or skip instead. Which flags an
+  ordinary playback connection has is **inferred** to be neither.
+- **Established.** Neither routine tests for the pointer having passed the write index. The period is 12500, passed to
+  `xthread_periodic_timeout` (`start_kdsp_timeout_thread`, `kdsp_di.o` `0x94e8` to `0x9510`); 1 ms in 80 ns Heart timer
+  ticks is **inferred**.
+- **Inferred** from that arithmetic: if the pointer seen at one tick has advanced by more than the fill left at the
+  last, the fill wraps to nearly a whole ring and the mixer writes nothing until the pointer has almost come round. It
+  then resumes at its old index, so about one ring of old samples plays, 512 frames, however small the overrun. Hardware
+  whose tick ran that late would replay a lap too; the driver has no path that hides it.
+
+**Status slot period and pointer.**
+
+- **Inferred.** The period is 250 us: the driver programs 8251 (established, see the status DMA register), and its alert
+  `RAD thread held off for more than 32 mS` fires on a ring of 128 slots. The clock that counts the field is **unknown**.
+- **Inferred.** The slot's pointer is the DMA address the engine has reached: it is a PCI byte address in the ring. The
+  driver adds no FIFO or converter allowance. Whether hardware reports the fetch address or the address of the frame at
+  the converter is **unknown**. The mixer only appends at its own write index, so a fetch address ahead of the converter
+  cannot make it overwrite or skip a lap. A converter address with the engine fetching much further ahead would leave
+  that fetch reading unwritten frames.
+
+**Position A and the UST latch.**
+
+- **Established.** The driver returns the media count as its base plus position A's frame count, paired with the time
+  extended from the latch (`rad_get_hw_mscust`, `rad_dd.o` `0x4bb0` to `0x4be0`). The port request copies the pair out
+  unchanged (`kdspioctl`, `kdsp_di.o` `0x30c0` to `0x30f0`), and `alGetFrameTime` (`libaudio.so.1` `0xd008220`) passes
+  both on. No converter delay is added on this path.
+- **Inferred.** The count and ring position change within 500 us of the enable: `rad_start_dma` polls position B 50
+  times, 10 us apart, before toggling the enable again (`rad_dd.o` `0x35a4` to `0x3600`).
+- **Unknown:** whether the count moves per frame, per burst or per DMA fetch, and whether the latch marks the last frame
+  fetched or the last frame sent to the converter. Searched: these three objects, the public Linux driver (it uses no
+  position register) and the document library (no RAD register specification).
+
+**Unknown:** how Smoke 5.0 schedules its writes. Its binaries were not read. The path above has the application filling a
+port ring that the kernel mixer copies from (**inferred**), so it does not choose the hardware ring's refill point.
+
 ### Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)
 
 - Genlock is not a separate PCI function; the object attaches only to `10a9:0005`. `rad_create_mclks` makes two master

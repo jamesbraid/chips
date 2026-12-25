@@ -6063,7 +6063,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28478,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":28479,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":28483,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":28484,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":28484,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28487,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28488,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28489,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -6073,7 +6073,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":28529,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28541,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":28542,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":28543,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":28543,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28545,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28548,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":28550,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -11079,7 +11079,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59041,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":59042,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":59046,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":59047,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":59047,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59050,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59051,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59052,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -11089,7 +11089,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":59092,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59104,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":59105,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":59106,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":59106,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59108,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59111,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":59113,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -14743,7 +14743,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81135,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":81136,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":81140,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":81141,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":81141,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81144,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81145,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81146,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -14753,7 +14753,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":81186,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81198,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":81199,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":81200,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":81200,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81202,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81205,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":81207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -16635,7 +16635,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92157,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":92158,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":92162,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":92163,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":92163,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92166,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92167,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92168,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -16645,7 +16645,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":92208,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92220,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":92221,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":92222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":92222,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92224,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92227,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":92229,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -17433,7 +17433,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":95073,"section":"UST on board 13","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":95074,"section":"UST on board 13","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":95075,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#negative-findings","grade":"named-only","row":95076,"section":"Negative findings","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":95076,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":95077,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":95078,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":95079,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -17447,7 +17447,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":95087,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":95088,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":95089,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":95090,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":95090,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":95091,"section":"Answers for an NT audio driver design","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":95092,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":95093,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
@@ -19116,7 +19116,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103725,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":103726,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":103730,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":103731,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":103731,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103734,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103735,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103736,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -19126,7 +19126,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":103776,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103788,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":103789,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":103790,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":103790,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103792,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103795,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":103797,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -20983,7 +20983,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":108169,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":108170,"section":"UST on board 13","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":108171,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#negative-findings","grade":"named-only","row":108172,"section":"Negative findings","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":108172,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":108173,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":108174,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":108175,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -20997,7 +20997,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":108183,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":108184,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":108185,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":108186,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":108186,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":108187,"section":"Answers for an NT audio driver design","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":108188,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":108189,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
@@ -21007,7 +21007,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":108193,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":108194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/README.md#common-questions","grade":"named-only","row":108195,"section":"Common questions","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":108196,"section":"UST on board 13","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":108196,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":108197,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":108198,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":108199,"section":"","state":"To do"}
@@ -22558,7 +22558,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117137,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":117138,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":117142,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":117143,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":117143,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117146,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117147,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117148,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -22568,12 +22568,13 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":117188,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117200,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":117201,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":117202,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":117202,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117204,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117209,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117214,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":117220,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":117221,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117223,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117224,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":117225,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -24006,7 +24007,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":121095,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":121096,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":121097,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#negative-findings","grade":"named-only","row":121098,"section":"Negative findings","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":121098,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":121099,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":121100,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":121101,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -24020,7 +24021,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":121109,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":121110,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":121111,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":121112,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":121112,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":121113,"section":"Answers for an NT audio driver design","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":121114,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":121115,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
@@ -25478,7 +25479,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129402,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":129403,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":129407,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":129408,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":129408,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129411,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129412,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129413,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -25488,12 +25489,13 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":129453,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129465,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":129466,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":129467,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":129467,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129469,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129472,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129474,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129479,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":129485,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":129486,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129488,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129489,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":129490,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -27572,7 +27574,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":134625,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":134626,"section":"UST on board 13","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":134627,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#negative-findings","grade":"named-only","row":134628,"section":"Negative findings","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":134628,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":134629,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":134630,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":134631,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -27586,7 +27588,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":134639,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":134640,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":134641,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":134642,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":134642,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":134643,"section":"Answers for an NT audio driver design","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":134644,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":134645,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
@@ -27596,7 +27598,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":134649,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":134650,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/README.md#common-questions","grade":"named-only","row":134651,"section":"Common questions","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":134652,"section":"UST on board 13","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":134652,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":134653,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":134654,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":134655,"section":"","state":"To do"}
@@ -29121,7 +29123,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143850,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":143851,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":143855,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":143856,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":143856,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143859,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143860,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143861,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -29131,12 +29133,13 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":143901,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143913,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":143914,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":143915,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":143915,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143917,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143920,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143922,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143927,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":143933,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":143934,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143936,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143937,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":143938,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -38303,7 +38306,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":178337,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":178338,"section":"UST on board 13","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":178339,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#negative-findings","grade":"named-only","row":178340,"section":"Negative findings","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":178340,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":178341,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":178342,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":178343,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -38317,7 +38320,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":178351,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":178352,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":178353,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":178354,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":178354,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":178355,"section":"Answers for an NT audio driver design","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":178356,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":178357,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
@@ -38327,7 +38330,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":178361,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":178362,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/README.md#common-questions","grade":"named-only","row":178363,"section":"Common questions","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":178364,"section":"UST on board 13","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":178364,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":178365,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":178366,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":178367,"section":"","state":"To do"}
@@ -39888,7 +39891,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187206,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":187207,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":187211,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":187212,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":187212,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187215,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187216,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187217,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -39898,12 +39901,13 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":187257,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187269,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":187270,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":187271,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":187271,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187273,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187276,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187278,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187283,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":187289,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":187290,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187292,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187293,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":187294,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -41866,7 +41870,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192846,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":192847,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":192851,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":192852,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":192852,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192855,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192856,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192857,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -41876,12 +41880,13 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":192897,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192909,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":192910,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":192911,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":192911,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192913,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192916,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192918,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192923,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":192929,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":192930,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192932,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192933,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":192934,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -45669,7 +45674,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":210038,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":210039,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":210040,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#negative-findings","grade":"named-only","row":210041,"section":"Negative findings","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":210041,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":210042,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":210043,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":210044,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -45683,7 +45688,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":210052,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":210053,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":210054,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":210055,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":210055,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":210056,"section":"Answers for an NT audio driver design","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":210057,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":210058,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
@@ -47239,7 +47244,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219121,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":219122,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":219126,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":219127,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":219127,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219130,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219131,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219132,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -47249,12 +47254,13 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":219172,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219184,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":219185,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":219186,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":219186,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219188,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219191,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219193,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219198,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":219204,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":219205,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219208,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":219209,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -48899,7 +48905,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224343,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":224344,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":224348,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":224349,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":224349,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224352,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224353,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224354,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -48909,12 +48915,13 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":224394,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224406,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":224407,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":224408,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":224408,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224410,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224413,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224415,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224420,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":224426,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":224427,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224429,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224430,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":224431,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -52361,7 +52368,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240439,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":240440,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":240444,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":240445,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":240445,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240448,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240449,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240450,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -52371,7 +52378,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":240490,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240502,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":240503,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":240504,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":240504,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240506,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240509,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":240511,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -55968,7 +55975,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":257018,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":257019,"section":"UST on board 13","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":257020,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#negative-findings","grade":"named-only","row":257021,"section":"Negative findings","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":257021,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":257022,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":257023,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":257024,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -55982,7 +55989,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":257032,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":257033,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":257034,"section":"UST on board 13","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":257035,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":257035,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":257036,"section":"Answers for an NT audio driver design","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":257037,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":257038,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
@@ -55992,7 +55999,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":257042,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":257043,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/README.md#common-questions","grade":"named-only","row":257044,"section":"Common questions","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":257045,"section":"UST on board 13","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":257045,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":257046,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":257047,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":257048,"section":"","state":"To do"}
@@ -57547,7 +57554,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266595,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":266596,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":266600,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":266601,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":266601,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266604,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266605,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266606,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -57557,12 +57564,13 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":266646,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266658,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":266659,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":266660,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":266660,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266662,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266665,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266667,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266672,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":266678,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":266679,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266681,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266682,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":266683,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -59417,7 +59425,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272865,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":272866,"section":"IRIX 6.5","state":"To do"}
 {"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":272870,"section":"Who moves which index","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":272871,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":272871,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272874,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272875,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272876,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -59427,12 +59435,13 @@
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":272916,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272928,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":272929,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":272930,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":272930,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272932,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272935,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272937,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272942,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":272948,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-point-pointer-and-position-use-irix-6530-ip30","grade":"named-only","row":272949,"section":"Refill point, pointer and position use (IRIX 6.5.30 IP30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272951,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272952,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":272953,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
