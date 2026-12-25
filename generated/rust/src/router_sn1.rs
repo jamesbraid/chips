@@ -1,7 +1,7 @@
 // @generated from devices/router_sn1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 361acf97670cd470c4d45d03b4440986193b9dad1579d1687989c223e2ef5363
+// input sha256 9abfb3ce0ffb5b6b7984883edf9d198daa538893b0271212ca917b7bf5d24c79
 // SN1 network router: port block, local routing table and remote reset mask (public header positions)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -12,7 +12,7 @@ pub mod reset_mask {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x18;
 }
-/// Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields, (established)
+/// Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). The header defines eight 3-bit fields, one  (established)
 pub mod local_table {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x200;

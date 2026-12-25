@@ -186,13 +186,13 @@ No real PROM console capture of a router with a down link is held. A 2021 forum 
 | Whether the `rstat` table entry reaches the routine at `0x1fc16b64` | Decoding the table's index scheme from the PROM's command-table entries (the entry at `0x13f798` is the starting point) |
 | Whether table values above 7 occur | Partly answered from the PROM side: the PROM's table fill stores (exit port - entry port) mod 8, so it writes only 0 to 7, with `0xf` as the unset marker, and it selects the table by comparing destination >> 7 with the router's own number >> 7 (local table when equal or when force-local is set, else global entry destination >> 7); see [what a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established). What the router silicon does with a value above 7 or how it indexes is still unknown; a real router table dump would settle it. |
 | What the PROM prints for a down router link on real hardware | A PROM console capture with an unplugged cable |
-| Status bits 11:1 (manufacturer identifier) and bit 0 | A status read of a real router; no held code tests them |
+| What a real router reads in status bits 11:0; the sMDK diagnostic requires `0x049` ([chip ID](#chip-id)) | A status read of a real router |
 
 Mail archive searches for router port, link and `rstat` text, and searches for the fence and link-diagnostic lines, found no hardware transcript; the one real-hardware trace of a router command is the help line in the Origin 350 POD listing.
 
 ### What the public header's field layout implies
 
-The header defines eight three-bit routing-table fields per entry, at bits 0-2, 4-6, up to 28-30 (a four-bit stride, `sn1/router.h` lines 45-47 and 640-641). An 8-bit slot keeps only fields 1 and 2 and loses six; a 32-bit slot keeps all eight fields but not bits 63:32. Reading a written word back proves only that the word was kept, not that it changes a route. Linux defines clockwise turn arithmetic, but neither it nor the router patent states how a table entry is selected for a destination, how a destination maps, whether the global table is consulted, or the fitted ASIC's port encoding: unknown. The PROM writes whole 4-bit values rather than three-bit fields (above), so the header's field split is not what the stock firmware writes.
+The header defines eight three-bit routing-table fields per entry, at bits 0-2, 4-6, up to 28-30 (a four-bit stride, `sn1/router.h` lines 45-47 and 640-641). Fields 4 to 8 lie above bit 11, which the router diagnostic requires to read zero ([table entry width](#width-of-a-routing-table-entry)), so this part does not store them (inferred). Reading a written word back proves only that the word was kept, not that it changes a route. Linux defines clockwise turn arithmetic, but neither it nor the router patent states how a table entry is selected for a destination, how a destination maps, whether the global table is consulted, or the fitted ASIC's port encoding: unknown. The PROM writes whole 4-bit values rather than three-bit fields (above), so the header's field split is not what the stock firmware writes.
 
 ### Header registers no PROM or kernel routine touches, and what the sMDK router diagnostic expects
 
@@ -265,12 +265,12 @@ No register 0 value read from a real R-brick is held. One would make this establ
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 8 gaps fixed, 16 hardware-only, 16 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
+Last read at 5fc579d8 on 2026-12-25: 3 gaps fixed, 16 hardware-only, 16 model approximations listed below.
 
 - Protection configuration `0x10`: the model resets it to 0 and keeps all 64 bits (diagnostic profile keeps 13:0). Partial: reset value and writable bits above 13.
 - Remote reset mask `+0x18`: the model resets it to 0 and keeps bits 7:0, where this page infers 0xff for connected links; the model's warm-reset forwarding reads it. Partial: power-up value and bits 63:8.
 - Uncabled port: the diagnostic profile reads reset-failed (bit 34+2L), the ordinary profile reads zero. Partial: link code of an uncabled port.
-- Status bits 6:0 read 0x49 in the diagnostic profile, overlapping bits 6:1 and 0 that this page leaves unknown. Partial: whether those bits carry anything.
+- Status bits 11:0 read `0x049` in the diagnostic profile, as the router diagnostic requires, and zero in the ordinary profile. Partial: what a fitted router reads there.
 - Revision field reads 1 (bit 28) and other values are refused. Partial: whether other revisions exist.
 - Link error word `+0x8` and clear alias `+0x88` read zero, and histograms read zero and count nothing. Partial: healthy idle error word and what a read of `+0x8` or `+0x88` clears.
 - Port reset `0x8`: a write of 1 (diagnostic profile) clears protection, bus control, global port definition, global parameters, scratch, barrier images and diagnostic words; every other write, including link resets and warm-reset bit 9, is refused, as is any write in the ordinary profile. Partial: which registers a local reset clears, and the effect of the link-reset bits and bit 9.

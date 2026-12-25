@@ -1,7 +1,7 @@
 <!-- generated from devices/router_sn1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 361acf97670cd470c4d45d03b4440986193b9dad1579d1687989c223e2ef5363 -->
+<!-- input sha256 9abfb3ce0ffb5b6b7984883edf9d198daa538893b0271212ca917b7bf5d24c79 -->
 
 # SN1 network router: port block, local routing table and remote reset mask (public header positions)
 
@@ -25,17 +25,17 @@ Remote reset mask of one port (RR_RESET_MASK, 0x18 from the port base). Bit L mi
 
 ### Register `local_table`
 
-Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields, one per link. The header gives no meaning for a field value, and the 4-bit stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf) though the header names only three bits. The SHub 1 PROM's table for the same part number names only three slots (devices/router_nl3), so the link1 to link8 reading of the header macro is doubtful. Reset unknown.
+Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). The header defines eight 3-bit fields, one per link. SGI's router diagnostic requires bits above 11 to read zero (inferred for the silicon), so link4 to link8 are header positions the part does not store. The header gives no meaning for a field value, and the 4-bit stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf) though the header names only three bits. The SHub 1 PROM's table for the same part number names only three slots (devices/router_nl3), so the link1 to link8 reading of the header macro is doubtful. Reset unknown.
 
 Array of 128 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 30:28 | `link8` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Field for link 8, bits 30 to 28. |
-| 26:24 | `link7` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Field for link 7, bits 26 to 24. |
-| 22:20 | `link6` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Field for link 6, bits 22 to 20. |
-| 18:16 | `link5` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Field for link 5, bits 18 to 16. |
-| 14:12 | `link4` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Field for link 4, bits 14 to 12. |
+| 30:28 | `link8` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Header position for link 8, bits 30 to 28; above bit 11, which reads zero. |
+| 26:24 | `link7` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Header position for link 7, bits 26 to 24; above bit 11, which reads zero. |
+| 22:20 | `link6` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Header position for link 6, bits 22 to 20; above bit 11, which reads zero. |
+| 18:16 | `link5` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Header position for link 5, bits 18 to 16; above bit 11, which reads zero. |
+| 14:12 | `link4` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Header position for link 4, bits 14 to 12; above bit 11, which reads zero. |
 | 10:8 | `link3` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Field for link 3, bits 10 to 8. |
 | 6:4 | `link2` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Field for link 2, bits 6 to 4. |
 | 2:0 | `link1` | inferred |  | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Field for link 1, bits 2 to 0 (RTABLE_SHFT for L=1). |
@@ -47,5 +47,5 @@ Array of 128 registers, stride 8.
 | `LOCAL_ENTRIES` | 0x80 | established | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Entries in one port's local routing table, from RR_LOCAL_ENTRIES. |
 | `MAX_PORTS` | 0x8 | established | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Ports on one router, from MAX_ROUTER_PORTS. Port and link numbers run from 1 to 8. |
 | `META_ENTRIES` | 0x10 | established | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Entries in the meta routing table, from RR_META_ENTRIES. The header names no offset under the meta name; its global table macro sits at 0x100 from the port base and the PROM writes 16 words there, so they are inferred to be the same table. |
-| `RTABLE_FIELD_BITS` | 0x3 | established | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Width of one routing-table field, from RTABLE_MASK (0x7). The PROM writes whole 4-bit values (0xf marks an unset entry), which a 3-bit field cannot hold, so the width the silicon uses is unknown. |
+| `RTABLE_FIELD_BITS` | 0x3 | established | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Width of one routing-table field, from RTABLE_MASK (0x7). The PROM writes whole 4-bit values (0xf marks an unset entry), which a 3-bit field cannot hold. A local entry reads back bits 11:0 and a global entry bits 3:0 by SGI's router diagnostic (inferred for the silicon). |
 | `RTABLE_FIELD_STRIDE_BITS` | 0x4 | established | Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES) | Bit distance between successive routing-table fields, from RTABLE_SHFT (4 times L minus 1). |

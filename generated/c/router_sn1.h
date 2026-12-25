@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 361acf97670cd470c4d45d03b4440986193b9dad1579d1687989c223e2ef5363 */
+/* input sha256 9abfb3ce0ffb5b6b7984883edf9d198daa538893b0271212ca917b7bf5d24c79 */
 /* SN1 network router: port block, local routing table and remote reset mask
  * (public header positions) */
 #ifndef ROUTER_SN1_GEN_H
@@ -24,8 +24,10 @@
 
 /*
  * Local routing table of one port: entry x sits at 0x200 plus 8 times x from
- * the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields,
- * one per link. The header gives no meaning for a field value, and the 4-bit
+ * the port base (RR_LOCAL_TABLE). The header defines eight 3-bit fields, one
+ * per link. SGI's router diagnostic requires bits above 11 to read zero
+ * (inferred for the silicon), so link4 to link8 are header positions the part
+ * does not store. The header gives no meaning for a field value, and the 4-bit
  * stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into
  * each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf)
  * though the header names only three bits. The SHub 1 PROM's table for the same
