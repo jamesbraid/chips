@@ -1,7 +1,7 @@
 // @generated from devices/mace_isa_ext/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3d5f89dc9f783d6852fffd792affe9fe758e430acb5cf33abc37bb99948e2c25
+// input sha256 89141caa52570d95c7d2a15b9791c2043ea94baa77a5ef62718c262e56636341
 // O2 MACE external ISA space: parallel port, ECP registers and calendar clock
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

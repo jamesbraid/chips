@@ -159,11 +159,11 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 3223e009a651 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 6 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
+Last read at 5fc579d8fb4f on 2026-12-25: 1 gaps fixed, 8 hardware-only, 6 model approximations listed below.
 
-- The parallel block and the ECP register at `0x8200` are not modelled: reads return 0 and log as unimplemented. Partial: the reset value of each slice and what an access to it returns.
-- Unmapped slices in `0x0` to `0x1ffff` also read 0 and log. Partial: the error behaviour of an unmapped slice.
-- The clock window decodes register `offset >> 8` in every byte lane. Partial: which byte lane of a slice decodes as the register.
-- The clock window is 32 KiB (`0x20000` to `0x27fff`), half the specification's range; `0x28000` to `0x2ffff` reads 0 and logs. Partial: what that range returns.
-- The clock decodes one register per 256-byte slice, so the one-byte NVRAM walk from `0x0e` reads register 14 at every byte. Partial: which spacing the hardware decodes for registers 14 and up.
-- Clock power-up values: the time and calendar registers come from the host clock, status D has VRT set, B selects 24-hour and BCD, and the model byte and 4A VRT2 are set. Partial: the power-up values the datasheet leaves unstated.
+- The parallel block and the ECP register at `0x8200` are not modelled: reads return 0 and log as unimplemented.
+- Unmapped slices in `0x0` to `0x1ffff` also read 0 and log; the page leaves the error behaviour unknown.
+- The clock window decodes register `offset >> 8` in every byte lane; the page leaves the decoding lane unknown.
+- The clock window is 32 KiB (`0x20000` to `0x27fff`), half the specification's range; `0x28000` to `0x2ffff` reads 0 and logs.
+- The clock decodes one register per 256-byte slice, so the one-byte NVRAM walk from `0x0e` reads register 14 at every byte; the page leaves the spacing unknown.
+- Clock power-up values are chosen: time and calendar come from the host clock, status D has VRT set, B selects 24-hour and BCD, and the model byte and 4A VRT2 are set.
