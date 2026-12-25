@@ -30,6 +30,8 @@ from = "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
 offset = 0x10010008
 
 [add.constants]
+PTC_RID_SHIFT = { value = 4, grade = "established", from = "Linux v5.3 SGI SN2 platform MMR header (GPL): field shift", cite = "Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:212; arch/ia64/sn/kernel/sn2/sn2_smp.c:231-232", doc = "Position of the region identifier in the store address of a PTC message: identifier = (address offset in the PTC window) >> 4." }
+PTC_WINDOW_SIZE = { value = 0x10000000, grade = "inferred", from = "Linux v5.3 sn2 TLB purge routine and the 24-bit region identifier of the Itanium architecture", cite = "Linux v5.3 arch/ia64/sn/kernel/sn2/sn2_smp.c:217, 231-232; Intel 245318 rev 2.3 p. 2:45", doc = "Bytes of address space the PTC message occupies: 24 region identifier bits shifted left by four." }
 EVENT_OCCURRED_EXTIO_INT2 = { value = 0x200000000, grade = "established", from = "Linux v5.3 SGI SN2 platform MMR header (GPL): field mask", doc = "Bit 33 of the event register: pending SHub 2 external I/O interrupt 2 (header SH2_EVENT_OCCURRED_EXTIO_INT2). The base unit's field table has no entry for it because overlays cannot add fields." }
 EVENT_OCCURRED_EXTIO_INT3 = { value = 0x400000000, grade = "established", from = "Linux v5.3 SGI SN2 platform MMR header (GPL): field mask", doc = "Bit 34 of the event register: pending SHub 2 external I/O interrupt 3." }
 
@@ -105,17 +107,18 @@ doc = "What the kernel waits for the masked pending-write count to equal on SHub
 
 [add.registers.ptc]
 from = "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
+cite = "Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:197-221; arch/ia64/sn/kernel/sn2/sn2_smp.c:217, 227-233, 262, 270-276"
 offset = 0x170000000
 access = "w"
 width = 64
 grade = "established"
-doc = "Purge translation cache message, SHub 2 (header SH2_PTC). One 64-bit store per target node replaces SHub 1's two. The region id and region number do not go in the data: the kernel adds them, shifted left by four, to the register's address. (The header's `SH2_PTC_ADDR_SHFT` is 4 but sits under a region-id comment and no kernel code uses it, which uses `SH2_PTC_RID_SHFT`; the data's address field is `SH2_PTC_ADDR_MASK`, which starts at bit 12, and that is what this file uses.) The data carries the type bit, the page size and the start bit, and the virtual address in bits 60:12. How wide the address-encoded part is, and so how large the register window is, is unknown. The kernel only waits on the PIO write status afterwards; on a deadlock it reads the status alias instead of clearing it."
+doc = "Purge translation cache message, SHub 2 (header SH2_PTC). One 64-bit store per target node replaces SHub 1's two. The kernel adds the 24-bit region identifier, shifted left by four, to the register's address, so the register is a window of PTC_WINDOW_SIZE bytes, one 8-byte slot every 16 bytes; the region number is the identifier's low three bits and is not repeated in the data. Bits 62:61, 11:8 and 1 of the data are reserved. What the chip does with a message is read from the kernel and is inferred (shub2.md, TLB purge)."
 
 [add.registers.ptc.fields]
-type_bit = { bits = [0, 0], grade = "inferred", doc = "Header title: type; the kernel always writes 1." }
-ps = { bits = [3, 2], grade = "inferred", doc = "Page size as a power of two. The width is a guess from the next field starting at bit 4; the kernel passes a value that may need more bits, so the width is unknown." }
-address = { bits = [60, 12], grade = "established", doc = "Virtual address to purge (header SH2_PTC_ADDR_MASK 0x1ffffffffffff000)." }
-start = { bits = [63, 63], grade = "established" }
+type_bit = { bits = [0, 0], grade = "inferred", cite = "Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:202-204; snprom 10.54 shub2snprom.bin field table 0xff614ce0", doc = "Field A (header title: type). The kernel always writes 1. Inferred to mark the purge as a global purge that also invalidates the ALAT (the ptc.ga form), from the name and from the kernel using ptc.ga for the same job without a SHub." }
+ps = { bits = [7, 2], grade = "inferred", cite = "snprom 10.54 shub2snprom.bin field table 0xff614cd0; Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:208", doc = "Log2 of the purge size in bytes, the same bits as the size operand of the processor's global purge instruction. The header gives only the low bit; the width is from the SHub 2 PROM's field table, which lists SH2_PTC at another offset." }
+address = { bits = [60, 12], grade = "established", cite = "Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:221; arch/ia64/sn/kernel/sn2/sn2_smp.c:262", doc = "Bits 60:12 of the virtual address to purge (header SH2_PTC_ADDR_MASK 0x1ffffffffffff000; the PROM's table calls it VPN)." }
+start = { bits = [63, 63], grade = "established", cite = "Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:214-216; arch/ia64/sn/kernel/sn2/sn2_smp.c:230", doc = "Set in every message. That the store starts the purge is inferred from the name; a store with it clear is unknown." }
 
 [add.registers.bt_eng_csr]
 from = "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"

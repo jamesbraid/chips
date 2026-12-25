@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 204c266f12c4703ebf0134213b27117a58d11ac72cf6c159d8e9a67d8be122da -->
+<!-- input sha256 929c039e05ea72d551b37007fbedea0c30f84b2e93482f59e1f14afa588f80f5 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -159,7 +159,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `junk_bus_led` | 0xf0000000 | w | 16 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `lbi_control` | 0xf0040000 | rw | 8 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4de1f0 (read, write back with bit 0 set) and 0xff4de490 (read, write back with bit 0 clear) |
 | `lbi_status` | 0xf0040008 | r | 8 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4dcde0 (one ld1 at 0xff420800, bit 3 tested) and 0xff4de8a0 (bits 2:0 tested) |
-| `ptc` | 0x170000000 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `ptc` | 0x170000000 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:197-221; arch/ia64/sn/kernel/sn2/sn2_smp.c:217, 227-233, 262, 270-276 |
 | `rtc` | 0x2101c0000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 
 ### Register `mmrbist_err`
@@ -1324,14 +1324,14 @@ LBI status byte. The node's flash open reads it once, with no poll or timeout, a
 
 ### Register `ptc`
 
-Purge translation cache message, SHub 2 (header SH2_PTC). One 64-bit store per target node replaces SHub 1's two. The region id and region number do not go in the data: the kernel adds them, shifted left by four, to the register's address. (The header's `SH2_PTC_ADDR_SHFT` is 4 but sits under a region-id comment and no kernel code uses it, which uses `SH2_PTC_RID_SHFT`; the data's address field is `SH2_PTC_ADDR_MASK`, which starts at bit 12, and that is what this file uses.) The data carries the type bit, the page size and the start bit, and the virtual address in bits 60:12. How wide the address-encoded part is, and so how large the register window is, is unknown. The kernel only waits on the PIO write status afterwards; on a deadlock it reads the status alias instead of clearing it.
+Purge translation cache message, SHub 2 (header SH2_PTC). One 64-bit store per target node replaces SHub 1's two. The kernel adds the 24-bit region identifier, shifted left by four, to the register's address, so the register is a window of PTC_WINDOW_SIZE bytes, one 8-byte slot every 16 bytes; the region number is the identifier's low three bits and is not repeated in the data. Bits 62:61, 11:8 and 1 of the data are reserved. What the chip does with a message is read from the kernel and is inferred (shub2.md, TLB purge).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `start` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |  |
-| 60:12 | `address` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Virtual address to purge (header SH2_PTC_ADDR_MASK 0x1ffffffffffff000). |
-| 3:2 | `ps` | inferred |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Page size as a power of two. The width is a guess from the next field starting at bit 4; the kernel passes a value that may need more bits, so the width is unknown. |
-| 0 | `type_bit` | inferred |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Header title: type; the kernel always writes 1. |
+| 63 | `start` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:214-216; arch/ia64/sn/kernel/sn2/sn2_smp.c:230 | Set in every message. That the store starts the purge is inferred from the name; a store with it clear is unknown. |
+| 60:12 | `address` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:221; arch/ia64/sn/kernel/sn2/sn2_smp.c:262 | Bits 60:12 of the virtual address to purge (header SH2_PTC_ADDR_MASK 0x1ffffffffffff000; the PROM's table calls it VPN). |
+| 7:2 | `ps` | inferred |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; snprom 10.54 shub2snprom.bin field table 0xff614cd0; Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:208 | Log2 of the purge size in bytes, the same bits as the size operand of the processor's global purge instruction. The header gives only the low bit; the width is from the SHub 2 PROM's field table, which lists SH2_PTC at another offset. |
+| 0 | `type_bit` | inferred |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:202-204; snprom 10.54 shub2snprom.bin field table 0xff614ce0 | Field A (header title: type). The kernel always writes 1. Inferred to mark the purge as a global purge that also invalidates the ALAT (the ptc.ga form), from the name and from the kernel using ptc.ga for the same job without a SHub. |
 
 ### Register `rtc`
 
@@ -1352,6 +1352,8 @@ Real-time clock: a 55-bit counter, read by the kernel as its clock source (clock
 | `PIO_WRITE_STATUS_ALIAS_CLEAR` | 0x7 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Value the kernel's TLB-purge deadlock recovery writes to the alias on SHub 1 to clear the deadlock, write error and multiple write error bits (assembly comment). |
 | `PIO_WRITE_STATUS_IDLE` | 0x0 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | What the kernel waits for the masked pending-write count to equal on SHub 2: zero. |
 | `PI_CAM_WAR_VALUE` | 0x8000000000000010 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Value the kernel writes to the PI CAM control register from every timer tick on a SHub 1 of revision 2 or lower. Meaning not stated by the sources. |
+| `PTC_RID_SHIFT` | 0x4 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): field shift; Linux v5.3 arch/ia64/include/asm/sn/shub_mmr.h:212; arch/ia64/sn/kernel/sn2/sn2_smp.c:231-232 | Position of the region identifier in the store address of a PTC message: identifier = (address offset in the PTC window) >> 4. |
+| `PTC_WINDOW_SIZE` | 0x10000000 | inferred | Linux v5.3 sn2 TLB purge routine and the 24-bit region identifier of the Itanium architecture; Linux v5.3 arch/ia64/sn/kernel/sn2/sn2_smp.c:217, 231-232; Intel 245318 rev 2.3 p. 2:45 | Bytes of address space the PTC message occupies: 24 region identifier bits shifted left by four. |
 | `RTC_CONFIG_MASK` | 0xff3ffffffefffff | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Valid bits of an RTC interrupt configuration register (header SH_RTC1_INT_CONFIG_MASK): bits 59:52 and 49:0 except bit 20. |
 | `RTC_ENABLE_MASK` | 0x1 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Valid bits of an RTC interrupt enable register. |
 | `RTC_MASK` | 0x7fffffffffffff | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Valid bits of the real-time clock and of each comparator: 55 bits. The mmtimer driver reports 55 as the clock width. |

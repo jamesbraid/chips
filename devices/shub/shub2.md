@@ -65,7 +65,7 @@ The firmware runs in physical mode with bit 63 set on every device address (unca
 | Local MMR | `0x2_0000_0000` | `0x8000_0002_0000_0000 + offset` | SAL_A and SAL_B constants (established); Linux `SH2_LOCAL_MMR_OFFSET` (established) |
 | Global MMR | `0x3_0000_0000` | `0x8000_0003_0000_0000 \| (nasid << (40 - V)) \| offset` | SAL_B routines at `0xff414e00`, `0xff414fa0`, `0xff4aeaa0` (established); Linux `SH2_GLOBAL_MMR_OFFSET` (established) |
 
-Register offsets are the 32-bit values of the PROM name table and of Linux `SH2_` constants (Linux's `SH2_RTC` is `0x2_101c_0000`, which already carries the local window; the PROM's name table lists the same register as `0x101c_0000`). The offset space is 32 bits wide (up to `0x3fff_ffff` in the table), with a few registers at offset bit 32 (Linux `SH2_PTC` `0x1_7000_0000`).
+Register offsets are the 32-bit values of the PROM name table and of Linux `SH2_` constants (Linux's `SH2_RTC` is `0x2_101c_0000`, which already carries the local window; the PROM's name table lists the same register as `0x101c_0000`). The offset space is 32 bits wide (up to `0x3fff_ffff` in the table), with a few registers at offset bit 32 (Linux `SH2_PTC` `0x1_7000_0000`; see [TLB purge](#tlb-purge-ptc) for where its stores land).
 
 ### NASID shift and mask (established as the firmware's computation)
 
@@ -436,6 +436,22 @@ Each position below is a deposit, mask or bit test the code performs at the name
 | `MMRBIST_BASE`, `MMRBIST_CTL` (`0x2_0080`, `0x2_0088`) | `BLOCK_LENGTH` 30:0, `CMD` 38:32, `IN_PROGRESS` bit 40, `FAIL` bit 41, `PIO_MODE_STOP_ON_ERR` bit 50 | `0xff41c990` writes `0x110_0000_0010` (site `0xff41cc66`) and polls bit 40 clear (site `0xff41ce96`); `0xff47b270` builds the main-path word (sites `0xff47b626` to `0xff47b680`), `0xff47b7a0` polls bits 41:40 (sites `0xff47b896`, `0xff47b8a6`) and the check tests bit 41 (sites `0xff47bd96`, `0xff4773b6`); the other fields of the name table are not read in code |
 
 **Not read.** The numeric values written to the timing registers, the way the firmware chooses `CMD` and `BLOCK_LENGTH` per DIMM (read since for the memory test: [shub2-memory-test.md](shub2-memory-test.md)), and the DIMM discovery over the L1 (it is serial traffic to the L1 controller, not chip registers). These are **unknown** here; the questions page should list them.
+
+## TLB purge (PTC)
+
+The register layout is under `ptc` in [registers.shub2.md](registers.shub2.md#register-ptc). Everything here about the chip is **inferred** from how the Linux kernel drives it; the kernel lines themselves are read in full.
+
+**Where the store lands.** The kernel ORs the header offset into its physical window base `0x3_0000_0000` and the target's NASID, rather than adding it (Linux v5.3 `addrs.h`, `GLOBAL_MMR_PHYS_ADDR`). Offset bit 32 is already set in the base, so the message for region identifier `rid` is stored at `0x3_7000_0000 + (rid << 4)` with the NASID field replaced: offset `0x7000_0000` into the `0x3_0000_0000` window, not `0x1_7000_0000`. The local form, `0x2_0000_0000 + 0x1_7000_0000`, is the same address for NASID 0. The kernel uses the global form for every node, its own included; a purge sent any other way is **unknown**.
+
+**Window (inferred).** The identifier is the value the kernel loads into a region register, the address-space context shifted left by three plus the region number, at most 24 bits (Intel 245318 rev 2.3, p. 2:45). Stores are 8 bytes at 16-byte steps from `0x3_7000_0000` to `0x3_7fff_fff0`. The kernel makes no other access there. A model should refuse reads, other sizes, offsets with bits 3:0 set and anything from `0x3_8000_0000` up.
+
+**Data (inferred for the chip).** Bit 63 is set, bits 62:61 are zero, bits 60:12 are the virtual address, bits 7:2 the log2 of the purge size and bit 0 is set. The full purge address takes bits 63:61 from `rid & 7`. A model should refuse a store with bit 63 or bit 0 clear or with a reserved bit set, since no software sends one.
+
+**Effect (inferred).** One store purges, on every processor of the target node, the translations of that region identifier overlapping the naturally aligned `1 << ps` byte range, with the ALAT effect of `ptc.ga`. This includes the sending processor: on SHub 2 the kernel issues no purge instruction of its own and relies on the store to its own node (Linux v5.3 `sn2_smp.c:67`, `266-276`). The other side of that is SHub 1, where it skips its own node and uses `ptc.ga`.
+
+**Completion.** The kernel waits only until the pending write count, bits 61:56 of its processor slice's `pio_write_status`, is zero (Linux v5.3 `setup.c:678-684`), so the purge must be complete on the target by then. If `WRITE_DEADLOCK` (bit 1) is set it reads the status alias and repeats the stores one node at a time (`ptc_deadlock.S:42-89`); with an idle status of zero that path does not run. It touches no other purge register on SHub 2: it has no second word and never writes `ptc_parms`, which the PROM does (`0x101a_0100`).
+
+**Open.** The PROM's register-name table lists `SH2_PTC` at `0x101a_0000`, with fields `START` 63, `VPN` 60:12, `PS` 7:2 and `A` 0 and no region identifier field. No code in `shub2snprom` 10.54 loads either `PTC` offset as an immediate (the same scan finds the two loads of `PTC_PARMS`). Whether the chip also decodes `0x101a_0000` is unknown. A SHub 2 register description, or a purge on hardware, would settle it and the effects above.
 
 ## Verification of sections 1 to 4
 

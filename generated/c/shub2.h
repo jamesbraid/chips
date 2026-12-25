@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 204c266f12c4703ebf0134213b27117a58d11ac72cf6c159d8e9a67d8be122da */
+/* input sha256 929c039e05ea72d551b37007fbedea0c30f84b2e93482f59e1f14afa588f80f5 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -2604,16 +2604,12 @@
 
 /*
  * Purge translation cache message, SHub 2 (header SH2_PTC). One 64-bit store
- * per target node replaces SHub 1's two. The region id and region number do not
- * go in the data: the kernel adds them, shifted left by four, to the register's
- * address. (The header's `SH2_PTC_ADDR_SHFT` is 4 but sits under a region-id
- * comment and no kernel code uses it, which uses `SH2_PTC_RID_SHFT`; the data's
- * address field is `SH2_PTC_ADDR_MASK`, which starts at bit 12, and that is
- * what this file uses.) The data carries the type bit, the page size and the
- * start bit, and the virtual address in bits 60:12. How wide the
- * address-encoded part is, and so how large the register window is, is unknown.
- * The kernel only waits on the PIO write status afterwards; on a deadlock it
- * reads the status alias instead of clearing it.
+ * per target node replaces SHub 1's two. The kernel adds the 24-bit region
+ * identifier, shifted left by four, to the register's address, so the register
+ * is a window of PTC_WINDOW_SIZE bytes, one 8-byte slot every 16 bytes; the
+ * region number is the identifier's low three bits and is not repeated in the
+ * data. Bits 62:61, 11:8 and 1 of the data are reserved. What the chip does
+ * with a message is read from the kernel and is inferred (shub2.md, TLB purge).
  */
 /* ptc: w64, reset unknown; Linux v5.3 SGI SN2 platform MMR header (GPL): name
  * and offset */
@@ -2626,7 +2622,7 @@
 #define SHUB2_PTC_ADDRESS_MASK                       0x1ffffffffffffull
 #define SHUB2_PTC_ADDRESS_INPLACE (SHUB2_PTC_ADDRESS_MASK << SHUB2_PTC_ADDRESS_SHIFT)
 #define SHUB2_PTC_PS_SHIFT                           2 /* inferred */
-#define SHUB2_PTC_PS_MASK                            0x3ull
+#define SHUB2_PTC_PS_MASK                            0x3full
 #define SHUB2_PTC_PS_INPLACE (SHUB2_PTC_PS_MASK << SHUB2_PTC_PS_SHIFT)
 #define SHUB2_PTC_TYPE_BIT_SHIFT                     0 /* inferred */
 #define SHUB2_PTC_TYPE_BIT_MASK                      0x1ull
@@ -2664,6 +2660,8 @@
 #define SHUB2_PIO_WRITE_STATUS_IDLE                  0x0u /* established */
 /* established */
 #define SHUB2_PI_CAM_WAR_VALUE                       0x8000000000000010ull
+#define SHUB2_PTC_RID_SHIFT                          0x4u /* established */
+#define SHUB2_PTC_WINDOW_SIZE                        0x10000000u /* inferred */
 /* established */
 #define SHUB2_RTC_CONFIG_MASK                        0xff3ffffffefffffull
 #define SHUB2_RTC_ENABLE_MASK                        0x1u /* established */

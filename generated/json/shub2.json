@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "204c266f12c4703ebf0134213b27117a58d11ac72cf6c159d8e9a67d8be122da",
+ "input_sha256": "929c039e05ea72d551b37007fbedea0c30f84b2e93482f59e1f14afa588f80f5",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.shub2.toml",
  "profile": "public",
@@ -4293,7 +4293,7 @@
    "unit": "shub2",
    "kind": "field",
    "name": "ptc.ps",
-   "hi": 3,
+   "hi": 7,
    "lo": 2,
    "grade": "inferred",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
@@ -4392,6 +4392,23 @@
    "count": 1,
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"
+  },
+  {
+   "unit": "shub2",
+   "kind": "constant",
+   "name": "PTC_RID_SHIFT",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): field shift"
+  },
+  {
+   "unit": "shub2",
+   "kind": "constant",
+   "name": "PTC_WINDOW_SIZE",
+   "value": 268435456,
+   "count": 1,
+   "grade": "inferred"
   },
   {
    "unit": "shub2",

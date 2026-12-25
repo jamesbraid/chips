@@ -9,7 +9,7 @@ Status: **partly answered**; the rest is **unknown**. The SHub 2 PROM (snprom 10
 - Reset values: none stated. Two registers have an INIT macro of zero (RTC interrupt configuration/enable and the three comparators), graded inferred.
 - `ipi_access`: layout and write behaviour unknown; it is read harmlessly by the cross-partition driver.
 - `pi_cam_control`: the value 0x8000000000000010 the kernel writes on a revision 2 or lower SHub 1 is unexplained.
-- `ptc`: whether the purge reaches the sender's own processors, what the acknowledge is, whether SHub 2's ps field is wider than two bits.
+- `ptc`: whether the purge reaches the sender's own processors, what the acknowledge is, whether SHub 2 also decodes the purge at `0x101a_0000`, where the PROM's name table lists it ([TLB purge](../devices/shub/shub2.md#tlb-purge-ptc)).
 - How a PIC bridge interrupt reaches a processor: settled for SHub 1. The PIC writes to `SH_II_INT0` or `SH_II_INT1` of the target node (address built by the firmware allocator, [interrupts](../devices/shub/interrupts.md#the-firmwares-interrupt-allocator-sn_sal_ioif_interrupt)). Open: whether a write with the send bit clear does anything, the packet layout (still inferred) and the path behind a TIO.
 - The mapping from unit to register address block (bits 31:28) is inferred from names.
 

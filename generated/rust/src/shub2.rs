@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 204c266f12c4703ebf0134213b27117a58d11ac72cf6c159d8e9a67d8be122da
+// input sha256 929c039e05ea72d551b37007fbedea0c30f84b2e93482f59e1f14afa588f80f5
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -3730,7 +3730,7 @@ pub mod lbi_status {
         }
     }
 }
-/// Purge translation cache message, SHub 2 (header SH2_PTC). One 64-bit store per target node replaces SHub 1's two. The region id and region number do n (established)
+/// Purge translation cache message, SHub 2 (header SH2_PTC). One 64-bit store per target node replaces SHub 1's two. The kernel adds the 24-bit region id (established)
 pub mod ptc {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x170000000;
@@ -3754,9 +3754,9 @@ pub mod ptc {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ps { // bits 3:2, inferred
+    pub mod ps { // bits 7:2, inferred
         pub const SHIFT: u32 = 2;
-        pub const MASK: u64 = 0x3;
+        pub const MASK: u64 = 0x3f;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -3797,6 +3797,8 @@ pub const IPI_BASE_VALUE: u32 = 0xfee; // established
 pub const PIO_WRITE_STATUS_ALIAS_CLEAR: u32 = 0x7; // established
 pub const PIO_WRITE_STATUS_IDLE: u32 = 0x0; // established
 pub const PI_CAM_WAR_VALUE: u64 = 0x8000000000000010; // established
+pub const PTC_RID_SHIFT: u32 = 0x4; // established
+pub const PTC_WINDOW_SIZE: u32 = 0x10000000; // inferred
 pub const RTC_CONFIG_MASK: u64 = 0xff3ffffffefffff; // established
 pub const RTC_ENABLE_MASK: u32 = 0x1; // established
 pub const RTC_MASK: u64 = 0x7fffffffffffff; // established
