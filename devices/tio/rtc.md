@@ -1,6 +1,6 @@
 # TIO free-running counter at `0x901c_0000`: rate, enable, and what reads it
 
-Question. What is the counter at `0x901c_0000 | NASID << 38` (the Prism TIO's clock register), how fast does it count, what turns it on, and what reads it, in the SHub 1 PROM and in Linux?
+Question. What is the counter at `0x901c_0000 | NASID << 38` (the Prism TIO's clock register), how fast does it count, what turns it on, and what reads it, in the SHub 1 and SHub 2 PROMs and in Linux?
 
 **Image and method.** `shub1snprom.bin` of snprom 10.54 (SAL 5.04, sha256 `51ccf9ad...34617`, flat at `0xffa00000`), read in an `ia64-linux-gnu-objdump` listing of the same bytes. TIO class tables: `0xffbd8698` (TIO, accept part `0x4422`); the slot-to-function map was read from the table (descriptor to entry): slot `0x120` `0xffa98170`, `0x140` `0xffa98b60`, `0x150` `0xffa98de0`, `0x158` `0xffa98e60`, `0x160` `0xffa98f30`. Linux: linux-sn2 tag `v7.3-rc3-epic1-sn2-gpu` (`69571599c577`), and the history tree at `v2.6.5` and `v2.6.27`. Nothing was run and no hardware was read. The register row is [registers.md](registers.md#register-rtc); the PROM's wider TIO traffic is [the SHub 1 firmware page](prom-access-shub1.md), whose section 15.1 describes the `clock is bad` check this page extends.
 
@@ -39,6 +39,18 @@ A model must not stall the counter when bit 0 of the control register is clear. 
 `0xffaf0f10` (the clock check; its odd-NASID print is `%I: clock is bad`, `ERROR: RTC is not advancing on %I` is the even-NASID form) first runs `0xffaf1910`, which returns `T`, waits 5 microseconds on the master's clock (`0xffa0db90(5)`, call `0xffaf0fec`), then reads every node's counter through slot `0x160` and compares `T < value` unsigned (`0xffaf1150`). The TIO's slot `0x160` is `0xffa98f30`, one `ld8` at `0x8000_0008_901c_0000 | NASID << 38`. A value at or below `T` prints for an odd NASID (the TIO's) and sets status 211 on an even one; the print is harmless to the boot ([TIO page 15.1](prom-access-shub1.md#151-the-clock-check-and-clock-is-bad-established-harmless)).
 
 Other readers of slot `0x160` exist but were not traced: `0xffaaa9e6` and `0xffaaadf6` call it through a node object's class table inside polling loops that read `0x40_0000_4f00` and `0x40_0100_1900` with a timeout. Whether a TIO object reaches them is unknown, so a counter that stops or runs backwards on a TIO could make a timeout fire; a monotonic counter cannot.
+
+### The same check on the SHub 2 PROM
+
+Read in `shub2snprom.bin` of snprom 10.54 (sha256 `3ea83318...e2c793`, flat at `0xff400000`). It asks for the same thing as the SHub 1 PROM: a value above the one just stored. No frequency is measured or compared.
+
+- **The check** (established) is `0xff506560`, called at `0xff4c2edc`. It runs the distribution `0xff506f60` (call at `0xff50661c`), which returns the stored value, T, waits `0xff420130(5)` (call at `0xff50663c`), then reads each node's counter through method slot `0x160` (call at `0xff50679c`). A node passes only if T < value, a 64-bit unsigned compare (`cmp.ltu` at `0xff5067a0`). An odd node number (a TIO) that fails prints `%I: clock is bad` (string `0xff5dca80`) and boot goes on; an even one also has its processors marked disabled.
+- **The stored value** (established as the accesses; that the object is the master node's is inferred) is read through slots `0x158` and `0x160` of the object at state `+56`, then stored in every present node's counter through slot `0x150` (the loop at `0xff507400`; it is returned at `0xff507630`).
+- **The wait** (established) is 5 microseconds counted on the local SHub's counter `0x8000_0002_101c_0000`: `0xff420130` divides 5000 by the tick period that `0xff41ffa0` computes from the SHub register `0x2_1006_0700` (bits 13:4, times 10, plus 10 ns). At 50 ns that is 100 ticks.
+- **The TIO's methods** (established) come from the TIO table `0xff5fd508`: slot `0x140` `0xff4b06c0` (control `0x9006_0700`), slot `0x150` `0xff4b0a40` (store the counter), slot `0x158` `0xff4b0bb0`, slot `0x160` `0xff4b0e60` (one 8-byte load of `0x901c_0000`).
+- **Address** (established): for an odd node number `N`, `0x8000_0000_0000_0000 | N << (40 - V) | 1 << (38 - V) | 0x901c_0000`, with `V` read from `0x8000_0002_2011_0000` before each access (`0xff4b0e60` to `0xff4b0f9c`; the control register is formed the same way).
+
+A model therefore passes if the TIO counter takes the 8-byte store, reads back a value strictly above it within 5 microseconds of the master's clock, and keeps advancing. A counter that ignores the store and counts from its own start fails whenever it is behind T; one that returns the stored value unchanged fails too. The compare sets no rate beyond one tick in the wait and no width beyond holding T, a SHub counter value (55 bits).
 
 ## 4. Linux
 
