@@ -17555,7 +17555,7 @@
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95187,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":95188,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":95189,"section":"What IRIX does with the causes","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95190,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_video_in/irix-capture.md#the-counter-it-reads","grade":"named-only","row":95190,"section":"The counter it reads","state":"To do"}
 {"doc":"","grade":"named-only","row":95191,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":95192,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":95193,"section":"","state":"To do"}
