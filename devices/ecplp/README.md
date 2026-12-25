@@ -87,30 +87,64 @@ next-to-fill and the expected context to A (established). So A is filled first a
 indices only alternate on output; open and close do not reset them there. After an odd number of buffers the next transfer fills and
 expects B first, so the engine has to run contexts in the order they were written, not always A first (inferred).
 
+### The saved status
+
+`plpintr` acts on the status `mace_intr` saved, not on the live register or on what it still wants.
+
+- **A done bit for a context no longer in the wanted mask is processed like any other** (established). The only test
+  is the saved bit against the expected context (`0x1034` to `0x1044`); the wanted word is only written (`0x1054` to
+  `0x1064`). The handler drops the bit from the word, marks the context free and flips the expected context, and for a
+  reverse transfer copies out whatever that context's record now describes. If the context has been refilled since the
+  status was read, the new buffer is freed before it has moved, its own completion is masked, and a later refill
+  overwrites it.
+- **A later delivery replaces the saved status; the two are not ORed** (established). `mace_intr` stores the whole
+  64-bit value with a plain `sd s4,24(s0)` (`0x454`, in the delay slot of the call to `mace_mask_disable`). The thread
+  loads its low word with `lw a1,20(s8)` (`mace.o` `0x57c`) just before calling the handler, so a second delivery
+  before that load means both runs see the newer value. A later one does not change the value a run already holds. That
+  each delivery's `vsema` gives one run is inferred from the semaphore calls.
+
 ### "context IRQ out of order"
 
 `plpintr` prints it when the saved status has a done bit but not the one for the expected context (`0x1044`,
 `0x1124`). It then flips the expected context, processes the one whose bit is up, and flips back (established). The
-expected context is not freed. Two things reach this:
+expected context is not freed. A saved status with **both** done bits never prints it: the handler takes the expected
+context and then the other, whichever was expected.
 
-- a real completion of the other context first;
-- a **second delivery** of a context already processed, which marks it free again. That is harmless while it has not
-  been refilled. After a refill it frees a buffer that is still being sent, and the driver then overwrites it
-  (established as the code's effect). Whether the refill or the second delivery runs first depends on kernel mutex and
-  thread scheduling, which these objects do not decide (unknown).
+So a second delivery of one context alone prints the message, for A or B alike, and a second delivery carrying both is
+silent (established as the code's behaviour).
 
-A second delivery needs a done bit still up when the mask is enabled again, or when another MACE ISA interrupt arrives.
-The driver can cause the first itself: when A finishes and `plp_dmaxfr` writes B before `plpintr` has run, `0x1f4c`
-enables A again, and A is delivered twice if writing B left its done bit up. No path is written to expect the message.
+### What a model run showed
 
-An abort (a signal while waiting, `0x1ffc` and `0x20b8`) or a timeout (`plp_tmout`, `0x11a0`) stops DMA and calls
-`plp_reset_dmacntxts`. It does not clear the wanted-mask word, rewrite the mask or status, or discard a saved status
-(established). A message after an abort needs B's done bit, without A's, reaching `plpintr` after the reset. Whether
-channel reset drops the done bits is **unknown**, and the code does not show why every abort would print it.
+Behaviour of a model running IRIX, not of hardware. The traces are not held here.
+
+**Data loss**, with a model that kept a done bit up until that context was written again (one transfer arrived 1768
+bytes short):
+
+1. The status saved at A's interrupt also carried B's bit, left up from a completion already handled.
+2. The write path refilled B before the interrupt thread ran.
+3. The thread applied the saved B bit to the new buffer and freed it while it was still waiting to be sent. The next
+   write overwrote it.
+
+A was also delivered a second time, which printed the message and lost nothing.
+
+**The rule below** was then run: 200 full writes, and shortened and killed ones, arrived intact. With 46 aborts it
+printed the message 48 times (matched by count, not by time).
+
+- After every channel reset, the first status load showed no done bits.
+- After 54 of 57 resets, B was still unmasked.
+- A alone was delivered twice in 46 cases, 44 of them right after an abort's reset: the unmask at the start of the
+  next write enables A again while its bit is still up.
+- B was also delivered twice at the end of almost every transfer, without a message.
+
+The code accounts for the difference. After a reset A is filled and finishes first, so its repeat carries A alone while
+B is expected, and prints. The message belongs to the start of the next write, not to the abort. At the end of a
+transfer no context is written after the last two completions, so both bits stay up and a repeat that B causes carries
+A too, which is silent. The second reading is inferred; the saved value and softc byte 31 at those deliveries would
+confirm it.
 
 ### What a model may do
 
-The driver depends on these (inferred from the order above):
+The driver depends on these (inferred):
 
 1. Writing a context takes its done bit down before the mask store that follows. A stale bit would be taken as
    completion of the new buffer.
@@ -118,23 +152,22 @@ The driver depends on these (inferred from the order above):
 3. A completion no status load has returned is never dropped. The write path has no timeout unless `plpioctl` set one
    (softc offset 352 is zeroed at attach and close), so a lost one leaves the writer asleep until a signal.
 
-Clearing only on the context's own write meets all three but allows the second delivery after `plp_dmaxfr` writes the
-other context. Clearing both on every context write removes that delivery but breaks rule 3: it drops B if B has
-finished, no status load has returned it, and A is written. `plp_dmaxfr` writes A only after `plpintr` has processed A,
-so the window is from there to the handler's mask store, or between a completion and the CPU taking its interrupt.
+The rule the model run used: a context write clears its own done bit, channel reset clears both, and a write of one
+context also clears the other's done bit **if a status load has already returned it while its mask bit was set**. This
+is a model choice, not a claim about MACE.
 
-A model approximation that meets all three: a context write clears its own done bit, channel reset clears both, and a
-write of one context also clears the other's done bit **if a status load has already returned it while its mask bit
-was set**. This is a model choice, not a claim about MACE. It still allows a logged, repeated delivery when another
-MACE ISA interrupt arrives before the next context write; after a transfer's last buffer, the bit stays up until the
-next write or reset (`plpclose` does not reset the channel).
+**It narrows the loss above but does not close it** (inferred from the code; not seen in that run). B's bit stays up
+after B is handled, until a context write. `plp_dmaxfr` holds the mutex from the point it takes B (`0x1f98`) to the
+store of the new B (`0x1f24`). If A finishes in that interval, `mace_intr` saves A together with the old B, the thread
+waits for the mutex, and after the store it frees the new B. The same applies to any hardware that holds the bit until the context is
+rewritten.
 
-Clearing on any status load is not recommended: `plpintr`'s bit-16 load, `powerintr`, `cpu_waitforreset` and
-`a3_err_intr` also load this register and would consume a completion.
+A model that also took a done bit down at any status load made while its mask bit is set would remove that path:
+`mace_intr`'s first load would consume it. It is untested, and it can lose a completion if a second delivery replaces
+the saved status before the thread loads it. `plpintr`'s bit-16 load is made with the four bits masked and would
+consume nothing; `powerintr`, `cpu_waitforreset` and `a3_err_intr` also load this register.
 
-A trace of each `plpintr` entry (saved status, softc byte 31, and the last context write and reset) on a model would
-tell the two kinds of second delivery apart. A status load on a real O2 between a completion and the refill would
-settle the hardware rule.
+A status load on a real O2 between a completion and the refill would settle the hardware rule.
 
 ## Reset values
 

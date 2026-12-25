@@ -4489,7 +4489,7 @@
 "play_hello_tune":["at id in id and id in id established", "id and id play the boot shutdown and diagnostic chimes across ip ip ip and ip established"],
 "plp_dmaxfr":["id id refills with one # bit store to id a or id b id and then id with that context s bit added to the wanted word id"],
 "plp_reset_dmacntxts":["id id sets and clears channel reset at id marks both contexts free and sets both the next to fill and the expected context to a established"],
-"plpintr":["id id id works on that saved value", "id prints it when the saved status has a done bit but not the one for the expected context id id"],
+"plpintr":["id acts on the status id saved not on the live register or on what it still wants", "id id id works on that saved value", "id prints it when the saved status has a done bit but not the one for the expected context id id"],
 "pmc2":["pmc resets to # cfg # # multiplier stable"],
 "pod_console":["# # base falls through to the network console and prints there", "does # # # produce output on any console only if id id or id answers", "does the # # binary s own console device table have a id entry yes the four device records sit back to back in the # # image the talk record at image offset id", "the cpu prom takes a device list of letters and tries them in order until one answers", "the main start up path passes id # # string at id # # at id and id the early path before a console is known id and a failure path id a node that is not the local master skips id and id the device tables are at id talk flash value id id junk id id ioc and id msc in # # and junk ioc and msc only in # # id id id the network console device is absent from # #"],
 "port":["id and id are the only writers the ioctl path"],

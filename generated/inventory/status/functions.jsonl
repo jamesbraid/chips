@@ -2677,7 +2677,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":6710,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6714,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":6715,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":6716,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":6716,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":6722,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":6728,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":6734,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -4676,7 +4676,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":18875,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18879,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":18880,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":18881,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":18881,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":18887,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":18893,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":18899,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -6547,7 +6547,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":30058,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":30062,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":30063,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":30064,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":30064,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":30070,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":30076,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":30082,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -8310,7 +8310,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":40916,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":40920,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":40921,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":40922,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":40922,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":40928,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":40934,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":40940,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -10177,7 +10177,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":51880,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":51884,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":51885,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":51886,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":51886,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":51892,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":51898,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":51904,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -12024,7 +12024,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":63500,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":63504,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":63505,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":63506,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":63506,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":63512,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":63518,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":63524,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -13874,7 +13874,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":74409,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":74413,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":74414,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":74415,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":74415,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":74421,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":74427,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":74433,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -15753,7 +15753,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":85137,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":85141,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":85142,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":85143,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":85143,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":85149,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":85155,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":85161,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -18024,7 +18024,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":96577,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":96581,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":96582,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":96583,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":96583,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":96589,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":96595,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":96601,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -21588,7 +21588,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":109748,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":109752,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":109753,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":109754,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":109754,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":109760,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":109766,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":109772,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -24585,7 +24585,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":122566,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":122570,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":122571,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":122572,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":122572,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":122578,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":122584,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":122590,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -28249,7 +28249,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":136490,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":136494,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":136495,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":136496,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":136496,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":136502,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":136508,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":136514,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -31647,7 +31647,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":150159,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":150163,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":150164,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":150165,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":150165,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":150171,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":150177,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":150183,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -35446,7 +35446,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":165469,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":165473,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":165474,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":165475,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":165475,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":165481,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":165487,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":165493,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -38956,7 +38956,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":179991,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":179995,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":179996,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":179997,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":179997,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":180003,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":180009,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":180015,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -42808,7 +42808,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":194822,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":194826,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":194827,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":194828,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":194828,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":194834,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":194840,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":194846,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -42856,7 +42856,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":194994,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":194998,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":194999,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":195000,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":195000,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":195006,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-sema.o.md#readings-ip27usrcpusysgenip27bootksync_meteredasemao","grade":"located","row":195007,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(sema.o)`","state":"Partial"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":195013,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
@@ -42908,7 +42908,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":195170,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":195174,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":195175,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":195176,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":195176,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":195182,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":195188,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":195194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -42955,7 +42955,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":195334,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":195338,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":195339,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":195340,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":195340,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":195346,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":195352,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":195358,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -46302,7 +46302,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":211584,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":211588,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":211589,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":211590,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":211590,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":211596,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":211602,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":211608,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -49402,7 +49402,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":225651,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":225655,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":225656,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":225657,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":225657,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":225663,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":225669,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":225675,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -49450,7 +49450,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":225823,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":225827,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":225828,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":225829,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":225829,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":225835,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"","grade":"named-only","row":225836,"section":"","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":225842,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
@@ -49502,7 +49502,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":225999,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":226003,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":226004,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":226005,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":226005,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":226011,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":226017,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":226023,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -49549,7 +49549,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":226163,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":226167,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":226168,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":226169,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":226169,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":226175,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":226181,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":226187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -52876,7 +52876,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":241821,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241825,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":241826,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":241827,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":241827,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":241833,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":241839,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":241845,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -52922,7 +52922,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":241990,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":241994,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":241995,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":241996,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":241996,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":242002,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"","grade":"named-only","row":242003,"section":"","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":242009,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
@@ -52972,7 +52972,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":242163,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":242167,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":242168,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":242169,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":242169,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":242175,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":242181,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":242187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -53017,7 +53017,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":242324,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":242328,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":242329,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":242330,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":242330,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":242336,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":242342,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":242348,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -56713,7 +56713,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":258958,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":258962,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":258963,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":258964,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":258964,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":258970,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":258976,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":258982,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -60379,7 +60379,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":274798,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":274802,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":274803,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":274804,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":274804,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":274810,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":274816,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":274822,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -60427,7 +60427,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":274970,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":274974,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":274975,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":274976,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":274976,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":274982,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"","grade":"named-only","row":274983,"section":"","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":274989,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
@@ -60479,7 +60479,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":275146,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":275150,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":275151,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":275152,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":275152,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":275158,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":275164,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":275170,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
@@ -60526,7 +60526,7 @@
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":275310,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":275314,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":275315,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":275316,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":275316,"section":"The saved status","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":275322,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":275328,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync.a-sema.o.md#readings-ip27usrcpusysgenip27bootksyncasemao","grade":"named-only","row":275334,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync.a(sema.o)`","state":"To do"}
