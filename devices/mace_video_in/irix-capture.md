@@ -8,14 +8,26 @@ Sources, all from the 6.5.30 IP32 tree: `mvp.o`, the kernel driver (sha256
 `214b4dfbf57dcdc0dd7a71ff45ce79ae5ab09f2243076c6338436d9d684c5431`), and the n32 `mvp.so`, the video library's device
 module (sha256 `f27c4fb092655b855155dbd87e4002e021282f9fc6d8167d88e4ea2a5c23ec2c`). Addresses name these two.
 
+## Default pixel packing
+
+- **Established** (`mvp.so` `mvpSetupPathControls` `0x40888c` to `0x4088b0`): a new video path, input or output, has VL packing 22, MACE format 0, linear memory, alpha 255 and interleaved capture. VL packing 22 is `VL_PACKING_ABGR_8` in the shipped `vl/vl.h`, which notes that it is OpenGL RGBA order. So the default is 32-bit RGBA, memory bytes R, G, B, A, with A taken from the alpha registers, in frames: `LINE_WIDTH` 2560 for 640 pixels, `CONFIG` bit 16 set.
+- **Established** (`mvp.so` `mvpfromvlpacking` `0x4090c0`, table `0x418be8`): the formats a client can choose, by VL packing name:
+
+| VL packing | MACE format |
+|---|---|
+| `ABGR_8` (22, the default) | 0, RGBA 32-bit |
+| `ARGB_1555` | 1, 16-bit 5551 |
+| `YVYU_422_8` | 2, YUV 4:2:2 8-bit |
+| `YVYU_422_10` | 3, YUV 4:2:2 10-bit |
+| `RGBA_8`, `RGB_8` | 4, ABGR 32-bit |
+| `AUYV_4444_8` | 5, YUVA |
+
 ## Buffer layouts
 
 - **Established** (`mvp.so` `0x40889c`, `0x409b80`, `0x40e4bc`, `0x4126a0`): a new path is linear. The layout changes
   only when a client sets the VL layout control, whose values linear, graphics and mipmap the library turns into the
   configuration register's memory modes linear, tiled and mipmapped. So IRIX offers all three.
-- **Established** (`mvp.so` `0x408910`, `0x4124ec` to `0x412624`): for a mipmapped capture the library picks the
-  512 by 256 or 512 by 128 mode from one path size, 256 or 128, and refuses any other. That the size is the field
-  height is inferred from the two modes' sizes.
+- **Established** (`mvp.so` `mvpMipmapMode` `0x408910`, `0x4124ec` to `0x412624`): for a mipmapped capture the library picks the 512 by 256 or 512 by 128 memory mode from the lines per field, 256 or 128, and refuses any other. Where each level lands is on the [MACE video page](../mace_video_out/mace-video.md#tiled-and-mipmapped-layouts).
 - **Established** (the calls to `vlSetControl`): none of `vidtomem` (sha256
   `f2b31eac47d378e7c05c90c5f1e7cc6418545aaacf5ef6ad3bdc230fb78e872d`), `videoout` (sha256
   `ce38840a50136f181dbe703d68e69d2a6ca40eb89b28a91c061ac10eecaeb5b8`) and `vintovout` (sha256
@@ -72,6 +84,20 @@ So the clip is 704 pixels for both square timings, and 704 times 10/11 and 12/11
 **With zoom.** **Established** (`mvp.so` `0x40bb64` to `0x40be6c`, `mvpSetScale` `0x407d90`): `filter_count` stays the width before scaling (`F`, kept even), the clip is `m(F)`, and `LINE_WIDTH` comes from the scaled width. The library picks the ratio `r` (scaled size times 256) so that the scaled width is `2 * (floor((r * (F / 2 - 2) + floor(r / 2)) / 256) + 1)`. **Inferred**: that is the number of pixels the block scaler produces, since the library trims `r` until it holds. Vertically the same ratio routine works on lines rather than pairs.
 
 So on IRIX the line width equals the output of the last enabled stage times the bytes per pixel.
+
+## The output filter
+
+- **Established** (`mvp.so` `mvpUpdateRegs` `0x412fc8` to `0x4138f8`): a square-pixel output timing turns the filter on, NTSC 11/10 at 525 lines and PAL 11/12 at 625 ([mace] page 51, table 20). CCIR 601 timings leave it off. `filter_count` is the pixels sent after filtering, `m(W)` in the formula above, and the DMA reads the unconverted width `W`.
+- The default words, the same for both fields, are:
+
+| Timing | `filter_count` | `HPAD` pixel-pair fields: EAV to SAV, EAV to EAV, EAV to image | `HPAD_ODD` and `HPAD_EVEN` | `FIELD_SIZE` width and lines |
+|---|---:|---|---|---|
+| 525 square | 704 | 67, 428, 72 | `0x000002b00486b043` | 2560 bytes, 240 |
+| 625 square | 704 | 70, 431, 75 | `0x000001b004b6bc46` | 3072 bytes, 288 |
+
+- The image starts 8 pixels into the 720-pixel active line, so 704 pixels sit centred and the hardware pads the rest black.
+- **Established** ([mace] pages 14 and 21, table 1 on page 51): the specification documents the filter as a Mitchell filter with these fixed horizontal ratios. It changes the pixels per line, not the number of lines.
+- **Unknown**: the number of taps, the coefficients, the phase and the treatment of the line ends. The specification's text has none (searched for Mitchell, tap, coefficient and polyphase), and neither Linux nor NetBSD nor OpenBSD has a MACE video driver.
 
 ## First line and field parity
 

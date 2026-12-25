@@ -56,7 +56,7 @@ Scope: the spec is a design document of 1996. It lists seven unsettled design qu
 - Established ([mace] PDF 24 and 25): the published conversion numerators, before division by 1024 and with 512 already added for rounding, are RGB to video `Y = 263R + 516G + 100B + 16896`, `U = -152R - 298G + 450B + 131584`, `V = 450R - 377G - 73B + 131584`, and video to RGB `R = 1192Y + 1634V - 227712`, `G = 1192Y - 832V - 401U + 139264`, `B = 1192Y + 2066U - 283008`. Before the rounding term the same page gives the constants 16384, 131072 and 131072 (RGB to video) and -228224, 138752 and -283520 (video to RGB). Converted RGB is clamped to 0 to 255; a negative RGB numerator clamps to zero whatever the division rounds toward, so the signed-division choice cannot change a clamped result. Inferred from the numerators above.
 - Established ([mace] PDF 43 and 44): output clamping mode 0 keeps marker codes (an eight-bit `ff` expands to `3ff`, not `3fc`), extended clamping (mode 1) changes only `3ff` to `3fb` and zero to four, legal clamping (mode 2) uses 16 to 235 for eight-bit Y and alpha and 16 to 240 for chroma, or 64 to 940 and 64 to 960 for ten-bit values, and special expansion (mode 3) places the eight-bit value in the low bits with the upper pair `01`, without clamping.
 - Established ([mace] PDF 43): the optional notch filter acts on video components and not alpha, and on luma only for native YUV memory. Missing chroma samples on input are adjacent-horizontal averages; output chroma uses weights one-quarter, one-half, one-quarter with rounding before decimation. Edge extension and the rounding at every boundary sample are not specified (unknown; would be settled by a captured field with known edge pixels).
-- Established ([mace] PDF 57): the mipmap overview describes eight levels while the change record says the smallest level is 2 by 1 pixels; the descriptor layout and small-level packing for mipmaps are not closed by the text (unknown). Established (`mvpMipmapMode` in N32 `mvp.so`): the library picks a mipmap mode code from the path's field width and one flag byte, 2 or 3 for a width of 256 and 1 or 4 for 128, and -1 for any other width. The codes' meaning, and so the small-level layout, is not in the library; the driver's use of them was not traced. A capture into a mipmapped buffer on a physical O2 would settle the layout.
+- Established ([mace] PDF 57): the mipmap overview describes eight levels while the change record says the smallest level is 2 by 1 pixels; the descriptor layout and small-level packing for mipmaps are not closed by the text. What the driver does with the levels is in [Tiled and mipmapped layouts](#tiled-and-mipmapped-layouts).
 
 
 ## Registers
@@ -315,7 +315,38 @@ Inferred: the table gives the output `mem_mode` two bits (22:21), which overlap 
 - Established ([mace] PDF 28-30, 44-45): the field offset gives the first byte within the first page, 8-byte aligned for linear and 512-byte aligned for tiled buffers; linear lines follow one another across the pages in order, and a line that crosses a page boundary continues on the next. In interleaved mode the line width is added after each stored or fetched line to leave the other field's line. Tiles are 512 bytes wide and 64 KB in total.
 - Inferred ([mace] PDF 56 and the byte-width reading): the video DMA reads and writes through the chip's own memory interface into CRIME-decoded RAM, not through PCI byte-swapped space.
 - Established ([mace] PDF 35, 56): a zero entry in a linear descriptor is the end of the field: a buffer field overflow is posted and processing of that field stops. In a tiled descriptor a zero entry means that tile size is not wanted, so the two texts agree once the mode is taken into account (the general error text on page 35 describes the linear case).
-- Unknown: ordinary tiled row traversal and partial-tile behaviour, and which entries a mipmapped field omits; the tile drawing's "sixteen-bit" caption also disagrees with its 128-pixel subdivision (two-byte pixels would give 256 pixels per 512-byte tile). Implement the byte rule: a tile is 512 bytes wide, so 512, 256 or 128 pixels for one, two or four bytes, as the prose says three times (inferred that the drawing is illustrative and its caption or subdivision is the slip). Would be settled by a later revision of the specification or a capture into a tiled buffer on a physical O2.
+- Tile order and the mipmap levels are in [Tiled and mipmapped layouts](#tiled-and-mipmapped-layouts). The tile drawing's "sixteen-bit" caption disagrees with its 128-pixel subdivision (two-byte pixels give 256 pixels per 512-byte tile): a tile is 512 bytes wide, as the prose says three times (inferred that the drawing is illustrative).
+
+### Tiled and mipmapped layouts
+
+The DMA is told where the tiles are by the same 32 descriptor entries as linear mode, each the upper 16 bits of a 64 KiB tile. There is no other tile register.
+
+- **Established** ([mace] PDF 28, 56; `mvp.so` `mvpBufferSize` `0x408b44`): a tile is 512 bytes by 128 rows, pixels in linear order within a row. A tiled buffer of width `w` bytes and `h` lines per field takes `ceil(w / 512) * ceil(h / 128)` tiles, twice that for interleaved frames.
+- **Established** (`mvp.o` `mvptransfer_getbuffs` `0xc6c` to `0xccc`): the kernel writes the buffer's tile list into the descriptor entries in list order and zeroes the rest.
+- **Inferred** (the tile drawing on PDF 31 and the driver's tile numbers below): entry `n` is the `n`th tile in row order, left to right and then down, within the image or mipmap level.
+- **Unknown**: how the chip finds the number of tiles in a row. Rounding the line width up to 512 bytes is the obvious reading and nothing states it. What a partly used tile holds outside the image is also unstated.
+
+A mipmapped capture is 16-bit 5551 only, with `CONFIG` memory mode 2 (512 by 128 per field) or 3 (512 by 256). **Established** (`mvp.so` `0x408910` to `0x408ad4`, `0x41255c` to `0x41262c`; `mvp.o` `mvpmipmap_move_mipmap` `0xce2c`): the driver allocates the tiles below and, after each field or frame, copies the small levels from where they were captured into their texture places.
+
+| Captured image | Mode | Tiles | Level 0 | Level 1 | Level 2 | Tile holding the captured small levels | Tiles the driver copies them to |
+|---|---:|---:|---|---|---|---|---|
+| field, 512 by 128 | 2 | 5 | 0, 1 | 2, rows 0 to 63 | 2, from row 64 | 2 | 3 (level 2), 4 (level 3 down) |
+| field, 512 by 256 | 3 | 7 | 0 to 3 | 4 | 5, rows 0 to 63 | 5 | 6 (level 3 down) |
+| frame, 512 by 256 | 2 | 7 | 0 to 3 | 4 | 5, rows 0 to 63 | 5 | 6 (level 3 down) |
+| frame, 512 by 512 | 3 | 12 | 0 to 7 | 8, 9 | 10 | 11 | 11 (in place) |
+
+The tile assignment of levels 0 to 2 is **inferred** from the tile counts and the driver's copy sources. The positions below are **inferred** to be what the chip writes, from the places the driver reads, as `(row, byte)` within the tile:
+
+| Captured image | Level positions | Rows each level uses |
+|---|---|---|
+| field, 512 by 128 | L2 (64, 0), L3 (96, 0), L4 (97, 128), L5 (99, 192), L6 (103, 224) | L2 and L3 consecutive rows; L4, L5, L6 every 2nd, 4th, 8th row |
+| field, 512 by 256 | L3 (64, 0), L4 (65, 128), L5 (67, 192), L6 (71, 224) | L3 consecutive; L4, L5, L6 every 2nd, 4th, 8th row |
+| frame, 512 by 256 | L3 (64, 0), L4 (66, 128), L5 (70, 192), L6 (78, 224), L7 (94, 240) | L3 consecutive; L4, L5, L6 a pair of rows (one per field) every 4, 8, 16 rows |
+| frame, 512 by 512 | L4 (2, 128), L5 (6, 192), L6 (14, 224), L7 (30, 240), L8 (62, 240) | L4, L5, L6 a pair of rows every 4, 8, 16 rows |
+
+From the second level listed, each starts one row step of the previous level below it and the previous level's width to its right (frame L8 breaks the column rule). In the 512 by 512 frame the driver does not move level 3, which is inferred to start at (0, 0). The levels smaller than the last one listed the driver fills with the first pixels of that one. In the texture tiles the moved levels sit one after another at byte offsets 0, 32768, 49152, 57344, 61440, 63488 and 64512; software makes that layout, so a model writes the captured positions.
+
+- **Unknown**: the chip's smallest level (the specification gives both 4 by 2 and 2 by 1), and what the captured tile holds between the levels.
 
 ## Byte order
 
