@@ -10,7 +10,7 @@ so transfer to that chip is inferred, not established.
 
 For the IP27 router, the IRIX register library (the PROM's router register description, compiled identically into the
 crash analyser; established as what that description states, and established, not a hardware measurement)
-lists a default for every field. For the IP35 router no held source states any reset value: unknown. The IP27 defaults: identity 1, revision 1, chip outputs 1, every link-state bit clear, no local
+lists a default for every field. For the IP35 router no held source states any reset value: unknown. The IP27 defaults: identity 1, revision 1 (production Routers read 2, [register map](../router_origin2000/register-map.md#register-map)), chip outputs 1, every link-state bit clear, no local
 errors, LEDs off, every reset permit set (protection configuration bits 5:0 and every port's reset mask all ones), meta
 identifier 0 and not valid, force-local clear, partition 0, global parameters at their table values with bypass enabled,
 diagnostic parameters 0, both scratch registers 0, every port's parameters at null-timeout 6 and maximum burst `0x3f0`,
@@ -106,7 +106,7 @@ reply fails at once). The boot path per Hub:
 
 ## Revision, byte order and wiring
 
-- Revisions: the status register's bits 7:4 carry the revision; the IP27 router and the IP35 router differ in port count
+- Revisions: the status register's bits 7:4 carry the revision (production Origin 2000 Routers read 2); the IP27 router and the IP35 router differ in port count
   (6 against 8) and port-block stride ([README.md](README.md#port-block-addressing-established-per-build-the-two-builds-differ)).
   No other revision difference is known; a Router revision guide would settle it.
 - Byte order: registers are 64-bit vector reads and writes; no byte-order behaviour is stated or used.
