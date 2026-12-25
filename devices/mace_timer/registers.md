@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_timer/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e75ffd010977b258f3cb4573494e456953392c328f411cb017435b57c83b982c -->
+<!-- input sha256 650f4307abfef4bfa7daeb3ce804948833dbf14cb46ce3575f05591976889277 -->
 
 # O2 MACE free-running counter, three compare registers and audio and video time stamps
 
@@ -61,60 +61,60 @@ One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32
 
 ### Register `audio_in`
 
-Audio time stamp pair of the capture channel. A 64-bit read of a pair returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63 and the register table on printed page 148). Section 7.2.1 of the same chapter swaps the two offsets in its prose; the table and the figure on page 63 agree with this layout.
+Audio time stamp pair of the capture channel. A 64-bit read of a pair returns MSC in bits 63:32 and UST in bits 31:0 (inferred: the IRIX audio driver reads it so; the specification's figure on printed page 63 and table 75 on page 148 show the reverse; see README.md). UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:32 | `ust` | established |  | census: 1 sites, 1 routines |  |
-| 31:0 | `msc` | established |  | census: 1 sites, 1 routines |  |
+| 63:32 | `msc` | inferred |  | census: 1 sites, 1 routines |  |
+| 31:0 | `ust` | inferred |  | census: 1 sites, 1 routines |  |
 
 ### Register `audio_out1`
 
-Audio time stamp pair of the playback 1 channel. A 64-bit read of a pair returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63 and the register table on printed page 148). Section 7.2.1 of the same chapter swaps the two offsets in its prose; the table and the figure on page 63 agree with this layout.
+Audio time stamp pair of the playback 1 channel. A 64-bit read of a pair returns MSC in bits 63:32 and UST in bits 31:0 (inferred: the IRIX audio driver reads it so; the specification's figure on printed page 63 and table 75 on page 148 show the reverse; see README.md). UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:32 | `ust` | established |  | census: 1 sites, 1 routines |  |
-| 31:0 | `msc` | established |  | census: 1 sites, 1 routines |  |
+| 63:32 | `msc` | inferred |  | census: 1 sites, 1 routines |  |
+| 31:0 | `ust` | inferred |  | census: 1 sites, 1 routines |  |
 
 ### Register `audio_out2`
 
-Audio time stamp pair of the playback 2 channel. A 64-bit read of a pair returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63 and the register table on printed page 148). Section 7.2.1 of the same chapter swaps the two offsets in its prose; the table and the figure on page 63 agree with this layout.
+Audio time stamp pair of the playback 2 channel. A 64-bit read of a pair returns MSC in bits 63:32 and UST in bits 31:0 (inferred: the IRIX audio driver reads it so; the specification's figure on printed page 63 and table 75 on page 148 show the reverse; see README.md). UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:32 | `ust` | established |  | census: 1 sites, 1 routines |  |
-| 31:0 | `msc` | established |  | census: 1 sites, 1 routines |  |
+| 63:32 | `msc` | inferred |  | census: 1 sites, 1 routines |  |
+| 31:0 | `ust` | inferred |  | census: 1 sites, 1 routines |  |
 
 ### Register `video_in1`
 
-Video time stamp pair of input channel 1. A 64-bit aligned read returns UST in bits 63:32 and the field count in bits 31:0, which holds the frame count in bits 31:1 and the field ID in bit 0, zero for odd and one for even (established, printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). The timer chapter's table on printed page 148 lists UST at the pair base and MSC at base plus four, which on the big-endian link (printed page 170) is this layout (inferred); only the prose of section 7.2.1 names the two offsets the other way round. Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix).
+Video time stamp pair of input channel 1. A 64-bit aligned read returns the field count (MSC) in bits 63:32 and UST in bits 31:0 (inferred: the IRIX video driver reads it so; table 25 on printed page 56 shows the reverse; see README.md). The field count holds the frame count above its low bit and the field ID in its low bit, zero for odd and one for even (printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:32 | `ust` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
-| 31:1 | `frame_count` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
-| 0 | `field_id` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | Zero for odd, one for even (printed page 56, table 25). |
+| 63:33 | `frame_count` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
+| 32 | `field_id` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
+| 31:0 | `ust` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
 
 ### Register `video_in2`
 
-Video time stamp pair of input channel 2. A 64-bit aligned read returns UST in bits 63:32 and the field count in bits 31:0, which holds the frame count in bits 31:1 and the field ID in bit 0, zero for odd and one for even (established, printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). The timer chapter's table on printed page 148 lists UST at the pair base and MSC at base plus four, which on the big-endian link (printed page 170) is this layout (inferred); only the prose of section 7.2.1 names the two offsets the other way round. Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix).
+Video time stamp pair of input channel 2. A 64-bit aligned read returns the field count (MSC) in bits 63:32 and UST in bits 31:0 (inferred: the IRIX video driver reads it so; table 25 on printed page 56 shows the reverse; see README.md). The field count holds the frame count above its low bit and the field ID in its low bit, zero for odd and one for even (printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:32 | `ust` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
-| 31:1 | `frame_count` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
-| 0 | `field_id` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | Zero for odd, one for even (printed page 56, table 25). |
+| 63:33 | `frame_count` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
+| 32 | `field_id` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
+| 31:0 | `ust` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
 
 ### Register `video_out`
 
-Video time stamp pair of the output channel. A 64-bit aligned read returns UST in bits 63:32 and the field count in bits 31:0, which holds the frame count in bits 31:1 and the field ID in bit 0, zero for odd and one for even (established, printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). The timer chapter's table on printed page 148 lists UST at the pair base and MSC at base plus four, which on the big-endian link (printed page 170) is this layout (inferred); only the prose of section 7.2.1 names the two offsets the other way round. Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix).
+Video time stamp pair of the output channel. A 64-bit aligned read returns the field count (MSC) in bits 63:32 and UST in bits 31:0 (inferred: the IRIX video driver reads it so; table 25 on printed page 56 shows the reverse; see README.md). The field count holds the frame count above its low bit and the field ID in its low bit, zero for odd and one for even (printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:32 | `ust` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
-| 31:1 | `frame_count` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
-| 0 | `field_id` | established |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | Zero for odd, one for even (printed page 56, table 25). |
+| 63:33 | `frame_count` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
+| 32 | `field_id` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
+| 31:0 | `ust` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
 
 ## Constants
 

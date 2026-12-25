@@ -169,10 +169,8 @@ another file is named.
 - **Established** (`mvp.o` `mvptransfer_getustmsc`, `0x18cc` to `0x193c`; `a3_dd.o`, the audio driver, sha256
   `d78116d803856ce6f151ea25ce7762fb384911b242ef000dfcb6df1fb6e1ef60`, `a3_get_rb_mscust`, `0x2fc0` to `0x302c`): both
   drivers read the channel's timer doubleword and take bits 63:32 as the MSC and bits 31:0 as UST.
-- **Inferred**: the hardware returns that order. The [timer page](../mace_timer/README.md) has UST in bits 63:32, from
-  [mace] table 25 (page 56) and section 7.2.1 (page 148), which says so twice. The same section also puts the MSC at
-  offset `0x20` and UST at `0x24`, the reverse of table 75 and, on a big-endian link, what the drivers do. A read of a
-  running pair on an O2 would settle it.
+- **Inferred**: the hardware returns that order. The specification says the reverse; the
+  [timer page](../mace_timer/README.md#time-stamp-pair-word-order) lists every reader and both sides.
 
 ### The branches
 

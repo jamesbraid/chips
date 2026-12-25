@@ -16774,7 +16774,7 @@
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":93024,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":93025,"section":"8. What the shipped software leaves open","state":"To do"}
 {"doc":"","grade":"named-only","row":93029,"section":"","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":93030,"section":"Timer block","state":"To do"}
+{"doc":"devices/mace_timer/README.md#time-stamp-pair-word-order","grade":"named-only","row":93030,"section":"Time stamp pair word order","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":93031,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":93032,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":93035,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -17541,7 +17541,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95173,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95174,"section":"Other rows","state":"To do"}
 {"doc":"","grade":"named-only","row":95175,"section":"","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":95176,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/mace_timer/README.md#time-stamp-pair-word-order","grade":"named-only","row":95176,"section":"Time stamp pair word order","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95177,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95178,"section":"Other rows","state":"To do"}
 {"doc":"devices/ad1843/README.md#behaviour-summary","grade":"named-only","row":95179,"section":"Behaviour summary","state":"To do"}
@@ -17555,7 +17555,7 @@
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95187,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":95188,"section":"What IRIX does with the causes","state":"To do"}
 {"doc":"devices/mace_audio/mace-audio.md#what-irix-does-with-the-causes","grade":"named-only","row":95189,"section":"What IRIX does with the causes","state":"To do"}
-{"doc":"devices/mace_video_in/irix-capture.md#the-counter-it-reads","grade":"named-only","row":95190,"section":"The counter it reads","state":"To do"}
+{"doc":"devices/mace_timer/README.md#time-stamp-pair-word-order","grade":"named-only","row":95190,"section":"Time stamp pair word order","state":"To do"}
 {"doc":"","grade":"named-only","row":95191,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":95192,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":95193,"section":"","state":"To do"}
@@ -52493,7 +52493,7 @@
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":240851,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/divo/video-in.md#8-what-the-shipped-software-leaves-open","grade":"named-only","row":240852,"section":"8. What the shipped software leaves open","state":"To do"}
 {"doc":"","grade":"named-only","row":240856,"section":"","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":240857,"section":"Timer block","state":"To do"}
+{"doc":"devices/mace_timer/README.md#time-stamp-pair-word-order","grade":"named-only","row":240857,"section":"Time stamp pair word order","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":240858,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":240859,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":240862,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}

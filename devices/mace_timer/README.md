@@ -36,7 +36,44 @@ Not applicable: the timer block is programmed I/O only and has no bus master. Th
 
 ## Byte order
 
-Established (pages 148 and 170): every register is on a 64-bit aligned boundary and is read or written with 64-bit programmed I/O, undefined bits read zero, and the CRIME to MACE link is big-endian. A 64-bit read of a time stamp pair returns UST in bits 63:32 and MSC in bits 31:0, as one atomic read (layout: page 63, the video pair table on page 56 and the bit positions section 7.2.1 gives on page 148, though the same sentence of 7.2.1 swaps the two offsets). The register table (page 148) puts UST at the pair base and MSC at base plus 4, which on the big-endian link is that layout (inferred from page 170); only the prose of 7.2.1 names the two offsets the other way round. Unknown: what a 32-bit or narrower access to a timer register returns or does. The specification defines only 64-bit accesses, so this is hardware-only; the model serves 32-bit accesses to the three audio pairs, and other narrow reads return 0 and narrow writes are ignored (see the cold read).
+Established (pages 148 and 170): every register is on a 64-bit aligned boundary and is read or written with 64-bit programmed I/O, undefined bits read zero, and the CRIME to MACE link is big-endian. A 64-bit read of a time stamp pair is atomic (page 148). Inferred: it returns MSC in bits 63:32 and UST in bits 31:0, the reverse of the specification's layout ([word order](#time-stamp-pair-word-order)). Unknown: what a 32-bit or narrower access to a timer register returns or does. The specification defines only 64-bit accesses, so this is hardware-only; the model serves 32-bit accesses to the three audio pairs, and other narrow reads return 0 and narrow writes are ignored (see the cold read).
+
+## Time stamp pair word order
+
+Inferred: **MSC is in bits 63:32 and UST in bits 31:0** of a 64-bit read, for all six pairs. Every shipped reader that
+interprets a pair takes it that way. The specification says the reverse, so this is what software that runs on the
+machine expects, not a published or measured layout.
+
+What the specification (chip revision 2.0, cover 31 May 1996) says for UST in bits 63:32: the video pair table (table
+25, page 56, dated 15 July 1996), the audio format figure (page 63, 11 June 1996), section 7.2.1's "UST in the high 32
+bits" (page 148, 16 July 1996) and, by offset, the register table (table 75, page 148: UST at the pair base, MSC at base
+plus 4). Only the offsets in the last sentence of 7.2.1 (MSC at `0x20`, UST at `0x24`) agree with the drivers, and the
+same sentence then puts UST in bits 63:32. Table 25 describes the same timer registers, not a video-block copy (page 56
+says so). No held revision history records a change of the order.
+
+The IRIX `sys/mace.h` comment (IRIX 6.5.5 and 6.5.7 source) and the NetBSD `macereg.h` comment also say MSC in bits
+31:0, and Linux `struct timer_reg` declares UST first. None of these reads a pair. The IRIX PROM's video register header
+contradicts itself: its structure puts MSC in the high word and its comment says a 64-bit read returns UST there.
+
+Addresses are in the IRIX 6.5.30 IP32 `mvp.o` (sha256 `214b4dfb...`) and `a3_dd.o` (`d78116d8...`); PROM offsets are in
+the 4.18 `ip32prom.image` (`11230c35...`).
+
+| Reader | Pairs | Bits 63:32 | Bits 31:0 | If the hardware had the other order |
+|---|---|---|---|---|
+| `mvp.o` `mvptransfer_getustmsc`, read at `0x18cc`, split `0x18d4` to `0x1950` | video in 1 and 2, video out | MSC: extended by a wrap count and returned as the frame counter | UST: `fill_ust_highbits` (`0x1938`), `ust_to_nano` (`0x194c`) | Visible: field parity and the step of one per field are tested on every interrupt ([video capture](../mace_video_in/irix-capture.md#the-branches)) |
+| `a3_dd.o` `a3_get_rb_mscust`, `0x2fc0` to `0x302c` | audio in, out 1, out 2 | MSC: extended and added to the device's frame offset (`0x2fe8` to `0x302c`) | UST: `fill_ust_highbits` (`0x2fd4`), `ust_to_nano` (`0x2fe0`) | Visible: the sample position would advance with the 960 ns counter, not the sample rate |
+| `a3_dd.o` `a3_update_timestamp_offsets`, `0x25d4` to `0x2608` | audio | counted for wraps | not used | Not visible here alone: it only notices the word going backwards |
+| `a3_dd.o` `a3_idbg_dump_hw`, `0x33bc` onward | audio | printed whole | printed whole | No: no interpretation |
+
+`fill_ust_highbits` (`kernel.o` `0x41b0`) picks the high half of a 64-bit UST by comparing its argument with the
+kernel's copy of the `+0x0` counter. Both drivers hand it the low word, so the low word is meant to track that counter.
+
+No other reader of a pair was found. `a3_start_dma` writes zero to a whole pair (`0x29cc`), which either order accepts.
+The PROM's three timer references (`0x59b0`, `0x5a00`, `0x78a0`) and those of `ide.IP32` use the counter and the
+compares only. `libdmedia`'s `dmGetUST` asks the kernel (`syssgi` 130). Inferred from their imports: `mvp.so` and the audio and video libraries
+get pairs from the drivers. Linux, NetBSD and OpenBSD declare or name the pairs at most and read none (Linux 7.2-rc7).
+
+No hardware capture of a pair is held. A 64-bit read of a running audio pair on an O2 would settle the order.
 
 ## Error behaviour
 
@@ -54,7 +91,7 @@ Unknown: whether the timer block differs between MACE 1.0 and MACE 2.0; would be
 
 ## Software expectations
 
-IRIX reads the counter as a doubleword, extends it to 64 bits in software and takes video time stamps from the snapshot doublewords (see [the video page](../mace_video_out/mace-video.md#timer-block) and the MACE page's [sequences](../mace/README.md#other-sequences-established)). Linux and NetBSD both use the same register layout: three compares numbered 1 to 3 and the audio and video pairs.
+IRIX reads the counter as a doubleword, extends it to 64 bits in software and takes video time stamps from the snapshot doublewords (see [the video page](../mace_video_out/mace-video.md#timer-block) and the MACE page's [sequences](../mace/README.md#other-sequences-established)). Linux and NetBSD both use the same register offsets: three compares numbered 1 to 3 and the audio and video pairs. The word order within a pair is [above](#time-stamp-pair-word-order).
 
 The diagnostic bit that puts the timer into test mode is bit 7 of the miscellaneous control register (see [mace_isa](../mace_isa/README.md)); what test mode does is not published (unknown; the held specification names bit 7 "Test UST Timer", 0 disabled and 1 "Test mode enabled", and says nothing more, printed page 124, and the timer chapter, printed pages 147 and 148, does not mention test mode). Hardware-only: no held source says what the mode does, and the QEMU model has no test mode: its manual page says a write of one to that bit logs `LOG_UNIMP` (`docs/system/mips/sgi/hardware/mace.rst`, misc control row).
 
@@ -67,7 +104,7 @@ were not traced).
 
 ## Errata and driver workarounds
 
-No timer erratum is published. Driver workarounds: IRIX's 64-bit extension of the 32-bit counter and of the video time stamp (a wrap counter incremented when a new snapshot is below the previous one) cover the 32-bit wrap (established, `update_ust` and the video driver's time stamp routine).
+No timer erratum is published. Driver workarounds: IRIX's 64-bit extension of the 32-bit counter and of the video MSC (a wrap counter incremented when a new value is below the previous one) cover the 32-bit wrap (established, `update_ust` and the video driver's time stamp routine).
 
 ## Board wiring
 

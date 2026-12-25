@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "e75ffd010977b258f3cb4573494e456953392c328f411cb017435b57c83b982c",
+ "input_sha256": "650f4307abfef4bfa7daeb3ce804948833dbf14cb46ce3575f05591976889277",
  "schema": "defs-flat/1",
  "source": "devices/mace_timer/registers.toml",
  "profile": "public",
@@ -115,19 +115,19 @@
   {
    "unit": "mace_timer",
    "kind": "field",
-   "name": "audio_in.ust",
+   "name": "audio_in.msc",
    "hi": 63,
    "lo": 32,
-   "grade": "established",
+   "grade": "inferred",
    "from": "census: 1 sites, 1 routines"
   },
   {
    "unit": "mace_timer",
    "kind": "field",
-   "name": "audio_in.msc",
+   "name": "audio_in.ust",
    "hi": 31,
    "lo": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "census: 1 sites, 1 routines"
   },
   {
@@ -147,19 +147,19 @@
   {
    "unit": "mace_timer",
    "kind": "field",
-   "name": "audio_out1.ust",
+   "name": "audio_out1.msc",
    "hi": 63,
    "lo": 32,
-   "grade": "established",
+   "grade": "inferred",
    "from": "census: 1 sites, 1 routines"
   },
   {
    "unit": "mace_timer",
    "kind": "field",
-   "name": "audio_out1.msc",
+   "name": "audio_out1.ust",
    "hi": 31,
    "lo": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "census: 1 sites, 1 routines"
   },
   {
@@ -179,19 +179,19 @@
   {
    "unit": "mace_timer",
    "kind": "field",
-   "name": "audio_out2.ust",
+   "name": "audio_out2.msc",
    "hi": 63,
    "lo": 32,
-   "grade": "established",
+   "grade": "inferred",
    "from": "census: 1 sites, 1 routines"
   },
   {
    "unit": "mace_timer",
    "kind": "field",
-   "name": "audio_out2.msc",
+   "name": "audio_out2.ust",
    "hi": 31,
    "lo": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "census: 1 sites, 1 routines"
   },
   {
@@ -211,28 +211,28 @@
   {
    "unit": "mace_timer",
    "kind": "field",
-   "name": "video_in1.ust",
-   "hi": 63,
-   "lo": 32,
-   "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
-  },
-  {
-   "unit": "mace_timer",
-   "kind": "field",
    "name": "video_in1.frame_count",
-   "hi": 31,
-   "lo": 1,
-   "grade": "established",
+   "hi": 63,
+   "lo": 33,
+   "grade": "inferred",
    "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
   },
   {
    "unit": "mace_timer",
    "kind": "field",
    "name": "video_in1.field_id",
-   "hi": 0,
+   "hi": 32,
+   "lo": 32,
+   "grade": "inferred",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_in1.ust",
+   "hi": 31,
    "lo": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
   },
   {
@@ -252,28 +252,28 @@
   {
    "unit": "mace_timer",
    "kind": "field",
-   "name": "video_in2.ust",
-   "hi": 63,
-   "lo": 32,
-   "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
-  },
-  {
-   "unit": "mace_timer",
-   "kind": "field",
    "name": "video_in2.frame_count",
-   "hi": 31,
-   "lo": 1,
-   "grade": "established",
+   "hi": 63,
+   "lo": 33,
+   "grade": "inferred",
    "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
   },
   {
    "unit": "mace_timer",
    "kind": "field",
    "name": "video_in2.field_id",
-   "hi": 0,
+   "hi": 32,
+   "lo": 32,
+   "grade": "inferred",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_in2.ust",
+   "hi": 31,
    "lo": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
   },
   {
@@ -293,28 +293,28 @@
   {
    "unit": "mace_timer",
    "kind": "field",
-   "name": "video_out.ust",
-   "hi": 63,
-   "lo": 32,
-   "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
-  },
-  {
-   "unit": "mace_timer",
-   "kind": "field",
    "name": "video_out.frame_count",
-   "hi": 31,
-   "lo": 1,
-   "grade": "established",
+   "hi": 63,
+   "lo": 33,
+   "grade": "inferred",
    "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
   },
   {
    "unit": "mace_timer",
    "kind": "field",
    "name": "video_out.field_id",
-   "hi": 0,
+   "hi": 32,
+   "lo": 32,
+   "grade": "inferred",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_out.ust",
+   "hi": 31,
    "lo": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
   },
   {

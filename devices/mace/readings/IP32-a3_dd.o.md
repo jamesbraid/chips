@@ -81,7 +81,7 @@ One entry per routine, filed here from the reading batches by binary.
   **Inferred.** Role (from facts): periodic timer routine that keeps the extended time stamp of each active device current. At interrupt level splprof (0x2534) it calls a3_update_timestamp_offsets for each of the three devices whose active flag is set (flags at +1816, +2344 and +2872, tested at 0x2540 to 0x2568; calls at 0x2548, 0x255c, 0x2570), then re-arms itself with itimeout and a delay of 0xea60 (0x25a8) unless the timer id at +484 was cleared (0x2580).
 
 - `a3_update_timestamp_offsets` in `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o` at 0x25c4 (n32).
-  **Inferred.** Role (from facts): extends a 32-bit time stamp to 64 bits. It reads the device's time-stamp pair register (address at +484, 0x25d4), takes the upper word (UST, bits 63:32 of the pair per the timer page) and, if it is below the previously seen word at +508 (a wrap), adds 1<<32 to the 64-bit extension at +512 (0x25e4 to 0x2604); it stores the new word at +508 (0x2608).
+  **Inferred.** Role (from facts): extends the 32-bit MSC to 64 bits. It reads the device's time-stamp pair register (address at +484, 0x25d4), takes the upper word (MSC, bits 63:32 of the pair per the timer page) and, if it is below the previously seen word at +508 (a wrap), adds 1<<32 to the 64-bit extension at +512 (0x25e4 to 0x2604); it stores the new word at +508 (0x2608).
 
 - `a3_err_intr` in `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o` at 0x2618 (n32).
   **Inferred.** Role (from facts): interrupt handler registered by a3_start_subsys on CRIME vector 6, despite its name it handles the volume buttons. It reads the ISA interrupt status at 0x1f310010 (0x262c) and returns when bit 1 is clear (0x263c). Otherwise it reads the ISA mask at 0x1f310018 (0x2648), writes it back with bit 1 cleared (0x2668) and starts a3_do_volume with itimeout and the delay at +500 (0x268c), storing the timer id at +496 (0x2694).
@@ -123,7 +123,7 @@ One entry per routine, filed here from the reading batches by binary.
   **Inferred.** Role (from facts): for a running device, writes back the cached ring data for an output device with kdsp_writeback_rb (0x2f74) and then writes the position held at +360, in bytes, to the software-owned pointer register at +488 (0x2f8c).
 
 - `a3_get_rb_mscust` in `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o` at 0x2fa4 (n32).
-  **Inferred.** Role (from facts): returns a time stamp for the ring. It reads the 64-bit time-stamp pair register at +484 (0x2fc0), converts its upper word with fill_ust_highbits and ust_to_nano (0x2fd4, 0x2fe0), extends the 32-bit word across wraps using +508 and +512 (0x2fe8 to 0x3018) and stores the word at +404 plus the extended count at the address passed in a1 (0x302c). It returns the nanosecond value (0x3038).
+  **Inferred.** Role (from facts): returns a time stamp for the ring. It reads the 64-bit time-stamp pair register at +484 (0x2fc0), converts its lower word (UST) with fill_ust_highbits and ust_to_nano (0x2fd4, 0x2fe0; the nanoseconds go to the address passed in a2), extends the upper word (MSC) across wraps using +508 and +512 (0x2fe8 to 0x3018) and stores the word at +404 plus the extended count at the address passed in a1 (0x302c).
 
 - `a3_idbg_dump_codec_regs` in `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o` at 0x3040 (n32).
   **Inferred.** Role (from facts): kernel-debugger command that prints the AD1843 registers: a heading (0x3060, 0x3068) and registers 0 to 0x1c, each read with do_read_codec_reg and printed as register number and value (0x3078, 0x3088; loop to 0x1d at 0x3098).

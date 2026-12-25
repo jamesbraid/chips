@@ -550,9 +550,9 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 - Playback MSC counts each DA request from the codec (established, [mace] 63
   and [ad1843] pages 20, 22 and 24).
 - Pair addresses: capture at `0x1f340020`, playback 1 at `0x1f340028` and playback
-  2 at `0x1f340030`. A 64-bit read returns UST in bits 63:32 and MSC in bits 31:0.
-  Section 7.2.1 of the timer chapter swaps the offsets in its prose. The table and
-  the figure on page 63 agree with the layout here (established, [mace] 63 and 147).
+  2 at `0x1f340030`. A 64-bit read returns MSC in bits 63:32 and UST in bits 31:0
+  (inferred: the IRIX driver reads it so, against the figure on [mace] 63; see
+  [the word order](../mace_timer/README.md#time-stamp-pair-word-order)).
 
 ## Codec topology
 
