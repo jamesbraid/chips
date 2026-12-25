@@ -18834,6 +18834,7 @@
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103282,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103283,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#the-reset-bus-flag-and-the-delay-after-a-bus-reset","grade":"named-only","row":103284,"section":"The reset-bus flag and the delay after a bus reset","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#registers-the-list-asked-about-irix","grade":"named-only","row":103302,"section":"Registers the list asked about, IRIX","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103307,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103309,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/register-use.md#scsi-bus-signals-and-the-pause","grade":"named-only","row":103312,"section":"SCSI bus signals and the pause","state":"To do"}
@@ -50787,6 +50788,7 @@
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236081,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236082,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#the-reset-bus-flag-and-the-delay-after-a-bus-reset","grade":"named-only","row":236083,"section":"The reset-bus flag and the delay after a bus reset","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#registers-the-list-asked-about-irix","grade":"named-only","row":236101,"section":"Registers the list asked about, IRIX","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236106,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236108,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/register-use.md#scsi-bus-signals-and-the-pause","grade":"named-only","row":236111,"section":"SCSI bus signals and the pause","state":"To do"}

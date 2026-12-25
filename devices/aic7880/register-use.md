@@ -133,8 +133,8 @@ leading `0x8101`, except those written in full. "old" is the value just read.
 | Register | Reads | Writes (value at address) |
 |---|---|---|
 | `SCSISEQ` `0x00` | 2454, o:b24 | 0 at 348, 3d8, 7f0; `0x01` `SCSIRSTO` at 7bc; old and `0xb7` at 2468 |
-| `SXFRCTL0` `0x01` | 98c, 1ab8, 1c3c, 1c64, 25c4, 2d5c, 2e3c, 2e5c, 2ec8, 2f20 | `0x80` at 98; `0x12` at 3fc; old or `0x02` and `0xdf` at 9a4; old and `0xf7` at 1b10, 1c50; old or `0x08` at 1b2c, 1c74; old or `0x1a` at 25d4; old and `0xdf` at 2d70, 2e80 |
-| `SXFRCTL1` `0x02` | 5a0, eac, 1ac8, 2524, 26c4 | `0x06` with configured bits at 424; old or `0x80` at 5b4; saved value at 5dc; old and `0xdf` at ec4, 1ae0, 26dc; old or `0x20` at ed8, 1af0; old and `0xe7` or the timeout select at 253c |
+| `SXFRCTL0` `0x01` | 98c, 1ab8, 1c3c, 1c64, 25c4, 2d5c, 2e3c, 2e5c, 2ec8, 2f20 | `0x80` at 98; `0x12` at 3fc; old or `0x02` and `0xdf` at 9a4; old and `0xf7` at 1b10, 1c50; old or `0x08` at 1b2c, 1c74; old or `0x1a` at 25d4; old and `0xdf` at 2d70; old and `0xdf`, or old or `0x20` `FAST20`, at 2e80 |
+| `SXFRCTL1` `0x02` | 5a0, eac, 1ac8, 2524, 26c4 | `0x06`, `0x07`, `0x26` or `0x27` at 424; old or `0x80` at 5b4; saved value at 5dc; old and `0xdf` at ec4, 1ae0, 26dc; old or `0x20` at ed8, 1af0; old and `0xe7` or the timeout select at 253c (`PH_Set_Selto`, which nothing calls) |
 | `SCSISIGI` / `SCSISIGO` `0x03` | 53c, ab8, adc, af8, b60, b90, bac, e3c, f1c, f30, 1130, 199c, 2330, 27c4, 27d8, 2854 | 0 at 9dc; old and `0xe0` at 594; old or `0x01` at ad0, b84; saved value at b24, bd8; `0xa0` at e34, 1aac, 1c24, 23fc; `0xb0` at 16e4, 19cc; `0xe0` at 15e4, 1778; `0xf0` at dbc, 16a4, 1be4, 1df0, 201c, 203c, 2358, 23d0 |
 | `SCSIRATE` `0x04` | none | 0 at ff4, 1158, 1200, 1e40, 2604; `0x80` at 1d84, 1f70, 2080; a computed rate at 149c, 22e4 |
 | `CLRSINT0` `0x0b` | none | `0xff` at 3e4 |
@@ -157,7 +157,7 @@ entry is added at the head (`o:`).
 | Register | Reads | Writes (value at address) |
 |---|---|---|
 | `SCSISEQ` `0x00` | ce38, e340 | 0 at b080, b0fc, b5e4; `0x01` at b5d0; old and `0xb7` at ce48 |
-| `SXFRCTL0` `0x01` | b7f8, c480, c994, c9b8, cfa0, d510, d5c0, d5ec, d658, d688 | `0x80` at adb4; `0x12` at b120; old or `0x02` at b808; old and `0xf7` at c4dc, c9a4; old or `0x08` at c4fc, c9c8; old or `0x1a` at cfb0; old and `0xdf` at d520, d6b4 |
+| `SXFRCTL0` `0x01` | b7f8, c480, c994, c9b8, cfa0, d510, d5c0, d5ec, d658, d688 | `0x80` at adb4; `0x12` at b120; old or `0x02` at b808; old and `0xf7` at c4dc, c9a4; old or `0x08` at c4fc, c9c8; old or `0x1a` at cfb0; old and `0xdf` at d520; old and `0xdf`, or old or `0x20` `FAST20`, at d6b4 |
 | `SXFRCTL1` `0x02` | b3a4, bbc0, c490, cef0, d060 | `0x06` with configured bits 5:3 at b158; old or `0x80` at b3b8; saved value at b3f4; old and `0xdf` at bbd4, c4a4, d070; old or `0x20` at bbe8, c4b8; old and `0xe7` or a timeout select at cf08 |
 | `SCSISIGI` / `SCSISIGO` `0x03` | b088, b308, b444, ba9c, bc28, bc3c, bd38, c41c, cc98, d0b0, d0c4, d120 | old and `0xe0` at b394, d15c; `0xa0` at b4f8, ba94, c474, c97c, cd44; `0xb0` at c2b4, c44c; `0xe0` at b484, c0cc, c354; `0xf0` at b4b4, b898, c288, c7a4, c890, c954, ca00, ccd4, ccfc |
 | `SCSIRATE` `0x04` | none | 0 at bb50, bd60, bda0, c6f0, cfd8; `0x80` at c75c; a computed rate at c144, c814, c92c, cbbc |
@@ -213,11 +213,13 @@ runs from the interrupt handler.
 
 ## Message-out bytes
 
+Sequencer addresses here are IRIX instruction numbers.
+
 | Byte | Message | Sent by | Where |
 |---|---|---|---|
 | `0x80` or `0xc0` plus LUN | identify | both sequencers | IRIX 067, 075, 0e9 |
 | `0x20` to `0x22`, then a tag | queue tag | both sequencers | IRIX 06b, 075 |
-| `0x06`, `0x0d` | abort, abort tag | both sequencers (`SCB` byte 4) and the IRIX driver | sequencer 0f3; IRIX `him.o` `0xf5c` |
+| `0x06`, `0x0d` | abort, abort tag | both sequencers (`SCB` byte 4) and the IRIX driver | sequencer IRIX 0f3, PROM 0f0; IRIX `him.o` `0xf5c` |
 | `0x05` | initiator detected error | both drivers | IRIX `0xf14`; PROM `0x8101bc0c` |
 | `0x07` | message reject | both drivers | IRIX `0x1c5c`, `0x2414`; PROM `0x8101b510`, `0x8101c9b0`, `0x8101cd5c` |
 | `0x08` | no operation | both drivers | IRIX `0xf70`; PROM `0x8101bc20` |
@@ -225,9 +227,10 @@ runs from the interrupt handler.
 | `0x01` and its bytes | synchronous or wide transfer request | both drivers | IRIX `0x2130`, `0x2228`; PROM `0x8101cac8`, `0x8101cc00` |
 
 - The sequencer's only other source is `SCB` byte 4. It overwrites that byte with `0x06` or `0x0d` (0f0, 0f2), or sends
-  what the host put there when control bit 3 is set and the segment count is 0; both drivers put only `0x06` or `0x0d`
-  there (established).
-- Neither sends `0x0c` (bus device reset) (established).
+  what the host put there when control bit 3 is set and the segment count is 0. The abort paths of both drivers put only
+  `0x06` or `0x0d` in the segment pointer word that holds the byte (established for the values; PROM `0x8101e328` to
+  `0x8101e338`; inferred that the PROM word is that field).
+- No driver write of `SCSIDATL` or of an abort message is `0x0c` (bus device reset) (established).
 - The PROM's message-out routine (`0x8101ba4c`) sends only `0x05` or `0x08` (established).
 - `0x05` is what the driver answers when the target asks for a message with attention raised and no negotiation or abort
   is pending; with attention low it answers `0x08` (established).
