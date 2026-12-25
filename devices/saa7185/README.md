@@ -7,7 +7,7 @@ The digital video encoder of the O2's analog video module, I2C write address `0x
 From the Philips SAA7184/SAA7185B preliminary specification of 3 July 1996, pages 9, 13 and 22 (**established**):
 
 - Write is address, subaddress, data, with subaddress auto-increment. Every register is write-only.
-- A read (`0x89`) takes no subaddress and returns the one status byte: `VER` in bits 7:5 (`100`), closed-caption odd and even field done in bits 4 and 3, field sequence counter in bits 2:0 (bit 0 is low in odd fields).
+- A read (`0x89`) takes no subaddress and returns the one status byte: `VER` in bits 7:5 (`100`), closed-caption odd and even field done in bits 4 and 3, field sequence counter in bits 2:0 (bit 0 is low in odd fields). Bit 4 clears when `0x67` or `0x68` is written and bit 3 when `0x69` or `0x6a` is written; each sets once its bytes have been encoded (page 22).
 
 The IRIX driver agrees: it reads the chip only this way (to probe it and to find the revision) and answers every register read from its own copy of what it wrote.
 
@@ -86,6 +86,20 @@ Source: IRIX 6.5.30 `mvp.o`, SHA-256 `214b4dfbf57dcdc0dd7a71ff45ce79ae5ab09f2243
 | `7c` | last active line | `03` | `35` | copy |
 | `7d` | msbs field control | `20` | `20` | copy |
 
+The [O2 PROM](../../software/firmware/ip32/prom-firmware-video-i2c.md) also writes this chip, from its own table.
+
+### Fields the drivers change
+
+Bit positions from the specification, pages 13 and 16 to 21 (**established**).
+
+| Register | Fields | What the loaded values mean |
+|---|---|---|
+| `3a` | 7 colour bars from the overlay table; 4 CCIR 656 on the video port; 3:0 input data is straight binary (not two's complement), for video-port Y, video-port Cb/Cr, MPEG-port Y, MPEG-port Cb/Cr | `1f` encodes the input, `80` colour bars |
+| `61` | 6 DACs down; 5 PAL switch inverted; 4 7.5 IRE set-up; 3 subcarrier from a decoder's real-time control; 2 standard chroma bandwidth; 1 PAL; 0 858 clocks per line (else 864) | bit 3 is the analog genlock bit |
+| `6b` | 7:6 input port select; 5 `CREF` polarity; 4:0 closed-caption line | both timings select the MPEG port only |
+| `6d` | 3:2 `RCM1` signal; 1:0 closed-caption enable for even (bit 1) and odd (bit 0) fields | the "`0x6d` pulse" enables odd-field captioning and then turns it off |
+| `70` | 7:6 subcarrier phase reset (`00` none or from the decoder, `01` every 2 lines, `10` every 8 fields, `11` every 4 fields); 5 standard vertical blanking; 4:0 vertical trigger | NTSC resets every 4 fields, PAL every 8 |
+
 ## Accesses after start-up
 
 | Write | When | Address |
@@ -121,3 +135,9 @@ The power-on register values beyond the few the data sheet gives as reset defaul
 | board wiring | [Module chips](../../platforms/ip32/media-modules.md#module-chips-and-how-irix-identifies-them); Unknown: which module connectors the outputs drive; would be settled by a module schematic |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 5fc579d8 on 2026-12-25: 3 gaps fixed, 2 hardware-only, 0 model approximations listed below.
+
+QEMU `sgi-origami` has no model of this chip: nothing answers at `0x88` on its MACE I2C bus.
