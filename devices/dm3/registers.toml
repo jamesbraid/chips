@@ -654,8 +654,8 @@ space = "dm3_xcc_prog"
 count = 2
 stride = 8
 grade = "established"
-doc = "Input colour converter alpha pair (register numbers 0x2838 and 0x2840, one failure message): the first is 4 when the standard-definition flag is set, else the path mode; the second is 0 when the table row index equals a path field, else 3 or the path mode. Offsets established; meaning unknown."
-from = "shipped kernel driver and media library readings; L libdigvid .text 0x40b38c, 0x40b42c (xhdCommitPathControls)"
+doc = "Input colour converter alpha pair (register numbers 0x2838 and 0x2840, one failure message): the first is 4 when the standard-definition flag is set, else the path mode; the second, the library's ixcc_int, is 0 when video and memory sampling are both 4:2:2 or both not, else 3 or 1. Offsets and formula established; that it selects the chroma interpolator is inferred."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40b38c, 0x40b42c (xhdCommitPathControls); debug build 0x40e114 to 0x40e170"
 
 [registers.ixcc_prog_coeflo]
 offset = 0x80284c
@@ -753,8 +753,8 @@ access = "rw"
 width = 32
 space = "dm3_xcc_prog"
 grade = "established"
-doc = "Output colour converter dec (register number 0x3050): 0, or 3 or the pipe mode, chosen by the path. Offset established; formula unknown."
-from = "shipped kernel driver and media library readings; L libdigvid .text 0x40b87c (xhdCommitPathControls)"
+doc = "Output colour converter dec (register number 0x3050): 0 when video and memory sampling are both 4:2:2 or both not, else 3 or 1. Offset and formula established; that it selects the chroma decimator is inferred."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40b87c (xhdCommitPathControls); debug build 0x40fb38 to 0x40fb80"
 
 [registers.oxcc_prog_coeflo]
 offset = 0x80305c

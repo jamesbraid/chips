@@ -119,3 +119,29 @@ A model of the DM2 on an Octane2, running Flame 9.0 and 7.6, was taken through s
 say what the guest asks for, never what hardware does: without a reference lock the application reported
 `ML_EVENT_VIDEO_SYNC_LOST` about 3 s after the memory-to-video thread started and `ML_EVENT_DEVICE_ERROR` about 2 s later; reporting a
 locked 525-line reference removed both. No guest run exists on a Tezro, an Onyx 350 or an Origin 3000.
+
+## 7. What Flame counts as a dropped frame
+
+Read from Flame 2008 SP6 (64-bit libraries). This release also reaches the board through ML, not the Video Library.
+
+Established:
+
+- "too many frames dropped" is status 11 of the VTR input or output process (`libDlVIOapi.so`, the table built at
+  0xbb68920 to 0xbb68938; status 10 is "max retry exceeded").
+- `libDlVtrIO.so` runs a capture or output as an attempt in a retry loop (input process from 0xbd98570, output process
+  from 0xbd9ab30). An attempt can end with "Video device dropped.", "Framestore is slow." or a servo error. If no retry
+  follows and no other status was set, the status becomes 11 (0xbd9a458 to 0xbd9a468; output 0xbd9ddb8). So the text does
+  not by itself say the board dropped anything: a slow frame store ends in it too.
+- The device layer (`libDlVideoDeviceMl.so`, thread from 0xc0a4310, dispatch at 0xc0a5004) handles ML messages:
+  SEQUENCE_LOST (0x40300) and QUEUE_OVERFLOW (0x40100) are logged and, while running, mark the path. That this mark is what
+  the VTR process reports as "Video device dropped." is **inferred**.
+- No UST or field-time tolerance is applied on that path: the milliseconds-since-last-frame figure at 0xc0a66ac is debug
+  logging. SEQUENCE_LOST comes from the library's MSC check ([video-paths.md](video-paths.md) section 9).
+
+So per interleaved frame the board has to give: two field interrupts a field period apart with FIF alternating, the field
+counter word advancing by one field, and each armed buffer's DONE in arming order on its frame's last field, so that
+successive buffers' MSC differ by exactly 2 ([dma.md](dma.md) section 6, [interrupts.md](interrupts.md)). A frame boundary
+reached with no buffer armed is a real loss and shows as a step of 4.
+
+Unknown: how many retries the application allows and in which modes (the deciding call, a virtual method tested at
+0xbd99da0, was not traced).

@@ -1,7 +1,7 @@
 // @generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1fef14d096d06ce7472497f61b308cb488c78d2d9f6f6e9f03fd0692706172b8
+// input sha256 bd84755148813408551b151540dd3c27339f1d56a5f7c6067b2c1a93a5e39699
 // DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2209,7 +2209,7 @@ pub mod oxcc_prog_pack8 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80304c;
 }
-/// Output colour converter dec (register number 0x3050): 0, or 3 or the pipe mode, chosen by the path. Offset established; formula unknown. (established)
+/// Output colour converter dec (register number 0x3050): 0 when video and memory sampling are both 4:2:2 or both not, else 3 or 1. Offset and formula est (established)
 pub mod oxcc_prog_dec {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x803054;

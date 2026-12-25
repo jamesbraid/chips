@@ -179,6 +179,12 @@ offset; **the Tezro, Onyx 350 and Origin 3000 build does no multiplication** ([v
 loop runs before the F_INTR step of the same entry, so a DONE that arrives with its F_INTR is stamped with the previous field
 interrupt's state, and two slots completed in one service pass get identical stamps.
 
+The `fresh` comparisons on K35 are at 0x314ec, 0x335b8, 0x33adc and 0x34290. The rule assumes that field interrupts
+arrive a field period apart. If two are served less than 1 ms apart, a completion in the second with `F == par` takes the
+`p - 1` pair: the MSC sequence repeats a value and then skips, and the library reports a lost sequence although no field
+was lost (**inferred** from the table above and the check in [video-paths.md](video-paths.md) section 9). A real board
+cannot raise fields that close; only interrupt latency of nearly a whole field could make the driver see them so.
+
 ## 7. Errors and abort
 
 | Condition | Result |

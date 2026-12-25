@@ -221,7 +221,37 @@ loads (`ixcc.mcs`, `oxcc.mcs`; the library is built with a programmable colour c
 - Offsets: written split into a low 16 bits and a bit 16 for the output converter, whole for the input converter.
 - LUT download, per component: control `8`; control `2`, `4` or `1` for component 0, 1, 2; 8192 stores of the 32-bit
   entry to the data register; control `0`. The data register is **inferred** to auto-increment, because the diagnostic stores runs of values to one address ([questions.md](questions.md) D6); the 8192 stores carry no index.
-- `XTDIGVID_XCC_FILTER` is **inferred** to enable the seven filter taps.
+- `XTDIGVID_XCC_FILTER` is **inferred** to choose between the values 3 and 1 of the interpolator and decimator selects
+  below. The seven taps are loaded after the matrix whatever its setting.
+
+### 6.1 What the library programs for a given memory and video pair
+
+Established (L debug build of `libdigvid.so`, `xhdCommitPathControls`; row numbers are into `xtdigvid_ixcc_reg_values` at
+0x42cea8 and `xtdigvid_oxcc_reg_values` at 0x42d228, picked through the byte tables at 0x42ca28 and 0x42cc68). The video
+side here is 4:2:2 YCrCb. 16384 is 1.0.
+
+| Memory | Input row | Output row | Input `interp`, output `dec` |
+|---|---|---|---|
+| 4:2:2 YCrCb, same standard (601, 240M or 709), 8 or 10 bits | 2 | 2 | 0 |
+| 4:4:4 RGB_F, 601, 10 / 8 bits | 1 / 4 | 1 / 4 | 3 or 1 |
+| 4:4:4 RGB_H, 601, 10 / 8 bits | 3 / 9 | 3 / 9 | 3 or 1 |
+
+- Row 2 is the identity: diagonal 16384, every other matrix word 0, scale word 16384, all four offsets 0 (established).
+- The input converter's second `alpha` register (the library's messages call it `ixcc_int`) and `oxcc_prog_dec` are 0 when
+  video sampling and memory sampling are both 4:2:2 or both not, else 3 or 1 (established, 0x40e114 to 0x40e170 and
+  0x40fb38 to 0x40fb80).
+- So for 4:2:2 memory and 4:2:2 video of one standard the converter stays in the data path with an identity matrix and
+  the chroma interpolator or decimator off. That the board then delivers the samples unchanged, at 8 and at 10 bits, is
+  **inferred** from those settings. The converter FPGA's internal widths and rounding, and what the lookup tables do to
+  codes outside the nominal range, are **unknown** (searched: this library, G3, and the Library's text index for DMediaPro
+  converter documentation).
+- RGB memory always converts, and a round trip through 4:2:2 is not exact in general (**inferred**: the matrix rounds and
+  the chroma is decimated). For 601 the rows read as follows (**inferred** from the values). Input, one output per row of
+  three words in the order R, G, B, with the factors for Cr, Y, Cb: RGB_F 10-bit is R = (19133 Y + 26226 Cr) / 16384,
+  G = (19133 Y - 13359 Cr - 6438 Cb) / 16384, B = (19133 Y + 33148 Cb) / 16384, after subtracting the offsets 64 (Y) and
+  512 (Cr, Cb). Output, rows in the order Cr, Y, Cb with the factors for R, G, B: RGB_H is (8379, -7016, -1363),
+  (4899, 9617, 1868), (-2828, -5551, 8379) over 16384; RGB_F 10-bit is (7175, -6008, -1167), (4195, 8235, 1599),
+  (-2421, -4754, 7175). The rounding rule is **unknown**.
 
 The diagnostic loads a different pair of images (`ixcc_2`, `oxcc_2`) with a different register layout; registers.toml
 keeps both in separate address spaces (`xcc_prog` and `xcc_diag`). Nothing but the diagnostic selects the `_2` images.
@@ -328,6 +358,11 @@ application plus the automatic ones.
 3 internal (values from the shipped header). Numeric event ids the library uses internally: 0x40300
 SEQUENCE_LOST, 0x40301 SYNC_GAINED, 0x40302 SYNC_LOST, 0x40304 SIGNAL_PRESENT, 0x40305 SIGNAL_LOST, 0x40201
 DEVICE_ERROR.
+
+The library posts SEQUENCE_LOST only when the MSC of a completed buffer exceeds the previous one by more than the buffer
+step (2 for interleaved interlaced frames, 1 for progressive and single-field); a repeated MSC is silent, and UST is not
+compared (established, L `checkForSequenceLost` 0x40ca20, debug build 0x4129b0; the same code is described in
+[dm2/ust-msc.md](../dm2/ust-msc.md)).
 
 ## 10. Geometry rules
 

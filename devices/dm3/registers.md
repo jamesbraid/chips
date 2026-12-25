@@ -1,7 +1,7 @@
 <!-- generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1fef14d096d06ce7472497f61b308cb488c78d2d9f6f6e9f03fd0692706172b8 -->
+<!-- input sha256 bd84755148813408551b151540dd3c27339f1d56a5f7c6067b2c1a93a5e39699 -->
 
 # DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 
@@ -104,7 +104,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `ixcc_prog_lut_data` | 0x80280c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x407238, 0x407270 (xhdLUTDownload, stores to the data-port alias 0x88280c) |
 | `ixcc_prog_offset` | 0x802814 | rw | 32 | 4 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40af80, 0x40b024, 0x40b108, 0x40b278 (xhdCommitPathControls) |
 | `ixcc_prog_misc` | 0x802834 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b308 (xhdCommitPathControls) |
-| `ixcc_prog_alpha` | 0x80283c | rw | 32 | 2 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b38c, 0x40b42c (xhdCommitPathControls) |
+| `ixcc_prog_alpha` | 0x80283c | rw | 32 | 2 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b38c, 0x40b42c (xhdCommitPathControls); debug build 0x40e114 to 0x40e170 |
 | `ixcc_prog_coeflo` | 0x80284c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b4e4, 0x40b5a4 (xhdCommitPathControls) |
 | `ixcc_prog_coefhi` | 0x802854 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b4cc, 0x40b588 (xhdCommitPathControls) |
 | `ixcc_prog_coefind` | 0x80285c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b534, 0x40b690 (xhdCommitPathControls) |
@@ -114,7 +114,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `oxcc_prog_offset_bit16` | 0x80301c | rw | 32 | 3 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b2bc, 0x40b3d0, 0x40b5ec (xhdCommitPathControls) |
 | `oxcc_prog_around` | 0x803044 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b714 (xhdCommitPathControls) |
 | `oxcc_prog_pack8` | 0x80304c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b7e0 (xhdCommitPathControls) |
-| `oxcc_prog_dec` | 0x803054 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b87c (xhdCommitPathControls) |
+| `oxcc_prog_dec` | 0x803054 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b87c (xhdCommitPathControls); debug build 0x40fb38 to 0x40fb80 |
 | `oxcc_prog_coeflo` | 0x80305c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40bb0c, 0x40bbcc (xhdCommitPathControls) |
 | `oxcc_prog_coefhi` | 0x803064 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40baf4, 0x40bbb0 (xhdCommitPathControls) |
 | `oxcc_prog_coefind` | 0x80306c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40bb5c, 0x40bcd4 (xhdCommitPathControls) |
@@ -784,7 +784,7 @@ Input colour converter misc (register number 0x2830): bit 0 is set when the path
 
 ### Register `ixcc_prog_alpha`
 
-Input colour converter alpha pair (register numbers 0x2838 and 0x2840, one failure message): the first is 4 when the standard-definition flag is set, else the path mode; the second is 0 when the table row index equals a path field, else 3 or the path mode. Offsets established; meaning unknown.
+Input colour converter alpha pair (register numbers 0x2838 and 0x2840, one failure message): the first is 4 when the standard-definition flag is set, else the path mode; the second, the library's ixcc_int, is 0 when video and memory sampling are both 4:2:2 or both not, else 3 or 1. Offsets and formula established; that it selects the chroma interpolator is inferred.
 
 Array of 2 registers, stride 8.
 
@@ -850,7 +850,7 @@ Output colour converter pack8 (register number 0x3048): 1 when the component siz
 
 ### Register `oxcc_prog_dec`
 
-Output colour converter dec (register number 0x3050): 0, or 3 or the pipe mode, chosen by the path. Offset established; formula unknown.
+Output colour converter dec (register number 0x3050): 0 when video and memory sampling are both 4:2:2 or both not, else 3 or 1. Offset and formula established; that it selects the chroma decimator is inferred.
 
 ### Register `oxcc_prog_coeflo`
 

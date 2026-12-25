@@ -2,7 +2,7 @@
 <!-- generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1fef14d096d06ce7472497f61b308cb488c78d2d9f6f6e9f03fd0692706172b8 -->
+<!-- input sha256 bd84755148813408551b151540dd3c27339f1d56a5f7c6067b2c1a93a5e39699 -->
 <genxml unit="dm3" prefix="DM3" title="DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts" from="shipped kernel driver and media library readings">
   <doc>Register and word contract of the DM3 board's 16 MiB widget window, as the shipped kernel driver (the build that runs on Tezro, Onyx 350 and Origin 3000 hosts), the user-space media module and the board's diagnostic use it. The register-touching routines of that driver carry the same hardware constants as the Octane2 build, so one map serves both boards; the differences are listed in the DM3 overview page. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the odd (low) 32-bit word of a slot, at slot base plus 4, so every GIF register here is listed as 0x800000 + R + 4, where R is the register number (the slot offset) that the library and the diagnostic use. The input and output colour-converter blocks have two register layouts, one per FPGA image, and the two are not unified: they live in separate address spaces, dm3_xcc_prog (the images the media module loads) and dm3_xcc_diag (the images only the diagnostic loads). No reset value of any register is known.</doc>
   <space name="dm3_xcc_prog" unit="byte"/>
@@ -453,8 +453,8 @@
     <field name="mode_bit0" start="8" size="1" type="uint" grade="established"/>
     <field name="mode_zero" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="IXCC_PROG_ALPHA" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40b38c, 0x40b42c (xhdCommitPathControls)" register="yes" offset="0x80283c" access="rw" count="2" stride="8" space="dm3_xcc_prog" reset="unknown">
-    <doc>Input colour converter alpha pair (register numbers 0x2838 and 0x2840, one failure message): the first is 4 when the standard-definition flag is set, else the path mode; the second is 0 when the table row index equals a path field, else 3 or the path mode. Offsets established; meaning unknown.</doc>
+  <struct name="IXCC_PROG_ALPHA" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40b38c, 0x40b42c (xhdCommitPathControls); debug build 0x40e114 to 0x40e170" register="yes" offset="0x80283c" access="rw" count="2" stride="8" space="dm3_xcc_prog" reset="unknown">
+    <doc>Input colour converter alpha pair (register numbers 0x2838 and 0x2840, one failure message): the first is 4 when the standard-definition flag is set, else the path mode; the second, the library's ixcc_int, is 0 when video and memory sampling are both 4:2:2 or both not, else 3 or 1. Offsets and formula established; that it selects the chroma interpolator is inferred.</doc>
   </struct>
   <struct name="IXCC_PROG_COEFLO" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40b4e4, 0x40b5a4 (xhdCommitPathControls)" register="yes" offset="0x80284c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Input colour converter coefficient, low 16 bits (register number 0x2848). Written before the high bit and the index.</doc>
@@ -488,8 +488,8 @@
   <struct name="OXCC_PROG_PACK8" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40b7e0 (xhdCommitPathControls)" register="yes" offset="0x80304c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter pack8 (register number 0x3048): 1 when the component size is 8 bits.</doc>
   </struct>
-  <struct name="OXCC_PROG_DEC" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40b87c (xhdCommitPathControls)" register="yes" offset="0x803054" access="rw" space="dm3_xcc_prog" reset="unknown">
-    <doc>Output colour converter dec (register number 0x3050): 0, or 3 or the pipe mode, chosen by the path. Offset established; formula unknown.</doc>
+  <struct name="OXCC_PROG_DEC" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40b87c (xhdCommitPathControls); debug build 0x40fb38 to 0x40fb80" register="yes" offset="0x803054" access="rw" space="dm3_xcc_prog" reset="unknown">
+    <doc>Output colour converter dec (register number 0x3050): 0 when video and memory sampling are both 4:2:2 or both not, else 3 or 1. Offset and formula established; that it selects the chroma decimator is inferred.</doc>
   </struct>
   <struct name="OXCC_PROG_COEFLO" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40bb0c, 0x40bbcc (xhdCommitPathControls)" register="yes" offset="0x80305c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter coefficient, low 16 bits (register number 0x3058).</doc>

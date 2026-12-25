@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1fef14d096d06ce7472497f61b308cb488c78d2d9f6f6e9f03fd0692706172b8 */
+/* input sha256 bd84755148813408551b151540dd3c27339f1d56a5f7c6067b2c1a93a5e39699 */
 /* DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video
  * board: widget window, XG block, FPGA load, GIF register file and word layouts
  */
@@ -1330,12 +1330,13 @@
 /*
  * Input colour converter alpha pair (register numbers 0x2838 and 0x2840, one
  * failure message): the first is 4 when the standard-definition flag is set,
- * else the path mode; the second is 0 when the table row index equals a path
- * field, else 3 or the path mode. Offsets established; meaning unknown.
+ * else the path mode; the second, the library's ixcc_int, is 0 when video and
+ * memory sampling are both 4:2:2 or both not, else 3 or 1. Offsets and formula
+ * established; that it selects the chroma interpolator is inferred.
  */
 /* ixcc_prog_alpha: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
  * driver and media library readings; L libdigvid .text 0x40b38c, 0x40b42c
- * (xhdCommitPathControls) */
+ * (xhdCommitPathControls); debug build 0x40e114 to 0x40e170 */
 #define DM3_IXCC_PROG_ALPHA_OFFSET                   0x80283cu /* established */
 #define DM3_IXCC_PROG_ALPHA_COUNT                    2
 #define DM3_IXCC_PROG_ALPHA_STRIDE                   8
@@ -1446,12 +1447,13 @@
 #define DM3_OXCC_PROG_PACK8_OFFSET                   0x80304cu /* established */
 
 /*
- * Output colour converter dec (register number 0x3050): 0, or 3 or the pipe
- * mode, chosen by the path. Offset established; formula unknown.
+ * Output colour converter dec (register number 0x3050): 0 when video and memory
+ * sampling are both 4:2:2 or both not, else 3 or 1. Offset and formula
+ * established; that it selects the chroma decimator is inferred.
  */
 /* oxcc_prog_dec: rw32, space dm3_xcc_prog, reset unknown; shipped kernel driver
  * and media library readings; L libdigvid .text 0x40b87c
- * (xhdCommitPathControls) */
+ * (xhdCommitPathControls); debug build 0x40fb38 to 0x40fb80 */
 #define DM3_OXCC_PROG_DEC_OFFSET                     0x803054u /* established */
 
 /*
