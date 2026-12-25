@@ -815,25 +815,36 @@ routine, each taken from its own reference. The run 9 console of the 4700 lane (
 - **Message.** `init_klcfg_hub: Could not retrieve EEPROM info on nasid %d` starts at `0xff5d90e8` and is read at `0xff4b9fd0`
   (established). That routine starts at `0xff4b9880` (inferred from the layout). It is the routine whose `malloc(1024)` call at
   `0xff4b98a6` matches the "couldn't malloc 1024 bytes" string (established). Its only caller is `0xff4ba86c` (established).
-- **Read path.** `0xff4b9fbc` calls `0xff501830` (established). That calls the node-handle routine `0xff491d90` and then `0xff497800`
-  (established). `0xff497800` opens target `0x0ffff000`, calls the chassis read `0xff496ef0` and the board read `0xff4971c0`, and
-  returns the board read's status (established: `mov r8=r37` at `0xff497906`). The I/O side's `io_mfg_info` message routine calls
-  the same `0xff501830` from `0xff5144cc` (established).
-- **Board read loop.** `0xff4971c0` calls `0xff496c20` (established), which reads in 64-byte chunks. A total length of 0 becomes
-  `0x40000000`, so the loop ends only on the bytes-left count (established: `movl r37=0x40000000` at `0xff496c86`, `mov r49=64` at
-  `0xff496c9c`). The request code is passed in by the caller; the literal 6 that the table lists for these helpers is not set in these
-  routines (inferred from the SHub 2 table above).
-- **Device id and selector.** Not traced. Inferred: device id 1 and selector 2, as the SHub 1 hub read uses. Unknown route: break at the
-  builder `0xff494350` on the call at `0xff496d3c` and read its argument list.
-- **Reply the PROM needs.** Per chunk, the parse call at `0xff496dcc` expects status 0, count 2: an integer (bytes left, stored at
-  sp+196), then a raw block of at most 128 bytes (established: `mov r53=5` and `mov r56=128` at `0xff496da6` and `0xff496dbc`). The
-  raw block must parse as an IPMI-style board area; the SHub 2 parser was not read (inferred from the SHub 1 reader: version byte,
-  length in 8-byte units, sum of the whole area zero).
-- **On failure.** A nonzero status makes `0xff501830` nonzero. The message prints, `st1 [r40]=r0` at `0xff4b9ff0` empties the first
-  byte of the board string, and the code branches to `0xff4b9ab0`, which rejoins the normal path at `0xff4b9ac0` (established for the
-  branches). Not fatal. That the hub component is still added is inferred from the rejoin; the add routine was not read.
-- **No reply.** Unknown on this path: the SHub 2 timeout and die routines were not traced. Route: break at the request `0xff496d3c`
-  and the wait `0xff495020`, and see whether the boot parks.
+- **Two messages, one reader.** `0xff514490` (the `io_mfg_info` routine) takes a NASID: an even one calls `0xff501830`, an odd
+  one (a TIO) `0xff5018e0`; a nonzero status prints `io_mfg_info: Could not retrieve EEPROM info on nasid %d` (`0xff5144e6`) and
+  empties the string. `init_klcfg_hub` calls `0xff501830` itself at `0xff4b9fbc`. So "nasid 0" is the hub record's read and
+  "nasid 1" a TIO's (established).
+- **Request.** It is a system-controller serial frame, not an I2C or one-wire access by the PROM. `0xff4971c0` calls
+  `0xff496c20`, whose builder call at `0xff496d3c` passes code 6 and four tag-0 integers: device id, selector 2 (board area),
+  offset, length 64 (established: `mov r55=6`, `mov r56=6`, `mov r57=8` at `0xff496d0c` to `0xff496d1c`). A total length of 0
+  becomes `0x40000000` (`0xff496c86`), so only the bytes-left count ends the loop.
+
+  | Node | Opened by | Target ORed with 6 | Device id | Rating |
+  |---|---|---|---|---|
+  | SHub (even) | `0xff497800` | `0x0ffff006` | 1 | established |
+  | TIO (odd) | `0xff497a30` | `0x4ffff006`, or `0x0ffff006` when the node's cached module type is `m` or `o` (`0xff493dd0`, `0xff4941a0`) | 98 for type `o`, else 1 | established |
+
+  Neither path reads the chassis area (`0xff496ef0` is skipped, third argument 0). Which physical link carries a TIO's frame
+  was not traced on SHub 2; its [word link](../../../devices/tio/prom-access.md) is the inferred answer.
+- **Reply the PROM needs.** Per chunk, the parse call at `0xff496dcc` expects status 0, count 2: an integer (bytes left) and a
+  raw block of at most 128 bytes (established). A status of -107 returns 3, other negative statuses 1 (`0xff496e80`).
+- **Record format.** `0xff4971c0` reads an IPMI-style board area: byte 0 version, byte 1 length in 8-byte units (0 prints
+  "eeprom length byte of ZERO"), language, three bytes of manufacture time, then fields each led by a type/length byte (low 6
+  bits the length), with `0xc1` ending the list. The bytes of the whole area (8 times byte 1) must sum to 0 modulo 256 or it prints "bad
+  checksum" (established).
+- **Not needed for I/O topology.** `0xff514490` gives its callers (`0xff4cbbac`, `0xff51447c`) no status to act on, and the
+  TIO's slot-type word comes from [request 0x0013](../../../platforms/sn2/altix-4700-io-chain.md#e1-what-the-ia-blade-reports-to-the-prom),
+  not the EEPROM (established). The string feeds inventory and the printout (inferred: its SHub 2 consumers were not traced;
+  on SHub 1 they keep it in the component record).
+- **On failure.** The hub routine prints, empties the string at `0xff4b9ff0` and rejoins the normal path at `0xff4b9ac0`
+  (established). That the hub component is still added is inferred from the rejoin; the add routine was not read.
+- **No reply.** Unknown on this path: the SHub 2 timeout and die routines were not traced. Route: break at the request
+  `0xff496d3c` and the wait `0xff495020`, and see whether the boot parks.
 - **Run 9.** The message prints after "Switching to RAM and testing CPU", and the boot then reaches "2 CPUs on 1 nodes found" with no
   park. So the model's answer was a status error or an area the PROM rejected, not silence (inferred). The run 9 log holds no
   reply for this request, so the exact answer is unknown.
