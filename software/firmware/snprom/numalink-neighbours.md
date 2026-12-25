@@ -993,6 +993,64 @@ rest), not a router register access; as [the router README](../../../devices/rou
   cable" (007-4579-001 pp.31 and 33) is the L1 control cable that carries USB signals, not the data link, and p.81 names
   NUMAlink 4 for the internal channel. A register 0 read from an R-brick would settle it.
 
+## Sixteen modules on one router: the lock, the mailbox and the two stop codes
+
+Image `shub1snprom.bin` (SHA-256 `51ccf9ad830b85ee6c88d6d73d2512322a86454e63db51c57454679283a34617`). The code facts were
+read in it. The run facts are model output from a 16-module single-plane layout (model revision `42042fe331ae`, 32
+vCPUs), not hardware evidence.
+
+**The lock in `cache_advert` (`0xffa668b0`; established).** A node reads router register `0x1000` (`SCRATCH0`,
+`0xffa94a10`) and goes on only while it reads 0. Each pass then makes one try at the lock (`0xffa9a6f0` with a timeout of
+0: one vector read of `0x1038`, taken when bit 0 reads 0), reads `SCRATCH0` again, and waits 10,000 us. The limit is
+10,000,000 us of the node's own real-time clock, counted from that node's first pass. On expiry it prints
+`cache_advert: timed out locking 0x%lx from %I`, treats the lock as held and continues with the set-up writes
+(`0xffa66460`), the router's mailbox requests (`0xffa80dd0`, `0xffa80f90`, `0xffa81170`), the `SCRATCH0` write and a
+write of 0 to `0x1030` (`0xffa9a750`). The register is the router's, reached by vector; no hub lock is involved.
+
+**The number in the message is the vector route to the router, not a status** (established: the argument is the object's
+route word at `+0x18`). Route nibbles are consumed from bit 0, and each names the port the request leaves by. In the
+single-plane cabling, modules 5 to 12 have NI1 on the router, so their route is `0x2`. Modules 1 to 4 and 13 to 16 reach
+it over NI0 to a partner module and out of the partner's NI1, so their route is `0x21`.
+
+**What the router and hubs must answer** so that no node prints it (established for the accesses and values; the timing
+follows from the code):
+
+| Access, by vector | Answer |
+|---|---|
+| read `0x1000` | 0 until a node writes it, then that value, the same to every node |
+| read `0x1038` | bit 0 clear when free. For one node at a time it must read set while held (inferred: the mailbox below has no other guard) |
+| write 0 to `0x1030` | frees the lock |
+| mailbox `0x30`, `0x38`, `0x40`, `0x48` | as in [the mailbox table](#the-routers-l1-mailbox-s2-row-6); each reply within 3,000,000 us of the sender's clock |
+| set-up writes of S2 row 5 | accepted |
+
+The first holder must get from the lock to its `SCRATCH0` write within 10,000,000 us of the earliest waiter's first pass,
+and every vector access over one or two hops must complete. A hub has nothing further to answer.
+
+**Why one late holder stops every node.**
+
+1. A waiter that times out uses the mailbox while the holder and the other waiters do too. The controller object in vector
+   mode takes no lock of its own: its lock and unlock methods (`0xffa8f770`, `0xffa8f820`) do nothing when bit 5 of the
+   flag word is set, which `0xffa8f900` sets. Established.
+2. Interleaved words make bad frames and lost replies. A request with no reply for 3,000,000 us returns -24, and
+   `0xffa82a10` calls the die routine `0xffad2cb0(nasid, 0x8d)` at `0xffa82bfc`. Code `0x8d` therefore means a
+   system-controller request got no reply; it is not a router register test. Established.
+3. The die routine appends the code to the history words of all four slices (`0xffa0e0d0`), sets `SCRATCH1` bit 39, and
+   through `0xffa9fc70` writes `0x0001000100000000` to `0x1_2000_0000`, clears bits 29:26 of `0x1_5003_1550` and, for the
+   node's own NASID, halts the calling processor. It does not release the router lock. Established.
+4. Bits 29:26 mark the processors present. With them clear, the node's second processor leaves the barrier it was waiting
+   in (`0xffa9a130`) and passes the first-processor test `0xffa0ff30`, which looks for a lower-numbered processor's bit. It
+   then runs `main_two`'s numbering: `0xffa4d390` returns negative and `0xffa1b2ec` calls the die routine with `0x8b` (139,
+   "numbering failed"). So `0x8b` follows from `0x8d`. **Inferred**: the code paths are established, and in the model run
+   16 history appends end in `0x8d`, six of those nodes then append `0x8b`, and exactly six second processors are halted
+   while the other ten still poll a register. Which return path in `0xffa4d390` fails is **unknown**.
+
+**The model run (inferred cause).** No router access was refused. The model's lock alias is a test-and-set, as the table
+requires. Fifteen nodes printed the message; module 1's console did not, so it was probably the holder. The first invalid
+frame at a system controller and the reads of `0x48` with no word waiting come before the first halt, so the waiters gave
+up while the holder was still alive. **Why the holder needed more than 10 s is unknown.** A trace of the requests arriving
+at the router's controller, with their times, and of the first reader of `0x1038` would settle it: whether the holder's
+four requests arrive and are answered, and how long the set-up writes take.
+
 ## Unknown, and the route that would settle it
 
 - What reply types 4 and 5 are, and whether a route error gives one of them: the image only groups them with link errors

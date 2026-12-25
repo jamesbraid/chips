@@ -469,6 +469,51 @@ the three callers of `0xffaf5c80` can ever pass phase 1 was not traced.
 - **Group (established).** SAL stores no part of `r9`. It is live at `0xffaf5da0`, the bundle after the call (the wrapper reads it and does not write it), and the tail overwrites it from `0xffaf5dc6`. Break at `0xffaf5da0` and read `r8`, `r9`, `r10` and `cr.lid`: `r9` bits 63:32 name the group by the table above.
 - **Inside a group.** Break on the failing group's entry and failure arm in the PAL image. The addresses above are flash image addresses; where PAL runs from its RAM copy they need the same offset applied (inferred from the `PAL_COPY_PAL` step).
 
+### Decoding `r9` and the history word
+
+`r9` at `0xffaf5da0` for a single failing group, from the result routine `0xffefc370` to `0xffefc4a0` in
+`shub1snprom.bin` (SHA-256 `51ccf9ad830b85ee6c88d6d73d2512322a86454e63db51c57454679283a34617`). Established for the code;
+the values assume `msr[1640]` bits 61:58 and 1:0 were clear beforehand (inferred). Bit 2 (`te`) is always set.
+
+| Group | `r9` | `state` |
+|---|---|---|
+| 1 buffer pattern | `0x0000000100000004` | 0 |
+| 2 | `0x0000020000000004` | 0 |
+| 3 | `0x0000000800080006` | 2 |
+| 4 ALAT | `0x0000000400080006` | 2 |
+| 5 | `0x0000004000000004` | 0 |
+| 6 | `0x0000008000010006` | 2 |
+| 7 region registers | `0x0000000200090006` | 2 |
+| 8 performance monitors | `0x0000001000080006` | 2 |
+| 9 debug registers | `0x0000002000080006` | 2 |
+| 10, sub-test n (1 to 8) | `0x43f8000000000005` with bit 42 + n set (sub-test 1: `0x43f8080000000005`) | 1 |
+| 11, sub-test n (1 to 8) | `0x4000000000000005` with bit 50 + n set, except n = 8, whose bit 58 is overwritten | 1 |
+
+With more than one failure the `test_status` bits OR together, and `state` 2 wins over 1. All of these give `r8` = -3.
+
+The history word of the failing slice (`0x1_5003_1500 + 0x10 * slice`) ends `36 c1 xx`, newest byte lowest: `0x36` test
+started, `0xc1` it failed, `xx` the low byte of `r8`. `fd` is -3, a group failed; `fe` is -2, the entry rejected the
+address, size or attributes; `ff` is -1, not implemented. The full word is still in `r11` at the fatal store
+`0xffaf5f20`, since nothing writes `r11` after `0xffaf5e76`. `r9` is overwritten by then. Established.
+
+### A failure on one processor of a many-node layout
+
+**Effect (established).** SAL decides it, at `0xffaf5da0`: any non-zero result runs the tail at `0xffaf5dc0`, which
+appends the history byte, clears bits 29:26 of `0x1_5003_1550` (all four processors' presence), sets bits 41 and 39 of
+`SCRATCH1`, writes `0x0001000100000000` to `0x1_2000_0000` (`0xffaf5f20`) and spins at `0xffaf5f30`. No path skips or
+disables just the one processor. A model that stops the machine on that store ends the run there.
+
+**Topology cannot be an input (inferred).** The test runs before NUMAlink discovery, on the node's own memory, and no
+group reads an interrupt, a presence word, a clock or another processor's data ([above](#pal_test_proc-results-and-the-test-buffer)).
+Group 9 reads debug state, and group 4 indexes its buffer by `cr.lid`. A failure seen only in one cabling is most likely
+chance that follows host load. For a second processor, what differs from the first is its own buffer, `msr[1559]` bits
+21:19, its `cr.lid` and its debug registers.
+
+**Likeliest group (inferred, not observed).** Group 4. A model that shares ALAT stores between processors and drops
+entries coarsely when one falls far behind (for example while its thread is descheduled on an overloaded host) makes
+group 4 miss more than three times, and the node's other processor writes its own buffer 8 MiB away. The `r9` value
+settles it: `0x0000000400080006` is group 4.
+
 ### PAL_TEST_PROC results and the test buffer
 
 Read from a flat `ia64-linux-gnu-objdump` listing of `shub1snprom.bin` (SAL 5.04, PAL_B 5.73) and SDM rev 2.3 vols 1 and 2; nothing was run. Addresses are bundle addresses (16-byte aligned), so a call site cited above by its slot address sits in the bundle below it. The two-processor observations (MTTCG, a per-processor overlay for the 0x1000000 range) are model output, not hardware evidence.
