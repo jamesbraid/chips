@@ -2,7 +2,7 @@
 
 MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 pairs with latch 0 (status bit 13), compare2 with latch 1 and compare3 with latch 2, by order and inferred ([questions/mace-register-conflicts.md](../../questions/mace-register-conflicts.md)).
 
-Source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout.
+Source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout. The word order within a time stamp pair comes from the IRIX 6.5.30 IP32 `mvp.o` and `a3_dd.o`, against both.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
 
@@ -60,7 +60,7 @@ the 4.18 `ip32prom.image` (`11230c35...`).
 
 | Reader | Pairs | Bits 63:32 | Bits 31:0 | If the hardware had the other order |
 |---|---|---|---|---|
-| `mvp.o` `mvptransfer_getustmsc`, read at `0x18cc`, split `0x18d4` to `0x1950` | video in 1 and 2, video out | MSC: extended by a wrap count and returned as the frame counter | UST: `fill_ust_highbits` (`0x1938`), `ust_to_nano` (`0x194c`) | Visible: field parity and the step of one per field are tested on every interrupt ([video capture](../mace_video_in/irix-capture.md#the-branches)) |
+| `mvp.o` `mvptransfer_getustmsc`, read at `0x18cc`, split `0x18d4` to `0x1950` | video in 1 and 2, video out | MSC: extended by a wrap count and returned as the frame counter | UST: `fill_ust_highbits` (`0x1938`), `ust_to_nano` (`0x194c`) | Visible: field parity is tested on every interrupt, the step of one per field from state 5 up (`0x2634` to `0x2638`) ([video capture](../mace_video_in/irix-capture.md#the-branches)) |
 | `a3_dd.o` `a3_get_rb_mscust`, `0x2fc0` to `0x302c` | audio in, out 1, out 2 | MSC: extended and added to the device's frame offset (`0x2fe8` to `0x302c`) | UST: `fill_ust_highbits` (`0x2fd4`), `ust_to_nano` (`0x2fe0`) | Visible: the sample position would advance with the 960 ns counter, not the sample rate |
 | `a3_dd.o` `a3_update_timestamp_offsets`, `0x25d4` to `0x2608` | audio | counted for wraps | not used | Not visible here alone: it only notices the word going backwards |
 | `a3_dd.o` `a3_idbg_dump_hw`, `0x33bc` onward | audio | printed whole | printed whole | No: no interpretation |
@@ -70,8 +70,10 @@ kernel's copy of the `+0x0` counter. Both drivers hand it the low word, so the l
 
 No other reader of a pair was found. `a3_start_dma` writes zero to a whole pair (`0x29cc`), which either order accepts.
 The PROM's three timer references (`0x59b0`, `0x5a00`, `0x78a0`) and those of `ide.IP32` use the counter and the
-compares only. `libdmedia`'s `dmGetUST` asks the kernel (`syssgi` 130). Inferred from their imports: `mvp.so` and the audio and video libraries
-get pairs from the drivers. Linux, NetBSD and OpenBSD declare or name the pairs at most and read none (Linux 7.2-rc7).
+compares only. The user-space libraries were not disassembled. Inferred from their imports: the video module `mvp.so`
+(n32, sha256 `f27c4fb0...`), which imports `ioctl` and no `mmap`, gets pairs from the driver. The audio library
+`libaudio.so.1` (6.5.30 n32, sha256 `41c4c1c0...`) imports `mmap` as well as `ioctl`, so its imports do not show that it
+never reads a mapped pair. Linux, NetBSD and OpenBSD declare or name the pairs at most and read none (Linux 7.2-rc7).
 
 No hardware capture of a pair is held. A 64-bit read of a running audio pair on an O2 would settle the order.
 

@@ -1,14 +1,14 @@
 <!-- generated from devices/mace_timer/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 650f4307abfef4bfa7daeb3ce804948833dbf14cb46ce3575f05591976889277 -->
+<!-- input sha256 de8dff26a30d94a2d76ee0e571057e5fca9bb3ef202063e55b48b4f8a3d0f776 -->
 
 # O2 MACE free-running counter, three compare registers and audio and video time stamps
 
 MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 pairs with latch 0 (status bit 13), compare2 with latch 1 and compare3 with latch 2, by order and inferred (questions/mace-register-conflicts.md).
 
 Unit `mace_timer`, macro prefix `MACE_TIMER`.
-Default source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout.
+Default source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout; word order within a time stamp pair (inferred, against both) from the shipped IRIX video and audio drivers.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -23,9 +23,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `audio_in` | 0x20 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `audio_out1` | 0x28 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `audio_out2` | 0x30 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `video_in1` | 0x38 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |
-| `video_in2` | 0x40 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |
-| `video_out` | 0x48 | rw | 64 |  |  | unknown | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |
+| `video_in1` | 0x38 | rw | 64 |  |  | unknown | established | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |
+| `video_in2` | 0x40 | rw | 64 |  |  | unknown | established | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |
+| `video_out` | 0x48 | rw | 64 |  |  | unknown | established | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |
 
 ### Register `ust`
 
@@ -92,9 +92,9 @@ Video time stamp pair of input channel 1. A 64-bit aligned read returns the fiel
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:33 | `frame_count` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
-| 32 | `field_id` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
-| 31:0 | `ust` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
+| 63:33 | `frame_count` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
+| 32 | `field_id` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
+| 31:0 | `ust` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
 
 ### Register `video_in2`
 
@@ -102,9 +102,9 @@ Video time stamp pair of input channel 2. A 64-bit aligned read returns the fiel
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:33 | `frame_count` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
-| 32 | `field_id` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
-| 31:0 | `ust` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
+| 63:33 | `frame_count` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
+| 32 | `field_id` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
+| 31:0 | `ust` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
 
 ### Register `video_out`
 
@@ -112,18 +112,18 @@ Video time stamp pair of the output channel. A 64-bit aligned read returns the f
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:33 | `frame_count` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
-| 32 | `field_id` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
-| 31:0 | `ust` | inferred |  | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout |  |
+| 63:33 | `frame_count` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
+| 32 | `field_id` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
+| 31:0 | `ust` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BASE` | 0x1f340000 | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | physical base of the timer block (printed page 181) |
-| `COMPARE1_ALIAS` | 0x1f350000 | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | alias of the compare register at offset 0x8, which the address map numbers #1 (printed page 181) |
-| `COMPARE2_ALIAS` | 0x1f360000 | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | alias of the compare register at offset 0x10, numbered #2 (printed page 181) |
-| `COMPARE3_ALIAS` | 0x1f370000 | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout | alias of the compare register at offset 0x18, numbered #3 (printed page 181) |
+| `BASE` | 0x1f340000 | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout; word order within a time stamp pair (inferred, against both) from the shipped IRIX video and audio drivers | physical base of the timer block (printed page 181) |
+| `COMPARE1_ALIAS` | 0x1f350000 | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout; word order within a time stamp pair (inferred, against both) from the shipped IRIX video and audio drivers | alias of the compare register at offset 0x8, which the address map numbers #1 (printed page 181) |
+| `COMPARE2_ALIAS` | 0x1f360000 | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout; word order within a time stamp pair (inferred, against both) from the shipped IRIX video and audio drivers | alias of the compare register at offset 0x10, numbered #2 (printed page 181) |
+| `COMPARE3_ALIAS` | 0x1f370000 | established | published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout; word order within a time stamp pair (inferred, against both) from the shipped IRIX video and audio drivers | alias of the compare register at offset 0x18, numbered #3 (printed page 181) |
 | `VIN1_MSC_UST_OFF` | 0x38 | established |  | Timer snapshot doubleword for input channel 1, from the timer block base. |
 | `VIN2_MSC_UST_OFF` | 0x40 | established |  | Timer snapshot doubleword for input channel 2, from the timer block base. |
 | `VOUT_MSC_UST_OFF` | 0x48 | established |  | Timer snapshot doubleword for the output channel, from the timer block base. |

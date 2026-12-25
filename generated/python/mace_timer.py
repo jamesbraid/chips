@@ -1,7 +1,7 @@
 """generated from devices/mace_timer/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 650f4307abfef4bfa7daeb3ce804948833dbf14cb46ce3575f05591976889277
+input sha256 de8dff26a30d94a2d76ee0e571057e5fca9bb3ef202063e55b48b4f8a3d0f776
 O2 MACE free-running counter, three compare registers and audio and video time stamps"""
 
 UNIT = 'mace_timer'

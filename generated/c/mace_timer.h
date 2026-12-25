@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 650f4307abfef4bfa7daeb3ce804948833dbf14cb46ce3575f05591976889277 */
+/* input sha256 de8dff26a30d94a2d76ee0e571057e5fca9bb3ef202063e55b48b4f8a3d0f776 */
 /* O2 MACE free-running counter, three compare registers and audio and video
  * time stamps */
 #ifndef MACE_TIMER_GEN_H
@@ -128,8 +128,9 @@
  * MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST
  * for the three addresses, without the prefix and with an offset suffix).
  */
-/* video_in1: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
- * (printed pages 63, 147 and 148) and the public Linux mace_timers layout */
+/* video_in1: rw64, reset unknown; MACE 2.0 I/O ASIC specification table 25,
+ * page 56 (field meaning); word order inferred, against the specification, from
+ * the shipped IRIX video driver (addresses in README.md) */
 #define MACE_TIMER_VIDEO_IN1_OFFSET                  0x38u /* established */
 #define MACE_TIMER_VIDEO_IN1_FRAME_COUNT_SHIFT       33 /* inferred */
 #define MACE_TIMER_VIDEO_IN1_FRAME_COUNT_MASK        0x7fffffffull
@@ -158,8 +159,9 @@
  * MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST
  * for the three addresses, without the prefix and with an offset suffix).
  */
-/* video_in2: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
- * (printed pages 63, 147 and 148) and the public Linux mace_timers layout */
+/* video_in2: rw64, reset unknown; MACE 2.0 I/O ASIC specification table 25,
+ * page 56 (field meaning); word order inferred, against the specification, from
+ * the shipped IRIX video driver (addresses in README.md) */
 #define MACE_TIMER_VIDEO_IN2_OFFSET                  0x40u /* established */
 #define MACE_TIMER_VIDEO_IN2_FRAME_COUNT_SHIFT       33 /* inferred */
 #define MACE_TIMER_VIDEO_IN2_FRAME_COUNT_MASK        0x7fffffffull
@@ -188,8 +190,9 @@
  * MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST
  * for the three addresses, without the prefix and with an offset suffix).
  */
-/* video_out: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
- * (printed pages 63, 147 and 148) and the public Linux mace_timers layout */
+/* video_out: rw64, reset unknown; MACE 2.0 I/O ASIC specification table 25,
+ * page 56 (field meaning); word order inferred, against the specification, from
+ * the shipped IRIX video driver (addresses in README.md) */
 #define MACE_TIMER_VIDEO_OUT_OFFSET                  0x48u /* established */
 #define MACE_TIMER_VIDEO_OUT_FRAME_COUNT_SHIFT       33 /* inferred */
 #define MACE_TIMER_VIDEO_OUT_FRAME_COUNT_MASK        0x7fffffffull

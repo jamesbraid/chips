@@ -1,7 +1,7 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 2b52158c771354866a9bb3a0ff8f393e435944a02f39f8118eeee075f230b1ec
+// input sha256 27ecfaef3936539b7df76e1c4247f44c8cf622f0c6f378e26668d951909fd48c
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod ad1843;

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "650f4307abfef4bfa7daeb3ce804948833dbf14cb46ce3575f05591976889277",
+ "input_sha256": "de8dff26a30d94a2d76ee0e571057e5fca9bb3ef202063e55b48b4f8a3d0f776",
  "schema": "defs-flat/1",
  "source": "devices/mace_timer/registers.toml",
  "profile": "public",
@@ -206,7 +206,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -215,7 +215,7 @@
    "hi": 63,
    "lo": 33,
    "grade": "inferred",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -224,7 +224,7 @@
    "hi": 32,
    "lo": 32,
    "grade": "inferred",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -233,7 +233,7 @@
    "hi": 31,
    "lo": 0,
    "grade": "inferred",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -247,7 +247,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -256,7 +256,7 @@
    "hi": 63,
    "lo": 33,
    "grade": "inferred",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -265,7 +265,7 @@
    "hi": 32,
    "lo": 32,
    "grade": "inferred",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -274,7 +274,7 @@
    "hi": 31,
    "lo": 0,
    "grade": "inferred",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -288,7 +288,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -297,7 +297,7 @@
    "hi": 63,
    "lo": 33,
    "grade": "inferred",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -306,7 +306,7 @@
    "hi": 32,
    "lo": 32,
    "grade": "inferred",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -315,7 +315,7 @@
    "hi": 31,
    "lo": 0,
    "grade": "inferred",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md)"
   },
   {
    "unit": "mace_timer",
@@ -324,7 +324,7 @@
    "value": 523501568,
    "count": 1,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout; word order within a time stamp pair (inferred, against both) from the shipped IRIX video and audio drivers"
   },
   {
    "unit": "mace_timer",
@@ -333,7 +333,7 @@
    "value": 523567104,
    "count": 1,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout; word order within a time stamp pair (inferred, against both) from the shipped IRIX video and audio drivers"
   },
   {
    "unit": "mace_timer",
@@ -342,7 +342,7 @@
    "value": 523632640,
    "count": 1,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout; word order within a time stamp pair (inferred, against both) from the shipped IRIX video and audio drivers"
   },
   {
    "unit": "mace_timer",
@@ -351,7 +351,7 @@
    "value": 523698176,
    "count": 1,
    "grade": "established",
-   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout; word order within a time stamp pair (inferred, against both) from the shipped IRIX video and audio drivers"
   },
   {
    "unit": "mace_timer",
