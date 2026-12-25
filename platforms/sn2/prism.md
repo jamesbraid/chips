@@ -487,8 +487,9 @@ ids and SGI part number on a Prism. `lspci -nnvv` from a Prism would settle them
   `v5.3:arch/ia64/sn/pci/tioca_provider.c`). Established as the code. The 2.6.5-7.244 and 2.6.16.60-0.21 trees (read
   2026-11-21, below) gate only on that revision and have no SHub test, so the "SHub 1 only" and "skipped for SHub 2" wording
   from v5.3 is **unconfirmed** here. The SAL calls the kernel makes are on [the SAL page](../../software/firmware/snprom/sal/README.md).
-- **Public boot logs.** Two serial-console boot logs in a 2019 public forum post (forums.irixnet.org, thread 849, post 12) are
-  the only Prism kernel logs held. The poster calls the machine a deskside or rack Prism with two CPUs and one node. Both print
+- **Public boot logs.** Two serial-console boot logs in a 2019 public forum post (forums.irixnet.org, thread 849, post 12) and
+  the okqubit.net prism-linux.txt capture (Library hinv/okqubit-prism-linux.txt, sha256 66988923935b...; Linux 2.4.21, a six-pipe Prism)
+  are the Prism kernel logs held. The poster calls the machine a deskside or rack Prism with two CPUs and one node. Both print
   `booting generic kernel on platform sn2`, `SAL 3.2: SGI SN2 version 4.65` and six ACPI tables with SGI SN2 OEM IDs
   (established, as posted). Neither names a SHub, a PROM build, a TIOCA or AGP device, or the shape; the raw HTML of page 2
   of the thread has no `tioca`, `shub` or `agp` text. The 4.14.83 log lists PCI host bridges 0001:00 to 0006:00 and a boot VGA device at 0006:00:00.0
