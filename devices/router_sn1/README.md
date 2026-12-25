@@ -152,7 +152,7 @@ After discovery the PROM programs each router through a vector-write helper; a f
 | 5 | `P(L)+0x200+8e`, `e` = 0 to 127, `L` = 1 to 8 | One word per entry and link, a 4-bit value from the PROM's table (0 to 7, or `0xf` for unset) |
 | 6 | `P(L)+0x100+8i`, `i` = 0 to 15, `L` = 1 to 8 | One word per meta entry and link, same 4-bit form |
 
-The table values are whole 4-bit words, not the header's eight three-bit fields, and the PROM never reads them back. Its fill writes only 0 to 7 and the unset marker `0xf` ([what a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established)), so bit 3 is set only in that marker. Whether the silicon decodes bit 3 is not settled by any held source.
+The table values are whole 4-bit words, not the header's eight three-bit fields, and the PROM never reads them back. Its fill writes only 0 to 7 and the unset marker `0xf` ([what a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established)), so bit 3 is set only in that marker. The NUMAlink 3 register table names bit 3 the virtual-channel bit; what the silicon does with it is not settled.
 
 ### Messages when links are down (PROM 6.210; text established, triggers as noted)
 
@@ -211,9 +211,57 @@ Positions and fields below are the public Linux v2.5.0 header (`include/asm-ia64
 
 US 6,085,303 describes a router barrier with 32 contexts and active fan-in and completion in an SN1 embodiment. It does not say which router the Origin 300 module carries (inferred match, established for the context count).
 
-**What the sMDK router register diagnostic (`rtrb`) expects.** Established, derived on the emulator from the diagnostic's own error reports, not a hardware read: writing all ones to a local routing-table entry (port 1 entry 0, offset `0x10200`) must read back `0xfff`; to a global-table entry (`0x10100`), `0xf`; to protection configuration (`0x10`), `0x3fff`. A vector write of zero to a link's `STATUS_ERROR` (`0x10008`) and of 1 (local reset) to `0x8` must be accepted. After the local reset the diagnostic expects `GLOBAL_PARMS0` (`0x20`) to read `0x01d7ff3ff01ff7e1`. An independent reading of the diagnostic shows this word is built from fixed values in this sMDK release, not from state saved earlier, and every set bit of it lies inside a header field of `GLOBAL_PARMS0`. Fields: arbitration 7, fairness enable 1, local grant timeout `0x7ff`, max retry `0x3ff`, urgent wrap 1, deadlock timeout `0xf`, urgent value `0xf`, local urgent timeout 3, tail value `0xf`, bypass enable 1, the rest 0. The readback masks are the diagnostic's expectation, not a documented mask: `0xfff` is twelve contiguous bits, which the header's three-bit routing fields at a four-bit stride do not explain.
+**What the sMDK router register diagnostic (`rtrb`) expects.** The table readback masks are read from its code in [Table entry width and the chip ID](#table-entry-width-and-the-chip-id). The rest is established, derived on the emulator from the diagnostic's own error reports, not a hardware read: protection configuration (`0x10`) must read back `0x3fff` after all ones. A vector write of zero to a link's `STATUS_ERROR` (`0x10008`) and of 1 (local reset) to `0x8` must be accepted. After the local reset the diagnostic expects `GLOBAL_PARMS0` (`0x20`) to read `0x01d7ff3ff01ff7e1`. An independent reading of the diagnostic shows this word is built from fixed values in this sMDK release, not from state saved earlier, and every set bit of it lies inside a header field of `GLOBAL_PARMS0`. Fields: arbitration 7, fairness enable 1, local grant timeout `0x7ff`, max retry `0x3ff`, urgent wrap 1, deadlock timeout `0xf`, urgent value `0xf`, local urgent timeout 3, tail value `0xf`, bypass enable 1, the rest 0.
 
-Unknown: whether the fitted router reads back these masks or resets `GLOBAL_PARMS0` to that word; would be settled by a read of an idle fitted router before partition setup, or by the router's programming specification.
+Unknown: whether the fitted router reads back that protection mask or resets `GLOBAL_PARMS0` to that word; would be settled by a read of an idle fitted router before partition setup, or by the router's programming specification.
+
+## Table entry width and the chip ID
+
+### Width of a routing-table entry
+
+A local-table entry holds bits 11:0 and a global-table entry bits 3:0; the bits above read zero. That is what SGI's
+router field diagnostic requires of an R-brick router (established for the diagnostic; inferred for the silicon, since no
+register specification or hardware readback is held).
+
+The diagnostic is `rtrb` from the sMDK field diagnostics, sha256 `3dced17f...` (two held sMDK sets carry the same
+file; addresses are its virtual addresses). It prints "This test requires a system with Router bricks", and SGI's
+*sMDK-based Field Diagnostics for SGI Origin 300 System and SGI 3000 Family* (`108-0264-004`, printed p. 2-26) lists it
+for the SGI 3000 series as a write and read test of the router's local-block registers and lookup tables.
+
+- It makes 150 patterns (`0x100052c8`): all ones, zero, each of the 64 single bits set, each of the 64 single bits
+  clear, and 20 more. So each bit above 11 is written alone and with others.
+- For each pattern it writes the whole 64-bit word to all 128 local entries of all eight link blocks, reads them back
+  unmasked (`0x10000e54`) and requires the read word to equal `pattern & 0xfff` (`0x100043ac` to `0x100043b4`). A
+  mismatch is reported as "Router LOCAL_TABLE register for port ... failed".
+- It does the same with the 16 global entries and `pattern & 0xf` (`0x100047c0` to `0x100047c8`, read helper
+  `0x100010b8`).
+- It applies the same masks again when it compares the restored entries (`0x100044e4`, `0x10004610`, `0x100048f8`,
+  `0x10004a24`). The entry addresses come from the array at `0x1000e5f8` (`0x10100` and `0x10200` for link 1).
+
+A router that kept any higher bit would fail the test. The masks are the same as the slots in the
+[NUMAlink 3 register table](../router_nl3/README.md) of the SHub 1 PROM, an independent binary: three 4-bit slots in a
+local entry and one in a global entry. The PROM writes of [Writes during router setup](#writes-during-router-setup-established)
+fit in bits 3:0 and are never read back, so they say nothing about width. The public header's three-bit fields up to bit
+30 do not describe this part's storage (inferred). Whether a write above the slots is discarded or stored and never
+returned cannot be told apart by software.
+
+The diagnostic was written for the R-brick. Applying the masks to the Origin 300 NUMAlink module's router, or to an
+Altix 3000 router with the same part number, is inferred; no readback from either is held.
+
+### Chip ID
+
+An Origin 3000 R-brick router reports part `0x3017` in bits 27:12 of register 0 (inferred for the silicon; established
+as what the software requires).
+
+- `rtrb` requires the whole status word to be `0x13017049`, with the arrival port added in bits 55:52 and the link
+  bits from bit 34 up (built at `0x100037d4`, compared at `0x10003a30`): revision 1, part `0x3017`, bits 11:0 `0x049`.
+- IP35 PROM 6.210 discovery takes the router path only for `0x3017`, and drops a part that is neither that nor the
+  node's `0x3012` ([reads during discovery](#reads-during-discovery-established)); its `rstat` command (`0x1fc16914`)
+  and the IRIX 6.5.30 kernel refuse any other part too.
+- A public `hinv -vm` listing of a 20-processor Origin 3400 shows its routers in the hardware graph
+  ([R-brick page](../../platforms/bricks/rbrick.md)), which the kernel builds only for a part it accepts.
+
+No register 0 value read from a real R-brick is held. One would make this established.
 
 ## Cold read
 
@@ -227,7 +275,7 @@ Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 16 hardware-only, 16 mode
 - Link error word `+0x8` and clear alias `+0x88` read zero, and histograms read zero and count nothing. Partial: healthy idle error word and what a read of `+0x8` or `+0x88` clears.
 - Port reset `0x8`: a write of 1 (diagnostic profile) clears protection, bus control, global port definition, global parameters, scratch, barrier images and diagnostic words; every other write, including link resets and warm-reset bit 9, is refused, as is any write in the ordinary profile. Partial: which registers a local reset clears, and the effect of the link-reset bits and bit 9.
 - `GLOBAL_PARMS0` reads 0 after a local reset, where the sMDK expectation recorded above is 0x01d7ff3ff01ff7e1. Partial: whether the fitted router resets to that word.
-- Route table entries: the diagnostic profile keeps all 64 bits and the ordinary profile keeps bits 3:0, so both store bit 3. Partial: whether the silicon stores or decodes bit 3.
+- Route table entries: the diagnostic profile keeps all 64 bits and the ordinary profile keeps bits 3:0, so both store bit 3. [Table entry width](#table-entry-width-and-the-chip-id) calls for bits 11:0 local and 3:0 global. Partial: how the silicon decodes bit 3.
 - Route lookup takes the next turn from the low 3 bits of the local-table word indexed by destination, read on the ingress link. Partial: how the silicon indexes its tables.
 - Debug address `0x38`: in the diagnostic profile reads return bits 25:10 as ones. Partial: what the data bits read.
 - Barrier images: the ordinary profile refuses writes setting bits 63:26, so the valid and transmit bits cannot be written; the diagnostic profile keeps all 64. Partial: whether stock software sets bits 27 and 26.

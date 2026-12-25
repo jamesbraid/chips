@@ -53,7 +53,8 @@ writes them; whether a write clears, sets or stores is unknown.
   flags `0x2`. The public header calls it "read/clear errors"; the table does not say what a read clears.
 - **Local routing table** (`+0x200`): an entry holds three 4-bit slots, each a 3-bit port select with a virtual-channel
   low bit above it: local port 2:0 and 3, plus-global port 6:4 and 7, minus-global port 10:8 and 11. No field is named
-  above bit 11.
+  above bit 11, and SGI's router diagnostic requires the higher bits to read zero
+  ([entry width](../router_sn1/README.md#table-entry-width-and-the-chip-id)).
 - **Global routing table** (`+0x100`): one slot, port select 2:0 and virtual-channel low bit 3.
 
 The table lists entry 0 of each routing table. The lengths, 128 local and 16 global entries 8 bytes apart, come from
