@@ -7,8 +7,8 @@ The NUMAlink 4 router is the eight-port crossbar that joins SHub 2 and TIO nodes
 memory window: a node reaches its registers only by sending a "vector" request along a route, through the vector
 registers of the node's own SHub ([node-access.md](node-access.md)). Register numbers, names and bit ranges are in
 [registers.toml](registers.toml) and the generated [registers.md](registers.md). This page says where each fact comes
-from and what is still unknown. The older Origin 3000 router is in [../router/README.md](../router/README.md) and
-[../router_sn1/registers.md](../router_sn1/registers.md); the Altix 3000 router brick carries a chip of that family
+from and what is still unknown. The older Origin 3000 router is in [../router_nl3/README.md](../router_nl3/README.md),
+[../router/README.md](../router/README.md) and [../router_sn1/README.md](../router_sn1/README.md); the Altix 3000 router brick carries a chip of that family
 (see "Generations").
 
 Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
@@ -295,7 +295,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at cb5c97047cc0 on 2026-12-24: 30 gaps fixed, 4 hardware-only, 10 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
+Last read at 5fc579d8 on 2026-12-25: 1 gaps fixed, 4 hardware-only, 10 model approximations listed below.
 
 - Revision reads 1; the page has no value.
 - `POSITION` reads `0xf` (ordinary router); the R-brick's pin values are unknown.
