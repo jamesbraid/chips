@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_timer/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 de8dff26a30d94a2d76ee0e571057e5fca9bb3ef202063e55b48b4f8a3d0f776 -->
+<!-- input sha256 9842e49a9ce5f27c60446da5a79a24b490c25369ee95c57914ae75db601b1753 -->
 
 # O2 MACE free-running counter, three compare registers and audio and video time stamps
 
@@ -20,12 +20,12 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `compare1` | 0x8 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `compare2` | 0x10 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `compare3` | 0x18 | rw | 64 |  |  | unknown | established | census: 2 sites, 1 routines |
-| `audio_in` | 0x20 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `audio_out1` | 0x28 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `audio_out2` | 0x30 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `video_in1` | 0x38 | rw | 64 |  |  | unknown | established | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |
-| `video_in2` | 0x40 | rw | 64 |  |  | unknown | established | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |
-| `video_out` | 0x48 | rw | 64 |  |  | unknown | established | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |
+| `audio_in` | 0x20 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines; word order: IRIX 6.5.30 IP32 a3_dd.o (sha256 d78116d8...) a3_get_rb_mscust, 0x2fc0 to 0x302c |
+| `audio_out1` | 0x28 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines; word order: IRIX 6.5.30 IP32 a3_dd.o (sha256 d78116d8...) a3_get_rb_mscust, 0x2fc0 to 0x302c |
+| `audio_out2` | 0x30 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines; word order: IRIX 6.5.30 IP32 a3_dd.o (sha256 d78116d8...) a3_get_rb_mscust, 0x2fc0 to 0x302c |
+| `video_in1` | 0x38 | rw | 64 |  |  | unknown | established | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver; IRIX 6.5.30 IP32 mvp.o (sha256 214b4dfb...) mvptransfer_getustmsc: 64-bit read at 0x18cc, halves split 0x18d4 to 0x1950 |
+| `video_in2` | 0x40 | rw | 64 |  |  | unknown | established | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver; IRIX 6.5.30 IP32 mvp.o (sha256 214b4dfb...) mvptransfer_getustmsc: 64-bit read at 0x18cc, halves split 0x18d4 to 0x1950 |
+| `video_out` | 0x48 | rw | 64 |  |  | unknown | established | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver; IRIX 6.5.30 IP32 mvp.o (sha256 214b4dfb...) mvptransfer_getustmsc: 64-bit read at 0x18cc, halves split 0x18d4 to 0x1950 |
 
 ### Register `ust`
 
@@ -92,9 +92,9 @@ Video time stamp pair of input channel 1. A 64-bit aligned read returns the fiel
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:33 | `frame_count` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
-| 32 | `field_id` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
-| 31:0 | `ust` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
+| 63:33 | `frame_count` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver |  |
+| 32 | `field_id` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
+| 31:0 | `ust` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver |  |
 
 ### Register `video_in2`
 
@@ -102,9 +102,9 @@ Video time stamp pair of input channel 2. A 64-bit aligned read returns the fiel
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:33 | `frame_count` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
-| 32 | `field_id` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
-| 31:0 | `ust` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
+| 63:33 | `frame_count` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver |  |
+| 32 | `field_id` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
+| 31:0 | `ust` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver |  |
 
 ### Register `video_out`
 
@@ -112,9 +112,9 @@ Video time stamp pair of the output channel. A 64-bit aligned read returns the f
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:33 | `frame_count` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
-| 32 | `field_id` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
-| 31:0 | `ust` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver (addresses in README.md) |  |
+| 63:33 | `frame_count` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver |  |
+| 32 | `field_id` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver | Zero for odd, one for even (printed page 56, table 25); the bit position follows the inferred word order. |
+| 31:0 | `ust` | inferred |  | MACE 2.0 I/O ASIC specification table 25, page 56 (field meaning); word order inferred, against the specification, from the shipped IRIX video driver |  |
 
 ## Constants
 

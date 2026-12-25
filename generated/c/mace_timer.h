@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 de8dff26a30d94a2d76ee0e571057e5fca9bb3ef202063e55b48b4f8a3d0f776 */
+/* input sha256 9842e49a9ce5f27c60446da5a79a24b490c25369ee95c57914ae75db601b1753 */
 /* O2 MACE free-running counter, three compare registers and audio and video
  * time stamps */
 #ifndef MACE_TIMER_GEN_H
@@ -130,7 +130,7 @@
  */
 /* video_in1: rw64, reset unknown; MACE 2.0 I/O ASIC specification table 25,
  * page 56 (field meaning); word order inferred, against the specification, from
- * the shipped IRIX video driver (addresses in README.md) */
+ * the shipped IRIX video driver */
 #define MACE_TIMER_VIDEO_IN1_OFFSET                  0x38u /* established */
 #define MACE_TIMER_VIDEO_IN1_FRAME_COUNT_SHIFT       33 /* inferred */
 #define MACE_TIMER_VIDEO_IN1_FRAME_COUNT_MASK        0x7fffffffull
@@ -161,7 +161,7 @@
  */
 /* video_in2: rw64, reset unknown; MACE 2.0 I/O ASIC specification table 25,
  * page 56 (field meaning); word order inferred, against the specification, from
- * the shipped IRIX video driver (addresses in README.md) */
+ * the shipped IRIX video driver */
 #define MACE_TIMER_VIDEO_IN2_OFFSET                  0x40u /* established */
 #define MACE_TIMER_VIDEO_IN2_FRAME_COUNT_SHIFT       33 /* inferred */
 #define MACE_TIMER_VIDEO_IN2_FRAME_COUNT_MASK        0x7fffffffull
@@ -192,7 +192,7 @@
  */
 /* video_out: rw64, reset unknown; MACE 2.0 I/O ASIC specification table 25,
  * page 56 (field meaning); word order inferred, against the specification, from
- * the shipped IRIX video driver (addresses in README.md) */
+ * the shipped IRIX video driver */
 #define MACE_TIMER_VIDEO_OUT_OFFSET                  0x48u /* established */
 #define MACE_TIMER_VIDEO_OUT_FRAME_COUNT_SHIFT       33 /* inferred */
 #define MACE_TIMER_VIDEO_OUT_FRAME_COUNT_MASK        0x7fffffffull
