@@ -26,43 +26,67 @@ module (sha256 `f27c4fb092655b855155dbd87e4002e021282f9fc6d8167d88e4ea2a5c23ec2c
 
 ## Scalers and filters on by default
 
-- **Established** (`mvp.so` `0x412848` to `0x4128d4`): on a video source the library turns on MACE's non-square to
-  square filter for every square-pixel timing, in NTSC mode for 525 lines and PAL mode for 625 lines. CCIR 601 timings
-  leave it off, except that a zoom of exactly one half selects the filter's halving mode (`0x4127e8` to `0x412970`).
-- **Established** (`mvp.o` `0x47bc`, `0x5edc`): with no `videotiming` boot variable, composite and S-video inputs start
-  at the square-pixel timing of the standard sensed, so **inferred**: a default analog capture runs through the filter.
-  `videotiming=ntsc` or `pal` selects the CCIR 601 timing instead. The camera has its own timing code, 6.
-- **Established** (`mvp.so` `mvpSetScale`, `0x407d90`): the arbitrary scalers are set only from the zoom control.
-  `vidtomem` always sets the zoom control (`0x1000389c` in that program) from its `-z` option. That the value without
-  `-z` is one to one, leaving the scalers off, is inferred.
-- The flicker filter `videoout` controls belongs to GBE's screen capture, not to MACE
-  ([screen capture](../gbe/video-capture.md)).
+The library works out every clip and padding word itself; the kernel copies them to the registers unchanged (**established**, `mvp.o` `mvpreg_syncpath_controls`, `0xbe74` to `0xc560`). The names of the library's fields below are the ones its debug information gives.
+
+- **Established** (`mvp.so` `mvpSetupPathControls` `0x408640`, `mvpUpdateRegs` `0x411fe0`): the filter follows the path's timing code alone. Codes 0 (525 square) and 1 (625 square) write filter mode 2 (NTSC) and 1 (PAL) on input, and the output modes 11/10 and 11/12 (`0x412848` to `0x4128d4`, `0x413438` to `0x4134c4`). Codes 2, 3 (CCIR 601) and 6 (camera) write mode 0, except that a pixel aspect of exactly one half selects mode 3, halving (`0x4128dc` to `0x41293c`).
+- **Established** (`mvp.o` `0x47bc`, `0x5edc`; `mvp.so` `0x4087c4`): with no `videotiming` boot variable, composite and S-video start at the square-pixel timing of the standard sensed, so a default analog capture runs through the filter. `videotiming=ntsc` or `pal` selects CCIR 601 timing, and the camera has its own code, 6.
+- **Established** (`mvp.so` `0x412974` to `0x412ae4`): the arbitrary scalers are set only when the path is zoomed. A new path is not (`mvpSetTiming` `0x407c84`), so both scale fields are zero.
+- The flicker filter `videoout` controls belongs to GBE's screen capture, not to MACE ([screen capture](../gbe/video-capture.md)).
+
+## Horizontal clip, filter count and line width
+
+**Established** (`mvp.so` `mvpSetTiming` `0x407a10` to `0x407cc0`, `mvpCalcMitch` `0x411da0`, `mvpUpdateRegs` `0x412488` to `0x412f18`, timing table `0x41a538`). A new path takes its window from the timing table: a horizontal offset, and a width that is both the filter's output size and the buffer width.
+
+| Timing | Table start | Offset | Width `W` | Lines per field | Widest active image in the table |
+|---|---:|---:|---:|---:|---:|
+| 525 square (code 0) | 138 | 8 | 640 | 240 | 654 |
+| 625 square (code 1) | 144 | 8 | 768 | 288 | 784 |
+| O2Cam (code 6) | 140 | 0 | 640 | 240 | 640 |
+
+The register words are then, with `m(n) = 2 * trunc((n / 2) * k + 0.5)` in single precision:
+
+- `filter_count` = `W`. It is the unconverted width, the pixels wanted from the filter, and is written even with the filter off.
+- clip `start` = table start + `m(offset)` - 2, and clip `end` = `start` + `m(W)` - 1.
+- `LINE_WIDTH` = `W` times the bytes per pixel.
+
+`k` is 1.1 for 525 square and 0.91666668 for 625 square on chip revision 1, and 1.125 and 0.9375 on revision 0. The index is the revision the kernel read from `VHW_CFG` (`mvp.o` `0xa0e4`), which the environment variable `MVP_USEREV` overrides (`mvp.so` `0x411da0` to `0x411e20`). Without the filter `m(n)` is `n`.
+
+| Path (revision 1) | `start` | `end` | `filter_count` | mode | `HCLIP_ODD` and `HCLIP_EVEN` | `LINE_WIDTH`, default RGBA (YUV 4:2:2) |
+|---|---:|---:|---:|---:|---|---|
+| 525 square | 144 | 847 | 640 | 2 | `0x00000100280d3c90` | 2560 (1280) |
+| 625 square | 150 | 853 | 768 | 1 | `0x00000080300d5496` | 3072 (1536) |
+| O2Cam | 138 | 777 | 640 | 0 | `0x00000000280c248a` | 2560 (1280) |
+
+So the clip is 704 pixels for both square timings, and 704 times 10/11 and 12/11 are exactly 640 and 768. On revision 0 the clip is 720 (`start` 146 and `end` 865 at 525 lines, 150 and 869 at 625).
+
+**Rounding.** **Established** (`mvp.so` `mvpSetMemoryControl` `0x40b898` to `0x40ba44`): a width a client asks for is cropped, never padded. The library takes width times bytes per pixel, raises it to at least 8, rounds it down to a multiple of 8, divides back, and reports the value as changed. So the step is 4 pixels for 2-byte formats and 2 pixels for 4-byte ones, and a request for 654 gives:
+
+| Format | Width programmed | `LINE_WIDTH` | `filter_count` | clip at 525 lines, revision 1 |
+|---|---:|---:|---:|---:|
+| 4 bytes per pixel | 654 | 2616 | 654 | 720 (720 times 10/11 is 654.5) |
+| 2 bytes per pixel | 652 | 1304 | 652 | 718 (652.7) |
+
+- **Established**: a filtered, unscaled width need not be an exact product. 784 pixels at 625 lines clips 718, which 12/11 turns into 783.3 pixels, one short of `filter_count`.
+- **Inferred**: the filter therefore delivers exactly `filter_count` pixels per line, cutting the surplus and filling a fraction of a pixel. The specification allows a count rounded up to the nearest whole and clips a smaller one (page 51). A model should size the line from `filter_count`, not from the clip width.
+
+**With zoom.** **Established** (`mvp.so` `0x40bb64` to `0x40be6c`, `mvpSetScale` `0x407d90`): `filter_count` stays the width before scaling (`F`, kept even), the clip is `m(F)`, and `LINE_WIDTH` comes from the scaled width. The library picks the ratio `r` (scaled size times 256) so that the scaled width is `2 * (floor((r * (F / 2 - 2) + floor(r / 2)) / 256) + 1)`. **Inferred**: that is the number of pixels the block scaler produces, since the library trims `r` until it holds. Vertically the same ratio routine works on lines rather than pairs.
+
+So on IRIX the line width equals the output of the last enabled stage times the bytes per pixel.
 
 ## First line and field parity
 
-The library holds a table, `mvpTimingTable` (`mvp.so` `0x41a538`, 20 records of 38 bytes, indexed by timing code). Its
-columns give, for the odd and even field, a start line and a line count, counted as MACE's vertical clip counts from the
-decoded start of field.
+The timing table `mvpTimingTable` (`mvp.so` `0x41a538`, 20 records of 38 bytes, indexed by timing code) gives, for each field, a start-of-field count, a start line and an active line count.
 
-| Timing code | Start line odd, even | Lines per field | Source that starts there |
-|---:|---|---|---|
-| 0 | 17, 17 | 243 | composite or S-video, 525 lines |
-| 1 | 22, 23 | 288 | composite or S-video, 625 lines |
-| 6 | 17, 17 | 243 | O2Cam |
+| Timing code | Start-of-field count odd, even | Table start line odd, even | Active lines | Source |
+|---:|---|---|---:|---|
+| 0 | 3, 2 | 17, 17 | 243 | composite or S-video, 525 lines |
+| 1 | 2, 2 | 22, 23 | 288 | composite or S-video, 625 lines |
+| 6 | 3, 2 | 17, 17 | 243 | O2Cam |
 
-The CCIR 601 codes, 2 and 3, carry the same start lines and counts as codes 0 and 1.
-
-- **Established**: the table bytes, and that `mvp.o` gives the camera input code 6 (`0x47bc`).
-- **Inferred**: these columns are the vertical clip starts. The kernel's own reset-time clip words (`0x10304411` odd
-  for 525 lines, `0x13505816` odd and `0x13605c17` even for 625) hold the same starts and counts; its even 525 word,
-  `0x10204010`, starts at line 16 and not 17. The library's value is the one a running stream uses if it replaces them.
-- **Inferred**: both inputs deliver two fields, the odd and even columns taking the field that the D1 field ID bit in
-  the control codes names.
-- **Unknown**: which field leads a frame by default, whether the O2Cam alternates parity, and which value of the D1
-  field ID is the odd field on input. The route for the first two is the handler of the dominant-field control in
-  `mvp.so` and the camera's interlace control. The specification gives 0 for odd in the frame counter's field bit
-  ([mace] table 25) and in the output next descriptor's field bit (table 13), but states no input polarity; that needs a
-  D1 standard or a capture of a known field.
+- **Established** (`mvp.so` `0x412494` to `0x4124d4`, `0x412c60` to `0x412da8`): the configuration register's start-of-field count is the larger of the two, and each field's vertical clip starts at table start + its own count - that larger count. The end line is the start + the buffer's lines - 1, and the black-fill boundary equals the start. So the even field of code 0 or 6 starts at line 16.
+- The default `VCLIP_ODD` and `VCLIP_EVEN` are `0x10004411` and `0x0ff04010` at 525 lines (240 lines, both sources), and `0x13505816` and `0x13605c17` at 625. The 625 pair is what the kernel's own reset-time words hold; the kernel's 525 words take 243 lines.
+- **Inferred**: both inputs deliver two fields, the odd and even columns taking the field that the D1 field ID bit in the control codes names.
+- **Unknown**: which field leads a frame by default, whether the O2Cam alternates parity, and which value of the D1 field ID is the odd field on input. The route for the first two is the handler of the dominant-field control in `mvp.so` and the camera's interlace control. The specification gives 0 for odd in the frame counter's field bit ([mace] table 25) and in the output next descriptor's field bit (table 13), but states no input polarity; that needs a D1 standard or a capture of a known field.
 
 ## Enable bits and the other configuration fields
 

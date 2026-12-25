@@ -50,9 +50,9 @@ Last read at b2da868a4cdb on 2026-12-24: 7 gaps fixed, 2 hardware-only, 13 model
 - Alpha: the model stores `alpha_odd` and `alpha_even` but never applies them, since it captures only 8-bit YUV 4:2:2. Partial: whether format 4 takes the alpha, and how the alpha byte reduces to the one bit of format 1.
 - Enable store: the model refuses a configuration store that sets the channel enable together with other fields, which IRIX makes at `mvpreg_initmace` 0xb7b8 and the page says a model must accept.
 - Formats: the model accepts only 8-bit YUV 4:2:2 in linear memory, with start-of-field count 0, 8-bit D1, no D1 ECC and no dither; other settings are refused.
-- Filter and scalers: the model refuses `scale_on` and any non-square filter setting. Partial: whether the default analog capture runs through the filter.
+- Filter and scalers: the model refuses `scale_on` and any non-square filter setting. A default square-pixel analog capture runs through the NTSC or PAL filter ([IRIX capture](irix-capture.md#scalers-and-filters-on-by-default)).
 - Black fill: the model refuses a black-fill boundary above zero and below the start line, or past the end line; the page says a boundary that does not exceed the start adds no black lines.
-- Line width: the model refuses a zero width, a width other than twice the captured pixels, and a captured count that is not a multiple of four. Partial: what a zero or mismatched width does, and whether a captured count must be a multiple of four (the page states no rule for the count).
+- Line width: the model refuses a zero width, a width other than twice the captured pixels, and a captured count that is not a multiple of four. The specification requires a multiple of 8 bytes per line (page 50), so an 8-bit YUV count is a multiple of four, and IRIX crops to it. Partial: what a zero or mismatched width does.
 - Field ID: the model treats field ID 1 as the even field. Partial: which D1 field ID value is the odd field.
 - Configuration writes: the model refuses every store that changes the configuration while a field is captured, including the one that clears the enable. Partial: whether the silicon accepts a configuration write while DMA is enabled.
 - Status bit 9: the model never sets it, though the page says the general-purpose input pin raises it while high.
