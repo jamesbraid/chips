@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "d4adb6f373c28525acc0f4af043400698454836648a01012b9495aa06dbb4ec5",
+ "input_sha256": "361acf97670cd470c4d45d03b4440986193b9dad1579d1687989c223e2ef5363",
  "schema": "defs-flat/1",
  "source": "devices/router_sn1/registers.toml",
  "profile": "public",
@@ -40,7 +40,7 @@
    "name": "local_table.link8",
    "hi": 30,
    "lo": 28,
-   "grade": "established",
+   "grade": "inferred",
    "from": "Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)"
   },
   {
@@ -49,7 +49,7 @@
    "name": "local_table.link7",
    "hi": 26,
    "lo": 24,
-   "grade": "established",
+   "grade": "inferred",
    "from": "Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)"
   },
   {
@@ -58,7 +58,7 @@
    "name": "local_table.link6",
    "hi": 22,
    "lo": 20,
-   "grade": "established",
+   "grade": "inferred",
    "from": "Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)"
   },
   {
@@ -67,7 +67,7 @@
    "name": "local_table.link5",
    "hi": 18,
    "lo": 16,
-   "grade": "established",
+   "grade": "inferred",
    "from": "Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)"
   },
   {
@@ -76,7 +76,7 @@
    "name": "local_table.link4",
    "hi": 14,
    "lo": 12,
-   "grade": "established",
+   "grade": "inferred",
    "from": "Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)"
   },
   {
@@ -85,7 +85,7 @@
    "name": "local_table.link3",
    "hi": 10,
    "lo": 8,
-   "grade": "established",
+   "grade": "inferred",
    "from": "Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)"
   },
   {
@@ -94,7 +94,7 @@
    "name": "local_table.link2",
    "hi": 6,
    "lo": 4,
-   "grade": "established",
+   "grade": "inferred",
    "from": "Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)"
   },
   {
@@ -103,7 +103,7 @@
    "name": "local_table.link1",
    "hi": 2,
    "lo": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)"
   },
   {

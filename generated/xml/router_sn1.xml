@@ -2,7 +2,7 @@
 <!-- generated from devices/router_sn1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d4adb6f373c28525acc0f4af043400698454836648a01012b9495aa06dbb4ec5 -->
+<!-- input sha256 361acf97670cd470c4d45d03b4440986193b9dad1579d1687989c223e2ef5363 -->
 <genxml unit="router_sn1" prefix="ROUTER_SN1" title="SN1 network router: port block, local routing table and remote reset mask (public header positions)" from="Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)">
   <doc>Addresses are port-relative: a port's block starts at the base the header computes from the link number L (1 to 8), ((L+1) &amp; 0xe) &lt;&lt; 15 | ((L+1) &amp; 1) &lt;&lt; 11. Field positions, entry counts and offsets come from the public Linux v2.5.0 ia64 SN router header, so they are established as header positions, following the convention for the other SN1 units. What a header macro computes is established only as arithmetic; what the hardware does with a table value is not stated by the header and is unknown. No router specification is held, so every reset is unknown. The census of the kernels does not reach the routing tables; their layout here comes from the header alone. The prose is in devices/router/README.md and devices/router_sn1/README.md.</doc>
   <struct name="RESET_MASK" size="8" grade="established" from="Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)" register="yes" offset="0x18" access="rw" reset="unknown">
@@ -10,14 +10,14 @@
   </struct>
   <struct name="LOCAL_TABLE" size="8" grade="established" from="Linux v2.5.0 ia64 SN router header (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT, RTABLE_MASK, MAX_ROUTER_PORTS, RR_LOCAL_ENTRIES, RR_META_ENTRIES)" register="yes" offset="0x200" access="rw" count="128" stride="8" reset="unknown">
     <doc>Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields, one per link. The header gives no meaning for a field value, and the 4-bit stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf) though the header names only three bits. The SHub 1 PROM's table for the same part number names only three slots (devices/router_nl3), so the link1 to link8 reading of the header macro is doubtful. Reset unknown.</doc>
-    <field name="link8" start="28" size="3" type="uint" grade="established"/>
-    <field name="link7" start="24" size="3" type="uint" grade="established"/>
-    <field name="link6" start="20" size="3" type="uint" grade="established"/>
-    <field name="link5" start="16" size="3" type="uint" grade="established"/>
-    <field name="link4" start="12" size="3" type="uint" grade="established"/>
-    <field name="link3" start="8" size="3" type="uint" grade="established"/>
-    <field name="link2" start="4" size="3" type="uint" grade="established"/>
-    <field name="link1" start="0" size="3" type="uint" grade="established"/>
+    <field name="link8" start="28" size="3" type="uint" grade="inferred"/>
+    <field name="link7" start="24" size="3" type="uint" grade="inferred"/>
+    <field name="link6" start="20" size="3" type="uint" grade="inferred"/>
+    <field name="link5" start="16" size="3" type="uint" grade="inferred"/>
+    <field name="link4" start="12" size="3" type="uint" grade="inferred"/>
+    <field name="link3" start="8" size="3" type="uint" grade="inferred"/>
+    <field name="link2" start="4" size="3" type="uint" grade="inferred"/>
+    <field name="link1" start="0" size="3" type="uint" grade="inferred"/>
   </struct>
   <constant name="LOCAL_ENTRIES" value="0x80" grade="established"/>
   <constant name="MAX_PORTS" value="0x8" grade="established"/>

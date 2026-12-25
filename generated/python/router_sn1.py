@@ -1,7 +1,7 @@
 """generated from devices/router_sn1/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 d4adb6f373c28525acc0f4af043400698454836648a01012b9495aa06dbb4ec5
+input sha256 361acf97670cd470c4d45d03b4440986193b9dad1579d1687989c223e2ef5363
 SN1 network router: port block, local routing table and remote reset mask (public header positions)"""
 
 UNIT = 'router_sn1'

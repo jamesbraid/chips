@@ -1,7 +1,7 @@
 // @generated from devices/router_sn1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d4adb6f373c28525acc0f4af043400698454836648a01012b9495aa06dbb4ec5
+// input sha256 361acf97670cd470c4d45d03b4440986193b9dad1579d1687989c223e2ef5363
 // SN1 network router: port block, local routing table and remote reset mask (public header positions)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -18,7 +18,7 @@ pub mod local_table {
     pub const OFFSET: u64 = 0x200;
     pub const COUNT: u32 = 128;
     pub const STRIDE: u64 = 8;
-    pub mod link8 { // bits 30:28, established
+    pub mod link8 { // bits 30:28, inferred
         pub const SHIFT: u32 = 28;
         pub const MASK: u64 = 0x7;
         pub const fn get(v: u64) -> u64 {
@@ -28,7 +28,7 @@ pub mod local_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod link7 { // bits 26:24, established
+    pub mod link7 { // bits 26:24, inferred
         pub const SHIFT: u32 = 24;
         pub const MASK: u64 = 0x7;
         pub const fn get(v: u64) -> u64 {
@@ -38,7 +38,7 @@ pub mod local_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod link6 { // bits 22:20, established
+    pub mod link6 { // bits 22:20, inferred
         pub const SHIFT: u32 = 20;
         pub const MASK: u64 = 0x7;
         pub const fn get(v: u64) -> u64 {
@@ -48,7 +48,7 @@ pub mod local_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod link5 { // bits 18:16, established
+    pub mod link5 { // bits 18:16, inferred
         pub const SHIFT: u32 = 16;
         pub const MASK: u64 = 0x7;
         pub const fn get(v: u64) -> u64 {
@@ -58,7 +58,7 @@ pub mod local_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod link4 { // bits 14:12, established
+    pub mod link4 { // bits 14:12, inferred
         pub const SHIFT: u32 = 12;
         pub const MASK: u64 = 0x7;
         pub const fn get(v: u64) -> u64 {
@@ -68,7 +68,7 @@ pub mod local_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod link3 { // bits 10:8, established
+    pub mod link3 { // bits 10:8, inferred
         pub const SHIFT: u32 = 8;
         pub const MASK: u64 = 0x7;
         pub const fn get(v: u64) -> u64 {
@@ -78,7 +78,7 @@ pub mod local_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod link2 { // bits 6:4, established
+    pub mod link2 { // bits 6:4, inferred
         pub const SHIFT: u32 = 4;
         pub const MASK: u64 = 0x7;
         pub const fn get(v: u64) -> u64 {
@@ -88,7 +88,7 @@ pub mod local_table {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod link1 { // bits 2:0, established
+    pub mod link1 { // bits 2:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x7;
         pub const fn get(v: u64) -> u64 {

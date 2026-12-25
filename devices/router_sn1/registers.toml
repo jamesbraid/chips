@@ -30,11 +30,11 @@ reset = "unknown"
 doc = "Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields, one per link. The header gives no meaning for a field value, and the 4-bit stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf) though the header names only three bits. The SHub 1 PROM's table for the same part number names only three slots (devices/router_nl3), so the link1 to link8 reading of the header macro is doubtful. Reset unknown."
 
 [registers.local_table.fields]
-link1 = { bits = [2, 0], grade = "established", doc = "Field for link 1, bits 2 to 0 (RTABLE_SHFT for L=1)." }
-link2 = { bits = [6, 4], grade = "established", doc = "Field for link 2, bits 6 to 4." }
-link3 = { bits = [10, 8], grade = "established", doc = "Field for link 3, bits 10 to 8." }
-link4 = { bits = [14, 12], grade = "established", doc = "Field for link 4, bits 14 to 12." }
-link5 = { bits = [18, 16], grade = "established", doc = "Field for link 5, bits 18 to 16." }
-link6 = { bits = [22, 20], grade = "established", doc = "Field for link 6, bits 22 to 20." }
-link7 = { bits = [26, 24], grade = "established", doc = "Field for link 7, bits 26 to 24." }
-link8 = { bits = [30, 28], grade = "established", doc = "Field for link 8, bits 30 to 28." }
+link1 = { bits = [2, 0], grade = "inferred", doc = "Field for link 1, bits 2 to 0 (RTABLE_SHFT for L=1)." }
+link2 = { bits = [6, 4], grade = "inferred", doc = "Field for link 2, bits 6 to 4." }
+link3 = { bits = [10, 8], grade = "inferred", doc = "Field for link 3, bits 10 to 8." }
+link4 = { bits = [14, 12], grade = "inferred", doc = "Field for link 4, bits 14 to 12." }
+link5 = { bits = [18, 16], grade = "inferred", doc = "Field for link 5, bits 18 to 16." }
+link6 = { bits = [22, 20], grade = "inferred", doc = "Field for link 6, bits 22 to 20." }
+link7 = { bits = [26, 24], grade = "inferred", doc = "Field for link 7, bits 26 to 24." }
+link8 = { bits = [30, 28], grade = "inferred", doc = "Field for link 8, bits 30 to 28." }
