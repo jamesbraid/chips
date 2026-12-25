@@ -60,6 +60,21 @@ writes them; whether a write clears, sets or stores is unknown.
 The table lists entry 0 of each routing table. The lengths, 128 local and 16 global entries 8 bytes apart, come from
 the public header and the PROM's table writer.
 
+## Registers the PROM uses for something else
+
+The table names these by their hardware role. The SHub 1 PROM's uses, from
+[the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one):
+
+- `0x100` (`SCRATCH_REG0`) is the advertisement word a node reads to learn whether the router is already claimed.
+- `0x518` and `0x118` (`SCRATCH_REG3_SZ`, `SCRATCH_REG3`) are a lock: poll `0x518` until bit 0 reads 0, release by
+  writing 0 to `0x118`. That the read of `0x518` sets the bit is inferred.
+- `0x240` to `0x278` (`JBUS1_0` to `JBUS1_7`) are the controller UART. The PROM moves 8-byte words through `0x240` and
+  `0x250`, while the table gives each register an 8-bit data field; which the silicon stores is unknown, and a vector
+  read of a waiting receive word on a part would settle it.
+- `0x50000` is read once by the UART set-up and is not in the table. What it holds is unknown; a read on a part would
+  settle it.
+- Register 0 is read through the request address `0x1_0000_0000`.
+
 ## Differences from the public SN1 header
 
 The header is Linux v2.4's `include/asm-ia64/sn/router.h`, which [router_sn1](../router_sn1/README.md) records from a
@@ -104,3 +119,20 @@ router, which reports the same part number; revisions may differ).
 | board wiring | [R-brick NUMAlink 3 ports](../../platforms/bricks/rbrick.md#numalink-3-ports) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at 5fc579d8fb4f on 2026-12-25: 1 gaps fixed, 8 hardware-only, 12 model approximations listed below.
+
+- One device models this part for both the Origin 3000 and SN2 uses. A cold reset or a power cycle zeroes every modelled register; the page leaves every reset unknown.
+- Register 0 is read-only and reports revision 1. The four local error bits are never set, and reset-failed bits are set only with the synthetic diagnostics on.
+- Port reset (`0x8`) reads 0 and refuses writes, apart from a local reset in the diagnostic mode; diagnostic parameters (`0x30`) read 0 and refuse writes.
+- Protection configuration (`0x10`), the global parameters (`0x20`, `0x28`), `0x50` and the scratch registers are plain storage with no field effects, except that `0x50` bits 21:20 return the role pins and reading `0x518` sets `0x118`.
+- Global port definition (`0x18`) reads 0 and refuses writes on an Origin 3000 router, keeps 16 bits with the diagnostics and 64 in SN2 mode.
+- Debug and L2 registers (`0x38` to `0x48`) exist only with the diagnostics, the JBus data registers `0x200` to `0x238` not at all, and `0x8000` is 32 words of inactive-barrier storage, not the one vector-BAR register the table names.
+- `0x240` to `0x278` are a byte-wide 16550, against the 8-byte words the PROM moves; the SN2 mode also answers `0x50000` with 0.
+- Channel test (`+0x10`) exists only with the diagnostics and the histogram read-clear aliases (`+0x30`, `+0x38`) not at all.
+- Port status (`+0x8`) never sets an error bit: it reads 0 and drops a zero write (Origin 3000) or is 64-bit storage (SN2). Error clear (`+0x88`) reads 0 and refuses writes.
+- The histograms (`+0x20`, `+0x28`) read 0 and accept only zero writes on an Origin 3000 router, and are refused in SN2 mode.
+- The reset mask keeps 8 bits and port parameters 30; the other bits read 0.
+- Route table entries keep 4 bits on a plain `-device` router, dropping the plus-global and minus-global slots the table names, and 64 bits in the diagnostic and SN2 modes. Routing uses only the local table's low 3 bits, and the global table is never consulted.
