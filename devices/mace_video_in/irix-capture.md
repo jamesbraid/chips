@@ -81,9 +81,26 @@ So the clip is 704 pixels for both square timings, and 704 times 10/11 and 12/11
 - **Established**: a filtered, unscaled width need not be an exact product. 784 pixels at 625 lines clips 718, which 12/11 turns into 783.3 pixels, one short of `filter_count`.
 - **Inferred**: the filter therefore delivers exactly `filter_count` pixels per line, cutting the surplus and filling a fraction of a pixel. The specification allows a count rounded up to the nearest whole and clips a smaller one (page 51). A model should size the line from `filter_count`, not from the clip width.
 
-**With zoom.** **Established** (`mvp.so` `0x40bb64` to `0x40be6c`, `mvpSetScale` `0x407d90`): `filter_count` stays the width before scaling (`F`, kept even), the clip is `m(F)`, and `LINE_WIDTH` comes from the scaled width. The library picks the ratio `r` (scaled size times 256) so that the scaled width is `2 * (floor((r * (F / 2 - 2) + floor(r / 2)) / 256) + 1)`. **Inferred**: that is the number of pixels the block scaler produces, since the library trims `r` until it holds. Vertically the same ratio routine works on lines rather than pairs.
+**With zoom.** **Established** (`mvp.so` `0x40bb64` to `0x40be6c`, `mvpSetScale` `0x407d90`): `filter_count` stays the width before scaling (`F`, kept even), the clip is `m(F)`, and `LINE_WIDTH` comes from the scaled width. The library picks the ratio `r` (scaled size times 256) so that the scaled width is `2 * (floor((r * (F / 2 - 2) + floor(r / 2)) / 256) + 1)`. **Established** ([mace] PDF 50): that is the number of pixels the block scaler produces; the specification's routine works on chroma pairs horizontally. Vertically the same ratio routine works on lines rather than pairs ([below](#vertical-scale-and-lines-per-field)).
 
 So on IRIX the line width equals the output of the last enabled stage times the bytes per pixel.
+
+## Vertical scale and lines per field
+
+What IRIX programs (**established**, `mvp.so`):
+
+- The client's height is halved for interleaved capture, giving the output lines per field, `N`; an odd height leaves one extra line for the odd field (`0x40b920` to `0x40b988`).
+- With zoom, the input lines are `L = trunc(N / zoom)`. If `L` exceeds the timing table's maximum it is set to the maximum and `N` recomputed as `trunc(L * zoom + 0.5)` (`0x40bb1c` to `0x40bb58`, `0x40bc3c` to `0x40bcb0`). Without zoom `L = N` and scaling stays off.
+- The vertical clip captures `L` lines, `end = start + L - 1` (`0x412c90` to `0x412da8`).
+- The ratio is `mvpSetScale(L, N)` (`0x407d90`): `trunc(N / L * 256 + 0.5)` in single precision, then nudged by the rule below. A size pair with no ratio from 1 to 255 is refused (`0x40bdac` to `0x40bde0`). The odd field's ratio is computed for `N` plus the odd line, the even field's for `N` (`0x412980` to `0x412ae4`).
+
+What the chip delivers:
+
+- **Established** ([mace] PDF 50, section 2.3.5.8.2, whose routine the library follows): the hardware generates `N` lines from `L` with ratio `r` when `r/2 + (L - 2) * r + 256 >= 256 N` and `r/2 + (L - 2) * r + 1 <= 256 N`, with `r/2` rounded down. So `N = floor(((L - 2) * r + floor(r / 2)) / 256) + 1`. For example 240 lines at `r` = 128 give 120. The hardware has no output line count register (PDF 57, item 7).
+- **Inferred**: the same formula holds for a ratio the routine would not have chosen for that `L`.
+- **Established** ([mace] PDF 21, and PDF 57 item 5): the block filter's first coefficient is fixed at half the ratio, for horizontal and vertical scaling alike. So the first output line starts with the first captured line at weight `r / 512` and each later line adds `r / 256` until the weights reach one; PDF 22 table 2 shows 1/4, 1/2, 1/4 for one half.
+- **Inferred**: each field starts afresh with that phase, with no offset between odd and even fields beyond their own ratio registers.
+- **Unknown**: the weighting of a last output line that the input does not fill, and the rounding of the averaged pixel values. Searched [mace] PDF 21-22 and 48-50.
 
 ## The output filter
 
@@ -157,7 +174,9 @@ So a model must accept a store that sets an enable bit together with other chang
 - **Established** ([mace] section 2.3.5.9): the register supplies the alpha byte of RGBA input pixels.
 - **Unknown**: whether ABGR (format 4) takes it. Section 2.1.4.3.1 lists 32-bit RGBA and ABGR together, which suggests
   it does, but 2.3.5.9 names only an RGBA format. How an 8-bit value becomes the one alpha bit of the 16-bit 5551
-  format is also unknown. A capture of formats 1 and 4 with a known alpha value would settle both.
+  format is also unknown ([pixel format 1](../mace_video_out/mace-video.md#pixel-format-1-bit-layout-and-alpha)).
+- **Established** (`mvp.so` `0x40b6c4` to `0x40b6d8`, `0x40e538` to `0x40e544`, `0x412f54` to `0x412f6c`): the
+  `VL_MVP_ALPHA` value is stored as one byte and written to the register unchanged, whatever the packing.
 - **Unknown**: the alpha byte of a captured YUVA pixel. The specification's input conversion figure predates the
   format and no software read depends on it. A later specification would settle it; until then a
   model has to choose the value itself.
