@@ -16,7 +16,7 @@ write = { value = 0, grade = "established" }
 read = { value = 1, grade = "established" }
 
 [enums.ring_threshold]
-doc = "Interrupt threshold of a DMA channel. The level numbers are block counts out of 128: 32, 64 and 96 blocks are one quarter, one half and three quarters of the 4 KiB ring."
+doc = "Interrupt threshold of a DMA channel. The level numbers are block counts out of 128: 32, 64 and 96 blocks are one quarter, one half and three quarters of the 4 KiB ring. For values 1 to 3 the capture channel raises its cause at or above the level and the playback channels below it (established, printed page 64, table 33)."
 
 [enums.ring_threshold.values]
 off = { value = 0, grade = "established" }

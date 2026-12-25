@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8b7e87ebe8e4104aca979fefa3a3889bb09f515dc9d139edb7cb50597c0dc5bb */
+/* input sha256 5ab07766c536a6ae2de9bc3191c97932fcf40fd41e5eb4de04f6aa4234bef575 */
 /* O2 MACE audio interface: codec command, stereo DMA ring control and pointers
  */
 #ifndef MACE_AUDIO_GEN_H
@@ -17,7 +17,9 @@
 
 /* enum ring_threshold: Interrupt threshold of a DMA channel. The level numbers
  * are block counts out of 128: 32, 64 and 96 blocks are one quarter, one half
- * and three quarters of the 4 KiB ring. */
+ * and three quarters of the 4 KiB ring. For values 1 to 3 the capture channel
+ * raises its cause at or above the level and the playback channels below it
+ * (established, printed page 64, table 33). */
 #define MACE_AUDIO_RING_THRESHOLD_OFF                0 /* established */
 #define MACE_AUDIO_RING_THRESHOLD_DEPTH_QUARTER      1 /* established */
 #define MACE_AUDIO_RING_THRESHOLD_DEPTH_HALF         2 /* established */

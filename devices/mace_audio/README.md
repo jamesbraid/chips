@@ -35,19 +35,22 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 4 hardware-only, 14 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
+Last read at 5fc579d8fb4f on 2026-12-25: 4 gaps fixed, 17 hardware-only, 17 model approximations listed below.
 
-- Registers repeat every 0x80 bytes; the spec leaves the period open. Partial: the repeat period (128 bytes or 16 KiB).
-- A 32-bit access to the word at offset 0 reads zero and drops writes; offset 4 reads and writes the register. Partial: what a 32-bit access does on silicon.
-- The codec-present bit reads 1 from machine reset, against a spec reset of 0. Partial: why bit 1 is set before the serial clock runs.
-- Engine-owned pointers ignore software writes only while DMA is enabled. Partial: whether an engine-owned pointer ignores software writes while DMA runs.
-- MSC keeps counting while DMA is disabled; only channel reset stops it. Partial: whether MSC counts while DMA is disabled.
-- Capture staging holds 4 pairs; a fifth pair is dropped and the channel stops. A full ring should not take this path: it loses pairs without stopping the channel ([DMA rings](mace-audio.md#dma-rings)). Partial: the capture FIFO depth and whether a late pair is dropped or overwritten.
-- Capture memory failures do not set bit 3; only the FIFO overflow does. Partial: whether a capture memory failure is reported through bit 3.
-- Playback never underflows: each block is fetched at the codec request, so the fatal underflow is not modelled. Partial: the physical playback refill latency.
-- Clipping follows the printed rule on every input. Partial: whether silicon clips every input this way.
-- A delayed DAC gain change with no zero crossing applies after 384 conversion samples. Partial: the gain timeout (384 samples or 10 to 12 ms).
-- The codec command is latched once per six-slot group and a read answer appears one group later, 16 slots in 32-slot mode. Partial: the exact response latency in 32-slot mode.
-- INIT clears 400 us after reset release, the low end of the 400 to 800 us range. Partial: the INIT clear time with the board's crystal circuit.
-- Start-up takes exactly 470 ms (474 ms with autocal) and power-down 5 ms. Partial: the codec's start-up and power-down tolerance.
-- A tie at an exact companding decision picks the lower code, and the all-zero law code is valid. Partial: the tie and boundary choice and whether the codec suppresses the all-zero code.
+- Registers repeat every 0x80 bytes; the page leaves the period (128 bytes or 16 KiB) unknown.
+- A 32-bit access to the word at offset 0 reads zero and drops writes, and offset 4 reads and writes the register; the page leaves narrower access unknown.
+- The codec-present bit reads 1 from machine reset, against a specification reset of 0; why it is set before the serial clock runs is unknown.
+- Engine-owned pointers ignore software writes only while DMA is enabled; the page leaves this unknown.
+- MSC keeps counting while DMA is disabled and only channel reset stops it; the page leaves this unknown.
+- Capture staging holds 4 pairs; a fifth is dropped, raises bit 3 and stops the channel. A full ring should not take this path ([DMA rings](mace-audio.md#dma-rings)). The FIFO depth is unknown.
+- Capture memory failures do not set bit 3; only the staging overflow does. The page leaves this unknown.
+- A capture frame with only one channel valid stops the capture channel without raising any cause; the page leaves partial pairs unknown.
+- Playback never underflows: each block is fetched at the codec request, so the fatal underflow is not modelled.
+- Clipping follows the printed rule on every input; whether silicon does is unknown.
+- A codec register address of 32 or more is ignored; the page leaves what the codec does with the upper address bits unknown.
+- A delayed DAC gain change with no zero crossing applies after 384 conversion samples; the data sheet also says 10 to 12 ms.
+- The codec command is latched once per six-slot group and a read answer appears one group later, 16 slots in 32-slot mode; the exact latency is unknown.
+- INIT clears 400 us after reset release, the low end of the 400 to 800 us range.
+- Start-up takes exactly 470 ms (474 ms with autocal) and power-down 5 ms; no tolerance is published.
+- A tie at an exact companding decision picks the lower code, and the all-zero law code is valid; the codec's choice is unknown.
+- A 64-bit read of a time stamp pair returns UST in bits 63:32 and MSC in 31:0, the reverse of the order the page infers from the IRIX driver.

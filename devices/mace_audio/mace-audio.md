@@ -236,8 +236,8 @@ All addresses are text offsets in `a3_dd.o` unless `kdsp_di.o` is named.
   write in the same group (established, [ad1843] serial pages).
 - Phase registers report the work still pending at the start of master slot 0.
   Pages 39, 42 and 45 give this (established, [ad1843] 39, 42, 45).
-- The source describes the 32-slot-mode response timing as a selected
-  approximation. Its exact latency is unknown.
+- Unknown: the exact response latency in 32-slot mode, where six-slot ownership repeats halfway through a frame;
+  would be settled by a logic analyser on the codec's serial link.
 
 ## Reset and startup
 
@@ -260,8 +260,8 @@ All addresses are text offsets in `a3_dd.o` unless `kdsp_di.o` is named.
   an autocalibration cycle runs, and the autocalibration cycle takes approximately
   4 ms (established, [ad1843] 10, 15, 49 and 52). The codec figures are typical
   and approximate; the datasheet gives no tolerance (unknown).
-- The delay from a converter enable to its first conversion: the source selects
-  one and gives no published figure (unknown).
+- A converter starts on a conversion edge after the sixth SDFS rising edge following its enable
+  ([Power and clocks](#further-codec-and-controller-facts)); no time figure beyond that is published.
 
 ## PROM start-up codec writes
 
@@ -384,9 +384,9 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 
 - For ordinary codes the BIT rate is the table value times the conversion rate
   f, divided by the CONV basis, plus 200 Hz when the P200 bit is set. f includes
-  the 8/7 factor when that is selected. The source publishes the table values and
+  the 8/7 factor when that is selected. The data sheet gives the table values and
   the matching-rate behaviour. The scaling direction and the order of the 200 Hz
-  step are the source's reading (inferred).
+  step are this page's reading of them (inferred).
 - Code F gives a BIT rate of 128 times f. Whether P200 applies to code F is
   unknown.
 - The CONV output is f, or 128 times f when bit 10 (C128) is set. C128 does not
@@ -402,8 +402,8 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 - Mono DAC mode duplicates the left input and ignores the right (established,
   [ad1843] register 26).
 - Mu-law and A-law codes use the G.711 characters, interval by interval, from
-  [g711] tables 1 and 2 (inferred from the source's G.711 citation; the codec
-  page does not print the tables).
+  [g711] tables 1 and 2 (inferred: the codec data sheet names G.711 and prints no
+  tables).
 
 ## Analog routing and levels
 
@@ -572,9 +572,9 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   is unknown: searched the data sheet, the MACE specification, the IRIX driver, the PROM, the Linux, OpenBSD and NetBSD
   drivers and the O2 hardware guide. Continuity from the two pins on an audio board would settle it. A model needs no effect
   for them (inferred).
-- Photographs cited by the source identify an AD1843JS on an analog option board
+- Board photographs identify an AD1843JS on an analog option board
   (AV1, 030-0728-004, rev C) and a digital board (AV2, 030-1223, rev B). The
-  photographs are not stored here. The link from these boards to the O2 board
+  photographs are not stored in this repository. The link from these boards to the O2 board
   is not established (inferred for the chip identity, unknown for the
   connection).
 
@@ -635,9 +635,9 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   in the MACE 2.0 specification (no errata section, [mace] 167 lists host-bridge bugs only), so the list of
   errata is the two driver behaviours above (established).
 
-## Further codec and controller facts from the O2 audio datasheet
+## Further codec and controller facts
 
-Ratings follow the source: the AD1843 REV.0 data sheet's own statements are established as statements, derived orderings are inferred. Page
+Ratings: the AD1843 REV.0 data sheet's own statements are established as statements, and orderings derived from them are inferred. Page
 numbers are given where they were recorded. The 2026-12-24 cold read re-checked the INIT and register 1 text (AD1843 page 28) and the gain-timing text (pages 14 and 33); the other items were not re-checked against the data sheet text.
 
 **Controller.** The PROM 4.18 start-up chime routine reads control bit 1 (codec present) before writing the control register and gives up if it is
