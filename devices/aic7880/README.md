@@ -1,6 +1,6 @@
 # Adaptec AIC-7880 on the O2: host DMA, COMMAND-phase transfer and SCB storage
 
-The O2's onboard SCSI controller is an Adaptec AIC-7880, a member of the AIC-7xxx and AIC-78xx family (the IRIX driver for it is called adp78, and the Windows NT driver is `aic78xx.sys`). No AIC-7880 book is held here. This page collects what the published Adaptec AIC-7870 Data Book says about the host-DMA path, DMA for the SCSI COMMAND phase and the SCB pages, and says how far each fact carries to the AIC-7880. The register offsets and fields are in [devices/aic7880/registers.md](registers.md), generated from `devices/aic7880/registers.toml`.
+The O2's onboard SCSI controller is an Adaptec AIC-7880, a member of the AIC-7xxx and AIC-78xx family (the IRIX driver for it is called adp78, and the Windows NT driver is `aic78xx.sys`). No AIC-7880 book is held here. This page collects what the published Adaptec AIC-7870 Data Book says about the host-DMA path, DMA for the SCSI COMMAND phase and the SCB pages, and says how far each fact carries to the AIC-7880. The register offsets and fields are in [devices/aic7880/registers.md](registers.md), generated from `devices/aic7880/registers.toml`. What the O2's sequencer programs and drivers touch is on [register-use.md](register-use.md).
 
 ## Sources and grades
 
