@@ -570,7 +570,7 @@
 {"doc":"","grade":"named-only","row":1714,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1715,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1716,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1718,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":1718,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1719,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1722,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":1731,"section":"The module id","state":"Partial"}
@@ -1008,7 +1008,7 @@
 {"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":2430,"section":"Power off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2432,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":2433,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2434,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":2434,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2435,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":2436,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2437,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -1050,6 +1050,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":2474,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":2476,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":2477,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":2482,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":2483,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":2486,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":2487,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
@@ -2957,6 +2958,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":8469,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":8471,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":8473,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":8476,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":8481,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":8484,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":8485,"section":"Real-time clock use and header cites","state":"To do"}
@@ -3026,6 +3028,7 @@
 {"doc":"","grade":"named-only","row":9333,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":9354,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":9361,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":9434,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"","grade":"named-only","row":9456,"section":"","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":9457,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":9458,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
@@ -4899,6 +4902,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":20261,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":20263,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":20282,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":20286,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":20291,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":20294,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":20295,"section":"Real-time clock use and header cites","state":"To do"}
@@ -5004,6 +5008,7 @@
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":21348,"section":"1. Identity","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":21378,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":21385,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":21456,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":21472,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":21523,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":21524,"section":"","state":"To do"}
@@ -6782,6 +6787,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":31917,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":31919,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":31921,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":31924,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":31929,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":31932,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":31933,"section":"Real-time clock use and header cites","state":"To do"}
@@ -6867,6 +6873,7 @@
 {"doc":"","grade":"named-only","row":32751,"section":"","state":"To do"}
 {"doc":"software/firmware/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":32877,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":32886,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":32894,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":32905,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":33002,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":33021,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
@@ -8529,6 +8536,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":42293,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":42295,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":42314,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":42318,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":42323,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":42326,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":42327,"section":"Real-time clock use and header cites","state":"To do"}
@@ -8634,6 +8642,7 @@
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":43379,"section":"1. Identity","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":43409,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":43416,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":43487,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":43503,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":43554,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":43555,"section":"","state":"To do"}
@@ -10408,6 +10417,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":53746,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":53748,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":53750,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":53753,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":53757,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":53760,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":53761,"section":"Real-time clock use and header cites","state":"To do"}
@@ -10493,6 +10503,7 @@
 {"doc":"","grade":"named-only","row":54581,"section":"","state":"To do"}
 {"doc":"software/firmware/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":54753,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":54762,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":54770,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":54781,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":54880,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":54899,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
@@ -12239,6 +12250,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":64878,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":64880,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":64899,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":64903,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":64908,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":64911,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":64912,"section":"Real-time clock use and header cites","state":"To do"}
@@ -12344,6 +12356,7 @@
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":65967,"section":"1. Identity","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":65997,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":66004,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":66075,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":66091,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66143,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":66144,"section":"","state":"To do"}
@@ -14102,6 +14115,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":76145,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":76147,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":76149,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":76152,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":76157,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":76160,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":76161,"section":"Real-time clock use and header cites","state":"To do"}
@@ -14187,6 +14201,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":77125,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":77134,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"","grade":"named-only","row":77152,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":77278,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":77289,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":77380,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":77399,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
@@ -15979,6 +15994,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":86878,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":86880,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":86882,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":86885,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":86890,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":86893,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":86894,"section":"Real-time clock use and header cites","state":"To do"}
@@ -16065,6 +16081,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":87895,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":87904,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"","grade":"named-only","row":87922,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":88048,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":88059,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":88150,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"named-only","row":88164,"section":"Scope questions","state":"To do"}
@@ -18256,6 +18273,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":98492,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":98494,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":98496,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":98499,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":98503,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":98506,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":98507,"section":"Real-time clock use and header cites","state":"To do"}
@@ -18340,6 +18358,7 @@
 {"doc":"","grade":"named-only","row":99347,"section":"","state":"To do"}
 {"doc":"software/firmware/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":99519,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":99528,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":99536,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":99547,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":99647,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"named-only","row":99661,"section":"Scope questions","state":"To do"}
@@ -19282,7 +19301,7 @@
 {"doc":"","grade":"named-only","row":104536,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104537,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104538,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":104540,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":104540,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":104541,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":104544,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":104553,"section":"The module id","state":"Partial"}
@@ -19720,7 +19739,7 @@
 {"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":105252,"section":"Power off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105254,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":105255,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105256,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":105256,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105257,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":105258,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105259,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -19762,6 +19781,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":105296,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":105298,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":105299,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":105304,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":105305,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":105308,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":105309,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
@@ -21852,6 +21872,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":111587,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":111589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":111591,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":111594,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":111599,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":111602,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":111603,"section":"Real-time clock use and header cites","state":"To do"}
@@ -21920,6 +21941,7 @@
 {"doc":"","grade":"named-only","row":112436,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":112457,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":112464,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":112544,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"","grade":"named-only","row":112566,"section":"","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":112567,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":112568,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
@@ -24742,6 +24764,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":123317,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":123325,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":123331,"section":"Behaviour summary","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":123382,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":123387,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":123390,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":123391,"section":"Real-time clock use and header cites","state":"To do"}
@@ -24915,6 +24938,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":125421,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"","grade":"named-only","row":125439,"section":"","state":"To do"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":125563,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":125567,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":125578,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":125677,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":125698,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -25678,7 +25702,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":130395,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130396,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":130397,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":130399,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":130399,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":130400,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":130403,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":130412,"section":"The module id","state":"Partial"}
@@ -26084,6 +26108,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":131048,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":131050,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":131051,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":131056,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":131057,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":131060,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":131061,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
@@ -26207,7 +26232,7 @@
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":131311,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":131340,"section":"Interrupts","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":131341,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":131342,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":131342,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":131343,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":131344,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":131345,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -28505,6 +28530,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":138316,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":138318,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":138320,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":138323,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":138328,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":138331,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":138332,"section":"Real-time clock use and header cites","state":"To do"}
@@ -28574,6 +28600,7 @@
 {"doc":"","grade":"named-only","row":139140,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":139161,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":139168,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":139248,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"","grade":"named-only","row":139270,"section":"","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":139271,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":139272,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
@@ -29365,7 +29392,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":144919,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":144920,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":144921,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":144923,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":144923,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":144924,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":144927,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":144936,"section":"The module id","state":"Partial"}
@@ -29803,7 +29830,7 @@
 {"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":145635,"section":"Power off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145637,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":145638,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145639,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":145639,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145640,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":145641,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":145642,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -29848,6 +29875,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":145683,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":145685,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":145686,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":145691,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":145692,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":145695,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":145696,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
@@ -31903,6 +31931,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":152029,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":152031,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":152033,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":152036,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":152041,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":152044,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":152045,"section":"Real-time clock use and header cites","state":"To do"}
@@ -31972,6 +32001,7 @@
 {"doc":"","grade":"named-only","row":152806,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":152827,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":152834,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":152904,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"","grade":"named-only","row":152926,"section":"","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":152927,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":152928,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
@@ -32869,7 +32899,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":158882,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":158883,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":158884,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":158886,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":158886,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":158887,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":158890,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":158899,"section":"The module id","state":"Partial"}
@@ -33286,6 +33316,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":159554,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":159556,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":159557,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":159562,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":159563,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":159566,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":159567,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
@@ -33415,7 +33446,7 @@
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":159826,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":159855,"section":"Interrupts","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":159856,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":159857,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":159857,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":159858,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":159859,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":159860,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -35696,6 +35727,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":167326,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":167328,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":167330,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":167333,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":167338,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":167341,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":167342,"section":"Real-time clock use and header cites","state":"To do"}
@@ -35766,6 +35798,7 @@
 {"doc":"","grade":"named-only","row":168078,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":168099,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":168106,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":168176,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"","grade":"named-only","row":168198,"section":"","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":168199,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":168200,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
@@ -36606,7 +36639,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":174775,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":174776,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":174777,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":174779,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":174779,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":174780,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":174783,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":174792,"section":"The module id","state":"Partial"}
@@ -37044,7 +37077,7 @@
 {"doc":"platforms/ip35/restart-halt-and-power-off.md#power-off","grade":"named-only","row":175491,"section":"Power off","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175493,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":175494,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175495,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":175495,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175496,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":175497,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175498,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -37089,6 +37122,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":175539,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":175541,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":175542,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":175547,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":175548,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":175551,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":175552,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
@@ -39208,6 +39242,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":181927,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":181929,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":181931,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":181934,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":181939,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":181942,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":181943,"section":"Real-time clock use and header cites","state":"To do"}
@@ -39277,6 +39312,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":182704,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":182725,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":182732,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":182809,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":182831,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":182832,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":182833,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
@@ -42004,7 +42040,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":193210,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193211,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":193212,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":193214,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":193214,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":193215,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":193218,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":193227,"section":"The module id","state":"Partial"}
@@ -42487,6 +42523,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":193974,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":193976,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":193977,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":193982,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":193983,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":193986,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":193987,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
@@ -43200,6 +43237,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":198605,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":198622,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":198648,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":198665,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":198670,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":198673,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":198674,"section":"Real-time clock use and header cites","state":"To do"}
@@ -43293,6 +43331,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":199373,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":199374,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":199407,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":199452,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":199467,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":199485,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":199498,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -46447,6 +46486,7 @@
 {"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":212390,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":212398,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/gbe/README.md#behaviour-summary","grade":"named-only","row":212404,"section":"Behaviour summary","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":212456,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":212461,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":212464,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":212465,"section":"Real-time clock use and header cites","state":"To do"}
@@ -46618,6 +46658,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":214486,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":214504,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"software/firmware/ip27/prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on","grade":"named-only","row":214621,"section":"Reboot reset type (IP27 kernel restart path, and what PROM 6.156 reads to tell a restart from a power-on)","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":214625,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":214636,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":214731,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":214732,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -49734,6 +49775,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":228877,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":228893,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":228919,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":228936,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":228941,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":228944,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":228945,"section":"Real-time clock use and header cites","state":"To do"}
@@ -49819,6 +49861,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":229586,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":229587,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":229620,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":229658,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":229672,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":229690,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":229703,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -53370,6 +53413,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":245391,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":245408,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":245434,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":245454,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":245458,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":245461,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":245462,"section":"Real-time clock use and header cites","state":"To do"}
@@ -53458,6 +53502,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":246143,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":246144,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":246177,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":246219,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":246233,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":246249,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":246257,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
@@ -54050,7 +54095,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":252518,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252519,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":252520,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":252522,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":252522,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":252523,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":252526,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":252535,"section":"The module id","state":"Partial"}
@@ -54467,6 +54512,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":253190,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":253192,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":253193,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":253198,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":253199,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":253202,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":253203,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
@@ -54596,7 +54642,7 @@
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":253462,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":253491,"section":"Interrupts","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":253492,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":253493,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":253493,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":253494,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":253495,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":253496,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -56951,6 +56997,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":260895,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":260897,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":260899,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":260902,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":260907,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":260910,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":260911,"section":"Real-time clock use and header cites","state":"To do"}
@@ -57020,6 +57067,7 @@
 {"doc":"","grade":"named-only","row":261633,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":261654,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":261661,"section":"4. The VL module: enumerate and open","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":261738,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"","grade":"named-only","row":261760,"section":"","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":261761,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":261762,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
@@ -59568,7 +59616,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":273216,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273217,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":273218,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273220,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":273220,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273221,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":273224,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn2/brick-identity.md#the-module-id","grade":"located","row":273233,"section":"The module id","state":"Partial"}
@@ -59985,6 +60033,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":273888,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":273890,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":273891,"section":"","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#irix-6530-ip35-when-hinv-groups-the-processors","grade":"named-only","row":273896,"section":"IRIX 6.5.30 IP35: when `hinv` groups the processors","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":273897,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"software/firmware/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":273900,"section":"4. What the kernel touches at boot","state":"To do"}
 {"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":273901,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
@@ -60869,6 +60918,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":278562,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":278578,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":278604,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#the-kernels-condition","grade":"named-only","row":278621,"section":"The kernel's condition","state":"To do"}
 {"doc":"devices/xbow/README.md#reset-expectations","grade":"named-only","row":278626,"section":"Reset expectations","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":278629,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/bedrock_lb/README.md#real-time-clock-use-and-header-cites","grade":"named-only","row":278630,"section":"Real-time clock use and header cites","state":"To do"}
@@ -60960,6 +61010,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":279294,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":279295,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":279328,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
+{"doc":"software/kernel/ip35/processor-inventory.md#hinv-compares-nothing","grade":"named-only","row":279366,"section":"`hinv` compares nothing","state":"To do"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-established","grade":"named-only","row":279381,"section":"How the shipped IRIX O2 kernel programs it (established)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":279399,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":279412,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
