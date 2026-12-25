@@ -8,6 +8,7 @@
 The Indigo's time-of-day chip, reached through the first peripheral controller at physical 0x1fb80e00. Offsets here are byte addresses from that base and name the byte a big-endian CPU addresses: each chip register sits in the low byte lane of a 4-byte slot, so register n is at offset 4n+3 (a little-endian CPU addresses the same register 3 bytes lower). Registers 1 to 4 exist twice, selected by the register-select bit of the main status register, which are the dp8573a_rs0 and dp8573a_rs1 spaces below; everything else is in common. IRIX comments call the part a DP8572 or DP8573 and name its header and structure after the 8573; the 8573A data sheet's address table is the layout software uses, and the 8572A adds a second page, two Julian-day counters and a page-select bit that no Indigo software touches. The board's exact part number is not stated by any shipped file. Grades: established means read in the IRIX source, the kernel object or the 4.0.5D PROM (the README cites addresses) or stated by the data sheet; inferred means a reasoned reading; unknown means nothing held settles it. Nothing was measured on a board. The prose and the behaviour a model needs are in devices/dp8573a/README.md.
 
 Unit `dp8573a`, macro prefix `DP8573A`.
+Default source: IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook).
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -23,36 +24,36 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `status` | 0x3 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `hundredths` | 0x17 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `seconds` | 0x1b | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `minutes` | 0x1f | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `hours` | 0x23 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `day_of_month` | 0x27 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `month` | 0x2b | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `year` | 0x2f | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `ram_0c` | 0x33 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `reg_0d` | 0x37 | rw | 8 |  | dp8573a_common | unknown | unknown |  |
-| `day_of_week` | 0x3b | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `cmp_seconds` | 0x4f | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `cmp_minutes` | 0x53 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `cmp_hours` | 0x57 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `cmp_day_of_month` | 0x5b | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `cmp_month` | 0x5f | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `cmp_day_of_week` | 0x63 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `save_seconds` | 0x67 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `save_minutes` | 0x6b | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `save_hours` | 0x6f | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `save_day_of_month` | 0x73 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `save_month` | 0x77 | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `ram_1e` | 0x7b | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `ram_test` | 0x7f | rw | 8 |  | dp8573a_common | unknown | established |  |
-| `periodic_flag` | 0xf | rw | 8 |  | dp8573a_rs0 | unknown | established |  |
-| `timesave_ctl` | 0x13 | rw | 8 |  | dp8573a_rs0 | unknown | established |  |
-| `rt_mode` | 0x7 | rw | 8 |  | dp8573a_rs1 | unknown | established |  |
-| `output_mode` | 0xb | rw | 8 |  | dp8573a_rs1 | unknown | established |  |
-| `int0_ctl` | 0xf | rw | 8 |  | dp8573a_rs1 | unknown | established |  |
-| `int1_ctl` | 0x13 | rw | 8 |  | dp8573a_rs1 | unknown | established |  |
+| `status` | 0x3 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet, main status register and Table III; IRIX dp8573clk.h ck_status; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c |
+| `hundredths` | 0x17 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_counter[0]; PROM 0xbfc2c878 (motion test), 0xbfc2c73c |
+| `seconds` | 0x1b | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_counter[1]; kernel.o 0x518c; PROM 0xbfc2c7e8 |
+| `minutes` | 0x1f | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_counter[2] |
+| `hours` | 0x23 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III and real time mode description; IRIX dp8573clk.h ck_counter[3]; kernel.o rtodc 0x4bf4 (keeps bits 4 and 5 as the tens digit) |
+| `day_of_month` | 0x27 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_counter[4] |
+| `month` | 0x2b | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_counter[5] |
+| `year` | 0x2f | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_counter[6]; kernel.o wtodc 0x4df8 and PROM 0xbfc2c390 (both subtract or add 1970) |
+| `ram_0c` | 0x33 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III (general RAM); IRIX dp8573clk.h ck_counter[7] |
+| `reg_0d` | 0x37 | rw | 8 |  | dp8573a_common | unknown | unknown | DP8573A data sheet Table III lists 'bits 0 and 1 only'; IRIX dp8573clk.h ck_counter[8] |
+| `day_of_week` | 0x3b | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_counter[9]; NetBSD dp8573areg.h DP8573A_DOW |
+| `cmp_seconds` | 0x4f | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III and alarm description; IRIX dp8573clk.h ck_cmpram[0] |
+| `cmp_minutes` | 0x53 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_cmpram[1] |
+| `cmp_hours` | 0x57 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_cmpram[2]; kernel.o 0x5254, 0x526c, 0x5288 (bit 0 as the bad-clock flag); PROM 0xbfc029f8 (RAM test, saves and restores it) |
+| `cmp_day_of_month` | 0x5b | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_cmpram[3]; PROM 0xbfc029f8 (RAM test writes 5a) |
+| `cmp_month` | 0x5f | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_cmpram[4] |
+| `cmp_day_of_week` | 0x63 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_cmpram[5] |
+| `save_seconds` | 0x67 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III and time save description; IRIX dp8573clk.h ck_timsav[0]; kernel.o 0x50e0; PROM 0xbfc2c73c |
+| `save_minutes` | 0x6b | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_timsav[1] |
+| `save_hours` | 0x6f | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_timsav[2] |
+| `save_day_of_month` | 0x73 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_timsav[3] |
+| `save_month` | 0x77 | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ck_timsav[4] |
+| `ram_1e` | 0x7b | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III; IRIX dp8573clk.h ram[0] |
+| `ram_test` | 0x7f | rw | 8 |  | dp8573a_common | unknown | established | DP8573A data sheet Table III (RAM / test mode register); IRIX dp8573clk.h ram[1] |
+| `periodic_flag` | 0xf | rw | 8 |  | dp8573a_rs0 | unknown | established | DP8573A data sheet periodic flag register; IRIX dp8573clk.h ck_pflag; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero |
+| `timesave_ctl` | 0x13 | rw | 8 |  | dp8573a_rs0 | unknown | established | DP8573A data sheet time save control register; IRIX dp8573clk.h ck_tsavctl; kernel.o 0x50e0 (writes 80 then 00); PROM 0xbfc2c73c |
+| `rt_mode` | 0x7 | rw | 8 |  | dp8573a_rs1 | unknown | established | DP8573A data sheet real time mode register; IRIX dp8573clk.h ck_rtime; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c |
+| `output_mode` | 0xb | rw | 8 |  | dp8573a_rs1 | unknown | established | DP8573A data sheet output mode register; IRIX dp8573clk.h ck_outmode; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero |
+| `int0_ctl` | 0xf | rw | 8 |  | dp8573a_rs1 | unknown | established | DP8573A data sheet interrupt control register 0; IRIX dp8573clk.h ck_int0ctl |
+| `int1_ctl` | 0x13 | rw | 8 |  | dp8573a_rs1 | unknown | established | DP8573A data sheet interrupt control register 1; IRIX dp8573clk.h ck_int1ctl and RTC_INT1INIT; kernel.o 0x518c; PROM 0xbfc2c7e8 (both write 80); ide rt_clock test writes the same |
 
 ### Register `status`
 
@@ -60,14 +61,14 @@ Always present, whichever block is selected. Bit 0 is the interrupt status, high
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `ram7` | established |  |  | General RAM bit on the 8573A. On the 8572A this is the page select; no Indigo software sets it. |
-| 6 | `register_select` | established |  |  | Selects register block 1 (set) or block 0 (clear) for the slots of registers 1 to 4. |
-| 5 | `ram5` | established |  |  | General RAM bit on the 8573A. |
-| 4 | `ram4` | established |  |  | General RAM bit on the 8573A. |
-| 3 | `alarm` | established |  |  | Alarm (time compare) interrupt flag; write one to clear. |
-| 2 | `periodic` | established |  |  | Periodic interrupt flag; set only by an enabled periodic event; write one to clear. |
-| 1 | `power_fail` | established |  |  | Power-fail status from the PFAIL pin. Read only. |
-| 0 | `interrupt_status` | established |  |  | Interrupt output pending. |
+| 7 | `ram7` | established |  | DP8573A data sheet, main status register and Table III; IRIX dp8573clk.h ck_status; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | General RAM bit on the 8573A. On the 8572A this is the page select; no Indigo software sets it. |
+| 6 | `register_select` | established |  | DP8573A data sheet, main status register and Table III; IRIX dp8573clk.h ck_status; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | Selects register block 1 (set) or block 0 (clear) for the slots of registers 1 to 4. |
+| 5 | `ram5` | established |  | DP8573A data sheet, main status register and Table III; IRIX dp8573clk.h ck_status; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | General RAM bit on the 8573A. |
+| 4 | `ram4` | established |  | DP8573A data sheet, main status register and Table III; IRIX dp8573clk.h ck_status; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | General RAM bit on the 8573A. |
+| 3 | `alarm` | established |  | DP8573A data sheet, main status register and Table III; IRIX dp8573clk.h ck_status; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | Alarm (time compare) interrupt flag; write one to clear. |
+| 2 | `periodic` | established |  | DP8573A data sheet, main status register and Table III; IRIX dp8573clk.h ck_status; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | Periodic interrupt flag; set only by an enabled periodic event; write one to clear. |
+| 1 | `power_fail` | established |  | DP8573A data sheet, main status register and Table III; IRIX dp8573clk.h ck_status; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | Power-fail status from the PFAIL pin. Read only. |
+| 0 | `interrupt_status` | established |  | DP8573A data sheet, main status register and Table III; IRIX dp8573clk.h ck_status; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | Interrupt output pending. |
 
 ### Register `hundredths`
 
@@ -167,14 +168,14 @@ Block 0. Bits 0 to 5 are the six periodic event flags: minutes, tens of seconds,
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `test_enable` | established |  |  | Test mode enable; keep clear. |
-| 6 | `osc_fail_or_single_supply` | established |  |  | Read: oscillator failed. Write: zero selects battery-backed mode, one selects single-supply mode. |
-| 5 | `ms` | established |  |  | 1 ms tick. |
-| 4 | `ten_ms` | established |  |  | 10 ms digit rolled over. |
-| 3 | `hundred_ms` | established |  |  | 100 ms digit rolled over. |
-| 2 | `second` | established |  |  | Seconds counter rolled over. |
-| 1 | `ten_second` | established |  |  | Tens-of-seconds digit rolled over. |
-| 0 | `minute` | established |  |  | Minutes counter rolled over. |
+| 7 | `test_enable` | established |  | DP8573A data sheet periodic flag register; IRIX dp8573clk.h ck_pflag; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | Test mode enable; keep clear. |
+| 6 | `osc_fail_or_single_supply` | established |  | DP8573A data sheet periodic flag register; IRIX dp8573clk.h ck_pflag; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | Read: oscillator failed. Write: zero selects battery-backed mode, one selects single-supply mode. |
+| 5 | `ms` | established |  | DP8573A data sheet periodic flag register; IRIX dp8573clk.h ck_pflag; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | 1 ms tick. |
+| 4 | `ten_ms` | established |  | DP8573A data sheet periodic flag register; IRIX dp8573clk.h ck_pflag; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | 10 ms digit rolled over. |
+| 3 | `hundred_ms` | established |  | DP8573A data sheet periodic flag register; IRIX dp8573clk.h ck_pflag; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | 100 ms digit rolled over. |
+| 2 | `second` | established |  | DP8573A data sheet periodic flag register; IRIX dp8573clk.h ck_pflag; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | Seconds counter rolled over. |
+| 1 | `ten_second` | established |  | DP8573A data sheet periodic flag register; IRIX dp8573clk.h ck_pflag; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | Tens-of-seconds digit rolled over. |
+| 0 | `minute` | established |  | DP8573A data sheet periodic flag register; IRIX dp8573clk.h ck_pflag; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | Minutes counter rolled over. |
 
 ### Register `timesave_ctl`
 
@@ -182,9 +183,9 @@ Block 0. Bit 7 is the time save enable: while set the time save RAM follows the 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `enable` | established |  |  | Time save enable. |
-| 6 | `absent` | established |  |  | Not present on the 8573A; reads zero. |
-| 5:0 | `ram` | established |  |  | General RAM bits. |
+| 7 | `enable` | established |  | DP8573A data sheet time save control register; IRIX dp8573clk.h ck_tsavctl; kernel.o 0x50e0 (writes 80 then 00); PROM 0xbfc2c73c | Time save enable. |
+| 6 | `absent` | established |  | DP8573A data sheet time save control register; IRIX dp8573clk.h ck_tsavctl; kernel.o 0x50e0 (writes 80 then 00); PROM 0xbfc2c73c | Not present on the 8573A; reads zero. |
+| 5:0 | `ram` | established |  | DP8573A data sheet time save control register; IRIX dp8573clk.h ck_tsavctl; kernel.o 0x50e0 (writes 80 then 00); PROM 0xbfc2c73c | General RAM bits. |
 
 ### Register `rt_mode`
 
@@ -192,11 +193,11 @@ Block 1. Bits 1:0 are the leap-year counter: years since the last leap year, 0 m
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:5 | `ram` | established |  |  | General RAM bits on the 8573A. |
-| 4 | `int_standby` | established |  |  | Interrupt operation in standby. |
-| 3 | `run` | established |  |  | Clock start (set) or stop (clear). |
-| 2 | `hour12` | established |  |  | Set for 12-hour mode with an AM/PM bit; clear for 24-hour mode (data sheet, DP8573A real time mode register; the NetBSD header comment names the bit the other way round, but its driver code agrees with the data sheet). No shipped Indigo software sets it. |
-| 1:0 | `leap` | established |  |  | Years since the last leap year. |
+| 7:5 | `ram` | established |  | DP8573A data sheet real time mode register; IRIX dp8573clk.h ck_rtime; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | General RAM bits on the 8573A. |
+| 4 | `int_standby` | established |  | DP8573A data sheet real time mode register; IRIX dp8573clk.h ck_rtime; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | Interrupt operation in standby. |
+| 3 | `run` | established |  | DP8573A data sheet real time mode register; IRIX dp8573clk.h ck_rtime; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | Clock start (set) or stop (clear). |
+| 2 | `hour12` | established |  | DP8573A data sheet real time mode register; IRIX dp8573clk.h ck_rtime; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | Set for 12-hour mode with an AM/PM bit; clear for 24-hour mode (data sheet, DP8573A real time mode register; the NetBSD header comment names the bit the other way round, but its driver code agrees with the data sheet). No shipped Indigo software sets it. |
+| 1:0 | `leap` | established |  | DP8573A data sheet real time mode register; IRIX dp8573clk.h ck_rtime; kernel.o 0x50e0 and 0x518c; PROM 0xbfc2c73c | Years since the last leap year. |
 
 ### Register `output_mode`
 
@@ -204,8 +205,8 @@ Block 1. Bit 7 chooses what the MFO pin carries: the power-fail interrupt (clear
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `mfo_oscillator` | established |  |  | MFO pin carries the buffered oscillator instead of the power-fail interrupt. |
-| 6:0 | `ram` | established |  |  | General RAM bits. |
+| 7 | `mfo_oscillator` | established |  | DP8573A data sheet output mode register; IRIX dp8573clk.h ck_outmode; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | MFO pin carries the buffered oscillator instead of the power-fail interrupt. |
+| 6:0 | `ram` | established |  | DP8573A data sheet output mode register; IRIX dp8573clk.h ck_outmode; kernel.o 0x518c writes zero; PROM 0xbfc2c7e8 writes zero | General RAM bits. |
 
 ### Register `int0_ctl`
 
@@ -213,13 +214,13 @@ Block 1. Bits 0 to 5 enable the six periodic interrupts (minutes, tens of second
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `ram` | established |  |  | General RAM bits. |
-| 5 | `ms` | established |  |  | 1 ms periodic interrupt enable. |
-| 4 | `ten_ms` | established |  |  | 10 ms periodic interrupt enable. |
-| 3 | `hundred_ms` | established |  |  | 100 ms periodic interrupt enable. |
-| 2 | `second` | established |  |  | Seconds periodic interrupt enable. |
-| 1 | `ten_second` | established |  |  | Tens-of-seconds periodic interrupt enable. |
-| 0 | `minute` | established |  |  | Minutes periodic interrupt enable. |
+| 7:6 | `ram` | established |  | DP8573A data sheet interrupt control register 0; IRIX dp8573clk.h ck_int0ctl | General RAM bits. |
+| 5 | `ms` | established |  | DP8573A data sheet interrupt control register 0; IRIX dp8573clk.h ck_int0ctl | 1 ms periodic interrupt enable. |
+| 4 | `ten_ms` | established |  | DP8573A data sheet interrupt control register 0; IRIX dp8573clk.h ck_int0ctl | 10 ms periodic interrupt enable. |
+| 3 | `hundred_ms` | established |  | DP8573A data sheet interrupt control register 0; IRIX dp8573clk.h ck_int0ctl | 100 ms periodic interrupt enable. |
+| 2 | `second` | established |  | DP8573A data sheet interrupt control register 0; IRIX dp8573clk.h ck_int0ctl | Seconds periodic interrupt enable. |
+| 1 | `ten_second` | established |  | DP8573A data sheet interrupt control register 0; IRIX dp8573clk.h ck_int0ctl | Tens-of-seconds periodic interrupt enable. |
+| 0 | `minute` | established |  | DP8573A data sheet interrupt control register 0; IRIX dp8573clk.h ck_int0ctl | Minutes periodic interrupt enable. |
 
 ### Register `int1_ctl`
 
@@ -227,26 +228,26 @@ Block 1. Bits 0 to 5 enable the compare of seconds, minutes, hours, day of month
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `power_fail_int_enable` | established |  |  | Power-fail interrupt enable. |
-| 6 | `alarm_int_enable` | established |  |  | Alarm match raises the interrupt output. |
-| 5 | `cmp_day_of_week` | established |  |  | Compare day of week. |
-| 4 | `cmp_month` | established |  |  | Compare month. |
-| 3 | `cmp_day_of_month` | established |  |  | Compare day of month. |
-| 2 | `cmp_hours` | established |  |  | Compare hours. |
-| 1 | `cmp_minutes` | established |  |  | Compare minutes. |
-| 0 | `cmp_seconds` | established |  |  | Compare seconds. |
+| 7 | `power_fail_int_enable` | established |  | DP8573A data sheet interrupt control register 1; IRIX dp8573clk.h ck_int1ctl and RTC_INT1INIT; kernel.o 0x518c; PROM 0xbfc2c7e8 (both write 80); ide rt_clock test writes the same | Power-fail interrupt enable. |
+| 6 | `alarm_int_enable` | established |  | DP8573A data sheet interrupt control register 1; IRIX dp8573clk.h ck_int1ctl and RTC_INT1INIT; kernel.o 0x518c; PROM 0xbfc2c7e8 (both write 80); ide rt_clock test writes the same | Alarm match raises the interrupt output. |
+| 5 | `cmp_day_of_week` | established |  | DP8573A data sheet interrupt control register 1; IRIX dp8573clk.h ck_int1ctl and RTC_INT1INIT; kernel.o 0x518c; PROM 0xbfc2c7e8 (both write 80); ide rt_clock test writes the same | Compare day of week. |
+| 4 | `cmp_month` | established |  | DP8573A data sheet interrupt control register 1; IRIX dp8573clk.h ck_int1ctl and RTC_INT1INIT; kernel.o 0x518c; PROM 0xbfc2c7e8 (both write 80); ide rt_clock test writes the same | Compare month. |
+| 3 | `cmp_day_of_month` | established |  | DP8573A data sheet interrupt control register 1; IRIX dp8573clk.h ck_int1ctl and RTC_INT1INIT; kernel.o 0x518c; PROM 0xbfc2c7e8 (both write 80); ide rt_clock test writes the same | Compare day of month. |
+| 2 | `cmp_hours` | established |  | DP8573A data sheet interrupt control register 1; IRIX dp8573clk.h ck_int1ctl and RTC_INT1INIT; kernel.o 0x518c; PROM 0xbfc2c7e8 (both write 80); ide rt_clock test writes the same | Compare hours. |
+| 1 | `cmp_minutes` | established |  | DP8573A data sheet interrupt control register 1; IRIX dp8573clk.h ck_int1ctl and RTC_INT1INIT; kernel.o 0x518c; PROM 0xbfc2c7e8 (both write 80); ide rt_clock test writes the same | Compare minutes. |
+| 0 | `cmp_seconds` | established |  | DP8573A data sheet interrupt control register 1; IRIX dp8573clk.h ck_int1ctl and RTC_INT1INIT; kernel.o 0x518c; PROM 0xbfc2c7e8 (both write 80); ide rt_clock test writes the same | Compare seconds. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BAD_CLOCK_FLAG` | 0x1 | established |  | Bit of the hours compare RAM byte the IRIX kernel uses as its software flag that the clock date is not trustworthy. |
-| `EPOCH_YEAR` | 0x7b2 | established |  | Calendar year the year counter counts from in both IRIX and the PROM: the counter holds BCD years since 1970. |
-| `INT1_INIT` | 0x80 | established |  | Interrupt control 1 value both IRIX and the PROM write: only the power-fail interrupt enable set, all alarm compares off. |
-| `LANE_OFFSET` | 0x3 | established |  | Byte of each 4-byte slot that carries the register on a big-endian CPU. The header shifts word accesses by 0 on the R4000 board and by 24 otherwise (its comment names an older board, and NetBSD uses that lane on the older boards); the R3000 Indigo uses 3, per NetBSD. |
-| `RAM_TEST_A` | 0xa5 | established |  | Pattern the PROM writes to the hours compare RAM byte in its start-up RAM test. |
-| `RAM_TEST_B` | 0x5a | established |  | Pattern the PROM writes to the day-of-month compare RAM byte in the same test. |
-| `RT_RS` | 0x40 | established |  | Main status bit 6, register select, as the header names it. |
-| `RT_RUN` | 0x18 | established |  | Real time mode bits the IRIX header calls run: start (bit 3) plus interrupt-in-standby (bit 4). The kernel and PROM treat a clock whose mode register has neither bit set as not running. |
-| `RT_TIMSAV_ON` | 0x80 | established |  | Time save control bit 7, time save enable. |
-| `WINDOW_SIZE` | 0x80 | established |  | Bytes the 32 four-byte slots occupy, from the clock base. |
+| `BAD_CLOCK_FLAG` | 0x1 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Bit of the hours compare RAM byte the IRIX kernel uses as its software flag that the clock date is not trustworthy. |
+| `EPOCH_YEAR` | 0x7b2 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Calendar year the year counter counts from in both IRIX and the PROM: the counter holds BCD years since 1970. |
+| `INT1_INIT` | 0x80 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Interrupt control 1 value both IRIX and the PROM write: only the power-fail interrupt enable set, all alarm compares off. |
+| `LANE_OFFSET` | 0x3 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Byte of each 4-byte slot that carries the register on a big-endian CPU. The header shifts word accesses by 0 on the R4000 board and by 24 otherwise (its comment names an older board, and NetBSD uses that lane on the older boards); the R3000 Indigo uses 3, per NetBSD. |
+| `RAM_TEST_A` | 0xa5 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Pattern the PROM writes to the hours compare RAM byte in its start-up RAM test. |
+| `RAM_TEST_B` | 0x5a | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Pattern the PROM writes to the day-of-month compare RAM byte in the same test. |
+| `RT_RS` | 0x40 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Main status bit 6, register select, as the header names it. |
+| `RT_RUN` | 0x18 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Real time mode bits the IRIX header calls run: start (bit 3) plus interrupt-in-standby (bit 4). The kernel and PROM treat a clock whose mode register has neither bit set as not running. |
+| `RT_TIMSAV_ON` | 0x80 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Time save control bit 7, time save enable. |
+| `WINDOW_SIZE` | 0x80 | established | IRIX 6.5 IP20 clock header and kernel object, PROM 070-8116-004 (4.0.5D), National DP8573A data sheet (1993 RTC handbook) | Bytes the 32 four-byte slots occupy, from the clock base. |

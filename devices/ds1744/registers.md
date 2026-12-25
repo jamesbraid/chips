@@ -22,8 +22,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `ram` | 0x0 | rw | 8 | 32760 | chip1744 | unknown | inferred |  |
-| `clock` | 0x7ff8 | rw | 8 | 8 | chip1744 | unknown | established |  |
+| `ram` | 0x0 | rw | 8 | 32760 | chip1744 | unknown | inferred | Arithmetic on the clock placement below: the clock occupies the top eight bytes, so the rest of the range is read as RAM |
+| `clock` | 0x7ff8 | rw | 8 | 8 | chip1744 | unknown | established | Analog Devices/Maxim DS1744 datasheet, document 19-5502 revision 6/13, description of the clock placement (the clock occupies the top eight bytes of the array) |
 
 ### Register `ram`
 

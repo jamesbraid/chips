@@ -8,6 +8,7 @@
 Runs of consecutive Hub registers seen as one array each, so that the end of the run is data. Each array starts where the entries listed one by one in the other Hub units stop, so every offset has one name: those units name the first entries, an array here covers the rest and carries the layout all entries share. The offsets, names and counts come from the IRIX register headers and register table named in each entry.
 
 Unit `hub_windows`, macro prefix `HUB_WIN`.
+Default source: IRIX software (source not cited) register headers.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -16,9 +17,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `md_perf_cnt1` | 0x210018 | rw | 64 | 5 |  | unknown | inferred | Linux SN0 Hub memory/directory header: MD_PERF_CNT0 to MD_PERF_CNT5 |
-| `md_ureg0_2` | 0x220010 | rw | 64 | 6 |  | 0x0 (established) | inferred | Linux SN0 Hub memory/directory header: MD_UREG0_0 to MD_UREG0_7 |
-| `iio_ioprb_8` | 0x4001a0 | rw | 64 | 8 |  | 0x1 (established) | inferred | Linux SN0 Hub I/O header: IIO_IOPRB_0 to IIO_IOPRB_F, IIO_NUM_IPRBS; the iprb_t structure |
-| `iio_prte_1` | 0x400310 | rw | 64 | 7 |  | 0x0 (established) | inferred | Linux SN0 Hub I/O header: IIO_PRTE_0, IIO_PRTE(x), IIO_NUM_PRTES; the iprte_a structure |
+| `md_ureg0_2` | 0x220010 | rw | 64 | 6 |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, registers MD_UREG0_0 to MD_UREG0_7 (field reset values are the system reset initial values; entries that see another register share its fields)) | inferred | Linux SN0 Hub memory/directory header: MD_UREG0_0 to MD_UREG0_7 |
+| `iio_ioprb_8` | 0x4001a0 | rw | 64 | 8 |  | 0x1 (established; IRIX 6.5.7 source, the Hub hardware-register description table, registers II_IPRB0 and II_IPRB8 to II_IPRBF (field reset values are the system reset initial values; entries that see another register share its fields)) | inferred | Linux SN0 Hub I/O header: IIO_IOPRB_0 to IIO_IOPRB_F, IIO_NUM_IPRBS; the iprb_t structure |
+| `iio_prte_1` | 0x400310 | rw | 64 | 7 |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, registers II_IPRTE0 to II_IPRTE7 (field reset values are the system reset initial values; entries that see another register share its fields)) | inferred | Linux SN0 Hub I/O header: IIO_PRTE_0, IIO_PRTE(x), IIO_NUM_PRTES; the iprte_a structure |
 
 ### Register `md_perf_cnt1`
 
@@ -67,25 +68,25 @@ Array of 7 registers, stride 8.
 
 | Label | Value | Grade | Source |
 |---|---|---|---|
-| `normal` | 0 | established |  |
-| `collect_a` | 1 | established |  |
-| `service_a` | 2 | established |  |
-| `service_b` | 3 | established |  |
+| `normal` | 0 | established | IRIX software (source not cited) register headers |
+| `collect_a` | 1 | established | IRIX software (source not cited) register headers |
+| `service_a` | 2 | established | IRIX software (source not cited) register headers |
+| `service_b` | 3 | established | IRIX software (source not cited) register headers |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BWIN_INDEX_BITS` | 0x3 | established |  | Bits that index a big window. |
-| `BWIN_SIZE_BITS_M_MODE` | 0x1d | established |  | Size of a big I/O window in address bits, M mode (512 MiB). |
-| `BWIN_SIZE_BITS_N_MODE` | 0x1c | established |  | Size of a big I/O window in address bits, N mode (256 MiB). |
-| `HUB_REGISTER_WIDGET` | 0x1 | established |  | Small window the Hub's own registers sit in. |
-| `HUB_REGISTER_WINDOW_SIZE` | 0x800000 | established |  | Size of the Hub register window, 8 MiB, from the header's IALIAS_SIZE. |
-| `NASID_BITS_M_MODE` | 0x8 | established |  | Node number width, M mode (mask 0xff). |
-| `NASID_BITS_N_MODE` | 0x9 | established |  | Node number width, N mode (mask 0x1ff). |
-| `NASID_LOCAL_BITS` | 0x4 | established |  | Low bits of a node number that name a node within its meta region. |
-| `NASID_SHIFT_M_MODE` | 0x20 | established |  | Shift of the node number in a physical address, M mode. |
-| `NASID_SHIFT_N_MODE` | 0x1f | established |  | Shift of the node number in a physical address, N mode. |
-| `NODE_SIZE_BITS_M_MODE` | 0x20 | established |  | Address bits per node in M mode, from the header; a node's address space is 4 GiB. |
-| `NODE_SIZE_BITS_N_MODE` | 0x1f | established |  | Address bits per node in N mode. |
-| `SWIN_SIZE_BITS` | 0x18 | established |  | Size of a small I/O window in address bits (16 MiB). |
+| `BWIN_INDEX_BITS` | 0x3 | established | IRIX software (source not cited) register headers | Bits that index a big window. |
+| `BWIN_SIZE_BITS_M_MODE` | 0x1d | established | IRIX software (source not cited) register headers | Size of a big I/O window in address bits, M mode (512 MiB). |
+| `BWIN_SIZE_BITS_N_MODE` | 0x1c | established | IRIX software (source not cited) register headers | Size of a big I/O window in address bits, N mode (256 MiB). |
+| `HUB_REGISTER_WIDGET` | 0x1 | established | IRIX software (source not cited) register headers | Small window the Hub's own registers sit in. |
+| `HUB_REGISTER_WINDOW_SIZE` | 0x800000 | established | IRIX software (source not cited) register headers | Size of the Hub register window, 8 MiB, from the header's IALIAS_SIZE. |
+| `NASID_BITS_M_MODE` | 0x8 | established | IRIX software (source not cited) register headers | Node number width, M mode (mask 0xff). |
+| `NASID_BITS_N_MODE` | 0x9 | established | IRIX software (source not cited) register headers | Node number width, N mode (mask 0x1ff). |
+| `NASID_LOCAL_BITS` | 0x4 | established | IRIX software (source not cited) register headers | Low bits of a node number that name a node within its meta region. |
+| `NASID_SHIFT_M_MODE` | 0x20 | established | IRIX software (source not cited) register headers | Shift of the node number in a physical address, M mode. |
+| `NASID_SHIFT_N_MODE` | 0x1f | established | IRIX software (source not cited) register headers | Shift of the node number in a physical address, N mode. |
+| `NODE_SIZE_BITS_M_MODE` | 0x20 | established | IRIX software (source not cited) register headers | Address bits per node in M mode, from the header; a node's address space is 4 GiB. |
+| `NODE_SIZE_BITS_N_MODE` | 0x1f | established | IRIX software (source not cited) register headers | Address bits per node in N mode. |
+| `SWIN_SIZE_BITS` | 0x18 | established | IRIX software (source not cited) register headers | Size of a small I/O window in address bits (16 MiB). |

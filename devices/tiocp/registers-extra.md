@@ -8,6 +8,7 @@
 SGI's Linux Altix platform code (v5.3) defines the TIOCP register block as struct tiocp. The census unit holds the offsets the shipped IRIX accessors reach; this unit holds what the header defines beyond them and the constants of the provider. Names, offsets and layouts are software definitions.
 
 Unit `tiocp_extra`, macro prefix `TIOCP`.
+Default source: SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tiocp.h, pcibr_provider.h, arch/ia64/sn/pci/pcibr/.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,41 +16,41 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `stat` | 0x8 | rw | 64 |  |  | unknown | established |  |
-| `err_upper` | 0x10 | rw | 64 |  |  | unknown | established |  |
-| `intr_upper` | 0x30 | rw | 64 |  |  | unknown | established |  |
-| `tst_pin_ctrl` | 0x70 | rw | 64 |  |  | unknown | established |  |
-| `pci_err_upper` | 0xd0 | rw | 64 |  |  | unknown | established |  |
-| `buf_addr_match_upper` | 0x300 | rw | 64 | 16 |  | unknown | established |  |
-| `buf_addr_match_lower` | 0x308 | rw | 64 | 16 |  | unknown | established |  |
-| `buf_count_flush_w_touch` | 0x400 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_count_flush_wo_touch` | 0x408 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_count_inflight` | 0x410 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_count_prefetch` | 0x418 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_count_total_pci_retry` | 0x420 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_count_max_pci_retry` | 0x428 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_count_max_latency` | 0x430 | rw | 64 | 8 |  | unknown | established |  |
-| `buf_count_clear_all` | 0x438 | rw | 64 | 8 |  | unknown | established |  |
-| `pcix_timeout` | 0x638 | rw | 64 |  |  | unknown | established |  |
-| `ct_debug_ctl` | 0x700 | rw | 64 |  |  | unknown | established |  |
-| `br_debug_ctl` | 0x708 | rw | 64 |  |  | unknown | established |  |
-| `mux3_debug_ctl` | 0x710 | rw | 64 |  |  | unknown | established |  |
-| `mux4_debug_ctl` | 0x718 | rw | 64 |  |  | unknown | established |  |
-| `mux5_debug_ctl` | 0x720 | rw | 64 |  |  | unknown | established |  |
-| `mux6_debug_ctl` | 0x728 | rw | 64 |  |  | unknown | established |  |
-| `mux7_debug_ctl` | 0x730 | rw | 64 |  |  | unknown | established |  |
-| `pcix_read_buf_64_cp_buf_addr` | 0xa00 | rw | 64 | 16 |  | unknown | established |  |
-| `pcix_read_buf_64_cp_buf_attr` | 0xa08 | rw | 64 | 16 |  | unknown | established |  |
-| `pcix_write_buf_64_cp_buf_addr` | 0xb00 | rw | 64 | 8 |  | unknown | established |  |
-| `pcix_write_buf_64_cp_buf_attr` | 0xb08 | rw | 64 | 8 |  | unknown | established |  |
-| `pcix_write_buf_64_cp_buf_valid` | 0xb10 | rw | 64 | 8 |  | unknown | established |  |
-| `int_ate_mp` | 0x14000 | rw | 64 | 1024 |  | unknown | established |  |
-| `wr_req_lower` | 0x18000 | rw | 64 | 256 |  | unknown | established |  |
-| `wr_req_upper` | 0x18800 | rw | 64 | 256 |  | unknown | established |  |
-| `wr_req_parity` | 0x19000 | rw | 64 | 256 |  | unknown | established |  |
-| `rd_resp_lower` | 0x1c000 | rw | 64 | 512 |  | unknown | established |  |
-| `rd_resp_upper` | 0x1d000 | rw | 64 | 512 |  | unknown | established |  |
-| `rd_resp_parity` | 0x1e000 | rw | 64 | 512 |  | unknown | established |  |
+| `stat` | 0x8 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `err_upper` | 0x10 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `intr_upper` | 0x30 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `tst_pin_ctrl` | 0x70 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `pci_err_upper` | 0xd0 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_addr_match_upper` | 0x300 | rw | 64 | 16 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_addr_match_lower` | 0x308 | rw | 64 | 16 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_count_flush_w_touch` | 0x400 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_count_flush_wo_touch` | 0x408 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_count_inflight` | 0x410 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_count_prefetch` | 0x418 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_count_total_pci_retry` | 0x420 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_count_max_pci_retry` | 0x428 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_count_max_latency` | 0x430 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `buf_count_clear_all` | 0x438 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `pcix_timeout` | 0x638 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `ct_debug_ctl` | 0x700 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `br_debug_ctl` | 0x708 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `mux3_debug_ctl` | 0x710 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `mux4_debug_ctl` | 0x718 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `mux5_debug_ctl` | 0x720 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `mux6_debug_ctl` | 0x728 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `mux7_debug_ctl` | 0x730 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `pcix_read_buf_64_cp_buf_addr` | 0xa00 | rw | 64 | 16 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `pcix_read_buf_64_cp_buf_attr` | 0xa08 | rw | 64 | 16 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `pcix_write_buf_64_cp_buf_addr` | 0xb00 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `pcix_write_buf_64_cp_buf_attr` | 0xb08 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `pcix_write_buf_64_cp_buf_valid` | 0xb10 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `int_ate_mp` | 0x14000 | rw | 64 | 1024 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `wr_req_lower` | 0x18000 | rw | 64 | 256 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `wr_req_upper` | 0x18800 | rw | 64 | 256 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `wr_req_parity` | 0x19000 | rw | 64 | 256 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `rd_resp_lower` | 0x1c000 | rw | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `rd_resp_upper` | 0x1d000 | rw | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
+| `rd_resp_parity` | 0x1e000 | rw | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp) |
 
 ### Register `stat`
 
@@ -239,14 +240,14 @@ Array of 512 registers, stride 8.
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `ATE` | 64 | established |  |
-| `CONTROL_BITS` | 64 | established |  |
-| `DEVICE_BITS` | 64 | established |  |
-| `ID` | 32 | established |  |
-| `INT_ADDR` | 64 | established |  |
-| `INT_PIN_BITS` | 64 | established |  |
-| `PCI32_MAPPED_ADDR` | 32 | established |  |
-| `PCI64_DMA_ADDR` | 64 | established |  |
+| `ATE` | 64 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_ATE_*), arch/ia64/sn/pci/pcibr/pcibr_dma.c |
+| `CONTROL_BITS` | 64 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCIBR_CTRL_PAGE_SIZE), arch/ia64/sn/pci/pcibr/pcibr_provider.c (pcibr_bus_fixup) |
+| `DEVICE_BITS` | 64 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCIBR_DEV_SWAP_DIR), pcibr_dma.c (pcibr_dmamap_ate32) |
+| `ID` | 32 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/sn/include/xtalk/xwidgetdev.h (WIDGET_*), arch/ia64/include/asm/sn/pcibr_provider.h |
+| `INT_ADDR` | 64 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (TIOCP_HOST_INTR_ADDR), arch/ia64/sn/pci/pcibr/pcibr_reg.c (pcireg_intr_addr_addr_set) |
+| `INT_PIN_BITS` | 64 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/sn/pci/pcibr/pcibr_provider.c (pcibr_target_interrupt, pcibr_force_interrupt), pcibr_reg.c |
+| `PCI32_MAPPED_ADDR` | 32 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_MAPPED_BASE, ATE_SWAPSHIFT), pcibr_dma.c (pcibr_dmamap_ate32) |
+| `PCI64_DMA_ADDR` | 64 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI64_ATTR_*), tiocp.h, arch/ia64/sn/pci/pcibr/pcibr_dma.c (pcibr_dmatrans_direct64) |
 
 ### Word `ATE`
 
@@ -254,11 +255,11 @@ Low flag bits of an internal address translation entry, the 64-bit word the prov
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `bar` | established |  |  | BAR attribute, set for consistent mappings; the code does not expand the name. |
-| 3 | `pref` | established |  |  | Prefetch. The kernel clears it in PCI-X mode. |
-| 2 | `msi` | established |  |  | Mapping is for a message-signalled interrupt. |
-| 1 | `pio` | established |  |  | TIOCP only: programmed I/O. Set together with msi when the mapping is for a message-signalled interrupt. |
-| 0 | `valid` | established |  |  | Entry valid. |
+| 4 | `bar` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_ATE_*), arch/ia64/sn/pci/pcibr/pcibr_dma.c | BAR attribute, set for consistent mappings; the code does not expand the name. |
+| 3 | `pref` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_ATE_*), arch/ia64/sn/pci/pcibr/pcibr_dma.c | Prefetch. The kernel clears it in PCI-X mode. |
+| 2 | `msi` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_ATE_*), arch/ia64/sn/pci/pcibr/pcibr_dma.c | Mapping is for a message-signalled interrupt. |
+| 1 | `pio` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_ATE_*), arch/ia64/sn/pci/pcibr/pcibr_dma.c | TIOCP only: programmed I/O. Set together with msi when the mapping is for a message-signalled interrupt. |
+| 0 | `valid` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_ATE_*), arch/ia64/sn/pci/pcibr/pcibr_dma.c | Entry valid. |
 
 ### Word `CONTROL_BITS`
 
@@ -266,7 +267,7 @@ The one bit of the control register (census register at 0x20, `cp_control`) that
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 21 | `page_size` | established |  |  | I/O page size: the provider clears it for kernel pages below 16 KiB (4 KiB I/O pages) and sets it otherwise (16 KiB). |
+| 21 | `page_size` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCIBR_CTRL_PAGE_SIZE), arch/ia64/sn/pci/pcibr/pcibr_provider.c (pcibr_bus_fixup) | I/O page size: the provider clears it for kernel pages below 16 KiB (4 KiB I/O pages) and sets it otherwise (16 KiB). |
 
 ### Word `DEVICE_BITS`
 
@@ -274,7 +275,7 @@ The one bit of a device register (`cp_device[n]`) the Linux provider tests. It t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19 | `swap_dir` | established |  |  | Direct-mapped swap: when set the provider sets the swap bit in the 32-bit mapped address it hands out. |
+| 19 | `swap_dir` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCIBR_DEV_SWAP_DIR), pcibr_dma.c (pcibr_dmamap_ate32) | Direct-mapped swap: when set the provider sets the swap bit in the 32-bit mapped address it hands out. |
 
 ### Word `ID`
 
@@ -282,9 +283,9 @@ Widget identification word as the Linux code splits every Crosstalk-style widget
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `rev` | established |  |  | Revision. The flush workaround is keyed by the revision of the TIO, not of this widget. |
-| 27:12 | `part` | established |  |  |  |
-| 11:1 | `mfg` | established |  |  |  |
+| 31:28 | `rev` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/sn/include/xtalk/xwidgetdev.h (WIDGET_*), arch/ia64/include/asm/sn/pcibr_provider.h | Revision. The flush workaround is keyed by the revision of the TIO, not of this widget. |
+| 27:12 | `part` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/sn/include/xtalk/xwidgetdev.h (WIDGET_*), arch/ia64/include/asm/sn/pcibr_provider.h |  |
+| 11:1 | `mfg` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/sn/include/xtalk/xwidgetdev.h (WIDGET_*), arch/ia64/include/asm/sn/pcibr_provider.h |  |
 
 ### Word `INT_ADDR`
 
@@ -292,7 +293,7 @@ Per-pin interrupt address register (`cp_int_addr[n]`). The provider clears the d
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 53:0 | `addr` | established |  |  | Destination address of the interrupt write; 48 bits on the PIC. |
+| 53:0 | `addr` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (TIOCP_HOST_INTR_ADDR), arch/ia64/sn/pci/pcibr/pcibr_reg.c (pcireg_intr_addr_addr_set) | Destination address of the interrupt write; 48 bits on the PIC. |
 
 ### Word `INT_PIN_BITS`
 
@@ -300,7 +301,7 @@ Layout of the interrupt enable register: one bit per bridge interrupt pin (the s
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:0 | `pin` | established |  |  | Pin n at bit n, n from 0 to 7 (the arrays have eight entries). |
+| 7:0 | `pin` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/sn/pci/pcibr/pcibr_provider.c (pcibr_target_interrupt, pcibr_force_interrupt), pcibr_reg.c | Pin n at bit n, n from 0 to 7 (the arrays have eight entries). |
 
 ### Word `PCI32_MAPPED_ADDR`
 
@@ -308,7 +309,7 @@ A 32-bit bus address the provider hands out for a translation-entry mapping: 0x4
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29 | `swap` | established |  |  | Swap on: set by the provider when the device register has its direction-swap bit. |
+| 29 | `swap` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_MAPPED_BASE, ATE_SWAPSHIFT), pcibr_dma.c (pcibr_dmamap_ate32) | Swap on: set by the provider when the device register has its direction-swap bit. |
 
 ### Word `PCI64_DMA_ADDR`
 
@@ -316,27 +317,27 @@ The 64-bit direct DMA address a device is given: the DMA view of the memory addr
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 61:60 | `cmdtype` | established |  |  | Command type: 1 memory, 3 message-signalled interrupt (constants PCI64_CMDTYPE_MEM and _MSI). |
-| 59 | `pref` | established |  |  | Prefetch. The kernel clears it in PCI-X mode. |
-| 58 | `prec` | established |  |  | PREC attribute. Declared; no code read sets it. |
-| 57 | `virtual` | established |  |  | Virtual channel 1. The kernel sets it in conventional PCI mode for functions other than zero. |
-| 56 | `bar` | established |  |  | BAR attribute, set for consistent mappings; the code does not expand the name. |
-| 55 | `swap` | established |  |  | Byte swap. Declared; no code read sets it. |
-| 54 | `virtual1` | established |  |  | Second virtual-channel bit. Declared; no code read sets it. |
+| 61:60 | `cmdtype` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI64_ATTR_*), tiocp.h, arch/ia64/sn/pci/pcibr/pcibr_dma.c (pcibr_dmatrans_direct64) | Command type: 1 memory, 3 message-signalled interrupt (constants PCI64_CMDTYPE_MEM and _MSI). |
+| 59 | `pref` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI64_ATTR_*), tiocp.h, arch/ia64/sn/pci/pcibr/pcibr_dma.c (pcibr_dmatrans_direct64) | Prefetch. The kernel clears it in PCI-X mode. |
+| 58 | `prec` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI64_ATTR_*), tiocp.h, arch/ia64/sn/pci/pcibr/pcibr_dma.c (pcibr_dmatrans_direct64) | PREC attribute. Declared; no code read sets it. |
+| 57 | `virtual` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI64_ATTR_*), tiocp.h, arch/ia64/sn/pci/pcibr/pcibr_dma.c (pcibr_dmatrans_direct64) | Virtual channel 1. The kernel sets it in conventional PCI mode for functions other than zero. |
+| 56 | `bar` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI64_ATTR_*), tiocp.h, arch/ia64/sn/pci/pcibr/pcibr_dma.c (pcibr_dmatrans_direct64) | BAR attribute, set for consistent mappings; the code does not expand the name. |
+| 55 | `swap` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI64_ATTR_*), tiocp.h, arch/ia64/sn/pci/pcibr/pcibr_dma.c (pcibr_dmatrans_direct64) | Byte swap. Declared; no code read sets it. |
+| 54 | `virtual1` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI64_ATTR_*), tiocp.h, arch/ia64/sn/pci/pcibr/pcibr_dma.c (pcibr_dmatrans_direct64) | Second virtual-channel bit. Declared; no code read sets it. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `ATE_MSI` | 0x4 | established |  | Bit 2 of a translation entry: message-signalled interrupt. |
-| `ATE_PIO` | 0x2 | established |  | Bit 1 of a translation entry on the TIOCP: programmed I/O. The kernel sets it together with the MSI bit when mapping for a message-signalled interrupt. The same bit is "coherent" on the PIC. |
-| `CFG_TYPE0_BASE` | 0x21000 | established |  | Base of seven type-0 configuration windows of 0x1000 bytes (eight functions of 0x100 each); the 0x1000 bytes just below it are the host device window, marked not used. The PIC has eight windows from the lower base. |
-| `CFG_TYPE1_BASE` | 0x28000 | established |  | Base of the 0x1000-byte type-1 configuration window. |
-| `DEVIO_BASE` | 0x200000 | established |  | Six device I/O spaces of 1 MiB from here to 0x7fffff. Device n uses raw window 2n for n below 2 and n + 2 otherwise, so devices 0 to 3 are windows 0, 2, 4, 5. |
-| `DEVIO_FLUSH_BASE` | 0xa00000 | established |  | The same six spaces again with flush, 1 MiB each from here to 0xbfffff, same window numbering. |
-| `HOST_INTR_ADDR_MASK` | 0x3fffffffffffff | established |  | Mask of the destination address field of a per-pin interrupt address register: 54 bits on the TIOCP, 48 on the PIC. |
-| `PCI64_CMDTYPE_MEM` | 0x1000000000000000 | established |  | Command type 1, memory, in bits 61:60 of a 64-bit direct address. Instead of the PIC's target widget field. |
-| `PCI64_CMDTYPE_MSI` | 0x3000000000000000 | established |  | Command type 3, message-signalled interrupt, in bits 61:60. |
-| `PCIX_SPECIAL_CYCLE_BASE` | 0x40000 | established |  | Eight-byte PCI-X special cycle window. |
-| `PCI_IACK_BASE` | 0x30000 | established |  | Eight-byte PCI interrupt acknowledge window. |
-| `WAR_PV907516` | 0x2 | established |  | Workaround mask keyed by the TIO's revision number (one bit per revision): on revision 1 the kernel must not read the per-device write-request flush register (cp_wr_req_buf) for read-ordering. On other revisions that read is the ordering primitive. |
+| `ATE_MSI` | 0x4 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_ATE_MSI) | Bit 2 of a translation entry: message-signalled interrupt. |
+| `ATE_PIO` | 0x2 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PCI32_ATE_PIO, comment TIOCP ASIC ONLY) | Bit 1 of a translation entry on the TIOCP: programmed I/O. The kernel sets it together with the MSI bit when mapping for a message-signalled interrupt. The same bit is "coherent" on the PIC. |
+| `CFG_TYPE0_BASE` | 0x21000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (cp_type0_cfg_dev[7]) | Base of seven type-0 configuration windows of 0x1000 bytes (eight functions of 0x100 each); the 0x1000 bytes just below it are the host device window, marked not used. The PIC has eight windows from the lower base. |
+| `CFG_TYPE1_BASE` | 0x28000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (cp_type1_cfg) | Base of the 0x1000-byte type-1 configuration window. |
+| `DEVIO_BASE` | 0x200000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (cp_devio_raw[6], cp_devio(n)) | Six device I/O spaces of 1 MiB from here to 0x7fffff. Device n uses raw window 2n for n below 2 and n + 2 otherwise, so devices 0 to 3 are windows 0, 2, 4, 5. |
+| `DEVIO_FLUSH_BASE` | 0xa00000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (cp_devio_raw_flush[6], cp_devio_flush(n)) | The same six spaces again with flush, 1 MiB each from here to 0xbfffff, same window numbering. |
+| `HOST_INTR_ADDR_MASK` | 0x3fffffffffffff | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (TIOCP_HOST_INTR_ADDR) | Mask of the destination address field of a per-pin interrupt address register: 54 bits on the TIOCP, 48 on the PIC. |
+| `PCI64_CMDTYPE_MEM` | 0x1000000000000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (TIOCP_PCI64_CMDTYPE_MEM) | Command type 1, memory, in bits 61:60 of a 64-bit direct address. Instead of the PIC's target widget field. |
+| `PCI64_CMDTYPE_MSI` | 0x3000000000000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (TIOCP_PCI64_CMDTYPE_MSI) | Command type 3, message-signalled interrupt, in bits 61:60. |
+| `PCIX_SPECIAL_CYCLE_BASE` | 0x40000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (cp_pcix_cycle) | Eight-byte PCI-X special cycle window. |
+| `PCI_IACK_BASE` | 0x30000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (cp_pci_iack) | Eight-byte PCI interrupt acknowledge window. |
+| `WAR_PV907516` | 0x2 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pcibr_provider.h (PV907516) | Workaround mask keyed by the TIO's revision number (one bit per revision): on revision 1 the kernel must not read the per-device write-request flush register (cp_wr_req_buf) for read-ordering. On other revisions that read is the ordering primitive. |

@@ -28,18 +28,18 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `cnfgb` | 0x1 | r | 8 |  | ecpcs | unknown | established |  |
-| `ecr` | 0x2 | rw | 8 |  | ecpcs | unknown | established |  |
-| `cnfga` | 0x0 | r | 8 |  | ecpcs_cfg | 0x1f | established |  |
-| `pp_fifo` | 0x0 | rw | 8 |  | ecpcs_cfifo | unknown | established |  |
-| `ecp_dfifo` | 0x0 | rw | 8 |  | ecpcs_ecp | unknown | established |  |
-| `test_fifo` | 0x0 | rw | 8 |  | ecpcs_tfifo | unknown | established |  |
-| `data` | 0x0 | rw | 8 |  | ppcs | unknown | established |  |
-| `dsr` | 0x1 | r | 8 |  | ppcs | unknown | established |  |
-| `dcr` | 0x2 | rw | 8 |  | ppcs | 0xc0 | established |  |
-| `epp_addr` | 0x3 | rw | 8 |  | ppcs | unknown | established |  |
-| `epp_data` | 0x4 | rw | 8 | 4 | ppcs | unknown | established |  |
-| `ecp_afifo` | 0x0 | w | 8 |  | ppcs_ecp | unknown | established |  |
+| `cnfgb` | 0x1 | r | 8 |  | ecpcs | unknown | established | TI TL16PIR552 datasheet, p. 44 |
+| `ecr` | 0x2 | rw | 8 |  | ecpcs | unknown | established | TI TL16PIR552 datasheet, p. 45 |
+| `cnfga` | 0x0 | r | 8 |  | ecpcs_cfg | 0x1f (TI TL16PIR552 datasheet, p. 44) | established | TI TL16PIR552 datasheet, p. 44 |
+| `pp_fifo` | 0x0 | rw | 8 |  | ecpcs_cfifo | unknown | established | TI TL16PIR552 datasheet, p. 45 |
+| `ecp_dfifo` | 0x0 | rw | 8 |  | ecpcs_ecp | unknown | established | TI TL16PIR552 datasheet, Table 15 p. 43 and ECPDFIFO text p. 44 |
+| `test_fifo` | 0x0 | rw | 8 |  | ecpcs_tfifo | unknown | established | TI TL16PIR552 datasheet, TFIFO text p. 45; test-mode description p. 41 |
+| `data` | 0x0 | rw | 8 |  | ppcs | unknown | established | TI TL16PIR552 datasheet, parallel-port register table, p. 43 |
+| `dsr` | 0x1 | r | 8 |  | ppcs | unknown | established | TI TL16PIR552 datasheet, p. 43 |
+| `dcr` | 0x2 | rw | 8 |  | ppcs | 0xc0 (TI TL16PIR552 datasheet, Table 17, p. 44 (default column: bits 7 and 6 one, bits 5 to 0 zero)) | established | TI TL16PIR552 datasheet, p. 44 |
+| `epp_addr` | 0x3 | rw | 8 |  | ppcs | unknown | established | TI TL16PIR552 datasheet, pp. 43-44 |
+| `epp_data` | 0x4 | rw | 8 | 4 | ppcs | unknown | established | TI TL16PIR552 datasheet, pp. 43-44 |
+| `ecp_afifo` | 0x0 | w | 8 |  | ppcs_ecp | unknown | established | TI TL16PIR552 datasheet, p. 43 |
 
 ### Register `cnfgb`
 
@@ -47,10 +47,10 @@ Configuration register B, read only. Its IRQ-line sample bit depends on the boar
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `compression` | established |  |  | Compression. Reads zero: compression is unsupported. |
-| 6 | `irq_line_sample` | established |  |  | Samples the IRQ line. The sampled value depends on the board. |
-| 5:3 | `irq_select` | established | cnfgb_irq_select (irq7=1) |  | Reports the IRQ selection. Reads 001, which the datasheet names IRQ7. |
-| 2:0 | `dma_select` | established | cnfgb_dma_select (dma3=3) |  | Reports the DMA channel selection. Reads 011, which the datasheet names DMA channel 3. |
+| 7 | `compression` | established |  | TI TL16PIR552 datasheet, p. 44 | Compression. Reads zero: compression is unsupported. |
+| 6 | `irq_line_sample` | established |  | TI TL16PIR552 datasheet, p. 44 | Samples the IRQ line. The sampled value depends on the board. |
+| 5:3 | `irq_select` | established | cnfgb_irq_select (irq7=1) | TI TL16PIR552 datasheet, p. 44 | Reports the IRQ selection. Reads 001, which the datasheet names IRQ7. |
+| 2:0 | `dma_select` | established | cnfgb_dma_select (dma3=3) | TI TL16PIR552 datasheet, p. 44 | Reports the DMA channel selection. Reads 011, which the datasheet names DMA channel 3. |
 
 ### Register `ecr`
 
@@ -58,12 +58,12 @@ Extended control register. Table 20 has no reset column; the mode summary (Table
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:5 | `mode` | established | ecr_mode (standard=0, bidirectional=1, parallel_fifo=2, ecp=3, epp=4, reserved=5, test_fifo=6, configuration=7) |  | Mode select. The value decides which register the chip-select offsets 0 and 1 answer as. |
-| 4 | `ecp_fault_irq_disable` | established |  |  | In ECP mode, zero enables the interrupt on a falling FAULT edge. |
-| 3 | `dma_enable` | established |  |  | Enables DMA. |
-| 2 | `service_intr_disable` | established |  |  | One disables DMA and all service interrupts. |
-| 1 | `fifo_full` | established |  |  | FIFO full. Read only. |
-| 0 | `fifo_empty` | established |  |  | FIFO empty. Read only. |
+| 7:5 | `mode` | established | ecr_mode (standard=0, bidirectional=1, parallel_fifo=2, ecp=3, epp=4, reserved=5, test_fifo=6, configuration=7) | TI TL16PIR552 datasheet, p. 45 | Mode select. The value decides which register the chip-select offsets 0 and 1 answer as. |
+| 4 | `ecp_fault_irq_disable` | established |  | TI TL16PIR552 datasheet, p. 45 | In ECP mode, zero enables the interrupt on a falling FAULT edge. |
+| 3 | `dma_enable` | established |  | TI TL16PIR552 datasheet, p. 45 | Enables DMA. |
+| 2 | `service_intr_disable` | established |  | TI TL16PIR552 datasheet, p. 45 | One disables DMA and all service interrupts. |
+| 1 | `fifo_full` | established |  | TI TL16PIR552 datasheet, p. 45 | FIFO full. Read only. |
+| 0 | `fifo_empty` | established |  | TI TL16PIR552 datasheet, p. 45 | FIFO empty. Read only. |
 
 ### Register `cnfga`
 
@@ -71,8 +71,8 @@ Configuration register A, read only. It reads the constant with the implementati
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:4 | `impl_id` | established |  |  | Implementation ID. Always reads 0001, the 8-bit implementation with a one-byte PWord. |
-| 3:0 | `reserved_low` | established |  |  | Reserved. Reads as ones. |
+| 7:4 | `impl_id` | established |  | TI TL16PIR552 datasheet, p. 44 | Implementation ID. Always reads 0001, the 8-bit implementation with a one-byte PWord. |
+| 3:0 | `reserved_low` | established |  | TI TL16PIR552 datasheet, p. 44 | Reserved. Reads as ones. |
 
 ### Register `pp_fifo`
 
@@ -96,14 +96,14 @@ Status inputs, plus the PRINT and EPP TIMEOUT status. PRINT clears on a rising A
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `busy` | established |  |  | Inverse of the BUSY input. |
-| 6 | `ack` | established |  |  | The ACK input. |
-| 5 | `perror` | established |  |  | The PERROR input. |
-| 4 | `select_in` | established |  |  | The SELECT input. |
-| 3 | `fault` | established |  |  | The FAULT input. |
-| 2 | `print_intr` | established |  |  | Print interrupt. Cleared by the rising edge of ACK, set by a read of this register. |
-| 1 | `reserved_1` | established |  |  | Reserved. Default zero. |
-| 0 | `timeout` | established |  |  | Set when the 10 microsecond EPP timeout occurs, if enabled. Cleared by any write to this register. |
+| 7 | `busy` | established |  | TI TL16PIR552 datasheet, Table 16, p. 43 | Inverse of the BUSY input. |
+| 6 | `ack` | established |  | TI TL16PIR552 datasheet, Table 16, p. 43 | The ACK input. |
+| 5 | `perror` | established |  | TI TL16PIR552 datasheet, Table 16, p. 43 | The PERROR input. |
+| 4 | `select_in` | established |  | TI TL16PIR552 datasheet, Table 16, p. 43 | The SELECT input. |
+| 3 | `fault` | established |  | TI TL16PIR552 datasheet, Table 16, p. 43 | The FAULT input. |
+| 2 | `print_intr` | established |  | TI TL16PIR552 datasheet, Table 16, p. 43 | Print interrupt. Cleared by the rising edge of ACK, set by a read of this register. |
+| 1 | `reserved_1` | established |  | TI TL16PIR552 datasheet, Table 16, p. 43 | Reserved. Default zero. |
+| 0 | `timeout` | established |  | TI TL16PIR552 datasheet, Table 16, p. 43 | Set when the 10 microsecond EPP timeout occurs, if enabled. Cleared by any write to this register. |
 
 ### Register `dcr`
 
@@ -111,13 +111,13 @@ Parallel control register.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `reserved_high` | established |  |  | Reserved. The default column gives both as one. |
-| 5 | `direction` | established |  |  | Direction. Puts the data lines in high impedance (reverse) when set. It has no effect in standard mode or in the parallel FIFO mode. |
-| 4 | `irq_on_ack` | established |  |  | Enables an interrupt on a rising ACK. |
-| 3 | `select_ctl` | established |  |  | Drives the SELECT control line. |
-| 2 | `init_ctl` | established |  |  | Drives the INIT control line. Active low: 0 drives INIT active, 1 inactive. |
-| 1 | `autofd_ctl` | established |  |  | Drives the AUTOFD control line. |
-| 0 | `strobe_ctl` | established |  |  | Drives the STROBE control line. |
+| 7:6 | `reserved_high` | established |  | TI TL16PIR552 datasheet, Table 17, p. 44 | Reserved. The default column gives both as one. |
+| 5 | `direction` | established |  | TI TL16PIR552 datasheet, p. 44 | Direction. Puts the data lines in high impedance (reverse) when set. It has no effect in standard mode or in the parallel FIFO mode. |
+| 4 | `irq_on_ack` | established |  | TI TL16PIR552 datasheet, p. 44 | Enables an interrupt on a rising ACK. |
+| 3 | `select_ctl` | established |  | TI TL16PIR552 datasheet, Table 17, p. 44 | Drives the SELECT control line. |
+| 2 | `init_ctl` | established |  | TI TL16PIR552 datasheet, Table 17, p. 44 | Drives the INIT control line. Active low: 0 drives INIT active, 1 inactive. |
+| 1 | `autofd_ctl` | established |  | TI TL16PIR552 datasheet, Table 17, p. 44 | Drives the AUTOFD control line. |
+| 0 | `strobe_ctl` | established |  | TI TL16PIR552 datasheet, Table 17, p. 44 | Drives the STROBE control line. |
 
 ### Register `epp_addr`
 

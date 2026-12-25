@@ -8,6 +8,7 @@
 The Indigo's audio converter and digital-audio interface logic. The R4000 board's PROM names it HAL1 and gives it the inventory label 'Iris Audio Processor'; the IRIX diagnostics call it the Actel part. It is NOT memory-mapped: the DSP56001 reaches it through its port B pins, and the MIPS only ever sees its effects through the DSP. This unit therefore describes the 16-register file the DSP microcode reads and writes, not a bus address range. Register n is selected by bits 11:8 of a port B word; bit 14 is a write strobe and bit 13 a read strobe (both idle high), and the data byte travels in bits 7:0. A write is three stores of the port word: strobe high, strobe low, strobe high. A read sets port B bits 14:8 to outputs and 7:0 to inputs, drops the read strobe, loads the pins, and raises the strobe again. Grades (established throughout: no HAL1 specification is held): established means the exact port word is in the PROM's shipped DSP program (4.0.5D and 4.0.5G; the register-write constants match the public source of the same program) or in the public IRIX source of the DSP diagnostics; inferred means a reasoned reading of what the value does; unknown means no software shows it. The meaning of each value rests on comments and call order in that software, not on a HAL1 specification, which is not held. Nothing was measured on a board. The prose is in devices/hal1/README.md.
 
 Unit `hal1`, macro prefix `HAL1`.
+Default source: PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program).
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -21,18 +22,18 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `adc_left` | 0x0 | w | 8 |  | hal1 | unknown | inferred |  |
-| `adc_right` | 0x1 | w | 8 |  | hal1 | unknown | inferred |  |
-| `aes_ctl` | 0x2 | w | 8 |  | hal1 | unknown | inferred |  |
-| `rx_nonaudio_data` | 0x3 | r | 8 |  | hal1 | unknown | inferred |  |
-| `revision` | 0x5 | r | 8 |  | hal1 | unknown | inferred |  |
-| `sim` | 0x6 | w | 8 |  | hal1 | unknown | inferred |  |
-| `int_enable` | 0x7 | w | 8 |  | hal1 | unknown | inferred |  |
-| `int_status` | 0x8 | rw | 8 |  | hal1 | unknown | inferred |  |
-| `adc_ctl` | 0x9 | w | 8 |  | hal1 | unknown | inferred |  |
-| `tx_ctl` | 0xa | w | 8 |  | hal1 | unknown | inferred |  |
-| `nonaudio_data` | 0xb | w | 8 |  | hal1 | unknown | inferred |  |
-| `nonaudio_type` | 0xc | w | 8 |  | hal1 | unknown | inferred |  |
+| `adc_left` | 0x0 | w | 8 |  | hal1 | unknown | inferred | public IRIX source: the audio diagnostic DSP program (gain setup, the two input-select words and the calibrate stores); no shipped binary writes it |
+| `adc_right` | 0x1 | w | 8 |  | hal1 | unknown | inferred | public IRIX source: the audio diagnostic DSP program |
+| `aes_ctl` | 0x2 | w | 8 |  | hal1 | unknown | inferred | PROM DSP program; public IRIX source: the audio diagnostic DSP program |
+| `rx_nonaudio_data` | 0x3 | r | 8 |  | hal1 | unknown | inferred | public IRIX source: the audio diagnostic DSP program (receive non-audio read sequence); no shipped binary reads it |
+| `revision` | 0x5 | r | 8 |  | hal1 | unknown | inferred | PROM DSP program (read word 0x4500); public IRIX source: the PROM audio probe (host side) comment and the audio diagnostic DSP program |
+| `sim` | 0x6 | w | 8 |  | hal1 | unknown | inferred | PROM DSP program (store of 0x6600, 0x2600, 0x6600) |
+| `int_enable` | 0x7 | w | 8 |  | hal1 | unknown | inferred | public IRIX source: the audio diagnostic DSP program (stores 0x0f, 0x0b, 0x07, 0x0e, 0x0d) |
+| `int_status` | 0x8 | rw | 8 |  | hal1 | unknown | inferred | public IRIX source: the audio diagnostic DSP program (IRQB handler read at 0x4800, clear and force stores, five mask tests); no shipped binary uses it |
+| `adc_ctl` | 0x9 | w | 8 |  | hal1 | unknown | inferred | PROM DSP program (0x00); public IRIX source: the audio diagnostic DSP program (0x00 and 0x01 plus a rate field) and the host-side audio test source (rate code layout) |
+| `tx_ctl` | 0xa | w | 8 |  | hal1 | unknown | inferred | PROM DSP program (0x8d); public IRIX source: the audio diagnostic DSP program (0x80 and 0x81 plus a rate field) and the host-side audio test source (rate code layout) |
+| `nonaudio_data` | 0xb | w | 8 |  | hal1 | unknown | inferred | public IRIX source: the audio diagnostic DSP program (four consecutive stores for each non-audio block) |
+| `nonaudio_type` | 0xc | w | 8 |  | hal1 | unknown | inferred | PROM DSP program (0x00); public IRIX source: the audio diagnostic DSP program (0x00, 0x01, 0x02, 0x40, 0x01 variants) |
 
 ### Register `adc_left`
 
@@ -40,8 +41,8 @@ Left analogue input: input select in bits 1:0 and a gain field above it. The dia
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:2 | `gain` | established |  |  | Left input gain; the host value shifted left two. Width of the field is unknown past bit 7. Established by the shipped diagnostic's comments and tables (1.5 dB per index from index 0, AD7118 named) and by the IRIX microcode masking with 0xfc; the part's data sheet is not held. |
-| 1:0 | `input_select` | established |  |  | 1 selects the line input, 2 the microphone input (values the diagnostics store); 0 and 3 not seen. |
+| 7:2 | `gain` | established |  | public IRIX source: the audio diagnostic DSP program (gain setup, the two input-select words and the calibrate stores); no shipped binary writes it | Left input gain; the host value shifted left two. Width of the field is unknown past bit 7. Established by the shipped diagnostic's comments and tables (1.5 dB per index from index 0, AD7118 named) and by the IRIX microcode masking with 0xfc; the part's data sheet is not held. |
+| 1:0 | `input_select` | established |  | public IRIX source: the audio diagnostic DSP program (gain setup, the two input-select words and the calibrate stores); no shipped binary writes it | 1 selects the line input, 2 the microphone input (values the diagnostics store); 0 and 3 not seen. |
 
 ### Register `adc_right`
 
@@ -49,7 +50,7 @@ Right analogue input gain; the diagnostics write the host gain shifted left two,
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:2 | `gain` | established |  |  | Right input gain. |
+| 7:2 | `gain` | established |  | public IRIX source: the audio diagnostic DSP program | Right input gain. |
 
 ### Register `aes_ctl`
 
@@ -57,7 +58,7 @@ Digital audio (AES/EBU or S/PDIF class) receiver control. Values stored: 0x00 an
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `go` | inferred |  |  | Set in every 'unreset and start' value, clear in the 'do not start' values. |
+| 4 | `go` | inferred |  | PROM DSP program; public IRIX source: the audio diagnostic DSP program | Set in every 'unreset and start' value, clear in the 'do not start' values. |
 
 ### Register `rx_nonaudio_data`
 
@@ -69,8 +70,8 @@ Read-only revision key. Both programs read it with the read strobe low and regis
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `absent` | established |  |  | Reads 1 when the part is not fitted; the PROM then reports no audio. |
-| 6:0 | `revision` | inferred |  |  | Revision number. |
+| 7 | `absent` | established |  | PROM DSP program (read word 0x4500); public IRIX source: the PROM audio probe (host side) comment and the audio diagnostic DSP program | Reads 1 when the part is not fitted; the PROM then reports no audio. |
+| 6:0 | `revision` | inferred |  | PROM DSP program (read word 0x4500); public IRIX source: the PROM audio probe (host side) comment and the audio diagnostic DSP program | Revision number. |
 
 ### Register `sim`
 
@@ -86,11 +87,11 @@ Interrupt status, bits 4:0 as the INT_STATUS constants. The handler reads with r
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `soft` | established |  |  | Soft interrupt. |
-| 3 | `tx_nonaudio` | established |  |  | Transmit non-audio interrupt. |
-| 2 | `tx_block` | established |  |  | Transmit block interrupt. |
-| 1 | `rx_nonaudio` | established |  |  | Receive non-audio interrupt. |
-| 0 | `rx_block` | established |  |  | Receive block interrupt (the audio diagnostic DSP program only). |
+| 4 | `soft` | established |  | public IRIX source: the audio diagnostic DSP program (IRQB handler read at 0x4800, clear and force stores, five mask tests); no shipped binary uses it | Soft interrupt. |
+| 3 | `tx_nonaudio` | established |  | public IRIX source: the audio diagnostic DSP program (IRQB handler read at 0x4800, clear and force stores, five mask tests); no shipped binary uses it | Transmit non-audio interrupt. |
+| 2 | `tx_block` | established |  | public IRIX source: the audio diagnostic DSP program (IRQB handler read at 0x4800, clear and force stores, five mask tests); no shipped binary uses it | Transmit block interrupt. |
+| 1 | `rx_nonaudio` | established |  | public IRIX source: the audio diagnostic DSP program (IRQB handler read at 0x4800, clear and force stores, five mask tests); no shipped binary uses it | Receive non-audio interrupt. |
+| 0 | `rx_block` | established |  | public IRIX source: the audio diagnostic DSP program (IRQB handler read at 0x4800, clear and force stores, five mask tests); no shipped binary uses it | Receive block interrupt (the audio diagnostic DSP program only). |
 
 ### Register `adc_ctl`
 
@@ -98,8 +99,8 @@ Analogue-to-digital converter control. Both programs store 0x00 to disable the c
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6:1 | `rate` | established |  |  | Receive sample-rate selector, the host test's code shifted left one; same layout as the transmit side (tx_ctl: bit 1 multiply by 2/3, bits 3:2 clock source, bits 6:4 divide). Layout from comments in the public host-side audio test source and the audio diagnostic DSP program, and from the IRIX microcode, which writes (rate & 0x7e) \| 1 with the shipped header's rate value. |
-| 0 | `enable` | established |  |  | 1 enables the A/D converter. |
+| 6:1 | `rate` | established |  | PROM DSP program (0x00); public IRIX source: the audio diagnostic DSP program (0x00 and 0x01 plus a rate field) and the host-side audio test source (rate code layout) | Receive sample-rate selector, the host test's code shifted left one; same layout as the transmit side (tx_ctl: bit 1 multiply by 2/3, bits 3:2 clock source, bits 6:4 divide). Layout from comments in the public host-side audio test source and the audio diagnostic DSP program, and from the IRIX microcode, which writes (rate & 0x7e) \| 1 with the shipped header's rate value. |
+| 0 | `enable` | established |  | PROM DSP program (0x00); public IRIX source: the audio diagnostic DSP program (0x00 and 0x01 plus a rate field) and the host-side audio test source (rate code layout) | 1 enables the A/D converter. |
 
 ### Register `tx_ctl`
 
@@ -107,11 +108,11 @@ Transmit control: the digital-to-analogue and digital-output side. The PROM stor
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `no_diag` | unknown |  |  | Set in every value the PROM program and the diagnostics store; their comments call it the no-diagnostic-mode bit, a name only. The IRIX microcode never sets it on the paths read; function and sense unknown; the gate array's documentation, or a recording of the digital output with the bit set and clear, would settle it. |
-| 6:4 | `divide` | established |  |  | Scale the rate down (0 none, 1 by 2, 2 by 3, per the host-side test source comment). |
-| 3:2 | `clock_source` | established |  |  | 0 48 kHz, 1 44.1 kHz, 2 video, 3 AES receiver (host-side test source comment); 3 in the PROM's 0x8d, 0 in the diagnostic's 0x80. The shipped audio header gives 48 kHz as source 0, 44.1 kHz as 1 and the AES receiver as 3 (rates derived from the receiver's input rate, with a header value for a receiver PLL that is not yet locked); the clock the AES source delivers with no input is unknown; the IRIX 6.5 driver builds three master clocks (48 kHz crystal, 44.1 kHz crystal, AES receiver) and no video clock. |
-| 1 | `ratio` | established |  |  | Multiply the selected rate by 2/3 (host-side test source comment); never set in the PROM value. |
-| 0 | `go` | established |  |  | 1 starts the transmitter. |
+| 7 | `no_diag` | unknown |  | PROM DSP program (0x8d); public IRIX source: the audio diagnostic DSP program (0x80 and 0x81 plus a rate field) and the host-side audio test source (rate code layout) | Set in every value the PROM program and the diagnostics store; their comments call it the no-diagnostic-mode bit, a name only. The IRIX microcode never sets it on the paths read; function and sense unknown; the gate array's documentation, or a recording of the digital output with the bit set and clear, would settle it. |
+| 6:4 | `divide` | established |  | PROM DSP program (0x8d); public IRIX source: the audio diagnostic DSP program (0x80 and 0x81 plus a rate field) and the host-side audio test source (rate code layout) | Scale the rate down (0 none, 1 by 2, 2 by 3, per the host-side test source comment). |
+| 3:2 | `clock_source` | established |  | PROM DSP program (0x8d); public IRIX source: the audio diagnostic DSP program (0x80 and 0x81 plus a rate field) and the host-side audio test source (rate code layout) | 0 48 kHz, 1 44.1 kHz, 2 video, 3 AES receiver (host-side test source comment); 3 in the PROM's 0x8d, 0 in the diagnostic's 0x80. The shipped audio header gives 48 kHz as source 0, 44.1 kHz as 1 and the AES receiver as 3 (rates derived from the receiver's input rate, with a header value for a receiver PLL that is not yet locked); the clock the AES source delivers with no input is unknown; the IRIX 6.5 driver builds three master clocks (48 kHz crystal, 44.1 kHz crystal, AES receiver) and no video clock. |
+| 1 | `ratio` | established |  | PROM DSP program (0x8d); public IRIX source: the audio diagnostic DSP program (0x80 and 0x81 plus a rate field) and the host-side audio test source (rate code layout) | Multiply the selected rate by 2/3 (host-side test source comment); never set in the PROM value. |
+| 0 | `go` | established |  | PROM DSP program (0x8d); public IRIX source: the audio diagnostic DSP program (0x80 and 0x81 plus a rate field) and the host-side audio test source (rate code layout) | 1 starts the transmitter. |
 
 ### Register `nonaudio_data`
 
@@ -123,23 +124,23 @@ Transmit non-audio data type and reset. The PROM stores 0x00 as part of initiali
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6 | `reset_address_clock` | inferred |  |  | Pulsed high then cleared to restart the sample address counter. |
-| 1:0 | `type` | inferred |  |  | 0 channel status, 1 user bits, 2 general-purpose control. |
+| 6 | `reset_address_clock` | inferred |  | PROM DSP program (0x00); public IRIX source: the audio diagnostic DSP program (0x00, 0x01, 0x02, 0x40, 0x01 variants) | Pulsed high then cleared to restart the sample address counter. |
+| 1:0 | `type` | inferred |  | PROM DSP program (0x00); public IRIX source: the audio diagnostic DSP program (0x00, 0x01, 0x02, 0x40, 0x01 variants) | 0 channel status, 1 user bits, 2 general-purpose control. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `INT_CLEAR_ALL` | 0x1f | established |  | Value the diagnostic stores to register 8 to clear pending interrupts (the audio diagnostic DSP program only). |
-| `INT_STATUS_RX_BLOCK` | 0x1 | established |  | Mask for the receive block interrupt bit of the status read. Basis: the audio diagnostic DSP program only, no shipped binary. Polarity: the diagnostic accepts the interrupt when this bit reads 0 (see int_status), so the bit is a position, not a level. |
-| `INT_STATUS_RX_NONAUDIO` | 0x2 | established |  | Mask for the receive non-audio interrupt bit (the audio diagnostic DSP program only). |
-| `INT_STATUS_SOFT` | 0x10 | established |  | Mask for the software-forced interrupt bit (the audio diagnostic DSP program only). |
-| `INT_STATUS_TX_BLOCK` | 0x4 | established |  | Mask for the transmit block interrupt bit (the audio diagnostic DSP program only). |
-| `INT_STATUS_TX_NONAUDIO` | 0x8 | established |  | Mask for the transmit non-audio interrupt bit (the audio diagnostic DSP program only). |
-| `PORTB_DDR_READ` | 0x7f00 | established |  | Port B data-direction value while reading: pins 14:8 outputs, 7:0 inputs. |
-| `PORTB_DDR_WRITE` | 0x7fff | established |  | Port B data-direction value for write cycles: all 15 pins outputs. |
-| `PORTB_IDLE` | 0x6000 | established |  | Both strobes high. |
-| `PORTB_RD_STROBE` | 0x2000 | established |  | Port B bit 13. A read stores the word with it clear, reads the low byte of port B, and stores it set again; the PROM table shows the first and last stores, the diagnostic the same. Basis: PROM binary (both builds) and the audio diagnostic DSP program. |
-| `PORTB_REG_SHIFT` | 0x8 | established |  | Register index sits in port B bits 11:8. |
-| `PORTB_WR_STROBE` | 0x4000 | established |  | Port B bit 14. Software stores the word with it set, then clear, then set again (three stores). Which level or edge latches the byte is unknown and software cannot tell: in the PROM program, the diagnostics and the IRIX microcode only bit 14 changes between the three stores, so the rising edge, the falling edge or the low level give the same register contents. Basis: PROM binary (both builds) and the audio diagnostic DSP program. |
-| `REVISION_ABSENT_BIT` | 0x80 | established |  | Bit 7 of the revision read. The PROM binary (both builds) treats a set bit as no audio. That the pins float high when the part is absent, and that every shipped part reads it clear, is stated only by a comment in the public PROM audio probe source, so that reason is source-only. |
+| `INT_CLEAR_ALL` | 0x1f | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Value the diagnostic stores to register 8 to clear pending interrupts (the audio diagnostic DSP program only). |
+| `INT_STATUS_RX_BLOCK` | 0x1 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Mask for the receive block interrupt bit of the status read. Basis: the audio diagnostic DSP program only, no shipped binary. Polarity: the diagnostic accepts the interrupt when this bit reads 0 (see int_status), so the bit is a position, not a level. |
+| `INT_STATUS_RX_NONAUDIO` | 0x2 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Mask for the receive non-audio interrupt bit (the audio diagnostic DSP program only). |
+| `INT_STATUS_SOFT` | 0x10 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Mask for the software-forced interrupt bit (the audio diagnostic DSP program only). |
+| `INT_STATUS_TX_BLOCK` | 0x4 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Mask for the transmit block interrupt bit (the audio diagnostic DSP program only). |
+| `INT_STATUS_TX_NONAUDIO` | 0x8 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Mask for the transmit non-audio interrupt bit (the audio diagnostic DSP program only). |
+| `PORTB_DDR_READ` | 0x7f00 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Port B data-direction value while reading: pins 14:8 outputs, 7:0 inputs. |
+| `PORTB_DDR_WRITE` | 0x7fff | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Port B data-direction value for write cycles: all 15 pins outputs. |
+| `PORTB_IDLE` | 0x6000 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Both strobes high. |
+| `PORTB_RD_STROBE` | 0x2000 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Port B bit 13. A read stores the word with it clear, reads the low byte of port B, and stores it set again; the PROM table shows the first and last stores, the diagnostic the same. Basis: PROM binary (both builds) and the audio diagnostic DSP program. |
+| `PORTB_REG_SHIFT` | 0x8 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Register index sits in port B bits 11:8. |
+| `PORTB_WR_STROBE` | 0x4000 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Port B bit 14. Software stores the word with it set, then clear, then set again (three stores). Which level or edge latches the byte is unknown and software cannot tell: in the PROM program, the diagnostics and the IRIX microcode only bit 14 changes between the three stores, so the rising edge, the falling edge or the low level give the same register contents. Basis: PROM binary (both builds) and the audio diagnostic DSP program. |
+| `REVISION_ABSENT_BIT` | 0x80 | established | PROM 070-8116-004 and -005 DSP boot-tune program (HPC1 DSP SRAM load tables); public IRIX source: the standalone diagnostic source (IP20 DSP tests, including the audio diagnostic DSP program and its include file) and the IP20 PROM source (audio probe DSP program) | Bit 7 of the revision read. The PROM binary (both builds) treats a set bit as no audio. That the pins float high when the part is absent, and that every shipped part reads it clear, is stated only by a comment in the public PROM audio probe source, so that reason is source-only. |

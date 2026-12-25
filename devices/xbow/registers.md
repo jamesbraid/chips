@@ -21,13 +21,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `xb_err_upper` | 0x10 | r | 32 |  |  | unknown | established | census: 10 sites, 4 routines |
 | `xb_err_lower` | 0x18 | r | 32 |  |  | unknown | established | census: 10 sites, 4 routines |
 | `xb_ctrl` | 0x20 | rw | 32 |  |  | unknown | established | census: 9 sites, 3 routines |
-| `xb_pkt_to` | 0x28 | r | 32 |  |  | 0xfffff (established) | established | census: 3 sites, 1 routines |
-| `xb_int_upper` | 0x30 | rw | 32 |  |  | 0x80000 (established) | established | census: 6 sites, 2 routines |
-| `xb_int_lower` | 0x38 | rw | 32 |  |  | 0x0 (established) | established | census: 6 sites, 2 routines |
+| `xb_pkt_to` | 0x28 | r | 32 |  |  | 0xfffff (established; Crossbow ASIC Specification revision 12.0, p. 88 (bits 19:0) power-on default) | established | census: 3 sites, 1 routines |
+| `xb_int_upper` | 0x30 | rw | 32 |  |  | 0x80000 (established; Crossbow ASIC Specification revision 12.0, p. 87 (target 8 in bits 19:16) power-on default) | established | census: 6 sites, 2 routines |
+| `xb_int_lower` | 0x38 | rw | 32 |  |  | 0x0 (established; Crossbow ASIC Specification revision 12.0, p. 87 power-on default) | established | census: 6 sites, 2 routines |
 | `xb_err_cmdword` | 0x40 | rw | 32 |  |  | unknown | established | census: 14 sites, 4 routines |
-| `xb_llp_ctrl` | 0x48 | r | 32 |  |  | 0x3ff1810 (established) | established | census: 3 sites, 1 routines |
+| `xb_llp_ctrl` | 0x48 | r | 32 |  |  | 0x3ff1810 (established; Crossbow ASIC Specification revision 12.0, pp. 90 and 91 (maximum retry 0x3ff, null time-out 6, maximum burst 0x10) power-on default) | established | census: 3 sites, 1 routines |
 | `xb_stat_clr` | 0x50 | r | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
-| `xb_arb_reload` | 0x58 | r | 32 |  |  | 0x2 (established) | established | census: 3 sites, 1 routines |
+| `xb_arb_reload` | 0x58 | r | 32 |  |  | 0x2 (established; Crossbow ASIC Specification revision 12.0, p. 88 (bits 5:0) power-on default) | established | census: 3 sites, 1 routines |
 | `reserved` | 0x80 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `reserved_88` | 0x88 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `reserved_90` | 0x90 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
@@ -36,14 +36,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `reserved_a8` | 0xa8 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `reserved_b0` | 0xb0 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `reserved_b8` | 0xb8 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
-| `xb_link_ctrl` | 0x108 | rw | 32 |  |  | 0x80000 (established) | established | census: 9 sites, 1 routines |
+| `xb_link_ctrl` | 0x108 | rw | 32 |  |  | 0x80000 (established; Crossbow ASIC Specification revision 12.0, p. 78 (widget credit 2 in bits 22:18) power-on default) | established | census: 9 sites, 1 routines |
 | `xb_link_stat` | 0x110 | r | 32 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `xb_link_arb_upper` | 0x118 | rw | 32 |  |  | unknown | established | census: 15 sites, 5 routines |
 | `xb_link_arb_lower` | 0x120 | rw | 32 |  |  | unknown | established | census: 15 sites, 5 routines |
 | `xb_link_stat_clr` | 0x128 | r | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
 | `xb_link_reset` | 0x130 | w | 32 |  |  | unknown | established | census: 6 sites, 4 routines |
 | `xb_link_aux_stat` | 0x138 | r | 32 |  |  | unknown | established | census: 6 sites, 4 routines |
-| `xb_link_ctrl_148` | 0x148 | rw | 32 |  |  | 0x80000 (established) | established | census: 9 sites, 1 routines |
+| `xb_link_ctrl_148` | 0x148 | rw | 32 |  |  | 0x80000 (established; Crossbow ASIC Specification revision 12.0, p. 78 (widget credit 2 in bits 22:18; link 9's copy of the link control register) power-on default) | established | census: 9 sites, 1 routines |
 | `xb_link_stat_150` | 0x150 | r | 32 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `xb_link_stat_clr_168` | 0x168 | r | 32 |  |  | unknown | established | census: 3 sites, 1 routines |
 | `xb_link_aux_stat_178` | 0x178 | r | 32 |  |  | unknown | established | census: 6 sites, 4 routines |

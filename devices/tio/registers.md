@@ -8,6 +8,7 @@
 Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code; `ni_llp_reset_en` is named by the SHub 1 PROM's own register-name table instead. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses.
 
 Unit `tio`, macro prefix `TIO`.
+Default source: SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,13 +16,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `node_id` | 0x90060e80 | rw | 64 |  |  | unknown | established |  |
-| `rtc` | 0x901c0000 | rw | 64 |  |  | unknown | inferred |  |
-| `ice_frz_cfg` | 0xb0008100 | rw | 64 |  |  | unknown | established |  |
-| `itte` | 0xb0008800 | rw | 64 | 8 |  | unknown | established |  |
-| `ice_pmi_tx_cfg` | 0xb000b100 | rw | 64 |  |  | unknown | established |  |
-| `ice_pmi_tx_dyn_credit_stat_cb3` | 0xb000be18 | r | 64 |  |  | unknown | established |  |
-| `ni_llp_reset_en` | 0xd0000010 | rw | 64 | 2 |  | unknown | established |  |
+| `node_id` | 0x90060e80 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
+| `rtc` | 0x901c0000 | rw | 64 |  |  | unknown | inferred | SHub 1 PROM image (snprom 10.54, shub1snprom.bin), the TIO class methods that store and read this register during the clock distribution; the low 24 bits of the offset (0x1c_0000) match the SHub's SH_RTC (SH1_RTC 0x1_101c_0000, SH2_RTC 0x2_101c_0000) in SGI's Linux platform code |
+| `ice_frz_cfg` | 0xb0008100 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
+| `itte` | 0xb0008800 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
+| `ice_pmi_tx_cfg` | 0xb000b100 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
+| `ice_pmi_tx_dyn_credit_stat_cb3` | 0xb000be18 | r | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
+| `ni_llp_reset_en` | 0xd0000010 | rw | 64 | 2 |  | unknown | established | SHub 1 PROM register-name table (snprom 10.54, shub1snprom.bin): TIO_NI0_LLP_RESET_EN and TIO_NI1_LLP_RESET_EN, the same names and field count as the SHub's SH_NI0_LLP_RESET_EN and SH_NI1_LLP_RESET_EN in the Linux/MIPS 2.4 SN2 header (commit 8ef7d46c94d5); accesses in devices/tio/prom-access-shub1.md section 14 |
 
 ### Register `node_id`
 
@@ -29,11 +30,11 @@ Widget-format identification word of the TIO itself (`TIO_NODE_ID`). The kernel 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 53:48 | `nodes_per_bit_pow2` | inferred |  |  | Six-bit value written by the same method: a power of two derived from the call's size argument. The meaning is inferred from the SHub 2 node register, whose same-position field the PROM names NODES_PER_BIT. |
-| 45:32 | `node` | established |  |  | Node number (NASID), written by the SHub 2 PROM's node-number method with a 14-bit deposit. Read-modify-write: other bits are kept. |
-| 31:28 | `rev` | established |  |  | Revision. 1 is the revision the TIOCP flush erratum applies to. |
-| 27:12 | `part` | established |  |  |  |
-| 11:1 | `mfg` | established |  |  |  |
+| 53:48 | `nodes_per_bit_pow2` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c | Six-bit value written by the same method: a power of two derived from the call's size argument. The meaning is inferred from the SHub 2 node register, whose same-position field the PROM names NODES_PER_BIT. |
+| 45:32 | `node` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c | Node number (NASID), written by the SHub 2 PROM's node-number method with a 14-bit deposit. Read-modify-write: other bits are kept. |
+| 31:28 | `rev` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c | Revision. 1 is the revision the TIOCP flush erratum applies to. |
+| 27:12 | `part` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |  |
+| 11:1 | `mfg` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |  |
 
 ### Register `rtc`
 
@@ -45,7 +46,7 @@ ICE chiplet freeze configuration (`TIO_ICE_FRZ_CFG`). Bit 61 disables the convey
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 61 | `disable_conveyor` | established |  |  | Named `disable_cb` in the driver. 1 disables the conveyor. |
+| 61 | `disable_conveyor` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c | Named `disable_cb` in the driver. 1 disables the conveyor. |
 
 ### Register `itte`
 
@@ -55,9 +56,9 @@ Array of 8 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `valid` | established |  |  |  |
-| 13:12 | `widget` | established |  |  | Target widget, 0 to 3. |
-| 7:0 | `offset` | established |  |  | Window offset: address bits 37:30 of the target, from `(addr >> 30) & 0xff`. |
+| 16 | `valid` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |  |
+| 13:12 | `widget` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c | Target widget, 0 to 3. |
+| 7:0 | `offset` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c | Window offset: address bits 37:30 of the target, from `(addr >> 30) & 0xff`. |
 
 ### Register `ice_pmi_tx_cfg`
 
@@ -69,7 +70,7 @@ Dynamic transmit credit status of channel buffer 3 (`TIO_ICE_PMI_TX_DYN_CREDIT_S
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:0 | `credit_count` | established |  |  |  |
+| 3:0 | `credit_count` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |  |
 
 ### Register `ni_llp_reset_en`
 
@@ -79,23 +80,23 @@ Array of 2 registers, stride 8192.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `ok` | established |  |  | The only field, OK. The position is from the PROM's own field table, whose layouts for the neighbouring NI registers match the SHub's Linux header. The sense, allow-warm-reset-to-reset, is the SHub register's and is inferred here. |
+| 0 | `ok` | established |  | SHub 1 PROM register field table (snprom 10.54, shub1snprom.bin): the one field of TIO_NI0_LLP_RESET_EN and TIO_NI1_LLP_RESET_EN, bit 0, bits 63:1 outside any field | The only field, OK. The position is from the PROM's own field table, whose layouts for the neighbouring NI registers match the SHub's Linux header. The sense, allow-warm-reset-to-reset, is the SHub register's and is inferred here. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BIG_WINDOW_SIZE_BITS` | 0x1e | established |  | Big windows are 1 GiB; the window number is three bits above that. |
-| `CE_PART_NUMBER` | 0xce00 | established |  | Widget part number of the TIOCE, which can sit on the FPGA port's widget. |
-| `CTALK_CHIPLET_SHIFT` | 0x26 | established |  | Chiplet id position in a coretalk address, 2 bits. Node offset is bits 37:0. |
-| `CTALK_NASID_SHIFT` | 0x28 | established |  | NASID position in a coretalk address, 14 bits. |
-| `ERROR_VECTOR` | 0x36 | established |  | Kernel interrupt vector of the TIO error interrupt, shared by every TIO. The handler's only action is a firmware call. |
-| `ERROR_VECTOR_TIOCA` | 0x35 | established |  | Error vector of the TIOCA. |
-| `ERROR_VECTOR_TIOCX` | 0x37 | established |  | Defined; no registration of it appears in the files read. |
-| `FPGA_CORELET` | 0x3 | established |  | Widget (corelet) number of the FPGA port. |
-| `INTR_VECTOR_SHIFT` | 0x38 | established |  | Position of the kernel vector in a TIOCE interrupt destination word; the Crosstalk address supplied by firmware fills the low bits. |
-| `KLTYPE_TIO` | 0x12 | established |  | Board type of a TIO in the klconfig list. |
-| `SAL_HUB_ERROR_INTERRUPT` | 0x2000060 | established |  | Firmware call made by the TIO error handler; a nonzero result is fatal. |
-| `SAL_IOIF_INTERRUPT` | 0x200004a | established |  | Firmware call that allocates (1), frees (2) or redirects (3) a bridge interrupt. |
-| `SMALL_WINDOW_SIZE_BITS` | 0x1c | established |  | Small windows are 256 MiB, one per widget, selected by two address bits, so a TIO has four small-window widgets (0 to 3). |
-| `WIDGET_ID_OFFSET` | 0x0 | established |  | Every widget behind the TIO, including the FPGA port, has its identification word (revision 31:28, part 27:12, manufacturer 11:1) at offset 0 of its small window. |
+| `BIG_WINDOW_SIZE_BITS` | 0x1e | established | SGI Linux platform code, arch/ia64/include/asm/sn/addrs.h (TIO_BWIN_SIZE_BITS) | Big windows are 1 GiB; the window number is three bits above that. |
+| `CE_PART_NUMBER` | 0xce00 | established | SGI Linux platform code, arch/ia64/include/asm/sn/tiocx.h and tioce.h (TIO_CE_ASIC_PARTNUM, TIOCE_PART_NUM) | Widget part number of the TIOCE, which can sit on the FPGA port's widget. |
+| `CTALK_CHIPLET_SHIFT` | 0x26 | established | SGI Linux platform code, arch/ia64/include/asm/sn/addrs.h (CTALK_CID_SHFT, CTALK_CID_MASK 3) | Chiplet id position in a coretalk address, 2 bits. Node offset is bits 37:0. |
+| `CTALK_NASID_SHIFT` | 0x28 | established | SGI Linux platform code, arch/ia64/include/asm/sn/addrs.h (CTALK_NASID_SHFT, CTALK_NASID_MASK 0x3fff) | NASID position in a coretalk address, 14 bits. |
+| `ERROR_VECTOR` | 0x36 | established | SGI Linux platform code, arch/ia64/include/asm/sn/intr.h (SGI_TIO_ERROR) | Kernel interrupt vector of the TIO error interrupt, shared by every TIO. The handler's only action is a firmware call. |
+| `ERROR_VECTOR_TIOCA` | 0x35 | established | SGI Linux platform code, arch/ia64/include/asm/sn/intr.h (SGI_TIOCA_ERROR) | Error vector of the TIOCA. |
+| `ERROR_VECTOR_TIOCX` | 0x37 | established | SGI Linux platform code, arch/ia64/include/asm/sn/intr.h (SGI_TIOCX_ERROR) | Defined; no registration of it appears in the files read. |
+| `FPGA_CORELET` | 0x3 | established | SGI Linux platform code, arch/ia64/include/asm/sn/tiocx.h (TIOCX_CORELET) | Widget (corelet) number of the FPGA port. |
+| `INTR_VECTOR_SHIFT` | 0x38 | established | SGI Linux platform code, arch/ia64/include/asm/sn/tioce.h (INTR_VECTOR_SHFT) | Position of the kernel vector in a TIOCE interrupt destination word; the Crosstalk address supplied by firmware fills the low bits. |
+| `KLTYPE_TIO` | 0x12 | established | SGI Linux platform code, arch/ia64/include/asm/sn/klconfig.h (KLTYPE_TIO) | Board type of a TIO in the klconfig list. |
+| `SAL_HUB_ERROR_INTERRUPT` | 0x2000060 | established | SGI Linux platform code, arch/ia64/include/asm/sn/sn_sal.h (SN_SAL_HUB_ERROR_INTERRUPT) | Firmware call made by the TIO error handler; a nonzero result is fatal. |
+| `SAL_IOIF_INTERRUPT` | 0x200004a | established | SGI Linux platform code, arch/ia64/include/asm/sn/sn_sal.h (SN_SAL_IOIF_INTERRUPT) | Firmware call that allocates (1), frees (2) or redirects (3) a bridge interrupt. |
+| `SMALL_WINDOW_SIZE_BITS` | 0x1c | established | SGI Linux platform code, arch/ia64/include/asm/sn/addrs.h (TIO_SWIN_SIZE_BITS, TIO_SWIN_WIDGET_MASK) | Small windows are 256 MiB, one per widget, selected by two address bits, so a TIO has four small-window widgets (0 to 3). |
+| `WIDGET_ID_OFFSET` | 0x0 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c | Every widget behind the TIO, including the FPGA port, has its identification word (revision 31:28, part 27:12, manufacturer 11:1) at offset 0 of its small window. |

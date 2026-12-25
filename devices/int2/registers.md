@@ -8,6 +8,7 @@
 The Indigo's interrupt multiplexer: two local interrupt status and mask registers, the VME interrupt status and masks, a five-bit port register that also acknowledges the vertical-retrace latch, a timer acknowledge strobe and an 8254 timer block. Offsets are from the INT2 base, physical 0x1fb801c0 on both the R3000 and R4000 Indigo boards, and name the byte a big-endian CPU addresses: each register is one byte on a 4-byte stride and sits in the low byte lane, so a little-endian CPU addresses the same register 3 bytes lower (0x1fb801c0 for local 0 status). Names follow the shipped IRIX header for the R4000 Indigo and, for the 8254, the standard part; NetBSD's names for the same offsets are in the page. Grades: established means read in full in the R4000 Indigo kernel object or the 4.0.5D PROM (the README cites the addresses) or stated by a public header; inferred means a reasoned reading; unknown means nothing shipped settles it. Nothing was measured on a board. The prose is in devices/int2/README.md and the interrupt routing table in the R4000 Indigo platform directory.
 
 Unit `int2`, macro prefix `INT2`.
+Default source: IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h`.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,20 +16,20 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `local0_status` | 0x3 | r | 8 |  |  | unknown | established |  |
-| `local0_mask` | 0x7 | rw | 8 |  |  | 0x0 (inferred) | established |  |
-| `local1_status` | 0xb | r | 8 |  |  | unknown | established |  |
-| `local1_mask` | 0xf | rw | 8 |  |  | 0x0 (inferred) | established |  |
-| `vme_status` | 0x13 | r | 8 |  |  | unknown | established |  |
-| `vme0_mask` | 0x17 | rw | 8 |  |  | 0x0 (inferred) | established |  |
-| `vme1_mask` | 0x1b | rw | 8 |  |  | 0x0 (inferred) | established |  |
-| `port_config` | 0x1f | rw | 8 |  |  | unknown | established |  |
-| `timer_ack` | 0x23 | w | 8 |  |  | unknown | established |  |
-| `error_status` | 0x27 | r | 8 |  |  | unknown | unknown |  |
-| `timer0` | 0x33 | rw | 8 |  |  | unknown | established |  |
-| `timer1` | 0x37 | rw | 8 |  |  | unknown | established |  |
-| `timer2` | 0x3b | rw | 8 |  |  | unknown | established |  |
-| `timer_control` | 0x3f | w | 8 |  |  | unknown | established |  |
+| `local0_status` | 0x3 | r | 8 |  |  | unknown | established | `sys/IP20.h` LIO_0_ISR_ADDR (header marks it byte, read-only); kernel.o local 0 handler at 0x28c8 (status AND mask in software); IRIX source: the IP20 kernel board code lcl0_intr; the standalone diagnostic source's INT2 mask test; PROM 4.0.5D 0xbfc03720 interrupt test; lg1.a lightInitInfo (one write, bit 4 cleared) and lightFIFO |
+| `local0_mask` | 0x7 | rw | 8 |  |  | 0x0 (inferred; kernel.o mlreset (0x2258) and PROM 0xbfc008f8 both write zero before using it; no code relies on a power-on value) | established | `sys/IP20.h` LIO_0_MASK_ADDR; PROM 4.0.5D 0xbfc03780 pattern test; kernel.o setlclvector 0x23a0 |
+| `local1_status` | 0xb | r | 8 |  |  | unknown | established | `sys/IP20.h` LIO_1_ISR_ADDR; kernel.o local 1 handler at 0x2a1c; PROM 4.0.5D 0xbfc03868 |
+| `local1_mask` | 0xf | rw | 8 |  |  | 0x0 (inferred; kernel.o mlreset (0x2250) and PROM 0xbfc00908 write zero before use) | established | `sys/IP20.h` LIO_1_MASK_ADDR; PROM 4.0.5D 0xbfc03784 pattern test |
+| `vme_status` | 0x13 | r | 8 |  |  | unknown | established | `sys/IP20.h` VME_ISR_ADDR (byte, read-only) and VRSTAT_ADDR; IRIX 5.3 gr2.a Gr2RetraceHandler (0x100000dc); PROM 4.0.5D 0xbfc0ea9c and 4.0.5G 0xbfc0687c; the standalone diagnostic source's GR2 power-on test chk_xmap_regs |
+| `vme0_mask` | 0x17 | rw | 8 |  |  | 0x0 (inferred; kernel.o mlreset (0x22f8) writes zero) | established | `sys/IP20.h` VME_0_MASK_ADDR; kernel.o mlreset and iointr_at_cpu (0x2e3c, sets one bit) |
+| `vme1_mask` | 0x1b | rw | 8 |  |  | 0x0 (inferred; kernel.o mlreset (0x22fc) and PROM 0xbfc00920 write zero) | established | `sys/IP20.h` VME_1_MASK_ADDR; PROM 4.0.5D 0xbfc02a64 (writes 0x5a, reads back) |
+| `port_config` | 0x1f | rw | 8 |  |  | unknown | established | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o |
+| `timer_ack` | 0x23 | w | 8 |  |  | unknown | established | `sys/IP20.h` TIMER_ACK_ADDR (write strobe); kernel.o ackrtclock 0x76c4 and ackkgclock 0x76ec; PROM 0xbfc00960 (writes 3) |
+| `error_status` | 0x27 | r | 8 |  |  | unknown | unknown | NetBSD int2reg.h names the offset INT2_ERROR_STATUS; Linux ioc.h marks the errstat byte reserved on INT2 |
+| `timer0` | 0x33 | rw | 8 |  |  | unknown | established | `sys/IP20.h` PT_CLOCK_ADDR 0x1fb801f0 (8254); kernel.o startrtclock 0x7544 |
+| `timer1` | 0x37 | rw | 8 |  |  | unknown | established | kernel.o startkgclock 0x7714 and slowkgclock 0x7914 |
+| `timer2` | 0x3b | rw | 8 |  |  | unknown | established | kernel.o startrtclock 0x7544 (control 0xb4, count 200); PROM 0xbfc2ca70 (control 0xb4, count 10000) |
+| `timer_control` | 0x3f | w | 8 |  |  | unknown | established | `sys/IP20.h` PT_CLOCK_ADDR; kernel.o startrtclock (writes 0x34, 0xb4), stopclocks (0x32, 0x72, 0xb2), slowkgclock (0x74); PROM 0xbfc2ca7c (0xb4, 0x80) |
 
 ### Register `local0_status`
 
@@ -64,11 +65,11 @@ Five-bit read/write port at the offset NetBSD calls the map polarity register on
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `power` | unknown |  |  | PCON_POWER. The PROM sets it at start-up and no shipped code clears it; the header comment says power off, so its polarity is not settled. |
-| 3 | `vr_interrupt_latch` | established |  |  | Vertical retrace interrupt latch control. The graphics retrace handlers write it clear, flush the bus and write it set again to acknowledge the interrupt; it is set the rest of the time. The header also names it LED_GFX. |
-| 2 | `ser1_rts` | established |  |  | The other serial port's select, same use as bit 1; the header also names it LED_IDLE. |
-| 1 | `ser0_rts` | established |  |  | One serial port's RS-232 or RS-422 select (the header names it RTS and TX+ for port 0). The serial driver sets it when the port opens and clears it for RS-422 mode; the header also names it LED_HEART. |
-| 0 | `parity_or_ext_clock` | unknown |  |  | PCON_PARITY on the R4000 board (cache parity error), external serial clock on the R3000 board. No shipped code reads or writes it. |
+| 4 | `power` | unknown |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | PCON_POWER. The PROM sets it at start-up and no shipped code clears it; the header comment says power off, so its polarity is not settled. |
+| 3 | `vr_interrupt_latch` | established |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | Vertical retrace interrupt latch control. The graphics retrace handlers write it clear, flush the bus and write it set again to acknowledge the interrupt; it is set the rest of the time. The header also names it LED_GFX. |
+| 2 | `ser1_rts` | established |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | The other serial port's select, same use as bit 1; the header also names it LED_IDLE. |
+| 1 | `ser0_rts` | established |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | One serial port's RS-232 or RS-422 select (the header names it RTS and TX+ for port 0). The serial driver sets it when the port opens and clears it for RS-422 mode; the header also names it LED_HEART. |
+| 0 | `parity_or_ext_clock` | unknown |  | `sys/IP20.h` PORT_CONFIG and PCON_*; PROM 4.0.5D 0xbfc00930 (writes 0x16); gr2.a gr2_retr_intr (0xa0); sduart.a du_rs422; lg1.a light.o | PCON_PARITY on the R4000 board (cache parity error), external serial clock on the R3000 board. No shipped code reads or writes it. |
 
 ### Register `timer_ack`
 
@@ -76,8 +77,8 @@ Write-only strobe. Writing 1 clears the timer 0 interrupt latch, 2 clears timer 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1 | `timer1` | established |  |  |  |
-| 0 | `timer0` | established |  |  |  |
+| 1 | `timer1` | established |  | `sys/IP20.h` TIMER_ACK_ADDR (write strobe); kernel.o ackrtclock 0x76c4 and ackkgclock 0x76ec; PROM 0xbfc00960 (writes 3) |  |
+| 0 | `timer0` | established |  | `sys/IP20.h` TIMER_ACK_ADDR (write strobe); kernel.o ackrtclock 0x76c4 and ackkgclock 0x76ec; PROM 0xbfc00960 (writes 3) |  |
 
 ### Register `error_status`
 
@@ -101,29 +102,29 @@ No R4000 Indigo kernel object or the PROM touches this offset. NetBSD defines it
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `counter` | established |  |  |  |
-| 5:4 | `rw` | established |  |  |  |
-| 3:1 | `mode` | established |  |  |  |
-| 0 | `bcd` | established |  |  |  |
+| 7:6 | `counter` | established |  | `sys/IP20.h` PT_CLOCK_ADDR; kernel.o startrtclock (writes 0x34, 0xb4), stopclocks (0x32, 0x72, 0xb2), slowkgclock (0x74); PROM 0xbfc2ca7c (0xb4, 0x80) |  |
+| 5:4 | `rw` | established |  | `sys/IP20.h` PT_CLOCK_ADDR; kernel.o startrtclock (writes 0x34, 0xb4), stopclocks (0x32, 0x72, 0xb2), slowkgclock (0x74); PROM 0xbfc2ca7c (0xb4, 0x80) |  |
+| 3:1 | `mode` | established |  | `sys/IP20.h` PT_CLOCK_ADDR; kernel.o startrtclock (writes 0x34, 0xb4), stopclocks (0x32, 0x72, 0xb2), slowkgclock (0x74); PROM 0xbfc2ca7c (0xb4, 0x80) |  |
+| 0 | `bcd` | established |  | `sys/IP20.h` PT_CLOCK_ADDR; kernel.o startrtclock (writes 0x34, 0xb4), stopclocks (0x32, 0x72, 0xb2), slowkgclock (0x74); PROM 0xbfc2ca7c (0xb4, 0x80) |  |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `ACK_TIMER0` | 0x1 | established |  | Timer acknowledge bit for timer 0. |
-| `ACK_TIMER1` | 0x2 | established |  | Timer acknowledge bit for timer 1. |
-| `LOCAL0_CENTR` | 0x2 | established |  | Local 0 bit 1: parallel (Centronics) port, from the HPC1 parallel channel. |
-| `LOCAL0_DUART` | 0x20 | established |  | Local 0 bit 5: the serial controllers, ORed. |
-| `LOCAL0_ENET` | 0x8 | established |  | Local 0 bit 3: Ethernet. |
-| `LOCAL0_FIFO` | 0x1 | established |  | Local 0 bit 0: GIO slot 0 interrupt, also named FIFO full. |
-| `LOCAL0_GDMA` | 0x10 | established |  | Local 0 bit 4: graphics DMA done. |
-| `LOCAL0_GIO1` | 0x40 | established |  | Local 0 bit 6: GIO slot 1 (graphics geometry engine, or a second HPC1). |
-| `LOCAL0_SCSI` | 0x4 | established |  | Local 0 bit 2: SCSI. |
-| `LOCAL0_VME0` | 0x80 | established |  | Local 0 bit 7: VME interrupt group 0, gated by the VME 0 mask. |
-| `LOCAL1_ACFAIL` | 0x20 | established |  | Local 1 bit 5: AC power failure. |
-| `LOCAL1_DSP` | 0x10 | established |  | Local 1 bit 4: DSP, from the HPC1 DSP interrupt block. |
-| `LOCAL1_GIO2` | 0x80 | established |  | Local 1 bit 7: GIO slot 2, which carries the graphics vertical retrace. |
-| `LOCAL1_GR1MODE` | 0x2 | established |  | Local 1 bit 1: the GR1 mode input on the R4000 board, the case interlock on the R3000 board (the header names it for both boards). |
-| `LOCAL1_VIDEO` | 0x40 | established |  | Local 1 bit 6: video option. |
-| `LOCAL1_VME1` | 0x8 | established |  | Local 1 bit 3: VME interrupt group 1, gated by the VME 1 mask. |
-| `TIMER_MASTER_HZ` | 0xf4240 | inferred |  | 8254 clock input. IRIX programs counter 2 with 200 and divides 5000 by the wanted fast-clock rate, which gives 100 Hz and a 5 kHz counter 2 output only at 1 MHz if counter 2 feeds counters 0 and 1. NetBSD's interrupt driver states 1 MHz (and the cascade) in a comment, but its R4000 Indigo path does not use the 8254. The PROM's count of 10000 does not depend on the rate. No shipped header states it. |
+| `ACK_TIMER0` | 0x1 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Timer acknowledge bit for timer 0. |
+| `ACK_TIMER1` | 0x2 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Timer acknowledge bit for timer 1. |
+| `LOCAL0_CENTR` | 0x2 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 0 bit 1: parallel (Centronics) port, from the HPC1 parallel channel. |
+| `LOCAL0_DUART` | 0x20 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 0 bit 5: the serial controllers, ORed. |
+| `LOCAL0_ENET` | 0x8 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 0 bit 3: Ethernet. |
+| `LOCAL0_FIFO` | 0x1 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 0 bit 0: GIO slot 0 interrupt, also named FIFO full. |
+| `LOCAL0_GDMA` | 0x10 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 0 bit 4: graphics DMA done. |
+| `LOCAL0_GIO1` | 0x40 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 0 bit 6: GIO slot 1 (graphics geometry engine, or a second HPC1). |
+| `LOCAL0_SCSI` | 0x4 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 0 bit 2: SCSI. |
+| `LOCAL0_VME0` | 0x80 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 0 bit 7: VME interrupt group 0, gated by the VME 0 mask. |
+| `LOCAL1_ACFAIL` | 0x20 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 1 bit 5: AC power failure. |
+| `LOCAL1_DSP` | 0x10 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 1 bit 4: DSP, from the HPC1 DSP interrupt block. |
+| `LOCAL1_GIO2` | 0x80 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 1 bit 7: GIO slot 2, which carries the graphics vertical retrace. |
+| `LOCAL1_GR1MODE` | 0x2 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 1 bit 1: the GR1 mode input on the R4000 board, the case interlock on the R3000 board (the header names it for both boards). |
+| `LOCAL1_VIDEO` | 0x40 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 1 bit 6: video option. |
+| `LOCAL1_VME1` | 0x8 | established | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | Local 1 bit 3: VME interrupt group 1, gated by the VME 1 mask. |
+| `TIMER_MASTER_HZ` | 0xf4240 | inferred | IRIX 6.5 IP20 kernel objects (IP20boot/kernel.o and drivers) and PROM 070-8116-004 (4.0.5D); shipped header `sys/IP20.h` | 8254 clock input. IRIX programs counter 2 with 200 and divides 5000 by the wanted fast-clock rate, which gives 100 Hz and a 5 kHz counter 2 output only at 1 MHz if counter 2 feeds counters 0 and 1. NetBSD's interrupt driver states 1 MHz (and the cascade) in a comment, but its R4000 Indigo path does not use the 8254. The PROM's count of 10000 does not depend on the rate. No shipped header states it. |

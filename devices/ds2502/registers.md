@@ -43,7 +43,7 @@ Array of 128 registers, stride 1.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:0 | `value` | established |  |  | Data byte, transferred least significant bit first. |
+| 7:0 | `value` | established |  | Maxim DS2502 datasheet 19-5075 rev 12/11, page 11 | Data byte, transferred least significant bit first. |
 
 ### Register `rom_family_code`
 
@@ -69,11 +69,11 @@ Status byte 0. Bits 3:0 are the write-protect bits of pages 3:0: once a page's b
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:4 | `used_pages` | established |  |  | Bitmap of used pages, which Figure 5 labels reserved for TMEX. The datasheet defines no bit assignment and the hardware acts on none. |
-| 3 | `protect_page3` | established |  |  | Write-protect page 3 (data 0x60 to 0x7f). |
-| 2 | `protect_page2` | established |  |  | Write-protect page 2 (data 0x40 to 0x5f). |
-| 1 | `protect_page1` | established |  |  | Write-protect page 1 (data 0x20 to 0x3f). |
-| 0 | `protect_page0` | established |  |  | Write-protect page 0 (data 0x00 to 0x1f): 0 once programmed, which inhibits programming of the page. |
+| 7:4 | `used_pages` | established |  | Maxim DS2502 datasheet 19-5075 rev 12/11, page 6 (Figure 5) | Bitmap of used pages, which Figure 5 labels reserved for TMEX. The datasheet defines no bit assignment and the hardware acts on none. |
+| 3 | `protect_page3` | established |  | Maxim DS2502 datasheet 19-5075 rev 12/11, pages 5 and 6 (Figure 5) | Write-protect page 3 (data 0x60 to 0x7f). |
+| 2 | `protect_page2` | established |  | Maxim DS2502 datasheet 19-5075 rev 12/11, pages 5 and 6 (Figure 5) | Write-protect page 2 (data 0x40 to 0x5f). |
+| 1 | `protect_page1` | established |  | Maxim DS2502 datasheet 19-5075 rev 12/11, pages 5 and 6 (Figure 5) | Write-protect page 1 (data 0x20 to 0x3f). |
+| 0 | `protect_page0` | established |  | Maxim DS2502 datasheet 19-5075 rev 12/11, pages 5 and 6 (Figure 5) | Write-protect page 0 (data 0x00 to 0x1f): 0 once programmed, which inhibits programming of the page. |
 
 ### Register `status_redirect`
 
@@ -83,7 +83,7 @@ Array of 4 registers, stride 1.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:0 | `new_page_complement` | established |  |  | Ones' complement of the page that now holds the data; 0xff means no redirection. |
+| 7:0 | `new_page_complement` | established |  | Maxim DS2502 datasheet 19-5075 rev 12/11, page 5 | Ones' complement of the page that now holds the data; 0xff means no redirection. |
 
 ### Register `status_reserved`
 
@@ -107,8 +107,8 @@ The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:7 | `forced_zero` | established |  |  | The nine most significant address bits, set to zero inside the chip before the CRC is computed (stated for Write Memory, page 11; not stated for the read commands or the status field). |
-| 6:0 | `byte_address` | established |  |  | Starting byte in the data field (0x00 to 0x7f) or the status field (0 to 7). |
+| 15:7 | `forced_zero` | established |  | Maxim DS2502 datasheet 19-5075 rev 12/11, page 11 | The nine most significant address bits, set to zero inside the chip before the CRC is computed (stated for Write Memory, page 11; not stated for the read commands or the status field). |
+| 6:0 | `byte_address` | established |  | Maxim DS2502 datasheet 19-5075 rev 12/11, page 11 | Starting byte in the data field (0x00 to 0x7f) or the status field (0 to 7). |
 
 ## Constants
 
@@ -127,17 +127,17 @@ The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, t
 | `CMD_SKIP_ROM` | 0xcc | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | ROM command: select every slave for the next memory command, without a ROM sequence. |
 | `CMD_WRITE_MEMORY` | 0xf | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | Memory command: write one byte to the scratchpad and program it. Programming is outside the read-only contract. |
 | `CMD_WRITE_STATUS` | 0x55 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | Memory command after ROM selection: program one status byte. The same opcode is Match ROM before selection. |
-| `CRC16_POLY` | 0x8005 | inferred |  | The CRC-16 polynomial a master would check a stored page CRC with. The DS2502 datasheet does not state it: Linux uses it for the DS2505's Read Extended Memory, and the DS2502 reads in the same driver use CRC-8 only. Which CRC-16 a stored page uses is application-note territory (AN114 is cited by the datasheet and is not held). |
-| `CRC16_VALID` | 0xb001 | inferred |  | Residue the Linux driver expects after running the CRC-16 over a page and its two CRC bytes (CRC16_INIT is zero). It applies to the DS2505 path in that driver and is not stated for the DS2502. |
+| `CRC16_POLY` | 0x8005 | inferred | Linux include/linux/crc16.h (polynomial x^16 + x^15 + x^2 + 1) as used by drivers/w1/slaves (w1_ds250x driver) for the DS2505 read path; the DS2502 datasheet says only that a 16-bit CRC is typically stored with each page (page 10) and does not define it | The CRC-16 polynomial a master would check a stored page CRC with. The DS2502 datasheet does not state it: Linux uses it for the DS2505's Read Extended Memory, and the DS2502 reads in the same driver use CRC-8 only. Which CRC-16 a stored page uses is application-note territory (AN114 is cited by the datasheet and is not held). |
+| `CRC16_VALID` | 0xb001 | inferred | Linux drivers/w1/slaves (w1_ds250x driver) CRC16_VALID (DS2505 read path) | Residue the Linux driver expects after running the CRC-16 over a page and its two CRC bytes (CRC16_INIT is zero). It applies to the DS2505 path in that driver and is not stated for the DS2502. |
 | `CRC8_HEADER_BYTES` | 0x3 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 10 and 18; Linux drivers/w1/slaves (w1_ds250x driver) w1_ds2502_read_page | Bytes of the read-command header (command, TA1, TA2) the part's echoed CRC-8 covers. |
-| `CRC8_POLY_REFLECTED` | 0x8c | inferred |  | DS2502_CRC_POLY with its bits reversed, the polynomial for a CRC register that shifts right and takes each byte least significant bit first. The 0x8c form is not printed in the datasheet. |
+| `CRC8_POLY_REFLECTED` | 0x8c | inferred | arithmetic on the datasheet polynomial x^8 + x^5 + x^4 + 1 (datasheet page 3); the shift-right form that bit-serial software uses for an LSB-first CRC, as the public Linux w1 core does | DS2502_CRC_POLY with its bits reversed, the polynomial for a CRC register that shifts right and takes each byte least significant bit first. The 0x8c form is not printed in the datasheet. |
 | `CRC8_ROM_BYTES` | 0x7 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3 and 18 | Bytes of the ROM (family code and serial number) the ROM CRC covers. |
 | `CRC8_STATUS_BYTES` | 0x8 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 10 and 18 | Status bytes, through the factory 00h byte, that the CRC-8 closing a Read Status covers when the read starts at address 0. |
 | `CRC_INIT` | 0x0 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | Initial value of the CRC-8 accumulator for the ROM and for the command, address and data CRCs. |
 | `CRC_POLY` | 0x31 | inferred | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | The CRC-8 polynomial x^8 + x^5 + x^4 + 1 written with its x^8 term implied: bits 5, 4 and 0. The datasheet gives the polynomial; the byte form is arithmetic on it. The CRC register starts at zero and each bit is shifted in least significant bit first. |
 | `EPROM_BYTES` | 0x80 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | Add-only data memory: 1024 bits, addresses 0x0000 to 0x007f. Programming can only change a bit from 1 to 0. |
 | `FAMILY_CODE` | 0x9 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | The 8-bit family code, the lowest byte of the 64-bit ROM, sent first in a Read ROM response. It identifies the part to a reader. |
-| `FAMILY_CODE_UNW` | 0x89 | inferred |  | A second family code the Linux driver treats as a DS2502 with 128 bytes. The datasheet does not mention it. |
+| `FAMILY_CODE_UNW` | 0x89 | inferred | Linux drivers/w1/slaves (w1_ds250x driver) W1_DS2502_UNW_FAMILY | A second family code the Linux driver treats as a DS2502 with 128 bytes. The datasheet does not mention it. |
 | `PAGE0_BASE` | 0x0 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5) | Starting address of page 0. |
 | `PAGE1_BASE` | 0x20 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5) | Starting address of page 1. |
 | `PAGE2_BASE` | 0x40 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5) | Starting address of page 2. |

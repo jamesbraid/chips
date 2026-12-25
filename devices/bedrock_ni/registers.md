@@ -16,21 +16,21 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `port_status` | 0x680000 | r | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `port_status` | 0x680000 | r | 64 |  |  | 0x0 (established; IP35 PROM 6.210 register table, entry NI_PORT_STATUS at image offset 0x1606c0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `port_reset` | 0x680008 | w | 64 |  |  | unknown | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `reset_enable` | 0x680010 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `diag_parms` | 0x680018 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `channel_control` | 0x680020 | rw | 64 |  |  | 0x100 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `reset_enable` | 0x680010 | rw | 64 |  |  | 0x0 (established; IP35 PROM 6.210 register table, entry NI_RESET_ENABLE at image offset 0x1606f0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `diag_parms` | 0x680018 | rw | 64 |  |  | 0x0 (established; IP35 PROM 6.210 register table, entry NI_DIAG_PARMS at image offset 0x160708 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `channel_control` | 0x680020 | rw | 64 |  |  | 0x100 (established; IP35 PROM 6.210 register table, entry NI_CHANNEL_CONTROL at image offset 0x160720 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `channel_test` | 0x680028 | rw | 64 |  |  | unknown | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `port_parms` | 0x680030 | rw | 64 |  |  | 0x7a3ff1bf0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `channel_age` | 0x680038 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `port_errors` | 0x680100 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `port_parms` | 0x680030 | rw | 64 |  |  | 0x7a3ff1bf0 (established; IP35 PROM 6.210 register table, entry NI_PORT_PARMS at image offset 0x160750 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `channel_age` | 0x680038 | rw | 64 |  |  | 0x0 (established; IP35 PROM 6.210 register table, entry NI_CHANNEL_AGE at image offset 0x160768 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `port_errors` | 0x680100 | rw | 64 |  |  | 0x0 (established; IP35 PROM 6.210 register table, entry NI_PORT_ERRORS at image offset 0x160780 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `port_header_a` | 0x680108 | r | 64 |  |  | unknown | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 | `port_header_b` | 0x680110 | r | 64 |  |  | unknown | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `port_sideband` | 0x680118 | r | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `port_error_clear` | 0x680120 | r | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `local_table` | 0x681000 | rw | 64 | 128 |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
-| `global_table` | 0x682000 | rw | 64 |  |  | 0x0 (established) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `port_sideband` | 0x680118 | r | 64 |  |  | 0x0 (established; IP35 PROM 6.210 register table, entry NI_PORT_SIDEBAND at image offset 0x1607c8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `port_error_clear` | 0x680120 | r | 64 |  |  | 0x0 (established; IP35 PROM 6.210 register table, entry NI_PORT_ERROR_CLEAR at image offset 0x1607e0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `local_table` | 0x681000 | rw | 64 | 128 |  | 0x0 (established; IP35 PROM 6.210 register table, entry NI_LOCAL_TABLE_0 to NI_LOCAL_TABLE_127 at image offset 0x1607f8 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
+| `global_table` | 0x682000 | rw | 64 |  |  | 0x0 (established; IP35 PROM 6.210 register table, entry NI_GLOBAL_TABLE at image offset 0x160828 (field reset values are the system reset initial values; layout per IRIX software (source not cited))) | established | Linux 2.5.40 SN1 register headers: names, offsets and field layouts |
 
 ### Register `port_status`
 

@@ -8,6 +8,7 @@
 Register contract of the PC87307 Super I/O: its configuration protocol, the nine logical devices' configuration registers, the GPIO ports and the power management block, from the published datasheet, with the board's use taken from the system firmware, the Windows NT hardware abstraction layer and the Linux Visual Workstation code. Every register is eight bits wide. Grades: established means a datasheet page states it (the page is cited) or the shipped firmware and HAL do it in a routine read in full, which is established and not a measurement; inferred means a reasoned reading; unknown means no held source settles it. The configuration registers are addressed by an index written to an index port, so the offsets of the card, logical-device, chip-select and power management spaces are indexes, not bus addresses. The part has two variants: the PC87307 reads 0xc0 in its identification register and the PC97307 0xcf, and the PC97307 adds a stepping register; which one the board carries is not known. Not listed: the keyboard, mouse, real-time clock and advanced power control function registers, the floppy controller, UART and parallel port function registers, which are standard PC parts at the bases the logical devices select.
 
 Unit `ns_pc87307`, macro prefix `PC87307`.
+Default source: National Semiconductor PC87307/PC97307 Plug and Play Compatible PC97 SuperI/O datasheet (Preliminary, March 1998).
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -878,10 +879,10 @@ Power management data register.
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CFG_DATA_PORT` | 0x2f | established |  | Configuration data port. |
-| `CFG_INDEX_PORT` | 0x2e | established |  | Configuration index port, PnP motherboard mode (established: the PROM and Linux write it directly). |
-| `GPIO_BASE` | 0xfc0 | established |  | Base the PROM and Linux program for logical device 7 (established). |
-| `PM_BASE` | 0xfc8 | established |  | Base the PROM and Linux program for logical device 8 (established). |
+| `CFG_DATA_PORT` | 0x2f | established | PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md | Configuration data port. |
+| `CFG_INDEX_PORT` | 0x2e | established | PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md | Configuration index port, PnP motherboard mode (established: the PROM and Linux write it directly). |
+| `GPIO_BASE` | 0xfc0 | established | PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md | Base the PROM and Linux program for logical device 7 (established). |
+| `PM_BASE` | 0xfc8 | established | PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md | Base the PROM and Linux program for logical device 8 (established). |
 
 ## Test vectors
 

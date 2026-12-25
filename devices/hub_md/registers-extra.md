@@ -17,9 +17,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `md_io_protect` | 0x200000 | rw | 64 |  |  | unknown | inferred | public Linux SN0 Hub memory/directory header: MD_IO_PROTECT (offset and name) |
 | `md_io_prot_ovrrd` | 0x200008 | rw | 64 |  |  | unknown | inferred | public Linux SN0 Hub memory/directory header: MD_IO_PROT_OVRRD (offset and name) |
 | `md_hspec_protect` | 0x200010 | rw | 64 |  |  | unknown | inferred | public Linux SN0 Hub memory/directory header: MD_HSPEC_PROTECT (offset and name) |
-| `md_memory_config` | 0x200018 | rw | 64 |  |  | 0x1e7fbc3fffffff (inferred) | established | census: 3 sites, 3 routines (r); census: 13 sites, 12 routines (rw, indexed) |
-| `md_refresh_control` | 0x200020 | rw | 64 |  |  | 0x400 (established) | established | census: 1 sites, 1 routines (r); IRIX register table: read-write; the PROM writes the enable and threshold (memory-sizing-and-init.md) |
-| `md_fandop_cac_stat` | 0x200028 | r | 64 |  |  | 0xc0 (established) | established | census: 1 sites, 1 routines |
+| `md_memory_config` | 0x200018 | rw | 64 |  |  | 0x1e7fbc3fffffff (inferred; IRIX software (source not cited), register MD_MEMORY_CONFIG: the register table lists these field values as system reset initial values, but they equal the header's default constant (MMC_RESET_DEFAULTS), which software writes; the same table is in the IP27 PROM 6.156 image at 0xd7458) | established | census: 3 sites, 3 routines (r); census: 13 sites, 12 routines (rw, indexed) |
+| `md_refresh_control` | 0x200020 | rw | 64 |  |  | 0x400 (established; IRIX software (source not cited), register MD_REFRESH_CONTROL (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7470) | established | census: 1 sites, 1 routines (r); IRIX register table: read-write; the PROM writes the enable and threshold (memory-sizing-and-init.md) |
+| `md_fandop_cac_stat` | 0x200028 | r | 64 |  |  | 0xc0 (established; IRIX software (source not cited), register MD_FANDOP_CAC_STAT (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7488) | established | census: 1 sites, 1 routines |
 | `md_mig_diff_thresh` | 0x200030 | rw | 64 |  |  | unknown | established | census: 6 sites, 3 routines |
 | `md_mig_value_thresh` | 0x200038 | rw | 64 |  |  | unknown | established | census: 10 sites, 5 routines |
 | `md_mig_candidate` | 0x200040 | r | 64 |  |  | unknown | inferred | public Linux SN0 Hub memory/directory header: MD_MIG_CANDIDATE (offset and name) |
@@ -27,30 +27,30 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `md_protocol_error` | 0x200060 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `md_mem_error` | 0x200070 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (r, indexed) |
 | `md_misc_error` | 0x200080 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `md_mem_dimm_init` | 0x200090 | w | 64 |  |  | unknown | established |  |
-| `md_dir_dimm_init` | 0x200098 | w | 64 |  |  | unknown | established |  |
-| `md_moq_size` | 0x2000a0 | w | 64 |  |  | 0x3212 (established) | established | census: 1 sites, 1 routines |
-| `md_mlan_ctl` | 0x2000a8 | rw | 64 |  |  | 0x18b100002 (inferred) | established | census: 6 sites, 1 routines |
+| `md_mem_dimm_init` | 0x200090 | w | 64 |  |  | unknown | established | IRIX software (source not cited), MD_MEM_DIMM_INIT; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_MEM_DIMM_INIT (offset and name) |
+| `md_dir_dimm_init` | 0x200098 | w | 64 |  |  | unknown | established | IRIX software (source not cited), MD_DIR_DIMM_INIT; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_DIR_DIMM_INIT (offset and name) |
+| `md_moq_size` | 0x2000a0 | w | 64 |  |  | 0x3212 (established; IRIX software (source not cited), register MD_MOQ_SIZE (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd75f0) | established | census: 1 sites, 1 routines |
+| `md_mlan_ctl` | 0x2000a8 | rw | 64 |  |  | 0x18b100002 (inferred; IRIX software (source not cited), register MD_MLAN_CTL (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7608) | established | census: 6 sites, 1 routines |
 | `md_perf_sel` | 0x210000 | w | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `md_perf_cnt0` | 0x210010 | rw | 64 |  |  | unknown | established | census: 1 sites, 1 routines (w); IRIX register table: read-write; the PROM reads it as lock storage |
 | `md_slotid_ustat` | 0x220048 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines (r); census: 2 sites, 2 routines (r, indexed) |
 | `md_led0` | 0x220050 | w | 64 |  |  | unknown | established | census: 4 sites, 1 routines (w); census: 40 sites, 11 routines (w, indexed) |
-| `md_led1` | 0x220058 | w | 64 |  |  | unknown | established |  |
-| `md_ureg1_1` | 0x220088 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `md_ureg1_2` | 0x220090 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_3` | 0x220098 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_4` | 0x2200a0 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_5` | 0x2200a8 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_6` | 0x2200b0 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_7` | 0x2200b8 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_8` | 0x2200c0 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_9` | 0x2200c8 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_10` | 0x2200d0 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_11` | 0x2200d8 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_12` | 0x2200e0 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_13` | 0x2200e8 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_14` | 0x2200f0 | rw | 64 |  |  | unknown | inferred |  |
-| `md_ureg1_15` | 0x2200f8 | rw | 64 |  |  | 0x0 (established) | established |  |
+| `md_led1` | 0x220058 | w | 64 |  |  | unknown | established | IRIX software (source not cited), MD_LED1; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_LED1 (offset, name and the description eight-bit LED for the second processor) |
+| `md_ureg1_1` | 0x220088 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register MD_UREG1_1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd77d0) | established | IRIX software (source not cited), MD_UREG1_1; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_1 (offset and name) |
+| `md_ureg1_2` | 0x220090 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_2; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_2 (offset and name) |
+| `md_ureg1_3` | 0x220098 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_3; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_3 (offset and name) |
+| `md_ureg1_4` | 0x2200a0 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_4 and the CPU_LED_ADDR macro; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_4 (offset and name) |
+| `md_ureg1_5` | 0x2200a8 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_5; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_5 (offset and name) |
+| `md_ureg1_6` | 0x2200b0 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_6; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_6 (offset and name) |
+| `md_ureg1_7` | 0x2200b8 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_7; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_7 (offset and name) |
+| `md_ureg1_8` | 0x2200c0 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_8; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_8 (offset and name) |
+| `md_ureg1_9` | 0x2200c8 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_9; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_9 (offset and name) |
+| `md_ureg1_10` | 0x2200d0 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_10; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_10 (offset and name) |
+| `md_ureg1_11` | 0x2200d8 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_11; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_11 (offset and name) |
+| `md_ureg1_12` | 0x2200e0 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_12; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_12 (offset and name) |
+| `md_ureg1_13` | 0x2200e8 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_13; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_13 (offset and name) |
+| `md_ureg1_14` | 0x2200f0 | rw | 64 |  |  | unknown | inferred | IRIX software (source not cited), MD_UREG1_14; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_14 (offset and name) |
+| `md_ureg1_15` | 0x2200f8 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register MD_UREG1_15 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd77e8) | established | IRIX software (source not cited), MD_UREG1_15; public Linux SN0 Hub memory/directory header, pinned linux tree: MD_UREG1_15 (offset and name) |
 
 ### Register `md_io_protect`
 
@@ -389,18 +389,18 @@ Layout of the page migration candidate. The header's initiator and node-number m
 | `MD_DIR_SHARED` | 0x0 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Directory state shared, from the header's state constants. |
 | `MD_DIR_UNOWNED` | 0x7 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Directory state unowned, from the header's state constants. |
 | `MD_DIR_WAIT` | 0x5 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Directory state wait, from the header's state constants. |
-| `MD_MEMORY_CONFIG_RESET_DEFAULTS` | 0x1e7fbc3fffffff | inferred |  | Composite default of the memory configuration register, built from the header's default constant. The header gives it as a value software writes, not a reset read from hardware. Eight bank codes of 7, reply guarantee 15, both directory and ignore-ECC bits set, and the four timing fields at their header values. The IRIX header defines the macro with this value, and the PROM writes it to the register. Whether the silicon resets to it is not shown: the table and the header are one lineage. |
+| `MD_MEMORY_CONFIG_RESET_DEFAULTS` | 0x1e7fbc3fffffff | inferred | IRIX software (source not cited), MMC_RESET_DEFAULTS, MRC_RESET_DEFAULTS, MMS_RESET_DEFAULTS and MLAN_RESET_DEFAULTS; written by IRIX software (source not cited) | Composite default of the memory configuration register, built from the header's default constant. The header gives it as a value software writes, not a reset read from hardware. Eight bank codes of 7, reply guarantee 15, both directory and ignore-ECC bits set, and the four timing fields at their header values. The IRIX header defines the macro with this value, and the PROM writes it to the register. Whether the silicon resets to it is not shown: the table and the header are one lineage. |
 | `MD_MEM_BANKS_M_MODE` | 0x8 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Bank count in the header's M-mode build, the default when N mode is not configured. |
 | `MD_MEM_BANKS_N_MODE` | 0x4 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Bank count in the header's N-mode build (CONFIG_SGI_SN_N_MODE). |
 | `MD_MLAN_CTL_ACCESS_BYTES` | 0x8 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Access size in bytes of the one-wire control register in the shipped IRIX kernel accessor: its loads and stores there are doubleword (census context). Bit 33 belongs to the upper phase field, so a 32-bit access cannot write the whole register; that consequence follows from the field layout, not from a trace. |
-| `MD_MLAN_CTL_RESET_DEFAULTS` | 0x18b100000 | established |  | Default value of the one-wire control register: the two phase fields at 0x31 each, from the header's default constant. Not a reset read. The IRIX header defines the macro with this value, and the PROM writes it to the register. |
-| `MD_MOQ_SIZE_RESET_DEFAULTS` | 0x3212 | established |  | Default value of the outgoing queue size register, from the header's default constant. Not a reset read. The IRIX header defines the macro with this value, and the PROM writes it to the register. |
+| `MD_MLAN_CTL_RESET_DEFAULTS` | 0x18b100000 | established | IRIX software (source not cited), MMC_RESET_DEFAULTS, MRC_RESET_DEFAULTS, MMS_RESET_DEFAULTS and MLAN_RESET_DEFAULTS; written by IRIX software (source not cited) | Default value of the one-wire control register: the two phase fields at 0x31 each, from the header's default constant. Not a reset read. The IRIX header defines the macro with this value, and the PROM writes it to the register. |
+| `MD_MOQ_SIZE_RESET_DEFAULTS` | 0x3212 | established | IRIX software (source not cited), MMC_RESET_DEFAULTS, MRC_RESET_DEFAULTS, MMS_RESET_DEFAULTS and MLAN_RESET_DEFAULTS; written by IRIX software (source not cited) | Default value of the outgoing queue size register, from the header's default constant. Not a reset read. The IRIX header defines the macro with this value, and the PROM writes it to the register. |
 | `MD_PAGE_NUM_SHIFT` | 0xc | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Address to page number shift. |
 | `MD_PAGE_SIZE` | 0x1000 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Hardware page size, bytes. |
 | `MD_REFCNT_COUNT_MASK_PREMIUM` | 0x7ffff | established | public Linux SN0 Hub memory/directory header: MD_PPROT_REFCNT_SHFT, MD_PPROT_REFCNT_WIDTH | Nineteen-bit reference count mask, premium memory; which memory is premium is inferred. |
 | `MD_REFCNT_COUNT_MASK_STANDARD` | 0x7ff | established | public Linux SN0 Hub memory/directory header: MD_SPROT_REFCNT_SHFT, MD_SPROT_REFCNT_WIDTH | Eleven-bit reference count mask, standard memory. |
 | `MD_REFCNT_COUNT_SHIFT` | 0x5 | established | public Linux SN0 Hub memory/directory header: MD_PPROT_REFCNT_SHFT and MD_SPROT_REFCNT_SHFT | Bit position of the count in a node's reference word. |
-| `MD_REFRESH_CONTROL_RESET_DEFAULTS` | 0x400 | established |  | Default value of the refresh control register, from the header's default constant. Not a reset read. The IRIX header defines the macro with this value, and the PROM writes it to the register. |
+| `MD_REFRESH_CONTROL_RESET_DEFAULTS` | 0x400 | established | IRIX software (source not cited), MMC_RESET_DEFAULTS, MRC_RESET_DEFAULTS, MMS_RESET_DEFAULTS and MLAN_RESET_DEFAULTS; written by IRIX software (source not cited) | Default value of the refresh control register, from the header's default constant. Not a reset read. The IRIX header defines the macro with this value, and the PROM writes it to the register. |
 | `MD_SIZE_128MB` | 0x5 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Bank code 5: 128 MB. Valid in the memory configuration register, per the header comment. |
 | `MD_SIZE_16MB` | 0x2 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Bank code 2: 16 MB. |
 | `MD_SIZE_1GB` | 0x8 | established | public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants) | Bank code 8: 1 GB. Does not fit a three-bit bank field. |

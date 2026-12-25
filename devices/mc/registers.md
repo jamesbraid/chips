@@ -44,24 +44,24 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `sys_semaphore` | 0x104 | rw | 32 |  | mc | 0x0 (established; MC Chip Specification, section 5.18 (reset column)) | established | MC Chip Specification, sections 2.6.1 and 5.18; shipped code |
 | `lock_memory` | 0x10c | rw | 32 |  | mc | 0x1 (established; MC Chip Specification, section 5.19 (reset column)) | established | MC Chip Specification, section 5.19; shipped code |
 | `eisa_lock` | 0x114 | rw | 32 |  | mc | 0x1 (established; MC Chip Specification, section 5.20 (reset column)) | established | MC Chip Specification, section 5.20; shipped code |
-| `dma_gio_mask` | 0x154 | rw | 32 |  | mc | unknown | established |  |
-| `dma_gio_sub` | 0x15c | rw | 32 |  | mc | unknown | established |  |
-| `dma_cause` | 0x164 | rw | 32 |  | mc | unknown | established |  |
-| `dma_ctl` | 0x16c | rw | 32 |  | mc | unknown | established |  |
-| `dma_tlb_hi` | 0x184 | rw | 32 | 4 | mc | unknown | established |  |
-| `dma_tlb_lo` | 0x18c | rw | 32 | 4 | mc | unknown | established |  |
+| `dma_gio_mask` | 0x154 | rw | 32 |  | mc | unknown | established | [binary] zero written at +0x154 by the 6.5 IP20 kernel VDMA object (io.a, vdma.o, VdmaInit), the 4.0.5G PROM DMA test and the Diagnostics 5.2 and 6.5 ide.IP20 DMA setup (offset and the zero use only); [source] shipped code (name) and the IDE graphics VDMA mask diagnostic (role and substitution semantics); [public] MC Chip Specification page 24 (name, offset 0x150/4) |
+| `dma_gio_sub` | 0x15c | rw | 32 |  | mc | unknown | established | [binary] zero written at +0x15c by the same kernel, PROM and ide.IP20 setups (offset and zero use only); [source] shipped code (name) and the IDE graphics VDMA mask diagnostic (role); [public] MC Chip Specification page 24 (offset 0x158/c) |
+| `dma_cause` | 0x164 | rw | 32 |  | mc | unknown | established | [binary] 6.5 kernel vdma.o (zero written before each transfer and in MCIntClr; bit 3 tested first, bits 1, 2, 4 and 5 fatal, bit 0 repaired), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic (one message per cause bit, bit cleared by writing back the value read with the bit removed); [source] shipped code (interrupt on error causes, context-switch save and restore); [public] MC Chip Specification page 3 and page 40 (int_dma_done pin) |
+| `dma_ctl` | 0x16c | rw | 32 |  | mc | unknown | established | [binary] 6.5 kernel vdma.o (VdmaInit constant 0x2000410c; bits 4 and 8 set and cleared per transfer), 4.0.5D and 4.0.5G PROM memory clear (zero), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA setup (0x2000400d with its own decoding text), 6.5 ide.IP20 (0x2000400c); [source] shipped code (field names, widths, the 16 KiB page value, cache line values 0 to 2, slave_count_down) |
+| `dma_tlb_hi` | 0x184 | rw | 32 | 4 | mc | unknown | established | [binary] 6.5 kernel vdma.o (vdma_set_tlb, vdma_fault, VdmaInit), Diagnostics 5.2 and 6.5 ide.IP20 TLB helper (masks 0xffe00000 and 0xffc00000); [source] shipped code (reason for the spare entry); [public] MC Chip Specification page 24 |
+| `dma_tlb_lo` | 0x18c | rw | 32 | 4 | mc | unknown | established | [binary] 6.5 kernel vdma.o (vdma_set_tlb, vdma_fault: low word is the table address divided by 64 with bit 1 set), Diagnostics 5.2 and 6.5 ide.IP20 TLB helper; [public] MC Chip Specification page 24 |
 | `rpss_ctr` | 0x1004 | r | 32 |  | mc | 0x0 (established; MC Chip Specification, section 5.21 (reset column)) | established | MC Chip Specification, sections 2.6.2 and 5.21; shipped code |
-| `dma_memadr` | 0x2004 | rw | 32 |  | mc | unknown | established |  |
-| `dma_memadrd` | 0x200c | w | 32 |  | mc | unknown | inferred |  |
-| `dma_size` | 0x2014 | rw | 32 |  | mc | unknown | established |  |
-| `dma_stride` | 0x201c | rw | 32 |  | mc | unknown | established |  |
-| `dma_gio_adr` | 0x2024 | rw | 32 |  | mc | unknown | established |  |
-| `dma_gio_adrs` | 0x202c | w | 32 |  | mc | unknown | established |  |
-| `dma_mode` | 0x2034 | rw | 32 |  | mc | unknown | established |  |
-| `dma_count` | 0x203c | rw | 32 |  | mc | unknown | inferred |  |
-| `dma_stdma` | 0x2044 | rw | 32 |  | mc | unknown | established |  |
-| `dma_run` | 0x204c | r | 32 |  | mc | unknown | established |  |
-| `dma_memadrds` | 0x2074 | w | 32 |  | mc | unknown | inferred |  |
+| `dma_memadr` | 0x2004 | rw | 32 |  | mc | unknown | established | [binary] 6.5 kernel vdma.o (MCdma, vdma_kv, vdma_fault reads it to find the faulting segment), 4.0.5D and 4.0.5G PROM memory clear, Diagnostics 5.2 ide.IP20 DMA helper; [source] shipped code (stop and restart, decrementing start); [public] MC Chip Specification page 24 |
+| `dma_memadrd` | 0x200c | w | 32 |  | mc | unknown | inferred | [source] shipped code (name and note) and the IDE graphics VDMA diagnostics (default-register, virtual-address and one-register tests); [public] MC Chip Specification page 24 (name and offset only). No held binary writes it |
+| `dma_size` | 0x2014 | rw | 32 |  | mc | unknown | established | [binary] 6.5 kernel vdma.o (MCdma packs width in bits 15:0 and height in bits 31:16; vdma_kv splits above 65535 bytes into 32768-byte lines), 4.0.5D and 4.0.5G PROM memory clear (0x8000 wide lines); [source] IDE graphics VDMA diagnostics (byte granularity) |
+| `dma_stride` | 0x201c | rw | 32 |  | mc | unknown | established | [binary] 6.5 kernel vdma.o (MCdma packs stride in bits 15:0 and zoom in bits 31:16, forces stride 0 for one line), 6.5 gr2_dma.o (negative stride), PROM memory clear (0x10000); [source] shipped code (vdma_args; zoom limit 1023) and the IDE graphics VDMA stride and zoom diagnostics |
+| `dma_gio_adr` | 0x2024 | rw | 32 |  | mc | unknown | established | [binary] Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA helper (written, then dma_stdma set to 1 to start); [source] shipped code (one-register, context-switch: value read back after a stop); [public] MC Chip Specification page 24 (DMA GIO64 address, do not start) |
+| `dma_gio_adrs` | 0x202c | w | 32 |  | mc | unknown | established | [binary] 6.5 kernel vdma.o (written last in MCdma and vdma_kv), 4.0.5D and 4.0.5G PROM memory clear (zero constant starts the fill), Diagnostics 5.2 ide.IP20 DMA helper; [source] shipped code (restart after a repair) |
+| `dma_mode` | 0x2034 | rw | 32 |  | mc | unknown | established | [binary] values 0x54 and 0x56 in the 6.5 kernel vdma.o (vdma_kv) and 6.5 gr2_dma.o, 0x5a in both PROM memory clears, 0x54 ORed with caller bits in the Diagnostics 5.2 ide.IP20 helper; [source] shipped code (bit names, the sync input, snoop, fill byte lanes) |
+| `dma_count` | 0x203c | rw | 32 |  | mc | unknown | inferred | [binary] 4.0.5D and 4.0.5G PROM memory clear writes 0x10000; the 6.5 kernel vdma.o and the ide.IP20 helper never write it; [source] shipped code (name) and the IDE graphics context-switch diagnostic (save and restore); [public] MC Chip Specification page 24 (DMA zoom count and byte count) |
+| `dma_stdma` | 0x2044 | rw | 32 |  | mc | unknown | established | [binary] 6.5 kernel vdma.o (vdma_wait writes 1 after a repaired fault and 0 on timeout), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA helper (1 after dma_gio_adr starts a transfer); [source] IDE graphics VDMA stop/restart and context-switch diagnostics (stop semantics) |
+| `dma_run` | 0x204c | r | 32 |  | mc | unknown | established | [binary] 6.5 kernel vdma.o (vdma_wait: bit 6 running, bit 3 complete, bits 5:0 causes), 4.0.5D and 4.0.5G PROM memory clear (polls bit 6), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic; [source] shipped code |
+| `dma_memadrds` | 0x2074 | w | 32 |  | mc | unknown | inferred | [source] shipped code (name and note) and the IDE graphics VDMA one-register diagnostic; [public] MC Chip Specification page 25 (name and offset only; its one-line description says GIO64 address, which disagrees with the name and the diagnostic). No held binary writes it |
 | `semaphore` | 0x10004 | rw | 32 | 16 | mc | 0x0 (established; MC Chip Specification, section 5.18 (reset column)) | established | MC Chip Specification, sections 2.6.1 and 5.18; shipped code |
 
 ### Register `cpuctrl0`
@@ -344,12 +344,12 @@ Sticky cause bits of the graphics DMA engine. The engine sets a bit when a trans
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `table_not_memory` | established |  |  | The address of the page table named by a DMA TLB entry is not backed by memory (the diagnostic uses a table a little past 512 KiB). |
-| 4 | `phys_not_memory` | established |  |  | The translated physical address is not backed by memory (the diagnostic points a page-table entry 0x80 pages beyond its buffer). |
-| 3 | `complete` | established |  |  | The transfer finished. A stop through dma_stdma does not set it. |
-| 2 | `pte_not_dirty` | inferred |  |  | Inferred from the shipped diagnostic's message for this bit, "Attempt to access a write-protected page" [binary]: the page-table entry lacks the dirty bit. The host-to-graphics trigger is the source's claim and is unverified. Whether the engine checks dirty for every direction is not settled (the kernel's fault handler demands it only for graphics-to-host transfers). |
-| 1 | `tlb_miss` | established |  |  | No valid DMA TLB entry covers the segment of the address. A matching high word whose low word has the valid bit clear counts as a miss. |
-| 0 | `pte_invalid` | established |  |  | The page-table entry for the page had its valid bit clear. |
+| 5 | `table_not_memory` | established |  | [binary] 6.5 kernel vdma.o (zero written before each transfer and in MCIntClr; bit 3 tested first, bits 1, 2, 4 and 5 fatal, bit 0 repaired), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic (one message per cause bit, bit cleared by writing back the value read with the bit removed); [source] shipped code (interrupt on error causes, context-switch save and restore); [public] MC Chip Specification page 3 and page 40 (int_dma_done pin) | The address of the page table named by a DMA TLB entry is not backed by memory (the diagnostic uses a table a little past 512 KiB). |
+| 4 | `phys_not_memory` | established |  | [binary] 6.5 kernel vdma.o (zero written before each transfer and in MCIntClr; bit 3 tested first, bits 1, 2, 4 and 5 fatal, bit 0 repaired), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic (one message per cause bit, bit cleared by writing back the value read with the bit removed); [source] shipped code (interrupt on error causes, context-switch save and restore); [public] MC Chip Specification page 3 and page 40 (int_dma_done pin) | The translated physical address is not backed by memory (the diagnostic points a page-table entry 0x80 pages beyond its buffer). |
+| 3 | `complete` | established |  | [binary] 6.5 kernel vdma.o (zero written before each transfer and in MCIntClr; bit 3 tested first, bits 1, 2, 4 and 5 fatal, bit 0 repaired), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic (one message per cause bit, bit cleared by writing back the value read with the bit removed); [source] shipped code (interrupt on error causes, context-switch save and restore); [public] MC Chip Specification page 3 and page 40 (int_dma_done pin) | The transfer finished. A stop through dma_stdma does not set it. |
+| 2 | `pte_not_dirty` | inferred |  | [binary] 6.5 kernel vdma.o (zero written before each transfer and in MCIntClr; bit 3 tested first, bits 1, 2, 4 and 5 fatal, bit 0 repaired), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic (one message per cause bit, bit cleared by writing back the value read with the bit removed); [source] shipped code (interrupt on error causes, context-switch save and restore); [public] MC Chip Specification page 3 and page 40 (int_dma_done pin) | Inferred from the shipped diagnostic's message for this bit, "Attempt to access a write-protected page" [binary]: the page-table entry lacks the dirty bit. The host-to-graphics trigger is the source's claim and is unverified. Whether the engine checks dirty for every direction is not settled (the kernel's fault handler demands it only for graphics-to-host transfers). |
+| 1 | `tlb_miss` | established |  | [binary] 6.5 kernel vdma.o (zero written before each transfer and in MCIntClr; bit 3 tested first, bits 1, 2, 4 and 5 fatal, bit 0 repaired), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic (one message per cause bit, bit cleared by writing back the value read with the bit removed); [source] shipped code (interrupt on error causes, context-switch save and restore); [public] MC Chip Specification page 3 and page 40 (int_dma_done pin) | No valid DMA TLB entry covers the segment of the address. A matching high word whose low word has the valid bit clear counts as a miss. |
+| 0 | `pte_invalid` | established |  | [binary] 6.5 kernel vdma.o (zero written before each transfer and in MCIntClr; bit 3 tested first, bits 1, 2, 4 and 5 fatal, bit 0 repaired), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic (one message per cause bit, bit cleared by writing back the value read with the bit removed); [source] shipped code (interrupt on error causes, context-switch save and restore); [public] MC Chip Specification page 3 and page 40 (int_dma_done pin) | The page-table entry for the page had its valid bit clear. |
 
 ### Register `dma_ctl`
 
@@ -357,14 +357,14 @@ Graphics DMA control. Field positions are the diagnostic's own definitions; the 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29:20 | `tlb_limit` | unknown |  |  | TLB limit, bits 29:20. The position is from the shipped decoding text, and the software value is 512. The meaning is unknown. |
-| 16:12 | `slave_limit` | unknown |  |  | Slave limit, bits 16:12. The position is from the shipped decoding text, and the software value is 4. The meaning is unknown. |
-| 9 | `slave_count_down` | inferred |  |  | Inferred that this tells the GIO slave to count addresses down, from the DMA count-direction bit of the GIO 64 byte-count cycle (specification chapter 4). The bit position is in source only; no held binary reads it. With it clear and the increment bit clear, only the memory side goes backwards. |
-| 8 | `tlb_translate` | established |  |  | Translate the DMA memory address as virtual through the DMA TLB; clear means physical. |
-| 4 | `irq_enable` | established |  |  | Enable the DMA interrupt output. |
-| 3:2 | `cache_line_words` | unknown | words_4=0, words_8=1, words_16=2, words_32=3 |  | Cache line size in words, bits 3:2. The position is from the shipped decoding text, which prints 32 words for 3; the other values are in source only. The effect inside the engine is not stated. |
-| 1 | `page_16k` | unknown | four_kib=0, sixteen_kib=1 |  | Page size, bit 1. The position is from the shipped decoding text, which reports 4 KiB for a clear bit; the 16 KiB value is in source only. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries). |
-| 0 | `pte_width` | established |  |  | Size of a page-table entry in the tables the engine walks: 0 is 4 bytes, 1 is 8 bytes. |
+| 29:20 | `tlb_limit` | unknown |  | [binary] 6.5 kernel vdma.o (VdmaInit constant 0x2000410c; bits 4 and 8 set and cleared per transfer), 4.0.5D and 4.0.5G PROM memory clear (zero), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA setup (0x2000400d with its own decoding text), 6.5 ide.IP20 (0x2000400c); [source] shipped code (field names, widths, the 16 KiB page value, cache line values 0 to 2, slave_count_down) | TLB limit, bits 29:20. The position is from the shipped decoding text, and the software value is 512. The meaning is unknown. |
+| 16:12 | `slave_limit` | unknown |  | [binary] 6.5 kernel vdma.o (VdmaInit constant 0x2000410c; bits 4 and 8 set and cleared per transfer), 4.0.5D and 4.0.5G PROM memory clear (zero), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA setup (0x2000400d with its own decoding text), 6.5 ide.IP20 (0x2000400c); [source] shipped code (field names, widths, the 16 KiB page value, cache line values 0 to 2, slave_count_down) | Slave limit, bits 16:12. The position is from the shipped decoding text, and the software value is 4. The meaning is unknown. |
+| 9 | `slave_count_down` | inferred |  | [binary] 6.5 kernel vdma.o (VdmaInit constant 0x2000410c; bits 4 and 8 set and cleared per transfer), 4.0.5D and 4.0.5G PROM memory clear (zero), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA setup (0x2000400d with its own decoding text), 6.5 ide.IP20 (0x2000400c); [source] shipped code (field names, widths, the 16 KiB page value, cache line values 0 to 2, slave_count_down) | Inferred that this tells the GIO slave to count addresses down, from the DMA count-direction bit of the GIO 64 byte-count cycle (specification chapter 4). The bit position is in source only; no held binary reads it. With it clear and the increment bit clear, only the memory side goes backwards. |
+| 8 | `tlb_translate` | established |  | [binary] 6.5 kernel vdma.o (VdmaInit constant 0x2000410c; bits 4 and 8 set and cleared per transfer), 4.0.5D and 4.0.5G PROM memory clear (zero), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA setup (0x2000400d with its own decoding text), 6.5 ide.IP20 (0x2000400c); [source] shipped code (field names, widths, the 16 KiB page value, cache line values 0 to 2, slave_count_down) | Translate the DMA memory address as virtual through the DMA TLB; clear means physical. |
+| 4 | `irq_enable` | established |  | [binary] 6.5 kernel vdma.o (VdmaInit constant 0x2000410c; bits 4 and 8 set and cleared per transfer), 4.0.5D and 4.0.5G PROM memory clear (zero), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA setup (0x2000400d with its own decoding text), 6.5 ide.IP20 (0x2000400c); [source] shipped code (field names, widths, the 16 KiB page value, cache line values 0 to 2, slave_count_down) | Enable the DMA interrupt output. |
+| 3:2 | `cache_line_words` | unknown | words_4=0, words_8=1, words_16=2, words_32=3 | [binary] 6.5 kernel vdma.o (VdmaInit constant 0x2000410c; bits 4 and 8 set and cleared per transfer), 4.0.5D and 4.0.5G PROM memory clear (zero), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA setup (0x2000400d with its own decoding text), 6.5 ide.IP20 (0x2000400c); [source] shipped code (field names, widths, the 16 KiB page value, cache line values 0 to 2, slave_count_down) | Cache line size in words, bits 3:2. The position is from the shipped decoding text, which prints 32 words for 3; the other values are in source only. The effect inside the engine is not stated. |
+| 1 | `page_16k` | unknown | four_kib=0, sixteen_kib=1 | [binary] 6.5 kernel vdma.o (VdmaInit constant 0x2000410c; bits 4 and 8 set and cleared per transfer), 4.0.5D and 4.0.5G PROM memory clear (zero), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA setup (0x2000400d with its own decoding text), 6.5 ide.IP20 (0x2000400c); [source] shipped code (field names, widths, the 16 KiB page value, cache line values 0 to 2, slave_count_down) | Page size, bit 1. The position is from the shipped decoding text, which reports 4 KiB for a clear bit; the 16 KiB value is in source only. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries). |
+| 0 | `pte_width` | established |  | [binary] 6.5 kernel vdma.o (VdmaInit constant 0x2000410c; bits 4 and 8 set and cleared per transfer), 4.0.5D and 4.0.5G PROM memory clear (zero), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA setup (0x2000400d with its own decoding text), 6.5 ide.IP20 (0x2000400c); [source] shipped code (field names, widths, the 16 KiB page value, cache line values 0 to 2, slave_count_down) | Size of a page-table entry in the tables the engine walks: 0 is 4 bytes, 1 is 8 bytes. |
 
 ### Register `dma_tlb_hi`
 
@@ -380,8 +380,8 @@ Array of 4 registers, stride 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:6 | `pt_addr` | established |  |  | Frame number (physical address divided by 4096) of the page-table page; with the low six bits clear the register value is the physical address divided by 64 [binary: vdma_set_tlb, ide TLB helper]. |
-| 1 | `valid` | established |  |  | Entry valid. |
+| 25:6 | `pt_addr` | established |  | [binary] 6.5 kernel vdma.o (vdma_set_tlb, vdma_fault: low word is the table address divided by 64 with bit 1 set), Diagnostics 5.2 and 6.5 ide.IP20 TLB helper; [public] MC Chip Specification page 24 | Frame number (physical address divided by 4096) of the page-table page; with the low six bits clear the register value is the physical address divided by 64 [binary: vdma_set_tlb, ide TLB helper]. |
+| 1 | `valid` | established |  | [binary] 6.5 kernel vdma.o (vdma_set_tlb, vdma_fault: low word is the table address divided by 64 with bit 1 set), Diagnostics 5.2 and 6.5 ide.IP20 TLB helper; [public] MC Chip Specification page 24 | Entry valid. |
 
 ### Register `rpss_ctr`
 
@@ -401,8 +401,8 @@ DMA line width in bytes and line count. The width is in bytes with no alignment 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:16 | `height` | established |  |  | Number of lines. |
-| 15:0 | `width` | established |  |  | Line width in bytes. |
+| 31:16 | `height` | established |  | [binary] 6.5 kernel vdma.o (MCdma packs width in bits 15:0 and height in bits 31:16; vdma_kv splits above 65535 bytes into 32768-byte lines), 4.0.5D and 4.0.5G PROM memory clear (0x8000 wide lines); [source] IDE graphics VDMA diagnostics (byte granularity) | Number of lines. |
+| 15:0 | `width` | established |  | [binary] 6.5 kernel vdma.o (MCdma packs width in bits 15:0 and height in bits 31:16; vdma_kv splits above 65535 bytes into 32768-byte lines), 4.0.5D and 4.0.5G PROM memory clear (0x8000 wide lines); [source] IDE graphics VDMA diagnostics (byte granularity) | Line width in bytes. |
 
 ### Register `dma_stride`
 
@@ -410,8 +410,8 @@ Memory-side line stride and vertical zoom. The stride is the signed byte distanc
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:16 | `zoom` | inferred |  |  | Line repeat count; the header's maximum of 1023 gives ten bits. Bits 31:26 are not described. |
-| 15:0 | `stride` | established |  |  | Stride in bytes, two's complement. |
+| 25:16 | `zoom` | inferred |  | [binary] 6.5 kernel vdma.o (MCdma packs stride in bits 15:0 and zoom in bits 31:16, forces stride 0 for one line), 6.5 gr2_dma.o (negative stride), PROM memory clear (0x10000); [source] shipped code (vdma_args; zoom limit 1023) and the IDE graphics VDMA stride and zoom diagnostics | Line repeat count; the header's maximum of 1023 gives ten bits. Bits 31:26 are not described. |
+| 15:0 | `stride` | established |  | [binary] 6.5 kernel vdma.o (MCdma packs stride in bits 15:0 and zoom in bits 31:16, forces stride 0 for one line), 6.5 gr2_dma.o (negative stride), PROM memory clear (0x10000); [source] shipped code (vdma_args; zoom limit 1023) and the IDE graphics VDMA stride and zoom diagnostics | Stride in bytes, two's complement. |
 
 ### Register `dma_gio_adr`
 
@@ -427,12 +427,12 @@ DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment, fil
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6 | `long_burst` | inferred |  |  | Long-burst transfers; used when software flushes the cache instead of snooping. |
-| 5 | `snoop` | inferred |  |  | Snoop the CPU cache during the transfer (short bursts); needs cpuctrl0.snoop_en. |
-| 4 | `increment` | inferred |  |  | Memory address increments (clear: decrements, 16-bit aligned steps in the diagnostic). |
-| 3 | `fill` | inferred |  |  | Write a constant (the value in dma_gio_adrs) to memory instead of reading the GIO side. The constant is a 32-bit word whose byte lanes follow the memory address: a two-byte fill that starts at the last byte of a word writes that byte's lane of the constant and the first byte lane of the next word's. |
-| 2 | `sync` | inferred |  |  | Delay the transfer until the graphics board asserts its DMA synchronisation input (the MC's gio_dmasync_n pin, specification page 39); the Express board uses it to start on vertical retrace. |
-| 1 | `gfx_to_host` | inferred |  |  | Transfer from graphics to host memory (clear: host to graphics). |
+| 6 | `long_burst` | inferred |  | [binary] the 0x54, 0x56 and 0x5a mode values in the kernel and PROM code include this bit; [source] the software cache flush the driver uses instead of snooping. Driver use only. | Long-burst transfers; used when software flushes the cache instead of snooping. |
+| 5 | `snoop` | inferred |  | [source] IDE graphics VDMA diagnostic comment (the defaults turn snooping on through this bit) and shipped code; needs cpuctrl0.snoop_en [public]. | Snoop the CPU cache during the transfer (short bursts); needs cpuctrl0.snoop_en. |
+| 4 | `increment` | inferred |  | [source] IDE graphics VDMA diagnostic (with the bit clear the buffer is walked down from its last byte); bit name from shipped code | Memory address increments (clear: decrements, 16-bit aligned steps in the diagnostic). |
+| 3 | `fill` | inferred |  | [binary] 4.0.5D and 4.0.5G PROM memory clear (mode 0x5a with a zero constant); the byte-lane rule is from the IDE graphics VDMA fill diagnostic [source]. Inferred from driver use: no held source describes this bit alone. | Write a constant (the value in dma_gio_adrs) to memory instead of reading the GIO side. The constant is a 32-bit word whose byte lanes follow the memory address: a two-byte fill that starts at the last byte of a word writes that byte's lane of the constant and the first byte lane of the next word's. |
+| 2 | `sync` | inferred |  | [source] IDE graphics VDMA diagnostic (the bit is always set for the Express board, and the board's sync source decides when the transfer starts). The pin is in the MC Chip Specification, page 39 [public]; the bit-to-pin link is driver use, not a document. | Delay the transfer until the graphics board asserts its DMA synchronisation input (the MC's gio_dmasync_n pin, specification page 39); the Express board uses it to start on vertical retrace. |
+| 1 | `gfx_to_host` | inferred |  | [binary] the 6.5 kernel vdma.o (vdma_kv) and the 6.5 gr2_dma.o use modes 0x54 and 0x56, which differ only in this bit; vdma_fault tests it before entry bit 2. Inferred from that driver use: the MC Chip Specification has no DMA mode register (section 2.3, page 11). | Transfer from graphics to host memory (clear: host to graphics). |
 
 ### Register `dma_count`
 
@@ -448,13 +448,13 @@ DMA status: the cause bits plus a running bit. The PROM polls the running bit to
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6 | `running` | established |  |  | A DMA is in progress. |
-| 5 | `table_not_memory` | established |  |  | As in the cause register. |
-| 4 | `phys_not_memory` | established |  |  | As in the cause register. |
-| 3 | `complete` | established |  |  | As in the cause register. |
-| 2 | `pte_not_dirty` | inferred |  |  | As in the cause register. |
-| 1 | `tlb_miss` | established |  |  | As in the cause register. |
-| 0 | `pte_invalid` | established |  |  | As in the cause register. |
+| 6 | `running` | established |  | [binary] 6.5 kernel vdma.o (vdma_wait: bit 6 running, bit 3 complete, bits 5:0 causes), 4.0.5D and 4.0.5G PROM memory clear (polls bit 6), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic; [source] shipped code | A DMA is in progress. |
+| 5 | `table_not_memory` | established |  | [binary] 6.5 kernel vdma.o (vdma_wait: bit 6 running, bit 3 complete, bits 5:0 causes), 4.0.5D and 4.0.5G PROM memory clear (polls bit 6), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic; [source] shipped code | As in the cause register. |
+| 4 | `phys_not_memory` | established |  | [binary] 6.5 kernel vdma.o (vdma_wait: bit 6 running, bit 3 complete, bits 5:0 causes), 4.0.5D and 4.0.5G PROM memory clear (polls bit 6), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic; [source] shipped code | As in the cause register. |
+| 3 | `complete` | established |  | [binary] 6.5 kernel vdma.o (vdma_wait: bit 6 running, bit 3 complete, bits 5:0 causes), 4.0.5D and 4.0.5G PROM memory clear (polls bit 6), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic; [source] shipped code | As in the cause register. |
+| 2 | `pte_not_dirty` | inferred |  | [binary] 6.5 kernel vdma.o (vdma_wait: bit 6 running, bit 3 complete, bits 5:0 causes), 4.0.5D and 4.0.5G PROM memory clear (polls bit 6), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic; [source] shipped code | As in the cause register. |
+| 1 | `tlb_miss` | established |  | [binary] 6.5 kernel vdma.o (vdma_wait: bit 6 running, bit 3 complete, bits 5:0 causes), 4.0.5D and 4.0.5G PROM memory clear (polls bit 6), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic; [source] shipped code | As in the cause register. |
+| 0 | `pte_invalid` | established |  | [binary] 6.5 kernel vdma.o (vdma_wait: bit 6 running, bit 3 complete, bits 5:0 causes), 4.0.5D and 4.0.5G PROM memory clear (polls bit 6), Diagnostics 5.2 ide.IP20 and 4.0.5G PROM DMA diagnostic; [source] shipped code | As in the cause register. |
 
 ### Register `dma_memadrds`
 

@@ -6,6 +6,7 @@
 # Hub block transfer engine registers and control bits outside the census
 
 Unit `hub_extra`, macro prefix `HUB`.
+Default source: public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -13,36 +14,36 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `iio_wid` | 0x400000 | r | 64 |  |  | 0x1c101048 (inferred) | established |  |
-| `iio_wstat` | 0x400008 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (r, indexed) |
-| `iio_wcr` | 0x400020 | r | 64 |  |  | 0x4001 (established) | established | census: 2 sites, 2 routines |
-| `iio_ilapr` | 0x400100 | rw | 64 |  |  | 0xffffffffffffffff (established) | established |  |
-| `iio_ilapo` | 0x400108 | w | 64 |  |  | 0x53474972756c6573 (established) | established |  |
-| `iio_iowa` | 0x400110 | rw | 64 |  |  | 0x0 (established) | established | census: 6 sites, 3 routines |
-| `iio_iiwa` | 0x400118 | r | 64 |  |  | 0x0 (established) | established | census: 2 sites, 2 routines |
-| `iio_ilcsr` | 0x400128 | rw | 64 |  |  | 0x3fc03ff000a (established) | established | census: 2 sites, 1 routines (rw); census: 6 sites, 4 routines (rw, indexed) |
-| `iio_illr` | 0x400130 | rw | 64 |  |  | 0x0 (established) | established | census: 2 sites, 1 routines (rw); census: 3 sites, 2 routines (rw, indexed) |
-| `iio_iidsr` | 0x400138 | rw | 64 |  |  | 0x0 (established) | established | census: 12 sites, 5 routines |
+| `iio_wid` | 0x400000 | r | 64 |  |  | 0x1c101048 (inferred; IRIX 6.5.7 source, the Hub hardware-register description table, register II_WID (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7800) | established | IRIX 6.5.7 source, the Hub hardware-register description table, register II_WID; public Linux SN0 Hub I/O header (pinned linux tree): IIO_WID and hubii_wid_u |
+| `iio_wstat` | 0x400008 | r | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_WSTAT (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7830) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (r, indexed) |
+| `iio_wcr` | 0x400020 | r | 64 |  |  | 0x4001 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_WCR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7860) | established | census: 2 sites, 2 routines |
+| `iio_ilapr` | 0x400100 | rw | 64 |  |  | 0xffffffffffffffff (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILAPR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd78a8) | established | IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILAPR; public Linux SN0 Hub I/O header (pinned linux tree): IIO_ILAPR |
+| `iio_ilapo` | 0x400108 | w | 64 |  |  | 0x53474972756c6573 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILAPO (field reset values are the system reset initial values; the one field is write-special and its table value is the override key, so this is not a value a read returns)) | established | IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILAPO; public Linux SN0 Hub I/O header (pinned linux tree): IIO_ILAPO |
+| `iio_iowa` | 0x400110 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IOWA (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7908) | established | census: 6 sites, 3 routines |
+| `iio_iiwa` | 0x400118 | r | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IIWA (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7938) | established | census: 2 sites, 2 routines |
+| `iio_ilcsr` | 0x400128 | rw | 64 |  |  | 0x3fc03ff000a (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILCSR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7998) | established | census: 2 sites, 1 routines (rw); census: 6 sites, 4 routines (rw, indexed) |
+| `iio_illr` | 0x400130 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_ILLR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd79b0) | established | census: 2 sites, 1 routines (rw); census: 3 sites, 2 routines (rw, indexed) |
+| `iio_iidsr` | 0x400138 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IIDSR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd79c8) | established | census: 12 sites, 5 routines |
 | `iio_igfx_0` | 0x400140 | rw | 64 |  |  | unknown | established | census: 2 sites, 1 routines |
-| `iio_igfx_1` | 0x400148 | rw | 64 |  |  | unknown | inferred |  |
-| `iio_scratch_reg0` | 0x400150 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `iio_scratch_reg1` | 0x400158 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `ii_itte2` | 0x400168 | rw | 64 | 5 |  | 0x0 (established) | established |  |
+| `iio_igfx_1` | 0x400148 | rw | 64 |  |  | unknown | inferred | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IGFX1; public Linux SN0 Hub I/O header, pinned linux tree: IIO_IGFX_1 (offset and name) |
+| `iio_scratch_reg0` | 0x400150 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_SCRATCH_REG0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a10) | established | IRIX 6.5.7 source, the Hub hardware-register description table, register II_SCRATCH_REG0; public Linux SN0 Hub I/O header, pinned linux tree: IIO_SCRATCH_REG0 (offset and name) |
+| `iio_scratch_reg1` | 0x400158 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_SCRATCH_REG1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a28) | established | IRIX 6.5.7 source, the Hub hardware-register description table, register II_SCRATCH_REG1; public Linux SN0 Hub I/O header, pinned linux tree: IIO_SCRATCH_REG1 (offset and name) |
+| `ii_itte2` | 0x400168 | rw | 64 | 5 |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, registers II_ITTE2 to II_ITTE6 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7a40) | established | IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE2; public Linux SN0 Hub I/O header (pinned linux tree): IIO_NUM_ITTES, IIO_ITTE_BASE, IIO_ITTE |
 | `iio_imem` | 0x4001e8 | rw | 64 |  |  | unknown | established | census: 4 sites, 3 routines |
 | `iio_ieclr` | 0x4001f8 | rw | 64 |  |  | unknown | established | census: 2 sites, 1 routines (w); census: 5 sites, 4 routines (rw, indexed) |
 | `iio_iibuserr` | 0x400208 | r | 64 |  |  | unknown | inferred | public Linux SN0 Hub I/O header: IIO_IIBUSERR (offset and name; the header lists it as 0x1400208 in the local I/O window, which is this offset past the 0x1000000 window base) |
-| `iio_ipdr` | 0x400388 | rw | 64 |  |  | 0x0 (established) | established | census: 5 sites, 2 routines |
-| `iio_icdr` | 0x400390 | rw | 64 |  |  | 0x0 (established) | established | census: 3 sites, 1 routines |
-| `iio_ifdr` | 0x400398 | rw | 64 |  |  | 0x0 (established) | established | census: 8 sites, 3 routines |
-| `iio_icmr` | 0x4003a8 | rw | 64 |  |  | 0x0 (established) | established | census: 6 sites, 3 routines |
-| `iio_iccr` | 0x4003b0 | rw | 64 |  |  | 0x0 (established) | established | census: 7 sites, 1 routines |
-| `iio_ibls_0` | 0x410000 | rw | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
-| `iio_ibct_0` | 0x410018 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
-| `iio_ibna_0` | 0x410020 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `iio_ibia_0` | 0x410028 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `iio_ibls_1` | 0x420000 | rw | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 3 sites, 1 routines (rw, indexed) |
-| `iio_ibct_1` | 0x420018 | rw | 64 |  |  | 0x0 (established) | established | census: 3 sites, 1 routines |
-| `iio_ibia_1` | 0x420028 | rw | 64 |  |  | 0x0 (established) | established |  |
+| `iio_ipdr` | 0x400388 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IPDR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d10) | established | census: 5 sites, 2 routines |
+| `iio_icdr` | 0x400390 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_ICDR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d28) | established | census: 3 sites, 1 routines |
+| `iio_ifdr` | 0x400398 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IFDR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d40) | established | census: 8 sites, 3 routines |
+| `iio_icmr` | 0x4003a8 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_ICMR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d70) | established | census: 6 sites, 3 routines |
+| `iio_iccr` | 0x4003b0 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_ICCR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7d88) | established | census: 7 sites, 1 routines |
+| `iio_ibls_0` | 0x410000 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBLS0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e00) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (w, indexed) |
+| `iio_ibct_0` | 0x410018 | r | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBCT0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e48) | established | census: 1 sites, 1 routines |
+| `iio_ibna_0` | 0x410020 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBNA0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e60) | established | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBNA0 |
+| `iio_ibia_0` | 0x410028 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA0 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e78) | established | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA0 |
+| `iio_ibls_1` | 0x420000 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBLS1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7e90) | established | census: 1 sites, 1 routines (r); census: 3 sites, 1 routines (rw, indexed) |
+| `iio_ibct_1` | 0x420018 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBCT1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7ed8) | established | census: 3 sites, 1 routines |
+| `iio_ibia_1` | 0x420028 | rw | 64 |  |  | 0x0 (established; IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA1 (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7f08) | established | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA1 |
 | `iio_ipcr` | 0x430000 | rw | 64 |  |  | unknown | established | census: 4 sites, 2 routines |
 | `iio_ippr` | 0x430008 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 
@@ -52,9 +53,9 @@ Widget identification register of the Hub widget. Offset and field layout are fr
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `rev` | established |  |  | Revision number, bits 31:28, in the header's identification structure. |
-| 27:12 | `part` | established |  |  | Widget part number, bits 27:12, in the header's identification structure. The header comment gives the Hub's value, IIO_WID_PART_HUB. |
-| 11:1 | `mfg` | established |  |  | Manufacturer number, bits 11:1, in the header's identification structure. The header comment names a manufacturer; the name is not imported here, and the value is unknown. |
+| 31:28 | `rev` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_WID; public Linux SN0 Hub I/O header (pinned linux tree): IIO_WID and hubii_wid_u | Revision number, bits 31:28, in the header's identification structure. |
+| 27:12 | `part` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_WID; public Linux SN0 Hub I/O header (pinned linux tree): IIO_WID and hubii_wid_u | Widget part number, bits 27:12, in the header's identification structure. The header comment gives the Hub's value, IIO_WID_PART_HUB. |
+| 11:1 | `mfg` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_WID; public Linux SN0 Hub I/O header (pinned linux tree): IIO_WID and hubii_wid_u | Manufacturer number, bits 11:1, in the header's identification structure. The header comment names a manufacturer; the name is not imported here, and the value is unknown. |
 
 ### Register `iio_wstat`
 
@@ -158,10 +159,10 @@ Graphics node and widget register 1, the twin of iio_igfx_0 in the census. The h
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 20 | `valid` | established |  |  | Valid: one bit at shift 20 in the header. |
-| 16 | `processor` | established |  |  | Processor number: one bit at shift 16 in the header. |
-| 12:4 | `node` | established |  |  | Node number: nine bits at shift 4 in the header. |
-| 3:0 | `widget` | established |  |  | Widget number: four bits at shift 0 in the header. |
+| 20 | `valid` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IGFX1; public Linux SN0 Hub I/O header, pinned linux tree: IIO_IGFX_1 (offset and name) | Valid: one bit at shift 20 in the header. |
+| 16 | `processor` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IGFX1; public Linux SN0 Hub I/O header, pinned linux tree: IIO_IGFX_1 (offset and name) | Processor number: one bit at shift 16 in the header. |
+| 12:4 | `node` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IGFX1; public Linux SN0 Hub I/O header, pinned linux tree: IIO_IGFX_1 (offset and name) | Node number: nine bits at shift 4 in the header. |
+| 3:0 | `widget` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IGFX1; public Linux SN0 Hub I/O header, pinned linux tree: IIO_IGFX_1 (offset and name) | Widget number: four bits at shift 0 in the header. |
 
 ### Register `iio_scratch_reg0`
 
@@ -179,9 +180,9 @@ Array of 5 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 12 | `iospace` | established |  |  | I/O space bit, bit 12 (IIO_ITTE_IOSP). Set selects the widget's I/O space, clear its memory space. |
-| 11:8 | `widget` | established |  |  | Target widget number, bits 11:8 (IIO_ITTE_WIDGET_MASK, shift 8). |
-| 4:0 | `slice` | established |  |  | Slice field, bits 4:0 (IIO_ITTE_OFFSET_MASK in the public header). |
+| 12 | `iospace` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE2; public Linux SN0 Hub I/O header (pinned linux tree): IIO_NUM_ITTES, IIO_ITTE_BASE, IIO_ITTE | I/O space bit, bit 12 (IIO_ITTE_IOSP). Set selects the widget's I/O space, clear its memory space. |
+| 11:8 | `widget` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE2; public Linux SN0 Hub I/O header (pinned linux tree): IIO_NUM_ITTES, IIO_ITTE_BASE, IIO_ITTE | Target widget number, bits 11:8 (IIO_ITTE_WIDGET_MASK, shift 8). |
+| 4:0 | `slice` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_ITTE2; public Linux SN0 Hub I/O header (pinned linux tree): IIO_NUM_ITTES, IIO_ITTE_BASE, IIO_ITTE | Slice field, bits 4:0 (IIO_ITTE_OFFSET_MASK in the public header). |
 
 ### Register `iio_imem`
 
@@ -286,8 +287,8 @@ Interrupt address of engine 0. Offset and name are from the public header. The I
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 22:16 | `level` | established |  |  | Interrupt level: mask 0x7f shifted to bits 22:16 in the public header. |
-| 8:0 | `node` | established |  |  | Destination node number: mask 0x1ff in the public header. |
+| 22:16 | `level` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA0 | Interrupt level: mask 0x7f shifted to bits 22:16 in the public header. |
+| 8:0 | `node` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA0 | Destination node number: mask 0x1ff in the public header. |
 
 ### Register `iio_ibls_1`
 
@@ -311,8 +312,8 @@ Interrupt address of engine 1. Offset and name are from the public header. The I
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 22:16 | `level` | established |  |  | Interrupt level: mask 0x7f shifted to bits 22:16 in the public header. |
-| 8:0 | `node` | established |  |  | Destination node number: mask 0x1ff in the public header. |
+| 22:16 | `level` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA1 | Interrupt level: mask 0x7f shifted to bits 22:16 in the public header. |
+| 8:0 | `node` | established |  | IRIX 6.5.7 source, the Hub hardware-register description table, register II_IBIA1 | Destination node number: mask 0x1ff in the public header. |
 
 ### Register `iio_ipcr`
 
@@ -338,47 +339,47 @@ Layout is the header's performance-count structure; its offset equals the header
 
 | Label | Value | Grade | Source |
 |---|---|---|---|
-| `working` | 2 | established |  |
+| `working` | 2 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `IIO_BASE` | 0x400000 | established |  | Start of the I/O interface registers, from the header. |
-| `IIO_BASE_BTE0` | 0x410000 | established |  | Start of the registers of block transfer engine 0. |
-| `IIO_BASE_BTE1` | 0x420000 | established |  | Start of the registers of block transfer engine 1. |
-| `IIO_BASE_PERF` | 0x430000 | established |  | Start of the performance registers. |
-| `IIO_IBCT_NOTIFY` | 0x10 | established |  | Notify bit of the control/terminate register, named NOTIFY in the public header. The census has the same value as an inferred constant. |
-| `IIO_IBCT_POISON` | 0x100 | established |  | Poison bit of the control/terminate register, named POISON in the public header. The Theory of Operations calls directory poisoning a proposed feature, so its effect on shipped hardware is unknown. |
-| `IIO_IBCT_ZFIL_MODE` | 0x1 | established |  | Zero-fill mode bit of the control/terminate register, named ZFIL_MODE in the public header. The header gives no behaviour for it. |
-| `IIO_IBLS_BUSY` | 0x100000 | established |  | Busy bit of the length/status register, named IBLS_BUSY in the public header. |
-| `IIO_IECLR_BTE0` | 0x20000 | inferred |  | Clears engine 0's latched error, per the public header's name. The header's comment on the bit is marked uncertain, so the meaning is inferred. The IRIX header defines the same bit and marks its comment with question marks, so the meaning stays inferred. |
-| `IIO_IECLR_BTE1` | 0x40000 | inferred |  | Clears engine 1's latched error, per the public header's name. The header's comment on the bit is marked uncertain, so the meaning is inferred. The IRIX header defines the same bit and marks its comment with question marks, so the meaning stays inferred. |
-| `IIO_IIDSR_ENB` | 0x1000000 | established |  | Interrupt enable bit, bit 24 of the interrupt destination register, from the public header's mask. |
-| `IIO_IIDSR_LVL_MASK` | 0x3f | established |  | Interrupt number field, bits 5:0 of the interrupt destination register, from the public header's mask. |
-| `IIO_IIDSR_SENT` | 0x10000000 | established |  | Interrupt-sent bit, bit 28 of the interrupt destination register, from the public header's mask. |
-| `IIO_ILCSR_BM8` | 0x800 | established |  | Eight-bit mode bit, bit 11 of the link control register, named bm8 in the public header's structure. |
-| `IIO_ILCSR_LLP_EN` | 0x400 | established |  | Link enable bit, bit 10 of the link control register, named llp_en in the public header's structure. |
-| `IIO_ILCSR_WARM_RESET` | 0x100 | established |  | Warm reset bit of the link control register, bit 8, named ILCSR_WARM_RESET in the public header. The census carries the same value as an inferred constant. The header gives no behaviour for it. |
-| `IIO_ITTE_BASE` | 0x400160 | established |  | Offset of big-window translation entry 0, from the public header. Entry n sits at this value plus 8 times n. The census's II_ITTE1 and II_ITTE7 are entries 0 and 6 of this array. |
-| `IIO_ITTE_INVALID_WIDGET` | 0x3 | established |  | Widget value the public header's disable routine writes to park a translation entry. |
-| `IIO_ITTE_IOSP` | 0x1000 | established |  | I/O space bit of a translation entry, bit 12, from the public header. |
-| `IIO_LLP_CSR_IS_UP` | 0x2000 | established |  | Link-up bit, bit 13 of the link control and status register, named IS_UP in the public header. The header names the bit only; what the other values of the status field mean is not imported. |
-| `IIO_LLP_CSR_LLP_STAT_MASK` | 0x3000 | established |  | Two-bit link status field, bits 13:12, named LLP_STAT_MASK in the public header. |
-| `IIO_NUM_CRBS` | 0xf | established |  | CRB entries. |
-| `IIO_NUM_IPRBS` | 0x9 | established |  | Partial-request buffer entries. |
-| `IIO_NUM_ITTES` | 0x7 | established |  | Big-window translation entries, numbered 0 to 6 in the header (the hardware manuals number them 1 to 7). |
-| `IIO_NUM_NORMAL_CRBS` | 0xc | established |  | Regular CRB entries. |
-| `IIO_NUM_PC_CRBS` | 0x4 | established |  | Partial-cache CRB entries. The header's counts, 12 and 4, add to 16, one more than IIO_NUM_CRBS. |
-| `IIO_NUM_PRTES` | 0x8 | established |  | PIO read address table entries. |
-| `IIO_PROTECT_OVRRD_KEY` | 0x53474972756c6573 | established |  | Key the protection override register accepts, from the header (an eight-byte ASCII string). |
-| `IIO_SCRATCH_MASK` | 0xf00f11fff | established |  | Bits of each scratch register that exist, from the header. |
-| `IIO_WCR_DIR_CON` | 0x20000 | established |  | Widget direct-connect bit, bit 17 of the widget control register, named in the public header's structure. |
-| `IIO_WID_PART_HUB` | 0xc101 | established |  | Widget part number the public header's comment assigns to the Hub (hub=c101). |
-| `IIO_WSTAT_ECRAZY` | 0x100000000 | established |  | Crazy bit of the widget status register, bit 32, named ECRAZY in the public header ('Hub gone crazy'). The header gives no behaviour for it. |
-| `IIO_WSTAT_TXRETRY` | 0x200 | established |  | Transmit retry timeout bit of the widget status register, bit 9, from the public header's mask. |
-| `IIO_WSTAT_TXRETRY_MASK` | 0x7f0000 | established |  | Transmit retry counter, bits 22:16: mask 0x7f at shift 16 in the public header. The same header's bit-field structure gives eight bits at 23:16, so the width is disputed inside the header and not settled here. |
-| `LNK_STAT_WORKING` | 0x2 | established |  | Value of the link status field the public header names WORKING. The name is the driver's expectation. The header names no other value of the field. The IRIX header defines the name with this value. |
-| `NUM_WIDGET` | 0x9 | established |  | Widgets the Hub supports, from the header. |
-| `WIDGET_ID_MAX` | 0xf | established |  | Highest widget number, from the header. |
-| `WIDGET_ID_MIN` | 0x8 | established |  | Lowest widget number, from the header. |
+| `IIO_BASE` | 0x400000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Start of the I/O interface registers, from the header. |
+| `IIO_BASE_BTE0` | 0x410000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Start of the registers of block transfer engine 0. |
+| `IIO_BASE_BTE1` | 0x420000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Start of the registers of block transfer engine 1. |
+| `IIO_BASE_PERF` | 0x430000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Start of the performance registers. |
+| `IIO_IBCT_NOTIFY` | 0x10 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Notify bit of the control/terminate register, named NOTIFY in the public header. The census has the same value as an inferred constant. |
+| `IIO_IBCT_POISON` | 0x100 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Poison bit of the control/terminate register, named POISON in the public header. The Theory of Operations calls directory poisoning a proposed feature, so its effect on shipped hardware is unknown. |
+| `IIO_IBCT_ZFIL_MODE` | 0x1 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Zero-fill mode bit of the control/terminate register, named ZFIL_MODE in the public header. The header gives no behaviour for it. |
+| `IIO_IBLS_BUSY` | 0x100000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Busy bit of the length/status register, named IBLS_BUSY in the public header. |
+| `IIO_IECLR_BTE0` | 0x20000 | inferred | IRIX 6.5.7 header sys/SN/SN0/hubio.h, IECLR_BTE0 | Clears engine 0's latched error, per the public header's name. The header's comment on the bit is marked uncertain, so the meaning is inferred. The IRIX header defines the same bit and marks its comment with question marks, so the meaning stays inferred. |
+| `IIO_IECLR_BTE1` | 0x40000 | inferred | IRIX 6.5.7 header sys/SN/SN0/hubio.h, IECLR_BTE1 | Clears engine 1's latched error, per the public header's name. The header's comment on the bit is marked uncertain, so the meaning is inferred. The IRIX header defines the same bit and marks its comment with question marks, so the meaning stays inferred. |
+| `IIO_IIDSR_ENB` | 0x1000000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Interrupt enable bit, bit 24 of the interrupt destination register, from the public header's mask. |
+| `IIO_IIDSR_LVL_MASK` | 0x3f | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Interrupt number field, bits 5:0 of the interrupt destination register, from the public header's mask. |
+| `IIO_IIDSR_SENT` | 0x10000000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Interrupt-sent bit, bit 28 of the interrupt destination register, from the public header's mask. |
+| `IIO_ILCSR_BM8` | 0x800 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Eight-bit mode bit, bit 11 of the link control register, named bm8 in the public header's structure. |
+| `IIO_ILCSR_LLP_EN` | 0x400 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Link enable bit, bit 10 of the link control register, named llp_en in the public header's structure. |
+| `IIO_ILCSR_WARM_RESET` | 0x100 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Warm reset bit of the link control register, bit 8, named ILCSR_WARM_RESET in the public header. The census carries the same value as an inferred constant. The header gives no behaviour for it. |
+| `IIO_ITTE_BASE` | 0x400160 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Offset of big-window translation entry 0, from the public header. Entry n sits at this value plus 8 times n. The census's II_ITTE1 and II_ITTE7 are entries 0 and 6 of this array. |
+| `IIO_ITTE_INVALID_WIDGET` | 0x3 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Widget value the public header's disable routine writes to park a translation entry. |
+| `IIO_ITTE_IOSP` | 0x1000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | I/O space bit of a translation entry, bit 12, from the public header. |
+| `IIO_LLP_CSR_IS_UP` | 0x2000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Link-up bit, bit 13 of the link control and status register, named IS_UP in the public header. The header names the bit only; what the other values of the status field mean is not imported. |
+| `IIO_LLP_CSR_LLP_STAT_MASK` | 0x3000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Two-bit link status field, bits 13:12, named LLP_STAT_MASK in the public header. |
+| `IIO_NUM_CRBS` | 0xf | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | CRB entries. |
+| `IIO_NUM_IPRBS` | 0x9 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Partial-request buffer entries. |
+| `IIO_NUM_ITTES` | 0x7 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Big-window translation entries, numbered 0 to 6 in the header (the hardware manuals number them 1 to 7). |
+| `IIO_NUM_NORMAL_CRBS` | 0xc | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Regular CRB entries. |
+| `IIO_NUM_PC_CRBS` | 0x4 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Partial-cache CRB entries. The header's counts, 12 and 4, add to 16, one more than IIO_NUM_CRBS. |
+| `IIO_NUM_PRTES` | 0x8 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | PIO read address table entries. |
+| `IIO_PROTECT_OVRRD_KEY` | 0x53474972756c6573 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Key the protection override register accepts, from the header (an eight-byte ASCII string). |
+| `IIO_SCRATCH_MASK` | 0xf00f11fff | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Bits of each scratch register that exist, from the header. |
+| `IIO_WCR_DIR_CON` | 0x20000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Widget direct-connect bit, bit 17 of the widget control register, named in the public header's structure. |
+| `IIO_WID_PART_HUB` | 0xc101 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Widget part number the public header's comment assigns to the Hub (hub=c101). |
+| `IIO_WSTAT_ECRAZY` | 0x100000000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Crazy bit of the widget status register, bit 32, named ECRAZY in the public header ('Hub gone crazy'). The header gives no behaviour for it. |
+| `IIO_WSTAT_TXRETRY` | 0x200 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Transmit retry timeout bit of the widget status register, bit 9, from the public header's mask. |
+| `IIO_WSTAT_TXRETRY_MASK` | 0x7f0000 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Transmit retry counter, bits 22:16: mask 0x7f at shift 16 in the public header. The same header's bit-field structure gives eight bits at 23:16, so the width is disputed inside the header and not settled here. |
+| `LNK_STAT_WORKING` | 0x2 | established | IRIX 6.5.7 header sys/SN/SN0/hubio.h, LNK_STAT_WORKING | Value of the link status field the public header names WORKING. The name is the driver's expectation. The header names no other value of the field. The IRIX header defines the name with this value. |
+| `NUM_WIDGET` | 0x9 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Widgets the Hub supports, from the header. |
+| `WIDGET_ID_MAX` | 0xf | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Highest widget number, from the header. |
+| `WIDGET_ID_MIN` | 0x8 | established | public Linux mainline SN0 Hub I/O register header under arch/mips/include/asm/sn/sn0, tag v7.2-rc7 (names, offsets and masks); Origin and Onyx2 Theory of Operations 007-3439-002 rev 002, page 50, for the poison status | Lowest widget number, from the header. |

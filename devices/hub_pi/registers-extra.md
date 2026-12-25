@@ -14,57 +14,57 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `pi_cpu_protect` | 0x0 | rw | 64 |  |  | 0xffffffffffffffff (established) | established |  |
-| `pi_prot_override` | 0x8 | w | 64 |  |  | unknown | established |  |
-| `pi_io_protect` | 0x10 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_calias_size` | 0x28 | rw | 64 |  |  | 0xf (established) | established | census: 3 sites, 3 routines (rw); census: 2 sites, 2 routines (rw, indexed) |
-| `pi_reply_level` | 0x60 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_nmi_b` | 0x78 | w | 64 |  |  | unknown | established |  |
-| `pi_softreset` | 0x80 | w | 64 |  |  | unknown | established |  |
+| `pi_cpu_protect` | 0x0 | rw | 64 |  |  | 0xffffffffffffffff (established; IRIX software (source not cited), register PI_CPU_PROTECT (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6c18) | established | IRIX software (source not cited), PI_CPU_PROTECT |
+| `pi_prot_override` | 0x8 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_PROT_OVRRD |
+| `pi_io_protect` | 0x10 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_IO_PROTECT (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6c48) | established | IRIX software (source not cited), PI_IO_PROTECT |
+| `pi_calias_size` | 0x28 | rw | 64 |  |  | 0xf (established; IRIX software (source not cited), register PI_CALIAS_SIZE (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6c90) | established | census: 3 sites, 3 routines (rw); census: 2 sites, 2 routines (rw, indexed) |
+| `pi_reply_level` | 0x60 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_REPLY_LEVEL (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6d38) | established | IRIX software (source not cited), PI_REPLY_LEVEL |
+| `pi_nmi_b` | 0x78 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_NMI_B |
+| `pi_softreset` | 0x80 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_SOFTRESET |
 | `pi_int_pend_mod` | 0x90 | w | 64 |  |  | unknown | established | census: 9 sites, 8 routines (w); census: 8 sites, 8 routines (w, indexed) |
-| `pi_cc_pend_set_a` | 0xc8 | w | 64 |  |  | unknown | established |  |
-| `pi_cc_pend_set_b` | 0xd0 | w | 64 |  |  | unknown | established |  |
-| `pi_cc_pend_clr_a` | 0xd8 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_cc_pend_clr_b` | 0xe0 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_cc_mask` | 0xe8 | rw | 64 |  |  | 0x0 (established) | established |  |
+| `pi_cc_pend_set_a` | 0xc8 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_CC_PEND_SET_A |
+| `pi_cc_pend_set_b` | 0xd0 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_CC_PEND_SET_B |
+| `pi_cc_pend_clr_a` | 0xd8 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_CC_PEND_CLR_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6e88) | established | IRIX software (source not cited), PI_CC_PEND_CLR_A |
+| `pi_cc_pend_clr_b` | 0xe0 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_CC_PEND_CLR_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6ea0) | established | IRIX software (source not cited), PI_CC_PEND_CLR_B |
+| `pi_cc_mask` | 0xe8 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_CC_MASK (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd6eb8) | established | IRIX software (source not cited), PI_CC_MASK |
 | `pi_rt_local_ctrl` | 0x160 | rw | 64 |  |  | unknown | established | census: 6 sites, 1 routines |
-| `pi_rt_filter_ctrl` | 0x168 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_bist_write_data` | 0x200 | w | 64 |  |  | unknown | established |  |
-| `pi_bist_read_data` | 0x208 | r | 64 |  |  | 0x0 (established) | established |  |
-| `pi_bist_count_targ` | 0x210 | w | 64 |  |  | unknown | established |  |
-| `pi_bist_ready` | 0x218 | r | 64 |  |  | 0x0 (established) | established |  |
-| `pi_bist_shift_load` | 0x220 | w | 64 |  |  | unknown | established |  |
-| `pi_bist_shift_unload` | 0x228 | w | 64 |  |  | unknown | established |  |
-| `pi_bist_enter_run` | 0x230 | w | 64 |  |  | unknown | established |  |
-| `pi_gfx_page_a` | 0x300 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_gfx_credit_cntr_a` | 0x308 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_gfx_bias_a` | 0x310 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_gfx_int_cntr_a` | 0x318 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_gfx_page_b` | 0x328 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_gfx_credit_cntr_b` | 0x330 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_gfx_bias_b` | 0x338 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_gfx_int_cntr_b` | 0x340 | rw | 64 |  |  | 0x0 (established) | established |  |
+| `pi_rt_filter_ctrl` | 0x168 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_RT_FILTER_CTRL (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7008) | established | IRIX software (source not cited), PI_RT_FILTER_CTRL |
+| `pi_bist_write_data` | 0x200 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_BIST_WRITE_DATA |
+| `pi_bist_read_data` | 0x208 | r | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_BIST_READ_DATA (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7038) | established | IRIX software (source not cited), PI_BIST_READ_DATA |
+| `pi_bist_count_targ` | 0x210 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_BIST_COUNT_TARG |
+| `pi_bist_ready` | 0x218 | r | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_BIST_RDY (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7068) | established | IRIX software (source not cited), PI_BIST_READY |
+| `pi_bist_shift_load` | 0x220 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_BIST_SHIFT_LOAD |
+| `pi_bist_shift_unload` | 0x228 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_BIST_SHIFT_UNLOAD |
+| `pi_bist_enter_run` | 0x230 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_BIST_ENTER_RUN |
+| `pi_gfx_page_a` | 0x300 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_GFX_PAGE_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd70c8) | established | IRIX software (source not cited), PI_GFX_PAGE_A |
+| `pi_gfx_credit_cntr_a` | 0x308 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_GFX_CREDIT_CNTR_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd70e0) | established | IRIX software (source not cited), PI_GFX_CREDIT_CNTR_A |
+| `pi_gfx_bias_a` | 0x310 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_GFX_BIAS_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd70f8) | established | IRIX software (source not cited), PI_GFX_BIAS_A |
+| `pi_gfx_int_cntr_a` | 0x318 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_GFX_INT_CNTR_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7110) | established | IRIX software (source not cited), PI_GFX_INT_CNTR_A |
+| `pi_gfx_page_b` | 0x328 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_GFX_PAGE_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7140) | established | IRIX software (source not cited), PI_GFX_PAGE_B |
+| `pi_gfx_credit_cntr_b` | 0x330 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_GFX_CREDIT_CNTR_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7158) | established | IRIX software (source not cited), PI_GFX_CREDIT_CNTR_B |
+| `pi_gfx_bias_b` | 0x338 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_GFX_BIAS_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7170) | established | IRIX software (source not cited), PI_GFX_BIAS_B |
+| `pi_gfx_int_cntr_b` | 0x340 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_GFX_INT_CNTR_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7188) | established | IRIX software (source not cited), PI_GFX_INT_CNTR_B |
 | `pi_err_int_pend` | 0x400 | rw | 64 |  |  | unknown | established | census: 13 sites, 5 routines (rw); census: 3 sites, 2 routines (rw, indexed) |
-| `pi_err_int_mask_a` | 0x408 | rw | 64 |  |  | 0x0 (established) | established | census: 5 sites, 2 routines (rw); census: 1 sites, 1 routines (w, indexed) |
-| `pi_err_int_mask_b` | 0x410 | rw | 64 |  |  | 0x0 (established) | established | census: 5 sites, 2 routines (rw); census: 1 sites, 1 routines (w, indexed) |
+| `pi_err_int_mask_a` | 0x408 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_ERR_INT_MASK_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd71d0) | established | census: 5 sites, 2 routines (rw); census: 1 sites, 1 routines (w, indexed) |
+| `pi_err_int_mask_b` | 0x410 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_ERR_INT_MASK_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd71e8) | established | census: 5 sites, 2 routines (rw); census: 1 sites, 1 routines (w, indexed) |
 | `pi_err_status0_a` | 0x430 | r | 64 |  |  | unknown | established | census: 5 sites, 4 routines |
-| `pi_err_status0_a_rclr` | 0x438 | r | 64 |  |  | unknown | established |  |
+| `pi_err_status0_a_rclr` | 0x438 | r | 64 |  |  | unknown | established | IRIX software (source not cited), PI_ERR_STATUS0_A_RCLR |
 | `pi_err_status1_a` | 0x440 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `pi_err_status1_a_rclr` | 0x448 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `pi_err_status0_b` | 0x450 | r | 64 |  |  | unknown | established | census: 5 sites, 4 routines |
-| `pi_err_status0_b_rclr` | 0x458 | r | 64 |  |  | unknown | established |  |
+| `pi_err_status0_b_rclr` | 0x458 | r | 64 |  |  | unknown | established | IRIX software (source not cited), PI_ERR_STATUS0_B_RCLR |
 | `pi_err_status1_b` | 0x460 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
 | `pi_err_status1_b_rclr` | 0x468 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
-| `pi_spool_cmp_a` | 0x470 | rw | 64 |  |  | unknown | established |  |
-| `pi_spool_cmp_b` | 0x478 | rw | 64 |  |  | unknown | established |  |
-| `pi_crb_timeout_a` | 0x480 | w | 64 |  |  | unknown | established |  |
-| `pi_crb_timeout_b` | 0x488 | w | 64 |  |  | unknown | established |  |
-| `pi_sysad_errchk_en` | 0x490 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_bad_check_bit_a` | 0x498 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_bad_check_bit_b` | 0x4a0 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_nack_cnt_a` | 0x4a8 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_nack_cnt_b` | 0x4b0 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `pi_nack_cmp` | 0x4b8 | rw | 64 |  |  | 0x0 (established) | established |  |
+| `pi_spool_cmp_a` | 0x470 | rw | 64 |  |  | unknown | established | IRIX software (source not cited), PI_SPOOL_CMP_A |
+| `pi_spool_cmp_b` | 0x478 | rw | 64 |  |  | unknown | established | IRIX software (source not cited), PI_SPOOL_CMP_B |
+| `pi_crb_timeout_a` | 0x480 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_CRB_TIMEOUT_A |
+| `pi_crb_timeout_b` | 0x488 | w | 64 |  |  | unknown | established | IRIX software (source not cited), PI_CRB_TIMEOUT_B |
+| `pi_sysad_errchk_en` | 0x490 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_SYSAD_ERRCHK_EN (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7380) | established | IRIX software (source not cited), PI_SYSAD_ERRCHK_EN |
+| `pi_bad_check_bit_a` | 0x498 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_FORCE_BAD_CHECK_BIT_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7398) | established | IRIX software (source not cited), PI_BAD_CHECK_BIT_A |
+| `pi_bad_check_bit_b` | 0x4a0 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_FORCE_BAD_CHECK_BIT_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd73b0) | established | IRIX software (source not cited), PI_BAD_CHECK_BIT_B |
+| `pi_nack_cnt_a` | 0x4a8 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_NACK_CNT_A (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd73c8) | established | IRIX software (source not cited), PI_NACK_CNT_A |
+| `pi_nack_cnt_b` | 0x4b0 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_NACK_CNT_B (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd73e0) | established | IRIX software (source not cited), PI_NACK_CNT_B |
+| `pi_nack_cmp` | 0x4b8 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register PI_NACK_CMP (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd73f8) | established | IRIX software (source not cited), PI_NACK_CMP |
 
 ### Register `pi_cpu_protect`
 
@@ -102,8 +102,8 @@ Layout of the interrupt pending modify register, pi_int_pend_mod, as Linux write
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 8 | `set` | established |  |  | set the level (1) or clear it (0); IRIX sends 0x100 \| level and clears with the bare level, and the Origin 200 and 2000 PROM pairs a set and a clear store for each pending level it posts |
-| 6:0 | `level` | established |  |  | interrupt level number 0 to 127: bits 5:0 the bit, bit 6 selects pending register 0 or 1 (IRIX adds 64 for a level in the second register) |
+| 8 | `set` | established |  | IRIX 6.5.7m source: the interrupt send and clear macros, the dispatcher routines intpend0 and intpend1, intr_connect_level; Linux arch/mips/include/asm/sn/intr.h at the references/code/linux pin | set the level (1) or clear it (0); IRIX sends 0x100 \| level and clears with the bare level, and the Origin 200 and 2000 PROM pairs a set and a clear store for each pending level it posts |
+| 6:0 | `level` | established |  | IRIX 6.5.7m source: intpend1 and intr_connect_level add the 64-level group base to the level before the store; the kernel's levels run to 127 | interrupt level number 0 to 127: bits 5:0 the bit, bit 6 selects pending register 0 or 1 (IRIX adds 64 for a level in the second register) |
 
 ### Register `pi_cc_pend_set_a`
 
@@ -131,11 +131,11 @@ Layout of the real-time counter local control register, the register the census 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `use_internal` | established |  |  | Use internal clock, bit 16, named PRLC_USE_INT. 1: the counter runs from this Hub's own divided clock; 0: from the global clock arriving through the network. PROM 6.156's setup routine stores bit 16 alone as its first store of the register, then writes 0x10047 (use internal, maximum count 35 in bits 7:1, global clock enable) in later stores (established); the register's own reset value is unknown (the PROM's table gives a max-count reset of 0x100, which does not fit its field). The second-stage PROM leaves it set on the clock master and clears it on every other node. |
+| 16 | `use_internal` | established |  | IRIX 6.5.7m source: the PROM real-time clock set-up routine and the second-stage PROM clock synchronisation; public Linux SN0 Hub processor-interface header for the name | Use internal clock, bit 16, named PRLC_USE_INT. 1: the counter runs from this Hub's own divided clock; 0: from the global clock arriving through the network. PROM 6.156's setup routine stores bit 16 alone as its first store of the register, then writes 0x10047 (use internal, maximum count 35 in bits 7:1, global clock enable) in later stores (established); the register's own reset value is unknown (the PROM's table gives a max-count reset of 0x100, which does not fit its field). The second-stage PROM leaves it set on the clock master and clears it on every other node. |
 | 15 | `gclk` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Global clock flag, bit 15, named PRLC_GCLK in the header. The header gives no behaviour beyond the name. |
 | 14:8 | `gclk_count` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Global clock count, seven bits at 14:8, named PRLC_GCLK_COUNT in the header. |
-| 7:1 | `max_count` | established |  |  | Maximum count, seven bits at 7:1, named PRLC_MAX_COUNT. The divisor of the counter clock: the PROM writes (Hub clock / counter rate) halved, minus one; 35 for a 90 MHz Hub and the 1.25 MHz counter. |
-| 0 | `gclk_en` | established |  |  | Global clock enable, bit 0, named PRLC_GCLK_EN. Starts the counter; set on the clock master it also drives the global clock. The PROM stop and start routines clear and set it. |
+| 7:1 | `max_count` | established |  | IRIX 6.5.7m source: the PROM real-time clock set-up routine; public Linux SN0 Hub processor-interface header for the name | Maximum count, seven bits at 7:1, named PRLC_MAX_COUNT. The divisor of the counter clock: the PROM writes (Hub clock / counter rate) halved, minus one; 35 for a 90 MHz Hub and the 1.25 MHz counter. |
+| 0 | `gclk_en` | established |  | IRIX 6.5.7m source: the PROM real-time clock start and stop routines and the second-stage PROM clock synchronisation; public Linux SN0 Hub processor-interface header for the name | Global clock enable, bit 0, named PRLC_GCLK_EN. Starts the counter; set on the clock master it also drives the global clock. The PROM stop and start routines clear and set it. |
 
 ### Register `pi_rt_filter_ctrl`
 
@@ -175,7 +175,7 @@ Graphics page for processor A, named PI_GFX_PAGE_A in the header. The header nam
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 40 | `enable` | established |  |  | Graphics page enable, bit 40. The header names it PI_GFX_PAGE_ENABLE for both processor pages. |
+| 40 | `enable` | established |  | IRIX software (source not cited), PI_GFX_PAGE_A | Graphics page enable, bit 40. The header names it PI_GFX_PAGE_ENABLE for both processor pages. |
 
 ### Register `pi_gfx_credit_cntr_a`
 
@@ -195,7 +195,7 @@ Graphics page for processor B, named PI_GFX_PAGE_B in the header. The header's p
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 40 | `enable` | established |  |  | Graphics page enable, bit 40, the same bit as the processor A page. |
+| 40 | `enable` | established |  | IRIX software (source not cited), PI_GFX_PAGE_B | Graphics page enable, bit 40, the same bit as the processor A page. |
 
 ### Register `pi_gfx_credit_cntr_b`
 
@@ -427,12 +427,12 @@ Enables for the processor bus checks, named PI_SYSAD_ERRCHK_EN in the header. Si
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `qual` | established |  |  | Check the data-quality signal, named PI_SYSAD_ERRCHK_QUAL in the header. |
-| 4 | `state` | established |  |  | Check SysState parity, named PI_SYSAD_ERRCHK_STATE in the header. |
-| 3 | `cmdp` | established |  |  | Check SysCmd parity, named PI_SYSAD_ERRCHK_CMDP in the header. |
-| 2 | `sadp` | established |  |  | Check SysAD parity, named PI_SYSAD_ERRCHK_SADP in the header. |
-| 1 | `qualgen` | established |  |  | Generate the data-quality signal, named PI_SYSAD_ERRCHK_QUALGEN in the header. |
-| 0 | `eccgen` | established |  |  | Generate error-correction bits, named PI_SYSAD_ERRCHK_ECCGEN in the header. |
+| 5 | `qual` | established |  | IRIX software (source not cited), PI_SYSAD_ERRCHK_EN | Check the data-quality signal, named PI_SYSAD_ERRCHK_QUAL in the header. |
+| 4 | `state` | established |  | IRIX software (source not cited), PI_SYSAD_ERRCHK_EN | Check SysState parity, named PI_SYSAD_ERRCHK_STATE in the header. |
+| 3 | `cmdp` | established |  | IRIX software (source not cited), PI_SYSAD_ERRCHK_EN | Check SysCmd parity, named PI_SYSAD_ERRCHK_CMDP in the header. |
+| 2 | `sadp` | established |  | IRIX software (source not cited), PI_SYSAD_ERRCHK_EN | Check SysAD parity, named PI_SYSAD_ERRCHK_SADP in the header. |
+| 1 | `qualgen` | established |  | IRIX software (source not cited), PI_SYSAD_ERRCHK_EN | Generate the data-quality signal, named PI_SYSAD_ERRCHK_QUALGEN in the header. |
+| 0 | `eccgen` | established |  | IRIX software (source not cited), PI_SYSAD_ERRCHK_EN | Generate error-correction bits, named PI_SYSAD_ERRCHK_ECCGEN in the header. |
 
 ### Register `pi_bad_check_bit_a`
 
@@ -448,8 +448,8 @@ Consecutive negative-acknowledge counter for processor A, named PI_NACK_CNT_A in
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 20 | `enable` | established |  |  | Count enable, bit 20, named PI_NACK_CNT_EN in the header. |
-| 19:0 | `count` | established |  |  | Negative-acknowledge count, bits 19:0, named PI_NACK_CNT_MASK in the header. |
+| 20 | `enable` | established |  | IRIX software (source not cited), PI_NACK_CNT_A | Count enable, bit 20, named PI_NACK_CNT_EN in the header. |
+| 19:0 | `count` | established |  | IRIX software (source not cited), PI_NACK_CNT_A | Negative-acknowledge count, bits 19:0, named PI_NACK_CNT_MASK in the header. |
 
 ### Register `pi_nack_cnt_b`
 
@@ -457,8 +457,8 @@ Consecutive negative-acknowledge counter for processor B, named PI_NACK_CNT_B in
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 20 | `enable` | established |  |  | Count enable, bit 20, the same bit as the processor A counter. |
-| 19:0 | `count` | established |  |  | Negative-acknowledge count, bits 19:0. |
+| 20 | `enable` | established |  | IRIX software (source not cited), PI_NACK_CNT_B | Count enable, bit 20, the same bit as the processor A counter. |
+| 19:0 | `count` | established |  | IRIX software (source not cited), PI_NACK_CNT_B | Negative-acknowledge count, bits 19:0. |
 
 ### Register `pi_nack_cmp`
 
@@ -522,8 +522,8 @@ Negative-acknowledge compare, named PI_NACK_CMP in the header. The header gives 
 | `PI_ERR_WR_PWERR` | 0x1 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Error type 1 in the error status of a write request: partial write error. |
 | `PI_ERR_WR_TERR` | 0x3 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Error type 3 in the error status of a write request: timeout. |
 | `PI_ERR_WR_WERR` | 0x0 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Error type 0 in the error status of a write request: write error. |
-| `PI_LOCAL_WINDOW_BASE` | 0x1000000 | established |  | Physical base of the processor's own hub window; no node shift. |
+| `PI_LOCAL_WINDOW_BASE` | 0x1000000 | established | Linux arch/mips/include/asm/sn/addrs.h at the references/code/linux pin: LOCAL_HUB_ADDR is IALIAS_BASE plus the offset, IALIAS_BASE is hub register widget 1 with 24-bit windows (HUB_REGISTER_WIDGET, SWIN_SIZE_BITS) | Physical base of the processor's own hub window; no node shift. |
 | `PI_MIN_STACK_SIZE` | 0x1000 | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Smallest error stack, bytes. The header's size macro gives the stack as this value shifted left by the size field minus one, or zero when the field is zero. |
-| `PI_NODE_SHIFT` | 0x20 | established |  | Physical node number shift of the Origin 200/2000 hub in the 32-bit-node-number configuration. |
-| `PI_NODE_WINDOW_BASE` | 0x1800000 | established |  | Physical base of a named node's window. |
+| `PI_NODE_SHIFT` | 0x20 | established | Linux arch/mips/include/asm/sn/sn0/addrs.h at the references/code/linux pin: NASID_SHFT is 32 in one configuration and 31 in the other (lines 58 and 72); the 32 case is recorded | Physical node number shift of the Origin 200/2000 hub in the 32-bit-node-number configuration. |
+| `PI_NODE_WINDOW_BASE` | 0x1800000 | established | Linux arch/mips/include/asm/sn/addrs.h at the references/code/linux pin: REMOTE_HUB_ADDR is widget 1 plus 0x800000 within the named node; arch/mips/sgi-ip27/ip27-xtalk.c line 85 adds 0x01800000 to PI_INT_PEND_MOD | Physical base of a named node's window. |
 | `PI_STACK_SIZE_SHIFT` | 0xc | established | public Linux SN0 Hub processor-interface header, Linux v7.2-rc7 (names, offsets, masks and shifts) | Shift of the 4 KiB unit of the error stack size, from the header. |

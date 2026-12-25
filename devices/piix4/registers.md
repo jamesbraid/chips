@@ -8,6 +8,7 @@
 Register contract of the PIIX4 southbridge, functions 0 to 3, from the published datasheet and specification update, with the board wiring taken from the system firmware, the Windows NT hardware abstraction layer and the Linux Visual Workstation code. Grades: established means a datasheet or specification update page states it (the page is cited) or the shipped firmware and HAL do it in a routine read in full, which is established and not a measurement; inferred means a reasoned reading; unknown means no held source settles it. The update corrects the datasheet and wins where they differ. Config-space registers are in one space per PCI function (f0 ISA bridge, f1 IDE, f2 USB, f3 power management and SMBus). The power management block (pm), the SMBus block (smb), the IDE bus-master block (bm) and the fixed ISA ports (isa) are I/O spaces whose base is programmed in config space. Not listed: the 8259, 8254 and DMA controller registers (standard parts at their PC ports), the USB host controller I/O registers (no held software touches them at register level), and the device-monitor registers of function 3 (offsets 0x50 to 0x7f and the device activity and resource registers), which no held software writes.
 
 Unit `piix4`, macro prefix `PIIX4`.
+Default source: Intel 82371AB PIIX4 datasheet 290562-001 (April 1997) and specification update 297738-017 (January 2002).
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -81,7 +82,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `f2_classc_basec` | 0xb | r | 8 |  | piix4_f2 | 0xc (Intel 82371AB datasheet 290562-001 (April 1997) p.104) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.104 |
 | `f2_mlt` | 0xd | rw | 8 |  | piix4_f2 | 0x0 (Intel 82371AB datasheet 290562-001 (April 1997) p.105) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.105 |
 | `f2_hedt` | 0xe | r | 8 |  | piix4_f2 | 0x0 (Intel 82371AB datasheet 290562-001 (April 1997) p.105) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.105 |
-| `f2_usbba` | 0x20 | rw | 32 |  | piix4_f2 | 0x1 (inferred) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.108 |
+| `f2_usbba` | 0x20 | rw | 32 |  | piix4_f2 | 0x1 (inferred; datasheet p.108 lists the default as 00h, but bit 0 is hardwired 1 (same page), so the register reads 1) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.108 |
 | `f2_intln` | 0x3c | rw | 8 |  | piix4_f2 | 0x0 (Intel 82371AB datasheet 290562-001 (April 1997) p.105) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.105 |
 | `f2_intpn` | 0x3d | r | 8 |  | piix4_f2 | 0x4 (Intel 82371AB datasheet 290562-001 (April 1997) p.106) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.106 |
 | `f2_sbrnum` | 0x60 | r | 8 |  | piix4_f2 | 0x10 (Intel 82371AB datasheet 290562-001 (April 1997) p.106) | established | Intel 82371AB datasheet 290562-001 (April 1997) p.106 |
@@ -1027,11 +1028,11 @@ SMBus slave data: data received by an external master access to the slave or sha
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BOARD_ID_SHIFT` | 0x2 | inferred |  | Bit position of the board type in the byte at port 0xfb2 (GPIREG byte 2); the field is four bits wide. |
-| `IDETIM_PROM_VALUE` | 0xc077c077 | established |  | Dword the PROM's IDE attach writes to function 1 offset 0x40 (both IDETIM registers). |
-| `PM_BASE` | 0xf80 | established |  | Power management I/O base the firmware programs through PMBA (established; Linux assumes the same value). |
+| `BOARD_ID_SHIFT` | 0x2 | inferred | PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md | Bit position of the board type in the byte at port 0xfb2 (GPIREG byte 2); the field is four bits wide. |
+| `IDETIM_PROM_VALUE` | 0xc077c077 | established | PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md | Dword the PROM's IDE attach writes to function 1 offset 0x40 (both IDETIM registers). |
+| `PM_BASE` | 0xf80 | established | PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md | Power management I/O base the firmware programs through PMBA (established; Linux assumes the same value). |
 | `RC_PORT` | 0xcf9 | established | Intel 82371AB datasheet 290562-001 (April 1997) p.88 | I/O port of the reset control register. |
-| `SMB_BASE` | 0xfd0 | established |  | SMBus I/O base the firmware's function 3 attach programs through SMBBA. |
+| `SMB_BASE` | 0xfd0 | established | PROM 1.1005 boot block, read in Ghidra: software/firmware/visws/boot-path.md | SMBus I/O base the firmware's function 3 attach programs through SMBBA. |
 
 ## Test vectors
 

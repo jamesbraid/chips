@@ -47,8 +47,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `scsi_cbp` | 0x8c | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
 | `scsi_next_desc` | 0x90 | rw | 32 |  | hpc1 | unknown | established | shipped code |
 | `scsi_ctrl` | 0x94 | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
-| `scsi_fifo_ptr` | 0x98 | rw | 32 |  | hpc1 | unknown | established |  |
-| `scsi_fifo` | 0x9c | rw | 32 |  | hpc1 | unknown | established |  |
+| `scsi_fifo_ptr` | 0x98 | rw | 32 |  | hpc1 | unknown | established | IRIX 5.3 IP12 kernel, flush routine |
+| `scsi_fifo` | 0x9c | rw | 32 |  | hpc1 | unknown | established | IRIX 5.3 IP12 kernel, flush routine |
 | `par_bc` | 0xa8 | rw | 32 |  | hpc1 | unknown | established | shipped code |
 | `par_cbp` | 0xac | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
 | `par_next_desc` | 0xb0 | rw | 32 |  | hpc1 | unknown | established | shipped code |

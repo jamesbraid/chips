@@ -8,6 +8,7 @@
 The audio ASIC of the Indy and Indigo2 (hinv 'A2'). It sits on the HPC3 peripheral bus: four PIO windows (control, AES chips, headphone volume, synth) and a small set of indirect registers reached through an address register and four 16-bit data registers. Sample data moves by HPC3 peripheral-bus DMA, whose registers are in registers-extra.toml (unit hal2_hpc3). Offsets of the direct registers are bytes from the first PIO window; indirect registers are listed at their write address, and the read address is the write address with bit 7 set. No HAL2 specification is held, so every grade comes from shipped software (the IRIX kernel driver, the Indigo2 PROM, the public IRIX diagnostics and header) and from the public Linux and NetBSD drivers; none comes from a measurement. Reset values are unknown: every shipped sequence writes the state it wants instead of relying on one.
 
 Unit `hal2`, macro prefix `HAL2`.
+Default source: IRIX 6.5 base set IP22 a2_dd.o (SHA-256 fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516); IP22 PROM 5.3 Rev E (070-1367-012, SHA-256 7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a); IRIX 6.5.7 source: the HAL2 header and the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 tests); public Linux sound/mips/hal2.c and hal2.h at db2ddb871435; public NetBSD sys/arch/sgimips/hpc/haltwo.c and haltworeg.h at 07004b2a9dac.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -22,35 +23,35 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `synth_c` | 0x1104 | rw | 16 |  | indirect | unknown | inferred |  |
-| `aesrx_c` | 0x1204 | rw | 16 |  | indirect | unknown | established |  |
-| `aestx_c` | 0x1304 | rw | 16 |  | indirect | unknown | established |  |
-| `dac_c1` | 0x1404 | rw | 16 |  | indirect | unknown | established |  |
-| `dac_c2` | 0x1408 | rw | 32 |  | indirect | unknown | established |  |
-| `adc_c1` | 0x1504 | rw | 16 |  | indirect | unknown | established |  |
-| `adc_c2` | 0x1508 | rw | 32 |  | indirect | unknown | established |  |
-| `synth_map_c` | 0x1604 | w | 16 |  | indirect | unknown | inferred |  |
-| `bres_c1` | 0x2104 | rw | 16 | 3 | indirect | unknown | established |  |
-| `bres_c2` | 0x2108 | rw | 32 | 3 | indirect | unknown | established |  |
-| `utime` | 0x3104 | rw | 64 |  | indirect | unknown | inferred |  |
-| `relay_c` | 0x9100 | rw | 16 |  | indirect | unknown | established |  |
-| `dma_port_en` | 0x9104 | rw | 16 |  | indirect | unknown | established |  |
-| `dma_end` | 0x9108 | rw | 16 |  | indirect | unknown | established |  |
-| `dma_drv` | 0x910c | rw | 16 |  | indirect | unknown | established |  |
-| `isr` | 0x10 | rw | 32 |  | pio | unknown | established |  |
-| `rev` | 0x20 | r | 32 |  | pio | unknown | established |  |
-| `iar` | 0x30 | w | 32 |  | pio | unknown | established |  |
-| `idr` | 0x40 | rw | 32 | 4 | pio | unknown | established |  |
-| `aesrx_sr` | 0x400 | r | 32 | 2 | pio | unknown | inferred |  |
-| `aesrx_cr` | 0x408 | rw | 32 | 2 | pio | unknown | established |  |
-| `aesrx_ud` | 0x410 | r | 32 | 4 | pio | unknown | inferred |  |
-| `aesrx_cs` | 0x420 | r | 32 | 24 | pio | unknown | inferred |  |
-| `aestx_sr` | 0x480 | r | 32 |  | pio | unknown | inferred |  |
-| `aestx_cr` | 0x484 | rw | 32 | 3 | pio | unknown | established |  |
-| `aestx_ud` | 0x490 | w | 32 | 4 | pio | unknown | established |  |
-| `aestx_cs` | 0x4a0 | w | 32 | 24 | pio | unknown | established |  |
-| `volume` | 0x800 | w | 32 | 2 | pio | unknown | established |  |
-| `synth` | 0xc08 | rw | 32 | 6 | pio | unknown | inferred |  |
+| `synth_c` | 0x1104 | rw | 16 |  | indirect | unknown | inferred | IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h H2I_SYNTH_C |
+| `aesrx_c` | 0x1204 | rw | 16 |  | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xae0-0xaf8 (writes 2 at start: the data store at 0xae4-0xae8, then the address 0x1204 = 4612 at 0xaec-0xaf8); public Linux hal2.h H2I_AESRX_C |
+| `aestx_c` | 0x1304 | rw | 16 |  | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1cf8-0x1d08 (writes 0x21b); IP22 PROM 5.3 Rev E 0xbfc00b58-0xbfc00b70 (0x10a); IRIX diagnostics (0x213) |
+| `dac_c1` | 0x1404 | rw | 16 |  | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1c78-0x1c90; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_DAC_C1 and hal2_setup_dac; public NetBSD haltwo_set_format |
+| `dac_c2` | 0x1408 | rw | 32 |  | indirect | unknown | established | IRIX 6.5.7 source: the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 field diagnostics); IRIX 6.5 IP22 a2_dd.o hal2_set_analog_out_if_params; public Linux hal2.h H2I_DAC_C2 and hal2_gain_put |
+| `adc_c1` | 0x1504 | rw | 16 |  | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1cb8-0x1ccc; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C1 and hal2_setup_adc |
+| `adc_c2` | 0x1508 | rw | 32 |  | indirect | unknown | established | IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C2 and hal2_gain_put |
+| `synth_map_c` | 0x1604 | w | 16 |  | indirect | unknown | inferred | IRIX 6.5.7 source: the HAL2 header (address 0x1604); public Linux hal2.h lists 0x1104 for the same name, which looks like a copy of the synth control address |
+| `bres_c1` | 0x2104 | rw | 16 | 3 | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x20b8-0x2114 (the address written is generator number times 0x100 plus 0x2004 for this word and plus 0x2008 for the next); IRIX 6.5.7 source: the standalone diagnostic source (HAL2 field diagnostics); public Linux hal2.h H2I_BRES1_C1 to H2I_BRES3_C1 |
+| `bres_c2` | 0x2108 | rw | 32 | 3 | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x2098-0x20c0 and 0x2150-0x219c; hal2_calculate_rate_frac .text 0x1ec0; IRIX 6.5.7 source: the standalone diagnostic source (HAL2 field diagnostics); public Linux hal2_set_dac_rate |
+| `utime` | 0x3104 | rw | 64 |  | indirect | unknown | inferred | IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h H2I_UTIME and its load masks |
+| `relay_c` | 0x9100 | rw | 16 |  | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xb20-0xb2c (writes 1); public Linux hal2_detect; public NetBSD haltwo_attach |
+| `dma_port_en` | 0x9104 | rw | 16 |  | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa24-0xa34 (writes 0x1e: the data store at 0xa24-0xa28, then the address 0x9104 at 0xa30-0xa34), hal2_write_dma_config; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 DMA-enable test) (writes and reads back all 32 values of five bits); public Linux hal2.h H2I_DMA_PORT_EN |
+| `dma_end` | 0x9108 | rw | 16 |  | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa48-0xa68 (writes 0: the address 0x9108 is loaded at 0xa48, the data store is at 0xa5c-0xa60, the address store at 0xa64-0xa68); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 0x18 for the 'little' choice, 0 for big, with the HPC3 channel bit left at big); public NetBSD haltwo_set_format (sets bit 3 for a little-endian encoding); public Linux setup (clears bits 3 and 4) |
+| `dma_drv` | 0x910c | rw | 16 |  | indirect | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa7c-0xaa0 (writes 0xf: the address 0x910c is loaded at 0xa7c, the data store is at 0xa94-0xa98, the address store at 0xa9c-0xaa0); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 3 for channels 0 and 1); public Linux hal2_setup_dac and hal2_setup_adc (set bit n for PBUS channel n) |
+| `isr` | 0x10 | rw | 32 |  | pio | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa14-0xa1c (writes 0x18); IP22 PROM 5.3 Rev E 0xbfc00b44-0xbfc00b50 (writes 0x18), 0xbfc00b74-0xbfc00b84 (polls bit 0); IRIX diagnostics; public Linux hal2.c hal2_detect |
+| `rev` | 0x20 | r | 32 |  | pio | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_probe .text 0x68-0xb8 (bit 15 tests presence, state = value and 0x7fff goes to the inventory); IP22 PROM 5.3 Rev E 0xbfc00b2c-0xbfc00b3c; /sbin/hinv 6.5.30 type 3 line; public Linux hal2_detect |
+| `iar` | 0x30 | w | 32 |  | pio | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x20b8-0x20c4; IP22 PROM 5.3 Rev E 0xbfc00b64-0xbfc00b70; public Linux hal2.h and hal2_i_read32 |
+| `idr` | 0x40 | rw | 32 | 4 | pio | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x2098-0x20a8 (first two data registers), hal2_write_dma_config; public Linux hal2.h struct hal2_ctl_regs and hal2_i_write32 |
+| `aesrx_sr` | 0x400 | r | 32 | 2 | pio | unknown | inferred | IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h struct hal2_aes_regs (rx_stat) |
+| `aesrx_cr` | 0x408 | rw | 32 | 2 | pio | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init_aesrx .text 0x38b8-0x390c (writes 0xab to the second word and 1 to the first, reads both back and compares the low 8 bits) |
+| `aesrx_ud` | 0x410 | r | 32 | 4 | pio | unknown | inferred | IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h struct hal2_aes_regs (rx_ud) |
+| `aesrx_cs` | 0x420 | r | 32 | 24 | pio | unknown | inferred | IRIX 6.5 IP22 a2_dd.o hal2_process_aesrx_subcode (reads the channel-status words); public Linux hal2.h struct hal2_aes_regs (rx_st) |
+| `aestx_sr` | 0x480 | r | 32 |  | pio | unknown | inferred | IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h struct hal2_aes_regs (tx_stat) |
+| `aestx_cr` | 0x484 | rw | 32 | 3 | pio | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init_aestx .text 0x3918-0x3a0c (writes 0 to the first word, 9 to the third and 0x83 to the second, reading each back and comparing the low 8 bits); IP22 PROM 5.3 Rev E 0xbfc00c84-0xbfc00ca8 (the same three values) |
+| `aestx_ud` | 0x490 | w | 32 | 4 | pio | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init_aestx .text 0x3924-0x3950 (clears the four words) |
+| `aestx_cs` | 0x4a0 | w | 32 | 24 | pio | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init_aestx .text 0x3954-0x3998 (loop of 24 byte stores from the driver's default channel-status block); IP22 PROM 5.3 Rev E 0xbfc00c0c-0xbfc00c80 (word 0 gets 4, the rest 0) |
+| `volume` | 0x800 | w | 32 | 2 | pio | unknown | established | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xb58-0xb7c (two stores, the second word from soft state offset 364 and the first from 368); public NetBSD haltworeg.h (right at +0, left at +4); public Linux hal2.h struct hal2_vol_regs |
+| `synth` | 0xc08 | rw | 32 | 6 | pio | unknown | inferred | IRIX 6.5.7 source: the HAL2 header; public Linux hal2.h struct hal2_syn_regs (page, register select, data low, data high, interrupt status, DRAM access) |
 
 ### Register `synth_c`
 
@@ -66,9 +67,9 @@ AES transmitter DMA control: the DMA channel in bits 2:0, the clock generator id
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 9:8 | `data_type` | established |  |  | 1 mono, 2 stereo, 3 four-channel. |
-| 4:3 | `clock_id` | established |  |  | Bresenham clock generator 1 to 3. |
-| 2:0 | `dma_channel` | inferred |  |  | PBUS channel number. Inferred from the diagnostic value 0x213 and from the same layout of the codec registers. |
+| 9:8 | `data_type` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1cf8-0x1d08 (writes 0x21b); IP22 PROM 5.3 Rev E 0xbfc00b58-0xbfc00b70 (0x10a); IRIX diagnostics (0x213) | 1 mono, 2 stereo, 3 four-channel. |
+| 4:3 | `clock_id` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1cf8-0x1d08 (writes 0x21b); IP22 PROM 5.3 Rev E 0xbfc00b58-0xbfc00b70 (0x10a); IRIX diagnostics (0x213) | Bresenham clock generator 1 to 3. |
+| 2:0 | `dma_channel` | inferred |  | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1cf8-0x1d08 (writes 0x21b); IP22 PROM 5.3 Rev E 0xbfc00b58-0xbfc00b70 (0x10a); IRIX diagnostics (0x213) | PBUS channel number. Inferred from the diagnostic value 0x213 and from the same layout of the codec registers. |
 
 ### Register `dac_c1`
 
@@ -76,9 +77,9 @@ Codec A (DAC) control one: the PBUS channel in bits 2:0, the clock generator id 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 9:8 | `data_type` | established |  |  | 1 mono, 2 stereo, 3 four-channel. |
-| 4:3 | `clock_id` | established |  |  | Bresenham clock generator 1 to 3. |
-| 2:0 | `dma_channel` | established |  |  | PBUS channel number. |
+| 9:8 | `data_type` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1c78-0x1c90; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_DAC_C1 and hal2_setup_dac; public NetBSD haltwo_set_format | 1 mono, 2 stereo, 3 four-channel. |
+| 4:3 | `clock_id` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1c78-0x1c90; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_DAC_C1 and hal2_setup_dac; public NetBSD haltwo_set_format | Bresenham clock generator 1 to 3. |
+| 2:0 | `dma_channel` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1c78-0x1c90; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_DAC_C1 and hal2_setup_dac; public NetBSD haltwo_set_format | PBUS channel number. |
 
 ### Register `dac_c2`
 
@@ -86,10 +87,10 @@ Codec A (DAC) control two, written as two data words. Left and right output atte
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 27:23 | `att_left` | established |  |  | Left output attenuation, 0 to 31. |
-| 22:18 | `att_right` | established |  |  | Right output attenuation, 0 to 31. |
-| 17:16 | `digital_out` | established |  |  | Digital output port bits 1:0. |
-| 10 | `mute` | established |  |  | Mute. |
+| 27:23 | `att_left` | established |  | IRIX 6.5.7 source: the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 field diagnostics); IRIX 6.5 IP22 a2_dd.o hal2_set_analog_out_if_params; public Linux hal2.h H2I_DAC_C2 and hal2_gain_put | Left output attenuation, 0 to 31. |
+| 22:18 | `att_right` | established |  | IRIX 6.5.7 source: the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 field diagnostics); IRIX 6.5 IP22 a2_dd.o hal2_set_analog_out_if_params; public Linux hal2.h H2I_DAC_C2 and hal2_gain_put | Right output attenuation, 0 to 31. |
+| 17:16 | `digital_out` | established |  | IRIX 6.5.7 source: the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 field diagnostics); IRIX 6.5 IP22 a2_dd.o hal2_set_analog_out_if_params; public Linux hal2.h H2I_DAC_C2 and hal2_gain_put | Digital output port bits 1:0. |
+| 10 | `mute` | established |  | IRIX 6.5.7 source: the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 field diagnostics); IRIX 6.5 IP22 a2_dd.o hal2_set_analog_out_if_params; public Linux hal2.h H2I_DAC_C2 and hal2_gain_put | Mute. |
 
 ### Register `adc_c1`
 
@@ -97,9 +98,9 @@ Codec B (ADC) control one, same layout as dac_c1. The read address is 0x1584.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 9:8 | `data_type` | established |  |  | 1 mono, 2 stereo, 3 four-channel. |
-| 4:3 | `clock_id` | established |  |  | Bresenham clock generator 1 to 3. |
-| 2:0 | `dma_channel` | established |  |  | PBUS channel number. |
+| 9:8 | `data_type` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1cb8-0x1ccc; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C1 and hal2_setup_adc | 1 mono, 2 stereo, 3 four-channel. |
+| 4:3 | `clock_id` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1cb8-0x1ccc; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C1 and hal2_setup_adc | Bresenham clock generator 1 to 3. |
+| 2:0 | `dma_channel` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_dma_config .text 0x1cb8-0x1ccc; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C1 and hal2_setup_adc | PBUS channel number. |
 
 ### Register `adc_c2`
 
@@ -107,11 +108,11 @@ Codec B (ADC) control two, written as two data words: left and right input gain,
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 10 | `mute` | established |  |  | Mute. |
-| 9 | `select_left` | established |  |  | Left input select. |
-| 8 | `select_right` | established |  |  | Right input select. |
-| 7:4 | `gain_left` | established |  |  | Left input gain. |
-| 3:0 | `gain_right` | established |  |  | Right input gain. |
+| 10 | `mute` | established |  | IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C2 and hal2_gain_put | Mute. |
+| 9 | `select_left` | established |  | IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C2 and hal2_gain_put | Left input select. |
+| 8 | `select_right` | established |  | IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C2 and hal2_gain_put | Right input select. |
+| 7:4 | `gain_left` | established |  | IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C2 and hal2_gain_put | Left input gain. |
+| 3:0 | `gain_right` | established |  | IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test); public Linux hal2.h H2I_ADC_C2 and hal2_gain_put | Right input gain. |
 
 ### Register `synth_map_c`
 
@@ -125,7 +126,7 @@ Array of 3 registers, stride 256.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1:0 | `master` | established | bres_master (master_48k=0, master_44k1=1, aes_rx=2) |  | Master clock select. |
+| 1:0 | `master` | established | bres_master (master_48k=0, master_44k1=1, aes_rx=2) | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x20b8-0x2114 (the address written is generator number times 0x100 plus 0x2004 for this word and plus 0x2008 for the next); IRIX 6.5.7 source: the standalone diagnostic source (HAL2 field diagnostics); public Linux hal2.h H2I_BRES1_C1 to H2I_BRES3_C1 | Master clock select. |
 
 ### Register `bres_c2`
 
@@ -135,8 +136,8 @@ Array of 3 registers, stride 256.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:16 | `mod_control` | established |  |  | Increment minus modulus minus one, as a 16-bit value. |
-| 15:0 | `increment` | established |  |  | Increment. |
+| 31:16 | `mod_control` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x2098-0x20c0 and 0x2150-0x219c; hal2_calculate_rate_frac .text 0x1ec0; IRIX 6.5.7 source: the standalone diagnostic source (HAL2 field diagnostics); public Linux hal2_set_dac_rate | Increment minus modulus minus one, as a 16-bit value. |
+| 15:0 | `increment` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x2098-0x20c0 and 0x2150-0x219c; hal2_calculate_rate_frac .text 0x1ec0; IRIX 6.5.7 source: the standalone diagnostic source (HAL2 field diagnostics); public Linux hal2_set_dac_rate | Increment. |
 
 ### Register `utime`
 
@@ -152,11 +153,11 @@ Global DMA port enable, one bit per port. The kernel driver writes 0x1e at start
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `codec_rx` | established |  |  | Codec receive port, the ADC. |
-| 3 | `codec_tx` | established |  |  | Codec transmit port, the DAC. |
-| 2 | `aes_tx` | established |  |  | AES transmitter port. |
-| 1 | `aes_rx` | established |  |  | AES receiver port. |
-| 0 | `synth_in` | established |  |  | Synth input port. |
+| 4 | `codec_rx` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa24-0xa34 (writes 0x1e: the data store at 0xa24-0xa28, then the address 0x9104 at 0xa30-0xa34), hal2_write_dma_config; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 DMA-enable test) (writes and reads back all 32 values of five bits); public Linux hal2.h H2I_DMA_PORT_EN | Codec receive port, the ADC. |
+| 3 | `codec_tx` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa24-0xa34 (writes 0x1e: the data store at 0xa24-0xa28, then the address 0x9104 at 0xa30-0xa34), hal2_write_dma_config; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 DMA-enable test) (writes and reads back all 32 values of five bits); public Linux hal2.h H2I_DMA_PORT_EN | Codec transmit port, the DAC. |
+| 2 | `aes_tx` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa24-0xa34 (writes 0x1e: the data store at 0xa24-0xa28, then the address 0x9104 at 0xa30-0xa34), hal2_write_dma_config; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 DMA-enable test) (writes and reads back all 32 values of five bits); public Linux hal2.h H2I_DMA_PORT_EN | AES transmitter port. |
+| 1 | `aes_rx` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa24-0xa34 (writes 0x1e: the data store at 0xa24-0xa28, then the address 0x9104 at 0xa30-0xa34), hal2_write_dma_config; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 DMA-enable test) (writes and reads back all 32 values of five bits); public Linux hal2.h H2I_DMA_PORT_EN | AES receiver port. |
+| 0 | `synth_in` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa24-0xa34 (writes 0x1e: the data store at 0xa24-0xa28, then the address 0x9104 at 0xa30-0xa34), hal2_write_dma_config; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 DMA-enable test) (writes and reads back all 32 values of five bits); public Linux hal2.h H2I_DMA_PORT_EN | Synth input port. |
 
 ### Register `dma_end`
 
@@ -164,11 +165,11 @@ Global DMA endian select, one bit per port with the same bit numbers as dma_port
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `codec_rx` | established |  |  | Codec receive port, 1 little endian. |
-| 3 | `codec_tx` | established |  |  | Codec transmit port, 1 little endian. |
-| 2 | `aes_tx` | established |  |  | AES transmitter port, 1 little endian. |
-| 1 | `aes_rx` | established |  |  | AES receiver port, 1 little endian. |
-| 0 | `synth_in` | established |  |  | Synth input port, 1 little endian. |
+| 4 | `codec_rx` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa48-0xa68 (writes 0: the address 0x9108 is loaded at 0xa48, the data store is at 0xa5c-0xa60, the address store at 0xa64-0xa68); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 0x18 for the 'little' choice, 0 for big, with the HPC3 channel bit left at big); public NetBSD haltwo_set_format (sets bit 3 for a little-endian encoding); public Linux setup (clears bits 3 and 4) | Codec receive port, 1 little endian. |
+| 3 | `codec_tx` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa48-0xa68 (writes 0: the address 0x9108 is loaded at 0xa48, the data store is at 0xa5c-0xa60, the address store at 0xa64-0xa68); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 0x18 for the 'little' choice, 0 for big, with the HPC3 channel bit left at big); public NetBSD haltwo_set_format (sets bit 3 for a little-endian encoding); public Linux setup (clears bits 3 and 4) | Codec transmit port, 1 little endian. |
+| 2 | `aes_tx` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa48-0xa68 (writes 0: the address 0x9108 is loaded at 0xa48, the data store is at 0xa5c-0xa60, the address store at 0xa64-0xa68); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 0x18 for the 'little' choice, 0 for big, with the HPC3 channel bit left at big); public NetBSD haltwo_set_format (sets bit 3 for a little-endian encoding); public Linux setup (clears bits 3 and 4) | AES transmitter port, 1 little endian. |
+| 1 | `aes_rx` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa48-0xa68 (writes 0: the address 0x9108 is loaded at 0xa48, the data store is at 0xa5c-0xa60, the address store at 0xa64-0xa68); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 0x18 for the 'little' choice, 0 for big, with the HPC3 channel bit left at big); public NetBSD haltwo_set_format (sets bit 3 for a little-endian encoding); public Linux setup (clears bits 3 and 4) | AES receiver port, 1 little endian. |
+| 0 | `synth_in` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa48-0xa68 (writes 0: the address 0x9108 is loaded at 0xa48, the data store is at 0xa5c-0xa60, the address store at 0xa64-0xa68); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 0x18 for the 'little' choice, 0 for big, with the HPC3 channel bit left at big); public NetBSD haltwo_set_format (sets bit 3 for a little-endian encoding); public Linux setup (clears bits 3 and 4) | Synth input port, 1 little endian. |
 
 ### Register `dma_drv`
 
@@ -180,11 +181,11 @@ Status and reset. Software writes 0x18 to release the chip and the codec from re
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `codec_reset_n` | established |  |  | Codec and synth reset, active low. |
-| 3 | `global_reset_n` | established |  |  | Chip reset, active low. |
-| 2 | `quad_mode` | inferred |  |  | Codec mode, 0 the Indigo arrangement, 1 four-channel. Public header and Linux only; the driver and the PROM leave it 0. |
-| 1 | `ustatus` | inferred |  |  | Read-only. 1 while the unix timer is armed. Public header and Linux only. |
-| 0 | `tstatus` | established |  |  | Read-only. 1 while an indirect access is in progress. |
+| 4 | `codec_reset_n` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa14-0xa1c (writes 0x18); IP22 PROM 5.3 Rev E 0xbfc00b44-0xbfc00b50 (writes 0x18), 0xbfc00b74-0xbfc00b84 (polls bit 0); IRIX diagnostics; public Linux hal2.c hal2_detect | Codec and synth reset, active low. |
+| 3 | `global_reset_n` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa14-0xa1c (writes 0x18); IP22 PROM 5.3 Rev E 0xbfc00b44-0xbfc00b50 (writes 0x18), 0xbfc00b74-0xbfc00b84 (polls bit 0); IRIX diagnostics; public Linux hal2.c hal2_detect | Chip reset, active low. |
+| 2 | `quad_mode` | inferred |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa14-0xa1c (writes 0x18); IP22 PROM 5.3 Rev E 0xbfc00b44-0xbfc00b50 (writes 0x18), 0xbfc00b74-0xbfc00b84 (polls bit 0); IRIX diagnostics; public Linux hal2.c hal2_detect | Codec mode, 0 the Indigo arrangement, 1 four-channel. Public header and Linux only; the driver and the PROM leave it 0. |
+| 1 | `ustatus` | inferred |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa14-0xa1c (writes 0x18); IP22 PROM 5.3 Rev E 0xbfc00b44-0xbfc00b50 (writes 0x18), 0xbfc00b74-0xbfc00b84 (polls bit 0); IRIX diagnostics; public Linux hal2.c hal2_detect | Read-only. 1 while the unix timer is armed. Public header and Linux only. |
+| 0 | `tstatus` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa14-0xa1c (writes 0x18); IP22 PROM 5.3 Rev E 0xbfc00b44-0xbfc00b50 (writes 0x18), 0xbfc00b74-0xbfc00b84 (polls bit 0); IRIX diagnostics; public Linux hal2.c hal2_detect | Read-only. 1 while an indirect access is in progress. |
 
 ### Register `rev`
 
@@ -192,10 +193,10 @@ Presence and revision. The inventory state is the low 15 bits, which hinv prints
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15 | `audio_absent` | established |  |  | 1 means no audio module; the driver and the PROM stop when it is set. |
-| 14:12 | `board` | established |  |  | Audio module revision. |
-| 7:4 | `chip_major` | established |  |  | Major chip revision. |
-| 3:0 | `chip_minor` | established |  |  | Minor chip revision. |
+| 15 | `audio_absent` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_probe .text 0x68-0xb8 (bit 15 tests presence, state = value and 0x7fff goes to the inventory); IP22 PROM 5.3 Rev E 0xbfc00b2c-0xbfc00b3c; /sbin/hinv 6.5.30 type 3 line; public Linux hal2_detect | 1 means no audio module; the driver and the PROM stop when it is set. |
+| 14:12 | `board` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_probe .text 0x68-0xb8 (bit 15 tests presence, state = value and 0x7fff goes to the inventory); IP22 PROM 5.3 Rev E 0xbfc00b2c-0xbfc00b3c; /sbin/hinv 6.5.30 type 3 line; public Linux hal2_detect | Audio module revision. |
+| 7:4 | `chip_major` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_probe .text 0x68-0xb8 (bit 15 tests presence, state = value and 0x7fff goes to the inventory); IP22 PROM 5.3 Rev E 0xbfc00b2c-0xbfc00b3c; /sbin/hinv 6.5.30 type 3 line; public Linux hal2_detect | Major chip revision. |
+| 3:0 | `chip_minor` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_probe .text 0x68-0xb8 (bit 15 tests presence, state = value and 0x7fff goes to the inventory); IP22 PROM 5.3 Rev E 0xbfc00b2c-0xbfc00b3c; /sbin/hinv 6.5.30 type 3 line; public Linux hal2_detect | Minor chip revision. |
 
 ### Register `iar`
 
@@ -203,11 +204,11 @@ Indirect address. Writing it starts the access: with bit 7 clear the four data r
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:12 | `block` | established |  |  | Functional block: 1 DMA ports, 2 clock generators, 3 unix timer, 9 global DMA control. |
-| 11:8 | `instance` | established |  |  | Instance inside the functional block. |
-| 7 | `read` | established |  |  | 1 selects a read. |
-| 3:2 | `param` | inferred |  |  | Parameter select inside a block: 1 is the first control word and 2 the second in every block that has two (offsets 4 and 8 in the address). Inferred from the address pattern. |
-| 1:0 | `read_word` | established |  |  | Read only: which 16-bit word of the indirect register lands in the first data register (0 is the low word). |
+| 15:12 | `block` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x20b8-0x20c4; IP22 PROM 5.3 Rev E 0xbfc00b64-0xbfc00b70; public Linux hal2.h and hal2_i_read32 | Functional block: 1 DMA ports, 2 clock generators, 3 unix timer, 9 global DMA control. |
+| 11:8 | `instance` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x20b8-0x20c4; IP22 PROM 5.3 Rev E 0xbfc00b64-0xbfc00b70; public Linux hal2.h and hal2_i_read32 | Instance inside the functional block. |
+| 7 | `read` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x20b8-0x20c4; IP22 PROM 5.3 Rev E 0xbfc00b64-0xbfc00b70; public Linux hal2.h and hal2_i_read32 | 1 selects a read. |
+| 3:2 | `param` | inferred |  | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x20b8-0x20c4; IP22 PROM 5.3 Rev E 0xbfc00b64-0xbfc00b70; public Linux hal2.h and hal2_i_read32 | Parameter select inside a block: 1 is the first control word and 2 the second in every block that has two (offsets 4 and 8 in the address). Inferred from the address pattern. |
+| 1:0 | `read_word` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x20b8-0x20c4; IP22 PROM 5.3 Rev E 0xbfc00b64-0xbfc00b70; public Linux hal2.h and hal2_i_read32 | Read only: which 16-bit word of the indirect register lands in the first data register (0 is the low word). |
 
 ### Register `idr`
 
@@ -217,7 +218,7 @@ Array of 4 registers, stride 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:0 | `data` | established |  |  | Data word. |
+| 15:0 | `data` | established |  | IRIX 6.5 IP22 a2_dd.o hal2_write_clockgen .text 0x2098-0x20a8 (first two data registers), hal2_write_dma_config; public Linux hal2.h struct hal2_ctl_regs and hal2_i_write32 | Data word. |
 
 ### Register `aesrx_sr`
 
@@ -283,24 +284,24 @@ Array of 6 registers, stride 4.
 
 | Label | Value | Grade | Source |
 |---|---|---|---|
-| `master_48k` | 0 | established |  |
-| `master_44k1` | 1 | established |  |
-| `aes_rx` | 2 | established |  |
+| `master_48k` | 0 | established | IRIX 6.5 base set IP22 a2_dd.o (SHA-256 fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516); IP22 PROM 5.3 Rev E (070-1367-012, SHA-256 7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a); IRIX 6.5.7 source: the HAL2 header and the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 tests); public Linux sound/mips/hal2.c and hal2.h at db2ddb871435; public NetBSD sys/arch/sgimips/hpc/haltwo.c and haltworeg.h at 07004b2a9dac |
+| `master_44k1` | 1 | established | IRIX 6.5 base set IP22 a2_dd.o (SHA-256 fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516); IP22 PROM 5.3 Rev E (070-1367-012, SHA-256 7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a); IRIX 6.5.7 source: the HAL2 header and the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 tests); public Linux sound/mips/hal2.c and hal2.h at db2ddb871435; public NetBSD sys/arch/sgimips/hpc/haltwo.c and haltworeg.h at 07004b2a9dac |
+| `aes_rx` | 2 | established | IRIX 6.5 base set IP22 a2_dd.o (SHA-256 fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516); IP22 PROM 5.3 Rev E (070-1367-012, SHA-256 7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a); IRIX 6.5.7 source: the HAL2 header and the IP22 audio diagnostic source and the standalone diagnostic source (HAL2 tests); public Linux sound/mips/hal2.c and hal2.h at db2ddb871435; public NetBSD sys/arch/sgimips/hpc/haltwo.c and haltworeg.h at 07004b2a9dac |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `AESRX_BASE` | 0x400 | established |  | pio offset of the AES receiver block |
-| `AESTX_BASE` | 0x480 | established |  | pio offset of the AES transmitter block |
-| `BRES_FIELD_MAX` | 0xffff | established |  | Largest value of the increment or the modulus: the driver reduces rate over master to two 16-bit numbers |
-| `MASTER_44K1` | 0xac44 | established |  | Rate in hertz of the 44.1 kHz master clock (resource 'Crystal441Mclk', '44100 Hz Internal Clock'); the indirect-register select value is 1 |
-| `MASTER_48K` | 0xbb80 | established |  | Rate in hertz of the 48 kHz master clock (resource 'Crystal48Mclk', '48 kHz Internal Clock'); the indirect-register select value is 0 |
-| `PBUS_CHANNELS` | 0x4 | established |  | Peripheral-bus DMA channels the audio path uses, numbered 0 to 3 |
-| `PIO_BASE` | 0x1fbd8000 | established |  | Physical address of the first PBUS PIO window, the base of the pio space |
-| `RESET_ASSERT_US` | 0x3de | established |  | Microseconds the field diagnostic holds the chip in reset. A 50 us hold appears in the standalone loopback test; the shipped kernel driver and the PROM never assert reset and write the unreset value directly |
-| `RESET_RELEASE_US` | 0x46 | established |  | Microseconds the field diagnostic waits after releasing reset before it uses the indirect registers |
-| `REV_SERVER` | 0xffff | inferred |  | Value the diagnostic treats as a machine with no audio module; only the diagnostic's comment says so, no shipped binary compares it. The binaries test bit 15 alone |
+| `AESRX_BASE` | 0x400 | established | IRIX 6.5.7 source: the HAL2 header; IRIX 6.5 IP22 a2_dd.o hal2_init_aesrx .text 0x38c4 and hal2_update_dev .text 0x3cc4 | pio offset of the AES receiver block |
+| `AESTX_BASE` | 0x480 | established | IRIX 6.5.7 source: the HAL2 header; IRIX 6.5 IP22 a2_dd.o hal2_init_aestx and hal2_write_aestx_csbyte .text 0x3b08; IP22 PROM 5.3 Rev E 0xbfc00c10 | pio offset of the AES transmitter block |
+| `BRES_FIELD_MAX` | 0xffff | established | IRIX 6.5 IP22 a2_dd.o hal2_calculate_rate_frac .text 0x1f08 and 0x1f58 (limit argument 0xffff to kdsp_reduce_frac) | Largest value of the increment or the modulus: the driver reduces rate over master to two 16-bit numbers |
+| `MASTER_44K1` | 0xac44 | established | IRIX 6.5 IP22 a2_dd.o hal2_create_mclks .text 0x5d8 and kdsp_441xtal_rate_range (kdsp.a kdsp_di.o .data 0x520) | Rate in hertz of the 44.1 kHz master clock (resource 'Crystal441Mclk', '44100 Hz Internal Clock'); the indirect-register select value is 1 |
+| `MASTER_48K` | 0xbb80 | established | IRIX 6.5 IP22 a2_dd.o hal2_create_mclks .text 0x630 and kdsp_48xtal_rate_range (kdsp.a kdsp_di.o .data 0x570) | Rate in hertz of the 48 kHz master clock (resource 'Crystal48Mclk', '48 kHz Internal Clock'); the indirect-register select value is 0 |
+| `PBUS_CHANNELS` | 0x4 | established | IRIX 6.5 IP22 a2_dd.o hal2_configure_pbus_dma .text 0x35e8-0x3630 (channels 1, 0, 2 and 3 configured); HPC3 Chip Specification rev 1.4 section 2.6.3.2 and 2.6.4 (audio uses four real-time channels, PBUS 0 to 3) | Peripheral-bus DMA channels the audio path uses, numbered 0 to 3 |
+| `PIO_BASE` | 0x1fbd8000 | established | IRIX 6.5.7 source: the HAL2 header; IP22 PROM 5.3 Rev E 0xbfc00b2c; IRIX 6.5 IP22 a2_dd.o hal2_probe .text 0x68-0x70 | Physical address of the first PBUS PIO window, the base of the pio space |
+| `RESET_ASSERT_US` | 0x3de | established | IRIX 6.5.7 source: the standalone diagnostic source (HAL2 field diagnostics) SetupHAL2 (us_delay 990 between clearing the status register and writing the unreset value) | Microseconds the field diagnostic holds the chip in reset. A 50 us hold appears in the standalone loopback test; the shipped kernel driver and the PROM never assert reset and write the unreset value directly |
+| `RESET_RELEASE_US` | 0x46 | established | IRIX 6.5.7 source: the standalone diagnostic source (HAL2 field diagnostics) SetupHAL2 (us_delay 70 after writing the unreset value) | Microseconds the field diagnostic waits after releasing reset before it uses the indirect registers |
+| `REV_SERVER` | 0xffff | inferred | IRIX 6.5.7 source: the standalone diagnostic source (HAL2 revision check) comment ('this is a server model') | Value the diagnostic treats as a machine with no audio module; only the diagnostic's comment says so, no shipped binary compares it. The binaries test bit 15 alone |
 
 ## Test vectors
 

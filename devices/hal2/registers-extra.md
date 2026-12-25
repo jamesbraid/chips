@@ -8,6 +8,7 @@
 The registers of the Indy and Indigo2 HPC3 that the audio path programs: the eight peripheral-bus DMA channels (audio uses channels 0 to 3), their DMA and PIO timing registers, the DMA interrupt status and the descriptor-endian bit. Offsets are bytes from the first HPC3's I/O space (physical 0x1fb80000). This is not a full HPC3 map: SCSI, Ethernet and the general registers are out of scope, and a general HPC3 unit may absorb these entries later.
 
 Unit `hal2_hpc3`, macro prefix `HAL2_HPC3`.
+Default source: HPC3 Chip Specification, revision 1.4, 22 January 1993 (printed pages 23 to 27, 36 to 37 and 52 to 54); IRIX 6.5 IP22 a2_dd.o (SHA-256 fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516); IP22 PROM 5.3 Rev E (070-1367-012, SHA-256 7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a); IRIX 6.5.7 source: the HPC3 header and the peripheral-bus header; public Linux sound/mips/hal2.c and arch/mips/include/asm/sgi/hpc3.h at db2ddb871435; public NetBSD sys/arch/sgimips/hpc/haltwo.c and hpcreg.h at 07004b2a9dac.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,14 +16,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `pbus_bp` | 0x0 | r | 32 | 8 |  | unknown | established |  |
-| `pbus_dp` | 0x4 | rw | 32 | 8 |  | unknown | established |  |
-| `pbus_ctrl` | 0x1000 | rw | 32 | 8 |  | unknown | established |  |
-| `intstat` | 0x30000 | r | 32 |  |  | unknown | established |  |
-| `misc` | 0x30004 | rw | 32 |  |  | unknown | established |  |
-| `intstat_hi` | 0x3000c | r | 32 |  |  | unknown | established |  |
-| `cfgdma` | 0x5c000 | rw | 32 | 8 |  | unknown | established |  |
-| `cfgpio` | 0x5d000 | rw | 32 | 10 |  | unknown | established |  |
+| `pbus_bp` | 0x0 | r | 32 | 8 |  | unknown | established | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.bp); IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c (pbdma_bptr read for the playback and capture pointer) |
+| `pbus_dp` | 0x4 | rw | 32 | 8 |  | unknown | established | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.dp); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x13f4-0x15f0 (the descriptor's physical address is stored here before the control write); public Linux hal2_start_dac; public NetBSD haltwo_trigger_output |
+| `pbus_ctrl` | 0x1000 | rw | 32 | 8 |  | unknown | established | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c |
+| `intstat` | 0x30000 | r | 32 |  |  | unknown | established | HPC3 Chip Specification rev 1.4 section 3.1 (intstat, with the read-back bug note); IRIX 6.5.7 source: the IP22 kernel board code hpcdma_intr |
+| `misc` | 0x30004 | rw | 32 |  |  | unknown | established | HPC3 Chip Specification rev 1.4 section 3.1 (misc); IP22 PROM 5.3 Rev E 0xbfc00964-0xbfc00980 (sets bit 0, clears bit 1) |
+| `intstat_hi` | 0x3000c | r | 32 |  |  | unknown | established | HPC3 Chip Specification rev 1.4 section 3.1 (intstat bug note); IRIX 6.5.7 source: the IP22 kernel board code hpcdma_intr (mask 0x3e0) |
+| `cfgdma` | 0x5c000 | rw | 32 | 8 |  | unknown | established | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header |
+| `cfgpio` | 0x5d000 | rw | 32 | 10 |  | unknown | established | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgpio, pages 53 and 54); IRIX 6.5 IP22 a2_dd.o hal2_configure_pio .text 0x3634-0x3810 with its table at .data 0x26a8; IP22 PROM 5.3 Rev E 0xbfc009d8-0xbfc00a74 |
 
 ### Register `pbus_bp`
 
@@ -44,15 +45,15 @@ Array of 8 registers, stride 8192.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29:24 | `fifo_end` | established |  |  | End row of the channel's FIFO, 0 to 47. |
-| 21:16 | `fifo_beg` | established |  |  | First row of the channel's FIFO in the shared RAM, 0 to 47. |
-| 15:8 | `highwater` | established |  |  | Level at which the channel asks for GIO service, in halfwords (twice this many bytes). |
-| 6 | `real_time` | established |  |  | Real-time service on the GIO bus; the specification asks for it on audio channels when the machine uses the GIO time-out. |
-| 5 | `ch_act_ld` | established |  |  | Load enable for ch_act. When 1 the written ch_act takes effect; when 0 ch_act is left alone, so flush can be written by itself (HPC3 specification section 3.4). |
-| 4 | `ch_act` | established |  |  | Start the channel (when ch_act_ld is also set). |
-| 3 | `flush` | established |  |  | Flush the FIFO on a receive channel. |
-| 2 | `receive` | established |  |  | 1 for a device-to-memory (record) channel. |
-| 1 | `little` | established |  |  | 1 little-endian DMA data, 0 big. Every shipped sequence (kernel driver, PROM, diagnostics, Linux, NetBSD) writes 0. |
+| 29:24 | `fifo_end` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c | End row of the channel's FIFO, 0 to 47. |
+| 21:16 | `fifo_beg` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c | First row of the channel's FIFO in the shared RAM, 0 to 47. |
+| 15:8 | `highwater` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c | Level at which the channel asks for GIO service, in halfwords (twice this many bytes). |
+| 6 | `real_time` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c | Real-time service on the GIO bus; the specification asks for it on audio channels when the machine uses the GIO time-out. |
+| 5 | `ch_act_ld` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c | Load enable for ch_act. When 1 the written ch_act takes effect; when 0 ch_act is left alone, so flush can be written by itself (HPC3 specification section 3.4). |
+| 4 | `ch_act` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c | Start the channel (when ch_act_ld is also set). |
+| 3 | `flush` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c | Flush the FIFO on a receive channel. |
+| 2 | `receive` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c | 1 for a device-to-memory (record) channel. |
+| 1 | `little` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c | 1 little-endian DMA data, 0 big. Every shipped sequence (kernel driver, PROM, diagnostics, Linux, NetBSD) writes 0. |
 
 ### Register `intstat`
 
@@ -60,7 +61,7 @@ DMA interrupt status of every channel except Ethernet: bits 7:0 the peripheral-b
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4:0 | `pbus` | established |  |  | Peripheral-bus channels 0 to 4 (the rest are in intstat_hi). |
+| 4:0 | `pbus` | established |  | HPC3 Chip Specification rev 1.4 section 3.1 (intstat, with the read-back bug note); IRIX 6.5.7 source: the IP22 kernel board code hpcdma_intr | Peripheral-bus channels 0 to 4 (the rest are in intstat_hi). |
 
 ### Register `misc`
 
@@ -68,8 +69,8 @@ Miscellaneous bits. The PROM sets en_real_time and clears des_endian at start. T
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1 | `des_endian` | established |  |  | Descriptor byte order for every channel: 1 little endian, 0 big. |
-| 0 | `en_real_time` | established |  |  | Lets real-time devices stay on the bus as long as they need service. |
+| 1 | `des_endian` | established |  | HPC3 Chip Specification rev 1.4 section 3.1 (misc); IP22 PROM 5.3 Rev E 0xbfc00964-0xbfc00980 (sets bit 0, clears bit 1) | Descriptor byte order for every channel: 1 little endian, 0 big. |
+| 0 | `en_real_time` | established |  | HPC3 Chip Specification rev 1.4 section 3.1 (misc); IP22 PROM 5.3 Rev E 0xbfc00964-0xbfc00980 (sets bit 0, clears bit 1) | Lets real-time devices stay on the bus as long as they need service. |
 
 ### Register `intstat_hi`
 
@@ -77,7 +78,7 @@ Second read window of the DMA interrupt status: bits 9:5 are valid here (periphe
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 9:5 | `upper` | established |  |  | Status of channels 5 to 7 and SCSI 0 and 1. |
+| 9:5 | `upper` | established |  | HPC3 Chip Specification rev 1.4 section 3.1 (intstat bug note); IRIX 6.5.7 source: the IP22 kernel board code hpcdma_intr (mask 0x3e0) | Status of channels 5 to 7 and SCSI 0 and 1. |
 
 ### Register `cfgdma`
 
@@ -87,17 +88,17 @@ Array of 8 registers, stride 512.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 27 | `drq_live` | established |  |  | Use the unsynchronised request line for the trailing edge. |
-| 26:22 | `burst_count` | established |  |  | Burst count for a general (non real-time) device. |
-| 21 | `real_time` | established |  |  | Real-time DMA device (not preemptible). |
-| 19 | `even_high` | established |  |  | For a 16-bit device, 1 puts even-address bytes on bus bits 15:8; for an 8-bit device, 1 puts the device on bits 15:8. |
-| 18 | `ds_16` | established |  |  | 1 for a 16-bit device, 0 for an 8-bit device. The specification says transfers of 8 bits to a 16-bit device are not supported. |
-| 17:14 | `wr_d5` | established |  |  | Cycles in D5 for DMA writes. |
-| 13:10 | `wr_d4` | established |  |  | Cycles in D4 for DMA writes. |
-| 9 | `wr_d3` | established |  |  | Cycles in D3 for DMA writes: 0 is two, 1 is three. |
-| 8:5 | `rd_d5` | established |  |  | Cycles in D5 for DMA reads. |
-| 4:1 | `rd_d4` | established |  |  | Cycles in D4 for DMA reads. |
-| 0 | `rd_d3` | established |  |  | Cycles in state D3 for DMA reads: 0 is two, 1 is three. |
+| 27 | `drq_live` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | Use the unsynchronised request line for the trailing edge. |
+| 26:22 | `burst_count` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | Burst count for a general (non real-time) device. |
+| 21 | `real_time` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | Real-time DMA device (not preemptible). |
+| 19 | `even_high` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | For a 16-bit device, 1 puts even-address bytes on bus bits 15:8; for an 8-bit device, 1 puts the device on bits 15:8. |
+| 18 | `ds_16` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | 1 for a 16-bit device, 0 for an 8-bit device. The specification says transfers of 8 bits to a 16-bit device are not supported. |
+| 17:14 | `wr_d5` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | Cycles in D5 for DMA writes. |
+| 13:10 | `wr_d4` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | Cycles in D4 for DMA writes. |
+| 9 | `wr_d3` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | Cycles in D3 for DMA writes: 0 is two, 1 is three. |
+| 8:5 | `rd_d5` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | Cycles in D5 for DMA reads. |
+| 4:1 | `rd_d4` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | Cycles in D4 for DMA reads. |
+| 0 | `rd_d3` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header | Cycles in state D3 for DMA reads: 0 is two, 1 is three. |
 
 ### Register `cfgpio`
 
@@ -107,21 +108,21 @@ Array of 10 registers, stride 256.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19 | `even_high` | established |  |  | Byte position on the bus, as in cfgdma. |
-| 18 | `ds_16` | established |  |  | 1 for a 16-bit device. |
-| 17:14 | `wr_p4` | established |  |  | Cycles in P4 for PIO writes. |
-| 13:10 | `wr_p3` | established |  |  | Cycles in P3 for PIO writes. |
-| 9 | `wr_p2` | established |  |  | Cycles in P2 for PIO writes. |
-| 8:5 | `rd_p4` | established |  |  | Cycles in P4 for PIO reads. |
-| 4:1 | `rd_p3` | established |  |  | Cycles in P3 for PIO reads. |
-| 0 | `rd_p2` | established |  |  | Cycles in P2 for PIO reads: 0 is two, 1 is one. |
+| 19 | `even_high` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgpio, pages 53 and 54); IRIX 6.5 IP22 a2_dd.o hal2_configure_pio .text 0x3634-0x3810 with its table at .data 0x26a8; IP22 PROM 5.3 Rev E 0xbfc009d8-0xbfc00a74 | Byte position on the bus, as in cfgdma. |
+| 18 | `ds_16` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgpio, pages 53 and 54); IRIX 6.5 IP22 a2_dd.o hal2_configure_pio .text 0x3634-0x3810 with its table at .data 0x26a8; IP22 PROM 5.3 Rev E 0xbfc009d8-0xbfc00a74 | 1 for a 16-bit device. |
+| 17:14 | `wr_p4` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgpio, pages 53 and 54); IRIX 6.5 IP22 a2_dd.o hal2_configure_pio .text 0x3634-0x3810 with its table at .data 0x26a8; IP22 PROM 5.3 Rev E 0xbfc009d8-0xbfc00a74 | Cycles in P4 for PIO writes. |
+| 13:10 | `wr_p3` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgpio, pages 53 and 54); IRIX 6.5 IP22 a2_dd.o hal2_configure_pio .text 0x3634-0x3810 with its table at .data 0x26a8; IP22 PROM 5.3 Rev E 0xbfc009d8-0xbfc00a74 | Cycles in P3 for PIO writes. |
+| 9 | `wr_p2` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgpio, pages 53 and 54); IRIX 6.5 IP22 a2_dd.o hal2_configure_pio .text 0x3634-0x3810 with its table at .data 0x26a8; IP22 PROM 5.3 Rev E 0xbfc009d8-0xbfc00a74 | Cycles in P2 for PIO writes. |
+| 8:5 | `rd_p4` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgpio, pages 53 and 54); IRIX 6.5 IP22 a2_dd.o hal2_configure_pio .text 0x3634-0x3810 with its table at .data 0x26a8; IP22 PROM 5.3 Rev E 0xbfc009d8-0xbfc00a74 | Cycles in P4 for PIO reads. |
+| 4:1 | `rd_p3` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgpio, pages 53 and 54); IRIX 6.5 IP22 a2_dd.o hal2_configure_pio .text 0x3634-0x3810 with its table at .data 0x26a8; IP22 PROM 5.3 Rev E 0xbfc009d8-0xbfc00a74 | Cycles in P3 for PIO reads. |
+| 0 | `rd_p2` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgpio, pages 53 and 54); IRIX 6.5 IP22 a2_dd.o hal2_configure_pio .text 0x3634-0x3810 with its table at .data 0x26a8; IP22 PROM 5.3 Rev E 0xbfc009d8-0xbfc00a74 | Cycles in P2 for PIO reads: 0 is two, 1 is one. |
 
 ## Words
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
-| `DMA_DESC_COUNT` | 32 | established |  |
-| `PBUS_CTRL_READ` | 32 | established |  |
+| `DMA_DESC_COUNT` | 32 | established | HPC3 Chip Specification rev 1.4 section 2.2 (descriptor); IRIX 6.5.7 source: the HPC3 header (the descriptor structure); IRIX 6.5 IP22 a2_dd.o hal2_init_descriptor .text 0x97c-0x9d8 |
+| `PBUS_CTRL_READ` | 32 | established | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl read, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1400 (tests bit 1); public Linux asm/sgi/hpc3.h (HPC3_PDMACTRL_INT and HPC3_PDMACTRL_ISACT) |
 
 ### Word `DMA_DESC_COUNT`
 
@@ -129,9 +130,9 @@ Second word of a DMA descriptor (the first is the buffer address, the third the 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `eox` | established |  |  | Last descriptor of the chain. |
-| 29 | `xie` | established |  |  | Raise the DMA interrupt when this descriptor completes. |
-| 13:0 | `byte_count` | established |  |  | Bytes in this buffer. |
+| 31 | `eox` | established |  | HPC3 Chip Specification rev 1.4 section 2.2 (descriptor); IRIX 6.5.7 source: the HPC3 header (the descriptor structure); IRIX 6.5 IP22 a2_dd.o hal2_init_descriptor .text 0x97c-0x9d8 | Last descriptor of the chain. |
+| 29 | `xie` | established |  | HPC3 Chip Specification rev 1.4 section 2.2 (descriptor); IRIX 6.5.7 source: the HPC3 header (the descriptor structure); IRIX 6.5 IP22 a2_dd.o hal2_init_descriptor .text 0x97c-0x9d8 | Raise the DMA interrupt when this descriptor completes. |
+| 13:0 | `byte_count` | established |  | HPC3 Chip Specification rev 1.4 section 2.2 (descriptor); IRIX 6.5.7 source: the HPC3 header (the descriptor structure); IRIX 6.5 IP22 a2_dd.o hal2_init_descriptor .text 0x97c-0x9d8 | Bytes in this buffer. |
 
 ### Word `PBUS_CTRL_READ`
 
@@ -139,18 +140,18 @@ What a read of pbus_ctrl returns. The interrupt flag clears after the read, whic
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1 | `active` | established |  |  | Channel still running. The kernel driver polls it with a 1 tick delay before it restarts a channel, then waits 20 ms. |
-| 0 | `interrupt` | established |  |  | Interrupt pending; cleared by this read. |
+| 1 | `active` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl read, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1400 (tests bit 1); public Linux asm/sgi/hpc3.h (HPC3_PDMACTRL_INT and HPC3_PDMACTRL_ISACT) | Channel still running. The kernel driver polls it with a 1 tick delay before it restarts a channel, then waits 20 ms. |
+| 0 | `interrupt` | established |  | HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl read, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1400 (tests bit 1); public Linux asm/sgi/hpc3.h (HPC3_PDMACTRL_INT and HPC3_PDMACTRL_ISACT) | Interrupt pending; cleared by this read. |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `AUDIO_FIFO_ROWS` | 0x30 | established |  | Rows of 8 bytes in the shared peripheral-bus FIFO RAM; fifo_beg and fifo_end index it |
-| `CFGDMA_AUDIO_PUBLIC_DRIVERS` | 0x8208844 | established |  | The word the Linux and NetBSD drivers write to channels 0 and 1. It equals CFGDMA_AUDIO_SPEC with the data-size bit (bit 18) clear. Which of the two the chip needs is not settled: both drivers run on real Indys, and no shipped software uses this one |
-| `CFGDMA_AUDIO_SPEC` | 0x8248844 | established |  | Peripheral-bus DMA configuration word for the audio channels. The kernel driver, the PROM, the diagnostics and the chip specification all use it. Decode in the cfgdma tests |
-| `HPC3_IO_BASE` | 0x1fb80000 | established |  | Physical address of the first HPC3's I/O space, the origin of every offset in this unit |
-| `INT3_LOCAL1_HPC3_BIT` | 0x10 | established |  | Bit of the interrupt controller's local 1 status that the HPC3's shared DMA interrupt drives. The same bit on the Indy's INT3 and the Indigo2's INT2 |
+| `AUDIO_FIFO_ROWS` | 0x30 | established | HPC3 Chip Specification rev 1.4 section 2.6.2 (one 384-byte RAM of 48 doubleword rows shared by every peripheral-bus channel) | Rows of 8 bytes in the shared peripheral-bus FIFO RAM; fifo_beg and fifo_end index it |
+| `CFGDMA_AUDIO_PUBLIC_DRIVERS` | 0x8208844 | established | Linux hal2 driver hal2_create (comment: ignore the specification, use the value that works in practice); NetBSD haltwo_attach (copied from Linux) | The word the Linux and NetBSD drivers write to channels 0 and 1. It equals CFGDMA_AUDIO_SPEC with the data-size bit (bit 18) clear. Which of the two the chip needs is not settled: both drivers run on real Indys, and no shipped software uses this one |
+| `CFGDMA_AUDIO_SPEC` | 0x8248844 | established | HPC3 Chip Specification rev 1.4 section 2.6.4 (the value to use for the audio DMA channels); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470 with its table at .data 0x2678 (read back and checked); IP22 PROM 5.3 Rev E 0xbfc00a7c-0xbfc00ab0 (channels 1 to 4); IRIX 6.5.7 source: the peripheral-bus header and the standalone diagnostic source (HAL2 peripheral-bus DMA test) | Peripheral-bus DMA configuration word for the audio channels. The kernel driver, the PROM, the diagnostics and the chip specification all use it. Decode in the cfgdma tests |
+| `HPC3_IO_BASE` | 0x1fb80000 | established | HPC3 Chip Specification rev 1.4 section 3.0 (first chip I/O space) | Physical address of the first HPC3's I/O space, the origin of every offset in this unit |
+| `INT3_LOCAL1_HPC3_BIT` | 0x10 | established | IRIX 6.5.7 source: the IP22 board header (local I/O status 1, HPC3 bit); public Linux asm/sgi/ip22.h (SGI_HPCDMA_IRQ is local 1 bit 4) | Bit of the interrupt controller's local 1 status that the HPC3's shared DMA interrupt drives. The same bit on the Indy's INT3 and the Indigo2's INT2 |
 
 ## Test vectors
 

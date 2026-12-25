@@ -15,150 +15,150 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `mmrbist_err` | 0x80 | rw | 64 |  |  | unknown | established |  |
-| `mem_error_summary` | 0xb8 | r | 64 |  |  | unknown | established |  |
-| `mem_error_summary_alias` | 0xc0 | w | 64 |  |  | unknown | established |  |
-| `x_dimm_cfg` | 0x10000 | rw | 64 |  |  | unknown | established |  |
-| `y_dimm_cfg` | 0x10008 | rw | 64 |  |  | unknown | established |  |
-| `jnr_dimm_cfg` | 0x10010 | rw | 64 |  |  | unknown | established |  |
-| `x_odt_cfg` | 0x10018 | rw | 64 |  |  | unknown | established |  |
-| `x_cfg` | 0x10020 | rw | 64 |  |  | unknown | established |  |
-| `x_dqct_cfg` | 0x10028 | rw | 64 |  |  | unknown | established |  |
-| `x_refresh_control` | 0x10030 | rw | 64 |  |  | unknown | established |  |
-| `y_odt_cfg` | 0x10048 | rw | 64 |  |  | unknown | established |  |
-| `y_cfg` | 0x10050 | rw | 64 |  |  | unknown | established |  |
-| `y_dqct_cfg` | 0x10058 | rw | 64 |  |  | unknown | established |  |
-| `y_refresh_control` | 0x10060 | rw | 64 |  |  | unknown | established |  |
-| `mem_red_black` | 0x10078 | w | 64 |  |  | unknown | established |  |
-| `misc_mem_cfg` | 0x10080 | rw | 64 |  |  | unknown | established |  |
-| `pio_rq_crd_ctl` | 0x100d8 | rw | 64 |  |  | unknown | established |  |
-| `pi_md_rq_crd_ctl` | 0x100e0 | w | 64 |  |  | unknown | established |  |
-| `pi_md_rp_crd_ctl` | 0x100e8 | w | 64 |  |  | unknown | established |  |
-| `xn_md_rq_crd_ctl` | 0x100f0 | w | 64 |  |  | unknown | established |  |
-| `xn_md_rp_crd_ctl` | 0x100f8 | w | 64 |  |  | unknown | established |  |
-| `mmrbist_base` | 0x20080 | w | 64 |  |  | unknown | established |  |
-| `mmrbist_ctl` | 0x20088 | rw | 64 |  |  | unknown | established |  |
-| `dir_config_dqlp` | 0x30000 | rw | 64 |  |  | unknown | established |  |
-| `dir_presvec_dqlp` | 0x30100 | w | 64 | 4 |  | unknown | established |  |
-| `dir_locvec_dqlp` | 0x30200 | w | 64 | 8 |  | unknown | established |  |
-| `dir_privec_dqlp` | 0x30300 | w | 64 | 8 |  | unknown | established |  |
-| `dir_timer_dqlp` | 0x30400 | w | 64 |  |  | unknown | established |  |
-| `amo_cfg_0` | 0x34800 | rw | 64 |  |  | unknown | established |  |
-| `x_bist_h` | 0x38000 | w | 64 | 4 |  | unknown | established |  |
-| `x_bist_l` | 0x38010 | w | 64 | 4 |  | unknown | established |  |
-| `x_bist_err_h` | 0x38020 | r | 64 | 4 |  | unknown | established |  |
-| `x_bist_err_l` | 0x38030 | r | 64 | 4 |  | unknown | established |  |
-| `y_bist_h` | 0x38800 | w | 64 | 4 |  | unknown | established |  |
-| `y_bist_l` | 0x38810 | w | 64 | 4 |  | unknown | established |  |
-| `y_bist_err_h` | 0x38820 | r | 64 | 4 |  | unknown | established |  |
-| `y_bist_err_l` | 0x38830 | r | 64 | 4 |  | unknown | established |  |
-| `amo_cfg_1` | 0x4b000 | rw | 64 |  |  | unknown | established |  |
-| `dir_config_dqrp` | 0x50000 | rw | 64 |  |  | unknown | established |  |
-| `dir_presvec_dqrp` | 0x50100 | w | 64 | 4 |  | unknown | established |  |
-| `dir_locvec_dqrp` | 0x50200 | w | 64 | 8 |  | unknown | established |  |
-| `dir_privec_dqrp` | 0x50300 | w | 64 | 8 |  | unknown | established |  |
-| `dir_timer_dqrp` | 0x50400 | w | 64 |  |  | unknown | established |  |
-| `amo_cfg_2` | 0x54800 | rw | 64 |  |  | unknown | established |  |
-| `amo_cfg_3` | 0x6b000 | rw | 64 |  |  | unknown | established |  |
+| `mmrbist_err` | 0x80 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MMRBIST_ERR), routine 0xff47b270 (write 0 at site 0xff47b4fc), routine 0xff4809e0 (read at site 0xff480b1c, extract of bits 34:0; bit 36 test at site 0xff480c66) |
+| `mem_error_summary` | 0xb8 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MEM_ERROR_SUMMARY, 39 named fields in 45 entries), routine 0xff4809e0 (read at site 0xff480d6c, offset 0xb8) |
+| `mem_error_summary_alias` | 0xc0 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MEM_ERROR_SUMMARY_ALIAS), routine 0xff47b270 (write of all ones at site 0xff47b61c), routine 0xff47b7a0 (write of 0x80_0000_0000 at site 0xff47bb1c) |
+| `x_dimm_cfg` | 0x10000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) stores at sites 0xff483400 (X), 0xff483520 (Y), 0xff483640 (JNR) |
+| `y_dimm_cfg` | 0x10008 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff483520, read at site 0xff482d60 |
+| `jnr_dimm_cfg` | 0x10010 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff483640 |
+| `x_odt_cfg` | 0x10018 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff48548c (value read from Y_ODT_CFG at site 0xff48536c, bits 23:20 set) |
+| `x_cfg` | 0x10020 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff4839a0, read-modify-writes at sites 0xff48c38c, 0xff48c4ac, 0xff48c6ec |
+| `x_dqct_cfg` | 0x10028 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff483760 (value 0x254215 in bits 24:0, upper bits preserved) |
+| `x_refresh_control` | 0x10030 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff4863c0 |
+| `y_odt_cfg` | 0x10048 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) read at site 0xff48536c, store at site 0xff4855ac |
+| `y_cfg` | 0x10050 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) read at site 0xff482f9c, store at site 0xff483abc |
+| `y_dqct_cfg` | 0x10058 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) read at site 0xff482e80, store at site 0xff483880 |
+| `y_refresh_control` | 0x10060 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) reads at sites 0xff485c40 and 0xff4864dc |
+| `mem_red_black` | 0x10078 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff4841f0 (value 0x4e20_0400) |
+| `misc_mem_cfg` | 0x10080 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) stores at sites 0xff4814bc and 0xff48176c (read-modify-write), 0xff483e90 (value 0x0fc4_0000_000c_4c4c) |
+| `pio_rq_crd_ctl` | 0x100d8 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff674726 (write of 2), routine 0xff48b420 (read-modify-write) |
+| `pi_md_rq_crd_ctl` | 0x100e0 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff484f6c (value 0xc) |
+| `pi_md_rp_crd_ctl` | 0x100e8 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff484e50 (value 0x4) |
+| `xn_md_rq_crd_ctl` | 0x100f0 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff484d30 (value 0xb) |
+| `xn_md_rp_crd_ctl` | 0x100f8 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff484c10 (value 0x3) |
+| `mmrbist_base` | 0x20080 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MMRBIST_BASE, field DWORD_ADDR 49:3), routine 0xff47b270 (write at site 0xff47b3dc, first of the four stores of a command), builder 0xff485620 |
+| `mmrbist_ctl` | 0x20088 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name, field names and ranges), routine 0xff47b270 (command word 0xff47b626 to 0xff47b680, write 0xff47b77c), routine 0xff47b7a0 (poll mask 0xff47b896, value 0xff47b8a6, compare 0xff47b980, deadline 0xff47b81c and 0xff47b990, timeout status 0xff47b9bc), routine 0xff47bb70 (bit 41 test 0xff47bd96), caller 0xff47727c (bit 41 test 0xff4773b6), early path sites 0xff41cc66 (write of 0x110_0000_0010) and 0xff41ce96 (test of bit 40) |
+| `dir_config_dqlp` | 0x30000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff481280 (sites 0xff4813a0 read, 0xff4818d6 deposit), routine 0xff486c40 (site 0xff487100), routine 0xff482c60 (sites 0xff4848b0, 0xff4849d0) |
+| `dir_presvec_dqlp` | 0x30100 | w | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4886c0 (group loop at 0xff488f00, store call 0xff488fec), store of the word that also goes to NODE_PRESENT_TABLE |
+| `dir_locvec_dqlp` | 0x30200 | w | 64 | 8 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) loop of eight stores in routine 0xff482c60 (site 0xff483c80), value 0xffff_ffff_ffff_ffff |
+| `dir_privec_dqlp` | 0x30300 | w | 64 | 8 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4891c0 (site 0xff4892bc) |
+| `dir_timer_dqlp` | 0x30400 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) store at site 0xff483fb0 (value 0x1000) |
+| `amo_cfg_0` | 0x34800 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (sites 0xff484310 (read), 0xff484380 (or of 0xc), then stores at 0xff484430, 0xff484550, 0xff484670 and the next) |
+| `x_bist_h` | 0x38000 | w | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (site 0xff47c0ac) |
+| `x_bist_l` | 0x38010 | w | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (site 0xff47c1cc) |
+| `x_bist_err_h` | 0x38020 | r | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (read at site 0xff47d66c) |
+| `x_bist_err_l` | 0x38030 | r | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (read at site 0xff47db6c) |
+| `y_bist_h` | 0x38800 | w | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (site 0xff47c2ec) |
+| `y_bist_l` | 0x38810 | w | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (site 0xff47c40c) |
+| `y_bist_err_h` | 0x38820 | r | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (read at site 0xff47e06c) |
+| `y_bist_err_l` | 0x38830 | r | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (read at site 0xff47e56c) |
+| `amo_cfg_1` | 0x4b000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (sites 0xff484310 (read), 0xff484380 (or of 0xc), then stores at 0xff484430, 0xff484550, 0xff484670 and the next) |
+| `dir_config_dqrp` | 0x50000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) same routines as DIR_CONFIG_DQLP |
+| `dir_presvec_dqrp` | 0x50100 | w | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4886c0 (store call 0xff4890dc) |
+| `dir_locvec_dqrp` | 0x50200 | w | 64 | 8 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) same loop as DIR_LOCVEC_DQLP |
+| `dir_privec_dqrp` | 0x50300 | w | 64 | 8 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4891c0 (same values) |
+| `dir_timer_dqrp` | 0x50400 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (value 0x1000) |
+| `amo_cfg_2` | 0x54800 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (sites 0xff484310 (read), 0xff484380 (or of 0xc), then stores at 0xff484430, 0xff484550, 0xff484670 and the next) |
+| `amo_cfg_3` | 0x6b000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (sites 0xff484310 (read), 0xff484380 (or of 0xc), then stores at 0xff484430, 0xff484550, 0xff484670 and the next) |
 | `ipi_int` | 0x10000380 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `rtc_int_config` | 0x10001480 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `rtc_int_enable` | 0x10001500 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `rtc_int_config` | 0x10001480 | rw | 64 | 3 |  | 0x0 (inferred; the header's SH_RTC1_INT_CONFIG_INIT macro, value zero; the macro name says initial value, no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `rtc_int_enable` | 0x10001500 | rw | 64 | 3 |  | 0x0 (inferred; the header's SH_RTC1_INT_ENABLE_INIT macro, value zero) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `event_occurred` | 0x10010000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `event_occurred_alias` | 0x10010008 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `junk_bus_time` | 0x10020000 | w | 64 |  |  | unknown | established |  |
-| `junk_bus_led_data` | 0x10030000 | r | 64 | 4 |  | unknown | established |  |
-| `asic_to_l1_data` | 0x10038000 | w | 64 |  |  | unknown | established |  |
-| `asic_to_l1_status` | 0x10038080 | r | 64 |  |  | unknown | established |  |
-| `l1_to_asic_data` | 0x10038100 | r | 64 |  |  | unknown | established |  |
-| `l1_to_asic_status` | 0x10038180 | rw | 64 |  |  | unknown | established |  |
-| `rack_slot_data` | 0x10038200 | r | 64 |  |  | unknown | established |  |
-| `gc_src_ctrl` | 0x10060700 | rw | 64 |  |  | unknown | established |  |
-| `lb_pi_gclk_sel` | 0x10060800 | w | 64 |  |  | unknown | established |  |
+| `junk_bus_time` | 0x10020000 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff6745d0 (write) |
+| `junk_bus_led_data` | 0x10030000 | r | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff420420, 0xff420760 (R64 of 0x1003_0000 \| slice << 7) |
+| `asic_to_l1_data` | 0x10038000 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a29a0 (W64 of 8 bytes, first byte in bits 7:0) |
+| `asic_to_l1_status` | 0x10038080 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a2d20 (poll), routine 0xff4a71c0 |
+| `l1_to_asic_data` | 0x10038100 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4a30b0, 0xff4a3930 (R64, bytes taken from bit 0 upward) |
+| `l1_to_asic_status` | 0x10038180 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4a30b0 (read bit 0, write 0 after the eighth byte), 0xff4a7a20 (write 0), routine 0xff4a71c0 |
+| `rack_slot_data` | 0x10038200 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff674d16 (reason 3 tests bit 39), routine 0xff4a9010 (decodes bits 0, 3:1, 15:4 and 23:16) |
+| `gc_src_ctrl` | 0x10060700 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a9810 (writes 0x1_0000_0000 then 0x1_0000_0041), helper 0xff41ffa0 (reads bits 13:4) |
+| `lb_pi_gclk_sel` | 0x10060800 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff425680 (movl 0xff4259e6, zero store 0xff425a5c) |
 | `ipi_access` | 0x10060c00 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `node_id` | 0x10060f00 | rw | 64 |  |  | unknown | established |  |
-| `node_present_table` | 0x10061400 | rw | 64 | 128 |  | unknown | established |  |
-| `vec_data` | 0x10067000 | rw | 64 |  |  | unknown | established |  |
-| `vec_parms` | 0x10067080 | rw | 64 |  |  | unknown | established |  |
-| `vec_route` | 0x10067100 | rw | 64 |  |  | unknown | established |  |
-| `mcast_inv_config` | 0x10068200 | rw | 64 |  |  | unknown | established |  |
-| `mcast_mask` | 0x10068300 | rw | 64 |  |  | unknown | established |  |
-| `vec_rddata` | 0x10074000 | rw | 64 |  |  | unknown | established |  |
-| `vec_status` | 0x10074100 | rw | 64 |  |  | unknown | established |  |
-| `int_cmp` | 0x101b0080 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `scratch1` | 0x101d0080 | rw | 64 |  |  | unknown | established |  |
-| `scratch1_alias` | 0x101d0088 | w | 64 |  |  | unknown | established |  |
-| `scratch2` | 0x101d0100 | rw | 64 |  |  | unknown | established |  |
-| `scratch3` | 0x101d0180 | w | 64 |  |  | unknown | established |  |
-| `scratch3_alias` | 0x101d0188 | r | 64 |  |  | unknown | established |  |
-| `scratch4` | 0x101d0200 | w | 64 |  |  | unknown | established |  |
-| `scratch4_alias` | 0x101d0208 | r | 64 |  |  | unknown | established |  |
-| `scratch5` | 0x101d0280 | rw | 64 |  |  | unknown | established |  |
-| `scratch6` | 0x101d0300 | rw | 64 |  |  | unknown | established |  |
-| `scratch7` | 0x101d0380 | rw | 64 |  |  | unknown | established |  |
-| `scratch8` | 0x101d0400 | rw | 64 |  |  | unknown | established |  |
-| `scratch9` | 0x101d0480 | rw | 64 |  |  | unknown | established |  |
-| `scratch24` | 0x101d0c00 | rw | 64 |  |  | unknown | established |  |
-| `crb_message_control` | 0x20000000 | rw | 64 |  |  | unknown | established |  |
-| `crb_timeout_skid` | 0x20000180 | rw | 64 |  |  | unknown | established |  |
-| `fsb_power_on_config` | 0x20010008 | r | 64 |  |  | unknown | established |  |
-| `fsb_symmetric_agent_status` | 0x20020010 | r | 64 |  |  | unknown | established |  |
-| `pi_error_summary` | 0x20060680 | r | 64 |  |  | unknown | established |  |
-| `pi_uncorrected_detail_4` | 0x20060c00 | r | 64 |  |  | unknown | established |  |
+| `node_id` | 0x10060f00 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff420290 (read), routine 0xff4a9880 (write), routine 0xff5838b0 (bit 54), routine 0xff4aeaa0 (bits 53:49), routine 0xff4adaf0 (bits 31:28) |
+| `node_present_table` | 0x10061400 | rw | 64 | 128 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name, one record with field NODES), routine 0xff4886c0 (store call 0xff488dcc; the 128-entry count is the outer loop bound at 0xff488df0 (four registers per step) and the 1024-byte buffer, inferred), reader loop in routine 0xff48a480 (site 0xff48a69c) |
+| `vec_data` | 0x10067000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `vec_parms` | 0x10067080 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `vec_route` | 0x10067100 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `mcast_inv_config` | 0x10068200 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MCAST_INV_CONFIG), routine 0xff46a910 (write of 0 at one of the sites 0xff46b6cc to 0xff46b84c) |
+| `mcast_mask` | 0x10068300 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MCAST_MASK), routine 0xff46a910 (read-modify-write at one of the sites 0xff46b6cc to 0xff46b84c) |
+| `vec_rddata` | 0x10074000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `vec_status` | 0x10074100 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `int_cmp` | 0x101b0080 | rw | 64 | 3 |  | 0x0 (inferred; the header's SH_INT_CMPB_INIT, SH_INT_CMPC_INIT and SH_INT_CMPD_INIT macros, value zero) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `scratch1` | 0x101d0080 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff6746a0 (acquire read), 0xff674540 (second check, plain ld8) |
+| `scratch1_alias` | 0x101d0088 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff674696 (release write) |
+| `scratch2` | 0x101d0100 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff674570 and 0xff674580 (SAL_A sets bits 41:39), routines 0xff49ef20, 0xff49a130, 0xff4a7a20, 0xff4a30b0 |
+| `scratch3` | 0x101d0180 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4221b0, 0xff422d70 (release writes of 0) |
+| `scratch3_alias` | 0x101d0188 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4221b0, 0xff422d70 (read until 0) |
+| `scratch4` | 0x101d0200 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff421f10 (deadline write), 0xff422020 (release write of 0) |
+| `scratch4_alias` | 0x101d0208 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff421f10 (read until 0, 1,000,000 microsecond deadline) |
+| `scratch5` | 0x101d0280 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4221b0 (claim), 0xff422d70 (release), 0xff422800 (test) |
+| `scratch6` | 0x101d0300 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff421430 (set or clear a bit), 0xff421ad0 (set a field), 0xff421c30, 0xff421e30 (read), 0xff4b2850, 0xff4b2c90 |
+| `scratch7` | 0x101d0380 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff674700 (write of 0), routine 0xff4ae770 (same lock shape as SCRATCH6) |
+| `scratch8` | 0x101d0400 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff450eb0 (write of 0, call 0xff45100c), routine 0xff44b420 (poll 0xff44b86c, stored round value 0xff44bfbc), offset table 0xff601300 |
+| `scratch9` | 0x101d0480 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff450eb0 (write of 0, call 0xff45102c), routine 0xff44b420 (poll 0xff44b86c, stored round value 0xff44bfbc), offset table 0xff601300 |
+| `scratch24` | 0x101d0c00 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff674650 (write), routine 0xff420290 (read) |
+| `crb_message_control` | 0x20000000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff425680 (read 0xff4257ec, deposits 0xff42591c and 0xff425986, write 0xff425b6c), routine 0xff4a9aa0 (read-modify-write), routine 0xff4ae880 (read-modify-write in the node id change), SAL_A fatal path (write of 0x1_0001_0000_0000) |
+| `crb_timeout_skid` | 0x20000180 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) node set-up method 0xff4a9aa0 (read at 0xff4a9c3c, write at 0xff4a9dbc); name SH2_CRB_TIMEOUT_SKID is record 835 of the register-name table at 0xff61bd38 (name pool offset in each record; 1274 records, Linux v5.3 shub_mmr.h agrees on 24 of the 25 SH2_ names it shares with the table, among them SH2_RTC, SH2_IPI_INT, SH2_EVENT_OCCURRED, SH2_EVENT_OCCURRED_ALIAS and SH2_BT_ENG_CSR_0; SH2_PTC differs) |
+| `fsb_power_on_config` | 0x20010008 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) clock helper 0xff420ce0 (read; bits 63:60 decoded), called from the node set-up method 0xff4a9aa0 at 0xff4ab3fc |
+| `fsb_symmetric_agent_status` | 0x20020010 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff425bb0 (read twice until equal and non-zero, then bit k) |
+| `pi_error_summary` | 0x20060680 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff415df0 (movl 0xff415e06, read 0xff415e2c, bit test 0xff415e46) |
+| `pi_uncorrected_detail_4` | 0x20060c00 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff415df0 (movl 0xff415e36, read 0xff415e7c, extraction 0xff415e96, compare 0xff415e9c) |
 | `pio_write_status` | 0x20070200 | r | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `pio_write_status_alias` | 0x20070208 | w | 64 | 4 |  | unknown | inferred | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `address_mode` | 0x20110000 | r | 64 |  |  | unknown | established |  |
-| `firmware_remap` | 0x20110008 | w | 64 |  |  | unknown | established |  |
-| `processor_type` | 0x20110010 | r | 64 |  |  | unknown | established |  |
+| `address_mode` | 0x20110000 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff6745e0 (read); every node-addressed access in the PROM reads it again |
+| `firmware_remap` | 0x20110008 | w | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff420910 (write of (arg & 0x1ff000000) \| 1 << 60) |
+| `processor_type` | 0x20110010 | r | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff674800 (read) |
 | `bt_eng_csr` | 0x30040000 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `bt_eng_src` | 0x30040080 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `bt_eng_dest` | 0x30040100 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `bt_eng_notify` | 0x30040180 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `ni_llp_stat` | 0x50000000 | rw | 64 | 2 |  | unknown | established |  |
-| `ni_llp_reset_en` | 0x50000010 | rw | 64 | 2 |  | unknown | established |  |
-| `ni_llp_err` | 0x50000048 | rw | 64 | 2 |  | unknown | established |  |
-| `ni_llp_err1` | 0x50000050 | rw | 64 | 2 |  | unknown | established |  |
-| `ni_llp_err2` | 0x50000058 | rw | 64 | 2 |  | unknown | established |  |
-| `ni0_link_probe` | 0x50001040 | r | 64 | 4 |  | unknown | established |  |
-| `ni1_link_probe` | 0x50003040 | r | 64 | 4 |  | unknown | established |  |
-| `iilb_local_table` | 0x50020000 | rw | 64 | 256 |  | unknown | established |  |
-| `iilb_global_table` | 0x50020800 | rw | 64 | 256 |  | unknown | established |  |
-| `iilb_over_ride_table` | 0x50021000 | rw | 64 |  |  | unknown | established |  |
-| `pi_local_table` | 0x50022000 | rw | 64 | 256 |  | unknown | established |  |
-| `pi_global_table` | 0x50022800 | rw | 64 | 256 |  | unknown | established |  |
-| `pi_over_ride_table` | 0x50023000 | rw | 64 |  |  | unknown | established |  |
-| `ni0_local_table` | 0x50024000 | rw | 64 | 256 |  | unknown | established |  |
-| `ni0_global_table` | 0x50024800 | rw | 64 | 256 |  | unknown | established |  |
-| `ni0_over_ride_table` | 0x50025000 | rw | 64 |  |  | unknown | established |  |
-| `ni1_local_table` | 0x50026000 | rw | 64 | 256 |  | unknown | established |  |
-| `ni1_global_table` | 0x50026800 | rw | 64 | 256 |  | unknown | established |  |
-| `ni1_over_ride_table` | 0x50027000 | rw | 64 |  |  | unknown | established |  |
-| `md_local_table` | 0x50028000 | rw | 64 | 256 |  | unknown | established |  |
-| `md_global_table` | 0x50028800 | rw | 64 | 256 |  | unknown | established |  |
-| `md_over_ride_table` | 0x50029000 | rw | 64 |  |  | unknown | established |  |
-| `xnni0_vcswitch_flow` | 0x50030490 | rw | 64 | 2 |  | unknown | established |  |
-| `xnni_reg_5003_0520` | 0x50030520 | rw | 64 | 2 |  | unknown | established |  |
-| `xn_iilb_pi_cmp_exp_data0` | 0x50031240 | rw | 64 |  |  | unknown | established |  |
-| `xn_iilb_ni0_cmp_exp_data0` | 0x50031280 | rw | 64 |  |  | unknown | established |  |
-| `xn_iilb_ni0_cmp_exp_data1` | 0x50031290 | rw | 64 |  |  | unknown | established |  |
-| `xn_iilb_ni1_cmp_exp_data0` | 0x500312c0 | rw | 64 |  |  | unknown | established |  |
-| `xn_iilb_ni1_cmp_exp_data1` | 0x500312d0 | rw | 64 |  |  | unknown | established |  |
-| `xn_md_ni0_cmp_enable1` | 0x50031570 | rw | 64 |  |  | unknown | established |  |
-| `xn_md_ni1_cmp_exp_data0` | 0x50031580 | rw | 64 |  |  | unknown | established |  |
-| `xn_md_ni1_cmp_exp_data1` | 0x50031590 | rw | 64 |  |  | unknown | established |  |
-| `xn_md_ni1_cmp_enable1` | 0x500315b0 | rw | 64 |  |  | unknown | established |  |
-| `xn_md_sic_cmp_exp_hdr0` | 0x500315c0 | rw | 64 |  |  | unknown | established |  |
-| `xn_md_sic_cmp_exp_hdr1` | 0x500315d0 | rw | 64 |  |  | unknown | established |  |
-| `xn_md_sic_cmp_hdr_enable0` | 0x500315e0 | rw | 64 |  |  | unknown | established |  |
-| `xn_md_sic_cmp_hdr_enable1` | 0x500315f0 | rw | 64 |  |  | unknown | established |  |
-| `xn_ni0_iilb_cmp_exp_data0` | 0x50031700 | rw | 64 |  |  | unknown | established |  |
-| `xn_ni0_iilb_cmp_exp_data1` | 0x50031710 | rw | 64 |  |  | unknown | established |  |
-| `xn_ni0_llp_cmp_exp_data0` | 0x50031800 | rw | 64 |  |  | unknown | established |  |
-| `xn_ni0_llp_cmp_exp_data1` | 0x50031810 | rw | 64 |  |  | unknown | established |  |
-| `xn_ni0_md_cmp_exp_hdr0` | 0x50031b40 | rw | 64 |  |  | unknown | established |  |
-| `xn_ni0_md_cmp_exp_hdr1` | 0x50031b50 | rw | 64 |  |  | unknown | established |  |
+| `ni_llp_stat` | 0x50000000 | rw | 64 | 2 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `ni_llp_reset_en` | 0x50000010 | rw | 64 | 2 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) fence method 0xff46cdf0, object set-up 0xff46a120; sequences on devices/shub/shub2-to-shell.md and shub2-numalink-neighbour.md |
+| `ni_llp_err` | 0x50000048 | rw | 64 | 2 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `ni_llp_err1` | 0x50000050 | rw | 64 | 2 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `ni_llp_err2` | 0x50000058 | rw | 64 | 2 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `ni0_link_probe` | 0x50001040 | r | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `ni1_link_probe` | 0x50003040 | r | 64 | 4 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md |
+| `iilb_local_table` | 0x50020000 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `iilb_global_table` | 0x50020800 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `iilb_over_ride_table` | 0x50021000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255); routines 0xff46c26c (NI0), 0xff46b6cc to 0xff46b84c (IILB, PI, MD) (writes of 0) |
+| `pi_local_table` | 0x50022000 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `pi_global_table` | 0x50022800 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `pi_over_ride_table` | 0x50023000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255); routines 0xff46c26c (NI0), 0xff46b6cc to 0xff46b84c (IILB, PI, MD) (writes of 0) |
+| `ni0_local_table` | 0x50024000 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `ni0_global_table` | 0x50024800 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `ni0_over_ride_table` | 0x50025000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255); routines 0xff46c26c (NI0), 0xff46b6cc to 0xff46b84c (IILB, PI, MD) (writes of 0) |
+| `ni1_local_table` | 0x50026000 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `ni1_global_table` | 0x50026800 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `ni1_over_ride_table` | 0x50027000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255); routines 0xff46c26c (NI0), 0xff46b6cc to 0xff46b84c (IILB, PI, MD) (writes of 0) |
+| `md_local_table` | 0x50028000 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `md_global_table` | 0x50028800 | rw | 64 | 256 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) |
+| `md_over_ride_table` | 0x50029000 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255); routines 0xff46c26c (NI0), 0xff46b6cc to 0xff46b84c (IILB, PI, MD) (writes of 0) |
+| `xnni0_vcswitch_flow` | 0x50030490 | rw | 64 | 2 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (names), routine 0xff468640 (read 0xff46879c, write 0xff4687bc, two passes 0x200 apart), caller 0xff44d500 (call 0xff44d6ec) |
+| `xnni_reg_5003_0520` | 0x50030520 | rw | 64 | 2 |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff46a910 (read-modify-write at 0xff46c30c and 0xff46c36c for port 0, the same with +0x200 for port 1) |
+| `xn_iilb_pi_cmp_exp_data0` | 0x50031240 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md, routine 0xff4824e0 (write call 0xff48271c; check of the stack copy 0xff48273c, 0xff482766), routine 0xff43fe30 (read 0xff43fe6c, compare 0xff43fe86); SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_iilb_ni0_cmp_exp_data0` | 0x50031280 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_iilb_ni0_cmp_exp_data1` | 0x50031290 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_iilb_ni1_cmp_exp_data0` | 0x500312c0 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_iilb_ni1_cmp_exp_data1` | 0x500312d0 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_md_ni0_cmp_enable1` | 0x50031570 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff450eb0 (write of 0, call 0xff450fec), routine 0xff44b420 (read 0xff44b6ec, writes 0xff44bf8c and, through the vector write 0xff41ad30, 0xff44beec; poll 0xff44bcac) |
+| `xn_md_ni1_cmp_exp_data0` | 0x50031580 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff44f470 (read call 0xff44f49c, write call 0xff44f4bc), routine 0xff44f4e0 (remote read), routine 0xff450350 (peer compare 0xff450c90) |
+| `xn_md_ni1_cmp_exp_data1` | 0x50031590 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_md_ni1_cmp_enable1` | 0x500315b0 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_md_sic_cmp_exp_hdr0` | 0x500315c0 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_md_sic_cmp_exp_hdr1` | 0x500315d0 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_md_sic_cmp_hdr_enable0` | 0x500315e0 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_md_sic_cmp_hdr_enable1` | 0x500315f0 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_ni0_iilb_cmp_exp_data0` | 0x50031700 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_ni0_iilb_cmp_exp_data1` | 0x50031710 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_ni0_llp_cmp_exp_data0` | 0x50031800 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_ni0_llp_cmp_exp_data1` | 0x50031810 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_ni0_md_cmp_exp_hdr0` | 0x50031b40 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
+| `xn_ni0_md_cmp_exp_hdr1` | 0x50031b50 | rw | 64 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in software/firmware/snprom/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family |
 | `junk_bus_led` | 0xf0000000 | w | 16 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `lbi_control` | 0xf0040000 | rw | 8 |  |  | unknown | established |  |
-| `lbi_status` | 0xf0040008 | r | 8 |  |  | unknown | established |  |
+| `lbi_control` | 0xf0040000 | rw | 8 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4de1f0 (read, write back with bit 0 set) and 0xff4de490 (read, write back with bit 0 clear) |
+| `lbi_status` | 0xf0040008 | r | 8 |  |  | unknown | established | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4dcde0 (one ld1 at 0xff420800, bit 3 tested) and 0xff4de8a0 (bits 2:0 tested) |
 | `ptc` | 0x170000000 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `rtc` | 0x2101c0000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 
@@ -168,10 +168,10 @@ Memory BIST error word; the name and the fields are the PROM's own table, not Li
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 38 | `cancelled` | inferred |  |  | Name and position from the PROM table; no code reads it. |
-| 37 | `multiple_detected` | inferred |  |  | Name and position from the PROM table; no code reads it. |
-| 36 | `detected` | inferred |  |  | Bit 36 is tested by the failure report to tell a compare error from another failure. |
-| 34:0 | `addr` | inferred |  |  | Doubleword address of the error, read as 35 bits and printed as a byte address (times 8) in the failure report. |
+| 38 | `cancelled` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field CANCELLED, 38:38) | Name and position from the PROM table; no code reads it. |
+| 37 | `multiple_detected` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field MULTIPLE_DETECTED, 37:37) | Name and position from the PROM table; no code reads it. |
+| 36 | `detected` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DETECTED, 36:36) | Bit 36 is tested by the failure report to tell a compare error from another failure. |
+| 34:0 | `addr` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ADDR, 34:0) | Doubleword address of the error, read as 35 bits and printed as a byte address (times 8) in the failure report. |
 
 ### Register `mem_error_summary`
 
@@ -179,45 +179,45 @@ Memory controller error summary, one bit per source; the name and the fields are
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 43 | `incoming_xn_request_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 42 | `incoming_pi_request_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 41 | `incoming_xn_reply_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 40 | `incoming_pi_reply_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 39 | `bist_done` | inferred |  |  | Name and position from the PROM table; the alias write after a completed command clears this bit (inferred); no code reads it. |
-| 38 | `acy_pty_err_r` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 37 | `acy_pty_err_l` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 36 | `acx_pty_err_r` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 35 | `acx_pty_err_l` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 34 | `xn_pkt_size` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 33 | `pi_pkt_size` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 32 | `red_black_err_timeout` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 31 | `xn_request_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 30 | `pi_request_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 29 | `xn_reply_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 28 | `pi_reply_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 26 | `dqrs_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 25 | `dqrs_int_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 24 | `dqrs_int_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 22 | `dqrp_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 21 | `dqrp_int_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 20 | `dqrp_int_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 18 | `dqls_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 17 | `dqls_int_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 16 | `dqls_int_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 14 | `dqlp_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 13 | `dqlp_int_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 12 | `dqlp_int_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 10 | `dir_acc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 9 | `acy_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 8 | `acx_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 7 | `dqrp_dir_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 6 | `dqrp_dir_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 5 | `dqlp_dir_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 4 | `dqlp_dir_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 3 | `dqrp_dir_perr` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 2 | `dqlp_dir_perr` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 1 | `nonexist_addr` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
-| 0 | `illegal_cmd` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 43 | `incoming_xn_request_overflow` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field INCOMING_XN_REQUEST_OVERFLOW, 43:43) | Name and position from the PROM table; no code reads it separately. |
+| 42 | `incoming_pi_request_overflow` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field INCOMING_PI_REQUEST_OVERFLOW, 42:42) | Name and position from the PROM table; no code reads it separately. |
+| 41 | `incoming_xn_reply_overflow` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field INCOMING_XN_REPLY_OVERFLOW, 41:41) | Name and position from the PROM table; no code reads it separately. |
+| 40 | `incoming_pi_reply_overflow` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field INCOMING_PI_REPLY_OVERFLOW, 40:40) | Name and position from the PROM table; no code reads it separately. |
+| 39 | `bist_done` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field BIST_DONE, 39:39) | Name and position from the PROM table; the alias write after a completed command clears this bit (inferred); no code reads it. |
+| 38 | `acy_pty_err_r` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACY_PTY_ERR_R, 38:38) | Name and position from the PROM table; no code reads it separately. |
+| 37 | `acy_pty_err_l` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACY_PTY_ERR_L, 37:37) | Name and position from the PROM table; no code reads it separately. |
+| 36 | `acx_pty_err_r` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACX_PTY_ERR_R, 36:36) | Name and position from the PROM table; no code reads it separately. |
+| 35 | `acx_pty_err_l` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACX_PTY_ERR_L, 35:35) | Name and position from the PROM table; no code reads it separately. |
+| 34 | `xn_pkt_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field XN_PKT_SIZE, 34:34) | Name and position from the PROM table; no code reads it separately. |
+| 33 | `pi_pkt_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PI_PKT_SIZE, 33:33) | Name and position from the PROM table; no code reads it separately. |
+| 32 | `red_black_err_timeout` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field RED_BLACK_ERR_TIMEOUT, 32:32) | Name and position from the PROM table; no code reads it separately. |
+| 31 | `xn_request_overflow` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field XN_REQUEST_OVERFLOW, 31:31) | Name and position from the PROM table; no code reads it separately. |
+| 30 | `pi_request_overflow` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PI_REQUEST_OVERFLOW, 30:30) | Name and position from the PROM table; no code reads it separately. |
+| 29 | `xn_reply_overflow` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field XN_REPLY_OVERFLOW, 29:29) | Name and position from the PROM table; no code reads it separately. |
+| 28 | `pi_reply_overflow` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PI_REPLY_OVERFLOW, 28:28) | Name and position from the PROM table; no code reads it separately. |
+| 26 | `dqrs_int_hw` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRS_INT_HW, 26:26) | Name and position from the PROM table; no code reads it separately. |
+| 25 | `dqrs_int_cor` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRS_INT_COR, 25:25) | Name and position from the PROM table; no code reads it separately. |
+| 24 | `dqrs_int_uc` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRS_INT_UC, 24:24) | Name and position from the PROM table; no code reads it separately. |
+| 22 | `dqrp_int_hw` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_INT_HW, 22:22) | Name and position from the PROM table; no code reads it separately. |
+| 21 | `dqrp_int_cor` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_INT_COR, 21:21) | Name and position from the PROM table; no code reads it separately. |
+| 20 | `dqrp_int_uc` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_INT_UC, 20:20) | Name and position from the PROM table; no code reads it separately. |
+| 18 | `dqls_int_hw` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLS_INT_HW, 18:18) | Name and position from the PROM table; no code reads it separately. |
+| 17 | `dqls_int_cor` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLS_INT_COR, 17:17) | Name and position from the PROM table; no code reads it separately. |
+| 16 | `dqls_int_uc` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLS_INT_UC, 16:16) | Name and position from the PROM table; no code reads it separately. |
+| 14 | `dqlp_int_hw` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_INT_HW, 14:14) | Name and position from the PROM table; no code reads it separately. |
+| 13 | `dqlp_int_cor` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_INT_COR, 13:13) | Name and position from the PROM table; no code reads it separately. |
+| 12 | `dqlp_int_uc` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_INT_UC, 12:12) | Name and position from the PROM table; no code reads it separately. |
+| 10 | `dir_acc` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DIR_ACC, 10:10) | Name and position from the PROM table; no code reads it separately. |
+| 9 | `acy_int_hw` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACY_INT_HW, 9:9) | Name and position from the PROM table; no code reads it separately. |
+| 8 | `acx_int_hw` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACX_INT_HW, 8:8) | Name and position from the PROM table; no code reads it separately. |
+| 7 | `dqrp_dir_cor` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_DIR_COR, 7:7) | Name and position from the PROM table; no code reads it separately. |
+| 6 | `dqrp_dir_uc` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_DIR_UC, 6:6) | Name and position from the PROM table; no code reads it separately. |
+| 5 | `dqlp_dir_cor` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_DIR_COR, 5:5) | Name and position from the PROM table; no code reads it separately. |
+| 4 | `dqlp_dir_uc` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_DIR_UC, 4:4) | Name and position from the PROM table; no code reads it separately. |
+| 3 | `dqrp_dir_perr` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_DIR_PERR, 3:3) | Name and position from the PROM table; no code reads it separately. |
+| 2 | `dqlp_dir_perr` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_DIR_PERR, 2:2) | Name and position from the PROM table; no code reads it separately. |
+| 1 | `nonexist_addr` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field NONEXIST_ADDR, 1:1) | Name and position from the PROM table; no code reads it separately. |
+| 0 | `illegal_cmd` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ILLEGAL_CMD, 0:0) | Name and position from the PROM table; no code reads it separately. |
 
 ### Register `mem_error_summary_alias`
 
@@ -225,7 +225,7 @@ Clear alias of the memory error summary (inferred from the name, from the field 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 39 | `bist_done` | inferred |  |  | Bit 39: the write that follows a completed command names this bit. Name from the PROM table. |
+| 39 | `bist_done` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field BIST_DONE, 39:39) | Bit 39: the write that follows a completed command names this bit. Name from the PROM table. |
 
 ### Register `x_dimm_cfg`
 
@@ -233,24 +233,24 @@ DIMM population word. One routine (0xff482c60) merges the discovered DIMM layout
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 37:36 | `clk_en` | inferred |  |  | Two clock-enable bits the firmware sets together after the initial write cleared them. |
-| 35:32 | `freq` | inferred |  |  | Memory clock code, 4 bits. |
-| 30:29 | `dimm3_cs` | inferred |  |  | DIMM 3 chip-select code, 2 bits. |
-| 28 | `dimm3_rev` | inferred |  |  | DIMM 3 revision flag. |
-| 27 | `dimm3_2bk` | inferred |  |  | DIMM 3 bank-count flag. |
-| 26:24 | `dimm3_size` | inferred |  |  | DIMM 3 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
-| 22:21 | `dimm2_cs` | inferred |  |  | DIMM 2 chip-select code, 2 bits. |
-| 20 | `dimm2_rev` | inferred |  |  | DIMM 2 revision flag. |
-| 19 | `dimm2_2bk` | inferred |  |  | DIMM 2 bank-count flag. |
-| 18:16 | `dimm2_size` | inferred |  |  | DIMM 2 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
-| 14:13 | `dimm1_cs` | inferred |  |  | DIMM 1 chip-select code, 2 bits. |
-| 12 | `dimm1_rev` | inferred |  |  | DIMM 1 revision flag. |
-| 11 | `dimm1_2bk` | inferred |  |  | DIMM 1 bank-count flag. |
-| 10:8 | `dimm1_size` | inferred |  |  | DIMM 1 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
-| 6:5 | `dimm0_cs` | inferred |  |  | DIMM 0 chip-select code, 2 bits. |
-| 4 | `dimm0_rev` | inferred |  |  | DIMM 0 revision flag. |
-| 3 | `dimm0_2bk` | inferred |  |  | DIMM 0 bank-count flag. |
-| 2:0 | `dimm0_size` | inferred |  |  | DIMM 0 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 37:36 | `clk_en` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff485816 and 0xff485836 (both bits set in one pass over the three registers) | Two clock-enable bits the firmware sets together after the initial write cleared them. |
+| 35:32 | `freq` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48321c (deposit, width 4 at bit 32) | Memory clock code, 4 bits. |
+| 30:29 | `dimm3_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483346 (deposit, width 2 at bit 29) | DIMM 3 chip-select code, 2 bits. |
+| 28 | `dimm3_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48333c (deposit, width 1 at bit 28) | DIMM 3 revision flag. |
+| 27 | `dimm3_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483336 (deposit, width 1 at bit 27) | DIMM 3 bank-count flag. |
+| 26:24 | `dimm3_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48332c (deposit, width 3 at bit 24) | DIMM 3 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 22:21 | `dimm2_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483326 (deposit, width 2 at bit 21) | DIMM 2 chip-select code, 2 bits. |
+| 20 | `dimm2_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48331c (deposit, width 1 at bit 20) | DIMM 2 revision flag. |
+| 19 | `dimm2_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483316 (deposit, width 1 at bit 19) | DIMM 2 bank-count flag. |
+| 18:16 | `dimm2_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48330c (deposit, width 3 at bit 16) | DIMM 2 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 14:13 | `dimm1_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832fc (deposit, width 2 at bit 13) | DIMM 1 chip-select code, 2 bits. |
+| 12 | `dimm1_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832ec (deposit, width 1 at bit 12) | DIMM 1 revision flag. |
+| 11 | `dimm1_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832d6 (deposit, width 1 at bit 11) | DIMM 1 bank-count flag. |
+| 10:8 | `dimm1_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832b6 (deposit, width 3 at bit 8) | DIMM 1 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 6:5 | `dimm0_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483296 (deposit, width 2 at bit 5) | DIMM 0 chip-select code, 2 bits. |
+| 4 | `dimm0_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483276 (deposit, width 1 at bit 4) | DIMM 0 revision flag. |
+| 3 | `dimm0_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48325c (deposit, width 1 at bit 3) | DIMM 0 bank-count flag. |
+| 2:0 | `dimm0_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48324c (deposit, width 3 at bit 0) | DIMM 0 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
 
 ### Register `y_dimm_cfg`
 
@@ -258,24 +258,24 @@ Same layout and value as X_DIMM_CFG. Offset in the local window (add 0x2_0000_00
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 37:36 | `clk_en` | inferred |  |  | Two clock-enable bits the firmware sets together after the initial write cleared them. |
-| 35:32 | `freq` | inferred |  |  | Memory clock code, 4 bits. |
-| 30:29 | `dimm3_cs` | inferred |  |  | DIMM 3 chip-select code, 2 bits. |
-| 28 | `dimm3_rev` | inferred |  |  | DIMM 3 revision flag. |
-| 27 | `dimm3_2bk` | inferred |  |  | DIMM 3 bank-count flag. |
-| 26:24 | `dimm3_size` | inferred |  |  | DIMM 3 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
-| 22:21 | `dimm2_cs` | inferred |  |  | DIMM 2 chip-select code, 2 bits. |
-| 20 | `dimm2_rev` | inferred |  |  | DIMM 2 revision flag. |
-| 19 | `dimm2_2bk` | inferred |  |  | DIMM 2 bank-count flag. |
-| 18:16 | `dimm2_size` | inferred |  |  | DIMM 2 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
-| 14:13 | `dimm1_cs` | inferred |  |  | DIMM 1 chip-select code, 2 bits. |
-| 12 | `dimm1_rev` | inferred |  |  | DIMM 1 revision flag. |
-| 11 | `dimm1_2bk` | inferred |  |  | DIMM 1 bank-count flag. |
-| 10:8 | `dimm1_size` | inferred |  |  | DIMM 1 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
-| 6:5 | `dimm0_cs` | inferred |  |  | DIMM 0 chip-select code, 2 bits. |
-| 4 | `dimm0_rev` | inferred |  |  | DIMM 0 revision flag. |
-| 3 | `dimm0_2bk` | inferred |  |  | DIMM 0 bank-count flag. |
-| 2:0 | `dimm0_size` | inferred |  |  | DIMM 0 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 37:36 | `clk_en` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff485816 and 0xff485836 (both bits set in one pass over the three registers) | Two clock-enable bits the firmware sets together after the initial write cleared them. |
+| 35:32 | `freq` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48321c (deposit, width 4 at bit 32) | Memory clock code, 4 bits. |
+| 30:29 | `dimm3_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483346 (deposit, width 2 at bit 29) | DIMM 3 chip-select code, 2 bits. |
+| 28 | `dimm3_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48333c (deposit, width 1 at bit 28) | DIMM 3 revision flag. |
+| 27 | `dimm3_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483336 (deposit, width 1 at bit 27) | DIMM 3 bank-count flag. |
+| 26:24 | `dimm3_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48332c (deposit, width 3 at bit 24) | DIMM 3 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 22:21 | `dimm2_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483326 (deposit, width 2 at bit 21) | DIMM 2 chip-select code, 2 bits. |
+| 20 | `dimm2_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48331c (deposit, width 1 at bit 20) | DIMM 2 revision flag. |
+| 19 | `dimm2_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483316 (deposit, width 1 at bit 19) | DIMM 2 bank-count flag. |
+| 18:16 | `dimm2_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48330c (deposit, width 3 at bit 16) | DIMM 2 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 14:13 | `dimm1_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832fc (deposit, width 2 at bit 13) | DIMM 1 chip-select code, 2 bits. |
+| 12 | `dimm1_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832ec (deposit, width 1 at bit 12) | DIMM 1 revision flag. |
+| 11 | `dimm1_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832d6 (deposit, width 1 at bit 11) | DIMM 1 bank-count flag. |
+| 10:8 | `dimm1_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832b6 (deposit, width 3 at bit 8) | DIMM 1 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 6:5 | `dimm0_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483296 (deposit, width 2 at bit 5) | DIMM 0 chip-select code, 2 bits. |
+| 4 | `dimm0_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483276 (deposit, width 1 at bit 4) | DIMM 0 revision flag. |
+| 3 | `dimm0_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48325c (deposit, width 1 at bit 3) | DIMM 0 bank-count flag. |
+| 2:0 | `dimm0_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48324c (deposit, width 3 at bit 0) | DIMM 0 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
 
 ### Register `jnr_dimm_cfg`
 
@@ -283,24 +283,24 @@ Same layout and value as X_DIMM_CFG. Offset in the local window (add 0x2_0000_00
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 37:36 | `clk_en` | inferred |  |  | Two clock-enable bits the firmware sets together after the initial write cleared them. |
-| 35:32 | `freq` | inferred |  |  | Memory clock code, 4 bits. |
-| 30:29 | `dimm3_cs` | inferred |  |  | DIMM 3 chip-select code, 2 bits. |
-| 28 | `dimm3_rev` | inferred |  |  | DIMM 3 revision flag. |
-| 27 | `dimm3_2bk` | inferred |  |  | DIMM 3 bank-count flag. |
-| 26:24 | `dimm3_size` | inferred |  |  | DIMM 3 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
-| 22:21 | `dimm2_cs` | inferred |  |  | DIMM 2 chip-select code, 2 bits. |
-| 20 | `dimm2_rev` | inferred |  |  | DIMM 2 revision flag. |
-| 19 | `dimm2_2bk` | inferred |  |  | DIMM 2 bank-count flag. |
-| 18:16 | `dimm2_size` | inferred |  |  | DIMM 2 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
-| 14:13 | `dimm1_cs` | inferred |  |  | DIMM 1 chip-select code, 2 bits. |
-| 12 | `dimm1_rev` | inferred |  |  | DIMM 1 revision flag. |
-| 11 | `dimm1_2bk` | inferred |  |  | DIMM 1 bank-count flag. |
-| 10:8 | `dimm1_size` | inferred |  |  | DIMM 1 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
-| 6:5 | `dimm0_cs` | inferred |  |  | DIMM 0 chip-select code, 2 bits. |
-| 4 | `dimm0_rev` | inferred |  |  | DIMM 0 revision flag. |
-| 3 | `dimm0_2bk` | inferred |  |  | DIMM 0 bank-count flag. |
-| 2:0 | `dimm0_size` | inferred |  |  | DIMM 0 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 37:36 | `clk_en` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff485816 and 0xff485836 (both bits set in one pass over the three registers) | Two clock-enable bits the firmware sets together after the initial write cleared them. |
+| 35:32 | `freq` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48321c (deposit, width 4 at bit 32) | Memory clock code, 4 bits. |
+| 30:29 | `dimm3_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483346 (deposit, width 2 at bit 29) | DIMM 3 chip-select code, 2 bits. |
+| 28 | `dimm3_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48333c (deposit, width 1 at bit 28) | DIMM 3 revision flag. |
+| 27 | `dimm3_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483336 (deposit, width 1 at bit 27) | DIMM 3 bank-count flag. |
+| 26:24 | `dimm3_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48332c (deposit, width 3 at bit 24) | DIMM 3 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 22:21 | `dimm2_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483326 (deposit, width 2 at bit 21) | DIMM 2 chip-select code, 2 bits. |
+| 20 | `dimm2_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48331c (deposit, width 1 at bit 20) | DIMM 2 revision flag. |
+| 19 | `dimm2_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483316 (deposit, width 1 at bit 19) | DIMM 2 bank-count flag. |
+| 18:16 | `dimm2_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48330c (deposit, width 3 at bit 16) | DIMM 2 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 14:13 | `dimm1_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832fc (deposit, width 2 at bit 13) | DIMM 1 chip-select code, 2 bits. |
+| 12 | `dimm1_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832ec (deposit, width 1 at bit 12) | DIMM 1 revision flag. |
+| 11 | `dimm1_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832d6 (deposit, width 1 at bit 11) | DIMM 1 bank-count flag. |
+| 10:8 | `dimm1_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4832b6 (deposit, width 3 at bit 8) | DIMM 1 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
+| 6:5 | `dimm0_cs` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483296 (deposit, width 2 at bit 5) | DIMM 0 chip-select code, 2 bits. |
+| 4 | `dimm0_rev` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483276 (deposit, width 1 at bit 4) | DIMM 0 revision flag. |
+| 3 | `dimm0_2bk` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48325c (deposit, width 1 at bit 3) | DIMM 0 bank-count flag. |
+| 2:0 | `dimm0_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48324c (deposit, width 3 at bit 0) | DIMM 0 size code, 3 bits (the firmware tests 7 in the size fields, so 7 is probably an empty slot; inferred). |
 
 ### Register `x_odt_cfg`
 
@@ -308,7 +308,7 @@ On-die-termination configuration. Only the one field below is written by the mem
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:20 | `bits_23_20` | inferred |  |  | Four bits the firmware sets to 0xf when only DIMM 0 of the three is populated (DIMM 0 size not 7, DIMMs 1 to 3 size 7); the other bits are preserved. Name unknown. |
+| 23:20 | `bits_23_20` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4853f6 (deposit of 0xf, width 4 at bit 20) | Four bits the firmware sets to 0xf when only DIMM 0 of the three is populated (DIMM 0 size not 7, DIMMs 1 to 3 size 7); the other bits are preserved. Name unknown. |
 
 ### Register `x_cfg`
 
@@ -316,8 +316,8 @@ Memory controller timing word. The firmware writes the same value to X and Y: 0x
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 39:8 | `ta_dlys` | inferred |  |  | Timing delays: the firmware replaces the whole field with 0x20332411; the name is the PROM's. |
-| 0 | `bit_0` | inferred |  |  | Replaced by a one-bit argument in a separate routine that rewrites both registers; the PROM name for bit 0 is a serial-mode flag. |
+| 39:8 | `ta_dlys` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff483026 (mask) and 0xff483090 (or of 0x20_3324_1100) | Timing delays: the firmware replaces the whole field with 0x20332411; the name is the PROM's. |
+| 0 | `bit_0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48c416 (deposit of one bit at bit 0, routine 0xff48c290) | Replaced by a one-bit argument in a separate routine that rewrites both registers; the PROM name for bit 0 is a serial-mode flag. |
 
 ### Register `x_dqct_cfg`
 
@@ -325,12 +325,12 @@ Read and write select delays. The firmware keeps bits 63:25 and sets bits 24:0 t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 24:20 | `bits_24_20` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 19:16 | `bits_19_16` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 15:12 | `bits_15_12` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 11:8 | `bits_11_8` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 7:4 | `bits_7_4` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 3:0 | `bits_3_0` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 24:20 | `bits_24_20` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48317c (deposit at bit 20) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 19:16 | `bits_19_16` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48314c (deposit at bit 16) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 15:12 | `bits_15_12` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483126 (deposit at bit 12) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 11:8 | `bits_11_8` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483106 (deposit at bit 8) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 7:4 | `bits_7_4` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48309c (deposit at bit 4) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 3:0 | `bits_3_0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48303c (deposit at bit 0) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
 
 ### Register `x_refresh_control`
 
@@ -338,9 +338,9 @@ Refresh control. The firmware reads the Y register, replaces bits 27:8 (and clea
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 22:17 | `hold` | inferred |  |  | Six-bit hold count from the DIMM data. |
-| 16:8 | `interval` | inferred |  |  | Refresh interval, 9 bits, from the DIMM data. |
-| 7:0 | `enable` | inferred |  |  | Enable bits; the firmware sets the field from a mask it builds. |
+| 22:17 | `hold` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff485d06 (deposit, width 6 at bit 17) | Six-bit hold count from the DIMM data. |
+| 16:8 | `interval` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff485d16 and 0xff485d5c (deposit, width 9 at bit 8) | Refresh interval, 9 bits, from the DIMM data. |
+| 7:0 | `enable` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4862fc (deposit, width 8 at bit 0) | Enable bits; the firmware sets the field from a mask it builds. |
 
 ### Register `y_odt_cfg`
 
@@ -348,7 +348,7 @@ Same layout as X_ODT_CFG. Offset in the local window (add 0x2_0000_0000); the na
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:20 | `bits_23_20` | inferred |  |  | Four bits the firmware sets to 0xf when only DIMM 0 of the three is populated (DIMM 0 size not 7, DIMMs 1 to 3 size 7); the other bits are preserved. Name unknown. |
+| 23:20 | `bits_23_20` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4853f6 (deposit of 0xf, width 4 at bit 20) | Four bits the firmware sets to 0xf when only DIMM 0 of the three is populated (DIMM 0 size not 7, DIMMs 1 to 3 size 7); the other bits are preserved. Name unknown. |
 
 ### Register `y_cfg`
 
@@ -356,8 +356,8 @@ Same layout as X_CFG. Offset in the local window (add 0x2_0000_0000); the name i
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 39:8 | `ta_dlys` | inferred |  |  | Timing delays: the firmware replaces the whole field with 0x20332411; the name is the PROM's. |
-| 0 | `bit_0` | inferred |  |  | Replaced by a one-bit argument in a separate routine that rewrites both registers; the PROM name for bit 0 is a serial-mode flag. |
+| 39:8 | `ta_dlys` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff483026 (mask) and 0xff483090 (or of 0x20_3324_1100) | Timing delays: the firmware replaces the whole field with 0x20332411; the name is the PROM's. |
+| 0 | `bit_0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48c416 (deposit of one bit at bit 0, routine 0xff48c290) | Replaced by a one-bit argument in a separate routine that rewrites both registers; the PROM name for bit 0 is a serial-mode flag. |
 
 ### Register `y_dqct_cfg`
 
@@ -365,12 +365,12 @@ Same layout and value as X_DQCT_CFG. Offset in the local window (add 0x2_0000_00
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 24:20 | `bits_24_20` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 19:16 | `bits_19_16` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 15:12 | `bits_15_12` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 11:8 | `bits_11_8` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 7:4 | `bits_7_4` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
-| 3:0 | `bits_3_0` | inferred |  |  | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 24:20 | `bits_24_20` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48317c (deposit at bit 20) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 19:16 | `bits_19_16` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48314c (deposit at bit 16) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 15:12 | `bits_15_12` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483126 (deposit at bit 12) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 11:8 | `bits_11_8` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff483106 (deposit at bit 8) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 7:4 | `bits_7_4` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48309c (deposit at bit 4) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
+| 3:0 | `bits_3_0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff48303c (deposit at bit 0) | Delay or select field; written 5, 1, 2, 4, 5, 2 in this order from the low field up. Name unknown. |
 
 ### Register `y_refresh_control`
 
@@ -378,9 +378,9 @@ Same layout as X_REFRESH_CONTROL. Offset in the local window (add 0x2_0000_0000)
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 22:17 | `hold` | inferred |  |  | Six-bit hold count from the DIMM data. |
-| 16:8 | `interval` | inferred |  |  | Refresh interval, 9 bits, from the DIMM data. |
-| 7:0 | `enable` | inferred |  |  | Enable bits; the firmware sets the field from a mask it builds. |
+| 22:17 | `hold` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff485d06 (deposit, width 6 at bit 17) | Six-bit hold count from the DIMM data. |
+| 16:8 | `interval` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff485d16 and 0xff485d5c (deposit, width 9 at bit 8) | Refresh interval, 9 bits, from the DIMM data. |
+| 7:0 | `enable` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4862fc (deposit, width 8 at bit 0) | Enable bits; the firmware sets the field from a mask it builds. |
 
 ### Register `mem_red_black`
 
@@ -392,8 +392,8 @@ Miscellaneous memory controller word. The firmware writes 0x0fc4_0000_000c_4c4c 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 59 | `bit_59` | inferred |  |  | Cleared by a size test. |
-| 58 | `bit_58` | inferred |  |  | Cleared by a size test. |
+| 59 | `bit_59` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4816c6 (mask -0x800000000000001) | Cleared by a size test. |
+| 58 | `bit_58` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff481696 (mask -0x400000000000001) | Cleared by a size test. |
 
 ### Register `pio_rq_crd_ctl`
 
@@ -421,7 +421,7 @@ Address word of a memory BIST command, written first. For the twelve DRAM set-up
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 49:3 | `dword_addr` | inferred |  |  | Doubleword address of the command. Name and range are the PROM's table; its use as a raw DRAM command address for the set-up commands is inferred. |
+| 49:3 | `dword_addr` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DWORD_ADDR, 49:3); every word the PROM writes has bits 2:0 clear and nothing above bit 37 | Doubleword address of the command. Name and range are the PROM's table; its use as a raw DRAM command address for the set-up commands is inferred. |
 
 ### Register `mmrbist_ctl`
 
@@ -429,15 +429,15 @@ Memory BIST control word. The firmware writes the command word (block length in 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 50 | `pio_mode_stop_on_err` | inferred |  |  | Set by every command write found. The position is read from the code, the name by its place in the PROM's field list (inferred). |
-| 49:46 | `pio_mode_stride_order` | inferred |  |  | Name and position are the PROM's table; clear in every word the PROM writes. |
-| 45 | `pio_mode_addr_dec` | inferred |  |  | Name and position are the PROM's table. Clear in every word the PROM writes; a set bit presumably asks the engine to decode the address word (inferred from the name only). |
-| 44 | `reset_state` | inferred |  |  | Name and position are the PROM's table; the command word the PROM writes has it clear. |
-| 42 | `mem_idle` | inferred |  |  | Name and position are the PROM's table; no firmware code reads it and a model may return any value. |
-| 41 | `fail` | inferred |  |  | Ends the wait when set; the caller then runs the failure report. The position is read from the code, the name FAIL from the PROM's field list order (inferred). |
-| 40 | `in_progress` | inferred |  |  | Set by every command write; polled until clear. The position is read from the code, the meaning from the name. |
-| 38:32 | `cmd` | inferred |  |  | Seven-bit command the firmware deposits. The position and the name CMD are the PROM table's and agree with the code; what a command does is inferred. |
-| 30:0 | `block_length` | inferred |  |  | Length of the block the command covers; the position is read from the mask the firmware applies, the name is the PROM's. |
+| 50 | `pio_mode_stop_on_err` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47b270 (movl 0x4_0000_0000_0000, site 0xff47b646); name from the PROM's field list | Set by every command write found. The position is read from the code, the name by its place in the PROM's field list (inferred). |
+| 49:46 | `pio_mode_stride_order` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PIO_MODE_STRIDE_ORDER, 49:46); the PROM's command word has it clear | Name and position are the PROM's table; clear in every word the PROM writes. |
+| 45 | `pio_mode_addr_dec` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PIO_MODE_ADDR_DEC, 45); the PROM's command word has it clear | Name and position are the PROM's table. Clear in every word the PROM writes; a set bit presumably asks the engine to decode the address word (inferred from the name only). |
+| 44 | `reset_state` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field RESET_STATE, 44); no code reads or writes it | Name and position are the PROM's table; the command word the PROM writes has it clear. |
+| 42 | `mem_idle` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field MEM_IDLE, 42); no code reads it | Name and position are the PROM's table; no firmware code reads it and a model may return any value. |
+| 41 | `fail` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47b7a0 (mask 0x300_0000_0000), routine 0xff47bb70 (mask 0x200_0000_0000, sites 0xff47bbf6 and 0xff47bd96), caller 0xff47727c (tbit.z 41, site 0xff4773b6); name from the PROM's field list | Ends the wait when set; the caller then runs the failure report. The position is read from the code, the name FAIL from the PROM's field list order (inferred). |
+| 40 | `in_progress` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47b270 (set, site 0xff47b676), routine 0xff47b7a0 (mask 0x300_0000_0000 against 0x100_0000_0000), site 0xff41ce96 (extr.u 0x28, 1); name from the PROM's field list | Set by every command write; polled until clear. The position is read from the code, the meaning from the name. |
+| 38:32 | `cmd` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field CMD, 38:32), routine 0xff47b270 (dep 7 bits at 32, site 0xff47b666) | Seven-bit command the firmware deposits. The position and the name CMD are the PROM table's and agree with the code; what a command does is inferred. |
+| 30:0 | `block_length` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47b270 (and with 0x7fffffff, site 0xff47b626); name BLOCK_LENGTH from the PROM's field list | Length of the block the command covers; the position is read from the mask the firmware applies, the name is the PROM's. |
 
 ### Register `dir_config_dqlp`
 
@@ -445,11 +445,11 @@ Directory configuration. The firmware reads it and merges: bits 2:0 from the nod
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15 | `bit_15` | inferred |  |  | Set by the firmware. |
-| 11 | `bit_11` | inferred |  |  | Cleared by a size test. |
-| 10 | `bit_10` | inferred |  |  | Cleared by a size test. |
-| 3 | `bit_3` | inferred |  |  | Set by the firmware. |
-| 2:0 | `sys_size` | inferred |  |  | System size class derived from a 16-bit count the routine extracts from bits 16:1 of its argument. |
+| 15 | `bit_15` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (or of 0x8000) | Set by the firmware. |
+| 11 | `bit_11` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4816a6 (mask -0x801) | Cleared by a size test. |
+| 10 | `bit_10` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4816dc (mask -0x401) | Cleared by a size test. |
+| 3 | `bit_3` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff486c40 (or of 8) | Set by the firmware. |
+| 2:0 | `sys_size` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff4817fc, 0xff4818c6 and 0xff4818d6 (deposit, width 3 at bit 0; value 0 below 0x40, 1 below 0x80, 2 below 0x100, 3 below 0x200, 4 below 0x400, 5 below 0x800, 6 below 0x1000, else 7) | System size class derived from a 16-bit count the routine extracts from bits 16:1 of its argument. |
 
 ### Register `dir_presvec_dqlp`
 
@@ -479,7 +479,7 @@ AMO cache configuration: the firmware reads it and sets bits 3:2. Offset in the 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:2 | `bits_3_2` | inferred |  |  | Set by the firmware; the PROM name suggests the two little-endian enables. |
+| 3:2 | `bits_3_2` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (or of 0xc) | Set by the firmware; the PROM name suggests the two little-endian enables. |
 
 ### Register `x_bist_h`
 
@@ -489,10 +489,10 @@ Array of 4 registers, stride 65536.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 43 | `arm` | inferred |  |  | Set on the high registers to start that port. |
-| 41 | `bit_41` | inferred |  |  | One byte of the test description, in bit 41. |
-| 40 | `bit_40` | inferred |  |  | One byte of the test description, in bit 40. |
-| 39:0 | `pattern` | inferred |  |  | Test data pattern from the test description. |
+| 43 | `arm` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff47bfa6 (or of 0x80000000000, the high registers only) | Set on the high registers to start that port. |
+| 41 | `bit_41` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (a byte shifted left by 0x29) | One byte of the test description, in bit 41. |
+| 40 | `bit_40` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (a byte shifted left by 0x28) | One byte of the test description, in bit 40. |
+| 39:0 | `pattern` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (mask 0xffffffffff) | Test data pattern from the test description. |
 
 ### Register `x_bist_l`
 
@@ -502,9 +502,9 @@ Array of 4 registers, stride 65536.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 41 | `bit_41` | inferred |  |  | One byte of the test description, in bit 41. |
-| 40 | `bit_40` | inferred |  |  | One byte of the test description, in bit 40. |
-| 39:0 | `pattern` | inferred |  |  | Test data pattern from the test description. |
+| 41 | `bit_41` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (a byte shifted left by 0x29) | One byte of the test description, in bit 41. |
+| 40 | `bit_40` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (a byte shifted left by 0x28) | One byte of the test description, in bit 40. |
+| 39:0 | `pattern` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (mask 0xffffffffff) | Test data pattern from the test description. |
 
 ### Register `x_bist_err_h`
 
@@ -514,8 +514,8 @@ Array of 4 registers, stride 65536.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 40 | `val` | inferred |  |  | Set when the port recorded an error; the firmware reads the pattern only then. |
-| 39:0 | `pat` | inferred |  |  | Pattern bits the port saw; 40 bits. |
+| 40 | `val` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (extr.u 0x28, 1 after each read, sites such as 0xff47d6bc) | Set when the port recorded an error; the firmware reads the pattern only then. |
+| 39:0 | `pat` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (mask 0xffffffffff on the value, compared with the expected pattern) | Pattern bits the port saw; 40 bits. |
 
 ### Register `x_bist_err_l`
 
@@ -525,8 +525,8 @@ Array of 4 registers, stride 65536.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 40 | `val` | inferred |  |  | Set when the port recorded an error; the firmware reads the pattern only then. |
-| 39:0 | `pat` | inferred |  |  | Pattern bits the port saw; 40 bits. |
+| 40 | `val` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (extr.u 0x28, 1 after each read, sites such as 0xff47d6bc) | Set when the port recorded an error; the firmware reads the pattern only then. |
+| 39:0 | `pat` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (mask 0xffffffffff on the value, compared with the expected pattern) | Pattern bits the port saw; 40 bits. |
 
 ### Register `y_bist_h`
 
@@ -536,10 +536,10 @@ Array of 4 registers, stride 65536.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 43 | `arm` | inferred |  |  | Set on the high registers to start that port. |
-| 41 | `bit_41` | inferred |  |  | One byte of the test description, in bit 41. |
-| 40 | `bit_40` | inferred |  |  | One byte of the test description, in bit 40. |
-| 39:0 | `pattern` | inferred |  |  | Test data pattern from the test description. |
+| 43 | `arm` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff47bfa6 (or of 0x80000000000, the high registers only) | Set on the high registers to start that port. |
+| 41 | `bit_41` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (a byte shifted left by 0x29) | One byte of the test description, in bit 41. |
+| 40 | `bit_40` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (a byte shifted left by 0x28) | One byte of the test description, in bit 40. |
+| 39:0 | `pattern` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (mask 0xffffffffff) | Test data pattern from the test description. |
 
 ### Register `y_bist_l`
 
@@ -549,9 +549,9 @@ Array of 4 registers, stride 65536.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 41 | `bit_41` | inferred |  |  | One byte of the test description, in bit 41. |
-| 40 | `bit_40` | inferred |  |  | One byte of the test description, in bit 40. |
-| 39:0 | `pattern` | inferred |  |  | Test data pattern from the test description. |
+| 41 | `bit_41` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (a byte shifted left by 0x29) | One byte of the test description, in bit 41. |
+| 40 | `bit_40` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (a byte shifted left by 0x28) | One byte of the test description, in bit 40. |
+| 39:0 | `pattern` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47bf60 (mask 0xffffffffff) | Test data pattern from the test description. |
 
 ### Register `y_bist_err_h`
 
@@ -561,8 +561,8 @@ Array of 4 registers, stride 65536.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 40 | `val` | inferred |  |  | Set when the port recorded an error; the firmware reads the pattern only then. |
-| 39:0 | `pat` | inferred |  |  | Pattern bits the port saw; 40 bits. |
+| 40 | `val` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (extr.u 0x28, 1 after each read, sites such as 0xff47d6bc) | Set when the port recorded an error; the firmware reads the pattern only then. |
+| 39:0 | `pat` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (mask 0xffffffffff on the value, compared with the expected pattern) | Pattern bits the port saw; 40 bits. |
 
 ### Register `y_bist_err_l`
 
@@ -572,8 +572,8 @@ Array of 4 registers, stride 65536.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 40 | `val` | inferred |  |  | Set when the port recorded an error; the firmware reads the pattern only then. |
-| 39:0 | `pat` | inferred |  |  | Pattern bits the port saw; 40 bits. |
+| 40 | `val` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (extr.u 0x28, 1 after each read, sites such as 0xff47d6bc) | Set when the port recorded an error; the firmware reads the pattern only then. |
+| 39:0 | `pat` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47d260 (mask 0xffffffffff on the value, compared with the expected pattern) | Pattern bits the port saw; 40 bits. |
 
 ### Register `amo_cfg_1`
 
@@ -581,7 +581,7 @@ AMO cache configuration: the firmware reads it and sets bits 3:2. Offset in the 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:2 | `bits_3_2` | inferred |  |  | Set by the firmware; the PROM name suggests the two little-endian enables. |
+| 3:2 | `bits_3_2` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (or of 0xc) | Set by the firmware; the PROM name suggests the two little-endian enables. |
 
 ### Register `dir_config_dqrp`
 
@@ -615,7 +615,7 @@ AMO cache configuration: the firmware reads it and sets bits 3:2. Offset in the 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:2 | `bits_3_2` | inferred |  |  | Set by the firmware; the PROM name suggests the two little-endian enables. |
+| 3:2 | `bits_3_2` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (or of 0xc) | Set by the firmware; the PROM name suggests the two little-endian enables. |
 
 ### Register `amo_cfg_3`
 
@@ -623,7 +623,7 @@ AMO cache configuration: the firmware reads it and sets bits 3:2. Offset in the 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:2 | `bits_3_2` | inferred |  |  | Set by the firmware; the PROM name suggests the two little-endian enables. |
+| 3:2 | `bits_3_2` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff482c60 (or of 0xc) | Set by the firmware; the PROM name suggests the two little-endian enables. |
 
 ### Register `ipi_int`
 
@@ -705,7 +705,7 @@ L1 UART transmit status: bit 0 set means busy; the firmware polls it clear befor
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `busy` | inferred |  |  | Set while the previous word is still being sent. |
+| 0 | `busy` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4a2d20 (poll loop) | Set while the previous word is still being sent. |
 
 ### Register `l1_to_asic_data`
 
@@ -717,7 +717,7 @@ L1 UART receive status: bit 0 set means a word is waiting; the firmware writes 0
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `data_ready` | inferred |  |  | A received word is waiting. |
+| 0 | `data_ready` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a30b0 | A received word is waiting. |
 
 ### Register `rack_slot_data`
 
@@ -725,10 +725,10 @@ Rack and slot data provided by the L1 controller; the firmware reads it only on 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:16 | `byte` | inferred |  |  | Copied to an output word. |
-| 15:4 | `number` | inferred |  |  | Value plus one is stored. |
-| 3:1 | `code` | inferred |  |  | Index into the table 7, 10, 13, 20, 23, 30, 33, 36. |
-| 0 | `bit0` | inferred |  |  | Copied to an output word. |
+| 23:16 | `byte` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a9010 | Copied to an output word. |
+| 15:4 | `number` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a9010 (value + 1) | Value plus one is stored. |
+| 3:1 | `code` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a9010 (index into an eight-entry table) | Index into the table 7, 10, 13, 20, 23, 30, 33, 36. |
+| 0 | `bit0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a9010 | Copied to an output word. |
 
 ### Register `gc_src_ctrl`
 
@@ -736,9 +736,9 @@ Clock source control for the real-time clock. The PROM converts counter ticks to
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 33:32 | `source_sel` | inferred |  |  | The firmware writes 1 at bit 32; the two-bit width comes from the PROM name table. |
-| 13:4 | `max_count` | established |  |  | The firmware writes 4 and reads it back for every time conversion. |
-| 0 | `enable_counter` | established |  |  | Set to start the counter. |
+| 33:32 | `source_sel` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a9810 (writes 1 << 32) | The firmware writes 1 at bit 32; the two-bit width comes from the PROM name table. |
+| 13:4 | `max_count` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) helper 0xff41ffa0 (extr.u 4, 10) | The firmware writes 4 and reads it back for every time conversion. |
+| 0 | `enable_counter` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a9810 (value 0x1_0000_0041) | Set to start the counter. |
 
 ### Register `lb_pi_gclk_sel`
 
@@ -756,12 +756,12 @@ The node's identification word. Read by the firmware to find its own node number
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 55 | `range_check` | established |  |  | Set by the firmware in the interconnect phase. |
-| 54 | `sharers_1k` | established |  |  | Clear selects a sharing domain of 512 nodes, set 2048. |
-| 53:48 | `nodes_per_bit` | established |  |  | Nodes per sharing-vector bit. |
-| 47:46 | `sharing_mode` | established |  |  | Sharing mode, set from the node count. The memory controller set-up also reads the word and writes it back with these two bits cleared (routine 0xff482c60, read 0xff48513c, deposit 0xff4851b6, write 0xff48526c). |
-| 45:32 | `node_id` | established |  |  | This node's number. |
-| 31:28 | `revision` | established |  |  | Chip revision, returned by a method of the node table and stored; no test of its value found. |
+| 55 | `range_check` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a9880 (set) | Set by the firmware in the interconnect phase. |
+| 54 | `sharers_1k` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff5838b0, routine 0xff481280 | Clear selects a sharing domain of 512 nodes, set 2048. |
+| 53:48 | `nodes_per_bit` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4aeaa0 (reads bits 53:49), routine 0xff4a9880 (writes 1, 2, 4, 8, 16 or 32) | Nodes per sharing-vector bit. |
+| 47:46 | `sharing_mode` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a9880 (written 0, 1, 2 or 3 by node count) | Sharing mode, set from the node count. The memory controller set-up also reads the word and writes it back with these two bits cleared (routine 0xff482c60, read 0xff48513c, deposit 0xff4851b6, write 0xff48526c). |
+| 45:32 | `node_id` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff420290 (shift 0x20, mask from the table row), routine 0xff4a9880 (write, & 0x3fff) | This node's number. |
+| 31:28 | `revision` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4adaf0 (returns bits 31:28) | Chip revision, returned by a method of the node table and stored; no test of its value found. |
 
 ### Register `node_present_table`
 
@@ -771,7 +771,7 @@ Array of 128 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:0 | `nodes` | inferred |  |  | Presence bits for the group of nodes: the whole 64-bit word. The bit layout depends on the sharing mode and is not decoded. |
+| 63:0 | `nodes` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table, field-table entry for NODES (high bit 63, low bit 0); the meaning is the name, not read from code | Presence bits for the group of nodes: the whole 64-bit word. The bit layout depends on the sharing mode and is not decoded. |
 
 ### Register `vec_data`
 
@@ -783,12 +783,12 @@ Vector request command. The PROM polls bit 63 (busy) until it reads 0, up to 102
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `busy` | established |  |  | Reads 0 when the engine is idle; the PROM waits for 0 before it sends. |
-| 62 | `start` | established |  |  | Set in every command the PROM stores. |
-| 45:35 | `pio_id` | established |  |  | Request tag; the reply repeats it. 0x1c8 for a read, 0x7b for a write. |
-| 34:3 | `address` | established |  |  | The remote register's byte offset. |
-| 1 | `ni_port` | inferred |  |  | Local network port the request leaves by (0 = NI0, 1 = NI1); the field's name is from the PROM's register table, the bit from the value the PROM stores. |
-| 0 | `type` | established |  |  | Request type: 0 read, 1 write. |
+| 63 | `busy` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 (poll, branch on sign) | Reads 0 when the engine is idle; the PROM waits for 0 before it sends. |
+| 62 | `start` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) command constants 0x4000_0e40_0000_0000 and 0x4000_03d8_0000_0001 | Set in every command the PROM stores. |
+| 45:35 | `pio_id` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) status check (extr.u 35,11 compared with 456 at 0xff41ab06; 0x7b for a write) | Request tag; the reply repeats it. 0x1c8 for a read, 0x7b for a write. |
+| 34:3 | `address` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) address mask 0x7_ffff_fff8 | The remote register's byte offset. |
+| 1 | `ni_port` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) low bits (first route nibble - 1) * 2 | Local network port the request leaves by (0 = NI0, 1 = NI1); the field's name is from the PROM's register table, the bit from the value the PROM stores. |
+| 0 | `type` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) command constants (write ends in 1, read in 0) | Request type: 0 read, 1 write. |
 
 ### Register `vec_route`
 
@@ -812,11 +812,11 @@ Vector reply status. The PROM stores 0 (clears valid) and requires bit 63 to rea
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | established |  |  | Reply received; cleared by a store of 0. |
-| 62 | `overrun` | established |  |  | Set means the PROM returns -2. |
-| 45:35 | `pio_id` | established |  |  | The request's tag repeated: 0x1c8 for a read reply, 0x7b for a write reply. |
-| 34:3 | `address` | established |  |  | The request's address repeated. |
-| 2:0 | `type` | established |  |  | Reply type: 0 for a read reply, 1 for a write reply; 4, 5 and 6 are errors the PROM maps to -4, -5, -6; every other value is -3. What hardware means by 4 to 6 is unknown. |
+| 63 | `valid` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 (sign test) | Reply received; cleared by a store of 0. |
+| 62 | `overrun` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) tbit 62 at 0xff41aa96 | Set means the PROM returns -2. |
+| 45:35 | `pio_id` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) extr.u 35,11 at 0xff41ab06 | The request's tag repeated: 0x1c8 for a read reply, 0x7b for a write reply. |
+| 34:3 | `address` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) xor and mask 0x7_ffff_fff8 at 0xff41ab20 | The request's address repeated. |
+| 2:0 | `type` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) and 7 at 0xff41aab0 | Reply type: 0 for a read reply, 1 for a write reply; 4, 5 and 6 are errors the PROM maps to -4, -5, -6; every other value is -3. What hardware means by 4 to 6 is unknown. |
 
 ### Register `int_cmp`
 
@@ -842,11 +842,11 @@ Firmware mailbox word for the L1 console link. Plain storage satisfies the code;
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `clear_bit` | inferred |  |  | Cleared once by the firmware's handshake; the send routine 0xff499650 tests it and only when it is set toggles bit 16 of 0x1000_0e00 around a transmit. |
-| 62:58 | `rx_index` | inferred |  |  | Index of the next byte to take from the current 8-byte receive word; 7 after reset of the link. |
-| 54:50 | `channel` | inferred |  |  | Index of the channel with a pending packet. |
-| 49:42 | `sequence` | inferred |  |  | Receive sequence byte. |
-| 41:39 | `state` | inferred |  |  | Mailbox state. |
+| 63 | `clear_bit` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff49ef20 (cleared), routine 0xff499650 (tested) | Cleared once by the firmware's handshake; the send routine 0xff499650 tests it and only when it is set toggles bit 16 of 0x1000_0e00 around a transmit. |
+| 62:58 | `rx_index` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a7a20 (set to 7), routine 0xff4a30b0 (read, decrement) | Index of the next byte to take from the current 8-byte receive word; 7 after reset of the link. |
+| 54:50 | `channel` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff49a130 | Index of the channel with a pending packet. |
+| 49:42 | `sequence` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff49ef20 (read, increment modulo 256), routine 0xff49a130 (compare) | Receive sequence byte. |
+| 41:39 | `state` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff674570 (SAL_A sets 7), routine 0xff49ef20 (tests for 7, clears), routine 0xff49a130 (tests for at least 2) | Mailbox state. |
 
 ### Register `scratch3`
 
@@ -874,12 +874,12 @@ Shared firmware word guarded by the node lock: slice present and arrival bits, t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 52:50 | `pair1_state` | inferred |  |  | Three-bit field for odd slices. |
-| 49:47 | `pair0_state` | inferred |  |  | Three-bit field for even slices, set from a PAL-supplied value. |
-| 34 | `barrier_busy` | inferred |  |  | Barrier in progress. |
-| 33:30 | `slice_arrived` | inferred |  |  | Slice n has reached the barrier. |
-| 29:26 | `slice_present` | inferred |  |  | Slice n has started. |
-| 24:21 | `pal_flags` | inferred |  |  | Four bits assume slices 0 to 3; the code extracts a three-bit slice. Slice n's bit decides whether the PAL entry point is translated through RAM tables (bit set) or used unchanged. |
+| 52:50 | `pair1_state` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4b2850 (field starting at bit 0x32, width 3) | Three-bit field for odd slices. |
+| 49:47 | `pair0_state` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4b2850 (field starting at bit 0x2f, width 3) | Three-bit field for even slices, set from a PAL-supplied value. |
+| 34 | `barrier_busy` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4b2c90 (bit 0x22) | Barrier in progress. |
+| 33:30 | `slice_arrived` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4b2c90 (sets bit 0x1e + slice) | Slice n has reached the barrier. |
+| 29:26 | `slice_present` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4b2850 (sets bit 0x1a + slice), routine 0xff423920 (tests lower slices) | Slice n has started. |
+| 24:21 | `pal_flags` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff42f4e0 (test of bit 21 + slice, called through 0xff4b3580) | Four bits assume slices 0 to 3; the code extracts a three-bit slice. Slice n's bit decides whether the PAL entry point is translated through RAM tables (bit set) or used unchanged. |
 
 ### Register `scratch7`
 
@@ -903,8 +903,8 @@ The CRB message control word. The firmware reaches it several ways: the node set
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:48 | `flush_duration` | inferred |  |  | A 16-bit field the third-stage revision check sets like the interval field; the argument is 400 when none is given. Position and name are the PROM table's and agree with the code; the meaning is inferred from the name. |
-| 47:32 | `flush_interval` | inferred |  |  | A 16-bit field the third-stage revision check sets from an argument divided by a clock period, rounded and limited to 1 to 65535; the argument is 40000 when none is given. Position and name are the PROM table's and agree with the code; the meaning is inferred from the name. |
+| 63:48 | `flush_duration` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff425680 (dep 16 bits at 48, site 0xff425986); register-name table (field SYSTEM_FLUSH_DURATION, 63:48) | A 16-bit field the third-stage revision check sets like the interval field; the argument is 400 when none is given. Position and name are the PROM table's and agree with the code; the meaning is inferred from the name. |
+| 47:32 | `flush_interval` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff425680 (dep 16 bits at 32, site 0xff42591c); register-name table (field SYSTEM_FLUSH_INTERVAL, 47:32) | A 16-bit field the third-stage revision check sets from an argument divided by a clock period, rounded and limited to 1 to 65535; the argument is 40000 when none is given. Position and name are the PROM table's and agree with the code; the meaning is inferred from the name. |
 
 ### Register `crb_timeout_skid`
 
@@ -912,9 +912,9 @@ Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's registe
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `reset_skid_count` | inferred |  |  | The PROM clears it; the name RESET_SKID_COUNT is in the PROM name table and SHub 1's header has the same bit. |
-| 11:8 | `timeout_enables` | inferred |  |  | Four bits the PROM sets. The name table lists PRB, IRB, WRB and RRB_TIMEOUT_ENABLE after the register name; that these are these bits, and their order, were not looked up in the field table (the entries of record 835 would settle it). |
-| 5:0 | `skid` | inferred |  |  | Skid limit; the PROM deposits 6. |
+| 63 | `reset_skid_count` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4a9c60 (and with 0x7fff...; bit 62 at 0xff4a9c7c) | The PROM clears it; the name RESET_SKID_COUNT is in the PROM name table and SHub 1's header has the same bit. |
+| 11:8 | `timeout_enables` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff4a9c80 to 0xff4a9ca6 (or of 0x800, 0x400, 0x200, 0x100) | Four bits the PROM sets. The name table lists PRB, IRB, WRB and RRB_TIMEOUT_ENABLE after the register name; that these are these bits, and their order, were not looked up in the field table (the entries of record 835 would settle it). |
+| 5:0 | `skid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff4a9cb6 (dep of 6 into bits 5:0); field name SKID is in the PROM name table after SH2_CRB_TIMEOUT_SKID | Skid limit; the PROM deposits 6. |
 
 ### Register `fsb_power_on_config`
 
@@ -922,7 +922,7 @@ Front-side-bus power-on configuration; the name is the PROM's register-name tabl
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:60 | `clock` | inferred |  |  | Bus clock code the PROM decodes to 200, 266, 333.5 or 400 MHz. The position is read from the code; the meaning is inferred from the use. |
+| 63:60 | `clock` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) clock helper 0xff420ce0 (the decode of 0, 2, 4 and 6); field name not read from the name table's field list | Bus clock code the PROM decodes to 200, 266, 333.5 or 400 MHz. The position is read from the code; the meaning is inferred from the use. |
 
 ### Register `fsb_symmetric_agent_status`
 
@@ -930,8 +930,8 @@ Which processor slices of the node are present. The firmware tests bit 0 and bit
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1 | `cpu_1_active` | inferred |  |  | Slice 1 present (meaning from the PROM name). |
-| 0 | `cpu_0_active` | inferred |  |  | Slice 0 present (meaning from the PROM name). |
+| 1 | `cpu_1_active` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff425bb0 (k = 1) | Slice 1 present (meaning from the PROM name). |
+| 0 | `cpu_0_active` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff425bb0 (k = 0) | Slice 0 present (meaning from the PROM name). |
 
 ### Register `pi_error_summary`
 
@@ -972,8 +972,8 @@ Remote flash remap: the PROM writes the enable bit and a 9-bit field it takes fr
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 60 | `enable` | established |  |  | Set by the PROM's write. |
-| 32:24 | `offset` | established |  |  | Bits 32:24 of the remap argument; meaning inferred from the PROM name. |
+| 60 | `enable` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff420910 (bit 60 set by the write) | Set by the PROM's write. |
+| 32:24 | `offset` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff420910 (mask 0x1ff000000) | Bits 32:24 of the remap argument; meaning inferred from the PROM name. |
 
 ### Register `processor_type`
 
@@ -981,7 +981,7 @@ The first-stage firmware reads it and compares the whole word with zero to choos
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `code` | inferred |  |  | Zero selects argument bits 2:1, non-zero bits 3:2. The code does not isolate bit 0; the position comes from the PROM name table. |
+| 0 | `code` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) site 0xff674806 (cmp.eq of the whole word with 0, no mask) | Zero selects argument bits 2:1, non-zero bits 3:2. The code does not isolate bit 0; the position comes from the PROM name table. |
 
 ### Register `bt_eng_csr`
 
@@ -1024,7 +1024,7 @@ Array of 2 registers, stride 8192.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:0 | `link_state` | established |  |  | 0xe: up. The SHub 1 and the TIO's link block use 9 for the same test. |
+| 3:0 | `link_state` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0 | 0xe: up. The SHub 1 and the TIO's link block use 9 for the same test. |
 
 ### Register `ni_llp_reset_en`
 
@@ -1040,12 +1040,12 @@ Array of 2 registers, stride 8192.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 60 | `wire_overflow` | established |  |  | Field WIRE_OVERFLOW. Name only: the table gives the name and the bit range, not the meaning. |
-| 59:36 | `wire_cnt` | established |  |  | Field WIRE_CNT. Name only: the table gives the name and the bit range, not the meaning. |
-| 35 | `power_not_ok` | established |  |  | Field POWER_NOT_OK. The bit the PROM tests, clears by writing back and re-reads (a bit that stays set means the port is down). Name only: the table gives the name and the bit range, not the meaning. |
-| 34 | `squash` | established |  |  | Field SQUASH. Name only: the table gives the name and the bit range, not the meaning. |
-| 33 | `rcv_link_reset` | established |  |  | Field RCV_LINK_RESET. Name only: the table gives the name and the bit range, not the meaning. |
-| 32 | `retry_timeout` | established |  |  | Field RETRY_TIMEOUT. Name only: the table gives the name and the bit range, not the meaning. |
+| 60 | `wire_overflow` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image | Field WIRE_OVERFLOW. Name only: the table gives the name and the bit range, not the meaning. |
+| 59:36 | `wire_cnt` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image | Field WIRE_CNT. Name only: the table gives the name and the bit range, not the meaning. |
+| 35 | `power_not_ok` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image | Field POWER_NOT_OK. The bit the PROM tests, clears by writing back and re-reads (a bit that stays set means the port is down). Name only: the table gives the name and the bit range, not the meaning. |
+| 34 | `squash` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image | Field SQUASH. Name only: the table gives the name and the bit range, not the meaning. |
+| 33 | `rcv_link_reset` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image | Field RCV_LINK_RESET. Name only: the table gives the name and the bit range, not the meaning. |
+| 32 | `retry_timeout` | established |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image | Field RETRY_TIMEOUT. Name only: the table gives the name and the bit range, not the meaning. |
 
 ### Register `ni_llp_err1`
 
@@ -1079,9 +1079,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `iilb_global_table`
 
@@ -1091,9 +1091,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `iilb_over_ride_table`
 
@@ -1107,9 +1107,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `pi_global_table`
 
@@ -1119,9 +1119,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `pi_over_ride_table`
 
@@ -1135,9 +1135,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `ni0_global_table`
 
@@ -1147,9 +1147,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `ni0_over_ride_table`
 
@@ -1163,9 +1163,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `ni1_global_table`
 
@@ -1175,9 +1175,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `ni1_over_ride_table`
 
@@ -1191,9 +1191,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `md_global_table`
 
@@ -1203,9 +1203,9 @@ Array of 256 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63 | `valid` | inferred |  |  | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
-| 4 | `v0` | inferred |  |  | V0. The PROM never sets it in the NI tables; meaning unknown. |
-| 3:0 | `dir0` | inferred |  |  | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
+| 63 | `valid` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | VALID. The PROM sets it in every entry it stores; the position is from the PROM's field table, not traced. |
+| 4 | `v0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | V0. The PROM never sets it in the NI tables; meaning unknown. |
+| 3:0 | `dir0` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 879 and its neighbours (names), routines 0xff46a910 (slot 0x1d8, the writer), 0xff46ae30 and 0xff46afc6 (loops 0 to 255) | Direction for the next chip. 0xf, the value the PROM compares with, is read as no outgoing port (inferred). |
 
 ### Register `md_over_ride_table`
 
@@ -1311,7 +1311,7 @@ LBI control byte, in the node's global window (0x3_0000_0000 form, or the TIO fo
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `write_enable` | inferred |  |  | Set around stores to the flash window, clear otherwise. |
+| 0 | `write_enable` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4de1f0, 0xff4de490, 0xff4dea10 (erase) and 0xff4deb10 (write) call the set and clear routines around their stores | Set around stores to the flash window, clear otherwise. |
 
 ### Register `lbi_status`
 
@@ -1319,8 +1319,8 @@ LBI status byte. The node's flash open reads it once, with no poll or timeout, a
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3 | `device_class` | inferred |  |  | Clear selects the LBI flash class, set a CFI flash class. |
-| 2:0 | `error` | inferred |  |  | Any set bit is a hardware error of the LBI class. |
+| 3 | `device_class` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4dcde0 (returns (byte & 8) == 0 as the class index) | Clear selects the LBI flash class, set a CFI flash class. |
+| 2:0 | `error` | inferred |  | SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4de8a0 (returns -1 unless the three bits are clear; the error text of -1 is 'A LBI hardware error was detected', 0xff4deea0) | Any set bit is a hardware error of the LBI class. |
 
 ### Register `ptc`
 

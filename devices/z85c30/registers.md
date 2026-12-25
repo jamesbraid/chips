@@ -8,6 +8,7 @@
 One Z85C30: two serial channels, A and B, behind four byte-wide bus ports. The CPU addresses a channel's control port and data port directly. Every other register is reached by writing its number into the low three bits of write register 0 through the control port, then reading or writing the control port once more; the pointer clears after that second access. The window space is bytes from the start of one chip's 16-byte block on the Indigo's peripheral controller (big-endian CPU view); the register spaces are the register numbers. Names and bit layouts are the Zilog product specification's. Grades: established means stated by the Zilog product specification or read in full from the Indigo PROM or IRIX serial driver; inferred means a reasoned reading; unknown means nothing held settles it. Reset values are from the SCC/ESCC User's Manual (1992) Table 2-7 for the Z85X30 family and only where every bit is defined; registers with undefined bits stay unknown (README, Reset values). Nothing was measured on a board. The prose is in devices/z85c30/README.md.
 
 Unit `z85c30`, macro prefix `Z85C30`.
+Default source: Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -24,38 +25,38 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `rr0` | 0x0 | r | 8 |  | z85c30_rr | unknown | established |  |
-| `rr1` | 0x1 | r | 8 |  | z85c30_rr | unknown | established |  |
-| `rr2` | 0x2 | r | 8 |  | z85c30_rr | unknown | established |  |
-| `rr3` | 0x3 | r | 8 |  | z85c30_rr | 0x0 | established |  |
-| `rr5` | 0x5 | r | 8 |  | z85c30_rr | unknown | inferred |  |
-| `rr8` | 0x8 | r | 8 |  | z85c30_rr | unknown | established |  |
-| `rr10` | 0xa | r | 8 |  | z85c30_rr | unknown | established |  |
-| `rr12` | 0xc | r | 8 |  | z85c30_rr | unknown | established |  |
-| `rr13` | 0xd | r | 8 |  | z85c30_rr | unknown | established |  |
-| `rr14` | 0xe | r | 8 |  | z85c30_rr | unknown | inferred |  |
-| `rr15` | 0xf | r | 8 |  | z85c30_rr | unknown | established |  |
-| `ctrl_b` | 0x3 | rw | 8 |  | z85c30_window | unknown | established |  |
-| `data_b` | 0x7 | rw | 8 |  | z85c30_window | unknown | established |  |
-| `ctrl_a` | 0xb | rw | 8 |  | z85c30_window | unknown | established |  |
-| `data_a` | 0xf | rw | 8 |  | z85c30_window | unknown | established |  |
-| `wr0` | 0x0 | w | 8 |  | z85c30_wr | 0x0 | established |  |
-| `wr1` | 0x1 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr2` | 0x2 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr3` | 0x3 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr4` | 0x4 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr5` | 0x5 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr6` | 0x6 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr7` | 0x7 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr8` | 0x8 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr9` | 0x9 | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr10` | 0xa | w | 8 |  | z85c30_wr | 0x0 | established |  |
-| `wr11` | 0xb | w | 8 |  | z85c30_wr | 0x8 | established |  |
-| `wr12` | 0xc | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr13` | 0xd | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr14` | 0xe | w | 8 |  | z85c30_wr | unknown | established |  |
-| `wr15` | 0xf | w | 8 |  | z85c30_wr | 0xf8 | established |  |
-| `wr7p` | 0x7 | w | 8 |  | z85c30_wr_prime | unknown | inferred |  |
+| `rr0` | 0x0 | r | 8 |  | z85c30_rr | unknown | established | data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr |
+| `rr1` | 0x1 | r | 8 |  | z85c30_rr | unknown | established | data sheet figure 19; PROM 4.0.5D 0xbfc17f80 (waits for bit 0 before a channel reset); IRIX serial driver du_rx |
+| `rr2` | 0x2 | r | 8 |  | z85c30_rr | unknown | established | data sheet figure 19 |
+| `rr3` | 0x3 | r | 8 |  | z85c30_rr | 0x0 (SCC/ESCC User's Manual 1992, Table 2-7 p. 2-15 (hardware reset column; Z85X30 family; board part unknown)) | established | data sheet figure 19; IRIX serial driver du_handle_intr (reads it through channel A's control port) |
+| `rr5` | 0x5 | r | 8 |  | z85c30_rr | unknown | inferred | PROM 4.0.5D 0xbfc07a44 (lamp helper writes pointer 5, reads the control port, changes bit 1, writes pointer 5 and the value); data sheet printed page 29 (RR5 is an image of RR1 while extended read is off) |
+| `rr8` | 0x8 | r | 8 |  | z85c30_rr | unknown | established | data sheet table 1 (read register 8 is the receive buffer) |
+| `rr10` | 0xa | r | 8 |  | z85c30_rr | unknown | established | data sheet figure 19 |
+| `rr12` | 0xc | r | 8 |  | z85c30_rr | unknown | established | data sheet figure 19 and table 1; NetBSD sgimips zs.c reads it to learn a console channel's speed |
+| `rr13` | 0xd | r | 8 |  | z85c30_rr | unknown | established | data sheet figure 20 |
+| `rr14` | 0xe | r | 8 |  | z85c30_rr | unknown | inferred | IRIX serial driver du_init (writes write register 7 prime then reads this register and compares); the data sheet lists no read register 14 |
+| `rr15` | 0xf | r | 8 |  | z85c30_rr | unknown | established | data sheet figure 20 |
+| `ctrl_b` | 0x3 | rw | 8 |  | z85c30_window | unknown | established | IRIX serial driver port table, port B of each chip; PROM 4.0.5D console port; NetBSD sgimips zs.c channel layout |
+| `data_b` | 0x7 | rw | 8 |  | z85c30_window | unknown | established | IRIX serial driver port table; PROM 4.0.5D console port |
+| `ctrl_a` | 0xb | rw | 8 |  | z85c30_window | unknown | established | IRIX serial driver port table; PROM 4.0.5D keyboard channel |
+| `data_a` | 0xf | rw | 8 |  | z85c30_window | unknown | established | IRIX serial driver port table; PROM 4.0.5D keyboard channel |
+| `wr0` | 0x0 | w | 8 |  | z85c30_wr | 0x0 (SCC/ESCC User's Manual 1992, Table 2-7 p. 2-15 (hardware reset column; Z85X30 family; board part unknown)) | established | data sheet figure 15 and the programming text |
+| `wr1` | 0x1 | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D |
+| `wr2` | 0x2 | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 15; NetBSD sgimips zs.c writes it; IRIX serial driver does not use vectored interrupts (write register 9 vector-include bits stay clear) |
+| `wr3` | 0x3 | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 15; PROM 4.0.5D 0xbfc02444 area and 0xbfc02560; IRIX serial driver mips_du_config |
+| `wr4` | 0x4 | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 16; PROM 4.0.5D serial configure routine (0xbfc17f80); IRIX serial driver mips_du_config |
+| `wr5` | 0x5 | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 16; PROM 4.0.5D 0xbfc008e8, 0xbfc023e0 sequence and 0xbfc07a44; IRIX serial driver mips_du_config and du_rs422 |
+| `wr6` | 0x6 | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 17 |
+| `wr7` | 0x7 | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 17 |
+| `wr8` | 0x8 | w | 8 |  | z85c30_wr | unknown | established | data sheet table 2 and the programming text on printed page 32 (all registers, including the data registers, can be reached through the pointer); PROM 4.0.5D 0xbfc0270c |
+| `wr9` | 0x9 | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 sequence; IRIX serial driver du_init |
+| `wr10` | 0xa | w | 8 |  | z85c30_wr | 0x0 (SCC/ESCC User's Manual 1992, Table 2-7 p. 2-15 (hardware reset column; Z85X30 family; board part unknown); channel reset leaves bits 6 and 5 undefined) | established | data sheet figure 18; IRIX serial driver mips_du_config writes zero |
+| `wr11` | 0xb | w | 8 |  | z85c30_wr | 0x8 (SCC/ESCC User's Manual 1992, Table 2-7 p. 2-15 (hardware reset column; Z85X30 family; board part unknown); channel reset leaves it undefined) | established | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config and du_extclk |
+| `wr12` | 0xc | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 18 and the baud rate generator text; PROM 4.0.5D 0xbfc17978; IRIX serial driver mips_du_config |
+| `wr13` | 0xd | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 18; PROM 4.0.5D 0xbfc17978; IRIX serial driver mips_du_config |
+| `wr14` | 0xe | w | 8 |  | z85c30_wr | unknown | established | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init |
+| `wr15` | 0xf | w | 8 |  | z85c30_wr | 0xf8 (SCC/ESCC User's Manual 1992, Table 2-7 p. 2-15 (hardware reset column; Z85X30 family; board part unknown); data sheet p. 29 agrees for bit 2) | established | data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport |
+| `wr7p` | 0x7 | w | 8 |  | z85c30_wr_prime | unknown | inferred | data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back) |
 
 ### Register `rr0`
 
@@ -63,14 +64,14 @@ Transmit and receive status and external status. The PROM and IRIX poll bit 2 be
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `break_abort` | established |  |  |  |
-| 6 | `tx_underrun` | established |  |  |  |
-| 5 | `cts` | established |  |  |  |
-| 4 | `sync_hunt` | established |  |  |  |
-| 3 | `dcd` | established |  |  |  |
-| 2 | `tx_empty` | established |  |  |  |
-| 1 | `zero_count` | established |  |  |  |
-| 0 | `rx_available` | established |  |  |  |
+| 7 | `break_abort` | established |  | data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr |  |
+| 6 | `tx_underrun` | established |  | data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr |  |
+| 5 | `cts` | established |  | data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr |  |
+| 4 | `sync_hunt` | established |  | data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr |  |
+| 3 | `dcd` | established |  | data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr |  |
+| 2 | `tx_empty` | established |  | data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr |  |
+| 1 | `zero_count` | established |  | data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr |  |
+| 0 | `rx_available` | established |  | data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr |  |
 
 ### Register `rr1`
 
@@ -78,12 +79,12 @@ Special receive condition status. The PROM spins on bit 0 (all sent) before rese
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `end_of_frame` | established |  |  |  |
-| 6 | `crc_framing_error` | established |  |  |  |
-| 5 | `rx_overrun` | established |  |  |  |
-| 4 | `parity_error` | established |  |  |  |
-| 3:1 | `residue` | established |  |  |  |
-| 0 | `all_sent` | established |  |  |  |
+| 7 | `end_of_frame` | established |  | data sheet figure 19; PROM 4.0.5D 0xbfc17f80 (waits for bit 0 before a channel reset); IRIX serial driver du_rx |  |
+| 6 | `crc_framing_error` | established |  | data sheet figure 19; PROM 4.0.5D 0xbfc17f80 (waits for bit 0 before a channel reset); IRIX serial driver du_rx |  |
+| 5 | `rx_overrun` | established |  | data sheet figure 19; PROM 4.0.5D 0xbfc17f80 (waits for bit 0 before a channel reset); IRIX serial driver du_rx |  |
+| 4 | `parity_error` | established |  | data sheet figure 19; PROM 4.0.5D 0xbfc17f80 (waits for bit 0 before a channel reset); IRIX serial driver du_rx |  |
+| 3:1 | `residue` | established |  | data sheet figure 19; PROM 4.0.5D 0xbfc17f80 (waits for bit 0 before a channel reset); IRIX serial driver du_rx |  |
+| 0 | `all_sent` | established |  | data sheet figure 19; PROM 4.0.5D 0xbfc17f80 (waits for bit 0 before a channel reset); IRIX serial driver du_rx |  |
 
 ### Register `rr2`
 
@@ -95,12 +96,12 @@ Interrupt pending bits, channel A only (always zero from channel B per the figur
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `a_rx_ip` | established |  |  |  |
-| 4 | `a_tx_ip` | established |  |  |  |
-| 3 | `a_ext_ip` | established |  |  |  |
-| 2 | `b_rx_ip` | established |  |  |  |
-| 1 | `b_tx_ip` | established |  |  |  |
-| 0 | `b_ext_ip` | established |  |  |  |
+| 5 | `a_rx_ip` | established |  | data sheet figure 19; IRIX serial driver du_handle_intr (reads it through channel A's control port) |  |
+| 4 | `a_tx_ip` | established |  | data sheet figure 19; IRIX serial driver du_handle_intr (reads it through channel A's control port) |  |
+| 3 | `a_ext_ip` | established |  | data sheet figure 19; IRIX serial driver du_handle_intr (reads it through channel A's control port) |  |
+| 2 | `b_rx_ip` | established |  | data sheet figure 19; IRIX serial driver du_handle_intr (reads it through channel A's control port) |  |
+| 1 | `b_tx_ip` | established |  | data sheet figure 19; IRIX serial driver du_handle_intr (reads it through channel A's control port) |  |
+| 0 | `b_ext_ip` | established |  | data sheet figure 19; IRIX serial driver du_handle_intr (reads it through channel A's control port) |  |
 
 ### Register `rr5`
 
@@ -152,9 +153,9 @@ Command and pointer. Bits 2:0 select the register for the next control-port acce
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `crc` | established |  |  | 1 reset receive CRC checker, 2 reset transmit CRC generator, 3 reset transmit underrun/EOM latch. Unused by async drivers. |
-| 5:3 | `command` | established |  |  | 0 null, 1 point high, 2 reset external/status, 3 send abort, 4 enable interrupt on next receive character, 5 reset transmit interrupt pending, 6 error reset, 7 reset highest IUS. |
-| 2:0 | `pointer` | established |  |  |  |
+| 7:6 | `crc` | established |  | data sheet figure 15 and the programming text | 1 reset receive CRC checker, 2 reset transmit CRC generator, 3 reset transmit underrun/EOM latch. Unused by async drivers. |
+| 5:3 | `command` | established |  | data sheet figure 15 and the programming text | 0 null, 1 point high, 2 reset external/status, 3 send abort, 4 enable interrupt on next receive character, 5 reset transmit interrupt pending, 6 error reset, 7 reset highest IUS. |
+| 2:0 | `pointer` | established |  | data sheet figure 15 and the programming text |  |
 
 ### Register `wr1`
 
@@ -162,13 +163,13 @@ Transmit and receive interrupt modes. The IRIX driver keeps a copy and ORs in th
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `wait_dma_enable` | established |  |  |  |
-| 6 | `wait_dma_function` | established |  |  |  |
-| 5 | `wait_dma_on_rx` | established |  |  | 0 wait/DMA request follows the transmitter, 1 the receiver. |
-| 4:3 | `rx_int_mode` | established |  |  | 0 disabled, 1 interrupt on first character or special condition, 2 interrupt on all characters or special condition, 3 special condition only. |
-| 2 | `parity_special` | established |  |  | Parity error is a special receive condition. |
-| 1 | `tx_int_enable` | established |  |  |  |
-| 0 | `ext_int_enable` | established |  |  |  |
+| 7 | `wait_dma_enable` | established |  | data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D |  |
+| 6 | `wait_dma_function` | established |  | data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D |  |
+| 5 | `wait_dma_on_rx` | established |  | data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D | 0 wait/DMA request follows the transmitter, 1 the receiver. |
+| 4:3 | `rx_int_mode` | established |  | data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D | 0 disabled, 1 interrupt on first character or special condition, 2 interrupt on all characters or special condition, 3 special condition only. |
+| 2 | `parity_special` | established |  | data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D | Parity error is a special receive condition. |
+| 1 | `tx_int_enable` | established |  | data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D |  |
+| 0 | `ext_int_enable` | established |  | data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D |  |
 
 ### Register `wr2`
 
@@ -180,13 +181,13 @@ Receive parameters. The PROM writes 0xc0 (eight bits, receiver disabled) then 0x
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `rx_bits` | established |  |  | 0 five bits, 1 seven, 2 six, 3 eight. |
-| 5 | `auto_enables` | established |  |  | DCD gates the receiver and CTS gates the transmitter. |
-| 4 | `enter_hunt` | established |  |  |  |
-| 3 | `rx_crc_enable` | established |  |  |  |
-| 2 | `address_search` | established |  |  |  |
-| 1 | `sync_load_inhibit` | established |  |  |  |
-| 0 | `rx_enable` | established |  |  |  |
+| 7:6 | `rx_bits` | established |  | data sheet figure 15; PROM 4.0.5D 0xbfc02444 area and 0xbfc02560; IRIX serial driver mips_du_config | 0 five bits, 1 seven, 2 six, 3 eight. |
+| 5 | `auto_enables` | established |  | data sheet figure 15; PROM 4.0.5D 0xbfc02444 area and 0xbfc02560; IRIX serial driver mips_du_config | DCD gates the receiver and CTS gates the transmitter. |
+| 4 | `enter_hunt` | established |  | data sheet figure 15; PROM 4.0.5D 0xbfc02444 area and 0xbfc02560; IRIX serial driver mips_du_config |  |
+| 3 | `rx_crc_enable` | established |  | data sheet figure 15; PROM 4.0.5D 0xbfc02444 area and 0xbfc02560; IRIX serial driver mips_du_config |  |
+| 2 | `address_search` | established |  | data sheet figure 15; PROM 4.0.5D 0xbfc02444 area and 0xbfc02560; IRIX serial driver mips_du_config |  |
+| 1 | `sync_load_inhibit` | established |  | data sheet figure 15; PROM 4.0.5D 0xbfc02444 area and 0xbfc02560; IRIX serial driver mips_du_config |  |
+| 0 | `rx_enable` | established |  | data sheet figure 15; PROM 4.0.5D 0xbfc02444 area and 0xbfc02560; IRIX serial driver mips_du_config |  |
 
 ### Register `wr4`
 
@@ -194,11 +195,11 @@ Transmit and receive modes. The PROM writes 0x44 (x16 clock, one stop bit, no pa
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `clock_mode` | established |  |  | 0 x1, 1 x16, 2 x32, 3 x64. The Indigo drivers write 1. |
-| 5:4 | `sync_mode` | established |  |  |  |
-| 3:2 | `stop_bits` | established |  |  | 1 one stop bit, 2 one and a half, 3 two; 0 selects the synchronous modes. |
-| 1 | `parity_even` | established |  |  | 1 even parity, 0 odd, when enabled. |
-| 0 | `parity_enable` | established |  |  |  |
+| 7:6 | `clock_mode` | established |  | data sheet figure 16; PROM 4.0.5D serial configure routine (0xbfc17f80); IRIX serial driver mips_du_config | 0 x1, 1 x16, 2 x32, 3 x64. The Indigo drivers write 1. |
+| 5:4 | `sync_mode` | established |  | data sheet figure 16; PROM 4.0.5D serial configure routine (0xbfc17f80); IRIX serial driver mips_du_config |  |
+| 3:2 | `stop_bits` | established |  | data sheet figure 16; PROM 4.0.5D serial configure routine (0xbfc17f80); IRIX serial driver mips_du_config | 1 one stop bit, 2 one and a half, 3 two; 0 selects the synchronous modes. |
+| 1 | `parity_even` | established |  | data sheet figure 16; PROM 4.0.5D serial configure routine (0xbfc17f80); IRIX serial driver mips_du_config | 1 even parity, 0 odd, when enabled. |
+| 0 | `parity_enable` | established |  | data sheet figure 16; PROM 4.0.5D serial configure routine (0xbfc17f80); IRIX serial driver mips_du_config |  |
 
 ### Register `wr5`
 
@@ -206,13 +207,13 @@ Transmit parameters and modem outputs. The PROM's earliest serial write sets the
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `dtr` | established |  |  |  |
-| 6:5 | `tx_bits` | established |  |  | 0 five or fewer bits, 1 seven, 2 six, 3 eight. |
-| 4 | `send_break` | established |  |  |  |
-| 3 | `tx_enable` | established |  |  |  |
-| 2 | `crc16` | established |  |  |  |
-| 1 | `rts` | established |  |  |  |
-| 0 | `tx_crc_enable` | established |  |  |  |
+| 7 | `dtr` | established |  | data sheet figure 16; PROM 4.0.5D 0xbfc008e8, 0xbfc023e0 sequence and 0xbfc07a44; IRIX serial driver mips_du_config and du_rs422 |  |
+| 6:5 | `tx_bits` | established |  | data sheet figure 16; PROM 4.0.5D 0xbfc008e8, 0xbfc023e0 sequence and 0xbfc07a44; IRIX serial driver mips_du_config and du_rs422 | 0 five or fewer bits, 1 seven, 2 six, 3 eight. |
+| 4 | `send_break` | established |  | data sheet figure 16; PROM 4.0.5D 0xbfc008e8, 0xbfc023e0 sequence and 0xbfc07a44; IRIX serial driver mips_du_config and du_rs422 |  |
+| 3 | `tx_enable` | established |  | data sheet figure 16; PROM 4.0.5D 0xbfc008e8, 0xbfc023e0 sequence and 0xbfc07a44; IRIX serial driver mips_du_config and du_rs422 |  |
+| 2 | `crc16` | established |  | data sheet figure 16; PROM 4.0.5D 0xbfc008e8, 0xbfc023e0 sequence and 0xbfc07a44; IRIX serial driver mips_du_config and du_rs422 |  |
+| 1 | `rts` | established |  | data sheet figure 16; PROM 4.0.5D 0xbfc008e8, 0xbfc023e0 sequence and 0xbfc07a44; IRIX serial driver mips_du_config and du_rs422 |  |
+| 0 | `tx_crc_enable` | established |  | data sheet figure 16; PROM 4.0.5D 0xbfc008e8, 0xbfc023e0 sequence and 0xbfc07a44; IRIX serial driver mips_du_config and du_rs422 |  |
 
 ### Register `wr6`
 
@@ -232,13 +233,13 @@ Master interrupt control and reset, shared by both channels. The PROM writes 0xc
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `reset` | established |  |  | 0 none, 1 channel reset B, 2 channel reset A, 3 force hardware reset. |
-| 5 | `soft_intack` | established |  |  |  |
-| 4 | `status_high` | established |  |  |  |
-| 3 | `mie` | established |  |  | Master interrupt enable. Clear, no interrupt output is asserted for any channel. |
-| 2 | `dlc` | established |  |  |  |
-| 1 | `nv` | established |  |  |  |
-| 0 | `vis` | established |  |  |  |
+| 7:6 | `reset` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 sequence; IRIX serial driver du_init | 0 none, 1 channel reset B, 2 channel reset A, 3 force hardware reset. |
+| 5 | `soft_intack` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 sequence; IRIX serial driver du_init |  |
+| 4 | `status_high` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 sequence; IRIX serial driver du_init |  |
+| 3 | `mie` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 sequence; IRIX serial driver du_init | Master interrupt enable. Clear, no interrupt output is asserted for any channel. |
+| 2 | `dlc` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 sequence; IRIX serial driver du_init |  |
+| 1 | `nv` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 sequence; IRIX serial driver du_init |  |
+| 0 | `vis` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 sequence; IRIX serial driver du_init |  |
 
 ### Register `wr10`
 
@@ -250,11 +251,11 @@ Clock mode. Both the PROM and IRIX write 0x50: receive and transmit clocks from 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `rtxc_xtal` | established |  |  |  |
-| 6:5 | `rx_clock` | established |  |  | As tx_clock. |
-| 4:3 | `tx_clock` | established |  |  | 0 RTxC pin, 1 TRxC pin, 2 baud rate generator, 3 DPLL. |
-| 2 | `trxc_out` | established |  |  | 1 TRxC is an output. |
-| 1:0 | `trxc_source` | established |  |  | TRxC output: 0 crystal, 1 transmit clock, 2 baud rate generator, 3 DPLL. |
+| 7 | `rtxc_xtal` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config and du_extclk |  |
+| 6:5 | `rx_clock` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config and du_extclk | As tx_clock. |
+| 4:3 | `tx_clock` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config and du_extclk | 0 RTxC pin, 1 TRxC pin, 2 baud rate generator, 3 DPLL. |
+| 2 | `trxc_out` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config and du_extclk | 1 TRxC is an output. |
+| 1:0 | `trxc_source` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config and du_extclk | TRxC output: 0 crystal, 1 transmit clock, 2 baud rate generator, 3 DPLL. |
 
 ### Register `wr12`
 
@@ -270,12 +271,12 @@ Miscellaneous control. The IRIX driver writes 0 while changing the time constant
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:5 | `dpll_command` | established |  |  |  |
-| 4 | `local_loopback` | established |  |  |  |
-| 3 | `auto_echo` | established |  |  |  |
-| 2 | `dtr_req_function` | established |  |  |  |
-| 1 | `brg_source` | established |  |  | Baud rate generator source: 0 the RTxC pin or crystal oscillator, 1 PCLK (SCC/ESCC User's Manual 1992). Clear after hardware reset and in every shipped write. |
-| 0 | `brg_enable` | established |  |  |  |
+| 7:5 | `dpll_command` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init |  |
+| 4 | `local_loopback` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init |  |
+| 3 | `auto_echo` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init |  |
+| 2 | `dtr_req_function` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init |  |
+| 1 | `brg_source` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init | Baud rate generator source: 0 the RTxC pin or crystal oscillator, 1 PCLK (SCC/ESCC User's Manual 1992). Clear after hardware reset and in every shipped write. |
+| 0 | `brg_enable` | established |  | data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init |  |
 
 ### Register `wr15`
 
@@ -283,14 +284,14 @@ External/status interrupt control. IRIX writes 0x01 on every port at start-up, t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `break_abort_ie` | established |  |  |  |
-| 6 | `tx_underrun_ie` | established |  |  |  |
-| 5 | `cts_ie` | established |  |  |  |
-| 4 | `sync_hunt_ie` | established |  |  |  |
-| 3 | `dcd_ie` | established |  |  |  |
-| 2 | `sdlc_fifo_enable` | established |  |  | Zero after reset (data sheet, FIFO enable/disable text, printed page 29): the part is Z8530-compatible until the bit is set, so RR4 images RR0, RR5 images RR1, RR6 images RR2 and RR7 images RR3. |
-| 1 | `zero_count_ie` | established |  |  |  |
-| 0 | `wr7p_enable` | inferred |  |  | Selects write register 7 prime for pointer 7 on the 85C30. The data sheet's figure shows this bit as zero; every shipped driver sets it before using pointer 7 prime. |
+| 7 | `break_abort_ie` | established |  | data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport |  |
+| 6 | `tx_underrun_ie` | established |  | data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport |  |
+| 5 | `cts_ie` | established |  | data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport |  |
+| 4 | `sync_hunt_ie` | established |  | data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport |  |
+| 3 | `dcd_ie` | established |  | data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport |  |
+| 2 | `sdlc_fifo_enable` | established |  | data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport | Zero after reset (data sheet, FIFO enable/disable text, printed page 29): the part is Z8530-compatible until the bit is set, so RR4 images RR0, RR5 images RR1, RR6 images RR2 and RR7 images RR3. |
+| 1 | `zero_count_ie` | established |  | data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport |  |
+| 0 | `wr7p_enable` | inferred |  | data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport | Selects write register 7 prime for pointer 7 on the 85C30. The data sheet's figure shows this bit as zero; every shipped driver sets it before using pointer 7 prime. |
 
 ### Register `wr7p`
 
@@ -298,25 +299,25 @@ Extended feature and FIFO control (85C30 only). The data sheet names the registe
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6 | `extended_read_enable` | established |  |  |  |
-| 5 | `complete_crc_rx` | established |  |  |  |
-| 4 | `dtr_req_fast` | established |  |  |  |
-| 3 | `force_txd_high` | established |  |  |  |
-| 2 | `auto_rts_deactivate` | established |  |  |  |
-| 1 | `auto_eom_reset` | established |  |  |  |
-| 0 | `auto_tx_flag` | established |  |  |  |
+| 6 | `extended_read_enable` | established |  | data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back) |  |
+| 5 | `complete_crc_rx` | established |  | data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back) |  |
+| 4 | `dtr_req_fast` | established |  | data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back) |  |
+| 3 | `force_txd_high` | established |  | data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back) |  |
+| 2 | `auto_rts_deactivate` | established |  | data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back) |  |
+| 1 | `auto_eom_reset` | established |  | data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back) |  |
+| 0 | `auto_tx_flag` | established |  | data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back) |  |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CMD_ENABLE_INT_NEXT_RX` | 0x20 | established |  | WR0 command code 4: enable interrupt on next received character. |
-| `CMD_ERROR_RESET` | 0x30 | established |  | WR0 command code 6: error reset (clears the special-receive-condition latches). |
-| `CMD_NULL` | 0x0 | established |  | WR0 command code 0: null. |
-| `CMD_POINT_HIGH` | 0x8 | established |  | WR0 command code 1, point high: with it the pointer bits address registers 8 to 15. Data sheet figure 15. The Indigo's drivers write the register number straight into write register 0; for 8 to 15 that value is the point-high code in bits 5:3 plus the low three bits, so it is the same command. |
-| `CMD_RESET_EXT_STATUS` | 0x10 | established |  | WR0 command code 2: reset external/status interrupts. The IRIX interrupt handler issues it to re-arm the channel's modem-status latch. |
-| `CMD_RESET_IUS` | 0x38 | established |  | WR0 command code 7: reset highest interrupt-under-service. |
-| `CMD_RESET_TX_INT` | 0x28 | established |  | WR0 command code 5: reset the transmit-interrupt-pending latch. |
-| `RESET_CHANNEL_A` | 0x80 | established |  | WR9 reset field 10: channel reset A. |
-| `RESET_CHANNEL_B` | 0x40 | established |  | WR9 reset field 01: channel reset B. |
-| `RESET_HARDWARE` | 0xc0 | established |  | WR9 reset field 11: force hardware reset of both channels. |
+| `CMD_ENABLE_INT_NEXT_RX` | 0x20 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR0 command code 4: enable interrupt on next received character. |
+| `CMD_ERROR_RESET` | 0x30 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR0 command code 6: error reset (clears the special-receive-condition latches). |
+| `CMD_NULL` | 0x0 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR0 command code 0: null. |
+| `CMD_POINT_HIGH` | 0x8 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR0 command code 1, point high: with it the pointer bits address registers 8 to 15. Data sheet figure 15. The Indigo's drivers write the register number straight into write register 0; for 8 to 15 that value is the point-high code in bits 5:3 plus the low three bits, so it is the same command. |
+| `CMD_RESET_EXT_STATUS` | 0x10 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR0 command code 2: reset external/status interrupts. The IRIX interrupt handler issues it to re-arm the channel's modem-status latch. |
+| `CMD_RESET_IUS` | 0x38 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR0 command code 7: reset highest interrupt-under-service. |
+| `CMD_RESET_TX_INT` | 0x28 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR0 command code 5: reset the transmit-interrupt-pending latch. |
+| `RESET_CHANNEL_A` | 0x80 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR9 reset field 10: channel reset A. |
+| `RESET_CHANNEL_B` | 0x40 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR9 reset field 01: channel reset B. |
+| `RESET_HARDWARE` | 0xc0 | established | Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D | WR9 reset field 11: force hardware reset of both channels. |

@@ -16,11 +16,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `hc_interrupt_enable` | 0x10 | rw | 32 |  |  | 0x0 | established |  |
-| `hc_fm_interval` | 0x34 | rw | 32 |  |  | 0x2edf | established |  |
+| `hc_interrupt_enable` | 0x10 | rw | 32 |  |  | 0x0 (Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 31 (offset 10h, every defined bit resets to 0b); IO-8 board test USB reset check (its message names register index 0x4, which is offset 0x10)) | established | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 31 (offset 10h, every defined bit resets to 0b); IO-8 board test USB reset check (its message names register index 0x4, which is offset 0x10) |
+| `hc_fm_interval` | 0x34 | rw | 32 |  |  | 0x2edf (Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 40 (offset 34h: frame interval 2EDFh, FS largest data packet 0h, toggle 0b at reset); IO-8 board test USB reset check (index 0xd); OpenHCI 1.0a section 7.3.1) | established | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 40 (offset 34h: frame interval 2EDFh, FS largest data packet 0h, toggle 0b at reset); IO-8 board test USB reset check (index 0xd); OpenHCI 1.0a section 7.3.1 |
 | `hc_fm_number` | 0x3c | r | 32 |  |  | 0x0 (OpenHCI 1.0a section 7.3.3 (printed page 122), as the source datasheet cites it; IO-8 board test register table for the write check (index 0xf, offset 0x3c)) | established | OpenHCI 1.0a section 7.3.3 (printed page 122), as the source datasheet cites it; IO-8 board test register table for the write check (index 0xf, offset 0x3c) |
-| `hc_rh_descriptor_a` | 0x48 | rw | 32 |  |  | 0x10000902 | established |  |
-| `hc_rh_descriptor_b` | 0x4c | rw | 32 |  |  | 0x60000 | established |  |
+| `hc_rh_descriptor_a` | 0x48 | rw | 32 |  |  | 0x10000902 (Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 45 (offset 48h: NDP 02h, PSM 1b, NPS 0b, DT 0b, OCPM 1b, NOCP 0b, POTPGT 10h at reset); IO-8 board test USB section (index 0x12); OpenHCI 1.0a section 7.4.1) | established | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 45 (offset 48h: NDP 02h, PSM 1b, NPS 0b, DT 0b, OCPM 1b, NOCP 0b, POTPGT 10h at reset); IO-8 board test USB section (index 0x12); OpenHCI 1.0a section 7.4.1 |
+| `hc_rh_descriptor_b` | 0x4c | rw | 32 |  |  | 0x60000 (Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 46 (offset 4Ch: DR 0000h, PPCM 0006h at reset, so the word resets to 0x00060000); IO-8 board test USB section (index 0x13); OpenHCI 1.0a sections 7.1.3 and 7.4.2) | established | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 46 (offset 4Ch: DR 0000h, PPCM 0006h at reset, so the word resets to 0x00060000); IO-8 board test USB section (index 0x13); OpenHCI 1.0a sections 7.1.3 and 7.4.2 |
 
 ### Register `hc_interrupt_enable`
 
@@ -32,9 +32,9 @@ Frame interval word. The frame interval and its toggle take the OpenHCI reset va
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `frame_interval_toggle` | established |  |  | Toggle, reset zero per the specification |
-| 30:16 | `fs_largest_data_packet` | established |  |  | Largest data packet size. Its reset value is TBD in the OpenHCI specification; the USS-312 data sheet (Table 40) gives 0h and the IO-8 board test expects zero |
-| 13:0 | `frame_interval` | established |  |  | Frame interval in bit times, reset 0x2edf per the specification |
+| 31 | `frame_interval_toggle` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 40 (offset 34h: frame interval 2EDFh, FS largest data packet 0h, toggle 0b at reset); IO-8 board test USB reset check (index 0xd); OpenHCI 1.0a section 7.3.1 | Toggle, reset zero per the specification |
+| 30:16 | `fs_largest_data_packet` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 40 (offset 34h: frame interval 2EDFh, FS largest data packet 0h, toggle 0b at reset); IO-8 board test USB reset check (index 0xd); OpenHCI 1.0a section 7.3.1 | Largest data packet size. Its reset value is TBD in the OpenHCI specification; the USS-312 data sheet (Table 40) gives 0h and the IO-8 board test expects zero |
+| 13:0 | `frame_interval` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 40 (offset 34h: frame interval 2EDFh, FS largest data packet 0h, toggle 0b at reset); IO-8 board test USB reset check (index 0xd); OpenHCI 1.0a section 7.3.1 | Frame interval in bit times, reset 0x2edf per the specification |
 
 ### Register `hc_fm_number`
 
@@ -50,11 +50,11 @@ Root hub descriptor A. The specification makes the power-switching and over-curr
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `power_on_to_power_good_time` | established |  |  | Power-on to power-good time in 2 ms units, driver written per the specification. The board test checks only bits 25 and 24 |
-| 12 | `no_over_current_protection` | established |  |  | Over-current protection disabled when set, driver written per the specification |
-| 11 | `over_current_protection_mode` | established |  |  | Per-port (1) or global (0) over-current reporting, driver written per the specification |
-| 9 | `no_power_switching` | established |  |  | Power switching disabled when set, driver written per the specification |
-| 8 | `power_switching_mode` | established |  |  | Per-port (1) or global (0) power switching, driver written per the specification |
+| 31:24 | `power_on_to_power_good_time` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 45 (offset 48h: NDP 02h, PSM 1b, NPS 0b, DT 0b, OCPM 1b, NOCP 0b, POTPGT 10h at reset); IO-8 board test USB section (index 0x12); OpenHCI 1.0a section 7.4.1 | Power-on to power-good time in 2 ms units, driver written per the specification. The board test checks only bits 25 and 24 |
+| 12 | `no_over_current_protection` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 45 (offset 48h: NDP 02h, PSM 1b, NPS 0b, DT 0b, OCPM 1b, NOCP 0b, POTPGT 10h at reset); IO-8 board test USB section (index 0x12); OpenHCI 1.0a section 7.4.1 | Over-current protection disabled when set, driver written per the specification |
+| 11 | `over_current_protection_mode` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 45 (offset 48h: NDP 02h, PSM 1b, NPS 0b, DT 0b, OCPM 1b, NOCP 0b, POTPGT 10h at reset); IO-8 board test USB section (index 0x12); OpenHCI 1.0a section 7.4.1 | Per-port (1) or global (0) over-current reporting, driver written per the specification |
+| 9 | `no_power_switching` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 45 (offset 48h: NDP 02h, PSM 1b, NPS 0b, DT 0b, OCPM 1b, NOCP 0b, POTPGT 10h at reset); IO-8 board test USB section (index 0x12); OpenHCI 1.0a section 7.4.1 | Power switching disabled when set, driver written per the specification |
+| 8 | `power_switching_mode` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 45 (offset 48h: NDP 02h, PSM 1b, NPS 0b, DT 0b, OCPM 1b, NOCP 0b, POTPGT 10h at reset); IO-8 board test USB section (index 0x12); OpenHCI 1.0a section 7.4.1 | Per-port (1) or global (0) power switching, driver written per the specification |
 
 ### Register `hc_rh_descriptor_b`
 
@@ -62,14 +62,14 @@ Root hub descriptor B. The specification gives the device-removable and port-pow
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:16 | `port_power_control_mask` | established |  |  | One bit per port from bit 17, driver written |
-| 15:0 | `device_removable` | established |  |  | One bit per port from bit 1, driver written |
+| 31:16 | `port_power_control_mask` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 46 (offset 4Ch: DR 0000h, PPCM 0006h at reset, so the word resets to 0x00060000); IO-8 board test USB section (index 0x13); OpenHCI 1.0a sections 7.1.3 and 7.4.2 | One bit per port from bit 17, driver written |
+| 15:0 | `device_removable` | established |  | Lucent USS-312 Advance Data Sheet rev 5 (March 2000), Table 46 (offset 4Ch: DR 0000h, PPCM 0006h at reset, so the word resets to 0x00060000); IO-8 board test USB section (index 0x13); OpenHCI 1.0a sections 7.1.3 and 7.4.2 | One bit per port from bit 1, driver written |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `FM_NUMBER_WRITE_MASK` | 0xffff | inferred |  | Read-back mask the IO-8 board test applies after writing the frame number register. It shows the full 16-bit field is expected to hold a driver write while the controller is not operational. What the part does with a write while operational is unknown. |
+| `FM_NUMBER_WRITE_MASK` | 0xffff | inferred | IO-8 board test's register table for the frame number register | Read-back mask the IO-8 board test applies after writing the frame number register. It shows the full 16-bit field is expected to hold a driver write while the controller is not operational. What the part does with a write while operational is unknown. |
 | `FRAME_INTERVAL_RESET` | 0x2edf | established | OpenHCI 1.0a, section 7.3.1 (figure on printed page 120, table on printed page 121), as the source datasheet cites it | Reset value of the frame interval field of the frame interval register. The specification gives it. The field that holds the largest data packet size in the same register is marked TBD there, so it is not listed here (see the register's doc). |
 | `HCLSTHRESHOLD_RESET` | 0x628 | established | Lucent USS-312 datasheet, Table 44 | Reset value of the low-speed threshold register the datasheet gives. |
 | `MAX_LAT` | 0x56 | established | Lucent USS-312 datasheet | Max_Lat configuration value the datasheet gives for this part. |

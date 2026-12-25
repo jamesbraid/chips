@@ -14,26 +14,26 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `ni_status_rev_id` | 0x600000 | rw | 64 |  |  | 0x20020 (established) | established | census: 18 sites, 16 routines (r); census: 5 sites, 4 routines (r, indexed); IRIX register table: bits 18, 17 and 16:8 read-write, the rest read-only; the PROM writes bits 17 and 16:8 |
+| `ni_status_rev_id` | 0x600000 | rw | 64 |  |  | 0x20020 (established; IRIX software (source not cited), register NI_STATUS_REV_ID (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7f50) | established | census: 18 sites, 16 routines (r); census: 5 sites, 4 routines (r, indexed); IRIX register table: bits 18, 17 and 16:8 read-write, the rest read-only; the PROM writes bits 17 and 16:8 |
 | `ni_port_reset` | 0x600008 | w | 64 |  |  | unknown | established | census: 6 sites, 6 routines |
-| `ni_protection` | 0x600010 | rw | 64 |  |  | 0x1 (established) | established | census: 3 sites, 2 routines; IRIX register table: read-write; the PROM writes it |
-| `ni_global_parms` | 0x600018 | rw | 64 |  |  | 0x3fffffe000f00f0 (established) | established | census: 2 sites, 1 routines |
+| `ni_protection` | 0x600010 | rw | 64 |  |  | 0x1 (established; IRIX software (source not cited), register NI_PROTECTION_CONFIG (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7f80) | established | census: 3 sites, 2 routines; IRIX register table: read-write; the PROM writes it |
+| `ni_global_parms` | 0x600018 | rw | 64 |  |  | 0x3fffffe000f00f0 (established; IRIX software (source not cited), register NI_GLOBAL_PARMS (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7f98) | established | census: 2 sites, 1 routines |
 | `ni_diag_parms` | 0x600110 | rw | 64 |  |  | unknown | established | census: 2 sites, 1 routines (rw); census: 2 sites, 1 routines (rw, indexed) |
 | `ni_vector_parms` | 0x600200 | rw | 64 |  |  | unknown | established | census: 3 sites, 3 routines (w); IRIX register table: read-write |
 | `ni_vector_status` | 0x600300 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines (r); census: 7 sites, 3 routines (r, indexed) |
-| `ni_return_vector` | 0x600308 | rw | 64 |  |  | unknown | established |  |
+| `ni_return_vector` | 0x600308 | rw | 64 |  |  | unknown | established | IRIX software (source not cited), NI_RETURN_VECTOR |
 | `ni_vector_clear` | 0x600380 | r | 64 |  |  | unknown | established | census: 3 sites, 3 routines |
-| `ni_io_protect` | 0x600400 | rw | 64 |  |  | 0xffffffffffffffff (established) | established |  |
-| `ni_io_prot_ovrrd` | 0x600408 | w | 64 |  |  | unknown | established |  |
-| `ni_age_cpu0_memory` | 0x600500 | rw | 64 |  |  | 0x0 (established) | established | census: 9 sites, 3 routines |
-| `ni_age_cpu0_pio` | 0x600508 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `ni_age_cpu1_memory` | 0x600510 | rw | 64 |  |  | 0x0 (established) | established | census: 9 sites, 3 routines |
-| `ni_age_cpu1_pio` | 0x600518 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `ni_age_gbr_memory` | 0x600520 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `ni_age_gbr_pio` | 0x600528 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `ni_age_io_memory` | 0x600530 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `ni_age_io_pio` | 0x600538 | rw | 64 |  |  | 0x0 (established) | established |  |
-| `ni_port_parms` | 0x608000 | rw | 64 |  |  | 0x1bf0 (established) | established |  |
+| `ni_io_protect` | 0x600400 | rw | 64 |  |  | 0xffffffffffffffff (established; IRIX software (source not cited), register NI_IO_PROTECT (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd80a0) | established | IRIX software (source not cited), NI_IO_PROTECT |
+| `ni_io_prot_ovrrd` | 0x600408 | w | 64 |  |  | unknown | established | IRIX software (source not cited), NI_IO_PROT_OVRRD |
+| `ni_age_cpu0_memory` | 0x600500 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register NI_AGE_CPU0_MEMORY (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd80d0) | established | census: 9 sites, 3 routines |
+| `ni_age_cpu0_pio` | 0x600508 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register NI_AGE_CPU0_PIO (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd80e8) | established | IRIX software (source not cited), NI_AGE_CPU0_PIO |
+| `ni_age_cpu1_memory` | 0x600510 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register NI_AGE_CPU1_MEMORY (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8100) | established | census: 9 sites, 3 routines |
+| `ni_age_cpu1_pio` | 0x600518 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register NI_AGE_CPU1_PIO (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8118) | established | IRIX software (source not cited), NI_AGE_CPU1_PIO |
+| `ni_age_gbr_memory` | 0x600520 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register NI_AGE_GBR_MEMORY (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8130) | established | IRIX software (source not cited), NI_AGE_GBR_MEMORY |
+| `ni_age_gbr_pio` | 0x600528 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register NI_AGE_GBR_PIO (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8148) | established | IRIX software (source not cited), NI_AGE_GBR_PIO |
+| `ni_age_io_memory` | 0x600530 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register NI_AGE_IO_MEMORY (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8160) | established | IRIX software (source not cited), NI_AGE_IO_MEMORY |
+| `ni_age_io_pio` | 0x600538 | rw | 64 |  |  | 0x0 (established; IRIX software (source not cited), register NI_AGE_IO_PIO (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8178) | established | IRIX software (source not cited), NI_AGE_IO_PIO |
+| `ni_port_parms` | 0x608000 | rw | 64 |  |  | 0x1bf0 (established; IRIX software (source not cited), register NI_PORT_PARMS (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8190) | established | IRIX software (source not cited), NI_PORT_PARMS |
 | `ni_port_error` | 0x608008 | rw | 64 |  |  | unknown | established | census: 4 sites, 4 routines (r); census: 1 sites, 1 routines (r, indexed); IRIX register table: read-write |
 | `ni_port_error_clear` | 0x608088 | r | 64 |  |  | unknown | established | census: 10 sites, 4 routines (r); census: 3 sites, 3 routines (r, indexed) |
 | `ni_meta_entry` | 0x638008 | rw | 64 | 31 |  | unknown | inferred | public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants) |
@@ -221,8 +221,8 @@ Port parameters, named NI_PORT_PARMS in the header. Offset and name are from the
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:10 | `null_timeout` | established |  |  | Null-packet timeout, six bits. The header gives it a shift of 10 and a mask of 0x3f at bit 16, which disagree. The IRIX register table places the field at 15:10, as the shift and the default constant do. |
-| 9:0 | `max_burst` | established |  |  | Maximum burst, ten bits at 9:0, named NPP_MAXBURST in the header. |
+| 15:10 | `null_timeout` | established |  | IRIX software (source not cited), register NI_PORT_PARMS, field NULL_TIMEOUT | Null-packet timeout, six bits. The header gives it a shift of 10 and a mask of 0x3f at bit 16, which disagree. The IRIX register table places the field at 15:10, as the shift and the default constant do. |
+| 9:0 | `max_burst` | established |  | IRIX software (source not cited), NI_PORT_PARMS | Maximum burst, ten bits at 9:0, named NPP_MAXBURST in the header. |
 
 ### Register `ni_port_error`
 
@@ -335,5 +335,5 @@ Array of 15 registers, stride 8.
 | `NI_NASID_TO_COARSEREG_SHIFT` | 0x3 | established | public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants) | Shift from a node number to its region number in coarse mode, with eight nodes per region. |
 | `NI_NASID_TO_FINEREG_SHIFT` | 0x0 | established | public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants) | Shift from a node number to its region number in fine mode, where each node is a region. |
 | `NI_PORT_ERROR_COUNT_MAX` | 0xff | established | public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants) | Largest value of an error counter in the port error register, named NPE_COUNT_MAX in the header. |
-| `NI_PORT_PARMS_DEFAULTS` | 0x1bf0 | established |  | Composite default of the port parameters register: null timeout 6 at 15:10 and burst 0x3f0. A default the header gives for software to write, not a reset read from hardware. The IRIX header defines the macro with this value, and the PROM writes it to the register, the Hub 2.0 value on Hub revision 2. |
-| `NI_PORT_PARMS_HUB20_DEFAULTS` | 0x7f0 | established |  | Composite default the header gives for the Hub 2.0 port parameters: null timeout 1 at 15:10 and burst 0x3f0. A software default, not a reset read. The IRIX header defines the macro with this value, and the PROM writes it to the register, the Hub 2.0 value on Hub revision 2. |
+| `NI_PORT_PARMS_DEFAULTS` | 0x1bf0 | established | IRIX software (source not cited), NPP_RESET_DEFAULTS and NPP_RESET_DFLT_HUB20; written by IRIX software (source not cited) by Hub revision | Composite default of the port parameters register: null timeout 6 at 15:10 and burst 0x3f0. A default the header gives for software to write, not a reset read from hardware. The IRIX header defines the macro with this value, and the PROM writes it to the register, the Hub 2.0 value on Hub revision 2. |
+| `NI_PORT_PARMS_HUB20_DEFAULTS` | 0x7f0 | established | IRIX software (source not cited), NPP_RESET_DEFAULTS and NPP_RESET_DFLT_HUB20; written by IRIX software (source not cited) by Hub revision | Composite default the header gives for the Hub 2.0 port parameters: null timeout 1 at 15:10 and burst 0x3f0. A software default, not a reset read. The IRIX header defines the macro with this value, and the PROM writes it to the register, the Hub 2.0 value on Hub revision 2. |

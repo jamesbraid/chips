@@ -8,6 +8,7 @@
 The SEEQ EDLC behind the Indy's HPC3: its eight byte-wide registers, the bank-selected writes and the collision counters of the 80C03 additions, and the receive and transmit command and status bytes. Offsets are byte offsets within the chip, selected by A2 to A0; behind HPC3, register n sits at 4n from the SEEQ window. Grades say how each item was derived: established means read in the SEEQ 8003 data sheet; inferred means the 80C03 additions, which rest on public drivers because the 80C03 data sheet is not held, or a driver's use of a register; unknown means the sources do not settle it. Nothing here was measured on a board. The receive and transmit DMA channels are in the HPC3 unit, and the prose is in devices/seeq_8003/README.md.
 
 Unit `seeq_8003`, macro prefix `SEEQ_8003`.
+Default source: SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989).
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -183,21 +184,21 @@ Transmit status. Reading it clears the transmit interrupt. Bit 7 is old/new: set
 
 | Label | Value | Grade | Source |
 |---|---|---|---|
-| `bank0` | 0 | inferred |  |
-| `bank1` | 1 | inferred |  |
-| `bank2` | 2 | inferred |  |
+| `bank0` | 0 | inferred | SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989) |
+| `bank1` | 1 | inferred | SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989) |
+| `bank2` | 2 | inferred | SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989) |
 
 ### Enum `receive_match`
 
 | Label | Value | Grade | Source |
 |---|---|---|---|
-| `receiver_off` | 0 | established |  |
-| `all_frames` | 1 | established |  |
-| `station_and_broadcast` | 2 | established |  |
-| `station_broadcast_and_multicast` | 3 | established |  |
+| `receiver_off` | 0 | established | SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989) |
+| `all_frames` | 1 | established | SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989) |
+| `station_and_broadcast` | 2 | established | SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989) |
+| `station_broadcast_and_multicast` | 3 | established | SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989) |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `SERVICE_INTERVAL_NS` | 0x320 | established |  |  |
+| `SERVICE_INTERVAL_NS` | 0x320 | established | SEEQ 8003 EDLC Ethernet Data Link Controller data sheet, MD400024/B (November 1989) |  |

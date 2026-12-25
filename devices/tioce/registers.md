@@ -8,6 +8,7 @@
 Names and offsets are the definitions of SGI's Linux Altix platform code (header and provider, v5.3). The TIOCE's own register specification is not held. The header gives no access direction and no reset value for any register; rows say what the provider does where it touches one. Bit layouts the header defines are fields of their registers. Where the header names a register with its masks (interrupt status and mask, error summary and mask, force interrupt, the upstream engine control, page map, pipe select and mask, PCIe control, gearbox configuration, downstream engine configuration) the fields are established; the same layout on a sibling register (an alias, say) is inferred and said so on the register. Constants keep the plain values (identifiers, address windows, enhanced configuration masks).
 
 Unit `tioce`, macro prefix `TIOCE`.
+Default source: SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
@@ -15,268 +16,268 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `adm_id` | 0x0 | unknown | 64 |  |  | unknown | established |  |
-| `adm_dyn_credit_status` | 0x10 | unknown | 64 |  |  | unknown | established |  |
-| `adm_last_credit_status` | 0x18 | unknown | 64 |  |  | unknown | established |  |
-| `adm_credit_limit` | 0x20 | unknown | 64 |  |  | unknown | established |  |
-| `adm_force_credit` | 0x28 | unknown | 64 |  |  | unknown | established |  |
-| `adm_control` | 0x30 | unknown | 64 |  |  | unknown | established |  |
-| `adm_mmr_chn_timeout` | 0x38 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_ure_timeout` | 0x40 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_dre_timeout` | 0x48 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_debug_sel` | 0x50 | unknown | 64 |  |  | unknown | established |  |
-| `adm_int_status` | 0x58 | r | 64 |  |  | unknown | established |  |
-| `adm_int_status_alias` | 0x60 | unknown | 64 |  |  | unknown | established |  |
-| `adm_int_mask` | 0x68 | rw | 64 |  |  | unknown | established |  |
-| `adm_int_pending` | 0x70 | unknown | 64 |  |  | unknown | established |  |
-| `adm_force_int` | 0x78 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ure_ups_buf_barrier_flush` | 0x80 | unknown | 64 |  |  | unknown | established |  |
-| `adm_int_dest` | 0x88 | unknown | 64 | 15 |  | unknown | established |  |
-| `adm_error_summary` | 0x100 | unknown | 64 |  |  | unknown | established |  |
-| `adm_error_summary_alias` | 0x108 | unknown | 64 |  |  | unknown | established |  |
-| `adm_error_mask` | 0x110 | unknown | 64 |  |  | unknown | established |  |
-| `adm_first_error` | 0x118 | unknown | 64 |  |  | unknown | established |  |
-| `adm_error_overflow` | 0x120 | unknown | 64 |  |  | unknown | established |  |
-| `adm_error_overflow_alias` | 0x128 | unknown | 64 |  |  | unknown | established |  |
-| `adm_tnum_error` | 0x140 | unknown | 64 |  |  | unknown | established |  |
-| `adm_mmr_err_detail` | 0x148 | unknown | 64 |  |  | unknown | established |  |
-| `adm_msg_sram_perr_detail` | 0x150 | unknown | 64 |  |  | unknown | established |  |
-| `adm_bap_sram_perr_detail` | 0x158 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ce_sram_perr_detail` | 0x160 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ce_credit_oflow_detail` | 0x168 | unknown | 64 |  |  | unknown | established |  |
-| `adm_tx_link_idle_max_timer` | 0x170 | unknown | 64 |  |  | unknown | established |  |
-| `adm_pcie_debug_sel` | 0x178 | unknown | 64 |  |  | unknown | established |  |
-| `adm_pcie_debug_sel_top` | 0x200 | unknown | 64 |  |  | unknown | established |  |
-| `adm_pcie_debug_lat_sel_lo_top` | 0x208 | unknown | 64 |  |  | unknown | established |  |
-| `adm_pcie_debug_lat_sel_hi_top` | 0x210 | unknown | 64 |  |  | unknown | established |  |
-| `adm_pcie_debug_trig_sel_top` | 0x218 | unknown | 64 |  |  | unknown | established |  |
-| `adm_pcie_debug_trig_lat_sel_lo_top` | 0x220 | unknown | 64 |  |  | unknown | established |  |
-| `adm_pcie_debug_trig_lat_sel_hi_top` | 0x228 | unknown | 64 |  |  | unknown | established |  |
-| `adm_pcie_trig_compare_top` | 0x230 | unknown | 64 |  |  | unknown | established |  |
-| `adm_pcie_trig_compare_en_top` | 0x238 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_debug_sel_top` | 0x240 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_debug_lat_sel_lo_top` | 0x248 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_debug_lat_sel_hi_top` | 0x250 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_debug_trig_sel_top` | 0x258 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_debug_trig_lat_sel_lo_top` | 0x260 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_debug_trig_lat_sel_hi_top` | 0x268 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_trig_compare_top` | 0x270 | unknown | 64 |  |  | unknown | established |  |
-| `adm_ssp_trig_compare_en_top` | 0x278 | unknown | 64 |  |  | unknown | established |  |
-| `adm_bap_ctrl` | 0x400 | unknown | 64 |  |  | unknown | established |  |
-| `msg_buf_data63_0` | 0x800 | unknown | 64 | 35 |  | unknown | established |  |
-| `msg_buf_data127_64` | 0xa00 | unknown | 64 | 35 |  | unknown | established |  |
-| `msg_buf_parity` | 0xc00 | unknown | 64 | 35 |  | unknown | established |  |
-| `lsi_lpu_id` | 0x2000 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rst` | 0x2008 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_dbg_stat` | 0x2010 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_dbg_cfg` | 0x2018 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_ctrl` | 0x2020 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_stat` | 0x2028 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_int_and_stat` | 0x2040 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_int_mask` | 0x2048 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_perf_cnt_sel` | 0x2100 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_perf_cnt_ctrl` | 0x2110 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_perf_cnt1` | 0x2120 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_perf_cnt1_test` | 0x2128 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_perf_cnt2` | 0x2130 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_perf_cnt2_test` | 0x2138 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_lyr_cfg` | 0x2200 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_lyr_status` | 0x2208 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_lyr_int_stat` | 0x2210 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_ly_int_stat_test` | 0x2218 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_lk_ly_int_stat_mask` | 0x2220 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_fc_upd_ctl` | 0x2240 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_flw_ctl_upd_to_timer` | 0x2260 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_flw_ctl_upd_timer0` | 0x2268 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_flw_ctl_upd_timer1` | 0x2270 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_freq_nak_lat_thrsh` | 0x2400 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ack_nak_lat_tmr` | 0x2408 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rply_tmr_thr` | 0x2410 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rply_tmr` | 0x2418 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rply_num_stat` | 0x2420 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rty_buf_max_addr` | 0x2428 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rty_fifo_ptr` | 0x2430 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rty_fifo_rd_wr_ptr` | 0x2438 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rty_fifo_cred` | 0x2440 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_seq_cnt` | 0x2448 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ack_sent_seq_num` | 0x2450 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_seq_cnt_fifo_max_addr` | 0x2458 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_seq_cnt_fifo_ptr` | 0x2460 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_seq_cnt_rd_wr_ptr` | 0x2468 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_tx_lk_ts_ctl` | 0x2470 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_mem_addr_ctl` | 0x2480 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_mem_d_ld0` | 0x2488 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_mem_d_ld1` | 0x2490 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_mem_d_ld2` | 0x2498 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_mem_d_ld3` | 0x24a0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_mem_d_ld4` | 0x24a8 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rty_d_cnt` | 0x24c0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_seq_buf_cnt` | 0x24c8 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_seq_buf_bt_d` | 0x24d0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ack_lat_thr` | 0x24e0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_nxt_rcv_seq_1_cntr` | 0x2500 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_unsp_dllp_rcvd` | 0x2508 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rcv_lk_ts_ctl` | 0x2510 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_phy_lyr_cfg` | 0x2600 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_phy_lyr_int_stat` | 0x2610 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_phy_lyr_int_stat_test` | 0x2618 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_phy_lyr_int_mask` | 0x2620 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rcv_phy_cfg` | 0x2680 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rcv_phy_stat1` | 0x2688 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rcv_phy_stat2` | 0x2690 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rcv_phy_stat3` | 0x2698 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rcv_phy_int_stat` | 0x26a0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rcv_phy_int_stat_test` | 0x26a8 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_rcv_phy_int_mask` | 0x26b0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_tx_phy_cfg` | 0x2700 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_tx_phy_stat` | 0x2708 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_tx_phy_int_stat` | 0x2710 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_tx_phy_int_stat_test` | 0x2718 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_tx_phy_int_mask` | 0x2720 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_tx_phy_stat2` | 0x2728 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_cfg1` | 0x2780 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_cfg2` | 0x2788 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_cfg3` | 0x2790 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_cfg4` | 0x2798 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_cfg5` | 0x27a0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_stat1` | 0x27a8 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_stat2` | 0x27b0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_int_stat` | 0x27b8 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_int_stat_test` | 0x27c0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_int_mask` | 0x27c8 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_ltssm_stat_wr_en` | 0x27d0 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_cfg1` | 0x2800 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_cfg2` | 0x2808 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_cfg3` | 0x2810 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_cfg4` | 0x2818 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_stat` | 0x2820 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_int_stat` | 0x2828 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_int_stat_test` | 0x2830 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_int_mask` | 0x2838 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_pwr_dn1` | 0x2840 | unknown | 64 | 2 |  | unknown | established |  |
-| `lsi_gb_pwr_dn2` | 0x2848 | unknown | 64 | 2 |  | unknown | established |  |
-| `crm_debug_mux` | 0x4050 | unknown | 64 |  |  | unknown | established |  |
-| `crm_ssp_err_cmd_wrd` | 0x4060 | unknown | 64 |  |  | unknown | established |  |
-| `crm_ssp_err_addr` | 0x4068 | unknown | 64 |  |  | unknown | established |  |
-| `crm_ssp_err_syn` | 0x4070 | unknown | 64 |  |  | unknown | established |  |
-| `cxm_dyn_credit_status` | 0x5010 | unknown | 64 |  |  | unknown | established |  |
-| `cxm_last_credit_status` | 0x5018 | unknown | 64 |  |  | unknown | established |  |
-| `cxm_credit_limit` | 0x5020 | unknown | 64 |  |  | unknown | established |  |
-| `cxm_force_credit` | 0x5028 | unknown | 64 |  |  | unknown | established |  |
-| `cxm_disable_bypass` | 0x5030 | unknown | 64 |  |  | unknown | established |  |
-| `cxm_debug_mux` | 0x5050 | unknown | 64 |  |  | unknown | established |  |
-| `dtl_dtdr_credit_limit` | 0x6000 | unknown | 64 | 2 |  | unknown | established |  |
-| `dtl_dtdr_credit_force` | 0x6008 | unknown | 64 | 2 |  | unknown | established |  |
-| `dtl_dyn_credit_status` | 0x6010 | unknown | 64 | 2 |  | unknown | established |  |
-| `dtl_dtl_last_credit_stat` | 0x6018 | unknown | 64 | 2 |  | unknown | established |  |
-| `dtl_dtl_ctrl` | 0x6020 | unknown | 64 | 2 |  | unknown | established |  |
-| `dtl_debug_sel` | 0x6050 | unknown | 64 | 2 |  | unknown | established |  |
-| `utl_utl_ctrl` | 0x7000 | unknown | 64 | 2 |  | unknown | established |  |
-| `utl_debug_sel` | 0x7008 | unknown | 64 | 2 |  | unknown | established |  |
-| `ure_dyn_credit_status` | 0xb010 | unknown | 64 |  |  | unknown | established |  |
-| `ure_last_credit_status` | 0xb018 | unknown | 64 |  |  | unknown | established |  |
-| `ure_credit_limit` | 0xb020 | unknown | 64 |  |  | unknown | established |  |
-| `ure_control` | 0xb030 | unknown | 64 |  |  | unknown | established |  |
-| `ure_status` | 0xb038 | unknown | 64 |  |  | unknown | established |  |
-| `ure_debug_sel` | 0xb050 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie_debug_sel` | 0xb058 | unknown | 64 |  |  | unknown | established |  |
-| `ure_ssp_err_cmd_wrd` | 0xb060 | unknown | 64 |  |  | unknown | established |  |
-| `ure_ssp_err_addr` | 0xb068 | unknown | 64 |  |  | unknown | established |  |
-| `ure_page_map` | 0xb070 | unknown | 64 |  |  | unknown | established |  |
-| `ure_dir_map` | 0xb078 | rw | 64 | 2 |  | unknown | established |  |
-| `ure_pipe_sel1` | 0xb088 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pipe_mask1` | 0xb090 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pipe_sel2` | 0xb098 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pipe_mask2` | 0xb0a0 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie1_credits_sent` | 0xb0a8 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie1_credits_used` | 0xb0b0 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie1_credit_limit` | 0xb0b8 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie2_credits_sent` | 0xb0c0 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie2_credits_used` | 0xb0c8 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie2_credit_limit` | 0xb0d0 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie_force_credit` | 0xb0d8 | unknown | 64 |  |  | unknown | established |  |
-| `ure_rd_tnum_val` | 0xb0e0 | unknown | 64 |  |  | unknown | established |  |
-| `ure_rd_tnum_rsp_rcvd` | 0xb0e8 | unknown | 64 |  |  | unknown | established |  |
-| `ure_rd_tnum_esent_timer` | 0xb0f0 | unknown | 64 |  |  | unknown | established |  |
-| `ure_rd_tnum_error` | 0xb0f8 | unknown | 64 |  |  | unknown | established |  |
-| `ure_rd_tnum_first_cl` | 0xb100 | unknown | 64 |  |  | unknown | established |  |
-| `ure_rd_tnum_link_buf` | 0xb108 | unknown | 64 |  |  | unknown | established |  |
-| `ure_wr_tnum_val` | 0xb110 | unknown | 64 |  |  | unknown | established |  |
-| `ure_sram_err_addr0` | 0xb118 | unknown | 64 |  |  | unknown | established |  |
-| `ure_sram_err_addr1` | 0xb120 | unknown | 64 |  |  | unknown | established |  |
-| `ure_sram_err_addr2` | 0xb128 | unknown | 64 |  |  | unknown | established |  |
-| `ure_sram_rd_addr0` | 0xb130 | unknown | 64 |  |  | unknown | established |  |
-| `ure_sram_rd_addr1` | 0xb138 | unknown | 64 |  |  | unknown | established |  |
-| `ure_sram_rd_addr2` | 0xb140 | unknown | 64 |  |  | unknown | established |  |
-| `ure_sram_wr_addr0` | 0xb148 | unknown | 64 |  |  | unknown | established |  |
-| `ure_sram_wr_addr1` | 0xb150 | unknown | 64 |  |  | unknown | established |  |
-| `ure_sram_wr_addr2` | 0xb158 | unknown | 64 |  |  | unknown | established |  |
-| `ure_buf_flush10` | 0xb160 | unknown | 64 |  |  | unknown | established |  |
-| `ure_buf_flush11` | 0xb168 | unknown | 64 |  |  | unknown | established |  |
-| `ure_buf_flush12` | 0xb170 | unknown | 64 |  |  | unknown | established |  |
-| `ure_buf_flush13` | 0xb178 | unknown | 64 |  |  | unknown | established |  |
-| `ure_buf_flush20` | 0xb180 | unknown | 64 |  |  | unknown | established |  |
-| `ure_buf_flush21` | 0xb188 | unknown | 64 |  |  | unknown | established |  |
-| `ure_buf_flush22` | 0xb190 | unknown | 64 |  |  | unknown | established |  |
-| `ure_buf_flush23` | 0xb198 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie_control1` | 0xb1a0 | unknown | 64 |  |  | unknown | established |  |
-| `ure_pcie_control2` | 0xb1a8 | unknown | 64 |  |  | unknown | established |  |
-| `ure_maint_ups_dat1_data63_0` | 0xc000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_dat1_data127_64` | 0xd000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_dat1_parity` | 0xe000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_hdr1_data63_0` | 0xf000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_hdr1_data127_64` | 0x10000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_hdr1_parity` | 0x11000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_dat2_data63_0` | 0x12000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_dat2_data127_64` | 0x13000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_dat2_parity` | 0x14000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_hdr2_data63_0` | 0x15000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_hdr2_data127_64` | 0x16000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_ups_hdr2_parity` | 0x17000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_dns_dat_data63_0` | 0x18000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_dns_dat_data127_64` | 0x19000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_dns_dat_parity` | 0x1a000 | unknown | 64 | 512 |  | unknown | established |  |
-| `ure_maint_dns_hdr_data31_0` | 0x1b000 | unknown | 64 | 64 |  | unknown | established |  |
-| `ure_maint_dns_hdr_data95_32` | 0x1b200 | unknown | 64 | 64 |  | unknown | established |  |
-| `ure_maint_dns_hdr_parity` | 0x1b400 | unknown | 64 | 64 |  | unknown | established |  |
-| `ure_maint_rci_data41_0` | 0x1b600 | unknown | 64 | 64 |  | unknown | established |  |
-| `ure_maint_rci_data69_42` | 0x1b800 | unknown | 64 | 64 |  | unknown | established |  |
-| `ure_maint_rspq` | 0x1ba00 | unknown | 64 | 64 |  | unknown | established |  |
-| `adm_maint_bap_buf_data63_0` | 0x24000 | unknown | 64 | 258 |  | unknown | established |  |
-| `adm_maint_bap_buf_data127_64` | 0x24810 | unknown | 64 | 258 |  | unknown | established |  |
-| `adm_maint_bap_buf_parity` | 0x25020 | unknown | 64 | 258 |  | unknown | established |  |
-| `ure_ate40` | 0x30000 | unknown | 64 | 4096 |  | unknown | established |  |
-| `ure_ate3240` | 0x38000 | unknown | 64 | 2048 |  | unknown | established |  |
-| `dre_dyn_credit_status1` | 0x40010 | unknown | 64 |  |  | unknown | established |  |
-| `dre_dyn_credit_status2` | 0x40018 | unknown | 64 |  |  | unknown | established |  |
-| `dre_last_credit_status1` | 0x40020 | unknown | 64 |  |  | unknown | established |  |
-| `dre_last_credit_status2` | 0x40028 | unknown | 64 |  |  | unknown | established |  |
-| `dre_credit_limit1` | 0x40030 | unknown | 64 |  |  | unknown | established |  |
-| `dre_credit_limit2` | 0x40038 | unknown | 64 |  |  | unknown | established |  |
-| `dre_force_credit1` | 0x40040 | unknown | 64 |  |  | unknown | established |  |
-| `dre_force_credit2` | 0x40048 | unknown | 64 |  |  | unknown | established |  |
-| `dre_debug_mux1` | 0x40050 | unknown | 64 |  |  | unknown | established |  |
-| `dre_debug_mux2` | 0x40058 | unknown | 64 |  |  | unknown | established |  |
-| `dre_ssp_err_cmd_wrd` | 0x40060 | unknown | 64 |  |  | unknown | established |  |
-| `dre_ssp_err_addr` | 0x40068 | unknown | 64 |  |  | unknown | established |  |
-| `dre_comp_err_cmd_wrd` | 0x40070 | unknown | 64 |  |  | unknown | established |  |
-| `dre_comp_err_addr` | 0x40078 | rw | 64 |  |  | unknown | established |  |
-| `dre_req_status` | 0x40080 | unknown | 64 |  |  | unknown | established |  |
-| `dre_config1` | 0x40088 | unknown | 64 |  |  | unknown | established |  |
-| `dre_config2` | 0x40090 | unknown | 64 |  |  | unknown | established |  |
-| `dre_config_req_status` | 0x40098 | unknown | 64 |  |  | unknown | established |  |
-| `dre_dyn_fifo` | 0x40100 | unknown | 64 |  |  | unknown | established |  |
-| `dre_last_fifo` | 0x40120 | unknown | 64 |  |  | unknown | established |  |
-| `dre_maint_ds_head_q_data63_0` | 0x40200 | unknown | 64 | 32 |  | unknown | established |  |
-| `dre_maint_ds_head_q_data127_64` | 0x40300 | unknown | 64 | 32 |  | unknown | established |  |
-| `dre_maint_ds_head_q_parity` | 0x40400 | unknown | 64 | 32 |  | unknown | established |  |
-| `dre_maint_ds_data_q_data63_0` | 0x41000 | unknown | 64 | 256 |  | unknown | established |  |
-| `dre_maint_ds_data_q_data127_64` | 0x42000 | unknown | 64 | 256 |  | unknown | established |  |
-| `dre_maint_ds_data_q_parity` | 0x43000 | unknown | 64 | 256 |  | unknown | established |  |
-| `dre_maint_ure_us_rsp_q_data63_0` | 0x44000 | unknown | 64 | 8 |  | unknown | established |  |
-| `dre_maint_ure_us_rsp_q_data127_64` | 0x44100 | unknown | 64 | 8 |  | unknown | established |  |
-| `dre_maint_ure_us_rsp_q_parity` | 0x44200 | unknown | 64 | 8 |  | unknown | established |  |
-| `dre_maint_us_wrt_rsp` | 0x44300 | unknown | 64 | 32 |  | unknown | established |  |
+| `adm_id` | 0x0 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_dyn_credit_status` | 0x10 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_last_credit_status` | 0x18 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_credit_limit` | 0x20 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_force_credit` | 0x28 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_control` | 0x30 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_mmr_chn_timeout` | 0x38 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_ure_timeout` | 0x40 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_dre_timeout` | 0x48 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_debug_sel` | 0x50 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_int_status` | 0x58 | r | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_int_status_alias` | 0x60 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_int_mask` | 0x68 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_int_pending` | 0x70 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_force_int` | 0x78 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ure_ups_buf_barrier_flush` | 0x80 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_int_dest` | 0x88 | unknown | 64 | 15 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_error_summary` | 0x100 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_error_summary_alias` | 0x108 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_error_mask` | 0x110 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_first_error` | 0x118 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_error_overflow` | 0x120 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_error_overflow_alias` | 0x128 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_tnum_error` | 0x140 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_mmr_err_detail` | 0x148 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_msg_sram_perr_detail` | 0x150 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_bap_sram_perr_detail` | 0x158 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ce_sram_perr_detail` | 0x160 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ce_credit_oflow_detail` | 0x168 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_tx_link_idle_max_timer` | 0x170 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_pcie_debug_sel` | 0x178 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_pcie_debug_sel_top` | 0x200 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_pcie_debug_lat_sel_lo_top` | 0x208 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_pcie_debug_lat_sel_hi_top` | 0x210 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_pcie_debug_trig_sel_top` | 0x218 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_pcie_debug_trig_lat_sel_lo_top` | 0x220 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_pcie_debug_trig_lat_sel_hi_top` | 0x228 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_pcie_trig_compare_top` | 0x230 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_pcie_trig_compare_en_top` | 0x238 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_debug_sel_top` | 0x240 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_debug_lat_sel_lo_top` | 0x248 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_debug_lat_sel_hi_top` | 0x250 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_debug_trig_sel_top` | 0x258 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_debug_trig_lat_sel_lo_top` | 0x260 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_debug_trig_lat_sel_hi_top` | 0x268 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_trig_compare_top` | 0x270 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_ssp_trig_compare_en_top` | 0x278 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_bap_ctrl` | 0x400 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `msg_buf_data63_0` | 0x800 | unknown | 64 | 35 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `msg_buf_data127_64` | 0xa00 | unknown | 64 | 35 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `msg_buf_parity` | 0xc00 | unknown | 64 | 35 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lpu_id` | 0x2000 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rst` | 0x2008 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_dbg_stat` | 0x2010 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_dbg_cfg` | 0x2018 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_ctrl` | 0x2020 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_stat` | 0x2028 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_int_and_stat` | 0x2040 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_int_mask` | 0x2048 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_perf_cnt_sel` | 0x2100 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_perf_cnt_ctrl` | 0x2110 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_perf_cnt1` | 0x2120 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_perf_cnt1_test` | 0x2128 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_perf_cnt2` | 0x2130 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_perf_cnt2_test` | 0x2138 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_lyr_cfg` | 0x2200 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_lyr_status` | 0x2208 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_lyr_int_stat` | 0x2210 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_ly_int_stat_test` | 0x2218 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_lk_ly_int_stat_mask` | 0x2220 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_fc_upd_ctl` | 0x2240 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_flw_ctl_upd_to_timer` | 0x2260 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_flw_ctl_upd_timer0` | 0x2268 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_flw_ctl_upd_timer1` | 0x2270 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_freq_nak_lat_thrsh` | 0x2400 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ack_nak_lat_tmr` | 0x2408 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rply_tmr_thr` | 0x2410 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rply_tmr` | 0x2418 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rply_num_stat` | 0x2420 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rty_buf_max_addr` | 0x2428 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rty_fifo_ptr` | 0x2430 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rty_fifo_rd_wr_ptr` | 0x2438 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rty_fifo_cred` | 0x2440 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_seq_cnt` | 0x2448 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ack_sent_seq_num` | 0x2450 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_seq_cnt_fifo_max_addr` | 0x2458 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_seq_cnt_fifo_ptr` | 0x2460 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_seq_cnt_rd_wr_ptr` | 0x2468 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_tx_lk_ts_ctl` | 0x2470 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_mem_addr_ctl` | 0x2480 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_mem_d_ld0` | 0x2488 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_mem_d_ld1` | 0x2490 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_mem_d_ld2` | 0x2498 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_mem_d_ld3` | 0x24a0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_mem_d_ld4` | 0x24a8 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rty_d_cnt` | 0x24c0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_seq_buf_cnt` | 0x24c8 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_seq_buf_bt_d` | 0x24d0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ack_lat_thr` | 0x24e0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_nxt_rcv_seq_1_cntr` | 0x2500 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_unsp_dllp_rcvd` | 0x2508 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rcv_lk_ts_ctl` | 0x2510 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_phy_lyr_cfg` | 0x2600 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_phy_lyr_int_stat` | 0x2610 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_phy_lyr_int_stat_test` | 0x2618 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_phy_lyr_int_mask` | 0x2620 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rcv_phy_cfg` | 0x2680 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rcv_phy_stat1` | 0x2688 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rcv_phy_stat2` | 0x2690 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rcv_phy_stat3` | 0x2698 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rcv_phy_int_stat` | 0x26a0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rcv_phy_int_stat_test` | 0x26a8 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_rcv_phy_int_mask` | 0x26b0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_tx_phy_cfg` | 0x2700 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_tx_phy_stat` | 0x2708 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_tx_phy_int_stat` | 0x2710 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_tx_phy_int_stat_test` | 0x2718 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_tx_phy_int_mask` | 0x2720 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_tx_phy_stat2` | 0x2728 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_cfg1` | 0x2780 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_cfg2` | 0x2788 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_cfg3` | 0x2790 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_cfg4` | 0x2798 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_cfg5` | 0x27a0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_stat1` | 0x27a8 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_stat2` | 0x27b0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_int_stat` | 0x27b8 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_int_stat_test` | 0x27c0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_int_mask` | 0x27c8 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_ltssm_stat_wr_en` | 0x27d0 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_cfg1` | 0x2800 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_cfg2` | 0x2808 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_cfg3` | 0x2810 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_cfg4` | 0x2818 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_stat` | 0x2820 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_int_stat` | 0x2828 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_int_stat_test` | 0x2830 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_int_mask` | 0x2838 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_pwr_dn1` | 0x2840 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `lsi_gb_pwr_dn2` | 0x2848 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `crm_debug_mux` | 0x4050 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `crm_ssp_err_cmd_wrd` | 0x4060 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `crm_ssp_err_addr` | 0x4068 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `crm_ssp_err_syn` | 0x4070 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `cxm_dyn_credit_status` | 0x5010 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `cxm_last_credit_status` | 0x5018 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `cxm_credit_limit` | 0x5020 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `cxm_force_credit` | 0x5028 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `cxm_disable_bypass` | 0x5030 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `cxm_debug_mux` | 0x5050 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dtl_dtdr_credit_limit` | 0x6000 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dtl_dtdr_credit_force` | 0x6008 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dtl_dyn_credit_status` | 0x6010 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dtl_dtl_last_credit_stat` | 0x6018 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dtl_dtl_ctrl` | 0x6020 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dtl_debug_sel` | 0x6050 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `utl_utl_ctrl` | 0x7000 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `utl_debug_sel` | 0x7008 | unknown | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_dyn_credit_status` | 0xb010 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_last_credit_status` | 0xb018 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_credit_limit` | 0xb020 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_control` | 0xb030 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_status` | 0xb038 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_debug_sel` | 0xb050 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie_debug_sel` | 0xb058 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_ssp_err_cmd_wrd` | 0xb060 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_ssp_err_addr` | 0xb068 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_page_map` | 0xb070 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_dir_map` | 0xb078 | rw | 64 | 2 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pipe_sel1` | 0xb088 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pipe_mask1` | 0xb090 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pipe_sel2` | 0xb098 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pipe_mask2` | 0xb0a0 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie1_credits_sent` | 0xb0a8 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie1_credits_used` | 0xb0b0 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie1_credit_limit` | 0xb0b8 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie2_credits_sent` | 0xb0c0 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie2_credits_used` | 0xb0c8 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie2_credit_limit` | 0xb0d0 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie_force_credit` | 0xb0d8 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_rd_tnum_val` | 0xb0e0 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_rd_tnum_rsp_rcvd` | 0xb0e8 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_rd_tnum_esent_timer` | 0xb0f0 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_rd_tnum_error` | 0xb0f8 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_rd_tnum_first_cl` | 0xb100 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_rd_tnum_link_buf` | 0xb108 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_wr_tnum_val` | 0xb110 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_sram_err_addr0` | 0xb118 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_sram_err_addr1` | 0xb120 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_sram_err_addr2` | 0xb128 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_sram_rd_addr0` | 0xb130 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_sram_rd_addr1` | 0xb138 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_sram_rd_addr2` | 0xb140 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_sram_wr_addr0` | 0xb148 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_sram_wr_addr1` | 0xb150 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_sram_wr_addr2` | 0xb158 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_buf_flush10` | 0xb160 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_buf_flush11` | 0xb168 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_buf_flush12` | 0xb170 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_buf_flush13` | 0xb178 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_buf_flush20` | 0xb180 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_buf_flush21` | 0xb188 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_buf_flush22` | 0xb190 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_buf_flush23` | 0xb198 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie_control1` | 0xb1a0 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_pcie_control2` | 0xb1a8 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_dat1_data63_0` | 0xc000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_dat1_data127_64` | 0xd000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_dat1_parity` | 0xe000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_hdr1_data63_0` | 0xf000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_hdr1_data127_64` | 0x10000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_hdr1_parity` | 0x11000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_dat2_data63_0` | 0x12000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_dat2_data127_64` | 0x13000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_dat2_parity` | 0x14000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_hdr2_data63_0` | 0x15000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_hdr2_data127_64` | 0x16000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_ups_hdr2_parity` | 0x17000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_dns_dat_data63_0` | 0x18000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_dns_dat_data127_64` | 0x19000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_dns_dat_parity` | 0x1a000 | unknown | 64 | 512 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_dns_hdr_data31_0` | 0x1b000 | unknown | 64 | 64 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_dns_hdr_data95_32` | 0x1b200 | unknown | 64 | 64 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_dns_hdr_parity` | 0x1b400 | unknown | 64 | 64 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_rci_data41_0` | 0x1b600 | unknown | 64 | 64 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_rci_data69_42` | 0x1b800 | unknown | 64 | 64 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_maint_rspq` | 0x1ba00 | unknown | 64 | 64 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_maint_bap_buf_data63_0` | 0x24000 | unknown | 64 | 258 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_maint_bap_buf_data127_64` | 0x24810 | unknown | 64 | 258 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `adm_maint_bap_buf_parity` | 0x25020 | unknown | 64 | 258 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_ate40` | 0x30000 | unknown | 64 | 4096 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `ure_ate3240` | 0x38000 | unknown | 64 | 2048 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_dyn_credit_status1` | 0x40010 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_dyn_credit_status2` | 0x40018 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_last_credit_status1` | 0x40020 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_last_credit_status2` | 0x40028 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_credit_limit1` | 0x40030 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_credit_limit2` | 0x40038 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_force_credit1` | 0x40040 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_force_credit2` | 0x40048 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_debug_mux1` | 0x40050 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_debug_mux2` | 0x40058 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_ssp_err_cmd_wrd` | 0x40060 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_ssp_err_addr` | 0x40068 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_comp_err_cmd_wrd` | 0x40070 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_comp_err_addr` | 0x40078 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_req_status` | 0x40080 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_config1` | 0x40088 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_config2` | 0x40090 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_config_req_status` | 0x40098 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_dyn_fifo` | 0x40100 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_last_fifo` | 0x40120 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_ds_head_q_data63_0` | 0x40200 | unknown | 64 | 32 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_ds_head_q_data127_64` | 0x40300 | unknown | 64 | 32 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_ds_head_q_parity` | 0x40400 | unknown | 64 | 32 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_ds_data_q_data63_0` | 0x41000 | unknown | 64 | 256 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_ds_data_q_data127_64` | 0x42000 | unknown | 64 | 256 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_ds_data_q_parity` | 0x43000 | unknown | 64 | 256 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_ure_us_rsp_q_data63_0` | 0x44000 | unknown | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_ure_us_rsp_q_data127_64` | 0x44100 | unknown | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_ure_us_rsp_q_parity` | 0x44200 | unknown | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `dre_maint_us_wrt_rsp` | 0x44300 | unknown | 64 | 32 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
 
 ### Register `adm_id`
 
@@ -324,26 +325,26 @@ Interrupt status. Bit n is the interrupt source named by the header (error, link
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23 | `port2_pm_pme_msg` | established |  |  |  |
-| 22 | `port1_pm_pme_msg` | established |  |  |  |
-| 17 | `pcie_msg_slot_3` | established |  |  |  |
-| 16 | `pcie_msg_slot_2` | established |  |  |  |
-| 15 | `pcie_msg_slot_1` | established |  |  |  |
-| 14 | `pcie_msg_slot_0` | established |  |  |  |
-| 13 | `port2_intd` | established |  |  |  |
-| 12 | `port2_intc` | established |  |  |  |
-| 11 | `port2_intb` | established |  |  |  |
-| 10 | `port2_inta` | established |  |  |  |
-| 9 | `port1_intd` | established |  |  |  |
-| 8 | `port1_intc` | established |  |  |  |
-| 7 | `port1_intb` | established |  |  |  |
-| 6 | `port1_inta` | established |  |  |  |
-| 5 | `port2_hotplug_event` | established |  |  |  |
-| 4 | `port1_hotplug_event` | established |  |  |  |
-| 3 | `pcie_error` | established |  |  |  |
-| 2 | `lsi2_ip_error` | established |  |  |  |
-| 1 | `lsi1_ip_error` | established |  |  |  |
-| 0 | `ce_error` | established |  |  |  |
+| 23 | `port2_pm_pme_msg` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 22 | `port1_pm_pme_msg` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 17 | `pcie_msg_slot_3` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 16 | `pcie_msg_slot_2` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15 | `pcie_msg_slot_1` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 14 | `pcie_msg_slot_0` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 13 | `port2_intd` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 12 | `port2_intc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 11 | `port2_intb` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 10 | `port2_inta` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 9 | `port1_intd` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 8 | `port1_intc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7 | `port1_intb` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 6 | `port1_inta` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 5 | `port2_hotplug_event` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `port1_hotplug_event` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3 | `pcie_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `lsi2_ip_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `lsi1_ip_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `ce_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `adm_int_status_alias`
 
@@ -351,26 +352,26 @@ Interrupt status alias. The provider sets every bit through it at attach to clea
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23 | `port2_pm_pme_msg` | inferred |  |  |  |
-| 22 | `port1_pm_pme_msg` | inferred |  |  |  |
-| 17 | `pcie_msg_slot_3` | inferred |  |  |  |
-| 16 | `pcie_msg_slot_2` | inferred |  |  |  |
-| 15 | `pcie_msg_slot_1` | inferred |  |  |  |
-| 14 | `pcie_msg_slot_0` | inferred |  |  |  |
-| 13 | `port2_intd` | inferred |  |  |  |
-| 12 | `port2_intc` | inferred |  |  |  |
-| 11 | `port2_intb` | inferred |  |  |  |
-| 10 | `port2_inta` | inferred |  |  |  |
-| 9 | `port1_intd` | inferred |  |  |  |
-| 8 | `port1_intc` | inferred |  |  |  |
-| 7 | `port1_intb` | inferred |  |  |  |
-| 6 | `port1_inta` | inferred |  |  |  |
-| 5 | `port2_hotplug_event` | inferred |  |  |  |
-| 4 | `port1_hotplug_event` | inferred |  |  |  |
-| 3 | `pcie_error` | inferred |  |  |  |
-| 2 | `lsi2_ip_error` | inferred |  |  |  |
-| 1 | `lsi1_ip_error` | inferred |  |  |  |
-| 0 | `ce_error` | inferred |  |  |  |
+| 23 | `port2_pm_pme_msg` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 22 | `port1_pm_pme_msg` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 17 | `pcie_msg_slot_3` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 16 | `pcie_msg_slot_2` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15 | `pcie_msg_slot_1` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 14 | `pcie_msg_slot_0` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 13 | `port2_intd` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 12 | `port2_intc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 11 | `port2_intb` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 10 | `port2_inta` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 9 | `port1_intd` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 8 | `port1_intc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7 | `port1_intb` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 6 | `port1_inta` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 5 | `port2_hotplug_event` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `port1_hotplug_event` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3 | `pcie_error` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `lsi2_ip_error` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `lsi1_ip_error` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `ce_error` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `adm_int_mask`
 
@@ -378,26 +379,26 @@ Interrupt mask. The provider sets a source bit, writes its destination, then cle
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23 | `port2_pm_pme_msg` | established |  |  |  |
-| 22 | `port1_pm_pme_msg` | established |  |  |  |
-| 17 | `pcie_msg_slot_3` | established |  |  |  |
-| 16 | `pcie_msg_slot_2` | established |  |  |  |
-| 15 | `pcie_msg_slot_1` | established |  |  |  |
-| 14 | `pcie_msg_slot_0` | established |  |  |  |
-| 13 | `port2_intd` | established |  |  |  |
-| 12 | `port2_intc` | established |  |  |  |
-| 11 | `port2_intb` | established |  |  |  |
-| 10 | `port2_inta` | established |  |  |  |
-| 9 | `port1_intd` | established |  |  |  |
-| 8 | `port1_intc` | established |  |  |  |
-| 7 | `port1_intb` | established |  |  |  |
-| 6 | `port1_inta` | established |  |  |  |
-| 5 | `port2_hotplug_event` | established |  |  |  |
-| 4 | `port1_hotplug_event` | established |  |  |  |
-| 3 | `pcie_error` | established |  |  |  |
-| 2 | `lsi2_ip_error` | established |  |  |  |
-| 1 | `lsi1_ip_error` | established |  |  |  |
-| 0 | `ce_error` | established |  |  |  |
+| 23 | `port2_pm_pme_msg` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 22 | `port1_pm_pme_msg` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 17 | `pcie_msg_slot_3` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 16 | `pcie_msg_slot_2` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15 | `pcie_msg_slot_1` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 14 | `pcie_msg_slot_0` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 13 | `port2_intd` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 12 | `port2_intc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 11 | `port2_intb` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 10 | `port2_inta` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 9 | `port1_intd` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 8 | `port1_intc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7 | `port1_intb` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 6 | `port1_inta` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 5 | `port2_hotplug_event` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `port1_hotplug_event` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3 | `pcie_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `lsi2_ip_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `lsi1_ip_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `ce_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `adm_int_pending`
 
@@ -409,15 +410,15 @@ Force interrupt. Bits 0 to 7 force INTA to INTD of port 1 then port 2; bit 8 for
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 8 | `always` | established |  |  |  |
-| 7 | `port2_intd` | established |  |  |  |
-| 6 | `port2_intc` | established |  |  |  |
-| 5 | `port2_intb` | established |  |  |  |
-| 4 | `port2_inta` | established |  |  |  |
-| 3 | `port1_intd` | established |  |  |  |
-| 2 | `port1_intc` | established |  |  |  |
-| 1 | `port1_intb` | established |  |  |  |
-| 0 | `port1_inta` | established |  |  |  |
+| 8 | `always` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7 | `port2_intd` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 6 | `port2_intc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 5 | `port2_intb` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `port2_inta` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3 | `port1_intd` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `port1_intc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `port1_intb` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `port1_inta` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `adm_ure_ups_buf_barrier_flush`
 
@@ -425,14 +426,14 @@ Name and offset are the vendor header's definition (struct member ce_adm_ure_ups
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `port2_pipe3` | inferred |  |  |  |
-| 27:24 | `port2_pipe2` | inferred |  |  |  |
-| 23:20 | `port2_pipe1` | inferred |  |  |  |
-| 19:16 | `port2_pipe0` | inferred |  |  |  |
-| 15:12 | `port1_pipe3` | inferred |  |  |  |
-| 11:8 | `port1_pipe2` | inferred |  |  |  |
-| 7:4 | `port1_pipe1` | inferred |  |  |  |
-| 3:0 | `port1_pipe0` | inferred |  |  |  |
+| 31:28 | `port2_pipe3` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 27:24 | `port2_pipe2` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 23:20 | `port2_pipe1` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 19:16 | `port2_pipe0` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15:12 | `port1_pipe3` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 11:8 | `port1_pipe2` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7:4 | `port1_pipe1` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3:0 | `port1_pipe0` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `adm_int_dest`
 
@@ -442,7 +443,7 @@ Array of 15 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:56 | `vector` | inferred |  |  |  |
+| 63:56 | `vector` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `adm_error_summary`
 
@@ -450,68 +451,68 @@ Name and offset are the vendor header's definition (struct member ce_adm_error_s
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 61 | `port2_pcie_fat_err` | established |  |  |  |
-| 60 | `port2_pcie_nfat_err` | established |  |  |  |
-| 59 | `port2_pcie_cor_err` | established |  |  |  |
-| 58 | `port1_pcie_fat_err` | established |  |  |  |
-| 57 | `port1_pcie_nfat_err` | established |  |  |  |
-| 56 | `port1_pcie_cor_err` | established |  |  |  |
-| 55 | `dtl2_posted_d_cred_max_err` | established |  |  |  |
-| 54 | `dtl2_posted_hd_cred_max_err` | established |  |  |  |
-| 53 | `dtl2_nposted_d_cred_max_err` | established |  |  |  |
-| 52 | `dtl2_nposted_hd_cred_max_err` | established |  |  |  |
-| 51 | `dtl2_comp_d_cred_max_err` | established |  |  |  |
-| 50 | `dtl2_comp_hd_cred_max_err` | established |  |  |  |
-| 49 | `dtl2_inf_nposted_cred_updt_err` | established |  |  |  |
-| 48 | `dtl2_inf_posted_cred_updt_err` | established |  |  |  |
-| 47 | `dtl2_inf_compl_cred_updt_err` | established |  |  |  |
-| 46 | `dtl2_min_pdata_credit_err` | established |  |  |  |
-| 45 | `dtl1_posted_d_cred_max_err` | established |  |  |  |
-| 44 | `dtl1_posted_hd_cred_max_err` | established |  |  |  |
-| 43 | `dtl1_nposted_d_cred_max_err` | established |  |  |  |
-| 42 | `dtl1_nposted_hd_cred_max_err` | established |  |  |  |
-| 41 | `dtl1_comp_d_cred_max_err` | established |  |  |  |
-| 40 | `dtl1_comp_hd_cred_max_err` | established |  |  |  |
-| 39 | `dtl1_inf_nposted_cred_updt_err` | established |  |  |  |
-| 38 | `dtl1_inf_posted_cred_updt_err` | established |  |  |  |
-| 37 | `dtl1_inf_compl_cred_updt_err` | established |  |  |  |
-| 36 | `dtl1_min_pdata_credit_err` | established |  |  |  |
-| 35 | `adm_sram_pe` | established |  |  |  |
-| 34 | `adm_credit_oflow` | established |  |  |  |
-| 33 | `mmr_addr_error` | established |  |  |  |
-| 32 | `mmr_access_error` | established |  |  |  |
-| 31 | `adm_ssp_req_timeout` | established |  |  |  |
-| 30 | `adm_ssp_rsp_unexp` | established |  |  |  |
-| 29 | `ure_sram_pe` | established |  |  |  |
-| 28 | `ure_credit_oflow` | established |  |  |  |
-| 27 | `ure_ate40_page_fault` | established |  |  |  |
-| 26 | `ure_ate3240_page_fault` | established |  |  |  |
-| 25 | `ure_ssp_rd_req_timeout` | established |  |  |  |
-| 24 | `ure_ssp_wr_req_timeout` | established |  |  |  |
-| 23 | `ure_ssp_rsp_unexp` | established |  |  |  |
-| 22 | `ssp_rsp_sideband` | established |  |  |  |
-| 21 | `ssp_rsp_short` | established |  |  |  |
-| 20 | `ssp_rsp_long` | established |  |  |  |
-| 19 | `ssp_rsp_invalid` | established |  |  |  |
-| 18 | `dre_sram_pe` | established |  |  |  |
-| 17 | `dre_credit_oflow` | established |  |  |  |
-| 16 | `pcie_err_compl` | established |  |  |  |
-| 15 | `pcie_unexp_compl` | established |  |  |  |
-| 14 | `pcie_compl_timeout` | established |  |  |  |
-| 13 | `ssp_req_bad_be` | established |  |  |  |
-| 12 | `ssp_req_addr_err` | established |  |  |  |
-| 11 | `ssp_req_sideband` | established |  |  |  |
-| 10 | `ssp_req_short` | established |  |  |  |
-| 9 | `ssp_req_oflow` | established |  |  |  |
-| 8 | `ssp_req_long` | established |  |  |  |
-| 7 | `dre_ssp_req_inval` | established |  |  |  |
-| 6 | `cxm_credit_oflow` | established |  |  |  |
-| 5 | `ssp_mbe` | established |  |  |  |
-| 4 | `ssp_sbe` | established |  |  |  |
-| 3 | `ssp_protocol_error` | established |  |  |  |
-| 2 | `ssp_rsp_header` | established |  |  |  |
-| 1 | `ssp_req_header` | established |  |  |  |
-| 0 | `crm_ssp_req_invalid` | established |  |  |  |
+| 61 | `port2_pcie_fat_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 60 | `port2_pcie_nfat_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 59 | `port2_pcie_cor_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 58 | `port1_pcie_fat_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 57 | `port1_pcie_nfat_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 56 | `port1_pcie_cor_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 55 | `dtl2_posted_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 54 | `dtl2_posted_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 53 | `dtl2_nposted_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 52 | `dtl2_nposted_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 51 | `dtl2_comp_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 50 | `dtl2_comp_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 49 | `dtl2_inf_nposted_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 48 | `dtl2_inf_posted_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 47 | `dtl2_inf_compl_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 46 | `dtl2_min_pdata_credit_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 45 | `dtl1_posted_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 44 | `dtl1_posted_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 43 | `dtl1_nposted_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 42 | `dtl1_nposted_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 41 | `dtl1_comp_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 40 | `dtl1_comp_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 39 | `dtl1_inf_nposted_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 38 | `dtl1_inf_posted_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 37 | `dtl1_inf_compl_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 36 | `dtl1_min_pdata_credit_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 35 | `adm_sram_pe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 34 | `adm_credit_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 33 | `mmr_addr_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 32 | `mmr_access_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 31 | `adm_ssp_req_timeout` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 30 | `adm_ssp_rsp_unexp` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 29 | `ure_sram_pe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 28 | `ure_credit_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 27 | `ure_ate40_page_fault` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 26 | `ure_ate3240_page_fault` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 25 | `ure_ssp_rd_req_timeout` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 24 | `ure_ssp_wr_req_timeout` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 23 | `ure_ssp_rsp_unexp` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 22 | `ssp_rsp_sideband` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 21 | `ssp_rsp_short` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 20 | `ssp_rsp_long` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 19 | `ssp_rsp_invalid` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 18 | `dre_sram_pe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 17 | `dre_credit_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 16 | `pcie_err_compl` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15 | `pcie_unexp_compl` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 14 | `pcie_compl_timeout` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 13 | `ssp_req_bad_be` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 12 | `ssp_req_addr_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 11 | `ssp_req_sideband` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 10 | `ssp_req_short` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 9 | `ssp_req_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 8 | `ssp_req_long` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7 | `dre_ssp_req_inval` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 6 | `cxm_credit_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 5 | `ssp_mbe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `ssp_sbe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3 | `ssp_protocol_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `ssp_rsp_header` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `ssp_req_header` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `crm_ssp_req_invalid` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `adm_error_summary_alias`
 
@@ -519,68 +520,68 @@ Error summary alias. The provider sets every bit through it at attach to clear t
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 61 | `port2_pcie_fat_err` | inferred |  |  |  |
-| 60 | `port2_pcie_nfat_err` | inferred |  |  |  |
-| 59 | `port2_pcie_cor_err` | inferred |  |  |  |
-| 58 | `port1_pcie_fat_err` | inferred |  |  |  |
-| 57 | `port1_pcie_nfat_err` | inferred |  |  |  |
-| 56 | `port1_pcie_cor_err` | inferred |  |  |  |
-| 55 | `dtl2_posted_d_cred_max_err` | inferred |  |  |  |
-| 54 | `dtl2_posted_hd_cred_max_err` | inferred |  |  |  |
-| 53 | `dtl2_nposted_d_cred_max_err` | inferred |  |  |  |
-| 52 | `dtl2_nposted_hd_cred_max_err` | inferred |  |  |  |
-| 51 | `dtl2_comp_d_cred_max_err` | inferred |  |  |  |
-| 50 | `dtl2_comp_hd_cred_max_err` | inferred |  |  |  |
-| 49 | `dtl2_inf_nposted_cred_updt_err` | inferred |  |  |  |
-| 48 | `dtl2_inf_posted_cred_updt_err` | inferred |  |  |  |
-| 47 | `dtl2_inf_compl_cred_updt_err` | inferred |  |  |  |
-| 46 | `dtl2_min_pdata_credit_err` | inferred |  |  |  |
-| 45 | `dtl1_posted_d_cred_max_err` | inferred |  |  |  |
-| 44 | `dtl1_posted_hd_cred_max_err` | inferred |  |  |  |
-| 43 | `dtl1_nposted_d_cred_max_err` | inferred |  |  |  |
-| 42 | `dtl1_nposted_hd_cred_max_err` | inferred |  |  |  |
-| 41 | `dtl1_comp_d_cred_max_err` | inferred |  |  |  |
-| 40 | `dtl1_comp_hd_cred_max_err` | inferred |  |  |  |
-| 39 | `dtl1_inf_nposted_cred_updt_err` | inferred |  |  |  |
-| 38 | `dtl1_inf_posted_cred_updt_err` | inferred |  |  |  |
-| 37 | `dtl1_inf_compl_cred_updt_err` | inferred |  |  |  |
-| 36 | `dtl1_min_pdata_credit_err` | inferred |  |  |  |
-| 35 | `adm_sram_pe` | inferred |  |  |  |
-| 34 | `adm_credit_oflow` | inferred |  |  |  |
-| 33 | `mmr_addr_error` | inferred |  |  |  |
-| 32 | `mmr_access_error` | inferred |  |  |  |
-| 31 | `adm_ssp_req_timeout` | inferred |  |  |  |
-| 30 | `adm_ssp_rsp_unexp` | inferred |  |  |  |
-| 29 | `ure_sram_pe` | inferred |  |  |  |
-| 28 | `ure_credit_oflow` | inferred |  |  |  |
-| 27 | `ure_ate40_page_fault` | inferred |  |  |  |
-| 26 | `ure_ate3240_page_fault` | inferred |  |  |  |
-| 25 | `ure_ssp_rd_req_timeout` | inferred |  |  |  |
-| 24 | `ure_ssp_wr_req_timeout` | inferred |  |  |  |
-| 23 | `ure_ssp_rsp_unexp` | inferred |  |  |  |
-| 22 | `ssp_rsp_sideband` | inferred |  |  |  |
-| 21 | `ssp_rsp_short` | inferred |  |  |  |
-| 20 | `ssp_rsp_long` | inferred |  |  |  |
-| 19 | `ssp_rsp_invalid` | inferred |  |  |  |
-| 18 | `dre_sram_pe` | inferred |  |  |  |
-| 17 | `dre_credit_oflow` | inferred |  |  |  |
-| 16 | `pcie_err_compl` | inferred |  |  |  |
-| 15 | `pcie_unexp_compl` | inferred |  |  |  |
-| 14 | `pcie_compl_timeout` | inferred |  |  |  |
-| 13 | `ssp_req_bad_be` | inferred |  |  |  |
-| 12 | `ssp_req_addr_err` | inferred |  |  |  |
-| 11 | `ssp_req_sideband` | inferred |  |  |  |
-| 10 | `ssp_req_short` | inferred |  |  |  |
-| 9 | `ssp_req_oflow` | inferred |  |  |  |
-| 8 | `ssp_req_long` | inferred |  |  |  |
-| 7 | `dre_ssp_req_inval` | inferred |  |  |  |
-| 6 | `cxm_credit_oflow` | inferred |  |  |  |
-| 5 | `ssp_mbe` | inferred |  |  |  |
-| 4 | `ssp_sbe` | inferred |  |  |  |
-| 3 | `ssp_protocol_error` | inferred |  |  |  |
-| 2 | `ssp_rsp_header` | inferred |  |  |  |
-| 1 | `ssp_req_header` | inferred |  |  |  |
-| 0 | `crm_ssp_req_invalid` | inferred |  |  |  |
+| 61 | `port2_pcie_fat_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 60 | `port2_pcie_nfat_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 59 | `port2_pcie_cor_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 58 | `port1_pcie_fat_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 57 | `port1_pcie_nfat_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 56 | `port1_pcie_cor_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 55 | `dtl2_posted_d_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 54 | `dtl2_posted_hd_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 53 | `dtl2_nposted_d_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 52 | `dtl2_nposted_hd_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 51 | `dtl2_comp_d_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 50 | `dtl2_comp_hd_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 49 | `dtl2_inf_nposted_cred_updt_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 48 | `dtl2_inf_posted_cred_updt_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 47 | `dtl2_inf_compl_cred_updt_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 46 | `dtl2_min_pdata_credit_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 45 | `dtl1_posted_d_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 44 | `dtl1_posted_hd_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 43 | `dtl1_nposted_d_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 42 | `dtl1_nposted_hd_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 41 | `dtl1_comp_d_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 40 | `dtl1_comp_hd_cred_max_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 39 | `dtl1_inf_nposted_cred_updt_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 38 | `dtl1_inf_posted_cred_updt_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 37 | `dtl1_inf_compl_cred_updt_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 36 | `dtl1_min_pdata_credit_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 35 | `adm_sram_pe` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 34 | `adm_credit_oflow` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 33 | `mmr_addr_error` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 32 | `mmr_access_error` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 31 | `adm_ssp_req_timeout` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 30 | `adm_ssp_rsp_unexp` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 29 | `ure_sram_pe` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 28 | `ure_credit_oflow` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 27 | `ure_ate40_page_fault` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 26 | `ure_ate3240_page_fault` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 25 | `ure_ssp_rd_req_timeout` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 24 | `ure_ssp_wr_req_timeout` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 23 | `ure_ssp_rsp_unexp` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 22 | `ssp_rsp_sideband` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 21 | `ssp_rsp_short` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 20 | `ssp_rsp_long` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 19 | `ssp_rsp_invalid` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 18 | `dre_sram_pe` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 17 | `dre_credit_oflow` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 16 | `pcie_err_compl` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15 | `pcie_unexp_compl` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 14 | `pcie_compl_timeout` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 13 | `ssp_req_bad_be` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 12 | `ssp_req_addr_err` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 11 | `ssp_req_sideband` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 10 | `ssp_req_short` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 9 | `ssp_req_oflow` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 8 | `ssp_req_long` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7 | `dre_ssp_req_inval` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 6 | `cxm_credit_oflow` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 5 | `ssp_mbe` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `ssp_sbe` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3 | `ssp_protocol_error` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `ssp_rsp_header` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `ssp_req_header` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `crm_ssp_req_invalid` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `adm_error_mask`
 
@@ -588,68 +589,68 @@ Name and offset are the vendor header's definition (struct member ce_adm_error_m
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 61 | `port2_pcie_fat_err` | established |  |  |  |
-| 60 | `port2_pcie_nfat_err` | established |  |  |  |
-| 59 | `port2_pcie_cor_err` | established |  |  |  |
-| 58 | `port1_pcie_fat_err` | established |  |  |  |
-| 57 | `port1_pcie_nfat_err` | established |  |  |  |
-| 56 | `port1_pcie_cor_err` | established |  |  |  |
-| 55 | `dtl2_posted_d_cred_max_err` | established |  |  |  |
-| 54 | `dtl2_posted_hd_cred_max_err` | established |  |  |  |
-| 53 | `dtl2_nposted_d_cred_max_err` | established |  |  |  |
-| 52 | `dtl2_nposted_hd_cred_max_err` | established |  |  |  |
-| 51 | `dtl2_comp_d_cred_max_err` | established |  |  |  |
-| 50 | `dtl2_comp_hd_cred_max_err` | established |  |  |  |
-| 49 | `dtl2_inf_nposted_cred_updt_err` | established |  |  |  |
-| 48 | `dtl2_inf_posted_cred_updt_err` | established |  |  |  |
-| 47 | `dtl2_inf_compl_cred_updt_err` | established |  |  |  |
-| 46 | `dtl2_min_pdata_credit_err` | established |  |  |  |
-| 45 | `dtl1_posted_d_cred_max_err` | established |  |  |  |
-| 44 | `dtl1_posted_hd_cred_max_err` | established |  |  |  |
-| 43 | `dtl1_nposted_d_cred_max_err` | established |  |  |  |
-| 42 | `dtl1_nposted_hd_cred_max_err` | established |  |  |  |
-| 41 | `dtl1_comp_d_cred_max_err` | established |  |  |  |
-| 40 | `dtl1_comp_hd_cred_max_err` | established |  |  |  |
-| 39 | `dtl1_inf_nposted_cred_updt_err` | established |  |  |  |
-| 38 | `dtl1_inf_posted_cred_updt_err` | established |  |  |  |
-| 37 | `dtl1_inf_compl_cred_updt_err` | established |  |  |  |
-| 36 | `dtl1_min_pdata_credit_err` | established |  |  |  |
-| 35 | `adm_sram_pe` | established |  |  |  |
-| 34 | `adm_credit_oflow` | established |  |  |  |
-| 33 | `mmr_addr_error` | established |  |  |  |
-| 32 | `mmr_access_error` | established |  |  |  |
-| 31 | `adm_ssp_req_timeout` | established |  |  |  |
-| 30 | `adm_ssp_rsp_unexp` | established |  |  |  |
-| 29 | `ure_sram_pe` | established |  |  |  |
-| 28 | `ure_credit_oflow` | established |  |  |  |
-| 27 | `ure_ate40_page_fault` | established |  |  |  |
-| 26 | `ure_ate3240_page_fault` | established |  |  |  |
-| 25 | `ure_ssp_rd_req_timeout` | established |  |  |  |
-| 24 | `ure_ssp_wr_req_timeout` | established |  |  |  |
-| 23 | `ure_ssp_rsp_unexp` | established |  |  |  |
-| 22 | `ssp_rsp_sideband` | established |  |  |  |
-| 21 | `ssp_rsp_short` | established |  |  |  |
-| 20 | `ssp_rsp_long` | established |  |  |  |
-| 19 | `ssp_rsp_invalid` | established |  |  |  |
-| 18 | `dre_sram_pe` | established |  |  |  |
-| 17 | `dre_credit_oflow` | established |  |  |  |
-| 16 | `pcie_err_compl` | established |  |  |  |
-| 15 | `pcie_unexp_compl` | established |  |  |  |
-| 14 | `pcie_compl_timeout` | established |  |  |  |
-| 13 | `ssp_req_bad_be` | established |  |  |  |
-| 12 | `ssp_req_addr_err` | established |  |  |  |
-| 11 | `ssp_req_sideband` | established |  |  |  |
-| 10 | `ssp_req_short` | established |  |  |  |
-| 9 | `ssp_req_oflow` | established |  |  |  |
-| 8 | `ssp_req_long` | established |  |  |  |
-| 7 | `dre_ssp_req_inval` | established |  |  |  |
-| 6 | `cxm_credit_oflow` | established |  |  |  |
-| 5 | `ssp_mbe` | established |  |  |  |
-| 4 | `ssp_sbe` | established |  |  |  |
-| 3 | `ssp_protocol_error` | established |  |  |  |
-| 2 | `ssp_rsp_header` | established |  |  |  |
-| 1 | `ssp_req_header` | established |  |  |  |
-| 0 | `crm_ssp_req_invalid` | established |  |  |  |
+| 61 | `port2_pcie_fat_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 60 | `port2_pcie_nfat_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 59 | `port2_pcie_cor_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 58 | `port1_pcie_fat_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 57 | `port1_pcie_nfat_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 56 | `port1_pcie_cor_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 55 | `dtl2_posted_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 54 | `dtl2_posted_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 53 | `dtl2_nposted_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 52 | `dtl2_nposted_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 51 | `dtl2_comp_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 50 | `dtl2_comp_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 49 | `dtl2_inf_nposted_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 48 | `dtl2_inf_posted_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 47 | `dtl2_inf_compl_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 46 | `dtl2_min_pdata_credit_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 45 | `dtl1_posted_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 44 | `dtl1_posted_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 43 | `dtl1_nposted_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 42 | `dtl1_nposted_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 41 | `dtl1_comp_d_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 40 | `dtl1_comp_hd_cred_max_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 39 | `dtl1_inf_nposted_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 38 | `dtl1_inf_posted_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 37 | `dtl1_inf_compl_cred_updt_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 36 | `dtl1_min_pdata_credit_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 35 | `adm_sram_pe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 34 | `adm_credit_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 33 | `mmr_addr_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 32 | `mmr_access_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 31 | `adm_ssp_req_timeout` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 30 | `adm_ssp_rsp_unexp` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 29 | `ure_sram_pe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 28 | `ure_credit_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 27 | `ure_ate40_page_fault` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 26 | `ure_ate3240_page_fault` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 25 | `ure_ssp_rd_req_timeout` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 24 | `ure_ssp_wr_req_timeout` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 23 | `ure_ssp_rsp_unexp` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 22 | `ssp_rsp_sideband` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 21 | `ssp_rsp_short` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 20 | `ssp_rsp_long` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 19 | `ssp_rsp_invalid` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 18 | `dre_sram_pe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 17 | `dre_credit_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 16 | `pcie_err_compl` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15 | `pcie_unexp_compl` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 14 | `pcie_compl_timeout` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 13 | `ssp_req_bad_be` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 12 | `ssp_req_addr_err` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 11 | `ssp_req_sideband` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 10 | `ssp_req_short` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 9 | `ssp_req_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 8 | `ssp_req_long` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7 | `dre_ssp_req_inval` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 6 | `cxm_credit_oflow` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 5 | `ssp_mbe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `ssp_sbe` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3 | `ssp_protocol_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `ssp_rsp_header` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `ssp_req_header` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `crm_ssp_req_invalid` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `adm_first_error`
 
@@ -1263,15 +1264,15 @@ Array of 2 registers, stride 4096.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 27:24 | `slf_ts` | established |  |  |  |
-| 21:20 | `rvrs_clk` | established |  |  |  |
-| 19 | `rvrs_lb` | established |  |  |  |
-| 18 | `lpbk_en` | established |  |  |  |
-| 17:16 | `lpbk_sel` | established |  |  |  |
-| 15 | `rxl0s_flt` | established |  |  |  |
-| 14:12 | `rxl0s_adj` | established |  |  |  |
-| 11:8 | `rxl0s_smp` | established |  |  |  |
-| 7:0 | `rxl0s_ths` | established |  |  |  |
+| 27:24 | `slf_ts` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 21:20 | `rvrs_clk` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 19 | `rvrs_lb` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 18 | `lpbk_en` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 17:16 | `lpbk_sel` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15 | `rxl0s_flt` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 14:12 | `rxl0s_adj` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 11:8 | `rxl0s_smp` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7:0 | `rxl0s_ths` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `lsi_gb_cfg2`
 
@@ -1433,22 +1434,22 @@ Name and offset are the vendor header's definition (struct member ce_ure_control
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 45 | `unsup_disable` | established |  |  |  |
-| 44 | `malform_disable` | established |  |  |  |
-| 40 | `dns_hdr_par_disable` | established |  |  |  |
-| 39 | `dns_dat_par_disable` | established |  |  |  |
-| 38 | `rspq_par_disable` | established |  |  |  |
-| 37 | `rci_par_disable` | established |  |  |  |
-| 36 | `ate_par_disable` | established |  |  |  |
-| 35 | `ups_hdr2_par_disable` | established |  |  |  |
-| 34 | `ups_dat2_par_disable` | established |  |  |  |
-| 33 | `ups_hdr1_par_disable` | established |  |  |  |
-| 32 | `ups_dat1_par_disable` | established |  |  |  |
-| 24 | `rspq_bypass_disable` | established |  |  |  |
-| 22:12 | `wrt_mrg_timer` | established |  |  |  |
-| 5 | `wrt_mrg_enable2` | established |  |  |  |
-| 4 | `wrt_mrg_enable1` | established |  |  |  |
-| 0 | `rd_mrg_enable` | established |  |  |  |
+| 45 | `unsup_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 44 | `malform_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 40 | `dns_hdr_par_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 39 | `dns_dat_par_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 38 | `rspq_par_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 37 | `rci_par_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 36 | `ate_par_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 35 | `ups_hdr2_par_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 34 | `ups_dat2_par_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 33 | `ups_hdr1_par_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 32 | `ups_dat1_par_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 24 | `rspq_bypass_disable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 22:12 | `wrt_mrg_timer` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 5 | `wrt_mrg_enable2` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `wrt_mrg_enable1` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `rd_mrg_enable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `ure_status`
 
@@ -1476,9 +1477,9 @@ Upstream request engine page size map. The provider clears the page-size field a
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6:4 | `pagesize` | established | ure_pagesize (4k=0, 16k=1, 64k=2, 128k=3, 256k=4) |  |  |
-| 1 | `ate40_enable` | established |  |  |  |
-| 0 | `ate3240_enable` | established |  |  |  |
+| 6:4 | `pagesize` | established | ure_pagesize (4k=0, 16k=1, 64k=2, 128k=3, 256k=4) | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `ate40_enable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `ate3240_enable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `ure_dir_map`
 
@@ -1492,18 +1493,18 @@ Name and offset are the vendor header's definition (struct member ce_ure_pipe_se
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 58:56 | `sel3_tc` | inferred |  |  |  |
-| 55:48 | `sel3_bus` | inferred |  |  |  |
-| 47:43 | `sel3_dev` | inferred |  |  |  |
-| 42:40 | `sel3_fnc` | inferred |  |  |  |
-| 38:36 | `sel2_tc` | inferred |  |  |  |
-| 35:28 | `sel2_bus` | inferred |  |  |  |
-| 27:23 | `sel2_dev` | inferred |  |  |  |
-| 22:20 | `sel2_fnc` | inferred |  |  |  |
-| 18:16 | `sel1_tc` | established |  |  |  |
-| 15:8 | `sel1_bus` | established |  |  |  |
-| 7:3 | `sel1_dev` | established |  |  |  |
-| 2:0 | `sel1_fnc` | established |  |  |  |
+| 58:56 | `sel3_tc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 55:48 | `sel3_bus` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 47:43 | `sel3_dev` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 42:40 | `sel3_fnc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 38:36 | `sel2_tc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 35:28 | `sel2_bus` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 27:23 | `sel2_dev` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 22:20 | `sel2_fnc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 18:16 | `sel1_tc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15:8 | `sel1_bus` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7:3 | `sel1_dev` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2:0 | `sel1_fnc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `ure_pipe_mask1`
 
@@ -1511,9 +1512,9 @@ Name and offset are the vendor header's definition (struct member ce_ure_pipe_ma
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 58:40 | `mask3` | inferred |  |  |  |
-| 38:20 | `mask2` | inferred |  |  |  |
-| 18:0 | `mask1` | inferred |  |  |  |
+| 58:40 | `mask3` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 38:20 | `mask2` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 18:0 | `mask1` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `ure_pipe_sel2`
 
@@ -1521,18 +1522,18 @@ Name and offset are the vendor header's definition (struct member ce_ure_pipe_se
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 58:56 | `sel3_tc` | inferred |  |  |  |
-| 55:48 | `sel3_bus` | inferred |  |  |  |
-| 47:43 | `sel3_dev` | inferred |  |  |  |
-| 42:40 | `sel3_fnc` | inferred |  |  |  |
-| 38:36 | `sel2_tc` | inferred |  |  |  |
-| 35:28 | `sel2_bus` | inferred |  |  |  |
-| 27:23 | `sel2_dev` | inferred |  |  |  |
-| 22:20 | `sel2_fnc` | inferred |  |  |  |
-| 18:16 | `sel1_tc` | established |  |  |  |
-| 15:8 | `sel1_bus` | established |  |  |  |
-| 7:3 | `sel1_dev` | established |  |  |  |
-| 2:0 | `sel1_fnc` | established |  |  |  |
+| 58:56 | `sel3_tc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 55:48 | `sel3_bus` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 47:43 | `sel3_dev` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 42:40 | `sel3_fnc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 38:36 | `sel2_tc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 35:28 | `sel2_bus` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 27:23 | `sel2_dev` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 22:20 | `sel2_fnc` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 18:16 | `sel1_tc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 15:8 | `sel1_bus` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 7:3 | `sel1_dev` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2:0 | `sel1_fnc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `ure_pipe_mask2`
 
@@ -1540,9 +1541,9 @@ Name and offset are the vendor header's definition (struct member ce_ure_pipe_ma
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 58:40 | `mask3` | inferred |  |  |  |
-| 38:20 | `mask2` | inferred |  |  |  |
-| 18:0 | `mask1` | inferred |  |  |  |
+| 58:40 | `mask3` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 38:20 | `mask2` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 18:0 | `mask1` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `ure_pcie1_credits_sent`
 
@@ -1674,12 +1675,12 @@ Name and offset are the vendor header's definition (struct member ce_ure_pcie_co
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:24 | `pn2` | established |  |  |  |
-| 23:16 | `pn1` | established |  |  |  |
-| 12 | `scc` | established |  |  |  |
-| 10:8 | `elal1` | established |  |  |  |
-| 6:4 | `elal` | established |  |  |  |
-| 0 | `si` | established |  |  |  |
+| 31:24 | `pn2` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 23:16 | `pn1` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 12 | `scc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 10:8 | `elal1` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 6:4 | `elal` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `si` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `ure_pcie_control2`
 
@@ -1687,17 +1688,17 @@ Name and offset are the vendor header's definition (struct member ce_ure_pcie_co
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 44:32 | `psn2` | established |  |  |  |
-| 31:19 | `psn1` | established |  |  |  |
-| 16:15 | `spls` | established |  |  |  |
-| 14:7 | `splv` | established |  |  |  |
-| 6 | `hpc` | established |  |  |  |
-| 5 | `hps` | established |  |  |  |
-| 4 | `pip` | established |  |  |  |
-| 3 | `aip` | established |  |  |  |
-| 2 | `msp` | established |  |  |  |
-| 1 | `pcp` | established |  |  |  |
-| 0 | `abp` | established |  |  |  |
+| 44:32 | `psn2` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 31:19 | `psn1` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 16:15 | `spls` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 14:7 | `splv` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 6 | `hpc` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 5 | `hps` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `pip` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3 | `aip` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `msp` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `pcp` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `abp` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `ure_maint_ups_dat1_data63_0`
 
@@ -1921,10 +1922,10 @@ Name and offset are the vendor header's definition (struct member ce_dre_config1
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3 | `sup_io_comp_error` | established |  |  |  |
-| 2 | `sup_config_comp_error` | established |  |  |  |
-| 1 | `dyn_ro_enable` | established |  |  |  |
-| 0 | `ro_enable` | established |  |  |  |
+| 3 | `sup_io_comp_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `sup_config_comp_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 1 | `dyn_ro_enable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 0 | `ro_enable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `dre_config2`
 
@@ -1936,10 +1937,10 @@ Name and offset are the vendor header's definition (struct member ce_dre_config_
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `config_request_active` | established |  |  |  |
-| 4 | `config_completion_valid` | established |  |  |  |
-| 3 | `downstream_config_error` | established |  |  |  |
-| 2:0 | `last_config_completion` | established |  |  |  |
+| 5 | `config_request_active` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 4 | `config_completion_valid` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 3 | `downstream_config_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2:0 | `last_config_completion` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
 ### Register `dre_dyn_fifo`
 
@@ -2015,45 +2016,45 @@ Array of 32 registers, stride 8.
 
 | Label | Value | Grade | Source |
 |---|---|---|---|
-| `4k` | 0 | established |  |
-| `16k` | 1 | established |  |
-| `64k` | 2 | established |  |
-| `128k` | 3 | established |  |
-| `256k` | 4 | established |  |
+| `4k` | 0 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `16k` | 1 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `64k` | 2 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `128k` | 3 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `256k` | 4 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
 
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BUS_SRC_ID_SHFT` | 0x8 | established |  | Header comment: ce_ure_pipe_sel register bit masks & shifts |
-| `DEV_SRC_ID_SHFT` | 0x3 | established |  | Header comment: ce_ure_pipe_sel register bit masks & shifts |
-| `DRE_ADDR_MODE_SHFT` | 0x4 | established |  | Header comment: ce_dre_config1 register bit masks and shifts |
-| `E_CONFIG_BUS_MASK` | 0xff00000 | established |  | Header comment: CE PCI Enhanced Config Space shifts & masks. Bits of an enhanced configuration space offset that select the bus number. |
-| `E_CONFIG_BUS_SHFT` | 0x14 | established |  | Header comment: CE PCI Enhanced Config Space shifts & masks |
-| `E_CONFIG_DEVICE_MASK` | 0xf8000 | established |  | Header comment: CE PCI Enhanced Config Space shifts & masks. Bits of an enhanced configuration space offset that select the device number. |
-| `E_CONFIG_DEVICE_SHFT` | 0xf | established |  | Header comment: CE PCI Enhanced Config Space shifts & masks |
-| `E_CONFIG_FUNC_MASK` | 0x7000 | established |  | Header comment: CE PCI Enhanced Config Space shifts & masks. Bits of an enhanced configuration space offset that select the func number. |
-| `E_CONFIG_FUNC_SHFT` | 0xc | established |  | Header comment: CE PCI Enhanced Config Space shifts & masks |
-| `FNC_SRC_ID_SHFT` | 0x0 | established |  | Header comment: ce_ure_pipe_sel register bit masks & shifts |
-| `HOST_BRIDGE_DEVICE_ID` | 0x4001 | established |  | Header comment: CE Host Bridge Vendor/Device IDs |
-| `HOST_BRIDGE_VENDOR_ID` | 0x10a9 | established |  | Header comment: CE Host Bridge Vendor/Device IDs |
-| `NUM_M3240_ATES` | 0x800 | established |  | Array extent of a register array in the header struct; the header has no comment here |
-| `NUM_M40_ATES` | 0x1000 | established |  | Array extent of a register array in the header struct; the header has no comment here |
-| `NUM_PORTS` | 0x2 | established |  | Array extent of a register array in the header struct; the header has no comment here |
-| `PART_NUM` | 0xce00 | established |  | Header comment: CE ASIC part & mfgr information |
-| `PIO_CONFIG_SPACE` | 0x4000000 | established |  | Header comment: PCI Compatible Config Space |
-| `PIO_CONFIG_SPACE_LEN` | 0x4000000 | established |  | Header comment: PCI Compatible Config Space |
-| `PIO_E_CONFIG_SPACE` | 0x10000000 | established |  | Header comment: PCI Enhanced Config Space |
-| `PIO_E_CONFIG_SPACE_LEN` | 0x10000000 | established |  | Header comment: PCI Enhanced Config Space |
-| `PIO_IO_SPACE` | 0x100000000 | established |  | Header comment: PCI I/O Space |
-| `PIO_IO_SPACE_ALIAS` | 0x8000000 | established |  | Header comment: PCI I/O Space Alias |
-| `PIO_IO_SPACE_ALIAS_LEN` | 0x8000000 | established |  | Header comment: PCI I/O Space Alias |
-| `PIO_IO_SPACE_LEN` | 0x100000000 | established |  | Header comment: PCI I/O Space |
-| `PIO_MEM_SPACE` | 0x200000000 | established |  | Header comment: PCI MEM Space |
-| `PIO_MMR` | 0x0 | established |  | Header comment: Local CE Registers Space |
-| `PIO_MMR_LEN` | 0x4000000 | established |  | Header comment: Local CE Registers Space |
-| `PKT_TRAFIC_SHRT` | 0x10 | established |  | Header comment: ce_ure_pipe_sel register bit masks & shifts |
-| `REV_A` | 0x1 | established |  | Header comment: CE ASIC part & mfgr information |
-| `SRC_ID` | 0x1 | established |  | Header comment: CE ASIC part & mfgr information |
-| `VIRT_PPB_DEVICE_ID` | 0x4002 | established |  | Header comment: CE Virtual PPB Vendor/Device IDs |
-| `VIRT_PPB_VENDOR_ID` | 0x10a9 | established |  | Header comment: CE Virtual PPB Vendor/Device IDs |
+| `BUS_SRC_ID_SHFT` | 0x8 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (BUS_SRC_ID_SHFT) | Header comment: ce_ure_pipe_sel register bit masks & shifts |
+| `DEV_SRC_ID_SHFT` | 0x3 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (DEV_SRC_ID_SHFT) | Header comment: ce_ure_pipe_sel register bit masks & shifts |
+| `DRE_ADDR_MODE_SHFT` | 0x4 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_DRE_ADDR_MODE_SHFT) | Header comment: ce_dre_config1 register bit masks and shifts |
+| `E_CONFIG_BUS_MASK` | 0xff00000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_E_CONFIG_BUS_MASK) | Header comment: CE PCI Enhanced Config Space shifts & masks. Bits of an enhanced configuration space offset that select the bus number. |
+| `E_CONFIG_BUS_SHFT` | 0x14 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_E_CONFIG_BUS_SHFT) | Header comment: CE PCI Enhanced Config Space shifts & masks |
+| `E_CONFIG_DEVICE_MASK` | 0xf8000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_E_CONFIG_DEVICE_MASK) | Header comment: CE PCI Enhanced Config Space shifts & masks. Bits of an enhanced configuration space offset that select the device number. |
+| `E_CONFIG_DEVICE_SHFT` | 0xf | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_E_CONFIG_DEVICE_SHFT) | Header comment: CE PCI Enhanced Config Space shifts & masks |
+| `E_CONFIG_FUNC_MASK` | 0x7000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_E_CONFIG_FUNC_MASK) | Header comment: CE PCI Enhanced Config Space shifts & masks. Bits of an enhanced configuration space offset that select the func number. |
+| `E_CONFIG_FUNC_SHFT` | 0xc | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_E_CONFIG_FUNC_SHFT) | Header comment: CE PCI Enhanced Config Space shifts & masks |
+| `FNC_SRC_ID_SHFT` | 0x0 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (FNC_SRC_ID_SHFT) | Header comment: ce_ure_pipe_sel register bit masks & shifts |
+| `HOST_BRIDGE_DEVICE_ID` | 0x4001 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_HOST_BRIDGE_DEVICE_ID) | Header comment: CE Host Bridge Vendor/Device IDs |
+| `HOST_BRIDGE_VENDOR_ID` | 0x10a9 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_HOST_BRIDGE_VENDOR_ID) | Header comment: CE Host Bridge Vendor/Device IDs |
+| `NUM_M3240_ATES` | 0x800 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (TIOCE_NUM_M3240_ATES) | Array extent of a register array in the header struct; the header has no comment here |
+| `NUM_M40_ATES` | 0x1000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (TIOCE_NUM_M40_ATES) | Array extent of a register array in the header struct; the header has no comment here |
+| `NUM_PORTS` | 0x2 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (TIOCE_NUM_PORTS) | Array extent of a register array in the header struct; the header has no comment here |
+| `PART_NUM` | 0xce00 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (TIOCE_PART_NUM) | Header comment: CE ASIC part & mfgr information |
+| `PIO_CONFIG_SPACE` | 0x4000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_CONFIG_SPACE) | Header comment: PCI Compatible Config Space |
+| `PIO_CONFIG_SPACE_LEN` | 0x4000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_CONFIG_SPACE_LEN) | Header comment: PCI Compatible Config Space |
+| `PIO_E_CONFIG_SPACE` | 0x10000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_E_CONFIG_SPACE) | Header comment: PCI Enhanced Config Space |
+| `PIO_E_CONFIG_SPACE_LEN` | 0x10000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_E_CONFIG_SPACE_LEN) | Header comment: PCI Enhanced Config Space |
+| `PIO_IO_SPACE` | 0x100000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_IO_SPACE) | Header comment: PCI I/O Space |
+| `PIO_IO_SPACE_ALIAS` | 0x8000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_IO_SPACE_ALIAS) | Header comment: PCI I/O Space Alias |
+| `PIO_IO_SPACE_ALIAS_LEN` | 0x8000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_IO_SPACE_ALIAS_LEN) | Header comment: PCI I/O Space Alias |
+| `PIO_IO_SPACE_LEN` | 0x100000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_IO_SPACE_LEN) | Header comment: PCI I/O Space |
+| `PIO_MEM_SPACE` | 0x200000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_MEM_SPACE) | Header comment: PCI MEM Space |
+| `PIO_MMR` | 0x0 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_MMR) | Header comment: Local CE Registers Space |
+| `PIO_MMR_LEN` | 0x4000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_PIO_MMR_LEN) | Header comment: Local CE Registers Space |
+| `PKT_TRAFIC_SHRT` | 0x10 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (PKT_TRAFIC_SHRT) | Header comment: ce_ure_pipe_sel register bit masks & shifts |
+| `REV_A` | 0x1 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (TIOCE_REV_A) | Header comment: CE ASIC part & mfgr information |
+| `SRC_ID` | 0x1 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (TIOCE_SRC_ID) | Header comment: CE ASIC part & mfgr information |
+| `VIRT_PPB_DEVICE_ID` | 0x4002 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_VIRT_PPB_DEVICE_ID) | Header comment: CE Virtual PPB Vendor/Device IDs |
+| `VIRT_PPB_VENDOR_ID` | 0x10a9 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioce.h (CE_VIRT_PPB_VENDOR_ID) | Header comment: CE Virtual PPB Vendor/Device IDs |
