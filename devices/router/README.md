@@ -135,12 +135,14 @@ Linux v2.5.0, and they match; the other macros were not compared. The machine-re
 - **Local routing table (established for positions, unknown for meaning).** At the port base plus `0x200`, 128 entries of 8 bytes,
   entry `x` at `+8x`. Each entry holds eight fields in 4-bit slots; field `L` sits at bits `4(L-1)+2` down to `4(L-1)` (the header's 3-bit
   width), so field 1 is bits 2:0 and field 8 is bits 30:28. The header gives no meaning for a field value, and bits 31 to
-  63 have no name. The IP35 PROM 6.210 does not write eight fields: each entry it writes is one value 0 to 15 in bits 3:0
+  63 have no name. The SHub 1 PROM's [NUMAlink 3 register table](../router_nl3/README.md#status-port-errors-and-routing-tables)
+  names three slots for part `0x3017` instead: local, plus-global and minus-global port, each 3 bits plus a
+  virtual-channel bit, in bits 11:0 (established for that table, inferred for the Origin 3000 router). The IP35 PROM 6.210 does not write eight fields: each entry it writes is one value 0 to 15 in bits 3:0
   (`0xf` marks an unset one; [router table distribution](../../platforms/ip35/metarouter-route-and-roles.md#router-table-distribution-e)),
-  which three bits cannot hold. The width the silicon uses is Unknown: a router register document or a read of a
-  programmed table would settle it ([router_sn1 registers](../router_sn1/registers.md)).
+  which is the 3-bit port and virtual-channel bit of the first slot (inferred).
 - **Global routing table (established for the PROM's use, unknown for the header).** At the port base plus `0x100`. The header names
-  the base but gives neither an entry count nor an entry layout. The IP35 PROM 6.210 writes 16 words at
+  the base but gives neither an entry count nor an entry layout; the NUMAlink 3 table gives port select in bits 2:0 and
+  a virtual-channel bit in bit 3. The IP35 PROM 6.210 writes 16 words at
   `P(L)+0x100+8i`, one per destination meta number (destination node number >> 7), each a single 0 to 15 value in its
   low bits, for each of the eight links ([platforms/ip35/metarouter-route-and-roles.md](../../platforms/ip35/metarouter-route-and-roles.md#router-table-distribution-e)).
   Size 16 and the 8-byte stride are therefore established. The IP35 kernel never reaches it (below).

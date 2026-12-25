@@ -1,0 +1,2395 @@
+{
+ "license": "BSD-3-Clause",
+ "generator": "defs-gen 5",
+ "input_sha256": "81241f6d08d31b4ac3508bfd5a9b96050c077b5e460a44d343a96c885be37c94",
+ "schema": "defs-flat/1",
+ "source": "devices/router_nl3/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "status_rev_id",
+   "offset": 0,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.in_port",
+   "hi": 55,
+   "lo": 52,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p8_link_working",
+   "hi": 51,
+   "lo": 51,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p8_reset_failed",
+   "hi": 50,
+   "lo": 50,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p7_link_working",
+   "hi": 49,
+   "lo": 49,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p7_reset_failed",
+   "hi": 48,
+   "lo": 48,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p6_link_working",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p6_reset_failed",
+   "hi": 46,
+   "lo": 46,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p5_link_working",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p5_reset_failed",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p4_link_working",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p4_reset_failed",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p3_link_working",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p3_reset_failed",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p2_link_working",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p2_reset_failed",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p1_link_working",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.p1_reset_failed",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.local_sideband_error",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.local_stuck_error",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.local_bad_direction",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.local_tail_error",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.chip_rev",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.chip_id",
+   "hi": 27,
+   "lo": 12,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.mfg_id",
+   "hi": 11,
+   "lo": 1,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_rev_id.force1",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "port_reset",
+   "offset": 8,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.port_warm_reset",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.p8_reset",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.p7_reset",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.p6_reset",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.p5_reset",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.p4_reset",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.p3_reset",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.p2_reset",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.p1_reset",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_reset.local_block_reset",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "protection_config",
+   "offset": 16,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.dir_cmp_dis",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.force_local_lut",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.glob_id",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.p8_reset_ok",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.p7_reset_ok",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.p6_reset_ok",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.p5_reset_ok",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.p4_reset_ok",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.p3_reset_ok",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.p2_reset_ok",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "protection_config.p1_reset_ok",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "global_port_def",
+   "offset": 24,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_port_def.mglbl_nhbr_id",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_port_def.mglbl_nhbr_vld",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_port_def.mglbl_nhbr_port",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_port_def.pglbl_nhbr_id",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_port_def.pglbl_nhbr_vld",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_port_def.pglbl_hhbr_port",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "global_parms0",
+   "offset": 32,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.arb_value",
+   "hi": 56,
+   "lo": 54,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.rotate_arb",
+   "hi": 53,
+   "lo": 53,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.fairness_en",
+   "hi": 52,
+   "lo": 52,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.local_grant_timeout",
+   "hi": 51,
+   "lo": 40,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.reserved",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.dateline",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.max_retry",
+   "hi": 37,
+   "lo": 28,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.urgent_wrap",
+   "hi": 27,
+   "lo": 20,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.deadlock_to_val",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.age_urgent_val",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.vch_sel_en",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.local_urgent_to",
+   "hi": 10,
+   "lo": 9,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.tail_to_val",
+   "hi": 8,
+   "lo": 5,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.global_clock_sel",
+   "hi": 4,
+   "lo": 1,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms0.bypass_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "global_parms1",
+   "offset": 40,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms1.tail_to_wrap",
+   "hi": 31,
+   "lo": 12,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms1.age_rate",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_parms1.jtag_swstat",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "diag_parms",
+   "offset": 48,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "diag_parms.priority_counter_data",
+   "hi": 21,
+   "lo": 19,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "diag_parms.force_priority_counter",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "diag_parms.absolute_hist_mode",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "diag_parms.port_reset_on_deadlock",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "diag_parms.port_disable",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "diag_parms.send_data_error",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "debug_addr",
+   "offset": 56,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "debug_addr.debug_data",
+   "hi": 25,
+   "lo": 10,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "debug_addr.debug_address",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "lb_to_l2",
+   "offset": 64,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "lb_to_l2.lb_data_valid",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "lb_to_l2.data",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "l2_to_lb",
+   "offset": 72,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "l2_to_lb.l2_data_valid",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "l2_to_lb.sw_parity",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "l2_to_lb.data",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus_control",
+   "offset": 80,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus_control.pos_bits",
+   "hi": 23,
+   "lo": 20,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus_control.rd_data_strobe",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus_control.we_oe_hold",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus_control.addr_setup_hold",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg0",
+   "offset": 256,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg0.scratch",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg1",
+   "offset": 264,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg1.scratch",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg2",
+   "offset": 272,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg2.scratch",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg3",
+   "offset": 280,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg3.scratch",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg4",
+   "offset": 288,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg4.scratch",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus0_0",
+   "offset": 512,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus0_0.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus0_1",
+   "offset": 520,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus0_1.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus0_2",
+   "offset": 528,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus0_2.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus0_3",
+   "offset": 536,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus0_3.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus0_4",
+   "offset": 544,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus0_4.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus0_5",
+   "offset": 552,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus0_5.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus0_6",
+   "offset": 560,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus0_6.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus0_7",
+   "offset": 568,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus0_7.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus1_0",
+   "offset": 576,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus1_0.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus1_1",
+   "offset": 584,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus1_1.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus1_2",
+   "offset": 592,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus1_2.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus1_3",
+   "offset": 600,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus1_3.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus1_4",
+   "offset": 608,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus1_4.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus1_5",
+   "offset": 616,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus1_5.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus1_6",
+   "offset": 624,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus1_6.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "jbus1_7",
+   "offset": 632,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "jbus1_7.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg0_wz",
+   "offset": 1280,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg0_wz.scratch",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg1_wz",
+   "offset": 1288,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg1_wz.scratch",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg2_wz",
+   "offset": 1296,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg2_wz.scratch",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg3_sz",
+   "offset": 1304,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg3_sz.scratch",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "scratch_reg4_sz",
+   "offset": 1312,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "scratch_reg4_sz.scratch",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "vector_hw_bar",
+   "offset": 32768,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "vector_hw_bar.transmit",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "vector_hw_bar.valid_config",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "vector_hw_bar.sequence",
+   "hi": 25,
+   "lo": 24,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "vector_hw_bar.leaf_state",
+   "hi": 23,
+   "lo": 18,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "vector_hw_bar.parent",
+   "hi": 17,
+   "lo": 14,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "vector_hw_bar.child_sel",
+   "hi": 13,
+   "lo": 6,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "vector_hw_bar.leaf_count",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "port_parms",
+   "offset": 0,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_parms.mip_reset_enable",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_parms.user_bar_req_enable",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_parms.out_port_deadlock_to",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_parms.port_mate",
+   "hi": 23,
+   "lo": 21,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_parms.hist_enable",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_parms.hist_sel",
+   "hi": 19,
+   "lo": 18,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_parms.damq_hist_vc_sel",
+   "hi": 17,
+   "lo": 16,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_parms.null_timeout",
+   "hi": 15,
+   "lo": 10,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "port_parms.max_burst",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "status_error",
+   "offset": 8,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.power_not_ok",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.port_deadlock",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.rcv_warm_reset",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.rcv_link_reset",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.retry_timeout",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.illegal_port",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.deadlock_timeout",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.receiver_tail_timeout",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.retry_count",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.cb_error_count",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "status_error.sn_error_count",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "channel_test",
+   "offset": 16,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "channel_test.test_err_capture",
+   "hi": 54,
+   "lo": 54,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "channel_test.test_clear",
+   "hi": 53,
+   "lo": 53,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "channel_test.test_flit",
+   "hi": 52,
+   "lo": 50,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "channel_test.test_cb_err",
+   "hi": 49,
+   "lo": 49,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "channel_test.test_valid",
+   "hi": 48,
+   "lo": 48,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "channel_test.test_data",
+   "hi": 47,
+   "lo": 28,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "channel_test.test_mask",
+   "hi": 27,
+   "lo": 20,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "channel_test.test_seed",
+   "hi": 19,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "reset_mask",
+   "offset": 24,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "reset_mask.p8_reset_ok",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "reset_mask.p7_reset_ok",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "reset_mask.p6_reset_ok",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "reset_mask.p5_reset_ok",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "reset_mask.p4_reset_ok",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "reset_mask.p3_reset_ok",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "reset_mask.p2_reset_ok",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "reset_mask.p1_reset_ok",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "histogram0",
+   "offset": 32,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "histogram0.bucket3",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "histogram0.bucket2",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "histogram1",
+   "offset": 40,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "histogram1.bucket1",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "histogram1.bucket0",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "histogram0_rc",
+   "offset": 48,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "histogram0_rc.bucket3",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "histogram0_rc.bucket2",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "histogram1_rc",
+   "offset": 56,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "histogram1_rc.bucket3",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "histogram1_rc.bucket2",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "error_clear",
+   "offset": 136,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.power_ok",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.port_deadlock",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.rcv_warm_reset",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.rcv_link_reset",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.retry_timeout",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.fifo_overflow",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.illegal_port",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.deadlock_timeout",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.receiver_tail_timeout",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.retry_count",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.cb_error_count",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "error_clear.sn_error_count",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "global_table",
+   "offset": 256,
+   "access": "rw",
+   "width": 64,
+   "count": 16,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_table.global_port_vch_lsb",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "global_table.global_port_select",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "register",
+   "name": "local_table",
+   "offset": 512,
+   "access": "rw",
+   "width": 64,
+   "count": 128,
+   "stride": 8,
+   "space": "port",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "local_table.minus_global_port_vch_lsb",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "local_table.minus_global_port_select",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "local_table.plus_global_port_vch_lsb",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "local_table.plus_global_port_select",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "local_table.local_port_vch_lsb",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "field",
+   "name": "local_table.local_port_select",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "constant",
+   "name": "GLOBAL_ENTRIES",
+   "value": 16,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "constant",
+   "name": "LOCAL_ENTRIES",
+   "value": 128,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "constant",
+   "name": "MAX_PORTS",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  },
+  {
+   "unit": "router_nl3",
+   "kind": "constant",
+   "name": "PART_NUMBER",
+   "value": 12311,
+   "count": 1,
+   "grade": "established",
+   "from": "SHub 1 PROM image 10.54: NUMAlink 3 router register description table"
+  }
+ ]
+}

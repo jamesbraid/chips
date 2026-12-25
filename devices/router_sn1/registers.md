@@ -1,7 +1,7 @@
 <!-- generated from devices/router_sn1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 da7e8844568946be846df9933650b7aca9dac4031e625f8552c4244e4ead2337 -->
+<!-- input sha256 d4adb6f373c28525acc0f4af043400698454836648a01012b9495aa06dbb4ec5 -->
 
 # SN1 network router: port block, local routing table and remote reset mask (public header positions)
 
@@ -25,7 +25,7 @@ Remote reset mask of one port (RR_RESET_MASK, 0x18 from the port base). Bit L mi
 
 ### Register `local_table`
 
-Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields, one per link. The header gives no meaning for a field value, and the 4-bit stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf) though the header names only three bits. Reset unknown.
+Local routing table of one port: entry x sits at 0x200 plus 8 times x from the port base (RR_LOCAL_TABLE). Each 64-bit entry holds eight 3-bit fields, one per link. The header gives no meaning for a field value, and the 4-bit stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf) though the header names only three bits. The SHub 1 PROM's table for the same part number names only three slots (devices/router_nl3), so the link1 to link8 reading of the header macro is doubtful. Reset unknown.
 
 Array of 128 registers, stride 8.
 

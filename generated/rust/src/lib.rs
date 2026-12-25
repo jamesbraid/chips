@@ -1,7 +1,7 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 626e3eeff3d5c2638c67188a6e2e6b6a9f7715bcf7637895a053ea7cd801c475
+// input sha256 e87dfe3b4acd37cc55f0b6211f95842e06a29e84f2a6db1cf3a772d421006390
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod ad1843;
@@ -88,6 +88,7 @@ pub mod r14000_perf_counters;
 pub mod r5000_cp0;
 pub mod r5000_identity;
 pub mod rad1;
+pub mod router_nl3;
 pub mod router_nl4;
 pub mod router_origin2000;
 pub mod router_origin3000;

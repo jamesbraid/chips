@@ -58,7 +58,7 @@ The skip test covers the low 48 bits, not the low 16, so a router whose cached n
 
 ### Error and status registers as the code needs them
 
-Offsets and fields are the public header's. The header gives no reset value and no width exception for any register here, so every reset below is unknown unless stated.
+Offsets and fields are the public header's, and the SHub 1 PROM's [NUMAlink 3 register table](../router_nl3/README.md) for the same part number repeats the field positions. The header gives no reset value and no width exception for any register here, so every reset below is unknown unless stated.
 
 | Offset | Register | Fields | What the PROM and kernel require |
 |---|---|---|---|

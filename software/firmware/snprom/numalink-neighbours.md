@@ -847,8 +847,12 @@ for the other chips. A slot holding the null stub `0xffa1a600` is not listed. Re
 vector helpers (`0xffa0bd20` read, `0xffa0c560` write) with no bit 38, which the NL4 routines add. A **port block** is
 `((p+1) & 0xe) << 15 | ((p+1) & 1) << 11` for port `p` = 1 to 8, that is `0x10000`, `0x10800`, `0x20000`, `0x20800`,
 `0x30000`, `0x30800`, `0x40000`, `0x40800`, the layout [the router page](../../../devices/router_nl4/README.md#how-software-reaches-the-router)
-records from the public header. Register names are those of the [Origin 3000 router unit](../../../devices/router_origin3000/registers.md)
-where it has the offset; the rest are unnamed. **Inferred** for every meaning in the last column.
+records from the public header. Register names are those of the PROM's own
+[NUMAlink 3 register table](../../../devices/router_nl3/README.md), which also gives the field positions (established).
+In the table's terms, `0x10` bits 11:8 are `GLOB_ID`, `0x20` bits 4:1 are `GLOBAL_CLOCK_SEL`, the "advertisement
+register" `0x100` is `SCRATCH_REG0`, the lock pair `0x518` and `0x118` is `SCRATCH_REG3_SZ` and `SCRATCH_REG3`, `0x50`
+is `JBUS_CONTROL` and `0x240` to `0x278` are `JBUS1_0` to `JBUS1_7`. That reading `0x518` sets the bit is **inferred**
+from its use as a lock and its name. **Inferred** for the purpose given in the last column.
 
 | Slot | Entry | Runtime name | Router accesses |
 |---|---|---|---|
@@ -899,9 +903,13 @@ word 0 is `(v >> 2) + 1`, word 1 is 16, 18, 26 or 28 as `v & 3` is 0 to 3, and t
 bytes 8 and 12, 0 at 16 and 20, -1 at 24, 2048 at 28). A failed read returns the error and fills nothing. What the
 register is in silicon is **unknown**.
 
-The Origin 300 router has the same part number, and [its page](../../../devices/router_sn1/README.md) gives the layout of
-`+0x8` and `+0x88`, the route-table positions with their 4-bit values, and revision 1 as the value software reports
-there. That these hold for a 3700 R-brick's router is **inferred** from the part number; no 3700 register read is held.
+The PROM's table gives the layouts of `+0x8` and `+0x88` and of the two routing tables
+([Status, port errors and routing tables](../../../devices/router_nl3/README.md#status-port-errors-and-routing-tables),
+established). The two counts slot `0x1a8` returns are the SN and CB error counts, and the `0x4000000000` that slot
+`0x1c8` writes is `POWER_NOT_OK`. The Origin 300 router has the same part number and software reports revision 1 there
+([its page](../../../devices/router_sn1/README.md)); that a 3700 R-brick's router reports it too is **inferred** from
+the part number, and no 3700 register read is held. One difference between table and code: the table gives each
+`JBUS1` register an 8-bit `DATA` field, while the framing layer moves 8-byte words through `0x240` and `0x250`.
 
 **First contact, slot `0x1c0` (`0xffa63bb0`), in order.**
 
@@ -975,8 +983,8 @@ rest), not a router register access; as [the router README](../../../devices/rou
   `0x10`, `0x18`, `0x20`, `0x28`, `0x50` (read), `0x100`, the lock pair `0x518` and `0x118`, the per-port blocks (`+0x0`, `+0x8`, `+0x18`, `+0x20`, `+0x28`
   in the operator command, `+0x88`, the two tables at `+0x100` and `+0x200`), `0x50000` and the controller UART at `0x240`.
   V0 and V1 are bits of the node's own tables, not router state.
-- **Unknown without a capture or hardware.** The width and effect of any of those registers; what read-to-clear the `+0x88`
-  and `+0x8` reads have; what an NL3 router returns at `0x50000`; reset values (no read before
+- **Unknown without a capture or hardware.** The effect of any of those registers; what read-to-clear the `+0x88`
+  and `+0x8` reads have; what an NL3 router returns at `0x50000`, which the register table does not list; reset values (no read before
   a write was looked for in the NL3 routines beyond the ones above). **Not read:** the bodies of `0xffa80dd0`, `0xffa80f90`,
   `0xffa81170` and `0xffaac160` beyond their call lists, the two operator commands `0xffb089f0` and `0xffb08ad0`, the UART
   routines `0xffa918c0` to `0xffa91f90` and the validator's use of its second column.

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 da7e8844568946be846df9933650b7aca9dac4031e625f8552c4244e4ead2337 */
+/* input sha256 d4adb6f373c28525acc0f4af043400698454836648a01012b9495aa06dbb4ec5 */
 /* SN1 network router: port block, local routing table and remote reset mask
  * (public header positions) */
 #ifndef ROUTER_SN1_GEN_H
@@ -28,7 +28,9 @@
  * one per link. The header gives no meaning for a field value, and the 4-bit
  * stride leaves bits 31 to 63 unnamed. The PROM writes a whole 4-bit value into
  * each field slot, so firmware uses bit 3 of a slot (in the unset marker 0xf)
- * though the header names only three bits. Reset unknown.
+ * though the header names only three bits. The SHub 1 PROM's table for the same
+ * part number names only three slots (devices/router_nl3), so the link1 to
+ * link8 reading of the header macro is doubtful. Reset unknown.
  */
 /* local_table: rw64, reset unknown; Linux v2.5.0 ia64 SN router header
  * (RR_LOCAL_TABLE0, RR_LOCAL_TABLE, RR_RESET_MASK, RRM_RESETOK, RTABLE_SHFT,

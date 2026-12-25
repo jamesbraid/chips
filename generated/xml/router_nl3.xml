@@ -1,0 +1,345 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/router_nl3/registers.toml by defs-gen - do not edit, change the source -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
+<!-- input sha256 81241f6d08d31b4ac3508bfd5a9b96050c077b5e460a44d343a96c885be37c94 -->
+<genxml unit="router_nl3" prefix="ROUTER_NL3" title="NUMAlink 3 router: chip-wide and per-port registers, as the SHub 1 PROM's table names them" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table">
+  <doc>Register numbers, names and bit ranges come from the register description table for the NUMAlink 3 router in the SHub 1 PROM image (names with the prefix RR_, here without it). The table gives each register's number in the router's own register space, its name and its fields with bit positions and a small flags value. It states no reset values and no semantics, so every reset is unknown and roles are inferred from the names. Access is inferred: r where every field has flags 0 or 0x11, and for status_rev_id; rw otherwise. Width 64 is inferred: every number is a multiple of 8 and the SHub's own vector accesses are doublewords. Registers in the port space are offsets from a port block base, ((L+1) &amp; 0xe) &lt;&lt; 15 | ((L+1) &amp; 1) &lt;&lt; 11 for link L = 1 to 8; the table lists all eight copies with identical fields. 'established' means the name, number and bit range are read from that PROM table, not measured and not from a router document. The prose is in devices/router_nl3/README.md.</doc>
+  <space name="port" unit="byte"/>
+  <struct name="STATUS_REV_ID" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x0" access="r" reset="unknown">
+    <doc>PROM register RR_STATUS_REV_ID. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="in_port" start="52" size="4" type="uint" grade="established"/>
+    <field name="p8_link_working" start="51" size="1" type="uint" grade="established"/>
+    <field name="p8_reset_failed" start="50" size="1" type="uint" grade="established"/>
+    <field name="p7_link_working" start="49" size="1" type="uint" grade="established"/>
+    <field name="p7_reset_failed" start="48" size="1" type="uint" grade="established"/>
+    <field name="p6_link_working" start="47" size="1" type="uint" grade="established"/>
+    <field name="p6_reset_failed" start="46" size="1" type="uint" grade="established"/>
+    <field name="p5_link_working" start="45" size="1" type="uint" grade="established"/>
+    <field name="p5_reset_failed" start="44" size="1" type="uint" grade="established"/>
+    <field name="p4_link_working" start="43" size="1" type="uint" grade="established"/>
+    <field name="p4_reset_failed" start="42" size="1" type="uint" grade="established"/>
+    <field name="p3_link_working" start="41" size="1" type="uint" grade="established"/>
+    <field name="p3_reset_failed" start="40" size="1" type="uint" grade="established"/>
+    <field name="p2_link_working" start="39" size="1" type="uint" grade="established"/>
+    <field name="p2_reset_failed" start="38" size="1" type="uint" grade="established"/>
+    <field name="p1_link_working" start="37" size="1" type="uint" grade="established"/>
+    <field name="p1_reset_failed" start="36" size="1" type="uint" grade="established"/>
+    <field name="local_sideband_error" start="35" size="1" type="uint" grade="established"/>
+    <field name="local_stuck_error" start="34" size="1" type="uint" grade="established"/>
+    <field name="local_bad_direction" start="33" size="1" type="uint" grade="established"/>
+    <field name="local_tail_error" start="32" size="1" type="uint" grade="established"/>
+    <field name="chip_rev" start="28" size="4" type="uint" grade="established"/>
+    <field name="chip_id" start="12" size="16" type="uint" grade="established"/>
+    <field name="mfg_id" start="1" size="11" type="uint" grade="established"/>
+    <field name="force1" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="PORT_RESET" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x8" access="rw" reset="unknown">
+    <doc>PROM register RR_PORT_RESET. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="port_warm_reset" start="9" size="1" type="uint" grade="established"/>
+    <field name="p8_reset" start="8" size="1" type="uint" grade="established"/>
+    <field name="p7_reset" start="7" size="1" type="uint" grade="established"/>
+    <field name="p6_reset" start="6" size="1" type="uint" grade="established"/>
+    <field name="p5_reset" start="5" size="1" type="uint" grade="established"/>
+    <field name="p4_reset" start="4" size="1" type="uint" grade="established"/>
+    <field name="p3_reset" start="3" size="1" type="uint" grade="established"/>
+    <field name="p2_reset" start="2" size="1" type="uint" grade="established"/>
+    <field name="p1_reset" start="1" size="1" type="uint" grade="established"/>
+    <field name="local_block_reset" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="PROTECTION_CONFIG" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x10" access="rw" reset="unknown">
+    <doc>PROM register RR_PROTECTION_CONFIG. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="dir_cmp_dis" start="13" size="1" type="uint" grade="established"/>
+    <field name="force_local_lut" start="12" size="1" type="uint" grade="established"/>
+    <field name="glob_id" start="8" size="4" type="uint" grade="established"/>
+    <field name="p8_reset_ok" start="7" size="1" type="uint" grade="established"/>
+    <field name="p7_reset_ok" start="6" size="1" type="uint" grade="established"/>
+    <field name="p6_reset_ok" start="5" size="1" type="uint" grade="established"/>
+    <field name="p5_reset_ok" start="4" size="1" type="uint" grade="established"/>
+    <field name="p4_reset_ok" start="3" size="1" type="uint" grade="established"/>
+    <field name="p3_reset_ok" start="2" size="1" type="uint" grade="established"/>
+    <field name="p2_reset_ok" start="1" size="1" type="uint" grade="established"/>
+    <field name="p1_reset_ok" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="GLOBAL_PORT_DEF" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x18" access="rw" reset="unknown">
+    <doc>PROM register RR_GLOBAL_PORT_DEF. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="mglbl_nhbr_id" start="12" size="4" type="uint" grade="established"/>
+    <field name="mglbl_nhbr_vld" start="11" size="1" type="uint" grade="established"/>
+    <field name="mglbl_nhbr_port" start="8" size="3" type="uint" grade="established"/>
+    <field name="pglbl_nhbr_id" start="4" size="4" type="uint" grade="established"/>
+    <field name="pglbl_nhbr_vld" start="3" size="1" type="uint" grade="established"/>
+    <field name="pglbl_hhbr_port" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="GLOBAL_PARMS0" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x20" access="rw" reset="unknown">
+    <doc>PROM register RR_GLOBAL_PARMS0. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="arb_value" start="54" size="3" type="uint" grade="established"/>
+    <field name="rotate_arb" start="53" size="1" type="uint" grade="established"/>
+    <field name="fairness_en" start="52" size="1" type="uint" grade="established"/>
+    <field name="local_grant_timeout" start="40" size="12" type="uint" grade="established"/>
+    <field name="reserved" start="39" size="1" type="uint" grade="established"/>
+    <field name="dateline" start="38" size="1" type="uint" grade="established"/>
+    <field name="max_retry" start="28" size="10" type="uint" grade="established"/>
+    <field name="urgent_wrap" start="20" size="8" type="uint" grade="established"/>
+    <field name="deadlock_to_val" start="16" size="4" type="uint" grade="established"/>
+    <field name="age_urgent_val" start="12" size="4" type="uint" grade="established"/>
+    <field name="vch_sel_en" start="11" size="1" type="uint" grade="established"/>
+    <field name="local_urgent_to" start="9" size="2" type="uint" grade="established"/>
+    <field name="tail_to_val" start="5" size="4" type="uint" grade="established"/>
+    <field name="global_clock_sel" start="1" size="4" type="uint" grade="established"/>
+    <field name="bypass_enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="GLOBAL_PARMS1" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x28" access="rw" reset="unknown">
+    <doc>PROM register RR_GLOBAL_PARMS1. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="tail_to_wrap" start="12" size="20" type="uint" grade="established"/>
+    <field name="age_rate" start="8" size="4" type="uint" grade="established"/>
+    <field name="jtag_swstat" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="DIAG_PARMS" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x30" access="rw" reset="unknown">
+    <doc>PROM register RR_DIAG_PARMS. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="priority_counter_data" start="19" size="3" type="uint" grade="established"/>
+    <field name="force_priority_counter" start="18" size="1" type="uint" grade="established"/>
+    <field name="absolute_hist_mode" start="17" size="1" type="uint" grade="established"/>
+    <field name="port_reset_on_deadlock" start="16" size="1" type="uint" grade="established"/>
+    <field name="port_disable" start="8" size="8" type="uint" grade="established"/>
+    <field name="send_data_error" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="DEBUG_ADDR" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x38" access="rw" reset="unknown">
+    <doc>PROM register RR_DEBUG_ADDR. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="debug_data" start="10" size="16" type="uint" grade="established"/>
+    <field name="debug_address" start="0" size="10" type="uint" grade="established"/>
+  </struct>
+  <struct name="LB_TO_L2" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x40" access="rw" reset="unknown">
+    <doc>PROM register RR_LB_TO_L2. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="lb_data_valid" start="32" size="1" type="uint" grade="established"/>
+    <field name="data" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="L2_TO_LB" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x48" access="rw" reset="unknown">
+    <doc>PROM register RR_L2_TO_LB. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="l2_data_valid" start="33" size="1" type="uint" grade="established"/>
+    <field name="sw_parity" start="32" size="1" type="uint" grade="established"/>
+    <field name="data" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS_CONTROL" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x50" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS_CONTROL. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="pos_bits" start="20" size="4" type="uint" grade="established"/>
+    <field name="rd_data_strobe" start="16" size="4" type="uint" grade="established"/>
+    <field name="we_oe_hold" start="8" size="8" type="uint" grade="established"/>
+    <field name="addr_setup_hold" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG0" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x100" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG0. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG1" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x108" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG1. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG2" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x110" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG2. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG3" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x118" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG3. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG4" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x120" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG4. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS0_0" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x200" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS0_0. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS0_1" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x208" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS0_1. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS0_2" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x210" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS0_2. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS0_3" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x218" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS0_3. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS0_4" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x220" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS0_4. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS0_5" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x228" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS0_5. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS0_6" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x230" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS0_6. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS0_7" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x238" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS0_7. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS1_0" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x240" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS1_0. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS1_1" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x248" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS1_1. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS1_2" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x250" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS1_2. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS1_3" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x258" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS1_3. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS1_4" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x260" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS1_4. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS1_5" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x268" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS1_5. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS1_6" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x270" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS1_6. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="JBUS1_7" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x278" access="rw" reset="unknown">
+    <doc>PROM register RR_JBUS1_7. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG0_WZ" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x500" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG0_WZ. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG1_WZ" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x508" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG1_WZ. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG2_WZ" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x510" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG2_WZ. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG3_SZ" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x518" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG3_SZ. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="SCRATCH_REG4_SZ" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x520" access="rw" reset="unknown">
+    <doc>PROM register RR_SCRATCH_REG4_SZ. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="scratch" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="VECTOR_HW_BAR" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x8000" access="rw" reset="unknown">
+    <doc>PROM register RR_VECTOR_HW_BAR. Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="transmit" start="27" size="1" type="uint" grade="established"/>
+    <field name="valid_config" start="26" size="1" type="uint" grade="established"/>
+    <field name="sequence" start="24" size="2" type="uint" grade="established"/>
+    <field name="leaf_state" start="18" size="6" type="uint" grade="established"/>
+    <field name="parent" start="14" size="4" type="uint" grade="established"/>
+    <field name="child_sel" start="6" size="8" type="uint" grade="established"/>
+    <field name="leaf_count" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="PORT_PARMS" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x0" access="rw" space="port" reset="unknown">
+    <doc>PROM register RR_PORT_PARMS (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="mip_reset_enable" start="29" size="1" type="uint" grade="established"/>
+    <field name="user_bar_req_enable" start="28" size="1" type="uint" grade="established"/>
+    <field name="out_port_deadlock_to" start="24" size="4" type="uint" grade="established"/>
+    <field name="port_mate" start="21" size="3" type="uint" grade="established"/>
+    <field name="hist_enable" start="20" size="1" type="uint" grade="established"/>
+    <field name="hist_sel" start="18" size="2" type="uint" grade="established"/>
+    <field name="damq_hist_vc_sel" start="16" size="2" type="uint" grade="established"/>
+    <field name="null_timeout" start="10" size="6" type="uint" grade="established"/>
+    <field name="max_burst" start="0" size="10" type="uint" grade="established"/>
+  </struct>
+  <struct name="STATUS_ERROR" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x8" access="rw" space="port" reset="unknown">
+    <doc>PROM register RR_STATUS_ERROR (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="power_not_ok" start="38" size="1" type="uint" grade="established"/>
+    <field name="port_deadlock" start="37" size="1" type="uint" grade="established"/>
+    <field name="rcv_warm_reset" start="36" size="1" type="uint" grade="established"/>
+    <field name="rcv_link_reset" start="35" size="1" type="uint" grade="established"/>
+    <field name="retry_timeout" start="34" size="1" type="uint" grade="established"/>
+    <field name="fifo_overflow" start="33" size="1" type="uint" grade="established"/>
+    <field name="illegal_port" start="32" size="1" type="uint" grade="established"/>
+    <field name="deadlock_timeout" start="28" size="4" type="uint" grade="established"/>
+    <field name="receiver_tail_timeout" start="24" size="4" type="uint" grade="established"/>
+    <field name="retry_count" start="16" size="8" type="uint" grade="established"/>
+    <field name="cb_error_count" start="8" size="8" type="uint" grade="established"/>
+    <field name="sn_error_count" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="CHANNEL_TEST" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x10" access="rw" space="port" reset="unknown">
+    <doc>PROM register RR_CHANNEL_TEST (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="test_err_capture" start="54" size="1" type="uint" grade="established"/>
+    <field name="test_clear" start="53" size="1" type="uint" grade="established"/>
+    <field name="test_flit" start="50" size="3" type="uint" grade="established"/>
+    <field name="test_cb_err" start="49" size="1" type="uint" grade="established"/>
+    <field name="test_valid" start="48" size="1" type="uint" grade="established"/>
+    <field name="test_data" start="28" size="20" type="uint" grade="established"/>
+    <field name="test_mask" start="20" size="8" type="uint" grade="established"/>
+    <field name="test_seed" start="0" size="20" type="uint" grade="established"/>
+  </struct>
+  <struct name="RESET_MASK" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x18" access="rw" space="port" reset="unknown">
+    <doc>PROM register RR_RESET_MASK (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="p8_reset_ok" start="7" size="1" type="uint" grade="established"/>
+    <field name="p7_reset_ok" start="6" size="1" type="uint" grade="established"/>
+    <field name="p6_reset_ok" start="5" size="1" type="uint" grade="established"/>
+    <field name="p5_reset_ok" start="4" size="1" type="uint" grade="established"/>
+    <field name="p4_reset_ok" start="3" size="1" type="uint" grade="established"/>
+    <field name="p3_reset_ok" start="2" size="1" type="uint" grade="established"/>
+    <field name="p2_reset_ok" start="1" size="1" type="uint" grade="established"/>
+    <field name="p1_reset_ok" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="HISTOGRAM0" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x20" access="rw" space="port" reset="unknown">
+    <doc>PROM register RR_HISTOGRAM0 (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="bucket3" start="32" size="32" type="uint" grade="established"/>
+    <field name="bucket2" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="HISTOGRAM1" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x28" access="rw" space="port" reset="unknown">
+    <doc>PROM register RR_HISTOGRAM1 (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="bucket1" start="32" size="32" type="uint" grade="established"/>
+    <field name="bucket0" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="HISTOGRAM0_RC" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x30" access="rw" space="port" reset="unknown">
+    <doc>PROM register RR_HISTOGRAM0_RC (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="bucket3" start="32" size="32" type="uint" grade="established"/>
+    <field name="bucket2" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="HISTOGRAM1_RC" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x38" access="rw" space="port" reset="unknown">
+    <doc>PROM register RR_HISTOGRAM1_RC (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="bucket3" start="32" size="32" type="uint" grade="established"/>
+    <field name="bucket2" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="ERROR_CLEAR" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x88" access="rw" space="port" reset="unknown">
+    <doc>PROM register RR_ERROR_CLEAR (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="power_ok" start="38" size="1" type="uint" grade="established"/>
+    <field name="port_deadlock" start="37" size="1" type="uint" grade="established"/>
+    <field name="rcv_warm_reset" start="36" size="1" type="uint" grade="established"/>
+    <field name="rcv_link_reset" start="35" size="1" type="uint" grade="established"/>
+    <field name="retry_timeout" start="34" size="1" type="uint" grade="established"/>
+    <field name="fifo_overflow" start="33" size="1" type="uint" grade="established"/>
+    <field name="illegal_port" start="32" size="1" type="uint" grade="established"/>
+    <field name="deadlock_timeout" start="28" size="4" type="uint" grade="established"/>
+    <field name="receiver_tail_timeout" start="24" size="4" type="uint" grade="established"/>
+    <field name="retry_count" start="16" size="8" type="uint" grade="established"/>
+    <field name="cb_error_count" start="8" size="8" type="uint" grade="established"/>
+    <field name="sn_error_count" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="GLOBAL_TABLE" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x100" access="rw" count="16" stride="8" space="port" reset="unknown">
+    <doc>PROM register RR_GLOBAL_TABLE (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="global_port_vch_lsb" start="3" size="1" type="uint" grade="established"/>
+    <field name="global_port_select" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="LOCAL_TABLE" size="8" grade="established" from="SHub 1 PROM image 10.54: NUMAlink 3 router register description table" register="yes" offset="0x200" access="rw" count="128" stride="8" space="port" reset="unknown">
+    <doc>PROM register RR_LOCAL_TABLE (one entry per port in the table). Offset and field positions read from the table; role inferred from the names.</doc>
+    <field name="minus_global_port_vch_lsb" start="11" size="1" type="uint" grade="established"/>
+    <field name="minus_global_port_select" start="8" size="3" type="uint" grade="established"/>
+    <field name="plus_global_port_vch_lsb" start="7" size="1" type="uint" grade="established"/>
+    <field name="plus_global_port_select" start="4" size="3" type="uint" grade="established"/>
+    <field name="local_port_vch_lsb" start="3" size="1" type="uint" grade="established"/>
+    <field name="local_port_select" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <constant name="GLOBAL_ENTRIES" value="0x10" grade="established"/>
+  <constant name="LOCAL_ENTRIES" value="0x80" grade="established"/>
+  <constant name="MAX_PORTS" value="0x8" grade="established"/>
+  <constant name="PART_NUMBER" value="0x3017" grade="established"/>
+</genxml>

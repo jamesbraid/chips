@@ -120,6 +120,7 @@
 | [rm5271/](rm5271/README.md) | RM5271: the QED processor on the O2's 300 MHz module | This page records what is known of the QED RM5271 as fitted to the O2's 300 MHz module (SGI marketing name "RM5200"... |
 | [rm7000a/](rm7000a/README.md) | RM7000A: the PMC-Sierra processor on the O2+'s 350 MHz module | This page records what is known of the PMC-Sierra RM7000A as fitted to the O2+'s 350 MHz module: the identity words... |
 | [router/](router/README.md) | Router (SN0 and SN1 network router) | Also called: the CrayLink router, NUMAlink router, Origin 2000 and Onyx2 router (`ROUTER-IR1`), Star Router, Null... |
+| [router_nl3/](router_nl3/README.md) | NUMAlink 3 router (part 0x3017): registers from the SHub 1 PROM's table | Also called: NL3 router, `NL3router` (the SHub 1 PROM's name), MetaRouter, the Origin 3000 R-brick router chip... |
 | [router_nl4/](router_nl4/README.md) | NUMAlink 4 router (R-brick, CR-brick, Dense router module, IRU routers) | Also called: NL4 router, the R-brick, CR-brick and dense router module router, the Altix 350, 3700 Bx2 and 4700... |
 | [router_origin2000/](router_origin2000/README.md) | Origin 2000 network router (CrayLink) | Also called: the Origin 2000 CrayLink router, `ROUTER-IR1`, the Origin 2000 and Onyx2 module router, router board... |
 | [router_origin3000/](router_origin3000/README.md) | Origin 3000 network router registers as the kernel reaches them | The eight registers the IP35 kernel's router accessors reach by a constant register number: status and revision... |

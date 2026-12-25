@@ -69,18 +69,11 @@ image's four compare constants and the name each entry returns ("SHub", "NL3rout
 the SAL 5.04 build too ([router access](global-config.md#router-access-from-a-shub-1-node-sal-504)), so the pairing of
 `0x3017` with `NL3router` and `0x4422` with `TIO` is established there, not inferred.
 
-The NUMAlink 3 router's own register table (`RR_` names) is in the SHub 1 images. Its numbers match the public Origin
-3000 router header positions already recorded in [../router_sn1/registers.toml](../router_sn1/registers.toml): global
-registers at `0x0` to `0x48` (status/revision, port reset, protection configuration, global port definition, global
-parameters, diagnostic parameters, debug address, `LB_TO_L2` at `0x40`, `L2_TO_LB` at `0x48`), the hardware barrier at
-`0x8000`, and per-port blocks at `((L+1) & 0xe) << 15 | ((L+1) & 1) << 11` for link L = 1 to 8 (parameters, status and
-error, channel test at `+0x10`, reset mask at `+0x18`, histograms at `+0x20` to `+0x38`, error clear at `+0x88`, global
-table at `+0x100`, local table at `+0x200`). Established as a table of names and numbers; no field-level read of that
-table was made. The SHub 1 PROM reaches an NL3 router with the same port-block formula (`((p+1) & 0xe) << 15 | ((p+1) & 1) << 11`,
-read in `0xffa64d10`, `0xffa642e0` and the SAL runtime's hwperf table of `0x10000` to `0x40828`), at the global
-registers `0x10`, `0x20` and `0x28`, at `+0x8`, `+0x18` and `+0x88` of each block, and at the two tables (`+0x100`, 16
-entries; `+0x200`, 128 entries), which agrees with the header positions above; the registers it uses that this list does not
-name (`0x50`, `0x100`, `0x118`, `0x518`, `0x240` to `0x278`, `0x50000`) are in [the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one).
+The NUMAlink 3 router's own register table (`RR_` names) is in the SHub 1 images and is recorded field by field on
+[the NUMAlink 3 router page](../router_nl3/README.md). The SHub 1 PROM reaches an NL3 router with the same port-block
+formula (`((p+1) & 0xe) << 15 | ((p+1) & 1) << 11`, read in `0xffa64d10`, `0xffa642e0` and the SAL runtime's hwperf
+table of `0x10000` to `0x40828`); what it does with each register is in
+[the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one).
 
 ## How software reaches the router
 

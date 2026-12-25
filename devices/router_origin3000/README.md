@@ -7,7 +7,8 @@ controller's console routines use are in [registers-extra.md](registers-extra.md
 from the routines' names). Offsets are established as accesses made by the shipped routines; names are the public Linux
 SN router header's (`include/asm-ia64/sn/router.h`), matched by offset; meanings are inferred. Reset values are unknown
 for this chip: [Reset state](../router/behaviour.md#reset-state) gives values only for the Origin 2000 router, and
-they carry over to this chip only by inference.
+they carry over to this chip only by inference. The field positions of every register of part `0x3017`, from the SHub 1
+PROM's table, are on [the NUMAlink 3 router page](../router_nl3/README.md).
 
 Also called: the IP35 router vector registers, the R-brick router census, `RR_` register numbers.
 
