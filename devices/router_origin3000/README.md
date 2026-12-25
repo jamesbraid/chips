@@ -32,8 +32,16 @@ Per port, the kernel reaches:
   `global_parms0` and `global_parms1` rows, which the kernel also reaches.
 - `+0x88`: error clear, read once.
 
-Chip-wide `0x8` is not the status register: the public SN1 header names it port reset
-([router_sn1](../router_sn1/README.md)). No routine read accesses it, and its effect on this chip is unknown.
+Chip-wide `0x8` is not the status register: it is port reset, with bit 0 the local block, bit `L` link `L` (1 to 8)
+and bit 9 a warm reset of the chip's ports (field names from the [NUMAlink 3 table](../router_nl3/registers.md#register-port_reset),
+matching the public SN1 header). No routine read accesses it, and its effect on this chip is unknown.
+
+Chip-wide `0x10` holds a reset permit for link `L` at bit `L-1` (bits 7:0), the meta identifier in bits 11:8,
+force-local in bit 12 and directory-compare disable in bit 13
+([fields](../router_nl3/registers.md#register-protection_config), established for the positions, inferred for the roles).
+
+A local routing-table entry reads back bits 11:0 and a global entry bits 3:0
+([table entry width](../router_sn1/README.md#width-of-a-routing-table-entry)).
 
 ## Status word
 
@@ -43,7 +51,7 @@ field positions the code uses; their meanings are inferred from the header names
 - Chip id in bits 27:12, compared with `0x3017` (`12311`).
 - Input port in bits 55:52, which the kernel stores. The IP35 PROM 6.210 takes the arrival port from the same bits
   (`0x1fc25144`).
-- Link-working bit for port `p` at bit `35 + 2p`.
+- Link-working bit for port `p` at bit `35 + 2p` and reset-failed bit at `34 + 2p`.
 - Revision in bits 31:28: the inventory builder (`get_router_invent_info`, `kernel.o` `0x24c8`) copies them into the
   router's inventory record. The name comes from the public header and the printed `Revision 1`
   ([router_sn1](../router_sn1/README.md#error-and-status-registers-as-the-code-needs-them)).
@@ -61,12 +69,12 @@ The Origin 2000 router's PROM takes the arrival port from bits 48:46 and the rev
 | interrupts | Unknown: whether the router has an interrupt or error pin toward a Hub; no held software reads one and polling is all that is seen ([Link state](../router/behaviour.md#link-state)); would be settled by an SGI router specification or a capture of a router port error with no poll in flight |
 | DMA and descriptor formats | Not applicable: the router forwards packets and holds no descriptors or DMA engine |
 | byte order | [Revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) |
-| error behaviour | [Errors and counters](../router/behaviour.md#errors-and-counters) |
+| error behaviour | [Error and status registers](../router_sn1/README.md#error-and-status-registers-as-the-code-needs-them); [Errors and counters](../router/behaviour.md#errors-and-counters) reads the Origin 2000 chip |
 | timing and ordering | [Reset fences](../router/behaviour.md#reset-fences) |
 | revision differences | [Port block addressing](../router/README.md#port-block-addressing-established-per-build-the-two-builds-differ) |
 | software expectations | [Bring-up as the PROM performs it](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
 | pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
-| algorithms | [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) |
+| algorithms | [What a table entry holds](../../platforms/ip35/metarouter-route-and-roles.md#what-a-table-entry-holds-and-how-it-is-used-established): turns are modulo 8. The [lookup rule](../router/behaviour.md#routing-table-entries-and-lookup) on the Router behaviour page is the six-port chip's (modulo 6) |
 | errata and driver workarounds | [Parameters](../router/behaviour.md#parameters) |
 | board wiring | [R-brick NUMAlink 3 ports](../../platforms/bricks/rbrick.md#numalink-3-ports): rear connectors A to H are numbered 1 to 8, with C-bricks on 2 to 5. Whether those numbers are the chip's link numbers is unknown there; a PROM boot or router probe naming the ports of a known cabling would settle it |
 
@@ -74,7 +82,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 4 hardware-only, 19 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
+Last read at 5fc579d8 on 2026-12-25: 5 gaps fixed, 4 hardware-only, 19 model approximations listed below.
 
 - Cold reset zeroes every register, table and image; the page calls every IP35 reset value unknown.
 - Protection configuration keeps all 64 bits (ordinary profile) or bits 13:0 (diagnostic), and the warm-reset gate reads bit L-1 for links 1 to 8; the IP27 fence section gives bits 5:0, and the IP35 code uses bits 7:0.
@@ -85,8 +93,8 @@ Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 4 hardware-only, 19 model
 - Diagnostic profile sets link bit `34+2p` for an unconnected port and bits 6:0 to `0x49`; the page leaves the unconnected-port reading unknown.
 - No interrupt is raised toward a Hub; the page leaves whether the chip has an interrupt or error pin unknown.
 - Routing turn arithmetic is modulo 8 over eight ports, as the IP35 PROM's table fill computes it ([MetaRouter page](../../platforms/ip35/metarouter-route-and-roles.md)); the silicon's decode is inferred.
-- Table slots keep 4 bits (ordinary profile) or full words (diagnostic); the page says the IP35 table width is unknown.
-- The local table lookup reads bits 2:0 of each entry in the ingress link's bank; the page's IP35 layout gives each link its own field within an entry. Partial: which layout the silicon uses is not settled here.
+- Table entries keep bits 3:0 (ordinary profile) or all 64 bits (diagnostic), where the router diagnostic requires bits 11:0 to read back in a local entry and bits 3:0 in a global one.
+- The local table lookup reads bits 2:0 of each entry in the ingress link's bank, the first of the three slots the NUMAlink 3 table names. Partial: how the silicon picks a slot is unknown.
 - The global (meta) table is stored and never read in routing; the page's lookup rule takes the meta table for remote destinations.
 - Warm reset takes the first reading of the per-port mask direction; the page leaves the direction open.
 - An accepted warm reset keeps every register; the page leaves whether it clears permits or masks open.
