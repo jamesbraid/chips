@@ -15,8 +15,8 @@ Also searched as: MACE PCI control reset, `PCI_CONTROL`, interrupt enable bits l
   leaves any bit set.
 - **The O2 PROM does not turn the PCI inputs on.** The standalone library's PCI set-up writes the whole register with
   `0xff000500` (error enables 31:24, parity response bit 10, SERR bit 8; bits 0 to 7 clear) after clearing the error flags; the
-  Adaptec diagnostic writes `0xff000503` and reads it back. So a guest that starts from the standalone PROM init finds bits 31:24, 10 and 8 set and
-  every PCI input enable (bits 7:0) clear (established, IRIX source `init_pci` in the standalone library and the PROM diagnostics). Enables 0 and 1 from that write do not persist: it belongs to the PCI configuration-space test of the `ide` diagnostics program, not to the boot path, and the test writes `0xff000500` back before it ends (established, IRIX source of the `ide` PCI diagnostic).
+  PCI configuration-space test of the `ide` diagnostics writes `0xff000503` and reads it back. So a guest that starts from the standalone PROM init finds bits 31:24, 10 and 8 set and
+  every PCI input enable (bits 7:0) clear (established, IRIX source `init_pci` in the standalone library and the PROM diagnostics). Enables 0 and 1 from the test's write do not persist: it is not on the boot path, and the test writes `0xff000500` back before it ends (established, IRIX source of the `ide` PCI diagnostic).
 - **The IRIX kernel writes `0xfe008dff`** in its machine-level reset (`mlreset`), or `0xfe0085ff` with read-multiple prefetch disabled:
   all eight input enables (bits 7:0), SERR and parity bits 8 and 10, arbiter parking bit 15, error enables 31:25, and bit 11 for read-multiple prefetch
   (established, IRIX kernel `mlreset`; see [the MACE page](../mace/README.md#pci-error-path-established-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset)).
@@ -90,9 +90,9 @@ Established from the address figure (printed pages 159 to 161); the figure's add
 | `0x100000000`, 4 GiB | I/O, full space | drawn in the figure |
 | `0x280000000`, 2 GiB | memory `0x80000000` to `0xffffffff` | CPU = PCI + `0x200000000` |
 
-Every I/O cycle goes to a PCI device: no MACE or CRIME register is visible in PCI I/O space (printed page 161). The bridge masters only single 32-bit data phase transactions (printed page 157). The earliest CRIME ("Petty Crime") hangs on an access to the upper 16 MB of the low I/O and low memory windows (`0x19000000` and `0x1b000000` ranges, printed page 167); an O2 whose PROM brings up the display has a CRIME that reads ID `0xa1`, since that PROM stops at any other value including the earliest part's `0xa0` (inferred; [the PROM display page](../../software/firmware/ip32/prom-firmware-gbe.md)), so such a machine is not the earliest CRIME. A machine run only from the serial console is not covered, and a CRIME ID read on it would settle that. Unknown: what an I/O or memory cycle that no device claims returns and which error flags it sets; would be settled by reading a vacant I/O port and a vacant memory address on a real O2 and then the error flags. The specification only describes the configuration case.
+Every I/O cycle goes to a PCI device: no MACE or CRIME register is visible in PCI I/O space (printed page 161). The bridge masters only single 32-bit data phase transactions (printed page 157). The earliest CRIME ("Petty Crime") hangs on an access to the upper 16 MB of the low I/O and low memory windows (`0x19000000` and `0x1b000000` ranges, printed page 167); an O2 whose PROM brings up the display has a CRIME that reads ID `0xa1`, since that PROM stops at any other value including the earliest part's `0xa0` (inferred; [the PROM display page](../../software/firmware/ip32/prom-firmware-gbe.md)), so such a machine is not the earliest CRIME. A machine run only from the serial console is not covered, and a CRIME ID read on it would settle that. Unknown: what an I/O or memory cycle that no device claims returns, and which error flags it sets beyond the master abort pair under [error behaviour](#error-behaviour); would be settled by reading a vacant I/O port and a vacant memory address on a real O2 and then the error flags. The specification only describes the configuration case.
 
-Established ([mace] printed page 173, section 10.1.5 and table 88): messages on the CRIME link carry a six-bit tag naming the functional block. CPU programmed I/O to PCI uses three tags: `0x1C` for configuration space and the low I/O and memory windows, `0x1D` for PCI I/O, and `0x1E` for PCI memory. The tags `0x20` to `0x2F` name the sixteen PCI prefetch buffers, and `0x1F` and `0x30` to `0x3F` are unused PCI tags. The table gives no byte-lane rule for any tag, so it does not say how a CPU byte address selects a byte of a device's memory BAR; the lane rule stays established (see the byte-order paragraph below). Unknown: whether the tag a CPU access takes depends on which CPU window it came through (low alias versus the `0x280000000` window) or on the PCI address it reaches, since the table names only the destination classes. Would be settled by the CRIME specification's description of the tag assignment on the processor side.
+Established (MACE specification, printed page 173, section 10.1.5 and table 88): messages on the CRIME link carry a six-bit tag naming the functional block. CPU programmed I/O to PCI uses three tags: `0x1C` for configuration space and the low I/O and memory windows, `0x1D` for PCI I/O, and `0x1E` for PCI memory. The tags `0x20` to `0x2F` name the sixteen PCI prefetch buffers, and `0x1F` and `0x30` to `0x3F` are unused PCI tags. The table gives no byte-lane rule for any tag, so it does not say how a CPU byte address selects a byte of a device's memory BAR; the lane rule stays established (see the byte-order paragraph below). Unknown: whether the tag a CPU access takes depends on which CPU window it came through (low alias versus the `0x280000000` window) or on the PCI address it reaches, since the table names only the destination classes. Would be settled by the CRIME specification's description of the tag assignment on the processor side.
 
 Established: Linux maps PCI I/O at `0x18000000` for 32 MiB.
 
@@ -240,19 +240,21 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 3223e009a651 on 2026-12-24: 0 gaps fixed, 13 hardware-only, 16 model approximations listed below. Partial: the page changed after this read and needs a fresh one; whether a second error replaces the captured error address or keeps the first, and whether a later I/O or memory abort clears bit 20 (printed page 162 of the MACE specification states neither).
+Last read at 5fc579d8fb4f on 2026-12-25: 3 gaps fixed, 16 hardware-only, 18 model approximations listed below.
 
-- Config-data master abort reads all ones; the page leaves the value unknown (inferred from the PCI rule).
+- A config-data master abort reads all ones; the page leaves the value unknown (inferred from the PCI rule).
 - CONFIG_ADDRESS reads all ones; the page gives no read value for the write-only register.
+- Writes to the error address register are discarded; the page leaves discard or clear open.
+- A host register access other than an aligned word is a bus error and sets flag 27; the specification only says the results may be unexpected.
 - Only error flags 31, 27, 20 and 19 are ever set; the other error bits are not implemented.
 - Bit 20 stays set through a later I/O-window abort; the page infers the next error sets it afresh.
 - A second master abort keeps the first captured address while bit 19 is set; the page calls this unknown.
-- Interrupt test (flag 25) sends no interrupt and reads 0, though the model reports revision 1; the page says it sends one and on revision 1 stays set.
+- The interrupt test (flag 25) sends no interrupt and reads 0, though the model reports revision 1; the page says it sends one and on revision 1 stays set.
 - Control bits 9, 11 to 14 and 16 to 23 are refused with a bus error, so the whole write fails; IRIX's `0xfe008dff` is refused.
-- The parking bit (15) is stored and has no effect; the page leaves grant timing unknown.
-- Flush writes do nothing, since the model keeps no read buffers; invalidation timing is unknown on the page.
+- The parking bit (15) is stored and has no effect.
+- Flush writes do nothing, since the model keeps no read buffers.
 - Only a master abort raises CRIME bit 7; the page says each enable in control bits 24 to 31 does.
-- Only the INTA pin of devices 1 to 3 is routed (inputs 0 to 2); device 3's INTB to INTD, which the page wires to inputs 5 to 7, are not.
+- Only the INTA pin of devices 1 to 3 is routed (inputs 0 to 2); device 3's INTB to INTD, wired on the page to inputs 5 to 7, are not.
 - Device 2's INTA goes to input 1; the page leaves the physical pin unknown.
 - Byte and halfword CONFIG_DATA accesses use Linux's lane rule, which the page marks unknown.
 - The lower 1 GiB bus-master view, which the page calls byte swapped, is an identity alias on the `o2` machine; without `pci-native-word-swap` or `o2-storage-diagnostic` it is refused.
