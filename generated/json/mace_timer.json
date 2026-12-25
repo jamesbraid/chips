@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9842e49a9ce5f27c60446da5a79a24b490c25369ee95c57914ae75db601b1753",
+ "input_sha256": "a9e80b5ae41173113e4e6cae474acaaa44e138953a427a48aba98511da3b2847",
  "schema": "defs-flat/1",
  "source": "devices/mace_timer/registers.toml",
  "profile": "public",

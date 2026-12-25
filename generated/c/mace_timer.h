@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9842e49a9ce5f27c60446da5a79a24b490c25369ee95c57914ae75db601b1753 */
+/* input sha256 a9e80b5ae41173113e4e6cae474acaaa44e138953a427a48aba98511da3b2847 */
 /* O2 MACE free-running counter, three compare registers and audio and video
  * time stamps */
 #ifndef MACE_TIMER_GEN_H
@@ -124,9 +124,8 @@
  * published. The shipped IRIX video driver reads a timestamp snapshot
  * doubleword per channel from the timer block: input channel 1 at offset 0x38,
  * input channel 2 at 0x40 and the output channel at 0x48 (constants
- * VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX
- * MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST
- * for the three addresses, without the prefix and with an offset suffix).
+ * VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF; NetBSD names the
+ * three registers MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST).
  */
 /* video_in1: rw64, reset unknown; MACE 2.0 I/O ASIC specification table 25,
  * page 56 (field meaning); word order inferred, against the specification, from
@@ -155,9 +154,8 @@
  * published. The shipped IRIX video driver reads a timestamp snapshot
  * doubleword per channel from the timer block: input channel 1 at offset 0x38,
  * input channel 2 at 0x40 and the output channel at 0x48 (constants
- * VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX
- * MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST
- * for the three addresses, without the prefix and with an offset suffix).
+ * VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF; NetBSD names the
+ * three registers MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST).
  */
 /* video_in2: rw64, reset unknown; MACE 2.0 I/O ASIC specification table 25,
  * page 56 (field meaning); word order inferred, against the specification, from
@@ -186,9 +184,8 @@
  * published. The shipped IRIX video driver reads a timestamp snapshot
  * doubleword per channel from the timer block: input channel 1 at offset 0x38,
  * input channel 2 at 0x40 and the output channel at 0x48 (constants
- * VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX
- * MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST
- * for the three addresses, without the prefix and with an offset suffix).
+ * VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF; NetBSD names the
+ * three registers MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST).
  */
 /* video_out: rw64, reset unknown; MACE 2.0 I/O ASIC specification table 25,
  * page 56 (field meaning); word order inferred, against the specification, from

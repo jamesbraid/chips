@@ -1,7 +1,7 @@
 // @generated from devices/mace_timer/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9842e49a9ce5f27c60446da5a79a24b490c25369ee95c57914ae75db601b1753
+// input sha256 a9e80b5ae41173113e4e6cae474acaaa44e138953a427a48aba98511da3b2847
 // O2 MACE free-running counter, three compare registers and audio and video time stamps
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

@@ -2,7 +2,7 @@
 
 MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 pairs with latch 0 (status bit 13), compare2 with latch 1 and compare3 with latch 2, by order and inferred ([questions/mace-register-conflicts.md](../../questions/mace-register-conflicts.md)).
 
-Source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout. The word order within a time stamp pair comes from the IRIX 6.5.30 IP32 `mvp.o` and `a3_dd.o`, against both.
+Source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout. The word order within a time stamp pair comes from the IRIX 6.5.30 IP32 `mvp.o` and `a3_dd.o`, against both the specification and the Linux header.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
 
@@ -135,11 +135,12 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 3223e009a651 on 2026-12-24: 3 gaps fixed, 7 hardware-only, 6 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
+Last read at 5fc579d8fb4f on 2026-12-25: 1 gaps fixed, 9 hardware-only, 7 model approximations listed below.
 
-- Compare reset value: the model reads 0 until the first write and logs LOG_UNIMP; the page calls it unknown.
-- Compare equal to the current count: the model never arms it and logs LOG_UNIMP; the page infers it sets at once.
-- Counter write: the model ignores it and logs LOG_UNIMP; the page leaves writability unknown.
-- Access narrower than 64 bits: the model serves 32-bit accesses to the audio pairs, and otherwise reads 0 and ignores the write; the page leaves it unknown.
-- Misc control bit 7 (UST test): the model has no test mode; the page leaves its effect unknown.
-- Video time stamp pairs at 0x38, 0x40 and 0x48: no machine model maps them (the video block that implements them is instantiated only by a test fixture), so reads return 0 and writes are dropped, both logged LOG_UNIMP; the page lists them as present.
+- A compare reads 0 until its first write and logs; the page calls the reset value unknown.
+- A compare written with the current count is never armed, and logs; the page infers it sets at once.
+- A counter write is ignored and logged; the page leaves writability unknown.
+- 32-bit accesses are served for the audio pairs only; other narrow reads return 0 and writes are ignored.
+- Miscellaneous control bit 7 (UST test) has no test mode; the page leaves its effect unknown.
+- The video time stamp pairs at 0x38, 0x40 and 0x48 are not mapped by any machine (the video block is instantiated only by a test fixture), so reads return 0 and writes are dropped.
+- A 64-bit read of an audio pair returns UST in bits 63:32 and MSC in 31:0, the reverse of the order the page infers from the IRIX drivers.
