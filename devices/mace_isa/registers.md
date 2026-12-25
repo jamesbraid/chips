@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_isa/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 12b5ccc9119e2bd12f5053085aad9f3a4d6830fdad557def2cb34bd702359a28 -->
+<!-- input sha256 a6bcb752a6836f6abb5d811b171f6912d5fed8d51e0f7483c5bedae8d17f3216 -->
 
 # O2 MACE ISA control block: ring base, miscellaneous control, interrupt status and mask, DP-RAM and parallel DMA
 
@@ -70,8 +70,8 @@ Level sources summed into CRIME interrupt groups. Bits 16, 22 and 28 are read/wr
 | 21 | `serial_a_tx_threshold` | established |  | census: 9 sites, 7 routines | Read-only. The port 1 transmit ring meets its interrupt threshold (printed page 125). |
 | 20 | `serial_a` | established |  | census: 9 sites, 7 routines | Read-only. The port 1 16550 core is requesting an interrupt (printed page 125). Follows the UART, so it clears when the UART cause is cleared (inferred). Part of the group that reaches CRIME bit 4; see devices/mace/README.md. |
 | 19 | `parallel_dma_error` | established |  | census: 9 sites, 7 routines | Read-only. A memory error occurred during a parallel DMA transaction; DMA has stopped, fatal error (printed page 125). |
-| 18 | `parallel_dma_b_done` | established |  | census: 9 sites, 7 routines | Read-only. Parallel DMA context B has been completely processed and is requesting service (printed page 125). |
-| 17 | `parallel_dma_a_done` | established |  | census: 9 sites, 7 routines | Read-only. Parallel DMA context A has been completely processed and is requesting service (printed page 125). |
+| 18 | `parallel_dma_b_done` | established |  | census: 9 sites, 7 routines; IRIX 6.5.30 IP32 ecplp.o sha256 10704560: plpintr 0xf80, plp_dmaxfr 0x1f24 to 0x1f4c, plp_reset_dmacntxts 0x2300; mace.o sha256 5c8a35ee: mace_intr 0x40c | Read-only. Parallel DMA context B has been completely processed and is requesting service (printed page 125). What clears it is unknown. The IRIX driver never writes a one to it on purpose, and needs it down once context B is written again and after a channel reset (inferred). |
+| 17 | `parallel_dma_a_done` | established |  | census: 9 sites, 7 routines; IRIX 6.5.30 IP32 ecplp.o sha256 10704560: plpintr 0xf80, plp_dmaxfr 0x1f24 to 0x1f4c, plp_reset_dmacntxts 0x2300; mace.o sha256 5c8a35ee: mace_intr 0x40c | Read-only. Parallel DMA context A has been completely processed and is requesting service (printed page 125). What clears it is unknown. The IRIX driver never writes a one to it on purpose, and needs it down once context A is written again and after a channel reset (inferred). |
 | 16 | `parallel_irq` | established |  | census: 9 sites, 7 routines | Read/write. The ECP1284 core in the external Super I/O chip has requested an interrupt, an edge-triggered pulse (printed page 125). |
 | 15 | `timer_compare2` | established |  | census: 9 sites, 7 routines |  |
 | 14 | `timer_compare1` | established |  | census: 9 sites, 7 routines |  |

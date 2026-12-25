@@ -110,14 +110,11 @@ facts are software expectations from their public source.
   context, IRIX `plp_dmaxfr` and Linux `parport_ip32_dma_stop` both add one to it (inferred from software that it reads as
   bytes left minus one), while IRIX `plp_tmout` (`0x11a0`) subtracts it unchanged from the length when it copies out
   received data. Which the part does is unknown; a diagnostic read of a stalled transfer of known length would settle it.
-- Status bits 17 and 18 (context A and B exhausted) clear by a write of one, a read, or the next context: **unknown**.
-  The bits are read-only (printed page 125), and the parallel pages (132 and 133) give no clearing rule. The write-one
-  rule on printed page 72 belongs to the Ethernet status register and the read-clear rule on page 36 to the video
-  channel status register. IRIX `plpintr` (`ecplp.o` `0xf80`) writes this register once, with bit 16 cleared and the rest
-  written back as read, so it never writes a one to 17 or 18 on purpose. It clears the finished context's bit in its
-  software copy of the mask and calls `mace_mask_update`; `plp_dmaxfr` sets that bit again after it writes the next
-  context (`0x1f30` to `0x1f50`). Inferred from that order: the status bit is down when the context is refilled. A read
-  of the status register after a context completes and before its refill, on a part, would settle it.
+- What clears status bits 17 and 18 (context A and B exhausted): **unknown**. The bits are read-only (printed page 125),
+  and the parallel pages (132 and 133) give no clearing rule. The write-one rule on printed page 72 belongs to the
+  Ethernet status register and the read-clear rule on page 36 to the video channel status register. What the IRIX driver
+  depends on, and what a model may do, is in
+  [the parallel port page](../ecplp/README.md#o2-dma-context-done-bits).
 - After a context reset, the first context software writes is A (**established from software**, not from the
   specification). `plp_reset_dmacntxts` (`ecplp.o` `0x2300`) sets the next and the current context index to 0; the
   enable does not reset the index. In both directions `plp_io` (`0x15ac`) sets the DMA enable bit before it calls

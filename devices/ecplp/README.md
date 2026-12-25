@@ -46,6 +46,96 @@ Reverse (device to host) transfers use the same DMA context registers with the d
 - **O2.** `plpstart` installs `plpintr` with `setmaceisavector` as vector 4 with mask `0xf0000` (established, IP32 `ecplp.o` `0x29c` to `0x2b4`). Vector 4 is CRIME bit 4, and ISA bits 16 to 31 feed it ([MACE interrupts](../mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_), established). Of the four bits, 16 is the ECP1284 device request, 17 and 18 report DMA contexts A and B done and 19 a DMA memory error (established, [MACE ISA control registers](../mace_isa/registers.md), specification page 125). `plpintr` (`0xf80`) clears bit 16 in the ISA interrupt status, on bits 17 and 18 copies out received data for a reverse transfer, marks the context free and wakes the waiter, and on bit 19 resets the DMA contexts and fails the request (established, same object).
 - **IOC3 boards.** The IOC3 side is [IOC3 interrupts](../ioc3/README.md#interrupts) (pass-through bit 18, context bits 19 and 20, PCI error 21), and the part's side is [the part's interrupts and DMA](../tl16pir552/README.md#interrupts-and-dma). Unknown: how the Fuel's parallel port reaches the IOC3 and the Bridge (the part's IRQ and DMA lines); would be settled by a Fuel board schematic or a traced interrupt on a real board.
 
+## O2 DMA context-done bits
+
+Bits 17 (context A done) and 18 (context B done) of the ISA interrupt status at `0x310010`. This section is read from
+the shipped driver and dispatcher alone: `ecplp.o` (sha256 `10704560`) and `mace.o` (sha256 `5c8a35ee`), both
+`IP32/usr/cpu/sysgen/IP32boot/`, IRIX 6.5.30. The 6.5.22 `ecplp.o` (`2caccb4b`) has the same code in `plpintr`,
+`plp_dmaxfr`, `plp_tmout`, `plp_reset` and `plp_reset_dmacntxts`, and its `mace.o` the same `mace_intr`. The 6.5 base
+`ecplp.o` (`e5d0888c`) is compiled differently; its `plpintr` has the same order rule but also cancels the transfer
+timeout, and the 6.5 base `mace_intr` (`6bd1ce37`) also dispatches on the unmasked status. Addresses below are 6.5.30. Offsets are from `0x1f310000`.
+
+**What clears a done bit is unknown.** No routine writes a one to 17 or 18 on purpose, and none reads the status a
+second time to clear them.
+
+### Register accesses at an interrupt
+
+All established.
+
+1. `mace_intr` (`mace.o` `0x40c`) loads the status at `0x10` once (`0x42c`). It compares the raw value with each
+   handler's mask and **never ANDs it with the mask register**. For the parallel port (mask `0xf0000`) it calls
+   `mace_mask_disable`, which loads the mask at `0x18` and stores it with all four bits clear, saves the status value
+   and wakes the handler thread (the path taken once the thread exists, inferred from the flag test at `0x494`). So a done bit that is still up is delivered again by any later MACE ISA interrupt, from
+   any source, masked or not.
+2. `plpintr` (`ecplp.o` `0xf80`) works on that saved value. It reads and writes no context register and, for bits 17
+   and 18, no status register. Under a mutex it takes the context it expects (softc byte 31), drops its bit from the
+   wanted-mask word (softc offset 40), marks the context free (byte 29), flips the expected context, and repeats while
+   the saved value has another done bit. It then wakes `plp_dmaxfr`.
+3. Only when the saved value has bit 16, it loads `0x10` (`0x10d4`) and stores it back with bit 16 clear (`0x10f0`).
+   Bits 17 and 18 go back as read.
+4. It ends with `mace_mask_update(0xf0000, wanted)` (`0x110c`): load `0x18`, store the merged value.
+
+`plp_dmaxfr` (`0x1c04`) refills with one 64-bit store to `0x4000` (A) or `0x4008` (B) (`0x1f24`) and then
+`mace_mask_update` with that context's bit added to the wanted word (`0x1f4c`). The word still holds the other
+context's bit if `plpintr` has not processed it yet. No routine tests the valid bits of the control register at
+`0x4010`, so a done bit in the saved status is the only way the driver learns that a context finished.
+
+### Order after a channel reset
+
+`plp_reset_dmacntxts` (`0x2300`) sets and clears channel reset at `0x4010`, marks both contexts free and sets both the
+next-to-fill and the expected context to A (established). So A is filled first and expected first. From then on the two
+indices only alternate on output; open and close do not reset them there. After an odd number of buffers the next transfer fills and
+expects B first, so the engine has to run contexts in the order they were written, not always A first (inferred).
+
+### "context IRQ out of order"
+
+`plpintr` prints it when the saved status has a done bit but not the one for the expected context (`0x1044`,
+`0x1124`). It then flips the expected context, processes the one whose bit is up, and flips back (established). The
+expected context is not freed. Two things reach this:
+
+- a real completion of the other context first;
+- a **second delivery** of a context already processed, which marks it free again. That is harmless while it has not
+  been refilled. After a refill it frees a buffer that is still being sent, and the driver then overwrites it
+  (established as the code's effect). Whether the refill or the second delivery runs first depends on kernel mutex and
+  thread scheduling, which these objects do not decide (unknown).
+
+A second delivery needs a done bit still up when the mask is enabled again, or when another MACE ISA interrupt arrives.
+The driver can cause the first itself: when A finishes and `plp_dmaxfr` writes B before `plpintr` has run, `0x1f4c`
+enables A again, and A is delivered twice if writing B left its done bit up. No path is written to expect the message.
+
+An abort (a signal while waiting, `0x1ffc` and `0x20b8`) or a timeout (`plp_tmout`, `0x11a0`) stops DMA and calls
+`plp_reset_dmacntxts`. It does not clear the wanted-mask word, rewrite the mask or status, or discard a saved status
+(established). A message after an abort needs B's done bit, without A's, reaching `plpintr` after the reset. Whether
+channel reset drops the done bits is **unknown**, and the code does not show why every abort would print it.
+
+### What a model may do
+
+The driver depends on these (inferred from the order above):
+
+1. Writing a context takes its done bit down before the mask store that follows. A stale bit would be taken as
+   completion of the new buffer.
+2. Channel reset takes both down, since the wanted-mask word survives an abort.
+3. A completion no status load has returned is never dropped. The write path has no timeout unless `plpioctl` set one
+   (softc offset 352 is zeroed at attach and close), so a lost one leaves the writer asleep until a signal.
+
+Clearing only on the context's own write meets all three but allows the second delivery after `plp_dmaxfr` writes the
+other context. Clearing both on every context write removes that delivery but breaks rule 3: it drops B if B has
+finished, no status load has returned it, and A is written. `plp_dmaxfr` writes A only after `plpintr` has processed A,
+so the window is from there to the handler's mask store, or between a completion and the CPU taking its interrupt.
+
+A model approximation that meets all three: a context write clears its own done bit, channel reset clears both, and a
+write of one context also clears the other's done bit **if a status load has already returned it while its mask bit
+was set**. This is a model choice, not a claim about MACE. It still allows a logged, repeated delivery when another
+MACE ISA interrupt arrives before the next context write; after a transfer's last buffer, the bit stays up until the
+next write or reset (`plpclose` does not reset the channel).
+
+Clearing on any status load is not recommended: `plpintr`'s bit-16 load, `powerintr`, `cpu_waitforreset` and
+`a3_err_intr` also load this register and would consume a completion.
+
+A trace of each `plpintr` entry (saved status, softc byte 31, and the last context write and reset) on a model would
+tell the two kinds of second delivery apart. A status load on a real O2 between a completion and the refill would
+settle the hardware rule.
+
 ## Reset values
 
 For the TL16PIR552 itself (SLLS222A pp. 5, 42 to 45): DCR resets to `0xc0` (established, Table 17 default column), ECR resets to mode `000` (established, Table 14 default) and its DMAEN bit is clear (inferred: Table 20 has no reset column), CNFGA reads `0x1f` (implementation ID `0001`, low nibble ones) and CNFGB reads IRQ7 (bits 5:3 `001`), DMA channel 3 (bits 2:0 `011`), compression unsupported and bit 6 the sampled IRQ line; CNFGA and CNFGB are read-only. The QEMU model returns these as constants. Unknown: the parallel registers' power-on values on any SGI board, and the IRQ sample in CNFGB bit 6 (a board fact). The TI datasheet says the RESET input clears the part's registers; its DCR table gives defaults but its ECR table has no reset column, so ECR bits 4:0 are not stated ([the part page](../tl16pir552/README.md#register-contract-established-with-gaps)), and the IOC3's own default table omits the parallel byte registers ([IOC3 reset expectations](../ioc3/README.md#reset-expectations)); the values would be settled by a read of the parallel registers before the first write on a real board, which needs the repository owner's approval.

@@ -621,7 +621,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip32-build","grade":"understood","row":2083,"section":"IP32 build","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2084,"section":"How the tree is filled","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-ksync_metered.a-sema.o.md#readings-ip32usrcpusysgenip32bootksync_meteredasemao","grade":"named-only","row":2096,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ksync_metered.a(sema.o)`","state":"To do"}
-{"doc":"devices/mace/README.md#mace","grade":"named-only","row":2118,"section":"MACE","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":2118,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/mace/README.md#mace","grade":"named-only","row":2121,"section":"MACE","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2123,"section":"How the tree is filled","state":"To do"}
 {"doc":"devices/gbe/README.md#early-stop-routine-early_gbe_stop-ip32-kernelo","grade":"named-only","row":2125,"section":"Early stop routine (`early_gbe_stop`, IP32 `kernel.o`)","state":"To do"}

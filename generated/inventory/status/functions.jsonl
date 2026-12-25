@@ -66,9 +66,9 @@
 {"doc":"platforms/ip22/gio-graphics-slots.md#interrupts-established","grade":"named-only","row":175,"section":"Interrupts (established)","state":"To do"}
 {"doc":"devices/ds1685/README.md#power-kickstart-wake-up-and-ram-clear","grade":"named-only","row":180,"section":"Power, kickstart, wake-up and RAM clear","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":181,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":182,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":182,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":183,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":184,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":184,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":185,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"platforms/ip20/README.md#memory","grade":"named-only","row":186,"section":"Memory","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":188,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
@@ -327,8 +327,8 @@
 {"doc":"devices/hal2/README.md#interrupts","grade":"named-only","row":1060,"section":"Interrupts","state":"To do"}
 {"doc":"devices/ds1685/README.md#power-kickstart-wake-up-and-ram-clear","grade":"named-only","row":1068,"section":"Power, kickstart, wake-up and RAM clear","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":1069,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":1070,"section":"Other rows","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":1071,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":1070,"section":"What a model may do","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":1071,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":1072,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":1073,"section":"Register inventory","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":1075,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
@@ -1185,7 +1185,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2795,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":2796,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":2797,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":2801,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":2801,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":2804,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":2822,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":2825,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -2001,14 +2001,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":4722,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":4725,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":4726,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":4728,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":4728,"section":"What a model may do","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":4729,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":4734,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":4735,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":4736,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":4737,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":4738,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":4739,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":4739,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":4740,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":4741,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":4742,"section":"DMA direction and the idle bus","state":"To do"}
@@ -4069,7 +4069,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":15963,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"platforms/ip30/dual-processor.md#g3-how-the-second-processor-starts","grade":"named-only","row":15971,"section":"G3. How the second processor starts","state":"To do"}
 {"doc":"","grade":"named-only","row":15976,"section":"","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":15982,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":15982,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":15985,"section":"Graded register table","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":15994,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":15995,"section":"Other rows","state":"To do"}
@@ -4178,12 +4178,12 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":16962,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":16963,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":16964,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":16965,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":16965,"section":"What a model may do","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":16966,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":16967,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":16971,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":16974,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":16976,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":16976,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"platforms/ip22/gio-option-cards.md#the-product-id-word-as-software-reads-it","grade":"named-only","row":17108,"section":"The product-ID word, as software reads it","state":"To do"}
 {"doc":"references/sgi-codenames-sources.md#gaps","grade":"named-only","row":17184,"section":"Gaps","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":17257,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
@@ -5874,7 +5874,7 @@
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":27260,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":27284,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":27293,"section":"","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":27294,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":27294,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":27297,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":27306,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/pic1/reset-values.md#reset-values-register-by-register","grade":"named-only","row":27310,"section":"Reset values register by register","state":"To do"}
@@ -5981,14 +5981,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":28123,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":28124,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":28125,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":28126,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":28126,"section":"What a model may do","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":28127,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":28128,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":28130,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":28131,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":28140,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":28141,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":28143,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":28143,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":28146,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":28147,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hpc1/README.md#ethernet-dma","grade":"located","row":28148,"section":"Ethernet DMA","state":"Partial"}
@@ -7701,7 +7701,7 @@
 {"doc":"","grade":"named-only","row":37977,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":37978,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":37979,"section":"","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":37983,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":37983,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":37992,"section":"Graded register table","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":37996,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":38026,"section":"Interrupts","state":"To do"}
@@ -7812,12 +7812,12 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":39003,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":39004,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":39005,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":39006,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":39006,"section":"What a model may do","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":39007,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":39008,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":39012,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":39015,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":39017,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":39017,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"platforms/ip22/gio-option-cards.md#the-product-id-word-as-software-reads-it","grade":"named-only","row":39149,"section":"The product-ID word, as software reads it","state":"To do"}
 {"doc":"references/sgi-codenames-sources.md#gaps","grade":"named-only","row":39225,"section":"Gaps","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":39298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
@@ -9330,9 +9330,9 @@
 {"doc":"platforms/ip22/gio-graphics-slots.md#interrupts-established","grade":"named-only","row":48605,"section":"Interrupts (established)","state":"To do"}
 {"doc":"devices/ds1685/README.md#power-kickstart-wake-up-and-ram-clear","grade":"named-only","row":48610,"section":"Power, kickstart, wake-up and RAM clear","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":48611,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":48612,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":48612,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":48613,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":48614,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":48614,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":48615,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"platforms/ip20/README.md#memory","grade":"named-only","row":48616,"section":"Memory","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":48618,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
@@ -9640,14 +9640,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":50119,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":50120,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50121,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":50122,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":50122,"section":"What a model may do","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":50123,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":50124,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":50126,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":50127,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":50136,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":50137,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":50139,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":50139,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"","grade":"named-only","row":50142,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50143,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50144,"section":"","state":"To do"}
@@ -11398,7 +11398,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":60527,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"platforms/ip30/dual-processor.md#g3-how-the-second-processor-starts","grade":"named-only","row":60535,"section":"G3. How the second processor starts","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":60539,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":60542,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":60542,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":60545,"section":"Graded register table","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":60554,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":60555,"section":"Other rows","state":"To do"}
@@ -11526,12 +11526,12 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":61587,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":61588,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":61589,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":61590,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":61590,"section":"What a model may do","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":61591,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":61592,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":61596,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":61599,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":61601,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":61601,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"platforms/ip22/gio-option-cards.md#the-product-id-word-as-software-reads-it","grade":"named-only","row":61733,"section":"The product-ID word, as software reads it","state":"To do"}
 {"doc":"references/sgi-codenames-sources.md#gaps","grade":"named-only","row":61809,"section":"Gaps","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":61882,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
@@ -13052,8 +13052,8 @@
 {"doc":"platforms/ip20/gio.md#interrupts","grade":"named-only","row":71350,"section":"Interrupts","state":"To do"}
 {"doc":"devices/ds1685/README.md#power-kickstart-wake-up-and-ram-clear","grade":"named-only","row":71360,"section":"Power, kickstart, wake-up and RAM clear","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":71361,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":71362,"section":"Other rows","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":71363,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":71362,"section":"What a model may do","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":71363,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":71364,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"platforms/ip20/README.md#memory","grade":"named-only","row":71366,"section":"Memory","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":71369,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
@@ -13337,14 +13337,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":72667,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":72668,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":72669,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":72670,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":72670,"section":"What a model may do","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":72671,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":72672,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":72674,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":72675,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":72684,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":72685,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":72687,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":72687,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":72690,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":72691,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hpc1/README.md#ethernet-dma","grade":"located","row":72692,"section":"Ethernet DMA","state":"Partial"}
@@ -14914,8 +14914,8 @@
 {"doc":"devices/hal2/README.md#interrupts","grade":"named-only","row":82026,"section":"Interrupts","state":"To do"}
 {"doc":"devices/ds1685/README.md#power-kickstart-wake-up-and-ram-clear","grade":"named-only","row":82034,"section":"Power, kickstart, wake-up and RAM clear","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":82035,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":82036,"section":"Other rows","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":82037,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":82036,"section":"What a model may do","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":82037,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":82038,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":82039,"section":"Register inventory","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":82041,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
@@ -15216,14 +15216,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":83395,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":83396,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":83397,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":83398,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":83398,"section":"What a model may do","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":83399,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":83400,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":83402,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":83403,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":83412,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":83413,"section":"Parallel-port DMA","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":83415,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":83415,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":83418,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":83419,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hpc1/README.md#ethernet-dma","grade":"located","row":83420,"section":"Ethernet DMA","state":"Partial"}
@@ -16940,9 +16940,9 @@
 {"doc":"software/firmware/ip32/prom-memory.md#o2-prom-memory-sizing-how-the-first-stage-probes-orders-and-programs-the-crime-banks","grade":"named-only","row":93355,"section":"O2 PROM memory sizing: how the first stage probes, orders and programs the CRIME banks","state":"To do"}
 {"doc":"devices/ds1685/README.md#power-kickstart-wake-up-and-ram-clear","grade":"named-only","row":93356,"section":"Power, kickstart, wake-up and RAM clear","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":93357,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":93358,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":93358,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":93359,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":93360,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":93360,"section":"What a model may do","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":93361,"section":"What decides it (established)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":93365,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":93366,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -17249,16 +17249,16 @@
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":93987,"section":"Other rows","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":93991,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":93992,"section":"","state":"To do"}
-{"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"named-only","row":94015,"section":"Routines in the IP32 build","state":"To do"}
+{"doc":"devices/ecplp/README.md#register-accesses-at-an-interrupt","grade":"named-only","row":94015,"section":"Register accesses at an interrupt","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":94016,"section":"Other rows","state":"To do"}
-{"doc":"devices/mace_isa/README.md#reset-values","grade":"named-only","row":94017,"section":"Reset values","state":"To do"}
+{"doc":"devices/ecplp/README.md#register-accesses-at-an-interrupt","grade":"named-only","row":94017,"section":"Register accesses at an interrupt","state":"To do"}
 {"doc":"","grade":"named-only","row":94018,"section":"","state":"To do"}
 {"doc":"devices/mace_isa/README.md#reset-values","grade":"named-only","row":94019,"section":"Reset values","state":"To do"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"named-only","row":94020,"section":"Routines in the IP32 build","state":"To do"}
 {"doc":"devices/mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_","grade":"named-only","row":94021,"section":"Interrupts (established: `mace_intr`, `setmaceisavector`, `mace_mask_*`)","state":"To do"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":94022,"section":"Routines in the IP32 build","state":"Done"}
 {"doc":"devices/ecplp/README.md#interrupts","grade":"named-only","row":94023,"section":"Interrupts","state":"To do"}
-{"doc":"devices/ecplp/README.md#interrupts","grade":"named-only","row":94024,"section":"Interrupts","state":"To do"}
+{"doc":"devices/ecplp/README.md#register-accesses-at-an-interrupt","grade":"located","row":94024,"section":"Register accesses at an interrupt","state":"Partial"}
 {"doc":"devices/mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_","grade":"named-only","row":94025,"section":"Interrupts (established: `mace_intr`, `setmaceisavector`, `mace_mask_*`)","state":"To do"}
 {"doc":"devices/mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_","grade":"named-only","row":94026,"section":"Interrupts (established: `mace_intr`, `setmaceisavector`, `mace_mask_*`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":94031,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -17325,13 +17325,13 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":94719,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":94720,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":94721,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":94722,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":94722,"section":"What a model may do","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":94723,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":94724,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":94725,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":94726,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":94727,"section":"Where the registers are","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":94728,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":94728,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94729,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94730,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94731,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
@@ -17339,7 +17339,7 @@
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94733,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94734,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":94735,"section":"Other rows","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":94736,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":94736,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":94737,"section":"Where the registers are","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94738,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":94739,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
@@ -17559,7 +17559,7 @@
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95174,"section":"Other rows","state":"To do"}
 {"doc":"","grade":"named-only","row":95175,"section":"","state":"To do"}
 {"doc":"devices/mace_timer/README.md#time-stamp-pair-word-order","grade":"named-only","row":95176,"section":"Time stamp pair word order","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95177,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":95177,"section":"What a model may do","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95178,"section":"Other rows","state":"To do"}
 {"doc":"devices/ad1843/README.md#behaviour-summary","grade":"named-only","row":95179,"section":"Behaviour summary","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95180,"section":"Other rows","state":"To do"}
@@ -19916,7 +19916,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105617,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":105618,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":105619,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":105623,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":105623,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":105626,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105644,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":105647,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -22893,9 +22893,9 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":118374,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":118375,"section":"Processor","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":118380,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":118382,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":118382,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":118384,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":118385,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":118385,"section":"What a model may do","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":118386,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":118387,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#ip12-and-405g","grade":"named-only","row":118388,"section":"IP12 and 4.0.5G","state":"To do"}
@@ -26270,7 +26270,7 @@
 {"doc":"","grade":"named-only","row":131398,"section":"","state":"To do"}
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":131399,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":131400,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":131403,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":131403,"section":"What a model may do","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":131404,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":131405,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":131406,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -30012,7 +30012,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":146006,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":146007,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":146008,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":146012,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":146012,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":146015,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":146033,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":146036,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -30938,14 +30938,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":148068,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":148071,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":148072,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":148074,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":148074,"section":"What a model may do","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":148075,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":148080,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":148081,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":148082,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":148083,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":148084,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":148085,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":148085,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":148086,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":148087,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":148088,"section":"DMA direction and the idle bus","state":"To do"}
@@ -33484,7 +33484,7 @@
 {"doc":"","grade":"named-only","row":159913,"section":"","state":"To do"}
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":159914,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":159915,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":159918,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":159918,"section":"What a model may do","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":159919,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":159920,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":159921,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -34657,14 +34657,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":162494,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":162497,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":162498,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":162500,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":162500,"section":"What a model may do","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":162501,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":162506,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":162507,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":162508,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":162509,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":162510,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":162511,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":162511,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":162512,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":162513,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":162514,"section":"DMA direction and the idle bus","state":"To do"}
@@ -37259,7 +37259,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175862,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":175863,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":175864,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":175868,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":175868,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":175871,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":175889,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":175892,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -40884,14 +40884,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":190296,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":190299,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":190300,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":190302,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":190302,"section":"What a model may do","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":190303,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":190308,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":190309,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":190310,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":190311,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":190312,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":190313,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":190313,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":190314,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":190315,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":190316,"section":"DMA direction and the idle bus","state":"To do"}
@@ -42660,7 +42660,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":194297,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":194298,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":194299,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":194303,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":194303,"section":"What a model may do","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":194306,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":194324,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":194327,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -44583,9 +44583,9 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":207218,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":207219,"section":"Processor","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":207224,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":207226,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":207226,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":207228,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":207229,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":207229,"section":"What a model may do","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":207230,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":207231,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#ip12-and-405g","grade":"named-only","row":207232,"section":"IP12 and 4.0.5G","state":"To do"}
@@ -48093,14 +48093,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":221934,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":221937,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":221938,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":221940,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":221940,"section":"What a model may do","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":221941,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":221946,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":221947,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":221948,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":221949,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":221950,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":221951,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":221951,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":221952,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":221953,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":221954,"section":"DMA direction and the idle bus","state":"To do"}
@@ -49171,9 +49171,9 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":224889,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":224890,"section":"Processor","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":224895,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":224897,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":224897,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":224899,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":224900,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":224900,"section":"What a model may do","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":224901,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":224902,"section":"Sources","state":"To do"}
 {"doc":"devices/dp8573a/README.md#ip12-and-405g","grade":"named-only","row":224903,"section":"IP12 and 4.0.5G","state":"To do"}
@@ -53068,7 +53068,7 @@
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":242788,"section":"Routines in the IP32 build","state":"Done"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":242789,"section":"Routines in the IP32 build","state":"Done"}
 {"doc":"devices/mace/readings/IP32-mace.o.md#readings-ip32usrcpusysgenip32bootmaceo","grade":"located","row":242790,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mace.o`","state":"Partial"}
-{"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":242791,"section":"Routines in the IP32 build","state":"Done"}
+{"doc":"devices/ecplp/README.md#register-accesses-at-an-interrupt","grade":"understood","row":242791,"section":"Register accesses at an interrupt","state":"Done"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":242792,"section":"Routines in the IP32 build","state":"Done"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":242793,"section":"Routines in the IP32 build","state":"Done"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":242800,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
@@ -54680,7 +54680,7 @@
 {"doc":"","grade":"named-only","row":253549,"section":"","state":"To do"}
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":253550,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":253551,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":253554,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":253554,"section":"What a model may do","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":253555,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":253556,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":253557,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -58475,14 +58475,14 @@
 {"doc":"devices/ecplp/README.md#where-the-registers-are","grade":"named-only","row":269541,"section":"Where the registers are","state":"To do"}
 {"doc":"","grade":"named-only","row":269544,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":269545,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":269547,"section":"","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":269547,"section":"What a model may do","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":269548,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":269553,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":269554,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":269555,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":269556,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":269557,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
-{"doc":"devices/hpc1/README.md#parallel-port-dma","grade":"named-only","row":269558,"section":"Parallel-port DMA","state":"To do"}
+{"doc":"devices/ecplp/README.md#o2-dma-context-done-bits","grade":"named-only","row":269558,"section":"O2 DMA context-done bits","state":"To do"}
 {"doc":"devices/mace_isa/README.md#errata-and-driver-workarounds","grade":"named-only","row":269559,"section":"Errata and driver workarounds","state":"To do"}
 {"doc":"devices/ecplp/README.md#ecp-parallel-port-irix-ecplp-driver","grade":"named-only","row":269560,"section":"ECP parallel port (IRIX `ecplp` driver)","state":"To do"}
 {"doc":"devices/ecplp/README.md#dma-direction-and-the-idle-bus","grade":"named-only","row":269561,"section":"DMA direction and the idle bus","state":"To do"}
@@ -60201,7 +60201,7 @@
 {"doc":"","grade":"named-only","row":274247,"section":"","state":"To do"}
 {"doc":"devices/crime/README.md#probe-sequence-how-the-kernel-learns-that-an-uncached-access-failed","grade":"named-only","row":274248,"section":"Probe sequence (how the kernel learns that an uncached access failed)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":274249,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":274252,"section":"Other rows","state":"To do"}
+{"doc":"devices/ecplp/README.md#what-a-model-may-do","grade":"named-only","row":274252,"section":"What a model may do","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":274253,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":274254,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":274255,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
