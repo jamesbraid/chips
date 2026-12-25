@@ -189,6 +189,18 @@ debug-switch word that SAL_B stores there from the L1's reply ([boot-sequence.md
 - **Bit 10 set: a minimal console.** Only `SNPlainConsole` loads: `SimpleTextIn` and `SimpleTextOut` directly over SAL calls with no terminal emulation,
   and the shell (`nshell`) runs instead of the boot manager.
 
+### USB keyboard and mouse
+
+The EFI component of `shub1snprom.bin` 10.54 (SAL 5.04, sha256 `51ccf9ad830b`; component sha256 `801b45c8d2a6`, ELF addresses) has one USB host driver, OHCI. Its dynamic symbols name no
+UHCI or EHCI routine.
+
+| What | Where | Rating |
+|---|---|---|
+| `OHCIDriverBindingSupported` reads three class bytes at config offset 9 and accepts only base class `0x0c`, subclass `0x03`, programming interface `0x10`; no vendor or device id is tested | `0x9e840` | established |
+| `IsUSBKeyboard` accepts interface class 3, subclass 1, protocol 1 (HID boot keyboard) | `0xb2010` | established |
+| `USBKeyboardDriverBindingStart` requires an interrupt endpoint | `0xb0f00` | inferred (decompiler reading) |
+| `ConPlatform` adds a hot-plug handle to the console input devices without requiring it in `ConIn`; `IsHotPlugDevice` (`0x3d010`) is one protocol test. That the USB bus marks a keyboard this way was not traced | `0x3b820` | inferred |
+
 **SAL calls the console uses (established, constants read).** The EFI never touches the UART, the IOC4 or the L1 itself:
 
 | SN SAL id | Used by | Reading (kernel header `sn_sal.h`) |

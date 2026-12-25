@@ -437,6 +437,40 @@ Unknown:
   A Scalable Graphics Capture PCI-X card in the base compute module takes a Y cable from the compositor (007-4663-002
   p.3). Established as described; the compositor's internals are not read.
 
+## Keyboard, mouse and the graphics console
+
+A Prism takes its keyboard and mouse from **USB**, on a PCI card separate from the IO10. No PS/2 connector is documented,
+and the L1 path is a serial console only.
+
+| Fact | Rating |
+|---|---|
+| The keyboard and mouse are USB. Power and Team fit a four-port USB PCI card as standard in bus 2 slot 2 (the top slot) of the base module, "preferred", sometimes elsewhere (007-4701-002 p.16; 007-4701-003 p.31) | established |
+| The deskside has four USB A ports on its static I/O daughter board, in bus 1 slot 2 (007-4772-001 pp.7, 23, 27) | established |
+| Extreme puts a USB PCI card in an IX-brick, drawn in bus 2 slot 1 and allowed in other slots (007-4774-001 p.16) | established |
+| The IO10 is not the USB source: it carries an IOC4 and a VSC 7174, a serial connector and Ethernet ([IO10 page](io10-board.md)), and the guides list the USB card beside it (007-4701-002, base compute module contents) | established for the separate card; that no IO10 has any USB function is inferred |
+| In the 2019 public 4.14.83 boot log ([Firmware](#firmware)), `0001:01:02.0` to `.2` are two OHCI functions and an EHCI function (BARs of 4 KiB, 4 KiB and 256 bytes) behind the bridge at `0001:00:02.0`, `104c:ac28` in the 3.8.13 log of the same thread | established, as posted |
+| That is the deskside daughter board: a TI bridge in bus 1 slot 2 with a NEC [µPD720101](../../devices/upd720101/README.md) behind it. The log prints no vendor id for the USB functions | inferred (slot, BAR sizes, function set) |
+| The rackmount four-port card is the same NEC part (`1033:0035` twice, `1033:00e0`) as SGI's USB card on the [Origin 350 family](../ip35/usb-ohci.md) | inferred; no Prism capture prints it |
+| The same machine also had a UHCI and EHCI add-in card at `0004:00:01.0` to `.2`, and its `uhci_hcd` keyboard worked under 4.14.83 while the functions behind the bridge could not be enabled (BARs unassigned) | established, as posted; the card's ids are not printed |
+
+**EFI.** The SHub 1 EFI drives only OHCI ([EFI page](../../software/firmware/snprom/efi.md#usb-keyboard-and-mouse)), so a
+UHCI card gives no keyboard at the shell (inferred from the absent driver). The keyboard works with or without a graphics
+head; a screen needs a VGA device and, for Linux to use it, `VGACons` ([VGA page](../../software/firmware/snprom/efi-vga.md)).
+
+**RHEL 5.11 ia64** (`kernel-2.6.18-398.el5.ia64.rpm`, sha256 `6f5929462b0d`, `/boot/config-2.6.18-398.el5`):
+
+- Console: `vgacon` (`CONFIG_VGA_CONSOLE=y`), chosen from the PCDP table; the kernel holds the string
+  "SGI: Disabling VGA console". `CONFIG_FB_RADEON` is not set, so there is no radeon framebuffer console. Established
+  for the configuration and the string.
+- Graphics: `radeon.ko` (DRM, module), `CONFIG_AGP_SGI_TIOCA=y`, and X.Org's `radeon_drv.so` from
+  `xorg-x11-drv-ati-6.6.3-3.35.el5`. Established as shipped. Whether X runs on a Prism pipe with them is **unknown**.
+- Input: `ohci-hcd`, `uhci-hcd` and `ehci-hcd` are modules; `CONFIG_USB_HID=y`, `CONFIG_INPUT_EVDEV=y` and
+  `CONFIG_INPUT_MOUSEDEV=y` are built in. Established.
+
+A minimum model needs one OHCI function (class `0x0c0310`, one memory BAR, INTA). On a rackmount that is bus 2 slot 2; the
+EHCI function and second OHCI function are not needed by either driver stack (inferred). Unknown: the card's subsystem
+ids and SGI part number on a Prism. `lspci -nnvv` from a Prism would settle them.
+
 ## Firmware
 
 - **PROM and SAL.** No manual names a PROM version for any Prism. SGI's SHub 1 PROM images are held (snprom 4.43, 10.40 and
