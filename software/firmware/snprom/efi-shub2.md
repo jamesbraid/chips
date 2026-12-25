@@ -72,7 +72,7 @@ Both branches test the same register, so the L1's answer to the debug-switch req
 
 | Id | EFI caller | What the SHub 2 runtime does |
 |---|---|---|
-| `0x02000045` | `SnStartIo` | forwarded to the PROM (`0xff544b10`) with the buffer, its size `0x1000000`, 0 and 1: `0xff551a80` calls a set-up of the 16 MiB pool (`0xff551220`, only when the third argument is 0) and rebuilds the I/O objects (`0xff54d6e0`, `0xff569520`, `0xff58e350`, `0xff54f8e0`, `0xff550430`, `0xff54d9b0`, `0xff568b60`, two calls on the object at offset `0xc0` of the structure the word at `0x1000040` points to); status 0 on success, -3 otherwise. `SnStartIo` ignores the result. The bodies were not read here (structure only) |
+| `0x02000045` | `SnStartIo` | forwarded to the PROM (`0xff544b10`) with the buffer, its size `0x1000000`, 0 and 1: `0xff551a80` calls a set-up of the 16 MiB pool (`0xff551220`, only when the third argument is 0) and rebuilds the I/O objects (`0xff54d6e0`, `0xff569520`, `0xff58e350`, `0xff54f8e0`, `0xff550430`, `0xff54d9b0`, `0xff568b60`, two calls on the object at offset `0xc0` of the structure the word at `0x1000040` points to); status 0 on success, -3 otherwise. `SnStartIo` ignores the result. The bus part is read in [the PCI buses](#the-pci-buses-who-builds-them-how-segments-are-numbered-what-0x02000056-needs); the other bodies were not |
 | `0x02000021`, `22`, `23`, `26`, `28`, `29`, `2b`, `2c` | the consoles | runtime handlers (`salruntime_console_*`): each calls the console device of the CPU (`get_rt_console_device`: a per-CPU table indexed by the word at offset `0x88` of the structure the word at `0x1000040` points to) through its method table (puts at `+0x30`, poll `+0x10`, read-char `+0x18`, flush `+0x38`). Status -3 on a failed put or read. Where the device's characters go (the L1 over the UART, [shub2.md](../../../devices/shub/shub2.md)) was not traced for the runtime: unknown |
 | `0x0200002d` | `SNConsoleCallbackRegister(1)` | `0xff4f4d50`: for each node in the node list at `0x1000038 + 0x18` it builds a console object (`0xff4cf140(0x8c, ...)`) and stores it at node record `+0xe8`; -1 when one cannot be built or the call is repeated. EFI's use of the status was not read |
 | `0x02000008` | `PlInitNvVarStoreFlash`, the variable engine | forwarded to `0xff53bb60`. **New on SHub 2:** op 4 accepts a bank count below 7 and a bank size up to `0x20000` (else it zeroes the count and returns -2); ops 2 and 3 address flash byte `0x140000 + bank * 0x20000 + offset`; op 1 takes block `bank + 10` (decimal) and is read as an erase of the bank's 128 KiB, inferred from SHub 1 parity (SHub 1 uses `0x10 + bank`). So the store is 6 banks of 128 KiB at flash `0x140000..0x1fffff`, not SHub 1's 16 x 64 KiB at `0x100000`. Per-node flash methods (`+0x40` map, `+0x48` reset, `+0x50` probe) and the "Flash PROM on node %d not writable" message are as on SHub 1. A failed probe is not an error ([efi-boot.md](efi-boot.md#1-boot-options-and-the-variables), SHub 1) |
@@ -113,6 +113,31 @@ The same word is read again from `MainEntry` (`0x58e0`) and `SetConsoleVariables
 
 **Established** for the offsets and the status tests; which of these the runtime issues before the first prompt was not traced.
 
+## The PCI buses: who builds them, how segments are numbered, what `0x02000056` needs
+
+Addresses `0xff......` are in the 10.54 image. "State" is the PROM's I/O state block, the word at `[[0x1000040] + 0x40]`.
+
+**The buses are built inside the EFI's `SnStartIo` call, not before the hand-off.** The only store that installs the state block is at `0xff551306` in `0xff551220` (established: a register-tracking scan of the PROM's stores to that slot found no other). `0xff551220` runs from `0xff551a80` when its third argument is 0, and from the domain-mode routine `0xff551740`, which needs an existing state. `SnStartIo` passes `0x02000045` the arguments `(buffer, 0x1000000, 0, 1)`; the handler `0xff544b10` calls `0xff551a80` at `0xff544bac`. So a TIOCP's attach, BAR placement and the `PCI SEGMENT PCIBUS BRICK` topology table all happen in that call (inferred: attach appends to a list in the state block, and no earlier creator was found).
+
+The path to the attach, from `0xff551a80`:
+
+| Step | Address | What has to hold | Rating |
+|---|---|---|---|
+| Node records and hub operations | `0xff551abc`, `0xff551acc` | nothing read | established |
+| Walk the TIOs | `0xff56973c` calls `0xff56d2b0` | the configuration object's byte `+5` equals the local one (`0xff56d440`; a partition number, inferred) | established (compare), inferred (meaning) |
+| TIO flag 2 | `0xff56d45c` | the TIO's flag 2, bit 34 of its `0x901d_0000`, reads 0; else the TIO is skipped with no corelet access. The accessor is the object's `+0x100` method; its match to `0xff4b1580` is by the table layout (inferred). An early step (`0xff4ca610`) sets the flag when its method returns 0 or less, and the TIO bring-up step `0xff4ca6f0` also requires it clear | established (test), inferred (register) |
+| Widget scan | `0xff56d48c` calls `0xff56cc50` | corelet identity words ([readers](../../../devices/tio/prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)) | established |
+| Driver match | `0xff56cb90`, `0xff58e240`, table `0xff650b98` | part `0xe000` or `0xe010`, manufacturer `0x24`: enters `0xff569f40` ([attach](../../../devices/tiocp/prom-attach.md)), which also needs a slot-type word it accepts | established |
+| Bus map and numbers | `0xff551b3c` calls `0xff54f8e0`, then `0xff54e770` at `0xff54faec` | | established |
+
+**The segment number is a count of I/O modules plus a board table, not the NASID.** `0xff54e770` gives each new `module.slab` string the next index k (`0xff58ecc0`, table at state `+0x50`, count `+0x58`) and adds `16 * k` to the bus base of the slot-type word and corelet ([table](../../../devices/tiocp/prom-attach.md#the-bus-base-per-board-type-and-corelet-established), slab already included). The first TIOCP of a `0x300` IA blade on corelet 0 is 0 + 1 = 1. With domains on, that number is the segment (soft `+0xc`), the bus (`+8`) is 0, and state `+0x28` keeps the highest segment (`0xff54e946`).
+
+**The domain state is state `+0x10`, a PROM memory word, not NVRAM, an L1 variable or a chip register.** `0xff551220` sets it to 1 (`0xff551640`), so it is on when the EFI runs, on a model as on a 4700 (established). Only OS calls change it later: `0x02000055` with `max_segment_number` prefilled 0 turns it off, and prefilled non-zero turns it on (`0xff543770` to `0xff543abc`).
+
+**The lookup.** `0x02000056` (case `0xff543ac0`, lookup `0xff54ea30`) walks the bus list at state `+0x80`, then the list at `+0xa0`, for a bridge record with segment `+0xc` and bus `+8` equal to the arguments. The EFI reads the same `+0x10` and `+0x28` (EFI `0x348c6`, `0x34a20`) and, with domains on, asks bus 0 of segments 0 to the maximum. So segment 1 bus 0 is asked and found once the attach has run; with domains off it would ask segment 0 buses 0 to `0x20` and find bus 1. A null answer means the attach did not run or did not build a bus, not that the EFI asked the wrong segment (inferred).
+
+A model therefore supplies no domain setting. It needs the TIO walked (partition byte, flag 2 clear), the corelet words and slot-type word, and the registers of the attach. The EFI's configuration reads then go through `0x01000010` with `segment << 24 | bus << 16 | device << 11 | function << 8 | register` (EFI `0x39a06` to `0x39ab0`), device 1 for the controller.
+
 ## 4. Ordered checklist for a model that must reach `Shell>`
 
 1. **The PROM stages to the jump** as in the to-shell page, with the L1 answering debug-word request `0x0001` (bit 10 set to go straight to the shell; clear to see the boot manager). *(established; the code was read)*
@@ -122,7 +147,7 @@ The same word is read again from `MainEntry` (`0x58e0`) and `SetConsoleVariables
 5. **Chip words the EFI reads:** `0x2_101d_0380` (debug word), `0x2_101c_0000` advancing with `0x2_1006_0700` giving a plausible period, `0x2_1006_0f00`, the pointer at `0x2_101d_0c00` the PROM wrote, and `0x2_2011_0000` (read by the hardware-inventory routines on the bit-10 path). The list covers the paths read. A frozen RTC hangs `Stall`. *(established; the accesses are established)*
 6. **SAL runtime** answering the console ids with status 0 and the character or ready flag, `0x02000045` with status 0, `0x02000008` ops 4, 2, 3 and 1 with the geometry above (a flash that does not probe still works for the current boot), `0x0a`, `0x0b`, `0x0200002d`, and the physical-mode forwarding of the ids that use it. *(established; the calls were read; the console's data path is unknown)*
 7. **Timer.** The CPU's interval timer (`ar.itc`, `cr.itm`, `cr.itv`) must run and interrupt: `PlTimer` arms it at start-up and the boot manager's 7 second countdown and every EFI event timeout depend on it. Stall does not (RTC busy-wait). *(established; the arming was read; the dependence is inferred)*
-8. **No PCI bus** needs to exist: SAL `0x56` answers a null bus for every segment and bus. *(established; the loop was read)*
+8. **No PCI bus** needs to exist: a null bus from SAL `0x56` is accepted. To get a disk, see [the PCI buses](#the-pci-buses-who-builds-them-how-segments-are-numbered-what-0x02000056-needs). *(established; the loop was read)*
 9. **PAL.** EFI calls PAL for the ratios and for cache flushes; exact calls and their tolerance were not read. *(unknown)*
 
 ## 5. Still unknown, and what would settle it

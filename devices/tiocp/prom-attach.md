@@ -127,7 +127,7 @@ The widget offset `0x4000_0000` is past the 256 MiB small window of the corelet,
 | `+0x110` + `0x20 * i` | `bs_devio[i]` space code, widget base, PCI base, PCI max | set per device by `pcibr_slot_device_init`; ranges as in the window table | |
 | `+0x348`..`+0x3f0` | address-space bookkeeping | I/O base `0x1000`, memory ranges `0x200000..0x3fffff`, `0x400000..0x5fffff`, `0x600000..0x6fffff`, `0x700000..0x3ffeffff`, `0x10000..0x9ffff`, `0..0xfffff` | `0xff56b296` to `0xff56b3a6`; names unknown |
 
-**Bus and segment numbers (`0xff54e770`).** The PROM keys a table of ten-byte module identifiers (`%s.%d` built from the module id and the corelet's slab, `0xff58ecc0`); each new key takes the next block of 16 bus numbers (`index * 16`; with more than 12 keys and no PCI domains the value wraps down by 200). The bus number is that plus `bs_brick_busnum`. With PCI domains **off** (the PROM's I/O global at `+0x10` is 0) `bs_persist_segment` is 0 and `bs_persist_busnum` is that number; with domains **on** the number becomes the segment and `bs_persist_busnum` is 0. Which setting a 10.54 boot takes: not read (the variable behind it is the PROM's own configuration).
+**Bus and segment numbers (`0xff54e770`).** The PROM keys a table of ten-byte module identifiers (`%s.%d` built from the module id and the corelet's slab, `0xff58ecc0`); each new key takes the next block of 16 bus numbers (`index * 16`; with more than 12 keys and no PCI domains the value wraps down by 200). The bus number is that plus `bs_brick_busnum`. With PCI domains **off** (the PROM's I/O global at `+0x10` is 0) `bs_persist_segment` is 0 and `bs_persist_busnum` is that number; with domains **on** the number becomes the segment and `bs_persist_busnum` is 0. The flag starts on and only OS calls change it ([the PCI buses](../../software/firmware/snprom/efi-shub2.md#the-pci-buses-who-builds-them-how-segments-are-numbered-what-0x02000056-needs)).
 
 ### The bus base per board type and corelet (established)
 
@@ -188,5 +188,4 @@ Type `0x6c` uses a second table at `0xff6510f4`. Bases for corelets 0, 1, 2 (a z
 - **The EFI side.** Extract the EFI component from the FIT and read the root-bridge driver's own window and config accesses. Not read here.
 - **`bs_legacy_io` and `bs_legacy_mem`.** Zero as built; whether a later PROM stage fills them was not found. Route: a search of stores to record `+0x10` and `+0x18` in the later I/O set-up, or the kernel's use (the kernel takes them from this record).
 - **Meaning of `cp_control` bit 30** and of the 256-entry write-request RAM contents the PROM zeroes (the kernel header calls them write-request RAM).
-- **Whether the PROM runs with PCI domains**, which decides the segment and bus numbers.
 - **The system-controller answers** behind the slot-type word (the base I/O blade's controller identity).

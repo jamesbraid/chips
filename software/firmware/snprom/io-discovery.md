@@ -171,6 +171,6 @@ reading above predicts.
 | `0xff4cc5c0` | board type query, return value | `0x0300`; `0xffff` means the controller did not answer |
 | `0xff569f40` | TIOCP attach | it runs once per TIOCP corelet and its argument's widget number is 0 |
 | `0xff58f3e0` | bus base, return value | 1 for board type `0x0300`, corelet 0 |
-| `0xff54e770` | bus and segment numbering | whether PCI domains are on: segment 1 and bus 0, or bus 1 |
+| `0xff54e770` | bus and segment numbering | segment 1 and bus 0 (PCI domains are on at boot, [the PCI buses](efi-shub2.md#the-pci-buses-who-builds-them-how-segments-are-numbered-what-0x02000056-needs)) |
 | `0xff55a730` | per-device probe | the vendor word read at `0x21000 + 0x1000 d`; `0x0054_1000` at d = 0 |
 | `0xff59b0d0`, `0xff59a3c0` | interrupt allocation | the slot, processor id and irq given to the SAS controller |
