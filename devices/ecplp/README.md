@@ -134,13 +134,16 @@ printed the message 48 times (matched by count, not by time).
 - After 54 of 57 resets, B was still unmasked.
 - A alone was delivered twice in 46 cases, 44 of them right after an abort's reset: the unmask at the start of the
   next write enables A again while its bit is still up.
-- B was also delivered twice at the end of almost every transfer, without a message.
+- B was also delivered twice at the end of almost every transfer, without a message. Those repeats carried B alone
+  (15434 with B unmasked, 8 with it masked), and at the one read line by line the handler ran a second time.
+- A repeat of the 200 slow writes printed the message 5 times, with every byte intact.
 
-The code accounts for the difference. After a reset A is filled and finishes first, so its repeat carries A alone while
-B is expected, and prints. The message belongs to the start of the next write, not to the abort. At the end of a
-transfer no context is written after the last two completions, so both bits stay up and a repeat that B causes carries
-A too, which is silent. The second reading is inferred; the saved value and softc byte 31 at those deliveries would
-confirm it.
+The code accounts for A's message. After a reset A is filled and finishes first, so its repeat carries A alone while
+B is expected, and prints. The message belongs to the start of the next write, not to the abort.
+
+Why B's repeat is silent is unknown. By the same comparison a repeat carrying B alone should print, and in this model
+A's bit was gone because the rule takes it down when B is written. What the handler compares at those deliveries
+would settle it. No data loss is known to follow from it.
 
 ### What a model may do
 
