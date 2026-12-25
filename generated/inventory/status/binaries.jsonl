@@ -522,6 +522,7 @@
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1823,"section":"How the tree is filled","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":1827,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":1828,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#host-drivers","grade":"named-only","row":1829,"section":"Host drivers","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":1830,"section":"IRIX bus reset","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":1833,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"understood","row":1838,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"Done"}

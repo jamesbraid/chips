@@ -18836,11 +18836,15 @@
 {"doc":"devices/aic7880/README.md#the-reset-bus-flag-and-the-delay-after-a-bus-reset","grade":"named-only","row":103284,"section":"The reset-bus flag and the delay after a bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103307,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103309,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#scsi-bus-signals-and-the-pause","grade":"named-only","row":103312,"section":"SCSI bus signals and the pause","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":103313,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":103314,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#what-the-shipped-drivers-do","grade":"named-only","row":103316,"section":"What the shipped drivers do","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":103324,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":103328,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#scsi-bus-signals-and-the-pause","grade":"named-only","row":103331,"section":"SCSI bus signals and the pause","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#host-drivers","grade":"named-only","row":103338,"section":"Host drivers","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#host-drivers","grade":"named-only","row":103339,"section":"Host drivers","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":103343,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":103345,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":103346,"section":"What the kernel does (established)","state":"To do"}
@@ -50785,11 +50789,15 @@
 {"doc":"devices/aic7880/README.md#the-reset-bus-flag-and-the-delay-after-a-bus-reset","grade":"named-only","row":236083,"section":"The reset-bus flag and the delay after a bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236106,"section":"IRIX bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236108,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#scsi-bus-signals-and-the-pause","grade":"named-only","row":236111,"section":"SCSI bus signals and the pause","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236112,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236113,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":236115,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#scsi-bus-signals-and-the-pause","grade":"named-only","row":236118,"section":"SCSI bus signals and the pause","state":"To do"}
 {"doc":"devices/aic7880/README.md#what-the-shipped-drivers-do","grade":"named-only","row":236123,"section":"What the shipped drivers do","state":"To do"}
 {"doc":"devices/aic7880/README.md#irix-bus-reset","grade":"named-only","row":236131,"section":"IRIX bus reset","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#host-drivers","grade":"named-only","row":236137,"section":"Host drivers","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#host-drivers","grade":"named-only","row":236138,"section":"Host drivers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":236187,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":236189,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":236193,"section":"IP30 boot set","state":"To do"}
@@ -62153,6 +62161,7 @@
 {"doc":"software/firmware/ip32/prom-software.md#arcs-vectors-and-the-system-parameter-block-established","grade":"named-only","row":298336,"section":"ARCS vectors and the system parameter block (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-software.md#arcs-vectors-and-the-system-parameter-block-established","grade":"named-only","row":298337,"section":"ARCS vectors and the system parameter block (established)","state":"To do"}
 {"doc":"devices/aic7880/README.md#how-the-ip32-prom-issues-a-read","grade":"named-only","row":298376,"section":"How the IP32 PROM issues a read","state":"To do"}
+{"doc":"devices/aic7880/register-use.md#message-out-bytes","grade":"named-only","row":298405,"section":"Message-out bytes","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-keyboard.md#probes-and-port-set-up-established","grade":"named-only","row":298450,"section":"Probes and port set-up (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-keyboard.md#probes-and-port-set-up-established","grade":"named-only","row":298451,"section":"Probes and port set-up (established)","state":"To do"}
 {"doc":"software/firmware/ip32/prom-firmware-keyboard.md#probes-and-port-set-up-established","grade":"named-only","row":298452,"section":"Probes and port set-up (established)","state":"To do"}
