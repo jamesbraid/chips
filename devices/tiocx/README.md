@@ -63,4 +63,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 1 gaps fixed, 1 hardware-only, 0 model approximations listed below. Partial: what "CX" stands for (no held source expands it).
+Last read at 2968f71f4f19 on 2026-12-24: 1 gaps fixed, 1 hardware-only, 0 model approximations listed below. Partial: what "CX" stands for (no held source expands it).

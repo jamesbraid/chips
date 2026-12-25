@@ -1415,7 +1415,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 9 gaps fixed, 7 hardware-only, 15 model approximations listed below. Partial: the identity of the callback `SyncWithFrameReference` compares (18.3): no caller of the `OctaneVideoOut` constructor was found in the Smoke 5.0 binary.
+Last read at 2968f71f4f19 on 2026-12-24: 9 gaps fixed, 7 hardware-only, 15 model approximations listed below. Partial: the identity of the callback `SyncWithFrameReference` compares (18.3): no caller of the `OctaneVideoOut` constructor was found in the Smoke 5.0 binary.
 
 - Capture is taken from setup-word bit 10; this page finds no direction bit in the setup word (20.4).
 - A channel runs while setup-word bits 3:2 are not both clear and interrupt-enable bit 0 is set; the page reads bits 4:0 as the pixel-format code.

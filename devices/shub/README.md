@@ -273,7 +273,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 10 hardware-only, 24 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 10 hardware-only, 24 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 Model approximations (QEMU `sgi-origami` d21ddde88792). SHub 1:
 

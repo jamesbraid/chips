@@ -691,7 +691,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 5 gaps fixed, 26 hardware-only, 12 model approximations listed below.
+Last read at cb5c97047cc0 on 2026-12-24: 5 gaps fixed, 26 hardware-only, 12 model approximations listed below.
 
 - Link layer: the model passes packets whole, with no CRC, sequence numbers, retry, sideband, null micropackets or width-negotiation exchange (the width is computed from the two ends). Partial: CRC polynomial, sideband bit positions, null pattern and width encoding (section 11, items 1-4).
 - Training: links come up alive or dead by a configured startup policy, not by training. Partial: training duration, and what a never-up link does with a packet (section 2.7; [packets.md](packets.md#11-only-a-bus-capture-could-settle-these) item 15).

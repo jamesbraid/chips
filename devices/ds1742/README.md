@@ -176,7 +176,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 8 hardware-only, 9 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 8 gaps fixed, 8 hardware-only, 9 model approximations listed below.
 
 - Fuel system clock: QEMU fits a flat 32 KiB M48T35-compatible window at IOC3; no machine profile puts a DS1742 on a Fuel.
 - IO9 `ds1742` selection: only the eight clock bytes appear, at `0x87ff8`; no SRAM and no mirrors.

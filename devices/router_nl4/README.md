@@ -295,7 +295,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 30 gaps fixed, 4 hardware-only, 10 model approximations listed below.
+Last read at cb5c97047cc0 on 2026-12-24: 30 gaps fixed, 4 hardware-only, 10 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - Revision reads 1; the page has no value.
 - `POSITION` reads `0xf` (ordinary router); the R-brick's pin values are unknown.

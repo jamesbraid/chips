@@ -203,7 +203,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 8 hardware-only, 8 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 8 gaps fixed, 8 hardware-only, 8 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - Empty test-FIFO read returns 0 and logs a guest error; the page infers the byte at the wrapped read address.
 - A write to a full test FIFO drops the oldest byte; the page leaves the surviving byte unknown.

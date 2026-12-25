@@ -169,7 +169,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 9 hardware-only, 8 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 9 hardware-only, 8 model approximations listed below.
 
 - Bridge revision: the model reports revision 4 for the cage (`bridge_revision`); the page calls it unknown.
 - Board identity: the model reports part 030-0952-005 revision E with a synthetic barcode, which names no real unit.

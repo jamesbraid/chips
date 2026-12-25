@@ -356,7 +356,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 2 gaps fixed, 18 hardware-only, 47 model approximations listed below.
+Last read at 3223e009a651 on 2026-12-24: 2 gaps fixed, 18 hardware-only, 47 model approximations listed below.
 
 - CTRLSTAT bit 4 (sense_n) reads 1 after reset; the spec gives no reset. Partial: the level sense_n takes at reset.
 - DOTCLK bit 20 starts the clock when set, the drivers' sense, not the BYP name. Partial: which sense bit 20 has.

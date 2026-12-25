@@ -294,7 +294,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 6 gaps fixed, 8 hardware-only, 15 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 6 gaps fixed, 8 hardware-only, 15 model approximations listed below.
 
 - The model posts a `0x01000000` packet after every command word except `0x0b`; the driver takes that type as a synchronous reply with return code 0, and the firmware sends it only for opcode `0x13` ([register map](linc-register-map.md) section 6).
 - The status block gets no sequence number at `0x10` ([register map](linc-register-map.md) section 3).

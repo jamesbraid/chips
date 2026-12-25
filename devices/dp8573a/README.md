@@ -344,7 +344,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 8 hardware-only, 11 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 8 hardware-only, 11 model approximations listed below.
 
 - Power-up: by default a running clock on the `-rtc` date, mode `0x18` plus the leap count, interrupt control 1 `0x80`, oscillator-fail flag clear, other registers zero (handbook: random); `battery-flat` starts it as first power-up.
 - Interrupt control 0 powers up zero (the handbook says random; a board capture would settle it).

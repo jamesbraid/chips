@@ -81,7 +81,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 2 hardware-only, 4 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 8 gaps fixed, 2 hardware-only, 4 model approximations listed below.
 
 - md_ureg0_2 to _7: no model row; reads 0, writes dropped with a log message. The page says rw. Partial: whether they accept writes.
 - iio_ioprb_8 to _f: no model row; reads 0 where the table gives reset 0x1, and writes are dropped. Partial: whether entries 8 to f accept writes.

@@ -282,7 +282,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 10 gaps fixed, 4 hardware-only, 18 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 10 gaps fixed, 4 hardware-only, 18 model approximations listed below.
 
 - The QEMU HPC1 model at `sgi-origami` d21ddde88792 resets every register and SRAM word to zero; the page calls reset values unknown. Partial: each register's reset value and the power-on SRAM contents.
 - The model clears `+0x1a0` bits by write-zero-to-clear; the page leaves the hardware clear rule unknown. Partial: whether a plain read-write bit fits the held stores.

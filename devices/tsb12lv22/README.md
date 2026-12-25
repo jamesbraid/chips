@@ -442,7 +442,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 10 hardware-only, 19 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 10 hardware-only, 19 model approximations listed below.
 
 - Reset is zero for every bit TI leaves unspecified, including node number and bus options 31:28. Partial: the reset values of those bits.
 - MIN_GNT and MAX_LAT read 2 and 4 (text); the reset diagram shows 2 and 2. Partial: which no-ROM value the part reads.

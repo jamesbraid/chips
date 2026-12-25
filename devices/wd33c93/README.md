@@ -419,7 +419,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 5 hardware-only, 5 model approximations listed below. Partial: the per-controller driver word beside the `scuzzy` flag byte is not decoded.
+Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 5 hardware-only, 5 model approximations listed below. Partial: the per-controller driver word beside the `scuzzy` flag byte is not decoded.
 
 - The model is a WD33C93A on the R4000 board too; the page's R4000 captures show only the B.
 - A select timeout fires at once, with no wait for the programmed period, because the model has no clock.

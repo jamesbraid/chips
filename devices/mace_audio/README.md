@@ -35,7 +35,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 4 hardware-only, 14 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 4 hardware-only, 14 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - Registers repeat every 0x80 bytes; the spec leaves the period open. Partial: the repeat period (128 bytes or 16 KiB).
 - A 32-bit access to the word at offset 0 reads zero and drops writes; offset 4 reads and writes the register. Partial: what a 32-bit access does on silicon.

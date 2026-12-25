@@ -62,7 +62,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 2 gaps fixed, 6 hardware-only, 10 model approximations listed below.
+Last read at 3223e009a651 on 2026-12-24: 2 gaps fixed, 6 hardware-only, 10 model approximations listed below.
 
 - A reserved control-register bit reads as zero and a write that sets one logs a guest error; the data sheet gives no read value or write effect.
 - A control address of 32 or more is dropped and logs unimplemented; the data sheet does not say what the codec does.

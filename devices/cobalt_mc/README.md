@@ -126,7 +126,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 10 gaps fixed, 8 hardware-only, 4 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 10 gaps fixed, 8 hardware-only, 4 model approximations listed below.
 
 - The model never reports a memory error: `0x00` and `0x18` are storage, address and syndrome read zero, and neither memory-error line asserts.
 - The model's `0x48` reads `0x00010000` and ignores writes; its other bits are unknown.

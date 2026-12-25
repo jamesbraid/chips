@@ -54,7 +54,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 4 hardware-only, 4 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 4 hardware-only, 4 model approximations listed below.
 
 - The model accepts only `part-id` 225 and returns `0xe1`, a revision A fixture; the page calls the revision C value unknown.
 - The model resets the MSP PC, bad address, EPC and cause, the descriptor words and the translation entries to zero; the specification leaves these undefined or gives no reset value.

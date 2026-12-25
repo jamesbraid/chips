@@ -129,7 +129,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 7 hardware-only, 7 model approximations listed below. Partial: the Octane adapter's Bridge revision; the value an empty flash window reads on the adapter.
+Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 7 hardware-only, 7 model approximations listed below. Partial: the Octane adapter's Bridge revision; the value an empty flash window reads on the adapter.
 
 - Octane Bridge revision is 4, borrowed from the Origin 2000 adapter; the page calls it unknown.
 - Octane board part is `030-1275-004` rev A; two of the three Octane listings show `-005` rev A.

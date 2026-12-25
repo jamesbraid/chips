@@ -36,7 +36,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at eae4dce72f20 on 2026-12-24: 2 gaps fixed, 14 hardware-only, 35 model approximations listed below.
+Last read at e4ce86aca034 on 2026-12-24: 2 gaps fixed, 14 hardware-only, 35 model approximations listed below.
 
 - Bit 0 (ring empty) also needs the MAC out of reset and the link up; the page gives only the ring condition.
 - DMA bit 1 clear masks neither user request (gated by DMA bit 0 instead) nor link failure (not gated), though the page infers it masks both. Partial: whether masking stops the flag from setting.

@@ -721,7 +721,7 @@ These items are also listed in [open-questions.md](../../questions/README.md).
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 7 hardware-only, 15 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 1 gaps fixed, 7 hardware-only, 15 model approximations listed below.
 
 - Misc Config reset: model resets to 0; page says receive clock select resets to 11 (Alteon p. 75). Settled by the page.
 - CPU A State reset: model clears ROM fail at reset; page says reset sets it (Alteon p. 99). Settled by the page.

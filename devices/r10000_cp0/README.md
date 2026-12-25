@@ -156,7 +156,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 6 hardware-only, 6 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 6 hardware-only, 6 model approximations listed below.
 
 - Count ticks every other PClk (clock divider 2 on the R10000 model), following the manual text, not its figure caption; the tick rate is unknown on silicon.
 - Compare is compared continuously, so a write that leaves Compare equal to Count raises IP7 at once; per-increment sampling is unknown.

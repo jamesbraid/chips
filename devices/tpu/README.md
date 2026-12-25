@@ -363,4 +363,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 5 hardware-only, 0 model approximations listed below. Partial: which sequencer and DMA status bits raise the sequencer error interrupt and which the DMA channel error interrupt, and whether a zero in register 15 masks or enables a source; what translation entry bits 53:50 read back after the driver writes zero; which half of a DMA word is the first 32-bit sample to the datapath.
+Last read at 2968f71f4f19 on 2026-12-24: 4 gaps fixed, 5 hardware-only, 0 model approximations listed below. Partial: which sequencer and DMA status bits raise the sequencer error interrupt and which the DMA channel error interrupt, and whether a zero in register 15 masks or enables a source; what translation entry bits 53:50 read back after the driver writes zero; which half of a DMA word is the first 32-bit sample to the datapath.

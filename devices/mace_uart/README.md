@@ -163,7 +163,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 6 hardware-only, 7 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 6 hardware-only, 7 model approximations listed below.
 
 - Master reset: the model sets the modem control register to OUT2 (0x08) on reset; the page says master reset clears every bit.
 - Scratch: the model clears the scratch register on device reset; the page says master reset has no effect on it.

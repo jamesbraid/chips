@@ -211,7 +211,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 9 gaps fixed, 11 hardware-only, 14 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 9 gaps fixed, 11 hardware-only, 14 model approximations listed below.
 
 - Index port read (0x72): the model returns ones in bits 6:0 and the NMI-disable state in bit 7; the value of bits 6:0 on a read is unknown.
 - Extended index after reset: the model sets 0; bits 6:0 have no reset value in the register file (unknown).

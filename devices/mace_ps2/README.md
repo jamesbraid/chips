@@ -35,7 +35,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 12 hardware-only, 16 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 12 hardware-only, 16 model approximations listed below.
 
 - Status bit 0 (clock level) reads 1 whenever the clock is permitted and 0 otherwise; the chip samples the line, whose idle level is unknown.
 - Status bit 1 follows the gated clock (clock enable set, reset clear, no inhibit, receive buffer empty); the register text ties it to control bit 4 alone.

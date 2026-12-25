@@ -99,7 +99,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 8 hardware-only, 5 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 8 hardware-only, 5 model approximations listed below.
 
 - The model gives the card subsystem id `0xffff`, a population key with no hardware counterpart that no guest reads.
 - The model's card is IOC3 PCI revision 1; the card's revision byte is unknown.

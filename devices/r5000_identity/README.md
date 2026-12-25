@@ -29,7 +29,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 5 hardware-only, 5 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 1 gaps fixed, 5 hardware-only, 5 model approximations listed below.
 
 - Config1 is readable on the model (FP, WR and MMU 47, so the TLB count of 48 comes from its MMU field); the page says the part has no Config1. Partial: whether a part returns any value for mfc0 register 16 select 1.
 - The model's Config K0 resets to 2 (uncached); the page says the reset value is undefined. Partial: the K0 reset value, settled only by a raw read after cold reset on a part.

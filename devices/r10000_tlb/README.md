@@ -210,7 +210,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 3 hardware-only, 3 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 2 gaps fixed, 3 hardware-only, 3 model approximations listed below.
 
 - FrameMask writes mask bits 15:0 on the R14000 and R16000 too (`cpu-defs.c.inc`); the page says their width is unknown.
 - TLBR of a conflict-invalidated entry returns zero EntryHi and EntryLo and keeps the entry's PageMask (`r10k_helper.c`); the page rates that read-back unknown.

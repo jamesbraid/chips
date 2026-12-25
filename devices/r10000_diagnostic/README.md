@@ -125,7 +125,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 3 hardware-only, 7 model approximations listed below. Partial: whether DBRC is writable on an R10000 or R12000; whether R12000 bits 27:23 read back as written; the R14000 branch-table index width and whether it keeps bit 27; the R16000 branch-table index width; the R16000 reset value.
+Last read at 2968f71f4f19 on 2026-12-24: 4 gaps fixed, 3 hardware-only, 7 model approximations listed below. Partial: whether DBRC is writable on an R10000 or R12000; whether R12000 bits 27:23 read back as written; the R14000 branch-table index width and whether it keeps bit 27; the R16000 branch-table index width; the R16000 reset value.
 
 - R10000 and R14000 DBRC (bit 22) is read-only in the QEMU model; the page leaves its writability unknown.
 - R12000 bits 27, 25:23 and 22 are read-only in the QEMU model, though the manual defines 27:23 as controls and IRIX writes them.

@@ -314,7 +314,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 5 hardware-only, 16 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 5 hardware-only, 16 model approximations listed below.
 
 - Port status bits 0 and 2 read 0 on a live link (page: unknown). Partial: whether bits 0 and 2 change on a live link.
 - A cabled port that is down or training reads 0 in bits 1:0 (page: unknown). Partial: what bits 1:0 read while the link is down or training.

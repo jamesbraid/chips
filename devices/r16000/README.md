@@ -174,7 +174,7 @@ No revision-labelled manufacturer manual for the R16000 (or a VR16000) was found
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 4 hardware-only, 10 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 4 hardware-only, 10 model approximations listed below.
 
 - The model's FPU identification is CP1 control register 0 `0x0900`, the R12000 and R14000 value, which this page calls unknown.
 - A Soft Reset keeps WatchLo on the R16000 (model choice); this page calls Soft Reset effect on WatchLo unknown.

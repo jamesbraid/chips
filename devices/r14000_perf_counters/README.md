@@ -170,7 +170,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 6 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 8 hardware-only, 6 model approximations listed below.
 
 - Reset: QEMU zeroes all four controls and counters at reset; the reset values here stay unknown.
 - Event availability: QEMU advances a counter only for event 0, and other events hold the written value.

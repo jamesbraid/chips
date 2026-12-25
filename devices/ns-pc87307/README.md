@@ -201,7 +201,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 7 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 8 hardware-only, 7 model approximations listed below.
 
 - The mouse controller is gated by the keyboard controller's FER1 bit; the datasheet names no bit for it.
 - pmc2 resets to 0x87 (CFG3,2 = 11, multiplier stable); the straps are unknown.

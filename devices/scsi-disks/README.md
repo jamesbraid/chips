@@ -146,7 +146,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 3 hardware-only, 3 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 3 hardware-only, 3 model approximations listed below.
 
 - QEMU `scsi-hd` by default starts with the write cache on (WCE=1 in its caching page reply), where the page infers the shipped default is off.
 - QEMU's caching page reply sets only WCE and returns length 0x12, so the other fields read as unset, where the page leaves their values unknown.

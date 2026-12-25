@@ -664,7 +664,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 1 gaps fixed, 1 hardware-only, 16 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 1 gaps fixed, 1 hardware-only, 16 model approximations listed below.
 
 The approximations are against `hw/misc/sgi-bedrock-md.c` at QEMU sgi-origami d21ddde88792.
 

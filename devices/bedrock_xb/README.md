@@ -227,7 +227,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 6 hardware-only, 14 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 6 hardware-only, 14 model approximations listed below.
 
 - Hardware reset: parameters and the arbitration trigger take the PROM table values, the rest zero; the page calls the hardware reset unknown.
 - `xb_debug_arb_ctl` resets to zero; the page gives it no reset.

@@ -105,7 +105,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 5 hardware-only, 4 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 5 hardware-only, 4 model approximations listed below.
 
 - A write to register 05H to 1FH is logged as a guest error and dropped; the datasheet says only not to write them.
 - A frame other than 16 clocks, a frame with the read bit clear, or a chip address other than 01 is refused and counted; the datasheet says only that read and that chip address are not supported.

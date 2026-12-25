@@ -69,7 +69,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 7 gaps fixed, 9 hardware-only, 14 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 7 gaps fixed, 9 hardware-only, 14 model approximations listed below.
 
 - Reset: after a USB reset the model sets mode 1 (relative) and protocol 1 (report), and zeroes axes and buttons.
 - Feature report 2 accepts mode value 1 as relative; any other Set_Report stalls.

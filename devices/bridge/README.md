@@ -687,7 +687,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 23 gaps fixed, 14 hardware-only, 14 model approximations listed below.
+Last read at cb5c97047cc0 on 2026-12-24: 23 gaps fixed, 14 hardware-only, 14 model approximations listed below.
 
 - Error address, error command word, interrupt destination and host error registers reset to 0; the Bridge model never writes the error address or command registers, though this page infers an invalid address is captured.
 - Device window base resets to 0, 2, then 4 to 9; the specification gives no value.

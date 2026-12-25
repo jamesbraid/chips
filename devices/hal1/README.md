@@ -262,7 +262,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 3 hardware-only, 10 model approximations listed below. Partial: whether enable bit 4 gates the soft source (every shipped store has it clear; a DSP program that forces with bit 4 set, or the gate array's documentation, would settle it).
+Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 3 hardware-only, 10 model approximations listed below. Partial: whether enable bit 4 gates the soft source (every shipped store has it clear; a DSP program that forces with bit 4 set, or the gate array's documentation, would settle it).
 
 - Writes take the byte on the write strobe's rising edge; the page leaves the latching edge unknown.
 - Register index bit 12 is decoded as address bit 4 (mask `0x1f`); the page leaves the decode unknown.

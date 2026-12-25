@@ -489,7 +489,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 1 gaps fixed, 11 hardware-only, 21 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 1 gaps fixed, 11 hardware-only, 21 model approximations listed below.
 - Soft reset (CCS00 bit 7) keeps CCS04 to CCS07 as the VT1720 sibling does, but unlike it reloads no EEPROM and does not hold the chip in reset; the bit does not self-clear.
 - EEPROM image is Revolution-shaped and invented beyond the subsystem pair; the 49.152 MHz crystal and GPIO bytes have no board evidence.
 - CCS07 bit 6 is held at 0, so the model reports no S/PDIF transmitter on the DM8.

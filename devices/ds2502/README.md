@@ -260,7 +260,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 6 hardware-only, 7 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 6 hardware-only, 7 model approximations listed below.
 
 - Read addresses: the model masks the start address of Read Memory and Read Data with CRC to seven bits, where the page leaves read folding unknown.
 - Status reads: the model keeps the Read Status address as sent and returns ones past `0x0007`.

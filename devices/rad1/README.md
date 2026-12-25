@@ -68,7 +68,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 12 hardware-only, 24 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 12 hardware-only, 24 model approximations listed below.
 
 - Reset: the model zeroes every register, descriptor, position, pointer and subcode word; no reset value is recorded.
 - BAR0 size: the model's sizing write reads back `0xffffe000`; the BAR size is unknown.

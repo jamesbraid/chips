@@ -133,7 +133,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 4 hardware-only, 4 model approximations listed below. Partial: which Config bits software can write after reset on any family member; what Config bits 23 and 22 do inside an R14000 or R16000.
+Last read at 2968f71f4f19 on 2026-12-24: 4 gaps fixed, 4 hardware-only, 4 model approximations listed below. Partial: which Config bits software can write after reset on any family member; what Config bits 23 and 22 do inside an R14000 or R16000.
 
 - Config writes: the model keeps every bit above K0 on a write (preserve mask `0xFFFFFFF8`); this page calls the writable set unknown.
 - R10000 without a reset word: the model reads K0 3, SC and EC divide by 2, 1 MiB, 128-byte lines; no machine's measured word.

@@ -77,7 +77,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 8 gaps fixed, 2 hardware-only, 3 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 8 gaps fixed, 2 hardware-only, 3 model approximations listed below.
 
 - The Madison model reports `cpuid[4]` as `lb` only, so `ao` is clear and `ld16`, `st16` and `cmp8xchg16` fault. The hardware value is unknown.
 - The Madison model leaves `sd` clear. The per-model value is unknown.

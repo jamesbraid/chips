@@ -374,7 +374,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 1 gaps fixed, 11 hardware-only, 19 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 1 gaps fixed, 11 hardware-only, 19 model approximations listed below.
 
 - Widget identification reset: model `0x2c110049` (revision 2); page table word `0x1c110049` (revision 1). Contradicts the page.
 - Link control reset: model `0x3fc03ff640a` with bits 14 and 13 set; page table word `0x3fc03ff040a` with bit 13 clear. Contradicts the page.

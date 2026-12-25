@@ -100,7 +100,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 4 hardware-only, 6 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 4 hardware-only, 6 model approximations listed below.
 
 - Slot devices: the model puts the three slots at PCI devices 0 to 2 and refuses device 3 and up; the page calls each slot's device unknown.
 - Bridge revision: the model fixes revision 3 on every carrier; the page calls whether every carrier is revision 3 unknown.

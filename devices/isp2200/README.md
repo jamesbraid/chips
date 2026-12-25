@@ -893,7 +893,7 @@ kind of reset, or a capture of ring traffic and mailbox commands interleaved.
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 9 hardware-only, 12 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 9 hardware-only, 12 model approximations listed below.
 
 - Reset state: the model runs ROM code with the product-ID image after power-on and soft reset; the page leaves that row unknown.
 - Soft reset end: the model reports reset on the first register read only; the page says the window is unknown.

@@ -211,7 +211,7 @@ The strap word and Config of the factory module. Searched on 2026-12-24: the DS 
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 3 gaps fixed, 7 hardware-only, 15 model approximations listed below.
+Last read at 3223e009a651 on 2026-12-24: 3 gaps fixed, 7 hardware-only, 15 model approximations listed below.
 
 - PRId and FCR0 `0x000028a0` with bits 31:16 zero; page: bits 31:16 unknown. Partial: PRId bits 31:16 need a full-width word from an O2 module.
 - Config reset image IC 3, DC 3, IB and DB 1, SS 1, SC 0, SB 1, K0 2, bit 16 and EM, EB set; page: reset Config unknown, SB and K0 undefined for this part. Partial: the raw Config word after cold reset.

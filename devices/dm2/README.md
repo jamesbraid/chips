@@ -298,7 +298,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 8 gaps fixed, 18 hardware-only, 12 model approximations listed below. Partial: the default frame depth of a new Flame project; whether Flame's project setup changes the initial colour space (601, variant 0) before use; which code posts video event 128.
+Last read at 2968f71f4f19 on 2026-12-24: 8 gaps fixed, 18 hardware-only, 12 model approximations listed below. Partial: the default frame depth of a new Flame project; whether Flame's project setup changes the initial colour space (601, variant 0) before use; which code posts video event 128.
 
 - Widget ID reads revision 0, part `0xc102`, manufacturer 682; status bit 5 reads clear; every unlisted register resets to 0.
 - `0x64` reads `0x09` (32 K map-RAM entries), though the diagnostic accepts only the 64 K size code; `0x800084` reads `0x47494601`.

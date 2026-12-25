@@ -133,7 +133,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d68e666e7f31 on 2026-12-24: 15 gaps fixed, 5 hardware-only, 19 model approximations listed below.
+Last read at 87d92d76dd36 on 2026-12-24: 15 gaps fixed, 5 hardware-only, 19 model approximations listed below.
 
 - Reset values: every register but `id` resets to 0 (the page calls every reset unknown).
 - `id`: the revision field and bit 0 read 0 (the page gives revision A as 1 from the header constant; bit 0 unknown).

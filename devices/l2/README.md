@@ -105,6 +105,6 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d68e666e7f31 on 2026-12-24: 7 gaps fixed, 2 hardware-only, 1 model approximations listed below.
+Last read at 87d92d76dd36 on 2026-12-24: 7 gaps fixed, 2 hardware-only, 1 model approximations listed below.
 
 - QEMU has no L2 device of its own. The MIPS L1 models offer an `l2` chardev link that a companion process, including the shipped L2 programs under `qemu-ppc`, can serve (`docs/system/mips/sgi/hardware/l1-l2-link.rst`); the Altix machines model no L2 (`docs/system/ia64/altix3000.rst`, `altix330.rst`).

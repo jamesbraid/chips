@@ -38,7 +38,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 3 gaps fixed, 23 hardware-only, 19 model approximations listed below. Partial: whether the silicon accepts one store that sets an enable bit together with other changed fields (`VIN.CONFIG`, `VOUT.CONFIG`); what a 32-bit access to one timer half does; whether the non-square filter follows the exact ratio or the printed count (PAL 785.45 against 786).
+Last read at 3223e009a651 on 2026-12-24: 3 gaps fixed, 23 hardware-only, 19 model approximations listed below. Partial: whether the silicon accepts one store that sets an enable bit together with other changed fields (`VIN.CONFIG`, `VOUT.CONFIG`); what a 32-bit access to one timer half does; whether the non-square filter follows the exact ratio or the printed count (PAL 785.45 against 786).
 
 - Machine wiring: no machine maps the block; only the qtest fixture instantiates it, and machine accesses read zero with LOG_UNIMP (`docs/system/mips/sgi/hardware/mace.rst`, Model limits).
 - Reset: every channel register and `VHW_CFG` reads zero after reset, except the `VHW_CFG` revision field, which reads the supplied code. The page leaves all but control and status unknown.

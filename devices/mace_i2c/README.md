@@ -100,7 +100,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at eae4dce72f20 on 2026-12-24: 1 gaps fixed, 6 hardware-only, 16 model approximations listed below.
+Last read at e4ce86aca034 on 2026-12-24: 1 gaps fixed, 6 hardware-only, 16 model approximations listed below.
 
 - Reset: the model resets on the rising edge of configuration bit 0 and keeps configuration bits 0 and 1 as written through that warm reset; only a cold reset clears them. Partial: whether a reset through bit 0 clears configuration bits 3:1 on a part.
 - Configuration reads: bits 5 and 4 read 1 whenever the read succeeds, and the read fails while a transfer owns the bus. Partial: whether bits 5:4 read 0 with a slave holding a line low.

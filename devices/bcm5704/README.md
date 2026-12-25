@@ -261,7 +261,7 @@ Not yet independently reviewed.
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 6 hardware-only, 6 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 6 hardware-only, 6 model approximations listed below.
 
 - Chip stepping: the QEMU model fixes chip id `0x2003` (A3); the page says the 330's stepping is unknown.
 - Subsystem id: `model=bcm5704` defaults to `10a9:8013` (copper); the page says no 330 or Origin subsystem id was read.

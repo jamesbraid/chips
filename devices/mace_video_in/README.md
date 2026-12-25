@@ -44,7 +44,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 7 gaps fixed, 2 hardware-only, 13 model approximations listed below.
+Last read at 3223e009a651 on 2026-12-24: 7 gaps fixed, 2 hardware-only, 13 model approximations listed below.
 
 - Reset: the model zero-fills every channel register; the page gives reset values only for control, status and the channel-reset bit. Partial: reset values of `next_desc`, `fld_offset`, `line_width`, the clip registers, `alpha` and `dma_desc`.
 - Alpha: the model stores `alpha_odd` and `alpha_even` but never applies them, since it captures only 8-bit YUV 4:2:2. Partial: whether format 4 takes the alpha, and how the alpha byte reduces to the one bit of format 1.

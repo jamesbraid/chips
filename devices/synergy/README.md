@@ -159,6 +159,6 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 2 hardware-only, 0 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 2 hardware-only, 0 model approximations listed below.
 
 No QEMU model of Synergy exists at sgi-origami d21ddde88792, so there are no model approximations to list.

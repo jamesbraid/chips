@@ -644,7 +644,7 @@ and the calendar-clock RAM stride (base register `0x0e` and size 114 established
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 5 hardware-only, 9 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 5 hardware-only, 9 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - `0x310000` bit 4 (`mace_rev`): the PS/2 model has no revision input, and the model drops writes to bit 4 (writable bits `0xffff8001`), so it always reads 0. Partial: whether bit 4 is a revision strap.
 - `0x310010` power-on: the model reads `0x1400` (PS/2 poll flags, bits 10 and 12), where the QEMU manual's register table gives 0. Partial: the real power-on value, since page 125 prints no reset.

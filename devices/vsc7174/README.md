@@ -221,4 +221,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 7 gaps fixed, 7 hardware-only, 0 model approximations listed below. Partial: the power-on value of configuration offset `0x98` and of the per-port interrupt mask bytes (no held source shows them; the driver comment's default for `0x98` is unverified); the VSC 7174's own use and reset value of port offset `0x140` (only the sibling names it); the link CRC polynomial and seed (no Serial ATA specification found in the Library).
+Last read at 2968f71f4f19 on 2026-12-24: 7 gaps fixed, 7 hardware-only, 0 model approximations listed below. Partial: the power-on value of configuration offset `0x98` and of the per-port interrupt mask bytes (no held source shows them; the driver comment's default for `0x98` is unverified); the VSC 7174's own use and reset value of port offset `0x140` (only the sibling names it); the link CRC polynomial and seed (no Serial ATA specification found in the Library).

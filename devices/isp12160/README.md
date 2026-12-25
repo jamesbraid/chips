@@ -287,7 +287,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 2 hardware-only, 16 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 2 hardware-only, 16 model approximations listed below.
 
 - Selection timeout: the model's unprogrammed default is 250 ms; the chip's own default is unknown.
 - Selection timeout: the model completes at exactly the programmed value; the page says no earlier than.

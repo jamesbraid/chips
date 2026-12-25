@@ -29,7 +29,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 12 gaps fixed, 7 hardware-only, 9 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 12 gaps fixed, 7 hardware-only, 9 model approximations listed below.
 
 - Reset values: the model clears the registers and tables, apart from its own choices for the engine position and scissor words (page: unknown).
 - The two scan-line interrupt registers (`0x10020`, `0x10024`) are parked at `0xffffff`, so no line latches until software arms one; no real read is held.

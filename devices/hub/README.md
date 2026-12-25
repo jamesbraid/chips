@@ -2154,7 +2154,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 15 gaps fixed, 12 hardware-only, 19 model approximations listed below.
+Last read at cb5c97047cc0 on 2026-12-24: 15 gaps fixed, 12 hardware-only, 19 model approximations listed below.
 
 - The model stores every reset value of its own choosing except two Linux composite constants; the page leaves power-on values unknown outside the vendor table's words.
 - `MD_PERF_CNT0` to `MD_PERF_CNT5` store 20 bits and never count, and `MD_PERF_SEL` is not decoded.

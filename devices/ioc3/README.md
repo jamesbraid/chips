@@ -980,7 +980,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 22 gaps fixed, 14 hardware-only, 14 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 22 gaps fixed, 14 hardware-only, 14 model approximations listed below.
 
 - Configuration `0x1c` and window `0x14` read 0; the Octane2 reads the base address and `0x00500010`; the PCI error record at `0x40` is not implemented.
 - Chip control bits 21:19 read 0 (the Octane2 read 4) and status bits 29 and 30 are never raised.

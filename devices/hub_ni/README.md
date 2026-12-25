@@ -363,7 +363,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 14 hardware-only, 17 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 14 hardware-only, 17 model approximations listed below.
 
 - Vector to a route nothing answers: the model leaves the status untouched, so the poll times out; the page leaves the hardware answer unknown.
 - Vector past a Hub-to-Hub peer: the model answers address error (type 4), one of the page's two candidates; the page leaves it unknown.

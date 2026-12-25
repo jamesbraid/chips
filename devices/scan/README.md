@@ -283,7 +283,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 0 hardware-only, 2 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 4 gaps fixed, 0 hardware-only, 2 model approximations listed below.
 
 - Task 15 (L1 scan service): the QEMU L1 model (sgi-origami d21ddde88792, L1 manual page) drops it with no reply, so `read_rr_reg` times out and fails; the firmware replies with the request block.
 - General request `0x0011` (scan record): the QEMU model returns minus 106 with status 1; the firmware runs the `0x88` command and returns 64 bytes.

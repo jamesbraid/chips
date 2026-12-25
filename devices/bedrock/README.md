@@ -1039,7 +1039,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 12 gaps fixed, 11 hardware-only, 10 model approximations listed below.
+Last read at cb5c97047cc0 on 2026-12-24: 12 gaps fixed, 11 hardware-only, 10 model approximations listed below.
 
 - PI performance registers (`+0x40200` to `+0x40210`, `+0x50200` to `+0x50210`) reset to 0; of these, the page gives a PROM table reset of 0 only for the counters `+0x40208` and `+0x40210`, and the page says the control registers' reset is unknown.
 - PI error pending, status and error-stack address and size words are kept across every reset; the page says their power-on values are unknown.

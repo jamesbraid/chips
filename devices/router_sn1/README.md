@@ -265,7 +265,7 @@ No register 0 value read from a real R-brick is held. One would make this establ
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 16 hardware-only, 16 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 8 gaps fixed, 16 hardware-only, 16 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - Protection configuration `0x10`: the model resets it to 0 and keeps all 64 bits (diagnostic profile keeps 13:0). Partial: reset value and writable bits above 13.
 - Remote reset mask `+0x18`: the model resets it to 0 and keeps bits 7:0, where this page infers 0xff for connected links; the model's warm-reset forwarding reads it. Partial: power-up value and bits 63:8.

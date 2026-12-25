@@ -125,7 +125,7 @@ Not yet independently reviewed.
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 1 gaps fixed, 3 hardware-only, 6 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 1 gaps fixed, 3 hardware-only, 6 model approximations listed below.
 
 - No OPTi model: `baseio_build_fuel` puts `lucent-ohci` (11c1:5802) on the rev G board only, so the OPTi id, its PROM `0x52` write and its component record are not modelled.
 - Port count: `lucent-ohci` sets `num-ports` to 2; the page leaves the exact `NDP` unknown (at least 2).

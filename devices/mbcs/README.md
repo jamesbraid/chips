@@ -108,4 +108,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 2 hardware-only, 0 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 2 hardware-only, 0 model approximations listed below.

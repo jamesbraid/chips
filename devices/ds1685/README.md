@@ -460,7 +460,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 9 gaps fixed, 9 hardware-only, 10 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 9 gaps fixed, 9 hardware-only, 10 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - Power-up state: the model starts in bank 0, binary (BCD on O2), 24-hour, RAM zero and VRT/VRT2 set; the datasheet gives none of these.
 - Reset: the model keeps bank, SET and RAM and clears PAB, though no PAB value is stated for an ordinary power-up.

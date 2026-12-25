@@ -97,7 +97,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at eae4dce72f20 on 2026-12-24: 3 gaps fixed, 4 hardware-only, 7 model approximations listed below.
+Last read at e4ce86aca034 on 2026-12-24: 3 gaps fixed, 4 hardware-only, 7 model approximations listed below.
 
 - Reset: the model clears every encoder register to 0; the page calls the power-on values unknown. Partial: the power-on value of each register.
 - Reads: the model returns the stored byte for any subaddress below `0x80`; the response to a read is unknown. Partial: the response to a read of any subaddress.

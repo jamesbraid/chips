@@ -359,7 +359,7 @@ Not yet independently reviewed.
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 4 gaps fixed, 5 hardware-only, 6 model approximations listed below. Partial: whether the NEC user's manual's `HCCPARAMS` `0x0000e806` (with `EECP` `0xe8`), `EXT1` `Port No` reset of 5 (and so the five-port `HCSPARAMS` `0x00002395`) and table page numbers are transcribed correctly here; the manual is not held in the Library and no held driver or log states these values.
+Last read at 2968f71f4f19 on 2026-12-24: 4 gaps fixed, 5 hardware-only, 6 model approximations listed below. Partial: whether the NEC user's manual's `HCCPARAMS` `0x0000e806` (with `EECP` `0xe8`), `EXT1` `Port No` reset of 5 (and so the five-port `HCSPARAMS` `0x00002395`) and table page numbers are transcribed correctly here; the manual is not held in the Library and no held driver or log states these values.
 
 - Port count: `nec-ehci` presents four root ports and `nec-ohci` two per function; the chip defaults to five, the 330 has two, and whether the Onyx card's part straps four is unknown.
 - Port routing: QEMU's companion link takes contiguous ranges (first OHCI ports 1 and 2), where the chip routes ports 1, 3 and 5 to OHCI 1.

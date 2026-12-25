@@ -163,7 +163,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 9 hardware-only, 6 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 9 hardware-only, 6 model approximations listed below.
 
 - Board revision J and Bridge revision 4 are fixed in the model, the pairing one real board reports; no held source makes it a rule. Partial: whether every revision J board reads 4, and what revision A reads.
 - The model's IOC3 PCI revision is 1, which the [IOC3 boards page](../ioc3/boards.md) carries for a MENET only as inferred; no held source reads it from a MENET. Partial: the IOC3 revision on a real MENET (configuration offset `0x08`).

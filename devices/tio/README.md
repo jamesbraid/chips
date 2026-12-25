@@ -219,7 +219,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 8 hardware-only, 10 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 10 model approximations listed below.
 
 - `0x901c_0000` is plain storage, so it reads back the stored value; the PROM needs a counter that advances ([counter page](rtc.md)).
 - `node_id` resets to `revision << 28` with part and manufacturer 0; whether hardware reads `0x4422` there is unknown.

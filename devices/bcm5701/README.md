@@ -379,7 +379,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 7 gaps fixed, 7 hardware-only, 27 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 7 gaps fixed, 7 hardware-only, 27 model approximations listed below.
 
 - Identity: the model presents PCI revision `0x00` and subsystem `0x8010`, and chip id `0x0105`; the captured IO9 part is revision `0x15`, and its stepping and subsystem row are unknown.
 - Bus: the model presents conventional PCI with a 32-bit bus and no PCI-X capability by default; each IO9 head's bus mode is unknown.

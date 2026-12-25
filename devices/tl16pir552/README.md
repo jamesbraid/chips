@@ -206,7 +206,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 9 hardware-only, 16 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 9 hardware-only, 16 model approximations listed below.
 
 - ECR SERVICEINTR resets to 0; the page leaves it unknown.
 - CNFGB bit 6 reads 0; the page leaves the IRQ-line sample unknown.

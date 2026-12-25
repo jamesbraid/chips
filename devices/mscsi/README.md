@@ -160,7 +160,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 7 hardware-only, 5 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 7 hardware-only, 5 model approximations listed below.
 
 - The model presents Bridge revision 3 and part 030-1243-001 revision F on every board; the rev L and rev M Bridge revision 4 is not modelled.
 - The model does not split controllers into single-ended and differential (on `030-0872-002` channels 1 to 3 are differential only); every controller takes the ISP1040 model's bus type.

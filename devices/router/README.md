@@ -202,7 +202,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 7 hardware-only, 9 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 7 hardware-only, 9 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - IP35 cold reset clears every register and table to zero; the page calls all IP35 reset values unknown.
 - IP35 protection configuration and remote reset mask reset to zero, bits 63:8 of the mask are not stored.

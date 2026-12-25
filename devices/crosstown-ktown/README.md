@@ -396,7 +396,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 10 gaps fixed, 6 hardware-only, 4 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 10 gaps fixed, 6 hardware-only, 4 model approximations listed below.
 
 - The Ktown one-wire record sits after the geometry board's record on the pipe chain (`onyx2-rack.yaml`, `ir-graphics-module.yaml`); the page leaves chain order unknown.
 - The G-brick Ktown2 presents no board record (`g-brick.yaml`); the page's Onyx 3000 capture shows KTOWN2 030-1593 rev H.

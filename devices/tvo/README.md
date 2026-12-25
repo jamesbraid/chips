@@ -116,7 +116,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 13 gaps fixed, 2 hardware-only, 5 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 13 gaps fixed, 2 hardware-only, 5 model approximations listed below.
 
 No TVO model exists at sgi-origami d21ddde88792 (the manual page says the option is not modelled), so these are the values a model would have to pick.
 

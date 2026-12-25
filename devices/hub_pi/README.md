@@ -363,7 +363,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 6 gaps fixed, 7 hardware-only, 8 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 6 gaps fixed, 7 hardware-only, 8 model approximations listed below.
 
 - `PI_RT_LOCAL_CTRL` resets to `0x10000`, so its max-count field resets to 0; the page calls that field's reset unknown.
 - Registers at `0x00` to `0x10`, `0x30`, `0x38`, `0x60`, `0xc8` to `0xe8`, `0x168`, `0x200` to `0x230`, `0x470`, `0x478` and `0x490` to `0x4b8` are unimplemented and read zero, including where the table's reset is not zero (`0x00`, `0x30`).

@@ -96,7 +96,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at eae4dce72f20 on 2026-12-24: 4 gaps fixed, 2 hardware-only, 6 model approximations listed below. Partial: the high nibble of register 0 on the A part (Linux says only that it is non-zero, and no SAA7111A data sheet is held); the function addresses of the 1999 OEM `sgival.dll` (the Library file matches the stated SHA-256 but was not disassembled in this read).
+Last read at e4ce86aca034 on 2026-12-24: 4 gaps fixed, 2 hardware-only, 6 model approximations listed below. Partial: the high nibble of register 0 on the A part (Linux says only that it is non-zero, and no SAA7111A data sheet is held); the function addresses of the 1999 OEM `sgival.dll` (the Library file matches the stated SHA-256 but was not disassembled in this read).
 
 - Reset: every register reads 0 from power-on; the reset contents are unknown.
 - Write masks: the model stores every written bit, so bits the driver masks off (for example bit 4 of `0x08`) read back.

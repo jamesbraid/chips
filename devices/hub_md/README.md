@@ -648,7 +648,7 @@ up, and the rest stay unwritten.
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 8 hardware-only, 9 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 8 hardware-only, 9 model approximations listed below.
 
 - QEMU `hw/misc/sgi-hub.c` at `d21ddde88792` resets `MD_MLAN_CTL` with the done bit clear; the IRIX table says set. Partial: whether the done bit resets set on silicon, which a read of a freshly reset Hub settles.
 - The model drops stores to `MD_MLAN_CTL` bits 1:0. Partial: whether a guest store to bits 1:0 sticks.

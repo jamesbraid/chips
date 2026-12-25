@@ -593,7 +593,7 @@ The unknowns are stated in the sections above. The register-map ones are collect
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 2 gaps fixed, 37 hardware-only, 25 model approximations listed below. Partial: whether `STIMESEL` 0 is 256 ms or 256 s.
+Last read at 3223e009a651 on 2026-12-24: 2 gaps fixed, 37 hardware-only, 25 model approximations listed below. Partial: the page changed after this read and needs a fresh one; whether `STIMESEL` 0 is 256 ms or 256 s.
 
 - `SXFRCTL0` writes with `FAST20`, `DFPEXP` or `SCAMEN` set are refused, though the IRIX and Linux drivers use `FAST20`.
 - `SIMODE0` refuses `ENSELINGO`, `ENSWRAP` and `ENDMADONE`; `SIMODE1` refuses `ENATNTARG` and `ENPHASECHG`.

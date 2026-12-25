@@ -513,7 +513,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 6 hardware-only, 10 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 6 hardware-only, 10 model approximations listed below.
 
 - The model resets bus configuration 1, bus control, semaphore, NVRAM, host command and the mailboxes outside the 1 to 4 signature to zero; this page leaves those reset values unknown.
 - The model's chip selection timeout is 250 ms until a guest programs it; the page says the chip's default is unknown.

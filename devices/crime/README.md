@@ -1315,7 +1315,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 0f1117da052c on 2026-12-21: 7 gaps fixed, 10 hardware-only, 9 model approximations listed below. The read covered the CPU interface, interrupt, error, timer and memory-controller parts of the page against the model's register file; the rendering engine sections were not re-read.
+Last read at 0f1117da052c on 2026-12-21: 7 gaps fixed, 10 hardware-only, 9 model approximations listed below. The read covered the CPU interface, interrupt, error, timer and memory-controller parts of the page against the model's register file; the rendering engine sections were not re-read. Partial: the page changed after this read and needs a fresh one.
 
 - The software interrupt register accepts only bits 29:28 (30:28 in the legacy profile); the specification makes bits 31:30, 29:28 and 24:0 writable.
 - The legacy profile latches hardware interrupt bit 31 where the specification latches bit 30.

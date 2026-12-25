@@ -308,7 +308,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 7 gaps fixed, 10 hardware-only, 12 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 7 gaps fixed, 10 hardware-only, 12 model approximations listed below.
 
 - K0 reset value set to 2 (uncached) by the QEMU R5000 definition; the page says undefined. Partial: K0 reset value, settled only by a raw read after cold reset on a part.
 - SE reset value 0 in the QEMU model; the page says undefined. Partial: SE reset value, same route.

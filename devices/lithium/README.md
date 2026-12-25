@@ -293,7 +293,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 10 hardware-only, 24 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 10 hardware-only, 24 model approximations listed below.
 
 - Bridge words `+0x04`, `+0x06`, `+0x40` and `+0x46` reset to 0. The page calls every reset value unknown.
 - Bridge revision byte `+0x08` reads 1. The page gives only zero and nonzero, with the values unknown.

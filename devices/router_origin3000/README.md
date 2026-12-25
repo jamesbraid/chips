@@ -74,7 +74,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 4 hardware-only, 19 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 4 hardware-only, 19 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - Cold reset zeroes every register, table and image; the page calls every IP35 reset value unknown.
 - Protection configuration keeps all 64 bits (ordinary profile) or bits 13:0 (diagnostic), and the warm-reset gate reads bit L-1 for links 1 to 8; the IP27 fence section gives bits 5:0, and the IP35 code uses bits 7:0.

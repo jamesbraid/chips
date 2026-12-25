@@ -117,7 +117,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 3 hardware-only, 6 model approximations listed below. Partial: the CVT.L trap bound on the R14000 and R16000.
+Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 3 hardware-only, 6 model approximations listed below. Partial: the CVT.L trap bound on the R14000 and R16000.
 
 - The denormal-input trap is applied only to ADD.S and DIV.S, not to every arithmetic and convert instruction the page lists.
 - A denormal input is trapped only with FS clear, so with FS set the R10000 does not trap, where the page infers it does.

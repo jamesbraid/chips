@@ -343,7 +343,7 @@ These are also listed in [open questions](../../questions/README.md).
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 9 gaps fixed, 3 hardware-only, 12 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 9 gaps fixed, 3 hardware-only, 12 model approximations listed below.
 
 - Reset clears the control byte; the page gives no reset value for it.
 - Reset clears the gap and configuration bytes; the page gives no reset value for either.

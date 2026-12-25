@@ -87,7 +87,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 3 hardware-only, 2 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 3 hardware-only, 2 model approximations listed below.
 
 - QEMU `sgi-dm8` has no ADC model: capture passes host samples straight through, with no 4129-period zero output, high-pass filter or group delay.
 - QEMU captures at any programmed rate, including 176.4 and 192 kHz, which this part is not rated for.

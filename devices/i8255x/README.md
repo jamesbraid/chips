@@ -172,7 +172,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 13 gaps fixed, 8 hardware-only, 13 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 13 gaps fixed, 8 hardware-only, 13 model approximations listed below.
 
 - Byte 3 bit 1 (SI) reads back as written; the page says it reads 0. Only the Visual Workstation wrapper clears it on reads.
 - Byte 3 bit 0 (M) reads back as written; the page leaves read-back unknown.

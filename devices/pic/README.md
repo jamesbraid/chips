@@ -1344,7 +1344,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 25 gaps fixed, 12 hardware-only, 14 model approximations listed below.
+Last read at cb5c97047cc0 on 2026-12-24: 25 gaps fixed, 12 hardware-only, 14 model approximations listed below.
 
 - Control `0x0f00320f`, timeout `0xfffff` and the four Device words are loaded at reset; only the enable reset is stated, the rest are inferred.
 - Every PIC reports revision 3, with identity bit 0 set outside the test-fixture profile.

@@ -80,4 +80,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 6 gaps fixed, 4 hardware-only, 0 model approximations listed below. Partial: the reset value of each UV3 register; what the hub does on a bad MMR access, a NUMAlink error or a nonexistent node; whether the hub completes register stores in order; how the chassis BMC is wired to the HARP and which HARP port each external NUMAlink connector is.
+Last read at 2968f71f4f19 on 2026-12-24: 6 gaps fixed, 4 hardware-only, 0 model approximations listed below. Partial: the reset value of each UV3 register; what the hub does on a bad MMR access, a NUMAlink error or a nonexistent node; whether the hub completes register stores in order; how the chassis BMC is wired to the HARP and which HARP port each external NUMAlink connector is.

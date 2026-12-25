@@ -242,7 +242,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 8 gaps fixed, 7 hardware-only, 9 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 8 gaps fixed, 7 hardware-only, 9 model approximations listed below.
 
 - Subsystem IDs read `0xffff:0xffff`; the page infers the datasheet pair `0x11c1:0x5802` unless firmware rewrote them.
 - PCI Status reads `0x0200`, the PMIENABLE-low case; the IO-8 strap is unknown.

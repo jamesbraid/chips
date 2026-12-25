@@ -182,7 +182,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 0 gaps fixed, 5 hardware-only, 8 model approximations listed below. Partial: whether the 32-byte READ POSITION long form uses service action 6; no SSC text is held.
+Last read at 2968f71f4f19 on 2026-12-24: 0 gaps fixed, 5 hardware-only, 8 model approximations listed below. Partial: whether the 32-byte READ POSITION long form uses service action 6; no SSC text is held.
 
 - Reset: the model resets to variable mode, block size 0 and density 0; the drive's reset values are unknown.
 - Version and revision: the model reports INQUIRY version 2 and by default a revision from the QEMU hardware version; the drive's version and revision are unknown.

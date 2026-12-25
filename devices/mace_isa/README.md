@@ -272,7 +272,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 8 gaps fixed, 11 hardware-only, 13 model approximations listed below.
+Last read at 3223e009a651 on 2026-12-24: 8 gaps fixed, 11 hardware-only, 13 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - Mask resets to 0 in the model; the page leaves the mask reset unknown. Partial: the mask's power-on value.
 - Status powers on as 0x1400 in the model (poll bits 10 and 12 set while the PS/2 ports are idle); the page prints no status reset. Partial: the status value after reset.

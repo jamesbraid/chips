@@ -329,7 +329,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 7 hardware-only, 5 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 7 hardware-only, 5 model approximations listed below.
 
 - Without a board mode word the R14000 model reads Config0 SS 2 (2 MB) and SB 0 (64-byte line) while its secondary cache uses 128-byte lines; the page reports SB 1 on an Octane R14000 2.4.
 - R16000 FIR is `0x0900` as a model choice; the page calls it unknown.

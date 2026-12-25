@@ -291,7 +291,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 6 hardware-only, 18 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 6 hardware-only, 18 model approximations listed below.
 
 - Scheduled-timer source is TXPIC bit 59; the page's best reading is bit 21.
 - Scheduled period fixed at 2 s; the page leaves the period unknown.

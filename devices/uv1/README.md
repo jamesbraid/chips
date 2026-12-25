@@ -68,4 +68,4 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 5 gaps fixed, 4 hardware-only, 0 model approximations listed below. Partial: reset values (no UV BIOS image or hub reference is held); error behaviour on a bad MMR access, a NUMAlink error or a nonexistent node; whether the hub completes a store before acknowledging it and the order stores reach other hubs; the meaning of the dual_hub bit (bit 46 of the MMR overlay register; no code in linux v2.6.35, v3.0 or v5.4 reads it).
+Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 4 hardware-only, 0 model approximations listed below. Partial: reset values (no UV BIOS image or hub reference is held); error behaviour on a bad MMR access, a NUMAlink error or a nonexistent node; whether the hub completes a store before acknowledging it and the order stores reach other hubs; the meaning of the dual_hub bit (bit 46 of the MMR overlay register; no code in linux v2.6.35, v3.0 or v5.4 reads it).

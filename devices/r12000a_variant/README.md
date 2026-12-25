@@ -216,7 +216,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 3 gaps fixed, 7 hardware-only, 9 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 7 hardware-only, 9 model approximations listed below.
 
 - Code 12 is accepted only on the vr12000a profile; a plain R12000 refuses it, which the manual's table calls reserved.
 - Syndrome reads zero until a capture; the model posts no cache error, so it captures nothing outside the qtests.

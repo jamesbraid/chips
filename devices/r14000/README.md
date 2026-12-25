@@ -188,7 +188,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 5 hardware-only, 16 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 5 hardware-only, 16 model approximations listed below.
 
 - Count advances every other processor clock; the page leaves the rate unknown.
 - No counter-overflow interrupt on IP7 for the R14000; the page's interrupt text allows one (inferred).

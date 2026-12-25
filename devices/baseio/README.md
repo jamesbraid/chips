@@ -366,7 +366,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 12 gaps fixed, 7 hardware-only, 12 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 12 gaps fixed, 7 hardware-only, 12 model approximations listed below.
 
 - io6 IOC3 subsystem id `0xffff` is a placeholder; the page calls subsystem ids unknown.
 - MIO IOC3 subsystem id `0xc301`; the page calls subsystem ids unknown, and `0xc301` is a Linux table value.

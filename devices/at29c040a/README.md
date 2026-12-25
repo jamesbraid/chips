@@ -311,7 +311,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 7 gaps fixed, 15 hardware-only, 15 model approximations listed below. Partial: whether a read inside a byte-load window also ends the window; whether a write during a program cycle is ignored, corrupts it or restarts the load; what a load to another sector does to a partly loaded sector; whether a locked block's program attempt polls; whether I/O7 at other addresses is true data during a cycle; the wiring of CE, OE, WE and the upper address lines on any board; the upper boot block lockout state of a fitted part.
+Last read at 2968f71f4f19 on 2026-12-24: 7 gaps fixed, 15 hardware-only, 15 model approximations listed below. Partial: whether a read inside a byte-load window also ends the window; whether a write during a program cycle is ignored, corrupts it or restarts the load; what a load to another sector does to a partly loaded sector; whether a locked block's program attempt polls; whether I/O7 at other addresses is true data during a cycle; the wiring of CE, OE, WE and the upper address lines on any board; the upper boot block lockout state of a fitted part.
 
 - Unloaded bytes of a partly loaded sector read `0xff`; the datasheet says `0xff` on p. 2 and indeterminate on p. 9.
 - The 150 microsecond load gap is not timed; a load ends only on a guest read, a byte for another sector or an emulator exit with the write enable clear.

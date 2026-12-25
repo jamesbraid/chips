@@ -189,7 +189,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 10 hardware-only, 5 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 10 hardware-only, 5 model approximations listed below.
 
 - ECC check bits are stored, never generated or checked, so no syndrome is computed. Partial: the full syndrome decoder; ECC[9] with one other bad bit.
 - No Cache Error is posted and CacheErr reads zero, so ERL, the vector and the D and SIdx fields never change. Partial: the D and TA bit values.

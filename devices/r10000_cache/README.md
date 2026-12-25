@@ -308,7 +308,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 11 hardware-only, 5 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 11 hardware-only, 5 model approximations listed below.
 
 - QEMU sgi-origami d21ddde88792 keeps the primary arrays diagnostic only: no refill, no LRU update, no predecode, and fetch runs from memory or the staged secondary bytes, so a word from Index Store Data (I) never executes. Partial: the predecode inverse and the refill way and LRU update rule.
 - Secondary doubleword memory order: the model puts TagLo at the lower address, a labelled model choice in `r10k_helper.c`; the manual gives bit positions only, and the page's matching order is inferred from a PROM simulation. Partial: which order a part uses for a doubleword in memory.

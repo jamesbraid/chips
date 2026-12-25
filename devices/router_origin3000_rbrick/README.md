@@ -54,7 +54,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 9 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 4 gaps fixed, 8 hardware-only, 9 model approximations listed below.
 
 - Reset values: the model cold-zeroes every stored register, where this page says unknown. Partial: silicon reset values of `0x10`, `0x18`, `0x50`, `0x118` and the error and reset-mask words.
 - Position `0x50`: the model accepts writes and drives only bits 21:20 from the role nibble; the page gives access `r` and the pins as 23:20. Partial: whether bits 23:22 carry the nibble and whether `0x50` is writable.

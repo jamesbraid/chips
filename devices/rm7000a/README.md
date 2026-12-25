@@ -317,7 +317,7 @@ The factory strap word and Config. Searched on 2026-12-24: PROM 4.18 (the stream
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 2 gaps fixed, 5 hardware-only, 15 model approximations listed below.
+Last read at 3223e009a651 on 2026-12-24: 2 gaps fixed, 5 hardware-only, 15 model approximations listed below.
 
 - PRId `0x00002733` and FCR0 `0x00002720` are reset words tied to the 350 MHz module by inference, not established for this module.
 - Config reset gives K0 3 and EC 0, where the page calls both unknown, and leaves SB, EM and EB zero, where the family manual summary here has each fixed at 1. Partial: the reset values of K0 and EC.

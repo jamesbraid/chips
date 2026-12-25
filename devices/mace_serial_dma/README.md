@@ -35,7 +35,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 10 gaps fixed, 11 hardware-only, 9 model approximations listed below. Partial: whether the threshold output is inactive while DMA enable is clear, what a channel and its pointers do on an invalid DMA address, the effect of a write to an engine-owned pointer, the effect of a ring base change with a channel out of reset, how DMA resumes after a modem-status halt, what triggers a short receive block's publish and the internal FIFO size, the alias pattern inside the 16 KiB register page, what a narrower-than-64-bit access does, whether MACE 1.0 serial DMA differs from 2.0, whether CRIME revisions after 1.1 have the phantom-read bug, the line driver parts and modem-pin wiring.
+Last read at 2968f71f4f19 on 2026-12-24: 10 gaps fixed, 11 hardware-only, 9 model approximations listed below. Partial: whether the threshold output is inactive while DMA enable is clear, what a channel and its pointers do on an invalid DMA address, the effect of a write to an engine-owned pointer, the effect of a ring base change with a channel out of reset, how DMA resumes after a modem-status halt, what triggers a short receive block's publish and the internal FIFO size, the alias pattern inside the 16 KiB register page, what a narrower-than-64-bit access does, whether MACE 1.0 serial DMA differs from 2.0, whether CRIME revisions after 1.1 have the phantom-read bug, the line driver parts and modem-pin wiring.
 
 - Software writes to an engine-owned pointer are ignored and logged.
 - A software pointer write that passes ring capacity is ignored.

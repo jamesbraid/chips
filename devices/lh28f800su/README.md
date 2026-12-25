@@ -280,7 +280,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 2 gaps fixed, 10 hardware-only, 9 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 2 gaps fixed, 10 hardware-only, 9 model approximations listed below.
 
 - `0x50` clears every status bit and returns to array mode; the page infers an idle status read of `0x80` and calls the read mode unknown. Partial: whether `0x50` changes the read mode.
 - Program and erase finish at once, with no busy window and no `RY/BY`; the page gives 8 µs word program and 0.7 s block erase typical.

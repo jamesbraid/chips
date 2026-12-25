@@ -192,7 +192,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 7 gaps fixed, 18 hardware-only, 12 model approximations listed below.
+Last read at cb5c97047cc0 on 2026-12-24: 7 gaps fixed, 18 hardware-only, 12 model approximations listed below.
 
 - Register reset values are zero, apart from the identification, configuration and one-wire words.
 - Widget identification reads revision 0, part `0xc102`, manufacturer 682; status bit 5 reads clear.

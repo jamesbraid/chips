@@ -79,7 +79,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 5 hardware-only, 5 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 5 hardware-only, 5 model approximations listed below.
 
 - Record revision and name: the model reports revision `A` and name `PCI_SIO_UFC`; no record is held.
 - Record serial: the model's barcode is a synthetic placeholder, not read from a card.

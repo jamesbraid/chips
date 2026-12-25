@@ -124,7 +124,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 3 hardware-only, 20 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 3 hardware-only, 20 model approximations listed below.
 
 - Routing is static: the model forwards only by guest-written tables; adaptive routing is not modelled (page: unknown).
 - Revision field reads 1 in the status register; production Routers report 2 (page: established).

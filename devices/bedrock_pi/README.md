@@ -444,7 +444,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 18 model approximations listed below.
+Last read at cb5c97047cc0 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 18 model approximations listed below.
 
 - CPU present is set from the fitted population at power-on, not by a first transaction. Partial: whether silicon sets it on a first transaction and clears it at reset.
 - CPU enable powers on set for fitted slots and clear for empty ones. Partial: whether strapping, reset or the module controller drives the power-on value.

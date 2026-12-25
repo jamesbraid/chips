@@ -295,7 +295,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 5 gaps fixed, 6 hardware-only, 13 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 5 gaps fixed, 6 hardware-only, 13 model approximations listed below.
 
 - Register 16 bit 4 reads one in every state; the page says the read value is unspecified.
 - Register 16 resets to 0x0058 at address 1; the page leaves the reset unknown.

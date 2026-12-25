@@ -290,7 +290,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 3 gaps fixed, 4 hardware-only, 17 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 3 gaps fixed, 4 hardware-only, 17 model approximations listed below.
 
 - Local 0 status writes are ignored. Partial: the effect of the kernel's bit-4 write-back to local 0 status.
 - Status reads have no side effects. Partial: whether a status read clears any latched bit.

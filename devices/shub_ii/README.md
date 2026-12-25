@@ -822,7 +822,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 0 gaps fixed, 14 hardware-only, 20 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 0 gaps fixed, 14 hardware-only, 20 model approximations listed below.
 
 - Every II cell the model holds resets to 0 (BTE source, destination and notify addresses excepted), including ILAPR, which the page infers resets to all ones.
 - IIDEM (`0x400120`) is absent from the model's register table, so any access is refused. The page infers all ones.

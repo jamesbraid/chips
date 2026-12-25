@@ -159,7 +159,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 4 gaps fixed, 8 hardware-only, 6 model approximations listed below.
+Last read at 3223e009a651 on 2026-12-24: 4 gaps fixed, 8 hardware-only, 6 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - The parallel block and the ECP register at `0x8200` are not modelled: reads return 0 and log as unimplemented. Partial: the reset value of each slice and what an access to it returns.
 - Unmapped slices in `0x0` to `0x1ffff` also read 0 and log. Partial: the error behaviour of an unmapped slice.

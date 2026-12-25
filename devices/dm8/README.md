@@ -161,7 +161,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 6 gaps fixed, 8 hardware-only, 3 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 6 gaps fixed, 8 hardware-only, 3 model approximations listed below.
 
 - The EEPROM image is a 19-byte stand-in the model writes with subsystem `0x1412:0x3630`, size and version bytes `0x13 0x02`, byte 6 `0x43` and byte 9 (CCS07) `0x01`, so IRIX creates a digital output the board has no listed connector for; no board image is held.
 - With no EEPROM answering, the model presents subsystem device `0x1724` and the driver takes the AC'97 path; the page leaves the no-EEPROM subsystem unknown.

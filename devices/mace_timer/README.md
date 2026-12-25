@@ -135,7 +135,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at b2da868a4cdb on 2026-12-24: 3 gaps fixed, 7 hardware-only, 6 model approximations listed below.
+Last read at 3223e009a651 on 2026-12-24: 3 gaps fixed, 7 hardware-only, 6 model approximations listed below. Partial: the page changed after this read and needs a fresh one.
 
 - Compare reset value: the model reads 0 until the first write and logs LOG_UNIMP; the page calls it unknown.
 - Compare equal to the current count: the model never arms it and logs LOG_UNIMP; the page infers it sets at once.

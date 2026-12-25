@@ -395,7 +395,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 10 gaps fixed, 4 hardware-only, 26 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 10 gaps fixed, 4 hardware-only, 26 model approximations listed below.
 
 - DP83843 BMCR resets to `0x3100` (copper, node, autonegotiation on at 100 Mb/s full duplex); the strap-set bits depend on the AN0/AN1 pins. Partial: the board's BMCR strap-set bits 13, 12 and 8 (route: BMCR read before any write).
 - DP83843 ANAR resets to `0x01e1`, the both-mid strap row. Partial: the board's AN0 and AN1 levels.

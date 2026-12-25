@@ -169,7 +169,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 7 gaps fixed, 8 hardware-only, 9 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 7 gaps fixed, 8 hardware-only, 9 model approximations listed below.
 
 - Part: the machines with an IO9 fit a 32 KiB DS1744, though the IO9 package is unknown.
 - Decode: a flat 32 KiB window at IOC4 `0x80000`, with no aliases.

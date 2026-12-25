@@ -439,7 +439,7 @@ says nothing about register contents. Not yet independently reviewed.
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 2 gaps fixed, 8 hardware-only, 14 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 8 hardware-only, 14 model approximations listed below.
 
 - NumberOfPorts 8; the page has 1, established by the 330 console.
 - SAS IO Unit page 0 NumPhys 8; the page has four phys, established.

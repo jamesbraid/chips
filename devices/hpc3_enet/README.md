@@ -496,6 +496,6 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 6 gaps fixed, 11 hardware-only, 0 model approximations listed below. Partial: unsettled without a board are the transmit stop state, the receive overflow limit, the channel-active store during reset, the receive write-back width, the receive current descriptor pointer update rule, the update rules of the transmit pointers at 0x1a000 and 0x1a004, the lost-frame status, the descriptor an overflow stop leaves current, the overflow clear methods, the done-bit write width and the interrupt output level.
+Last read at 2968f71f4f19 on 2026-12-24: 6 gaps fixed, 11 hardware-only, 0 model approximations listed below. Partial: unsettled without a board are the transmit stop state, the receive overflow limit, the channel-active store during reset, the receive write-back width, the receive current descriptor pointer update rule, the update rules of the transmit pointers at 0x1a000 and 0x1a004, the lost-frame status, the descriptor an overflow stop leaves current, the overflow clear methods, the done-bit write width and the interrupt output level.
 
 No QEMU model of the HPC3 Ethernet channels exists at sgi-origami d21ddde88792, so there are no model approximations to list.

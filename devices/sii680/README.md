@@ -415,7 +415,7 @@ Not yet independently reviewed.
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 12 gaps fixed, 9 hardware-only, 18 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 12 gaps fixed, 9 hardware-only, 18 model approximations listed below.
 
 - Class `0x0101`, prog-if `0x85` and subsystem `1095:0680` are the data sheet resets, used for the 330 (unknown there).
 - BAR 5 is not built, so the model has no 256-byte memory BAR; the 330 used BAR 5.

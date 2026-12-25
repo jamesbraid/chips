@@ -29,7 +29,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 31e299e75343 on 2026-12-24: 0 gaps fixed, 10 hardware-only, 12 model approximations listed below.
+Last read at c00fd4a6e64b on 2026-12-24: 0 gaps fixed, 10 hardware-only, 12 model approximations listed below.
 
 - K0 reset is 2 (uncached) in the QEMU R5000 model; the manual leaves it undefined. Partial: K0 reset value, settled by a raw read after cold reset on a part.
 - SE reset is 0 in the model; the manual leaves it undefined. Partial: SE reset value, and whether stream bit 12 loads it, settled by a raw read on a part.

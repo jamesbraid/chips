@@ -395,7 +395,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 6 gaps fixed, 17 hardware-only, 20 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 6 gaps fixed, 17 hardware-only, 20 model approximations listed below.
 
 - Vector launch with no link, or with a nonzero route on a direct pair, latches nothing and logs; the page leaves both unknown.
 - A launch while vector status is valid sets overrun and does not launch; the page does not say what a launch over unread status does.

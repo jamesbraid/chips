@@ -1618,7 +1618,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at 1831d0057cd3 on 2026-12-24: 12 gaps fixed, 3 hardware-only, 13 model approximations listed below.
+Last read at cb5c97047cc0 on 2026-12-24: 12 gaps fixed, 3 hardware-only, 13 model approximations listed below.
 
 - Bank-4 0x63 reads `0xbe`; which accepted value a real board returns is unknown.
 - Power-on and chip reset zero the registers, sequencer, scratch and TCB RAM (0x63 returns to `0xbe`; scatter/gather RAM, global cells and command buffer are not cleared); 0x23 always reads 0; pause acknowledges at once; any 0x22 write with bit 0 resets.

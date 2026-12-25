@@ -341,7 +341,7 @@ Checklist: complete
 
 ## Cold read
 
-Last read at d24b4d56c5cb on 2026-12-24: 14 gaps fixed, 8 hardware-only, 7 model approximations listed below.
+Last read at 2968f71f4f19 on 2026-12-24: 14 gaps fixed, 8 hardware-only, 7 model approximations listed below.
 
 - WR7 prime resets to `0x20`, a value this page does not carry (ESCC layout).
 - Reset is zero for WR4 bit 2, WR11, WR14 bit 5, RR0 bit 6 and RR1, where the table has those bits set.
