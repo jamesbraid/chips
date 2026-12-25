@@ -986,6 +986,40 @@ The SHub 2 overlay removal agrees with the SHub 2 PROM of the same release: `shu
 
 Unknown: what PROM or kernel code does with the value written to bits 60:49 on a non-zero path (those bits are reserved in the header). The argument at `0xfface6fc` is the one place to read; a SHub 1 programmer's reference for the FSB block would settle the field.
 
+## Who stores `0x0001000100000000` in `SH_CRB_MESSAGE_CONTROL`
+
+Read in `ia64-linux-gnu-objdump` listings of snprom 10.54 (`shub1snprom.bin`). A search of the listing for a `movl` of the constant finds three uses that store to this register, below; the six other hits, from `0xffddbe36` up, are compare operands. The compressed runtime was not searched. **Established.**
+
+| Site | Reached from | Address | `SH_SCRATCH1` just before |
+|---|---|---|---|
+| `0xffc4e290` | SAL_A error path | local window `0x8000_0081_2000_0000`, direct `st8` | bits 41 and 39 set (`0xffc4e256`) |
+| `0xffaf5f20` | SAL_B failure tail of the processor self-test ([below](#the-self-test-failure-tail)) | local window, direct `st8` | bits 41 and 39 set (`0xffaf5ee6`) |
+| `0xffa9fc70` (call to `0xffa0c560` at `0xffa9fcbc`) | die routine `0xffad2cb0`, call at `0xffad2dbc`, route 0 | route 0: global window `0x8000_0009_2000_0000 + (nasid << 38)` | die routine sets bit 39 only (`0xffa0aee0`, call at `0xffad2d9c`) |
+| same | slot 59 of the walk, call at `0xffa5f82c`, record flag `0x10000` | the record's route: a vector write for a neighbour, global window for route 0 | not written by this step |
+| same | the PROM flash routine `0xffac62e0`, call at `0xffac68ac`, another node's NASID, route 0 | global window of that node | not written by this step |
+
+**A store that arrives through `0xffa0c560` does not name its caller by `b0` (established).** `0xffa0c660` is the return address of the `st8` leaf call inside `0xffa0c560` itself, so `b0` = `0xffa0c660` at `0xffa0e650` says only "a route-0 node write". `0xffa0c560` keeps its caller in `r58` (`mov r58=b0` at `0xffa0c56c`). Its arguments are route, NASID, offset, data.
+
+**The claim does not issue this store on the claimer (established).** The claim (`0xffa5d2a0`) writes only `SH_SCRATCH1` and two cleared words. The later CRB write for a claimed neighbour is slot 59 with that neighbour's non-zero route, and `0xffa0c560` then takes the vector branch (`0xffa0c566`, `0xffa0c58c`), with no `st8` to a global window.
+
+**The claimed node can reach it for itself (established as code, not traced in a run).** The crawl `0xffa47290` reads the node's own `SH_SCRATCH1` (slot `0x168` at `0xffa474ec`) and passes the word to the insert `0xffa450e0`, whose decoder call at `0xffa4554c` turns bit 39 into flag `0x10000` on the local record. A node that a peer claimed before this read therefore runs slot 59 on itself with route 0, stores the value and parks (`0xffa9fba0`). That happens only after discovery, the barriers and the route calculation.
+
+**A node stopped at "Discovering NUMAlink connectivity" (inferred).** If the console shows that line and not "Waiting for peers to complete discovery", the node is still inside the crawl, before slot 59, and the flash routine is not on the boot path. A route-0 store of this value from it then comes from the die routine `0xffad2cb0`. Which die code is **unknown** from the store. To read it: break at `0xffad2cb0` (`r32` NASID, `r33` code, `b0` caller), or read the low byte of the four progress history words `0x1_5003_1500 + 0x10 * slice` of that node, which the die routine writes (`0xffad2d40` to `0xffad2d8c`) before the CRB write. Die call sites include `0xffa8c98c` (137), `0xffa489dc` (138, for every other node), `0xffa1b2ec` (139), `0xffa1b2cc` (140) and `0xffa82bfc` (141).
+
+**With route 0 and the node's own NASID the PROM then halts the processor itself (established).** `0xffa9fc70` clears bits 29:26 of `0x1_5003_1550`, compares `SH_SHUB_ID` with the NASID and calls `0xffa9fba0`, which parks the calling slice in `0xffaeb7c0`.
+
+### `SH_SCRATCH1` bit 41 as a mark
+
+Bit 41 is set by SAL_A and by the self-test tail before their stores (established), and not by the die routine's own write, which ORs bit 39 alone (established for `0xffa0aee0`; the die routine's other callees were not all read, so "the die path never sets it" is inferred). It can already be set when the die routine or slot 59 runs: `0xffa0b0f0` sets it from interruption handlers (calls at `0xffa02b7c`, `0xffa0324c`, `0xffac69cc`, `0xffac6a4c`, `0xffac6aec`), and a claimer whose 300 s poll expires writes it into the neighbour's word (`0xffa5d406`). So bit 41 does not by itself separate SAL_A's exit from a die or claim write (established). The window does, for this value: the two fatal tails store through the local window, and `0xffa9fc70` through the global window or a vector (established from the table above).
+
+### What the value does
+
+`SH_CRB_MESSAGE_CONTROL` is a configuration register, "Coherent Request Buffer Message Control". The SGI 2.4 header `shub_mmr.h` gives its fields (established): bit 0 system coherence enable, bits 1 and 2 local and remote speculative read enables, bits 3 and 4 message colour and its enable, bits 5 to 9 five attribute mismatch check enables, bit 10 suppress bogus writes, bit 11 IVACK reply consolidation, bits 47:32 IVACK stall count, bits 63:48 IVACK throttle limit and timer control; INIT `0x6`. The value therefore clears every enable in bits 11:0 and sets stall count 1 and throttle control 1. That this takes the node out of coherent traffic before its processor parks is **inferred** from the field name and the park that follows. No bit of the header is a reset or a trigger, and the PROM reads nothing back on these paths, so storing the value satisfies the code (established); any other hardware effect, and the units of the two counts, are **unknown**. Searched: the Library for an SHub programmer's reference (none held) and Linux v5.3, which does not name the register. A SHub 1 programmer's reference would settle it.
+
+### The self-test failure tail
+
+`0xffaf5f20` is in SAL_B (`0xffaf5c80`), not SAL_A, and its only entry is a non-zero `r8` from the self-test call at `0xffaf5d9c` (established). The tail appends the low byte of `r8` to the failing slice's history word (`0xffaf5dd0` to `0xffaf5e76`). Which processor and which test group failed: [the self-test results](../../software/firmware/snprom/pal-b-halts.md#finding-the-failing-processor-and-group).
+
 ## After the block-transfer self-test: the XN accesses in `main_two` up to the NASID change
 
 What SAL 5.04 (`shub1snprom.bin`, snprom 10.54, flat at `0xffa00000`) does to SHub 1 between the two-engine copy self-test (`0xffa96980`, called from `main_two` at `0xffa1b04c`, traced in [the SHub 2 page](../shub_ii/README.md)) and the call to the NASID change (`0xffacd2b0`, [below](#the-nasid-change-and-the-node-id-install-0xffacd2b0-to-main_three)), for a lone node. Read in Ghidra (IA-64, `--sn2-prom --no-analysis`, every function named decompiled), with a listing cross-check of the stop routine `0xffa5c900`, the accessor leaves and the thunks. Call sites are the address of the `br.call` slot. Names are the 2.4 SN2 header (`shub_mmr.h`, Linux/MIPS tree, commit 8ef7d46c). The accessors are `0xffa0e5a0` (8-byte read), `0xffa0e640` (8-byte write) and the 1- and 2-byte variants; each runs with interrupts masked and ends in `mf.a`, so a model sees one access per call.

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 75333589d7cdad01faa75ddb4691a67e9ca9ddc816e5c6f7b15d57c0f58155fa */
+/* input sha256 1c943e8753adfd252ee88a3ccc22cc9b7145ceebfd48cda74e775161f68f8876 */
 /* SHub 1 registers outside the I/O interface: interrupts, local block,
  * real-time clock, PIO write status, TLB purge, junk bus LEDs */
 #ifndef SHUB_GEN_H
@@ -1844,11 +1844,13 @@
  * sets bits 21, 20, 19, 17 and 16, which the 2.4 header lists as reserved (the
  * PROM table names fields the header lacks: SYSTEM_FLUSH_DURATION,
  * SYSTEM_FLUSH_INTERVAL, ENABLE_PIPE_SNOOP_ERRORS; their positions are not
- * decoded). SAL_A's error path stores 0x1_0001_0000_0000 here with a plain
- * 64-bit store, and the SAL_B park path passes the same address and value to a
- * write helper (not read): the value clears bits 11:0 (system coherence
- * included) and sets IVACK stall count 1 and throttle control 1. Nothing in the
- * header makes a bit of this register reset the node (inferred).
+ * decoded). SAL_A's error path and the SAL_B self-test failure tail
+ * (0xffaf5f20) store 0x1_0001_0000_0000 here with a plain 64-bit store, and
+ * 0xffa9fc70 (die routine, a claimed node's table walk, PROM flash) writes it
+ * through the node write routine (prom-reset.md): the value clears bits 11:0
+ * (system coherence included) and sets IVACK stall count 1 and throttle control
+ * 1. Nothing in the header makes a bit of this register reset the node
+ * (inferred).
  */
 /* crb_message_control: rw64, reset 0x6; SGI Linux 2.4 ia64 SN2 platform MMR
  * header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5):

@@ -463,6 +463,12 @@ sets `r41` bits 1:0, a restricted state reaches SAL only together with `-3`. The
 hardware failures occurred"; this PAL returns `-3` instead. The one call found is phase two; phase one runs inside PAL at reset. Whether
 the three callers of `0xffaf5c80` can ever pass phase 1 was not traced.
 
+### Finding the failing processor and group
+
+- **Processor (established).** Each node's history words `0x1_5003_1500 + 0x10 * slice` (slice = `cr.lid` bits 26:23) keep the last eight progress bytes. A slice that passed shows `0x36` then `0x37`. A slice that failed shows `0x36`, `0xc1`, then the low byte of `r8` (`0xfd` for -3, `0x01` or `0x02` for a state), appended by the failure tail of `0xffaf5c80`.
+- **Group (established).** SAL stores no part of `r9`. It is live at `0xffaf5da0`, the bundle after the call (the wrapper reads it and does not write it), and the tail overwrites it from `0xffaf5dc6`. Break at `0xffaf5da0` and read `r8`, `r9`, `r10` and `cr.lid`: `r9` bits 63:32 name the group by the table above.
+- **Inside a group.** Break on the failing group's entry and failure arm in the PAL image. The addresses above are flash image addresses; where PAL runs from its RAM copy they need the same offset applied (inferred from the `PAL_COPY_PAL` step).
+
 ### PAL_TEST_PROC results and the test buffer
 
 Read from a flat `ia64-linux-gnu-objdump` listing of `shub1snprom.bin` (SAL 5.04, PAL_B 5.73) and SDM rev 2.3 vols 1 and 2; nothing was run. Addresses are bundle addresses (16-byte aligned), so a call site cited above by its slot address sits in the bundle below it. The two-processor observations (MTTCG, a per-processor overlay for the 0x1000000 range) are model output, not hardware evidence.
