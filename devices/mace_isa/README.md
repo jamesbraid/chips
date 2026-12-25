@@ -21,15 +21,14 @@ facts are software expectations from their public source.
   tables 91 and 92). Which register a given gap offset aliases is not printed (unknown; would be settled by reading a gap
   offset after writing distinct values to the registers, on a part).
 - DP-RAM (`0x2000` to `0x3ff8`, 1024 doublewords): PIO writes need miscellaneous control bit 6 (established, [mace] 122
-  and 124). What it holds, who else reads it and its reset contents are not stated, and no shipped routine reaches it by
-  a constant address (the census, [the MACE page](../mace/README.md)); unknown. It would be settled by the routines that
-  take the address from a driver record (open question in questions/README.md). No constant address in `0x1f312000` to
-  `0x1f313fff` was found in the IRIX 6.5.30 IP32 boot objects (`.o` files), `ide.IP32`, `symmon.IP32`, the 6.5.22 `unix.IP32` or the
-  4.18 PROM image (inferred; a pointer built at run time would be missed). The held MACE specification lists the range only as "DP-RAM Programmed IO access" (table 52, printed page 122) and its only other DP-RAM text concerns the Ethernet block (printed pages 84 and 86), so it does not settle this.
-  **Contents after reset: unknown.** The specification prints no reset value for the range and calls the Ethernet's
-  DP-RAM a separate store. A rescan of `ecplp.o`, `mace.o`, `kernel.o` and `ide.IP32` for `lui`/`ori` pairs that build an
-  address from `0x1f312000` to `0x1f313fff` found none (established for those four objects, not for a computed address).
-  Settling route: a read of the range after reset on a part, which needs the owner's approval.
+  and 124). Neither the 4.18 PROM nor IRIX was found to read or write it (inferred): no access or constant address in
+  `0x1f312000` to `0x1f313fff` appears in the census ([the MACE page](../mace/README.md)), in a rescan of `ecplp.o`,
+  `mace.o`, `kernel.o` and `ide.IP32` for `lui`/`ori` pairs, in the 6.5.22 `unix.IP32`, or in a constant-tracking trace
+  of the PROM's three segments, `ide.IP32` and `symmon.IP32`. The IRIX headers define the range and the enable bit, and
+  no IRIX source that uses them was found. A pointer built at run time would be missed. The specification's only other
+  DP-RAM text concerns the Ethernet block's own store (printed pages 84 and 86).
+  **Contents after reset: unknown.** The specification prints no reset value for the range, and no software was found
+  that reads it before writing it.
 
 ## Reset values
 
@@ -138,13 +137,30 @@ facts are software expectations from their public source.
   stops (established, [mace] 125). See the serial block for recovery.
 - The miscellaneous register's flash write enable sends writes to a bit bucket when clear (established, [mace] 124),
   and the flash interface accepts single-byte writes only; reads may be one to eight bytes (established, [mace] 133).
-- The specification defines only 64-bit access ([mace] 122). Shipped software also uses 4-byte accesses, with the high
-  word at `+0` and the low word at `+4` (offsets from each register's own address): the PROM reads bit 1 at `0x1f31000c`, and `ide.IP32` writes the ring base as two
-  words (`0xa00e25fc`) and reads it back the same way (`0xa00ff5f0`) (inferred from software; that real O2s run this code
-  as intended is inferred). What a byte or halfword access does is unknown; a hardware capture would settle it. The
-  sites re-read for this answer are 64-bit or 4-byte: the LED routine `set_leds` in `kernel.o` (`0x10eac`) uses `ld` and
-  `sd` on `0x1f310008`; the flash-write sites in `ide.IP32` (`0xa00efb50` to `0xa00efb9c`) call two helpers that were not
-  read. The other sites were not re-read, so this does not rule out a narrow access elsewhere.
+- The specification defines only 64-bit access ([mace] 122). Shipped software also uses 4-byte accesses to the ring base
+  and this register, with the high word at `+0` and the low word at `+4` of each register (established, addresses below):
+
+  | physical address | direction | object | instruction addresses |
+  |---|---|---|---|
+  | `0x1f310000`, `0x1f310004` (ring base) | write | PROM image, main segment | `0x81009d10`, `0x81009d0c` |
+  | `0x1f310000`, `0x1f310004` | read | PROM image, main segment | `0x8101ec20`, `0x8101ec24` |
+  | `0x1f310000`, `0x1f310004` | write | `ide.IP32` | `0xa00e2600`, `0xa00e25fc` |
+  | `0x1f310000`, `0x1f310004` | read | `ide.IP32` | `0xa00ff5f0`, `0xa00ff5f4` |
+  | `0x1f310008` (misc, high word) | read | PROM image, first stage | `0xbfc00acc`, `0xbfc00b14`, `0xbfc00c8c` |
+  | `0x1f310008` | write | PROM image, first stage | `0xbfc00ae4`, `0xbfc00b28`, `0xbfc00c9c` |
+  | `0x1f31000c` (misc, low word) | read | PROM image, first stage | `0xbfc00ad0`, `0xbfc00b18`, `0xbfc00c88` |
+  | `0x1f31000c` | write | PROM image, first stage | `0xbfc00af4`, `0xbfc00b30`, `0xbfc00c94` |
+  | `0x1f31000c` | read | PROM image, main segment | `0x81023e5c` |
+  | `0x1f31000c` | read | `ide.IP32` | `0xa00fcecc` |
+
+  Outside this block the one other 4-byte use found is the Ethernet driver's write-buffer flush, two writes and a read at
+  `0x1f304018` (`if_me.o` `0x2058` to `0x2060`, [the audio page](../mace_audio/mace-audio.md)). No halfword or byte
+  access to an internal MACE peripheral register was found, and every other traced access to the interrupt status and
+  mask, parallel and serial DMA, PS/2, I2C and timer registers is 8 bytes wide, including those made through the PROM's
+  and `ide.IP32`'s 64-bit access helpers (inferred: the census and the trace follow constant addresses, so a pointer
+  taken from a record at run time would be missed). The byte-wide external window is on
+  [its own page](../mace_isa_ext/README.md#byte-order). What a byte or halfword access to an internal register does is
+  unknown.
 - The status table types bits other than 16, 22 and 28 read-only ([mace] 125), so a write should not change them
   (inferred). IRIX `plpintr` and Linux's edge-source acknowledge write the whole word back with one bit cleared, so both
   expect the other bits' read values to be harmless to write and a written zero to clear bit 16 (inferred from software,

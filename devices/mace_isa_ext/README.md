@@ -67,6 +67,9 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
   driver reads at `n` itself (established, [the MACE page](../mace/README.md#byte-order)). Which lanes of a slice decode
   as the register is unknown; settled by reading lanes 0 to 7 of one slice on hardware.
 - The bus is big-endian ([mace] 170).
+- Every access found in this window is one byte wide (established for the listed sites): the census lists each address,
+  direction and object for `ecplp.o` (parallel and ECP registers), the kernel, `symmon.IP32` and `ide.IP32` (clock), and
+  the PROM image reaches the serial ports and the clock with `lbu`, `lb` and `sb`.
 
 ## Error behaviour
 
@@ -120,6 +123,10 @@ Parallel block (slices at `0x000`, `0x100`, `0x200`, `0x300`, `0x400`): the PC p
   `n16c550`) and no part number (established from strings in `ide.IP32` and the PROM image). The O2 hardware guide's
   parallel connector table (printed page 182) gives no part number; the rest of the guide was not searched. Which part a
   given board carries is **unknown**; a package marking on a photographed O2 system board would settle it.
+- **Clock part.** The specification names an external Dallas DS1687 (established, printed page 121). Linux's IP32
+  platform code binds it as a DS1685-family clock, NetBSD's `mcclock` driver for the O2 uses the DS1687 register header
+  and OpenBSD's `dsrtc` driver reports it as a DS1687 (established as each driver's statement). The serial ports are
+  driven as 16550-compatible parts by all three, and the parallel port as a PC-style port by Linux and NetBSD.
 - The external space carries the TI Super I/O at offsets 0 to `0x1ffff` and the Dallas clock at `0x20000`; `0x30000`
   is marked for future expansion (established, [mace] 133, table 68). The clock has a decoded range of 256 registers
   ([mace] 133, section 5.4), so at 256 bytes each it spans `0x20000` to `0x2ffff`. The clock chip's alarm output

@@ -114,7 +114,7 @@ grade = "established"
 name_source = "public"
 name_cite = "Linux asm/ip32/mace.h struct mace_isactrl dp_ram"
 doc = """
-DP-RAM, programmed I/O access. The specification's register map gives the range 0x312000 to 0x313ff8 (printed page 122, table 52), 1024 doublewords. Writes need the DP-RAM enable bit of misc (established for the range and the enable, printed page 124). What the memory holds and who else reads it is not stated (unknown)."""
+DP-RAM, programmed I/O access. The specification's register map gives the range 0x312000 to 0x313ff8 (printed page 122, table 52), 1024 doublewords. Writes need the DP-RAM enable bit of misc (established for the range and the enable, printed page 124). What the memory holds after reset is not stated (unknown). No PROM or IRIX code that reads or writes it was found (inferred)."""
 
 [registers.par_context_a]
 offset = 0x4000

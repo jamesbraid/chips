@@ -152,7 +152,16 @@ Unknown: the value the configuration data port returns on a master abort (the sp
 
 Unknown: the value a read of `CONFIG_ADDRESS` returns. The specification lists the register write-only and gives no read value; would be settled by a read of `CONFIG_ADDRESS` on a real O2.
 
-Unknown: what a second error does to the captured address; would be settled by two deliberate master aborts, without clearing the flags between them, and a read of the address after each on real hardware. The specification's "if the first error condition detected is a master abort" (printed page 162) introduces an example and states no first-error-only rule. The IRIX kernel handler clears the flags after reading them and so does not depend on it.
+**Clearing bits 17 and 18.** Bits 17 (data parity address valid) and 18 (target abort address valid) are read-only. Each
+clears when its error flag does, by writing 0 to bit 29 or bit 30 (established, printed pages 162 and 163). Shipped
+software clears them that way: the IRIX kernel writes 0 to the whole register after reading flags and address
+(established, `pcimh.o` `0x21f4` to `0x221c`), and the 4.18 PROM and `ide.IP32` write back a value with bits cleared
+(established, PROM image offset `0x1af90`, `ide.IP32` `0xa00ee4a8`).
+
+Unknown: whether a second error keeps the first captured address or replaces it, while the first address-valid flag is
+still set. The specification's "if the first error condition detected is a master abort" (printed page 162) introduces an
+example and states no first-error-only rule. The IRIX handler clears the flags at once, and neither it, the PROM,
+`ide.IP32`, Linux, NetBSD nor OpenBSD was found to depend on either behaviour.
 
 ## Timing and ordering
 

@@ -181,8 +181,9 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
   resetting. The other seven bits of `0Eh` are untouched by these three routines, which read and write
   the byte at high interrupt priority. **Established**
   (6.5.30 `kernel.o`, read in full; the flag's name and purpose also read in IRIX source).
-- **Inferred.** IP32 is a DS1685-family part. The register set (`0Ah`, `0Bh`, century at `48h`, BCD
-  mode) and the Linux IP32 platform data together support it. The part's own identity was not probed.
+- **Established.** The MACE 2.0 specification names the O2's clock an external Dallas DS1687 (printed page 121). The
+  register set (`0Ah`, `0Bh`, century at `48h`, BCD mode) and the Linux IP32 platform data agree. No held reading of a
+  board confirms the part fitted.
 - **Established.** The IP32 time read/write routine (`0x129e8`, read in full) checks nothing: it
   has no status test and no retry, and the read path does not look at UIP or the increment bit. Its first call
   runs a one-time setup (`0x121f4`: Register B to BCD, 24-hour, no periodic, alarm or update-ended

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d4c65c7e394a07e2c20563182cec2f625726ed70cc72e0e2fa12bd4b8c3134df */
+/* input sha256 12b5ccc9119e2bd12f5053085aad9f3a4d6830fdad557def2cb34bd702359a28 */
 /* O2 MACE ISA control block: ring base, miscellaneous control, interrupt status
  * and mask, DP-RAM and parallel DMA */
 #ifndef MACE_ISA_GEN_H
@@ -190,8 +190,8 @@
  * DP-RAM, programmed I/O access. The specification's register map gives the
  * range 0x312000 to 0x313ff8 (printed page 122, table 52), 1024 doublewords.
  * Writes need the DP-RAM enable bit of misc (established for the range and the
- * enable, printed page 124). What the memory holds and who else reads it is not
- * stated (unknown).
+ * enable, printed page 124). What the memory holds after reset is not stated
+ * (unknown). No PROM or IRIX code that reads or writes it was found (inferred).
  */
 /* dp_ram: rw64, reset unknown; published MACE 2.0 I/O ASIC specification
  * (printed pages 121 to 135, 147, 167, 170, 179 and 181), public Linux O2
