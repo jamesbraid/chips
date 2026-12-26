@@ -85,8 +85,8 @@ what the chip does is inferred. The full reading is in [platforms/sn2/prism.md](
   Route: `/etc/sgi-release` and `rpm -qa` from an installed ProPack disk.
 - **Minimum rackmount build.** Table 3-1 lists four processors as the minimum while the XG2N text allows zero CPUs. Route:
   a configuration list or an order guide; none held.
-- **L1 for XG2N.** The L1 and L2 guide's brick-type table has no XG2N letter; `gfxtopology` reports `c`. Route: an L1 `config`
-  capture or the `snxsc_firmware` package from a ProPack disk image; the held image has none of these files.
+- **L1 for XG2N.** The letter `b` is inferred ([enumeration page](../platforms/sn2/prism-pipe-enumeration.md#1-the-bus-number-and-the-device-slot)); no manual prints it. Route to confirm it: an L1 `config`
+  capture.
 
 ## Check of the entries against their sources
 

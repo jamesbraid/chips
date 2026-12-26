@@ -10,7 +10,7 @@ The enumeration contract for one pipe: where it sits, how many PCI functions it 
 |---|---|---|
 | Bridge | A TIOCA (widget part `0xe020`, manufacturer `0x24`), found as a corelet of a TIO. The PROM tests TIO corelets 0 to 2 (4-byte read of offset 0, part in bits 27:12) and accepts a TIOCA on any of them; the TIO's L1 slot letter must be `l`, `^` or `b` | established |
 | Which corelet a Prism pipe uses | no source says | unknown |
-| Bus numbering | segment mode by default: the segment is `16 * module + T` and the bus is 0, with `T` 5 or 6 for slot letter `l` (slab 1 or 2) and 7 or 11 for `^` or `b` ([section 1](#1-the-bus-number-and-the-device-slot)) | established formula; the Prism's letter and slab inferred |
+| Bus numbering | segment mode by default: the segment is `16 * module + T` and the bus is 0, with `T` 5 or 6 for slot letter `l` (slab 1 or 2) and 7 or 11 for `^` or `b` ([section 1](#1-the-bus-number-and-the-device-slot)) | established formula; the XG2N letter `b` and the Deskside letter `l` inferred |
 | Device slot | one device number: the pipe is `segment:00:00.f` | established |
 | Functions | the PROM probes function 0, and functions 1 to 7 only when function 0 reports a multifunction header. The pipe is two functions, `.0` and `.1` | established for the probe; inferred for "two" (2019 log, SGI guide sample) |
 | Function 0 class | `0x030000` (VGA-compatible controller). Three consumers require exactly this: SAL `0x5d`, `PciVgaMiniPort` and `sgi-agp`; the PROM's own VGA logic too | established |
@@ -33,7 +33,14 @@ The enumeration contract for one pipe: where it sits, how many PCI functions it 
 
 The table was read in full (19 rows); the rows for `^` and `b` carry `2 1 3 ...` after the letter and only the third entry is used. This extends [TIO PROM access](../../devices/tio/prom-access-shub1.md#5-the-bus-record-behind-sal-0x0200_0056-sn_sal_ioif_get_pcibus_info), which gave the `l` values. With the PROM's default segment mode ([section 7.6 there](../../devices/tio/prom-access-shub1.md#76-segment-mode-or-bus-mode-established-mechanism-one-hop-not-traced)) the value is the **segment** and the bus is 0; in bus mode the value is the bus and the segment is 0.
 
-**What that says about the Prism.** The 2019 public boot log's `0006:00:00.0` and `.1` is segment 6, bus 0: it equals the `l`, slab 2 value for a single module, and no `^` or `b` slot gives 6 (7, 11, 23 and 27 are the nearest). So the log fits slot letter `l`, slab 2, module 0 (inferred: the log names no letter or slab). The SGI guide's `lspci` sample prints the pipes at `11:01.x` and `12:01.x` (bus 17 and 18, device 1). No value above produces 17 or 18 in either mode (`l` with module 1 gives 21 and 22), and the sample has `(rev xx)`: it is a documentation sample, not a capture, and is not evidence for the numbering (inferred).
+**What that says about the Prism.** The 2019 public boot log's `0006:00:00.0` and `.1` is segment 6, bus 0: it equals the `l`, slab 2 value for a single module, and no `^` or `b` slot gives 6 (7, 11, 23 and 27 are the nearest). So the log fits slot letter `l`, slab 2, module 0 (inferred: the log names no letter or slab, and its SAL 4.65 numbering was not read). Module 0 means the pipe's TIO is in the first module, so this is a one-node machine and not an XG2N behind a base module. The SGI guide's `lspci` sample prints the pipes at `11:01.x` and `12:01.x` (bus 17 and 18, device 1). No value above produces 17 or 18 in either mode (`l` with module 1 gives 21 and 22), and the sample has `(rev xx)`: it is a documentation sample, not a capture, and is not evidence for the numbering (inferred).
+
+**Which letter the L1 reports** (inferred). The two Prism shapes differ.
+
+- **XG2N graphics module: `b` (98, `GAbrick`).** The guide 007-4751-001, p.18, prints `gfxtopology -v` for a base module and two XG2Ns with pipes at PCI 23, 27, 39 and 43: `16 * module + 7` and `+ 11` for modules 1 and 2. `b` or `^` give these and `l` would give 21, 22, 37 and 38. A [captured Prism](prism.md#read-on-a-real-prism) names its graphics brick `001b02`, with buses `0017` and `001b`. The L1 gives `B` to a board whose record begins `TIO_AGP_RISER` (sysco `software/firmware/l1/arm-brick-identity-1.62.1.md`; established as code, the XG2N carrying that record inferred).
+- **Deskside: `l` (108, `DORADO`).** The L1 gives `L` to `WSINT2_TIOAGP` (same page), and the one-node 2019 log above fits it.
+
+One module's node and TIOs can print different letters: the PROM turns `b` and `l` into `c` for slab 0, so an XG2N is node `001c02` and TIOs `001b02#1` and `#2` ([L1 requests](../../software/firmware/snprom/l1-requests.md#3-0x0003-rack-bay-type)). The SHub 2 PROM 1.54 (`shub2snprom.bin`, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`) has the same fold (SAL runtime `sysctl_moduleid_get`, `0x55030`) and the same bus values (lookup `0xff58f3e0`, rows at `0xff6510f4` and `0xff650ed4`; established).
 
 **One device per bus.** The PROM reaches config space at `window | 0x101_0000 | function << 8 | register`: there is no device-number field, so the TIOCA's PCI bus carries a single device, device 0, and the pipe is `segment:00:00.function` (established: `0xffb7b520`, `ca_discover` `0xffaf23f0`; the earlier note's "device 01" in the guide and `0a` in `gfxtopology` are other notations or other samples, [scoping note](prism-graphics.md#1-what-the-hardware-is-and-how-it-attaches)).
 
@@ -98,7 +105,7 @@ First-fit placement from a pool starting at `0x100000` puts a 128 MB BAR at `0x0
 | Unknown | Route |
 |---|---|
 | Which TIO corelet (0 to 2) a pipe's TIOCA sits behind, and the TIOCAs per XG2N | a Prism boot log with the PROM's "corelet_discover" lines, or the klconfig builder for the XG2N lboard |
-| The slot letter and slab of a Prism TIO (the `0006` fit rests on a single log) | an L1 `config` capture, a second log, or the TIO board record path ([TIO PROM access](../../devices/tio/prom-access-shub1.md#74-l1-request-0x0013-for-a-tio-nasid-established-path-unknown-transport-and-address)) |
+| A direct reading of a Prism's letter (`b` and `l` above are inferred) | an L1 `config` capture, or an XG2N's or Deskside's board record |
 | Real vendor, device, revision, subsystem and class codes of both functions | an `lspci -nn` or `lspci -x` from a Prism, or a boot log that prints them |
 | BAR count and sizes of the R350 and R420 boards | the same `lspci -v` capture, or AMD's R3xx and R4xx programming guides if held |
 | What AGP STATUS the cards report (request-queue limit, bits 5, 9, 17) | the PROM prints it ("Found AGP capability ... status %#x"): a serial capture of the PROM's console at set-up |

@@ -87,7 +87,8 @@ The code paths in the table are established; which letter each machine reports, 
 (**inferred** and **unknown**). Under SAL 4.43 and later Linux is left in its `cpu_relax` loop after "Power down.", so a soft
 lockup report there is what this code leads to (**inferred**; no capture). The machine is then powered off from the L1 (`pwr d`) or the
 button. The letter `l` is what the ARM L1 reports for its `Dorado` board, `WSINT2_TIOAGP` (sysco
-`software/firmware/l1/arm-brick-identity-1.62.1.md`); that this is the Prism Deskside is **inferred** from the name.
+`software/firmware/l1/arm-brick-identity-1.62.1.md`); that this is the Prism Deskside is **inferred** from the name and the
+2019 log's bus number; an XG2N, which reports `b`, would send nothing ([letters](../../../platforms/sn2/prism-pipe-enumeration.md#1-the-bus-number-and-the-device-slot)).
 
 ## What a model must do
 
