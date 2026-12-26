@@ -60,6 +60,13 @@ writes them; whether a write clears, sets or stores is unknown.
 The table lists entry 0 of each routing table. The lengths, 128 local and 16 global entries 8 bytes apart, come from
 the public header and the PROM's table writer.
 
+## A real router's identification code
+
+A JTAG scan of the four R-bricks of a real Altix 3000 rack read the identification code `0x1301_7049` from each: part
+`0x3017`, revision 1, manufacturer `0x24` (established for that rack; reported by the QEMU `sgi-origami` commit
+47f99c982aab, the scan output is not held here). So an Altix 3000 R-brick carries this router. No register of one has
+been read.
+
 ## Registers the PROM uses for something else
 
 The table names these by their hardware role. The SHub 1 PROM's uses, from
