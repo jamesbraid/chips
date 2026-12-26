@@ -1,0 +1,708 @@
+/* generated from devices/tioca/registers.toml by defs-gen - do not edit, change
+ * the source */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
+/* input sha256 062845e3cacf5f5a5318bdf82ceedc73e6befbfaf9b2d64a3a4e4eb623ff0677 */
+/* TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it */
+/* Names are TIOCA_*; name source: imported-unchecked. */
+#ifndef HW_TIOCA_REGS_H
+#define HW_TIOCA_REGS_H
+
+#include "hw/core/registerfields.h"
+
+REG64(TIOCA_ID, 0x0) /* established */
+#define TIOCA_ID_RSVD 0xffffffff00000000ull /* established */
+FIELD(TIOCA_ID, REV_NUM, 28, 4) /* established */
+FIELD(TIOCA_ID, PART_NUM, 12, 16) /* established */
+FIELD(TIOCA_ID, MFG_NUM, 1, 11) /* established */
+FIELD(TIOCA_ID, READ_ONE, 0, 1) /* established */
+
+REG64(TIOCA_CONTROL1, 0x8) /* established */
+#define TIOCA_CONTROL1_RESET 0x5f000000a7full /* inferred */
+#define TIOCA_CONTROL1_RSVD 0xfff00a0f00f0c000ull /* established */
+FIELD(TIOCA_CONTROL1, PCI_INT_LPCNT, 44, 8) /* established */
+FIELD(TIOCA_CONTROL1, AGPDMA_OP_ENB_COMBDELAY, 42, 1) /* established */
+FIELD(TIOCA_CONTROL1, AGPDMA_OP_COMBDELAY, 36, 5) /* established */
+FIELD(TIOCA_CONTROL1, PIO_ADDR_OFFSET, 24, 8) /* established */
+FIELD(TIOCA_CONTROL1, PCIM_FAST_BTB_ENB, 19, 1) /* established */
+FIELD(TIOCA_CONTROL1, PCIM_IO_NBE_AD, 16, 3) /* established */
+FIELD(TIOCA_CONTROL1, INJ_DATA_PERR, 13, 1) /* established */
+FIELD(TIOCA_CONTROL1, INJ_ADDR_PERR, 12, 1) /* established */
+FIELD(TIOCA_CONTROL1, AGP_INIT_CAL_ENB, 11, 1) /* established */
+FIELD(TIOCA_CONTROL1, AGP_CAL_PRSCL_BYP, 10, 1) /* established */
+FIELD(TIOCA_CONTROL1, AGP_CAL_CYCLE, 7, 3) /* established */
+FIELD(TIOCA_CONTROL1, AGP_FW_ENABLE, 6, 1) /* established */
+FIELD(TIOCA_CONTROL1, GFX_WR_SWAP, 5, 1) /* established */
+FIELD(TIOCA_CONTROL1, PIO_MEM_SWAP, 4, 1) /* established */
+FIELD(TIOCA_CONTROL1, PIO_IO_SWAP, 3, 1) /* established */
+FIELD(TIOCA_CONTROL1, DMA_PCI_SWAP, 2, 1) /* established */
+FIELD(TIOCA_CONTROL1, DMA_AGP_SWAP, 1, 1) /* established */
+FIELD(TIOCA_CONTROL1, SYS_BIG_END, 0, 1) /* established */
+
+REG64(TIOCA_CONTROL2, 0x10) /* established */
+#define TIOCA_CONTROL2_RESET 0x611fff0c00000000ull /* inferred */
+#define TIOCA_CONTROL2_RSVD 0x8ce000e00c000000ull /* established */
+FIELD(TIOCA_CONTROL2, CRM_MAX_CREDIT, 60, 3) /* established */
+FIELD(TIOCA_CONTROL2, CRM_PRESCALER_BYP, 57, 1) /* established */
+FIELD(TIOCA_CONTROL2, CRM_TNUMTO_ENB, 56, 1) /* established */
+FIELD(TIOCA_CONTROL2, CRM_TNUMTO_PERIOD, 40, 13) /* established */
+FIELD(TIOCA_CONTROL2, GART_FLUSH_TLB, 36, 1) /* established */
+FIELD(TIOCA_CONTROL2, GART_WR_PREFETCH_ENB, 35, 1) /* established */
+FIELD(TIOCA_CONTROL2, GART_RD_PREFETCH_ENB, 34, 1) /* established */
+FIELD(TIOCA_CONTROL2, GART_MEM_PARAM, 32, 2) /* established */
+FIELD(TIOCA_CONTROL2, PCI_ARB_ERR_ENB, 31, 1) /* established */
+FIELD(TIOCA_CONTROL2, MSI_INT_ENB, 30, 1) /* established */
+FIELD(TIOCA_CONTROL2, RT_INT_EN, 28, 2) /* established */
+FIELD(TIOCA_CONTROL2, PCI_MAX_RETRY, 16, 10) /* established */
+FIELD(TIOCA_CONTROL2, PCI_LATENCY_TO, 8, 8) /* established */
+FIELD(TIOCA_CONTROL2, AGP_LATENCY_TO, 0, 8) /* established */
+
+REG64(TIOCA_STATUS1, 0x18) /* established */
+#define TIOCA_STATUS1_RESET 0x406eull /* inferred */
+#define TIOCA_STATUS1_RSVD 0xffffffffff008080ull /* established */
+FIELD(TIOCA_STATUS1, GART_TLB_VAL, 16, 8) /* established */
+FIELD(TIOCA_STATUS1, CRM_SPACE_AVAIL, 8, 7) /* established */
+FIELD(TIOCA_STATUS1, CRM_CREDIT_AVAIL, 4, 3) /* established */
+FIELD(TIOCA_STATUS1, INTB_N, 3, 1) /* established */
+FIELD(TIOCA_STATUS1, INTA_N, 2, 1) /* established */
+FIELD(TIOCA_STATUS1, CORELET_ID, 0, 2) /* established */
+
+REG64(TIOCA_STATUS2, 0x20) /* established */
+#define TIOCA_STATUS2_RESET 0x388c08080808000ull /* inferred */
+#define TIOCA_STATUS2_RSVD 0xfc00000000000000ull /* established */
+FIELD(TIOCA_STATUS2, PDMA_RDBUFF_AVAIL, 56, 2) /* established */
+FIELD(TIOCA_STATUS2, PDMA_WRBUFF_AVAIL, 52, 4) /* established */
+FIELD(TIOCA_STATUS2, PDMA_OPQ_AVAIL, 48, 4) /* established */
+FIELD(TIOCA_STATUS2, PCI_PIO_OP_STAT, 47, 1) /* established */
+FIELD(TIOCA_STATUS2, ADMA_RDBUFF_AVAIL, 40, 7) /* established */
+FIELD(TIOCA_STATUS2, ADMA_WRBUFF_AVAIL, 32, 8) /* established */
+FIELD(TIOCA_STATUS2, ADMA_OPQ_AVAIL, 24, 8) /* established */
+FIELD(TIOCA_STATUS2, GFX_WRBUFF_AVAIL, 16, 8) /* established */
+FIELD(TIOCA_STATUS2, GFX_OPQ_AVAIL, 8, 8) /* established */
+FIELD(TIOCA_STATUS2, GFX_CREDIT_AVAIL, 0, 8) /* established */
+
+REG64(TIOCA_GART_APERATURE, 0x28) /* established */
+#define TIOCA_GART_APERATURE_RSVD 0xff8ull /* established */
+FIELD(TIOCA_GART_APERATURE, GART_AP_BASE, 22, 42) /* established */
+FIELD(TIOCA_GART_APERATURE, GART_AP_SIZE, 12, 10) /* established */
+FIELD(TIOCA_GART_APERATURE, GART_AP_ENB_PCI, 2, 1) /* established */
+FIELD(TIOCA_GART_APERATURE, GART_PAGE_SIZE, 1, 1) /* established */
+FIELD(TIOCA_GART_APERATURE, GART_AP_ENB_AGP, 0, 1) /* established */
+
+REG64(TIOCA_GFX_DETACH, 0x30) /* established */
+#define TIOCA_GFX_DETACH_RSVD 0xfffffffffffffffeull /* established */
+FIELD(TIOCA_GFX_DETACH, GFX_DETACH, 0, 1) /* established */
+
+REG64(TIOCA_INTA_DEST_ADDR, 0x38) /* established */
+#define TIOCA_INTA_DEST_ADDR_RSVD 0xc0000000000000ull /* established */
+FIELD(TIOCA_INTA_DEST_ADDR, INT_DEST_VECT, 56, 8) /* established */
+FIELD(TIOCA_INTA_DEST_ADDR, INT_DEST_ADDR, 3, 51) /* established */
+
+REG64(TIOCA_INTB_DEST_ADDR, 0x40) /* established */
+#define TIOCA_INTB_DEST_ADDR_RSVD 0xc0000000000000ull /* established */
+FIELD(TIOCA_INTB_DEST_ADDR, INT_DEST_VECT, 56, 8) /* established */
+FIELD(TIOCA_INTB_DEST_ADDR, INT_DEST_ADDR, 3, 51) /* established */
+
+REG64(TIOCA_ERR_INT_DEST_ADDR, 0x48) /* established */
+#define TIOCA_ERR_INT_DEST_ADDR_RSVD 0xc0000000000000ull /* established */
+FIELD(TIOCA_ERR_INT_DEST_ADDR, INT_DEST_VECT, 56, 8) /* established */
+FIELD(TIOCA_ERR_INT_DEST_ADDR, INT_DEST_ADDR, 3, 51) /* established */
+
+REG64(TIOCA_INT_STATUS, 0x50) /* established */
+#define TIOCA_INT_STATUS_RSVD 0xffffffffffc1000eull /* established */
+FIELD(TIOCA_INT_STATUS, GFX_CREDIT_OVFLW, 21, 1) /* established */
+FIELD(TIOCA_INT_STATUS, MULT_INTB, 20, 1) /* established */
+FIELD(TIOCA_INT_STATUS, MULT_INTA, 19, 1) /* established */
+FIELD(TIOCA_INT_STATUS, INTB, 18, 1) /* established */
+FIELD(TIOCA_INT_STATUS, INTA, 17, 1) /* established */
+FIELD(TIOCA_INT_STATUS, SBA_TYPE1_ERR, 15, 1) /* established */
+FIELD(TIOCA_INT_STATUS, AGP_REQ_OFLOW, 14, 1) /* established */
+FIELD(TIOCA_INT_STATUS, PCI_ARB_TO, 13, 1) /* established */
+FIELD(TIOCA_INT_STATUS, PIO_INVALID_ADDR, 12, 1) /* established */
+FIELD(TIOCA_INT_STATUS, CXM_REQ_CRED_OVFLW, 11, 1) /* established */
+FIELD(TIOCA_INT_STATUS, CXM_RSP_CRED_OVFLW, 10, 1) /* established */
+FIELD(TIOCA_INT_STATUS, TNUMTO, 9, 1) /* established */
+FIELD(TIOCA_INT_STATUS, CRM_DVERR, 8, 1) /* established */
+FIELD(TIOCA_INT_STATUS, CRM_PKTERR, 7, 1) /* established */
+FIELD(TIOCA_INT_STATUS, PIO_REQ_OVFLW, 6, 1) /* established */
+FIELD(TIOCA_INT_STATUS, GFX_WR_OVFLW, 5, 1) /* established */
+FIELD(TIOCA_INT_STATUS, GART_FETCH_ERR, 4, 1) /* established */
+FIELD(TIOCA_INT_STATUS, PCI_ERR, 0, 1) /* established */
+
+REG64(TIOCA_INT_STATUS_ALIAS, 0x58) /* established */
+#define TIOCA_INT_STATUS_ALIAS_RSVD 0xffffffffffc1000eull /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, GFX_CREDIT_OVFLW, 21, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, MULT_INTB, 20, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, MULT_INTA, 19, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, INTB, 18, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, INTA, 17, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, SBA_TYPE1_ERR, 15, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, AGP_REQ_OFLOW, 14, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, PCI_ARB_TO, 13, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, PIO_INVALID_ADDR, 12, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, CXM_REQ_CRED_OVFLW, 11, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, CXM_RSP_CRED_OVFLW, 10, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, TNUMTO, 9, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, CRM_DVERR, 8, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, CRM_PKTERR, 7, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, PIO_REQ_OVFLW, 6, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, GFX_WR_OVFLW, 5, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, GART_FETCH_ERR, 4, 1) /* established */
+FIELD(TIOCA_INT_STATUS_ALIAS, PCI_ERR, 0, 1) /* established */
+
+REG64(TIOCA_MULT_ERROR, 0x60) /* established */
+#define TIOCA_MULT_ERROR_RSVD 0xffffffffffc1000eull /* established */
+FIELD(TIOCA_MULT_ERROR, GFX_CREDIT_OVFLW, 21, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, MULT_INTB, 20, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, MULT_INTA, 19, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, INTB, 18, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, INTA, 17, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, SBA_TYPE1_ERR, 15, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, AGP_REQ_OFLOW, 14, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, PCI_ARB_TO, 13, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, PIO_INVALID_ADDR, 12, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, CXM_REQ_CRED_OVFLW, 11, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, CXM_RSP_CRED_OVFLW, 10, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, TNUMTO, 9, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, CRM_DVERR, 8, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, CRM_PKTERR, 7, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, PIO_REQ_OVFLW, 6, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, GFX_WR_OVFLW, 5, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, GART_FETCH_ERR, 4, 1) /* established */
+FIELD(TIOCA_MULT_ERROR, PCI_ERR, 0, 1) /* established */
+
+REG64(TIOCA_MULT_ERROR_ALIAS, 0x68) /* established */
+#define TIOCA_MULT_ERROR_ALIAS_RSVD 0xffffffffffc1000eull /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, GFX_CREDIT_OVFLW, 21, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, MULT_INTB, 20, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, MULT_INTA, 19, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, INTB, 18, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, INTA, 17, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, SBA_TYPE1_ERR, 15, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, AGP_REQ_OFLOW, 14, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, PCI_ARB_TO, 13, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, PIO_INVALID_ADDR, 12, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, CXM_REQ_CRED_OVFLW, 11, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, CXM_RSP_CRED_OVFLW, 10, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, TNUMTO, 9, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, CRM_DVERR, 8, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, CRM_PKTERR, 7, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, PIO_REQ_OVFLW, 6, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, GFX_WR_OVFLW, 5, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, GART_FETCH_ERR, 4, 1) /* established */
+FIELD(TIOCA_MULT_ERROR_ALIAS, PCI_ERR, 0, 1) /* established */
+
+REG64(TIOCA_FIRST_ERROR, 0x70) /* established */
+#define TIOCA_FIRST_ERROR_RSVD 0xffffffffffc1000eull /* established */
+FIELD(TIOCA_FIRST_ERROR, GFX_CREDIT_OVFLW, 21, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, MULT_INTB, 20, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, MULT_INTA, 19, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, INTB, 18, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, INTA, 17, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, SBA_TYPE1_ERR, 15, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, AGP_REQ_OFLOW, 14, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, PCI_ARB_TO, 13, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, PIO_INVALID_ADDR, 12, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, CXM_REQ_CRED_OVFLW, 11, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, CXM_RSP_CRED_OVFLW, 10, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, TNUMTO, 9, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, CRM_DVERR, 8, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, CRM_PKTERR, 7, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, PIO_REQ_OVFLW, 6, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, GFX_WR_OVFLW, 5, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, GART_FETCH_ERR, 4, 1) /* established */
+FIELD(TIOCA_FIRST_ERROR, PCI_ERR, 0, 1) /* established */
+
+REG64(TIOCA_INT_MASK, 0x78) /* established */
+#define TIOCA_INT_MASK_RESET 0x3edff1ull /* inferred */
+#define TIOCA_INT_MASK_RSVD 0xffffffffffc1000eull /* established */
+FIELD(TIOCA_INT_MASK, GFX_CREDIT_OVFLW, 21, 1) /* established */
+FIELD(TIOCA_INT_MASK, MULT_INTB, 20, 1) /* established */
+FIELD(TIOCA_INT_MASK, MULT_INTA, 19, 1) /* established */
+FIELD(TIOCA_INT_MASK, INTB, 18, 1) /* established */
+FIELD(TIOCA_INT_MASK, INTA, 17, 1) /* established */
+FIELD(TIOCA_INT_MASK, SBA_TYPE1_ERR, 15, 1) /* established */
+FIELD(TIOCA_INT_MASK, AGP_REQ_OFLOW, 14, 1) /* established */
+FIELD(TIOCA_INT_MASK, PCI_ARB_TO, 13, 1) /* established */
+FIELD(TIOCA_INT_MASK, PIO_INVALID_ADDR, 12, 1) /* established */
+FIELD(TIOCA_INT_MASK, CXM_REQ_CRED_OVFLW, 11, 1) /* established */
+FIELD(TIOCA_INT_MASK, CXM_RSP_CRED_OVFLW, 10, 1) /* established */
+FIELD(TIOCA_INT_MASK, TNUMTO, 9, 1) /* established */
+FIELD(TIOCA_INT_MASK, CRM_DVERR, 8, 1) /* established */
+FIELD(TIOCA_INT_MASK, CRM_PKTERR, 7, 1) /* established */
+FIELD(TIOCA_INT_MASK, PIO_REQ_OVFLW, 6, 1) /* established */
+FIELD(TIOCA_INT_MASK, GFX_WR_OVFLW, 5, 1) /* established */
+FIELD(TIOCA_INT_MASK, GART_FETCH_ERR, 4, 1) /* established */
+FIELD(TIOCA_INT_MASK, PCI_ERR, 0, 1) /* established */
+
+REG64(TIOCA_CRM_PKTERR_TYPE, 0x80) /* established */
+#define TIOCA_CRM_PKTERR_TYPE_RSVD 0xffffffffe000e000ull /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_MSSNG_HDR, 28, 1) /* established */
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_MSSNG_TAIL, 27, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_EARLY_TAIL, 26, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_EARLY_TERM, 25, 1)
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_SBERR_NH, 24, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_CW_ERR, 23, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_HDR_PARAM, 22, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_ADDR_ALGN, 21, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_ADDR_RNG, 20, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_INV_TNUM, 19, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_PACTYPE, 18, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_DIDN, 17, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, FIRST_CRM_PKTERR_SBERR_HDR, 16, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_MSSNG_HDR, 12, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_MSSNG_TAIL, 11, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_EARLY_TAIL, 10, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_EARLY_TERM, 9, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_SBERR_NH, 8, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_CW_ERR, 7, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_HDR_PARAM, 6, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_ADDR_ALGN, 5, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_ADDR_RNG, 4, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_INV_TNUM, 3, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_PACTYPE, 2, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_DIDN, 1, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE, CRM_PKTERR_SBERR_HDR, 0, 1) /* established */
+
+REG64(TIOCA_CRM_PKTERR_TYPE_ALIAS, 0x88) /* established */
+#define TIOCA_CRM_PKTERR_TYPE_ALIAS_RSVD 0xffffffffe000e000ull /* established */
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_MSSNG_HDR, 28, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_MSSNG_TAIL, 27, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_EARLY_TAIL, 26, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_EARLY_TERM, 25, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_SBERR_NH, 24, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_CW_ERR, 23, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_HDR_PARAM, 22, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_ADDR_ALGN, 21, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_ADDR_RNG, 20, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_INV_TNUM, 19, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_PACTYPE, 18, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_DIDN, 17, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, FIRST_CRM_PKTERR_SBERR_HDR, 16, 1)
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_MSSNG_HDR, 12, 1) /* established */
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_MSSNG_TAIL, 11, 1)
+/* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_EARLY_TAIL, 10, 1)
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_EARLY_TERM, 9, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_SBERR_NH, 8, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_CW_ERR, 7, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_HDR_PARAM, 6, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_ADDR_ALGN, 5, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_ADDR_RNG, 4, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_INV_TNUM, 3, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_PACTYPE, 2, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_DIDN, 1, 1) /* established */
+FIELD(TIOCA_CRM_PKTERR_TYPE_ALIAS, CRM_PKTERR_SBERR_HDR, 0, 1) /* established */
+
+REG64(TIOCA_CRM_CT_ERROR_DETAIL_1, 0x90) /* established */
+#define TIOCA_CRM_CT_ERROR_DETAIL_1_RSVD 0x7ffffff000000000ull /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, VALID, 63, 1) /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, CW_ERR, 35, 1) /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, PIO_OP, 34, 1) /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, MEM_RD_PARAM, 32, 2) /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, GFX_CRED, 24, 8) /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, DW_DATA_EN, 16, 8) /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, TNUM, 8, 8) /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, DATA_SZ, 6, 2) /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, SRC_ID, 4, 2) /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_1, PKT_TYPE, 0, 4) /* established */
+
+REG64(TIOCA_CRM_CT_ERROR_DETAIL_2, 0x98) /* established */
+#define TIOCA_CRM_CT_ERROR_DETAIL_2_RSVD 0xff00000000000000ull /* established */
+FIELD(TIOCA_CRM_CT_ERROR_DETAIL_2, PKT_ADDR, 3, 53) /* established */
+
+REG64(TIOCA_CRM_TNUMTO, 0xa0) /* established */
+#define TIOCA_CRM_TNUMTO_RSVD 0xfffffffffffffe00ull /* established */
+FIELD(TIOCA_CRM_TNUMTO, CRM_TNUMTO_WR, 8, 1) /* established */
+FIELD(TIOCA_CRM_TNUMTO, CRM_TNUMTO_VAL, 0, 8) /* established */
+
+REG64(TIOCA_GART_ERR, 0xa8) /* established */
+#define TIOCA_GART_ERR_RSVD 0xffffff000000000cull /* established */
+FIELD(TIOCA_GART_ERR, GART_ERR_ADDR, 4, 36) /* established */
+FIELD(TIOCA_GART_ERR, GART_ERR_SOURCE, 0, 2) /* established */
+
+REG64(TIOCA_PCIERR_TYPE, 0xb0) /* established */
+#define TIOCA_PCIERR_TYPE_RSVD 0xfffc000000000000ull /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_MST_RETRY_TOUT, 49, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_MST_TABT, 48, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_MST_MABT, 47, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_MST_RD_PERR, 46, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_MST_WR_PERR, 45, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_MST_SERR, 44, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_SLV_RD_PERR, 43, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_SLV_WR_PERR, 42, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_SLV_SERR, 41, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_A64, 40, 1) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_CMD, 36, 4) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_ENB, 32, 4) /* established */
+FIELD(TIOCA_PCIERR_TYPE, PCIERR_DATA, 0, 32) /* established */
+
+REG64(TIOCA_PCIERR_ADDR, 0xb8) /* established */
+FIELD(TIOCA_PCIERR_ADDR, PCIERR_ADDR, 0, 64) /* established */
+
+REG64(TIOCA_PCI_RD_BUF_FLUSH, 0xd8) /* established */
+#define TIOCA_PCI_RD_BUF_FLUSH_RSVD 0xfffffffffffffffcull /* established */
+FIELD(TIOCA_PCI_RD_BUF_FLUSH, PCI_RD_BUF_FLUSH, 0, 2) /* established */
+
+REG64(TIOCA_PCI_DMA_ADDR_EXTN, 0xe0) /* established */
+#define TIOCA_PCI_DMA_ADDR_EXTN_RSVD 0xffffffffe0000cc0ull /* established */
+FIELD(TIOCA_PCI_DMA_ADDR_EXTN, PCI_DMA_PIO_MEM_TYPE, 28, 1) /* established */
+FIELD(TIOCA_PCI_DMA_ADDR_EXTN, PCI_DMA_NODE_ID, 12, 16) /* established */
+FIELD(TIOCA_PCI_DMA_ADDR_EXTN, CHIPLET_ID, 8, 2) /* established */
+FIELD(TIOCA_PCI_DMA_ADDR_EXTN, UPPER_NODE_OFFSET, 0, 6) /* established */
+
+REG64(TIOCA_AGP_DMA_ADDR_EXTN, 0xe8) /* established */
+#define TIOCA_AGP_DMA_ADDR_EXTN_RSVD 0xfffffff000000000ull /* established */
+FIELD(TIOCA_AGP_DMA_ADDR_EXTN, AGP_DMA_NODE_ID, 20, 16) /* established */
+
+REG64(TIOCA_FORCE_INTA, 0xf0) /* established */
+FIELD(TIOCA_FORCE_INTA, FORCE_INTA, 0, 64) /* established */
+
+REG64(TIOCA_FORCE_INTB, 0xf8) /* established */
+FIELD(TIOCA_FORCE_INTB, FORCE_INTB, 0, 64) /* established */
+
+REG64(TIOCA_DEBUG_VECTOR_SEL, 0x100) /* established */
+#define TIOCA_DEBUG_VECTOR_SEL_RSVD 0xf000000000000000ull /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_PM_VSEL, 56, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_PS_VSEL, 52, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_AS_VSEL, 48, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_BI_VSEL, 44, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_BO_VSEL, 40, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_PE_VSEL, 36, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_BA_VSEL, 32, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_CR_VSEL, 28, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_CX_VSEL, 24, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_AD_VSEL, 20, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_PD_VSEL, 16, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_GT_VSEL, 12, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_GW_VSEL, 8, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_PP_VSEL, 4, 4) /* established */
+FIELD(TIOCA_DEBUG_VECTOR_SEL, DEBUG_MN_VSEL, 0, 4) /* established */
+
+REG64(TIOCA_DEBUG_MUX_CORE_SEL, 0x108) /* established */
+#define TIOCA_DEBUG_MUX_CORE_SEL_RSVD 0x8888888888888888ull /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_NSEL7, 60, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_MSEL7, 56, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_NSEL6, 52, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_MSEL6, 48, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_NSEL5, 44, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_MSEL5, 40, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_NSEL4, 36, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_MSEL4, 32, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_NSEL3, 28, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_MSEL3, 24, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_NSEL2, 20, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_MSEL2, 16, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_NSEL1, 12, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_MSEL1, 8, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_NSEL0, 4, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_CORE_SEL, DEBUG_MSEL0, 0, 3) /* established */
+
+REG64(TIOCA_DEBUG_MUX_PCI_SEL, 0x110) /* established */
+#define TIOCA_DEBUG_MUX_PCI_SEL_RSVD 0x8888888888888888ull /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_NSEL7, 60, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_MSEL7, 56, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_NSEL6, 52, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_MSEL6, 48, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_NSEL5, 44, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_MSEL5, 40, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_NSEL4, 36, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_MSEL4, 32, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_NSEL3, 28, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_MSEL3, 24, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_NSEL2, 20, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_MSEL2, 16, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_NSEL1, 12, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_MSEL1, 8, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_NSEL0, 4, 3) /* established */
+FIELD(TIOCA_DEBUG_MUX_PCI_SEL, DEBUG_MSEL0, 0, 3) /* established */
+
+REG64(TIOCA_DEBUG_DOMAIN_SEL, 0x118) /* established */
+#define TIOCA_DEBUG_DOMAIN_SEL_RSVD 0xfffffffffffffffcull /* established */
+FIELD(TIOCA_DEBUG_DOMAIN_SEL, DEBUG_DOMAIN_H, 1, 1) /* established */
+FIELD(TIOCA_DEBUG_DOMAIN_SEL, DEBUG_DOMAIN_L, 0, 1) /* established */
+
+REG64(TIOCA_GART_PTR_TABLE, 0x200) /* established */
+#define TIOCA_GART_PTR_TABLE_RSVD 0xff00000000000ffeull /* established */
+FIELD(TIOCA_GART_PTR_TABLE, GART_PTR_ADDR, 12, 44) /* established */
+FIELD(TIOCA_GART_PTR_TABLE, GART_PTR_VAL, 0, 1) /* established */
+
+REG64(TIOCA_GART_TLB_ADDR, 0x208) /* established */
+#define TIOCA_GART_TLB_ADDR_COUNT 8
+#define TIOCA_GART_TLB_ADDR_STRIDE 0x8
+#define TIOCA_GART_TLB_ADDR_RSVD 0x7f00000000000000ull /* established */
+FIELD(TIOCA_GART_TLB_ADDR, GART_TLB_ENTRY_VAL, 63, 1) /* established */
+FIELD(TIOCA_GART_TLB_ADDR, GART_TLB_ADDR, 0, 56) /* established */
+
+REG64(TIOCA_MAINT_RD_GFX0, 0x10000) /* established */
+#define TIOCA_MAINT_RD_GFX0_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_GFX0, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_GFX0, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_GFX0, RD_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_GFX0, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_GFX0, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_GFX1, 0x10008) /* established */
+#define TIOCA_MAINT_RD_GFX1_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_GFX1, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_GFX1, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_GFX1, RD_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_GFX1, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_GFX1, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_GFX2, 0x10010) /* established */
+#define TIOCA_MAINT_RD_GFX2_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_GFX2, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_GFX2, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_GFX2, WRT_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_GFX2, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_GFX2, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_GFX3, 0x10018) /* established */
+#define TIOCA_MAINT_RD_GFX3_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_GFX3, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_GFX3, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_GFX3, RD_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_GFX3, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_GFX3, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_WD_BUFF0, 0x20000) /* established */
+#define TIOCA_MAINT_RD_WD_BUFF0_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF0, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF0, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF0, RD_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF0, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF0, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_WD_BUFF1, 0x20008) /* established */
+#define TIOCA_MAINT_RD_WD_BUFF1_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF1, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF1, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF1, RD_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF1, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF1, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_WD_BUFF2, 0x20010) /* established */
+#define TIOCA_MAINT_RD_WD_BUFF2_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF2, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF2, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF2, RD_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF2, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF2, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_WD_BUFF3, 0x20018) /* established */
+#define TIOCA_MAINT_RD_WD_BUFF3_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF3, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF3, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF3, RD_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF3, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_WD_BUFF3, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_OP_QUEUE, 0x20028) /* established */
+#define TIOCA_MAINT_RD_OP_QUEUE_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_OP_QUEUE, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_OP_QUEUE, MBZ, 13, 3) /* established */
+FIELD(TIOCA_MAINT_RD_OP_QUEUE, RD_ADDR, 6, 7) /* established */
+FIELD(TIOCA_MAINT_RD_OP_QUEUE, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_OP_QUEUE, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_BE_BUFF0, 0x20030) /* established */
+#define TIOCA_MAINT_RD_BE_BUFF0_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF0, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF0, MBZ, 13, 3) /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF0, RD_ADDR, 6, 7) /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF0, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF0, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_BE_BUFF1, 0x20038) /* established */
+#define TIOCA_MAINT_RD_BE_BUFF1_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF1, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF1, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF1, RD_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF1, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_BE_BUFF1, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_RMT, 0x24000) /* established */
+#define TIOCA_MAINT_RD_RMT_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_RMT, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_RMT, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_RD_RMT, RD_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_RD_RMT, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_RMT, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_RD_BUFF0, 0x30000) /* established */
+#define TIOCA_MAINT_RD_RD_BUFF0_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF0, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF0, MBZ, 13, 3) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF0, RD_ADDR, 6, 7) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF0, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF0, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_RD_BUFF1, 0x30008) /* established */
+#define TIOCA_MAINT_RD_RD_BUFF1_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF1, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF1, MBZ, 13, 3) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF1, RD_ADDR, 6, 7) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF1, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF1, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_RD_BUFF2, 0x30010) /* established */
+#define TIOCA_MAINT_RD_RD_BUFF2_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF2, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF2, MBZ, 13, 3) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF2, RD_ADDR, 6, 7) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF2, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF2, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_RD_RD_BUFF3, 0x30018) /* established */
+#define TIOCA_MAINT_RD_RD_BUFF3_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF3, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF3, MBZ, 13, 3) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF3, RD_ADDR, 6, 7) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF3, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_RD_RD_BUFF3, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_RMT, 0x34000) /* established */
+#define TIOCA_MAINT_WRT_RMT_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_RMT, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_RMT, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_WRT_RMT, WRT_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_WRT_RMT, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_RMT, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_GFX0, 0x10000) /* established */
+#define TIOCA_MAINT_WRT_GFX0_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_GFX0, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX0, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX0, WRT_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX0, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX0, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_GFX1, 0x10008) /* established */
+#define TIOCA_MAINT_WRT_GFX1_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_GFX1, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX1, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX1, WRT_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX1, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX1, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_GFX2, 0x10010) /* established */
+#define TIOCA_MAINT_WRT_GFX2_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_GFX2, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX2, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX2, WRT_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX2, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX2, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_GFX3, 0x10018) /* established */
+#define TIOCA_MAINT_WRT_GFX3_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_GFX3, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX3, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX3, WRT_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX3, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_GFX3, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_WD_BUFF0, 0x20000) /* established */
+#define TIOCA_MAINT_WRT_WD_BUFF0_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF0, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF0, MBZ, 14, 2) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF0, WRT_ADDR, 6, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF0, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF0, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_WD_BUFF1, 0x20008) /* established */
+#define TIOCA_MAINT_WRT_WD_BUFF1_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF1, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF1, MBZ, 14, 2) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF1, WRT_ADDR, 6, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF1, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF1, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_WD_BUFF2, 0x20010) /* established */
+#define TIOCA_MAINT_WRT_WD_BUFF2_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF2, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF2, MBZ, 14, 2) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF2, WRT_ADDR, 6, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF2, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF2, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_WD_BUFF3, 0x20018) /* established */
+#define TIOCA_MAINT_WRT_WD_BUFF3_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF3, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF3, MBZ, 14, 2) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF3, WRT_ADDR, 6, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF3, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_WD_BUFF3, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_RD_BUFF0, 0x30000) /* established */
+#define TIOCA_MAINT_WRT_RD_BUFF0_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF0, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF0, MBZ, 15, 1) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF0, WRT_ADDR, 6, 9) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF0, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF0, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_RD_BUFF1, 0x30008) /* established */
+#define TIOCA_MAINT_WRT_RD_BUFF1_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF1, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF1, MBZ, 13, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF1, WRT_ADDR, 6, 7) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF1, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF1, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_RD_BUFF2, 0x30010) /* established */
+#define TIOCA_MAINT_WRT_RD_BUFF2_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF2, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF2, MBZ, 13, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF2, WRT_ADDR, 6, 7) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF2, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF2, RSVD_ZERO, 0, 3) /* established */
+
+REG64(TIOCA_MAINT_WRT_RD_BUFF3, 0x30018) /* established */
+#define TIOCA_MAINT_WRT_RD_BUFF3_RSVD 0xffffffffff000000ull /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF3, PIO_DEST, 16, 8) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF3, MBZ, 13, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF3, WRT_ADDR, 6, 7) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF3, SEL_RAM, 3, 3) /* established */
+FIELD(TIOCA_MAINT_WRT_RD_BUFF3, RSVD_ZERO, 0, 3) /* established */
+
+#define TIOCA_AGP_DIRECT_BASE 0x40000000u /* established */
+#define TIOCA_AGP_DMA_PIO_MEM_TYPE 0x10000000u /* established */
+#define TIOCA_AGP_MAPPED_BASE 0x80000000u /* established */
+#define TIOCA_AGP_MAPPED_SIZE 0x40000000u /* established */
+#define TIOCA_DIRECT64_COHERENT 0x1000000000000000ull /* established */
+#define TIOCA_ERROR_VECTOR 0x35u /* established */
+#define TIOCA_GART_ENTRY_VALID 0x8000000000000000ull /* established */
+#define TIOCA_PART_NUMBER 0xe020u /* established */
+#define TIOCA_PCI32_DIRECT_BASE 0xc0000000u /* established */
+#define TIOCA_PCI32_MAPPED_BASE 0xc0000000u /* established */
+#define TIOCA_PCI32_MAPPED_SIZE 0x40000000u /* established */
+#define TIOCA_PCI_DMA_PIO_MEM_TYPE 0x10000000u /* established */
+#define TIOCA_PIO_ADMIN 0x0u /* established */
+#define TIOCA_PIO_AGP_DMAREAD 0x30000u /* established */
+#define TIOCA_PIO_AGP_DMAWRITE 0x20000u /* established */
+#define TIOCA_PIO_GFX 0x10000u /* established */
+#define TIOCA_PIO_PCI_IO 0x3000000u /* established */
+#define TIOCA_PIO_PCI_MEM 0x40000000u /* established */
+#define TIOCA_PIO_PCI_MEM_OFFSET 0x8000000u /* established */
+#define TIOCA_PIO_PCI_TYPE0_CONFIG 0x1000000u /* established */
+#define TIOCA_PIO_PCI_TYPE1_CONFIG 0x2000000u /* established */
+
+#endif /* HW_TIOCA_REGS_H */

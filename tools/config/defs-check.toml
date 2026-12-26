@@ -566,6 +566,28 @@ prose_offsets = false
 
 [gen.qemu.units.at29c040a]
 
+[gen.qemu.units.pic]
+
+[gen.qemu.units.shub]
+bases = { MMR = 0x100000000, JUNK = 0x7fed00000 }
+
+[gen.qemu.units.shub2]
+bases = { HIGH1 = 0xf0000000, HIGH2 = 0x170000000, HIGH3 = 0x200000000 }
+
+[gen.qemu.units.shub_extra]
+bases = { MMR = 0x100000000 }
+
+[gen.qemu.units.shub_ii]
+
+[gen.qemu.units.tio]
+bases = { MMR = 0x90000000 }
+
+[gen.qemu.units.tioca]
+
+[gen.qemu.units.tioce]
+
+[gen.qemu.units.tiocp]
+
 [units.tvo]
 group = "tvo.h"
 prose_offsets = false
