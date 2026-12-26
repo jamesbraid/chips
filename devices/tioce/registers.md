@@ -1,7 +1,7 @@
 <!-- generated from devices/tioce/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 bc3a721d152c1657b1ac06ac7d1f4124adaf80a20422aaa7dc8c98a73396dca7 -->
+<!-- input sha256 168aabf2921a08806f14d733b3885553e68f8ccbfc909e6fef849e10ef3079aa -->
 
 # TIOCE (TIO PCI Express bridge), as SGI's Linux Altix platform code defines it
 
@@ -278,46 +278,186 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `dre_maint_ure_us_rsp_q_data127_64` | 0x44100 | unknown | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
 | `dre_maint_ure_us_rsp_q_parity` | 0x44200 | unknown | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
 | `dre_maint_us_wrt_rsp` | 0x44300 | unknown | 64 | 32 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |
+| `hst_id_comp` | 0x4000000 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `hst_cmd_comp` | 0x4000004 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `hst_stat_comp` | 0x4000006 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `hst_ccr_comp` | 0x4000008 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `hst_cls_comp` | 0x400000c | unknown | 8 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `hst_htr_comp` | 0x400000e | unknown | 8 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_id_comp` | 0x4000800 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_cmd_comp` | 0x4000804 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_stat_comp` | 0x4000806 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_ccr_comp` | 0x4000808 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_cls_comp` | 0x400080c | unknown | 8 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_htr_comp` | 0x400080e | unknown | 8 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_bus_id_comp` | 0x4000818 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_iolb_comp` | 0x400081c | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_secstat_comp` | 0x400081e | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_memlimit_comp` | 0x4000820 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_pmemlimit_comp` | 0x4000824 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_pmemubase_comp` | 0x4000828 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_pmemulimit_comp` | 0x400082c | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_ioulb_comp` | 0x4000830 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_cptr_comp` | 0x4000834 | unknown | 8 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_bctrl_comp` | 0x400083e | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_pcap_comp` | 0x4000840 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_dcap_comp` | 0x4000844 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_dcon_comp` | 0x4000848 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_dstat_comp` | 0x400084a | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_lcap_comp` | 0x400084c | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_lcon_comp` | 0x4000850 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_lstat_comp` | 0x4000852 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_scap_comp` | 0x4000854 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_scon_comp` | 0x4000858 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_sstat_comp` | 0x400085a | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_rcon_comp` | 0x400085c | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb1_rstat_comp` | 0x4000860 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_id_comp` | 0x4001000 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_cmd_comp` | 0x4001004 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_stat_comp` | 0x4001006 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_ccr_comp` | 0x4001008 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_cls_comp` | 0x400100c | unknown | 8 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_htr_comp` | 0x400100e | unknown | 8 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_bus_id_comp` | 0x4001018 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_iolb_comp` | 0x400101c | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_secstat_comp` | 0x400101e | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_memlimit_comp` | 0x4001020 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_pmemlimit_comp` | 0x4001024 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_pmemubase_comp` | 0x4001028 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_pmemulimit_comp` | 0x400102c | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_ioulb_comp` | 0x4001030 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_cptr_comp` | 0x4001034 | unknown | 8 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_bctrl_comp` | 0x400103e | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_pcap_comp` | 0x4001040 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_dcap_comp` | 0x4001044 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_dcon_comp` | 0x4001048 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_dstat_comp` | 0x400104a | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_lcap_comp` | 0x400104c | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_lcon_comp` | 0x4001050 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_lstat_comp` | 0x4001052 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_scap_comp` | 0x4001054 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_scon_comp` | 0x4001058 | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_sstat_comp` | 0x400105a | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_rcon_comp` | 0x400105c | unknown | 16 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `ppb2_rstat_comp` | 0x4001060 | unknown | 32 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
 
 ### Register `adm_id`
 
 Widget identification word: part 0xce00, source id 1, revision A = 1 (header constants). Revision A needs the access workaround described on the unit page. Name and offset are the vendor header's definition (struct member ce_adm_id). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 35:28 | `rev_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:12 | `part_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:1 | `src_id` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `one` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_dyn_credit_status`
 
 Name and offset are the vendor header's definition (struct member ce_adm_dyn_credit_status). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 22:20 | `dtl2_bap_credits_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `dtl1_bap_credits_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `cxm_rsp_credits_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `cxm_req_credits_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `dre_req_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `ure_msg_credits_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_last_credit_status`
 
 Name and offset are the vendor header's definition (struct member ce_adm_last_credit_status). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 22:20 | `dtl2_bap_credits_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `dtl1_bap_credits_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `cxm_rsp_credits_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `cxm_req_credits_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `dre_req_credits_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `ure_msg_credits_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_credit_limit`
 
 Name and offset are the vendor header's definition (struct member ce_adm_credit_limit). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:20 | `dtl2_credit_rcvd_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:16 | `dtl1_credit_rcvd_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `cxm_rsp_credit_rcvd_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `cxm_req_credit_rcvd_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `dre_credit_send_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `ure_credit_send_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_force_credit`
 
 Name and offset are the vendor header's definition (struct member ce_adm_force_credit). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1 | `ure_force_credit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `dre_force_credit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_control`
 
 Name and offset are the vendor header's definition (struct member ce_adm_control). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 2 | `pcie_hst_brg_acc_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `bap_buf_par_disable` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `msg_buf_par_disable` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_mmr_chn_timeout`
 
 Name and offset are the vendor header's definition (struct member ce_adm_mmr_chn_timeout). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `mmr_chn_timeout_period` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_ssp_ure_timeout`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_ure_timeout). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 36:24 | `ure_ssp_timeout_period` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:0 | `ure_ssp_timeout_prescale` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_ssp_dre_timeout`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_dre_timeout). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 36:24 | `dre_ssp_timeout_period` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:0 | `dre_ssp_timeout_prescale` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_ssp_debug_sel`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_debug_sel). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_int_status`
 
@@ -327,6 +467,7 @@ Interrupt status. Bit n is the interrupt source named by the header (error, link
 |---|---|---|---|---|---|
 | 23 | `port2_pm_pme_msg` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 | 22 | `port1_pm_pme_msg` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 21:18 | `pcie_msg_slot_perr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 17 | `pcie_msg_slot_3` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 | 16 | `pcie_msg_slot_2` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 | 15 | `pcie_msg_slot_1` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
@@ -404,6 +545,26 @@ Interrupt mask. The provider sets a source bit, writes its destination, then cle
 
 Name and offset are the vendor header's definition (struct member ce_adm_int_pending). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23 | `port2_pm_pme_msg` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22 | `port1_pm_pme_msg` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `pcie_msg` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `pcie_port2_dev_d` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `pcie_port2_dev_c` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `pcie_port2_dev_b` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `pcie_port2_dev_a` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `pcie_port1_dev_d` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `pcie_port1_dev_c` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `pcie_port1_dev_b` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `pcie_port1_dev_a` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `port2_hotplug_event` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `port1_hotplug_event` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `pcie_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `lsi2_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `lsi1_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ce_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_force_int`
 
 Force interrupt. Bits 0 to 7 force INTA to INTD of port 1 then port 2; bit 8 forces always. The bit numbering differs from the status register, and the provider maps explicitly. Revision A does not use it (workaround). Name and offset are the vendor header's definition (struct member ce_adm_force_int). The header gives no access direction or reset value; access is recorded as unknown. Field layout from the header: bits 0 to 7 are the four interrupt pins of each port, bit 8 forces unconditionally. These positions differ from the status register, and the provider maps between them explicitly.
@@ -444,6 +605,7 @@ Array of 15 registers, stride 8.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 63:56 | `vector` | inferred |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 53:3 | `int_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_error_summary`
 
@@ -656,9 +818,139 @@ Name and offset are the vendor header's definition (struct member ce_adm_error_m
 
 Name and offset are the vendor header's definition (struct member ce_adm_first_error). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 61 | `port2_pcie_fat_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 60 | `port2_pcie_nfat_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 59 | `port2_pcie_cor_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58 | `port1_pcie_fat_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 57 | `port1_pcie_nfat_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 56 | `port1_pcie_cor_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 55 | `dtl2_posted_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54 | `dtl2_posted_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 53 | `dtl2_nposted_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 52 | `dtl2_nposted_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 51 | `dtl2_comp_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50 | `dtl2_comp_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 49 | `dtl2_inf_nposted_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 48 | `dtl2_inf_posted_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 47 | `dtl2_inf_compl_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46 | `dtl2_min_pdata_credit_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 45 | `dtl1_posted_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 44 | `dtl1_posted_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 43 | `dtl1_nposted_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42 | `dtl1_nposted_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 41 | `dtl1_comp_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 40 | `dtl1_comp_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 39 | `dtl1_inf_nposted_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38 | `dtl1_inf_posted_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 37 | `dtl1_inf_compl_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 36 | `dtl1_min_pdata_credit_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 35 | `adm_sram_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34 | `adm_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 33 | `mmr_addr_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 32 | `mmr_access_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31 | `adm_ssp_req_timeout` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30 | `adm_ssp_rsp_unexp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29 | `ure_sram_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 28 | `ure_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27 | `ure_ate40_page_fault` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26 | `ure_ate3240_page_fault` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 25 | `ure_ssp_rd_req_timeout` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 24 | `ure_ssp_wr_req_timeout` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23 | `ure_ssp_rsp_unexp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22 | `ssp_rsp_sideband` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 21 | `ssp_rsp_short` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 20 | `ssp_rsp_long` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19 | `ssp_rsp_invalid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18 | `dre_sram_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17 | `dre_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16 | `pcie_err_compl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `pcie_unexp_compl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `pcie_compl_timeout` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `ssp_req_bad_be` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `ssp_req_addr_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `ssp_req_sideband` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ssp_req_short` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `ssp_req_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `ssp_req_long` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `dre_ssp_req_inval` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `cxm_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `ssp_mbe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ssp_sbe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `ssp_protocol_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `ssp_rsp_header` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ssp_req_header` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `crm_ssp_req_invalid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_error_overflow`
 
 Name and offset are the vendor header's definition (struct member ce_adm_error_overflow). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 61 | `port2_pcie_fat_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 60 | `port2_pcie_nfat_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 59 | `port2_pcie_cor_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58 | `port1_pcie_fat_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 57 | `port1_pcie_nfat_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 56 | `port1_pcie_cor_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 55 | `dtl2_posted_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54 | `dtl2_posted_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 53 | `dtl2_nposted_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 52 | `dtl2_nposted_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 51 | `dtl2_comp_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50 | `dtl2_comp_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 49 | `dtl2_inf_nposted_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 48 | `dtl2_inf_posted_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 47 | `dtl2_inf_compl_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46 | `dtl2_min_pdata_credit_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 45 | `dtl1_posted_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 44 | `dtl1_posted_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 43 | `dtl1_nposted_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42 | `dtl1_nposted_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 41 | `dtl1_comp_d_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 40 | `dtl1_comp_hd_cred_max_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 39 | `dtl1_inf_nposted_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38 | `dtl1_inf_posted_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 37 | `dtl1_inf_compl_cred_updt_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 36 | `dtl1_min_pdata_credit_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 35 | `adm_sram_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34 | `adm_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 33 | `mmr_addr_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 32 | `mmr_access_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31 | `adm_ssp_req_timeout` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30 | `adm_ssp_rsp_unexp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29 | `ure_sram_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 28 | `ure_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27 | `ure_ate40_page_fault` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26 | `ure_ate3240_page_fault` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 25 | `ure_ssp_rd_req_timeout` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 24 | `ure_ssp_wr_req_timeout` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23 | `ure_ssp_rsp_unexp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22 | `ssp_rsp_sideband` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 21 | `ssp_rsp_short` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 20 | `ssp_rsp_long` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19 | `ssp_rsp_invalid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18 | `dre_sram_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17 | `dre_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16 | `pcie_err_compl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `pcie_unexp_compl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `pcie_compl_timeout` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `ssp_req_bad_be` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `ssp_req_addr_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `ssp_req_sideband` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ssp_req_short` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `ssp_req_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `ssp_req_long` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `dre_ssp_req_inval` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `cxm_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `ssp_mbe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ssp_sbe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `ssp_protocol_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `ssp_rsp_header` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ssp_req_header` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `crm_ssp_req_invalid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_error_overflow_alias`
 
@@ -668,101 +960,405 @@ Name and offset are the vendor header's definition (struct member ce_adm_error_o
 
 Name and offset are the vendor header's definition (struct member ce_adm_tnum_error). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:8 | `adm_unexp_tnum_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `adm_tnumto_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_mmr_err_detail`
 
 Name and offset are the vendor header's definition (struct member ce_adm_mmr_err_detail). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 36 | `mmr_req_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 35 | `mmr_addr_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34 | `mmr_be_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 33 | `mmr_rsp_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 32 | `mmr_wr_req` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31:3 | `mmr_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_msg_sram_perr_detail`
 
 Name and offset are the vendor header's definition (struct member ce_adm_msg_sram_perr_detail). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 5:0 | `msg_sram_perr_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_bap_sram_perr_detail`
 
 Name and offset are the vendor header's definition (struct member ce_adm_bap_sram_perr_detail). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `bap_sram_perr_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_ce_sram_perr_detail`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ce_sram_perr_detail). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `adm_bap_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `adm_msg_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `ure_dns_db_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `ure_dns_hb_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `ure_rspq_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ure_rci_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `ure_ate40_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `ure_ate3240_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `ure_ups_db1_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `ure_ups_db0_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `ure_ups_hb1_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ure_ups_hb0_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `dre_usrsp_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `dre_uswrt_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `dre_dsdata_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `dre_dshead_pe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_ce_credit_oflow_detail`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ce_credit_oflow_detail). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `adm_dtl2_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `adm_dtl1_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `adm_cxm_req_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `adm_cxm_rsp_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `ure_dtl2_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ure_dtl1_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `ure_cxm_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `ure_dre_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `ure_adm_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `dre_rsp_err_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `dre_dtl2_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `dre_dtl1_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `dre_cxm_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `dre_adm_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `cxm_ssp_rsp_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `cxm_ssp_req_credit_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_tx_link_idle_max_timer`
 
 Name and offset are the vendor header's definition (struct member ce_adm_tx_link_idle_max_timer). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 26:16 | `port2_tx_link_idle_max_time` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:0 | `port1_tx_link_idle_max_time` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_pcie_debug_sel`
 
 Name and offset are the vendor header's definition (struct member ce_adm_pcie_debug_sel). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_pcie_debug_sel_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_pcie_debug_sel_top). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30:28 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_pcie_debug_lat_sel_lo_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_pcie_debug_lat_sel_lo_top). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_lat_sel_15` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_lat_sel_14` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_lat_sel_13` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_lat_sel_12` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_lat_sel_11` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_lat_sel_10` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_lat_sel_9` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_lat_sel_8` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_lat_sel_7` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_lat_sel_6` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_lat_sel_5` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_lat_sel_4` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_lat_sel_3` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_lat_sel_2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_lat_sel_1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_lat_sel_0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_pcie_debug_lat_sel_hi_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_pcie_debug_lat_sel_hi_top). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_lat_sel_31` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_lat_sel_30` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_lat_sel_29` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_lat_sel_28` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_lat_sel_27` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_lat_sel_26` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_lat_sel_25` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_lat_sel_24` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_lat_sel_23` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_lat_sel_22` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_lat_sel_21` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_lat_sel_20` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_lat_sel_19` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_lat_sel_18` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_lat_sel_17` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_lat_sel_16` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_pcie_debug_trig_sel_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_pcie_debug_trig_sel_top). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `debug_trig_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_trig_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_trig_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_trig_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_trig_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_trig_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_trig_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_trig_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_pcie_debug_trig_lat_sel_lo_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_pcie_debug_trig_lat_sel_lo_top). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_trig_lat_sel_15` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_trig_lat_sel_14` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_trig_lat_sel_13` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_trig_lat_sel_12` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_trig_lat_sel_11` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_trig_lat_sel_10` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_trig_lat_sel_9` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_trig_lat_sel_8` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_trig_lat_sel_7` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_trig_lat_sel_6` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_trig_lat_sel_5` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_trig_lat_sel_4` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_trig_lat_sel_3` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_trig_lat_sel_2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_trig_lat_sel_1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_trig_lat_sel_0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_pcie_debug_trig_lat_sel_hi_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_pcie_debug_trig_lat_sel_hi_top). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_trig_lat_sel_31` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_trig_lat_sel_30` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_trig_lat_sel_29` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_trig_lat_sel_28` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_trig_lat_sel_27` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_trig_lat_sel_26` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_trig_lat_sel_25` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_trig_lat_sel_24` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_trig_lat_sel_23` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_trig_lat_sel_22` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_trig_lat_sel_21` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_trig_lat_sel_20` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_trig_lat_sel_19` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_trig_lat_sel_18` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_trig_lat_sel_17` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_trig_lat_sel_16` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_pcie_trig_compare_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_pcie_trig_compare_top). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `debug_trig_cmp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_pcie_trig_compare_en_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_pcie_trig_compare_en_top). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `debug_trig_cmp_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_ssp_debug_sel_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_debug_sel_top). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30:28 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_ssp_debug_lat_sel_lo_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_debug_lat_sel_lo_top). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_lat_sel_15` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_lat_sel_14` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_lat_sel_13` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_lat_sel_12` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_lat_sel_11` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_lat_sel_10` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_lat_sel_9` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_lat_sel_8` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_lat_sel_7` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_lat_sel_6` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_lat_sel_5` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_lat_sel_4` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_lat_sel_3` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_lat_sel_2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_lat_sel_1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_lat_sel_0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_ssp_debug_lat_sel_hi_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_debug_lat_sel_hi_top). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_lat_sel_31` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_lat_sel_30` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_lat_sel_29` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_lat_sel_28` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_lat_sel_27` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_lat_sel_26` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_lat_sel_25` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_lat_sel_24` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_lat_sel_23` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_lat_sel_22` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_lat_sel_21` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_lat_sel_20` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_lat_sel_19` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_lat_sel_18` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_lat_sel_17` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_lat_sel_16` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_ssp_debug_trig_sel_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_debug_trig_sel_top). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `debug_trig_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_trig_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_trig_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_trig_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_trig_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_trig_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_trig_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_trig_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_trig_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_ssp_debug_trig_lat_sel_lo_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_debug_trig_lat_sel_lo_top). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_trig_lat_sel_15` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_trig_lat_sel_14` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_trig_lat_sel_13` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_trig_lat_sel_12` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_trig_lat_sel_11` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_trig_lat_sel_10` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_trig_lat_sel_9` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_trig_lat_sel_8` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_trig_lat_sel_7` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_trig_lat_sel_6` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_trig_lat_sel_5` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_trig_lat_sel_4` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_trig_lat_sel_3` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_trig_lat_sel_2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_trig_lat_sel_1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_trig_lat_sel_0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_ssp_debug_trig_lat_sel_hi_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_debug_trig_lat_sel_hi_top). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_trig_lat_sel_31` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_trig_lat_sel_30` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_trig_lat_sel_29` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_trig_lat_sel_28` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_trig_lat_sel_27` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_trig_lat_sel_26` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_trig_lat_sel_25` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_trig_lat_sel_24` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_trig_lat_sel_23` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_trig_lat_sel_22` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_trig_lat_sel_21` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_trig_lat_sel_20` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_trig_lat_sel_19` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_trig_lat_sel_18` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_trig_lat_sel_17` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_trig_lat_sel_16` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_ssp_trig_compare_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_trig_compare_top). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `debug_trig_cmp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_ssp_trig_compare_en_top`
 
 Name and offset are the vendor header's definition (struct member ce_adm_ssp_trig_compare_en_top). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `debug_trig_cmp_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_bap_ctrl`
 
 Name and offset are the vendor header's definition (struct member ce_adm_bap_ctrl). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `busy` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 62 | `send` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `port_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:0 | `xfer_len` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `msg_buf_data63_0`
 
@@ -770,11 +1366,19 @@ Name and offset are the vendor header's definition (struct member ce_msg_buf_dat
 
 Array of 35 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `msg_buf_data127_64`
 
 Name and offset are the vendor header's definition (struct member ce_msg_buf_data127_64). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 35 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `msg_buf_parity`
 
@@ -782,11 +1386,24 @@ Name and offset are the vendor header's definition (struct member ce_msg_buf_par
 
 Array of 35 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_lpu_id`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_lpu_id). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:20 | `lk_type_bw` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:16 | `phy_type_lane_w` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:12 | `tp_rev_id` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:8 | `lk_rev_id` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:4 | `phy_rev_id` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `gb_rev_id` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_rst`
 
@@ -794,11 +1411,30 @@ Name and offset are the vendor header's definition (struct member ce_lsi_rst). T
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `rst_we` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:9 | `u_rst` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `glb_rst_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `glb_rst_txl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `glb_rst_rxl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `glb_rst_sml` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `glb_rst_ltssm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `glb_rst_txphy` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `glb_rst_rxphy` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `glb_rst_txpcs` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `glb_rst_rxpcs` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_dbg_stat`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_dbg_stat). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:8 | `dbg_b_stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `dbg_a_stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_dbg_cfg`
 
@@ -806,11 +1442,27 @@ Name and offset are the vendor header's definition (struct member ce_lsi_dbg_cfg
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:16 | `dbg_b_cfg` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:0 | `dbg_a_cfg` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_ltssm_ctrl`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_ctrl). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `wr_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `rcv_to_cfg` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `l0_to_rcv` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `goto_det_qut` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `dsbl_scram_req` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `lk_lb_req` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `lk_dsbl_req` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `hot_rst_req` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_lk_stat`
 
@@ -818,11 +1470,31 @@ Name and offset are the vendor header's definition (struct member ce_lsi_lk_stat
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 12 | `slt_clk_cfg` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `lk_trn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `lk_trn_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:4 | `neg_w` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `lk_spd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_int_and_stat`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_int_and_stat). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `int_actv` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `perf_cnt2_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `perf_cnt1_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `lk_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `phy_err_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `ltssm_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `tx_phy_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `rx_phy_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `phy_gb_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_int_mask`
 
@@ -830,11 +1502,28 @@ Name and offset are the vendor header's definition (struct member ce_lsi_int_mas
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `int_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `perf_cnt2_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `perf_cnt1_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `lk_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `phy_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `ltssm_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `tx_phy_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `rx_phy_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `phy_gb_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_lk_perf_cnt_sel`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf_cnt_sel). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `perf_cnt2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `perf_cnt1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_lk_perf_cnt_ctrl`
 
@@ -842,11 +1531,24 @@ Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 6 | `set_perf_cnt_oflow2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `set_perf_cnt_oflow1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `rst_perf_cnt2_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `rst_perf_cnt2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `rst_perf_cnt1_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `rst_perf_cnt1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_lk_perf_cnt1`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf_cnt1). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `perf_cnt1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_lk_perf_cnt1_test`
 
@@ -854,11 +1556,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `perf_cnt1_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_lk_perf_cnt2`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf_cnt2). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `perf_cnt2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_lk_perf_cnt2_test`
 
@@ -866,11 +1576,27 @@ Name and offset are the vendor header's definition (struct member ce_lsi_lk_perf
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `perf_cnt2_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_lk_lyr_cfg`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_lk_lyr_cfg). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 19 | `auto_updt_dsbl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18 | `freq_nak_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17 | `rply_post_recry_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16 | `lat_thres_wr_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `vc0_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `l0s_adj_fct_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `tlp_tx_fc_init2_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `frq_ack_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `retry_dsbl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_lk_lyr_status`
 
@@ -878,11 +1604,38 @@ Name and offset are the vendor header's definition (struct member ce_lsi_lk_lyr_
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 9 | `init_flw_ctl_sm_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `lk_st_dl_up_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:4 | `init_flw_ctrl_sm_stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `dl_up_stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `lk_sm_stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_lk_lyr_int_stat`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_lk_lyr_int_stat). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `lk_err_act_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22 | `unsup_dllp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 21 | `dllp_rcv_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 20 | `bad_dllp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18 | `tlp_rcv_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17 | `src_err_tlp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16 | `bad_tlp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `rty_buf_uflow_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `rty_buf_oflow_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `eg_tlp_min_l_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `eg_trunc_frm_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `rty_buf_par_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `eg_par_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `rply_tmr_to` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `rply_num_rlvr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `data_lk_prot_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_lk_ly_int_stat_test`
 
@@ -890,11 +1643,48 @@ Name and offset are the vendor header's definition (struct member ce_lsi_lk_ly_i
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 22 | `unsup_dllp_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 21 | `dllp_rcv_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 20 | `bad_dllp_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18 | `tlp_rcv_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17 | `src_err_tlp_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16 | `bad_tlp_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `rty_buf_uflow_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `rty_buf_oflow_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `eg_tlp_min_l_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `eg_trunc_frm_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `rty_buf_par_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `eg_par_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `rply_tmr_to_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `rply_num_rlvr_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `data_lk_prot_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_lk_ly_int_stat_mask`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_lk_ly_int_stat_mask). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `lk_err_act_int_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22 | `unsup_dllp_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 21 | `dllp_rcv_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 20 | `bad_dllp_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18 | `tlp_rcv_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17 | `src_err_tlp_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16 | `bad_tlp_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `rty_buf_uflow_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `rty_buf_oflow_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `eg_tlp_min_l_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `eg_trunc_frm_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `rty_buf_par_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `eg_par_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `rply_tmr_to_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `rply_num_rlvr_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `data_lk_prot_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_fc_upd_ctl`
 
@@ -902,11 +1692,21 @@ Name and offset are the vendor header's definition (struct member ce_lsi_fc_upd_
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 2 | `fc0_upd_c_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `fc0_upd_np_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `fc0_upd_p_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_flw_ctl_upd_to_timer`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_flw_ctl_upd_to_timer). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 14:0 | `flw_ctl_timer_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_flw_ctl_upd_timer0`
 
@@ -914,11 +1714,20 @@ Name and offset are the vendor header's definition (struct member ce_lsi_flw_ctl
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30:16 | `vc0_flw_ctl_np_timer_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:0 | `vc0_flw_ctl_p_timer_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_flw_ctl_upd_timer1`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_flw_ctl_upd_timer1). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 14:0 | `vc0_flw_ctl_c_timer_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_freq_nak_lat_thrsh`
 
@@ -926,11 +1735,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_freq_na
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:0 | `nak_lat_timer_thrsh` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_ack_nak_lat_tmr`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_ack_nak_lat_tmr). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:0 | `acknak_latency_timer` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_rply_tmr_thr`
 
@@ -938,11 +1755,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_rply_tm
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 19:0 | `rply_tmr_thr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_rply_tmr`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_rply_tmr). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 19:0 | `rply_tmr_thr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_rply_num_stat`
 
@@ -950,11 +1775,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_rply_nu
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1:0 | `rply_number_cnt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_rty_buf_max_addr`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_rty_buf_max_addr). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:0 | `rty_buf_max_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_rty_fifo_ptr`
 
@@ -962,11 +1795,21 @@ Name and offset are the vendor header's definition (struct member ce_lsi_rty_fif
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `rty_fifo_tl_ptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `rty_fifo_hd_ptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_rty_fifo_rd_wr_ptr`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_rty_fifo_rd_wr_ptr). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `rty_fifo_wr_ptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `rty_fifo_rd_ptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_rty_fifo_cred`
 
@@ -974,11 +1817,22 @@ Name and offset are the vendor header's definition (struct member ce_lsi_rty_fif
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:0 | `rty_fifo_cred` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_seq_cnt`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_seq_cnt). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `nxt_tx_seq_cnt_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30 | `ackd_seq_cnt_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:16 | `ackd_seq_cnt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:0 | `nxt_tx_seq_cnt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_ack_sent_seq_num`
 
@@ -986,11 +1840,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_ack_sen
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:0 | `ack_sent_seq_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_seq_cnt_fifo_max_addr`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_seq_cnt_fifo_max_addr). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:0 | `seq_cnt_fifo_max_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_seq_cnt_fifo_ptr`
 
@@ -998,11 +1860,21 @@ Name and offset are the vendor header's definition (struct member ce_lsi_seq_cnt
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:16 | `seq_cnt_tl_ptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:0 | `seq_cnt_hd_ptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_seq_cnt_rd_wr_ptr`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_seq_cnt_rd_wr_ptr). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:16 | `seq_cnt_wr_ptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:0 | `seq_cnt_rd_ptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_tx_lk_ts_ctl`
 
@@ -1010,11 +1882,26 @@ Name and offset are the vendor header's definition (struct member ce_lsi_tx_lk_t
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3 | `dsb_ackl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `frc_nak` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `frc_bd_tlp_crc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `frc_retx_tlp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_mem_addr_ctl`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_mem_addr_ctl). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `done` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30 | `go_bit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29 | `rd_wr_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 28 | `fifo_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `mem_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_mem_d_ld0`
 
@@ -1022,11 +1909,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_l
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `mem_rd_wr_data0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_mem_d_ld1`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld1). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `mem_rd_wr_data1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_mem_d_ld2`
 
@@ -1034,11 +1929,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_l
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `mem_rd_wr_data2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_mem_d_ld3`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_ld3). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `mem_rd_wr_data3` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_mem_d_ld4`
 
@@ -1046,11 +1949,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_mem_d_l
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:0 | `mem_rd_wr_data4` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_rty_d_cnt`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_rty_d_cnt). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:0 | `rty_d_cnt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_seq_buf_cnt`
 
@@ -1058,11 +1969,22 @@ Name and offset are the vendor header's definition (struct member ce_lsi_seq_buf
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:0 | `seq_buf_cnt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_seq_buf_bt_d`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_seq_buf_bt_d). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30 | `sbuf_bdata_par` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29:18 | `sbdata_seq_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17:2 | `sbdata_rty_ptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1:0 | `sbdata_eop_pos` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_ack_lat_thr`
 
@@ -1070,11 +1992,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_ack_lat
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:0 | `ack_lat_thr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_nxt_rcv_seq_1_cntr`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_nxt_rcv_seq_1_cntr). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:0 | `nxt_rcv_seq_1_cntr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_unsp_dllp_rcvd`
 
@@ -1082,11 +2012,23 @@ Name and offset are the vendor header's definition (struct member ce_lsi_unsp_dl
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `dllp_rcvd_byte3` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:16 | `dllp_rcvd_byte2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `dllp_rcvd_byte1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `dllp_rcvd_byte0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_rcv_lk_ts_ctl`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_rcv_lk_ts_ctl). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1 | `frc_init_flw_ctl_dllp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `frc_dllp_perr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_phy_lyr_cfg`
 
@@ -1094,11 +2036,41 @@ Name and offset are the vendor header's definition (struct member ce_lsi_phy_lyr
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `phy_ts_md_enb` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30 | `fst_sim_md` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29 | `frc_dsbl_scram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 28 | `frc_extd_sync_bit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `unused_ctl_bits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `tx_ord_set_posam_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `tx_ord_set_byte_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `tx_ord_set_pream_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `tx_rdet_byp_md` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `tx_rdet_sf_md` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `tx_per_rplc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_phy_lyr_int_stat`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_phy_lyr_int_stat). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `phy_lyr_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `kchar_dllp_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ilgl_end_pos` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `lk_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `trn_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `edb_det` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `sdp_wo_end` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `stp_wo_end_edb` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ilgl_pad_pos` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `mult_sdp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `mult_stp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ilgl_sdp_pos` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ilgl_stp_pos` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_phy_lyr_int_stat_test`
 
@@ -1106,11 +2078,42 @@ Name and offset are the vendor header's definition (struct member ce_lsi_phy_lyr
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11 | `kchar_dllp_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ilgl_end_pos_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `lk_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `trn_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `edb_det_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `sdp_wo_end_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `stp_wo_end_edb_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ilgl_pad_pos_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `mult_sdp_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `mult_stp_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ilgl_sdp_pos_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ilgl_stp_pos_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_phy_lyr_int_mask`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_phy_lyr_int_mask). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `phy_lyr_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `kchar_dllp_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ilgl_end_pos_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `lk_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `trn_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `edb_det_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `sdp_wo_end_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `stp_wo_end_edb_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ilgl_pad_pos_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `mult_sdp_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `mult_stp_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ilgl_sdp_pos_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ilgl_stp_pos_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_rcv_phy_cfg`
 
@@ -1118,11 +2121,22 @@ Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `rcv_phy_ts_md` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17:16 | `elast_fifo_mk_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `rst_rcv_ln` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_rcv_phy_stat1`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_stat1). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 16 | `algn_stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `rcv_phy_stat_ltssm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_rcv_phy_stat2`
 
@@ -1130,11 +2144,26 @@ Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27 | `rcvd_dsbl_scram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26 | `rcvd_en_lpbk` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 25 | `rcvd_dsbl_lk` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 24 | `rcvd_hot_rst` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:16 | `rcvd_data_rt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `rcvd_fts_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `rcvd_lk_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_rcv_phy_stat3`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_stat3). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `pol_rvsl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `byte_sync_stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_rcv_phy_int_stat`
 
@@ -1142,11 +2171,24 @@ Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `rcv_phy_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `algn_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `elast_fifo_oflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `elast_fifo_uflow` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_rcv_phy_int_stat_test`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy_int_stat_test). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 2 | `algn_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `elast_fifo_oflow_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `elast_fifo_uflow_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_rcv_phy_int_mask`
 
@@ -1154,11 +2196,23 @@ Name and offset are the vendor header's definition (struct member ce_lsi_rcv_phy
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `rcv_phy_int_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `algn_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `elast_fifo_oflow_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `elast_fifo_uflow_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_tx_phy_cfg`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_cfg). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `frc_rcv_det` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `frc_ele_idl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_tx_phy_stat`
 
@@ -1166,11 +2220,34 @@ Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:28 | `neg_ln_wd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27 | `tx_phy_scrb_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26 | `tx_ln_rvsl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 25 | `tx_ts1_ts2_ln_pad` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 24 | `tx_ts1_ts2_lk_pad` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:0 | `tx_phy_fsm_st` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_tx_phy_int_stat`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_int_stat). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `any_unmask_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `rcvd_idle_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `rcvd_ts2_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `rcvd_ts1_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `skp_err` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `skp_dn_bk_bk` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `skp_ack_dec` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `skp_dn_dec` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `skp_trig` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `rcv_det_val_vld` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `tx_perr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_tx_phy_int_stat_test`
 
@@ -1178,11 +2255,38 @@ Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11 | `rcvd_idle_int_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `rcvd_ts2_int_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `rcvd_ts1_int_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `skp_err_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `skp_dn_bk_bk_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `skp_ack_dec_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `skp_dn_dec_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `skp_trig_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `rcv_det_val_vld_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `tx_perr_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_tx_phy_int_mask`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_int_mask). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `any_unmask_int_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `rcvd_idle_int_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `rcvd_ts2_int_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `rcvd_ts1_int_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `skp_err_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `skp_dn_bk_bk_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `skp_ack_dec_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `skp_dn_dec_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `skp_trig_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `rcv_det_val_vld_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `tx_perr_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_tx_phy_stat2`
 
@@ -1190,11 +2294,24 @@ Name and offset are the vendor header's definition (struct member ce_lsi_tx_phy_
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `tx_phy_rcvr_det_pres` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `tx_phy_rcvr_det_term_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_ltssm_cfg1`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg1). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `ltssm_ts_md` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17 | `lpbk_mst` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16 | `hgr_data_rt_sup` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `ltssm_8_to_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `ltssm_20_to_val` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_ltssm_cfg2`
 
@@ -1202,11 +2319,19 @@ Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_c
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `twelve_ms_timer` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_ltssm_cfg3`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg3). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `two_ms_timer` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_ltssm_cfg4`
 
@@ -1214,11 +2339,31 @@ Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_c
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `tx_trn_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:16 | `tx_data_rt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `tx_fts_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `lk_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_ltssm_cfg5`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_cfg5). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 12 | `rcvr_det_ts_md` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `poll_comp_dsbl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `txl0s_idle_to_txl0s_fts` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `rxl0s_fts_to_rec_rcvrlk` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `lpbk_ent_to_lpbk_act` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `lpbk_ent_to_lpbk_ext` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `lpbk_to_lpbk_exit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `l1_idle_to_rec_rcvrlock` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `l0_to_trn_ctl_rst` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `l0_to_lpbk` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_ltssm_stat1`
 
@@ -1226,11 +2371,28 @@ Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_s
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `rcv_ln_en_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `rcv_alg_cmd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `mst_ln_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `lk_op_rcv` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `lk_op_tx` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `ln_rev` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `lk_up_dn_stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:4 | `ltssm_st` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `cfg_lk_wd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_ltssm_stat2`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_stat2). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `tx_cmd_tx_phy` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `rcv_cmd_rcv_phy` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_ltssm_int_stat`
 
@@ -1238,11 +2400,50 @@ Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_i
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `ltssm_int_act` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `ltssm_intr_rcvd_skip_os` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `ltssm_intr_rcvd_fts` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `ltssm_intr_rcvd_ts2_recov` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `ltssm_intr_rcvd_8idle_data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `ltssm_intr_rcvd_idle_data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ltssm_intr_rcvd_tsx_poll` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `ltssm_intr_rcvd_tsx_inv` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `ltssm_intr_rcvd_eidle_exit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `ltssm_intr_rcvd_tsx_comp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `ltssm_intr_rcvd_tsx_lb` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `ltssm_intr_rcvd_tsx_dis` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ltssm_intr_rcvd_tsx_rst` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `ltssm_intr_rcvd_eidle` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `ltssm_intr_rcvd_ts2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ltssm_intr_rcvd_ts1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ltssm_intr_none` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_ltssm_int_stat_test`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_int_stat_test). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `ltssm_intr_rcvd_skip_os_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `ltssm_intr_rcvd_fts_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `ltssm_intr_rcvd_ts2_recov_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `ltssm_intr_rcvd_8idle_data_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `ltssm_intr_rcvd_idle_data_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ltssm_intr_rcvd_tsx_poll_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `ltssm_intr_rcvd_tsx_inv_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `ltssm_intr_rcvd_eidle_exit_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `ltssm_intr_rcvd_tsx_comp_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `ltssm_intr_rcvd_tsx_lb_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `ltssm_intr_rcvd_tsx_dis_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ltssm_intr_rcvd_tsx_rst_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `ltssm_intr_rcvd_eidle_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `ltssm_intr_rcvd_ts2_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ltssm_intr_rcvd_ts1_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ltssm_intr_none_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_ltssm_int_mask`
 
@@ -1250,11 +2451,45 @@ Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_i
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `ltssm_int_act_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `ltssm_intr_rcvd_skip_os_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `ltssm_intr_rcvd_fts_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `ltssm_intr_rcvd_ts2_recov_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `ltssm_intr_rcvd_8idle_data_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `ltssm_intr_rcvd_idle_data_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `ltssm_intr_rcvd_tsx_poll_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `ltssm_intr_rcvd_tsx_inv_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `ltssm_intr_rcvd_eidle_exit_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `ltssm_intr_rcvd_tsx_comp_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `ltssm_intr_rcvd_tsx_lb_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `ltssm_intr_rcvd_tsx_dis_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ltssm_intr_rcvd_tsx_rst_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `ltssm_intr_rcvd_eidle_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `ltssm_intr_rcvd_ts2_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ltssm_intr_rcvd_ts1_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ltssm_intr_none_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_ltssm_stat_wr_en`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_ltssm_stat_wr_en). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 10 | `wr_en_ltssm_stat2_31_16` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `wr_en_ltssm_stat2_15_0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `wr_en_ltssm_stat1_31_16` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7 | `wr_en_ltssm_stat1_15` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `wr_en_ltssm_stat1_14` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `wr_en_ltssm_stat1_13` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `wr_en_ltssm_stat1_12` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `wr_en_ltssm_stat1_11` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `wr_en_ltssm_stat1_10` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `wr_en_ltssm_stat1_9_4` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `wr_en_ltssm_stat1_3_0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_gb_cfg1`
 
@@ -1280,11 +2515,38 @@ Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg2
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:30 | `tx_vlt_pls_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29:28 | `tx_vlt_mux_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:25 | `tx_rs_fl_slw_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 24:22 | `tx_pre_eph_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 21:18 | `tx_vlt_sw_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17:16 | `tx_pll_zero_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:14 | `tx_pll_pl_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13:12 | `rcv_pll_zero_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:10 | `rcv_pll_pl_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:6 | `rcv_eq_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `ohm_50_75_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `rtrim_en` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:2 | `tx_term` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1:0 | `rvc_term` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_gb_cfg3`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg3). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 26 | `out_bias_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 25:24 | `tx_rcvr_det_win` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23 | `tx_hlf_rt_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `tx_pll_fdbk_div` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19 | `rcv_hlf_rt_ctl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `rcv_pll_fdbk_div` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `bit_lck_tm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_gb_cfg4`
 
@@ -1292,11 +2554,20 @@ Name and offset are the vendor header's definition (struct member ce_lsi_gb_cfg4
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 19:0 | `rcv_pll_lk_tm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_gb_stat`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_gb_stat). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `rcvd_elec_idle` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `bit_sync_dn_stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_gb_int_stat`
 
@@ -1304,11 +2575,20 @@ Name and offset are the vendor header's definition (struct member ce_lsi_gb_int_
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `glb_unmsk_int` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `byte_sync_stat_chg` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_gb_int_stat_test`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_gb_int_stat_test). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:0 | `byte_sync_stat_chg_test` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_gb_int_mask`
 
@@ -1316,11 +2596,21 @@ Name and offset are the vendor header's definition (struct member ce_lsi_gb_int_
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `glb_unmsk_int_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `byte_sync_stat_chg_mask` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `lsi_gb_pwr_dn1`
 
 Name and offset are the vendor header's definition (struct member ce_lsi_gb_pwr_dn1). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 4096.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `tx_pwr_dn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `rcv_ln_pwr_dn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `lsi_gb_pwr_dn2`
 
@@ -1328,45 +2618,150 @@ Name and offset are the vendor header's definition (struct member ce_lsi_gb_pwr_
 
 Array of 2 registers, stride 4096.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 21 | `pwe_dn_clk_buf` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 20 | `pwr_dn_rest_trm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:16 | `tx_pll_pwr_dn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `rvc_rxl0s_pwr_dn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `crm_debug_mux`
 
 Name and offset are the vendor header's definition (struct member ce_crm_debug_mux). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_grp7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_grp6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_grp5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_grp4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_grp3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_grp2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_grp1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_grp0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `crm_ssp_err_cmd_wrd`
 
 Name and offset are the vendor header's definition (struct member ce_crm_ssp_err_cmd_wrd). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `cmd_wrd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `crm_ssp_err_addr`
 
 Name and offset are the vendor header's definition (struct member ce_crm_ssp_err_addr). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `cmd_wrd_valid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 53:0 | `pkt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `crm_ssp_err_syn`
 
 Name and offset are the vendor header's definition (struct member ce_crm_ssp_err_syn). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 25:24 | `syn_mbe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17:16 | `syn_sbe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `syn_hi` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `syn_lo` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `cxm_dyn_credit_status`
 
 Name and offset are the vendor header's definition (struct member ce_cxm_dyn_credit_status). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 45:40 | `ssp_rsp_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 37:32 | `ssp_req_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `ure_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `ure_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `adm_req_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `adm_req_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `adm_rsp_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `adm_rsp_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `dre_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `dre_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `cxm_last_credit_status`
 
 Name and offset are the vendor header's definition (struct member ce_cxm_last_credit_status). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 44:40 | `ssp_rsp_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 36:32 | `ssp_req_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `ure_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `ure_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `adm_req_credits_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `adm_req_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `adm_rsp_credits_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `adm_rsp_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `dre_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `dre_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `cxm_credit_limit`
 
 Name and offset are the vendor header's definition (struct member ce_cxm_credit_limit). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 14:12 | `ure_credit_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `adm_req_credit_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `adm_rsp_credit_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `dre_credit_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `cxm_force_credit`
 
 Name and offset are the vendor header's definition (struct member ce_cxm_force_credit). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3 | `ure_force_credit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `adm_rsp_force_credit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `adm_req_force_credit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `dre_force_credit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `cxm_disable_bypass`
 
 Name and offset are the vendor header's definition (struct member ce_cxm_disable_bypass). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `cxm_debug_mux`
 
 Name and offset are the vendor header's definition (struct member ce_cxm_debug_mux). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dtl_dtdr_credit_limit`
 
@@ -1374,11 +2769,23 @@ Name and offset are the vendor header's definition (struct member ce_dtl_dtdr_cr
 
 Array of 2 registers, stride 8192.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:8 | `dmscl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:4 | `drscl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `drqcl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dtl_dtdr_credit_force`
 
 Name and offset are the vendor header's definition (struct member ce_dtl_dtdr_credit_force). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 8192.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 2 | `dmscf` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `drscf` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `drqcf` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dtl_dyn_credit_status`
 
@@ -1386,11 +2793,23 @@ Name and offset are the vendor header's definition (struct member ce_dtl_dyn_cre
 
 Array of 2 registers, stride 8192.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:8 | `dmscc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:4 | `drscc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `drqcc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dtl_dtl_last_credit_stat`
 
 Name and offset are the vendor header's definition (struct member ce_dtl_dtl_last_credit_stat). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 8192.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:8 | `dmslc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:4 | `drslc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `drqlc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dtl_dtl_ctrl`
 
@@ -1404,11 +2823,34 @@ Name and offset are the vendor header's definition (struct member ce_dtl_debug_s
 
 Array of 2 registers, stride 8192.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `utl_utl_ctrl`
 
 Name and offset are the vendor header's definition (struct member ce_utl_utl_ctrl). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2 registers, stride 8192.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `dllp_hi_pri` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `utl_debug_sel`
 
@@ -1416,17 +2858,60 @@ Name and offset are the vendor header's definition (struct member ce_utl_debug_s
 
 Array of 2 registers, stride 8192.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_dyn_credit_status`
 
 Name and offset are the vendor header's definition (struct member ce_ure_dyn_credit_status). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 18:16 | `adm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:12 | `cxm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:8 | `dre` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:4 | `dtl2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `dtl1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_last_credit_status`
 
 Name and offset are the vendor header's definition (struct member ce_ure_last_credit_status). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 18:16 | `adm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:12 | `cxm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:8 | `dre` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:4 | `dtl2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `dtl1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_credit_limit`
 
 Name and offset are the vendor header's definition (struct member ce_ure_credit_limit). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 18:16 | `adm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:12 | `cxm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:8 | `dre` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:4 | `dtl2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `dtl1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_control`
 
@@ -1455,21 +2940,83 @@ Name and offset are the vendor header's definition (struct member ce_ure_control
 
 Name and offset are the vendor header's definition (struct member ce_ure_status). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 13 | `cdat_oflow2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `chdr_oflow2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `ndat_oflow2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `nhdr_oflow2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `pdat_oflow2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `phdr_oflow2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `cdat_oflow1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `chdr_oflow1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `ndat_oflow1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `nhdr_oflow1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `pdat_oflow1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `phdr_oflow1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_debug_sel`
 
 Name and offset are the vendor header's definition (struct member ce_ure_debug_sel). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_pcie_debug_sel`
 
 Name and offset are the vendor header's definition (struct member ce_ure_pcie_debug_sel). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_ssp_err_cmd_wrd`
 
 Name and offset are the vendor header's definition (struct member ce_ure_ssp_err_cmd_wrd). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `cmd_wrd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_ssp_err_addr`
 
 Name and offset are the vendor header's definition (struct member ce_ure_ssp_err_addr). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `cmd_wrd_valid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 53:3 | `pkt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_page_map`
 
@@ -1478,6 +3025,7 @@ Upstream request engine page size map. The provider clears the page-size field a
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 6:4 | `pagesize` | established | ure_pagesize (4k=0, 16k=1, 64k=2, 128k=3, 256k=4) | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
+| 2 | `man_par_enable` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 1 | `ate40_enable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 | 0 | `ate3240_enable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 
@@ -1486,6 +3034,11 @@ Upstream request engine page size map. The provider clears the page-size field a
 Upstream request engine direct map, one per port. For 32-bit direct DMA the provider stores the target's coretalk address with the low 30 bits cleared (a 1 GiB-aligned base), reads it back to flush, and refcounts users: a second user needs the same base. Name and offset are the vendor header's definition (struct member ce_ure_dir_map). The header gives no access direction or reset value; access rw: the provider writes the base and reads it back to flush (the linux-5.3 provider).
 
 Array of 2 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 53:30 | `dir_offset` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `msi_dbl_wrd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_pipe_sel1`
 
@@ -1549,93 +3102,241 @@ Name and offset are the vendor header's definition (struct member ce_ure_pipe_ma
 
 Name and offset are the vendor header's definition (struct member ce_ure_pcie1_credits_sent). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 59:48 | `cdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 47:40 | `chdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 39:28 | `ndat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:20 | `nhdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:8 | `pdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `phdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_pcie1_credits_used`
 
 Name and offset are the vendor header's definition (struct member ce_ure_pcie1_credits_used). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 59:48 | `cdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 47:40 | `chdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 39:28 | `ndat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:20 | `nhdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:8 | `pdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `phdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_pcie1_credit_limit`
 
 Name and offset are the vendor header's definition (struct member ce_ure_pcie1_credit_limit). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 42:40 | `mps` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 39:28 | `ndat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:20 | `nhdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:8 | `pdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `phdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_pcie2_credits_sent`
 
 Name and offset are the vendor header's definition (struct member ce_ure_pcie2_credits_sent). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 59:48 | `cdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 47:40 | `chdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 39:28 | `ndat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:20 | `nhdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:8 | `pdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `phdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_pcie2_credits_used`
 
 Name and offset are the vendor header's definition (struct member ce_ure_pcie2_credits_used). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 59:48 | `cdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 47:40 | `chdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 39:28 | `ndat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:20 | `nhdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:8 | `pdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `phdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_pcie2_credit_limit`
 
 Name and offset are the vendor header's definition (struct member ce_ure_pcie2_credit_limit). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 42:40 | `mps` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 39:28 | `ndat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:20 | `nhdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:8 | `pdat_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `phdr_credits` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_pcie_force_credit`
 
 Name and offset are the vendor header's definition (struct member ce_ure_pcie_force_credit). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7 | `ndat_credit2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `nhdr_credit2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `pdat_credit2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `phdr_credit2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `ndat_credit1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `nhdr_credit1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `pdat_credit1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `phdr_credit1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_rd_tnum_val`
 
 Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_val). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `valid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_rd_tnum_rsp_rcvd`
 
 Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_rsp_rcvd). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `rsp_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_rd_tnum_esent_timer`
 
 Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_esent_timer). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `esent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_rd_tnum_error`
 
 Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_error). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_rd_tnum_first_cl`
 
 Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_first_cl). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `first_cl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_rd_tnum_link_buf`
 
 Name and offset are the vendor header's definition (struct member ce_ure_rd_tnum_link_buf). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `link_buf` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_wr_tnum_val`
 
 Name and offset are the vendor header's definition (struct member ce_ure_wr_tnum_val). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `valid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_sram_err_addr0`
 
 Name and offset are the vendor header's definition (struct member ce_ure_sram_err_addr0). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 44:36 | `ups_dat2_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 32:24 | `ups_hdr2_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 20:12 | `ups_dat1_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8:0 | `ups_hdr1_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_sram_err_addr1`
 
 Name and offset are the vendor header's definition (struct member ce_ure_sram_err_addr1). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 37:32 | `rspq_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29:24 | `rci_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:12 | `ate3240_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:0 | `ate40_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_sram_err_addr2`
 
 Name and offset are the vendor header's definition (struct member ce_ure_sram_err_addr2). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 16:8 | `dns_dat_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:0 | `dns_hdr_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_sram_rd_addr0`
 
 Name and offset are the vendor header's definition (struct member ce_ure_sram_rd_addr0). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `ups_hdr1_pipe3_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:16 | `ups_hdr1_pipe2_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `ups_hdr1_pipe1_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `ups_hdr1_pipe0_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_sram_rd_addr1`
 
 Name and offset are the vendor header's definition (struct member ce_ure_sram_rd_addr1). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 37:32 | `rspq_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31:24 | `ups_hdr2_pipe3_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:16 | `ups_hdr2_pipe2_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `ups_hdr2_pipe1_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `ups_hdr2_pipe0_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_sram_rd_addr2`
 
 Name and offset are the vendor header's definition (struct member ce_ure_sram_rd_addr2). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 6:0 | `dns_hdr_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_sram_wr_addr0`
 
 Name and offset are the vendor header's definition (struct member ce_ure_sram_wr_addr0). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `ups_hdr1_pipe3_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:16 | `ups_hdr1_pipe2_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `ups_hdr1_pipe1_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `ups_hdr1_pipe0_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_sram_wr_addr1`
 
 Name and offset are the vendor header's definition (struct member ce_ure_sram_wr_addr1). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `ups_hdr2_pipe3_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:16 | `ups_hdr2_pipe2_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `ups_hdr2_pipe1_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `ups_hdr2_pipe0_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_sram_wr_addr2`
 
 Name and offset are the vendor header's definition (struct member ce_ure_sram_wr_addr2). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 13:8 | `rspq_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:0 | `dns_hdr_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_buf_flush10`
 
@@ -1706,11 +3407,19 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_u
 
 Array of 512 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_ups_dat1_data127_64`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_ups_dat1_data127_64). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 512 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_ups_dat1_parity`
 
@@ -1718,11 +3427,20 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_u
 
 Array of 512 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_ups_hdr1_data63_0`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_ups_hdr1_data63_0). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 512 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:32 | `dw2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31:0 | `dw3` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_ups_hdr1_data127_64`
 
@@ -1730,11 +3448,33 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_u
 
 Array of 512 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `db5` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 62:61 | `fmt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 60:56 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 55 | `db4` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `tc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 51:48 | `db3_0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 47 | `td` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46 | `ep` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 45:44 | `attr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 43 | `unsup` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42 | `align` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 41:32 | `length` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31:16 | `id` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `byte6` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `byte7` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_ups_hdr1_parity`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_ups_hdr1_parity). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 512 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_ups_dat2_data63_0`
 
@@ -1742,11 +3482,19 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_u
 
 Array of 512 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_ups_dat2_data127_64`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_ups_dat2_data127_64). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 512 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_ups_dat2_parity`
 
@@ -1754,11 +3502,20 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_u
 
 Array of 512 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_ups_hdr2_data63_0`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_ups_hdr2_data63_0). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 512 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:32 | `dw2` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31:0 | `dw3` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_ups_hdr2_data127_64`
 
@@ -1766,11 +3523,33 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_u
 
 Array of 512 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `db5` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 62:61 | `fmt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 60:56 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 55 | `db4` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `tc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 51:48 | `db3_0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 47 | `td` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46 | `ep` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 45:44 | `attr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 43 | `unsup` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42 | `align` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 41:32 | `length` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31:16 | `id` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `byte6` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `byte7` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_ups_hdr2_parity`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_ups_hdr2_parity). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 512 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_dns_dat_data63_0`
 
@@ -1778,11 +3557,19 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_d
 
 Array of 512 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_dns_dat_data127_64`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_dns_dat_data127_64). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 512 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_dns_dat_parity`
 
@@ -1790,11 +3577,21 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_d
 
 Array of 512 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_dns_hdr_data31_0`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_dns_hdr_data31_0). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 64 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `reqid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `tag` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:0 | `addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_dns_hdr_data95_32`
 
@@ -1802,11 +3599,32 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_d
 
 Array of 64 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `db5` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 62:61 | `fmt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 60:56 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 55 | `db4` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `tc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 51:48 | `db3_0` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 47 | `td` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46 | `ep` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 45:44 | `attr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 41:32 | `length` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31:16 | `id` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `stat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `bcm` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:0 | `byte_count` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_dns_hdr_parity`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_dns_hdr_parity). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 64 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 5:0 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_rci_data41_0`
 
@@ -1814,11 +3632,29 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_r
 
 Array of 64 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 41:30 | `length` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29 | `port` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 28 | `ro` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27 | `nosnoop` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `tc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:8 | `reqid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `tag` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_maint_rci_data69_42`
 
 Name and offset are the vendor header's definition (struct member ce_ure_maint_rci_data69_42). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 64 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:24 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:14 | `ups_buf` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `merge` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:7 | `next` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:0 | `saddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_maint_rspq`
 
@@ -1826,11 +3662,20 @@ Name and offset are the vendor header's definition (struct member ce_ure_maint_r
 
 Array of 64 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 6 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:0 | `tnum` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_maint_bap_buf_data63_0`
 
 Name and offset are the vendor header's definition (struct member ce_adm_maint_bap_buf_data63_0). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 258 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `adm_maint_bap_buf_data127_64`
 
@@ -1838,11 +3683,19 @@ Name and offset are the vendor header's definition (struct member ce_adm_maint_b
 
 Array of 258 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `adm_maint_bap_buf_parity`
 
 Name and offset are the vendor header's definition (struct member ce_adm_maint_bap_buf_parity). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 258 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `ure_ate40`
 
@@ -1850,71 +3703,202 @@ Upstream request engine 40-bit address translation entries, 4096 entries. The pr
 
 Array of 4096 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 61:60 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 53:26 | `addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `ure_ate3240`
 
 Upstream request engine 32/40-bit address translation entries, 2048 entries. Entries 0 to 31 serve port 1 and 32 to 63 port 2 for 16 GiB super-page mappings; entries 64 and up map the 32-bit window in 256 KiB pages from bus address 0. Same entry layout as ce_ure_ate40, and message-signalled interrupt capable. Name and offset are the vendor header's definition (struct member ce_ure_ate3240). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 2048 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 62 | `msi` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 61:60 | `parity` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 53:12 | `addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_dyn_credit_status1`
 
 Name and offset are the vendor header's definition (struct member ce_dre_dyn_credit_status1). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30:28 | `cxm_credit_count` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:24 | `ure_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:16 | `ure_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13:8 | `ssp_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:0 | `ssp_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_dyn_credit_status2`
 
 Name and offset are the vendor header's definition (struct member ce_dre_dyn_credit_status2). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 45:40 | `rspbuf_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 37:32 | `rspbuf_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29:24 | `rspbuf_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `adm_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:8 | `dtl1_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `dtl0_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_last_credit_status1`
 
 Name and offset are the vendor header's definition (struct member ce_dre_last_credit_status1). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30:28 | `cxm_credit_count` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:24 | `ure_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:16 | `ure_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13:8 | `ssp_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:0 | `ssp_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_last_credit_status2`
 
 Name and offset are the vendor header's definition (struct member ce_dre_last_credit_status2). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 45:40 | `rspbuf_credit_used` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 37:32 | `rspbuf_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29:24 | `rspbuf_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `adm_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:8 | `dtl1_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `dtl0_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_credit_limit1`
 
 Name and offset are the vendor header's definition (struct member ce_dre_credit_limit1). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 26:24 | `cxm_credit_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:16 | `ure_credit_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13:8 | `ssp_fifo_credit_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:0 | `ssp_credit_limit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_credit_limit2`
 
 Name and offset are the vendor header's definition (struct member ce_dre_credit_limit2). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 37:32 | `rspbuf_credit_sent` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 29:24 | `rspbuf_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `adm_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:8 | `dtl1_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `dtl0_credit_rcvd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_force_credit1`
 
 Name and offset are the vendor header's definition (struct member ce_dre_force_credit1). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1 | `ure_force_credit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ssp_force_credit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_force_credit2`
 
 Name and offset are the vendor header's definition (struct member ce_dre_force_credit2). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `rspbuf_force_credit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_debug_mux1`
 
 Name and offset are the vendor header's definition (struct member ce_dre_debug_mux1). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_debug_mux2`
 
 Name and offset are the vendor header's definition (struct member ce_dre_debug_mux2). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 62:60 | `debug_nib7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 58:56 | `debug_port7_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 54:52 | `debug_nib6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 50:48 | `debug_port6_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 46:44 | `debug_nib5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 42:40 | `debug_port5_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 38:36 | `debug_nib4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 34:32 | `debug_port4_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 30:28 | `debug_nib3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `debug_port3_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 22:20 | `debug_nib2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `debug_port2_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `debug_nib1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10:8 | `debug_port1_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `debug_nib0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `debug_port0_sel` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_ssp_err_cmd_wrd`
 
 Name and offset are the vendor header's definition (struct member ce_dre_ssp_err_cmd_wrd). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `cmd_wrd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_ssp_err_addr`
 
 Name and offset are the vendor header's definition (struct member ce_dre_ssp_err_addr). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `cmd_wrd_valid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 55:0 | `pkt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_comp_err_cmd_wrd`
 
 Name and offset are the vendor header's definition (struct member ce_dre_comp_err_cmd_wrd). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `cmd_wrd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_comp_err_addr`
 
 Downstream request engine completion error address. The provider ORs zero into it at attach, after setting the interrupt and error summary alias bits, so the value is read and written back unchanged. Name and offset are the vendor header's definition (struct member ce_dre_comp_err_addr). The header gives no access direction or reset value; access rw: the provider reads it, ORs in zero and writes it back (the linux-5.3 provider).
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `comp_err_valid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 31:0 | `pkt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_req_status`
 
 Name and offset are the vendor header's definition (struct member ce_dre_req_status). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `tnum_in_use` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_config1`
 
@@ -1922,6 +3906,10 @@ Name and offset are the vendor header's definition (struct member ce_dre_config1
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 10 | `force_rcb_4dw_rd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9 | `sup_ure_rsp_p_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `sup_wrt_rsp_p_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6:4 | `addr_mode` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 | 3 | `sup_io_comp_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 | 2 | `sup_config_comp_error` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
 | 1 | `dyn_ro_enable` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioce.h, tioce_provider.h, arch/ia64/sn/pci/tioce_provider.c |  |
@@ -1930,6 +3918,11 @@ Name and offset are the vendor header's definition (struct member ce_dre_config1
 ### Register `dre_config2`
 
 Name and offset are the vendor header's definition (struct member ce_dre_config2). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1 | `sup_dsbuf_data_p_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `sup_dsbuf_head_p_error` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_config_req_status`
 
@@ -1946,9 +3939,27 @@ Name and offset are the vendor header's definition (struct member ce_dre_config_
 
 Name and offset are the vendor header's definition (struct member ce_dre_dyn_fifo). The header gives no access direction or reset value; access is recorded as unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 40:36 | `us_wrtrsp_queue_rdaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 32:28 | `us_wrtrsp_queue_wrtaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 26:24 | `us_ure_queue_rdaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 18:16 | `us_ure_queue_wrtaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:8 | `ds_head_queue_rdaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4:0 | `ds_head_queue_wrtaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_last_fifo`
 
 Name and offset are the vendor header's definition (struct member ce_dre_last_fifo). The header gives no access direction or reset value; access is recorded as unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 40:36 | `us_wrtrsp_queue_rdaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 32:28 | `us_wrtrsp_queue_wrtaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:24 | `us_ure_queue_rdaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:16 | `us_ure_queue_wrtaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:8 | `ds_head_queue_rdaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4:0 | `ds_head_queue_wrtaddr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_maint_ds_head_q_data63_0`
 
@@ -1956,11 +3967,19 @@ Name and offset are the vendor header's definition (struct member ce_dre_maint_d
 
 Array of 32 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_maint_ds_head_q_data127_64`
 
 Name and offset are the vendor header's definition (struct member ce_dre_maint_ds_head_q_data127_64). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 32 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_maint_ds_head_q_parity`
 
@@ -1968,11 +3987,19 @@ Name and offset are the vendor header's definition (struct member ce_dre_maint_d
 
 Array of 32 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_maint_ds_data_q_data63_0`
 
 Name and offset are the vendor header's definition (struct member ce_dre_maint_ds_data_q_data63_0). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_maint_ds_data_q_data127_64`
 
@@ -1980,11 +4007,19 @@ Name and offset are the vendor header's definition (struct member ce_dre_maint_d
 
 Array of 256 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_maint_ds_data_q_parity`
 
 Name and offset are the vendor header's definition (struct member ce_dre_maint_ds_data_q_parity). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 256 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 8:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_maint_ure_us_rsp_q_data63_0`
 
@@ -1992,11 +4027,19 @@ Name and offset are the vendor header's definition (struct member ce_dre_maint_u
 
 Array of 8 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_maint_ure_us_rsp_q_data127_64`
 
 Name and offset are the vendor header's definition (struct member ce_dre_maint_ure_us_rsp_q_data127_64). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 8 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `dre_maint_ure_us_rsp_q_parity`
 
@@ -2004,11 +4047,583 @@ Name and offset are the vendor header's definition (struct member ce_dre_maint_u
 
 Array of 8 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `dre_maint_us_wrt_rsp`
 
 Name and offset are the vendor header's definition (struct member ce_dre_maint_us_wrt_rsp). The header gives no access direction or reset value; access is recorded as unknown.
 
 Array of 32 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11:0 | `data` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `hst_id_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `did` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `svi` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `hst_cmd_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 10 | `idis` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `sen` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `pen` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `bme` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `mde` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ide` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `hst_stat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `dpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `sse` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `rma` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `rta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `sta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `mdpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `clist` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `istat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `hst_ccr_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:8 | `ccd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `rid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `hst_cls_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `size` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `hst_htr_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_id_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `did` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `svi` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_cmd_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 10 | `idis` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `sen` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `pen` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `bme` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `mde` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ide` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_stat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `dpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `sse` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `rma` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `rta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `sta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `mdpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `clist` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `istat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_ccr_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:8 | `ccd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `rid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_cls_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `size` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_htr_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_bus_id_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `subbn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `sbn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `pbn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_iolb_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:8 | `iolimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `iobase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_secstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `dpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `rse` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `rma` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `rta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `sta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `mdpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_memlimit_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `memlimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `membase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_pmemlimit_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `pmemlimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `pmembase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_pmemubase_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `pmemubase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_pmemulimit_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `pmemulimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_ioulb_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `ioulimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `ioubase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_cptr_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `cptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_bctrl_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 6 | `sbr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `sen` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `per` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_pcap_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 29:25 | `imn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 24 | `si` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:20 | `dpt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:16 | `version` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `next` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `capid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_dcap_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:18 | `csp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `hpip` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:9 | `elal1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8:6 | `elal` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `etfs` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4:3 | `pfs` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `mpss` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_dcon_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 14:12 | `mrrs` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `etfe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:5 | `mps` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `urre` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `fere` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `nere` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `cere` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_dstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3 | `urd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `fed` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ned` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ced` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_lcap_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `pn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17:15 | `l1el` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `l0el` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:10 | `aspms` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:4 | `mlw` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `mls` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_lcon_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7 | `es` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `ccc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `rl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ld` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `rcb` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1:0 | `aspmc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_lstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 12 | `scc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `lt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `te` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:4 | `lw` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `ls` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_scap_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:19 | `psn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16:15 | `spls` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:7 | `splv` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `hpc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `hps` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `pip` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `aip` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `msp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `pcp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `abp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_scon_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 10 | `pcc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:8 | `pic` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:6 | `aic` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `hpie` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ccie` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `pdce` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `msce` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `pfde` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `abpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_sstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 6 | `pds` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `mss` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `cc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `pdc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `msc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `pfd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `abp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_rcon_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3 | `pie` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `sefee` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `senee` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `secee` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb1_rstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 17 | `pp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16 | `ps` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `pri` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_id_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `did` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `svi` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_cmd_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 10 | `idis` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `sen` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `pen` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `bme` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `mde` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ide` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_stat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `dpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `sse` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `rma` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `rta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `sta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `mdpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `clist` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `istat` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_ccr_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:8 | `ccd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `rid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_cls_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `size` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_htr_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `type` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_bus_id_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `subbn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `sbn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `pbn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_iolb_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:8 | `iolimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `iobase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_secstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `dpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14 | `rse` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13 | `rma` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12 | `rta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `sta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `mdpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_memlimit_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `memlimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `membase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_pmemlimit_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `pmemlimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `pmembase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_pmemubase_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `pmemubase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_pmemulimit_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `pmemulimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_ioulb_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `ioulimit` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `ioubase` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_cptr_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `cptr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_bctrl_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 6 | `sbr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `sen` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `per` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_pcap_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 29:25 | `imn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 24 | `si` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 23:20 | `dpt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 19:16 | `version` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:8 | `next` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:0 | `capid` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_dcap_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:18 | `csp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `hpip` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:9 | `elal1` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8:6 | `elal` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `etfs` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4:3 | `pfs` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `mpss` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_dcon_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 14:12 | `mrrs` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 8 | `etfe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:5 | `mps` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `urre` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `fere` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `nere` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `cere` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_dstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3 | `urd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `fed` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `ned` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `ced` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_lcap_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `pn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 17:15 | `l1el` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:12 | `l0el` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:10 | `aspms` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:4 | `mlw` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `mls` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_lcon_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7 | `es` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `ccc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `rl` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ld` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `rcb` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1:0 | `aspmc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_lstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 12 | `scc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11 | `lt` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 10 | `te` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:4 | `lw` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3:0 | `ls` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_scap_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:19 | `psn` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16:15 | `spls` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:7 | `splv` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 6 | `hpc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `hps` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `pip` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `aip` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `msp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `pcp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `abp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_scon_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 10 | `pcc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 9:8 | `pic` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 7:6 | `aic` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `hpie` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `ccie` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `pdce` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `msce` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `pfde` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `abpe` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_sstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 6 | `pds` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5 | `mss` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 4 | `cc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 3 | `pdc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `msc` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `pfd` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `abp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_rcon_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3 | `pie` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2 | `sefee` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 1 | `senee` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `secee` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `ppb2_rstat_comp`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 17 | `pp` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 16 | `ps` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:0 | `pri` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ## Enums
 

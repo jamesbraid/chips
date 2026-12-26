@@ -5,7 +5,7 @@ Also known as / searched as: TIOCE, TIO CE, TIO PCI Express bridge, CE bridge, `
 Mode: **no-spec**. The TIOCE is a dual-port **PCI Express bridge** of the TIO generation: widget part number `0xce00`, source id 1, revision A = 1.
 No specification is held. What the register header calls the CE ("CE Programmer's Reference Overview" is its source document) and the provider code
 show the following. All facts are SGI's Linux Altix platform code (linux-5.3 pin 4d856f72c10e), so they are **established** as software definitions, never as
-measurements. Registers: [registers.md](registers.md) (262 register entries, 20 of them with field layouts, and 32 named constants).
+measurements. Registers: [registers.md](registers.md) (324 register entries, 314 of them with field layouts, and 32 named constants).
 
 ## What the code says it is
 
@@ -102,3 +102,18 @@ Checklist: complete
 Last read at 2968f71f4f19 on 2026-12-24: 2 gaps fixed, 5 hardware-only, 0 model approximations listed below.
 
 No QEMU model of the TIOCE exists at sgi-origami d21ddde88792, so no model approximations are listed.
+
+## SGI's IST register table
+
+SGI's IST 3.24 disc carries a register table for the TIO, design revision 01, pinned by path in the root as
+`ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/tio_01_mmrs.pm`. It gives names, addresses, fields and a reset column, but no
+access direction and no width (widths are the widest aligned access that holds the fields). It is SGI's own design data, so what it
+adds is rated established; where the shipped part's Linux header differs, the header is kept and the register's notes say so.
+Its reset column is zero in all 13087 fields, including the part numbers of the identification registers that are
+hard-wired to a nonzero value, so no reset value was taken from it.
+
+All 434 TIOCE registers of the table are here (offsets are the node offset less `0x3000_0000`), including the configuration
+headers of the host bridge and the two virtual PCI-to-PCI bridges at `0x400_0000`. The table gives no widths: those of the
+configuration registers follow the PCI header layout (inferred). One address differs by name (`adm_pcie_debug_sel`), and two
+diagnostic buffer ports start 16 and 32 bytes lower in the table. The compare's remaining field rows are bits the header defines
+and the table lacks, most on the alias registers, and the finer split of the two pipe selectors.
