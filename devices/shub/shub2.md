@@ -455,7 +455,7 @@ The register layout is under `ptc` in [registers.shub2.md](registers.shub2.md#re
 
 **Completion.** The kernel waits only until the pending write count, bits 61:56 of its processor slice's `pio_write_status`, is zero (Linux v5.3 `setup.c:678-684`), so the purge must be complete on the target by then. If `WRITE_DEADLOCK` (bit 1) is set it reads the status alias and repeats the stores one node at a time (`ptc_deadlock.S:42-89`); with an idle status of zero that path does not run. It touches no other purge register on SHub 2: it has no second word and never writes `ptc_parms`, which the PROM does (`0x101a_0100`).
 
-**Open.** The PROM's register-name table lists `SH2_PTC` at `0x101a_0000`, with fields `START` 63, `VPN` 60:12, `PS` 7:2 and `A` 0 and no region identifier field. No code in `shub2snprom` 10.54 loads either `PTC` offset as an immediate (the same scan finds the two loads of `PTC_PARMS`). Whether the chip also decodes `0x101a_0000` is unknown. A SHub 2 register description, or a purge on hardware, would settle it and the effects above.
+**The register at `0x101a_0000`.** SGI's IST 3.24 register table and the PROM's register-name table both list `SH2_PTC` at `0x101a_0000`, with `START` 63, `VPN` 60:12, `PS` 7:2, `A` 0 and no region identifier field (`ptc_mmr` in the register file; **established** as the design). The IST table lists nothing at `0x1_7000_0000`, the offset the kernel stores to (`ptc`). No code in `shub2snprom` 10.54 loads either `PTC` offset as an immediate (the same scan finds the two loads of `PTC_PARMS`). Whether the shipped chip accepts stores at `0x101a_0000` is unknown; a purge on hardware would settle it and the effects above.
 
 ## Verification of sections 1 to 4
 
