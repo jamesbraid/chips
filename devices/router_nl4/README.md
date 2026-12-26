@@ -232,6 +232,26 @@ Questions asked by people modelling a router for the Altix 350 and Bx2 PROMs (SH
   `0x000e` (the first `0x000e` comes from the module-id step, which asks for the slab only for some brick type letters). Established for the access sequence and the requests; **established** for the reply framing, which comes from our notes on the SN2 L1 PROM 1.62.1, not from a capture of a router answering; status bits of `0x30` and `0x40` other than bit 0 are unknown. Sources: [the mailbox section](../../software/firmware/snprom/numalink-neighbours.md#the-routers-l1-mailbox-s2-row-6) and, for each request's reply, the sysco repository's `software/firmware/l1/sn2-prom-link-1.62.1.md`.
 - **Where does a NL4 router's slot and geoid come from during discovery?** From the router's own system controller, not from the router ASIC and not from its port or position: the PROM sends request `0x0003` (module: rack and bay and brick type, packed into bits 31:0), `0x0013` (slot, low 4 bits into bits 45:42) and `0x000e` (slab, low 4 bits into bits 35:32) through the mailbox above and builds the geoid from them with kind 3. The only things taken from the ASIC are the part number, the entry port and `POSITION` (which picks the router's role, not its identity). A non-zero `SCRATCH0` (`0x1000`) read first means "already advertised": the PROM then uses that word instead of asking. Established; see [the object-count page](../../software/firmware/snprom/numalink-object-count.md#where-a-routers-identity-comes-from-established).
 
+## Read on a real R-brick
+
+The router of an Altix 350, with the SHub on port A, was read over the L2 and with SGI's `errdmp`, one dump with the
+machine at the EFI shell on SAL 4.56. The readings are reported by the QEMU `sgi-origami` commits 904ccfc59d76 and
+2a5f25844d5c; the dumps are not held here. Field names are those of SGI's register list (Internal Support Tools 3.24,
+`sscope` 1.62.0, `nl4rtr_01_mmrs.pm`, sha256 `c7263dd1ee07ccea060790e7d0313e04ca1a5fdf039217a0e50940bdf8532bb2`), which
+agree with the PROM's table.
+
+- Register 0 reads `0xf101_1023_9049`: bit 0 set, `MFG_ID` `0x24`, part `0x239`, revision 1, `PORTA_LINK_UP` (bit 32),
+  `INPORT` 1, `POSITION` `0xf`, the nine error bits clear and `LOCAL_POK` (bit 57) 0 (established for that brick).
+- `GLOBAL_PARM0` and `GLOBAL_PARM1` read `0xf009` and `0x1f` (established; values after firmware set-up).
+- A port's `LLP_STATE` reads `0x514e` with a neighbour and `0x7f3` without; an empty port was also read as `0xbf3`
+  (established).
+- All seven open ports have `POWER_NOT_OK` (bit 0) set in both the error summary (`+0x2200`) and the first-error word
+  (`+0x2210`), after the PROM's clears (established).
+- The error-clear registers in [registers.toml](registers.toml) explain the PROM's write of 1 to `+0x2208`
+  of each port: it clears `POWER_NOT_OK` there.
+
+No reading is a reset value.
+
 ## What an emulator author can rely on
 
 1. To get the SHub 1 PROM through discovery a router model needs the vector protocol on the node side and, on the router
@@ -283,7 +303,7 @@ registers the PROM table lacks. Its names differ only where this map folds the e
 | Section | Answer |
 |---|---|
 | register map | [Router address space](#router-address-space-established-as-a-map-roles-inferred-from-names) and [registers.md](registers.md) (names, numbers and bit ranges are read from the SN2 PROM's register description table: established, cited per row in the Source column; the grade column takes only established, inferred or unknown) |
-| reset values | Unknown: no source gives a reset value; the SHub 1 PROM reads a few registers before writing them ([what it relies on](#what-an-emulator-author-can-rely-on)); would be settled by a router register document or a read of an unconfigured router with the owner's approval ([questions](../../questions/numalink4-router-open.md)) |
+| reset values | Unknown: no source gives a cold-reset value (a real router gives [running values](#read-on-a-real-r-brick)); the SHub 1 PROM reads a few registers before writing them ([what it relies on](#what-an-emulator-author-can-rely-on)); would be settled by a router register document or a read of an unconfigured router with the owner's approval ([questions](../../questions/numalink4-router-open.md)) |
 | bring-up sequence | [global-config.md](global-config.md) |
 | interrupts | Unknown: whether the router raises any interrupt or unsolicited message; none of the PROM, the node-access path or the kernel reads one, so it is polled through vector requests and the router's L1 mailbox ([How software reaches the router](#how-software-reaches-the-router)); would be settled by a router register document or the SAL error-handling code |
 | DMA and descriptor formats | Not applicable: the router carries packets and mailbox words and holds no descriptors or DMA engine |
@@ -303,7 +323,7 @@ Checklist: complete
 
 Last read at 5fc579d8 on 2026-12-25: 1 gaps fixed, 4 hardware-only, 10 model approximations listed below.
 
-- Revision reads 1; the page has no value.
+- Revision reads 1; the page had no value. A real router's register 0 [reads revision 1](#read-on-a-real-r-brick).
 - `POSITION` reads `0xf` (ordinary router); the R-brick's pin values are unknown.
 - Bits 0 and 57 read 1 and bits 11:1 and 56:48 read 0; only the name `FORCE1` suggests a value (bit 0).
 - Registers read 0 until written and reset clears them; most read-only and self-clearing fields are plain storage.

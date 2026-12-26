@@ -1,7 +1,7 @@
 // @generated from devices/router_nl4/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ab07eac23bcd286e59cb2b8be6d18595988e3d297f1e19e8b34535776ec7af1e
+// input sha256 3c40baccbe32b3bc2710735902afd3c18eb17d051f6afd47330c68d7841ebe91
 // NUMAlink 4 router (R4): global, local-block and per-port registers, as the SN2 PROM's error and dump tables name them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
