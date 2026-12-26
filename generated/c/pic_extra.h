@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b82e872cc23f8a2d87067ead1be3925a120e46ce9898ac9263d125325486baaa */
+/* input sha256 b988dbb97e7e18378610580da77bd4d3677f5d603d1241b91314e3c8312223de */
 /* PIC bits outside the census */
 #ifndef PIC_GEN_H
 #define PIC_GEN_H
@@ -20,9 +20,24 @@
  */
 /* wid_stat: r64, reset unknown */
 #define PIC_WID_STAT                                 0x000008 /* established */
-#define PIC_WID_STAT_PCIX_MODE_SHIFT                 33 /* inferred */
+#define PIC_WID_STAT_PCI_X_SPEED_SHIFT               34 /* established */
+#define PIC_WID_STAT_PCI_X_SPEED_MASK                0x3ull
+#define PIC_WID_STAT_PCI_X_SPEED_INPLACE (PIC_WID_STAT_PCI_X_SPEED_MASK << PIC_WID_STAT_PCI_X_SPEED_SHIFT)
+#define PIC_WID_STAT_PCIX_MODE_SHIFT                 33 /* established */
 #define PIC_WID_STAT_PCIX_MODE_MASK                  0x1ull
 #define PIC_WID_STAT_PCIX_MODE_INPLACE (PIC_WID_STAT_PCIX_MODE_MASK << PIC_WID_STAT_PCIX_MODE_SHIFT)
+#define PIC_WID_STAT_LLP_REC_CNT_SHIFT               24 /* established */
+#define PIC_WID_STAT_LLP_REC_CNT_MASK                0xffull
+#define PIC_WID_STAT_LLP_REC_CNT_INPLACE (PIC_WID_STAT_LLP_REC_CNT_MASK << PIC_WID_STAT_LLP_REC_CNT_SHIFT)
+#define PIC_WID_STAT_LLP_TX_CNT_SHIFT                16 /* established */
+#define PIC_WID_STAT_LLP_TX_CNT_MASK                 0xffull
+#define PIC_WID_STAT_LLP_TX_CNT_INPLACE (PIC_WID_STAT_LLP_TX_CNT_MASK << PIC_WID_STAT_LLP_TX_CNT_SHIFT)
+#define PIC_WID_STAT_RX_CREDIT_CNT_SHIFT             12 /* established */
+#define PIC_WID_STAT_RX_CREDIT_CNT_MASK              0xfull
+#define PIC_WID_STAT_RX_CREDIT_CNT_INPLACE (PIC_WID_STAT_RX_CREDIT_CNT_MASK << PIC_WID_STAT_RX_CREDIT_CNT_SHIFT)
+#define PIC_WID_STAT_TX_CREDIT_CNT_SHIFT             8 /* established */
+#define PIC_WID_STAT_TX_CREDIT_CNT_MASK              0xfull
+#define PIC_WID_STAT_TX_CREDIT_CNT_INPLACE (PIC_WID_STAT_TX_CREDIT_CNT_MASK << PIC_WID_STAT_TX_CREDIT_CNT_SHIFT)
 
 /*
  * Widget error address, upper word (`p_wid_err_upper`); the lower word is the
@@ -181,12 +196,11 @@
 /*
  * PCI-X timeout (`p_pcix_timeout`), the eighth word of the PCI-X register block
  * that follows the seven census registers. Offset, width and name are the
- * header definition (the 2.4-era structure and the v5.3 structure agree on
- * 0x638). The 2.4-era register list has no entry at 0x638, only a read-only
- * read-request-timeout entry at 0xf8, so no direction is stated here; nothing
- * in the SN2 driver or the IRIX objects reaches this register. Which of the two
- * slots holds the `PCIX_TIMEOUT_REG` layout is unknown; a PIC specification, or
- * a read of 0x638 and 0xf8 on a PIC, would settle it.
+ * header definition (the 2.4-era structure, the v5.3 structure and the register
+ * table agree on 0x638). The SGI register table puts the PCI-X timeout reload
+ * value here (`PCIX_READ_REQ_TOUT_REG`) and nothing at 0xf8, where the 2.4-era
+ * register list has a read-only entry. No direction is stated; nothing in the
+ * SN2 driver or the IRIX objects reaches this register.
  */
 /* pcix_timeout: unknown64, reset unknown */
 #define PIC_PCIX_TIMEOUT                             0x000638 /* established */
@@ -292,6 +306,16 @@
 #define PIC_ARB_REG_EN_BRIDGE_LO_SHIFT               0 /* established */
 #define PIC_ARB_REG_EN_BRIDGE_LO_MASK                0x3ull
 #define PIC_ARB_REG_EN_BRIDGE_LO_INPLACE (PIC_ARB_REG_EN_BRIDGE_LO_MASK << PIC_ARB_REG_EN_BRIDGE_LO_SHIFT)
+
+/*
+ * Performance block word 7 (0x438 and every 0x40 after): clears the counters of
+ * its block.
+ */
+/* word BUF_CLEAR_ALL_REG: 64 bits */
+#define PIC_BUF_CLEAR_ALL_REG_WIDTH                  64 /* established */
+#define PIC_BUF_CLEAR_ALL_REG_VALUE_SHIFT            0 /* established */
+#define PIC_BUF_CLEAR_ALL_REG_VALUE_MASK             0xffffffffffffffffull
+#define PIC_BUF_CLEAR_ALL_REG_VALUE_INPLACE (PIC_BUF_CLEAR_ALL_REG_VALUE_MASK << PIC_BUF_CLEAR_ALL_REG_VALUE_SHIFT)
 
 /*
  * Performance counter, per even buffer block: flushes with no data used. A word
@@ -555,6 +579,27 @@
 #define PIC_CONTROL_REG_WIDGET_ID_INPLACE (PIC_CONTROL_REG_WIDGET_ID_MASK << PIC_CONTROL_REG_WIDGET_ID_SHIFT)
 
 /*
+ * Debug port selection (0x70). The SGI register table gives this layout for the
+ * slot the SGI headers call test pin control (`TEST_PIN_CTRL_REG`, the
+ * Bridge-family form). No code read reaches the register; the table is the
+ * PIC's own design source.
+ */
+/* word DEBUG_PORT_CTRL_REG: 64 bits */
+#define PIC_DEBUG_PORT_CTRL_REG_WIDTH                64 /* established */
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_U_SHIFT    16 /* established */
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_U_MASK     0xffull
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_U_INPLACE (PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_U_MASK << PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_U_SHIFT)
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_U_SHIFT      12 /* established */
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_U_MASK       0xfull
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_U_INPLACE (PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_U_MASK << PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_U_SHIFT)
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_L_SHIFT    4 /* established */
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_L_MASK     0xffull
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_L_INPLACE (PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_L_MASK << PIC_DEBUG_PORT_CTRL_REG_DEBUG_SEL_L_SHIFT)
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_L_SHIFT      0 /* established */
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_L_MASK       0xfull
+#define PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_L_INPLACE (PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_L_MASK << PIC_DEBUG_PORT_CTRL_REG_DEBUG_M_L_SHIFT)
+
+/*
  * Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19
  * (swap_direct)").
  */
@@ -632,11 +677,22 @@
 /*
  * Error interrupt view: records an error whether or not it is enabled. Cleared
  * by any write to the interrupt reset register. The header structure has no
- * bits 45:42 here, as in the status word; by position they would match the
- * status bits (inferred).
+ * bits 45:42 here; the SGI register table does, as in the status word.
  */
 /* word ERR_INT_VIEW_REG: 64 bits */
 #define PIC_ERR_INT_VIEW_REG_WIDTH                   64 /* established */
+#define PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_MSG_PE_SHIFT 45 /* established */
+#define PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_MSG_PE_MASK  0x1ull
+#define PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_MSG_PE_INPLACE (PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_MSG_PE_MASK << PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_MSG_PE_SHIFT)
+#define PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_EMSG_SHIFT   44 /* established */
+#define PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_EMSG_MASK    0x1ull
+#define PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_EMSG_INPLACE (PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_EMSG_MASK << PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_EMSG_SHIFT)
+#define PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_TO_SHIFT     43 /* established */
+#define PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_TO_MASK      0x1ull
+#define PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_TO_INPLACE (PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_TO_MASK << PIC_ERR_INT_VIEW_REG_PCIX_SPLIT_TO_SHIFT)
+#define PIC_ERR_INT_VIEW_REG_PCIX_UNEX_COMP_SHIFT    42 /* established */
+#define PIC_ERR_INT_VIEW_REG_PCIX_UNEX_COMP_MASK     0x1ull
+#define PIC_ERR_INT_VIEW_REG_PCIX_UNEX_COMP_INPLACE (PIC_ERR_INT_VIEW_REG_PCIX_UNEX_COMP_MASK << PIC_ERR_INT_VIEW_REG_PCIX_UNEX_COMP_SHIFT)
 #define PIC_ERR_INT_VIEW_REG_INT_RAM_PERR_SHIFT      41 /* established */
 #define PIC_ERR_INT_VIEW_REG_INT_RAM_PERR_MASK       0x1ull
 #define PIC_ERR_INT_VIEW_REG_INT_RAM_PERR_INPLACE (PIC_ERR_INT_VIEW_REG_INT_RAM_PERR_MASK << PIC_ERR_INT_VIEW_REG_INT_RAM_PERR_SHIFT)
@@ -756,11 +812,10 @@
 
 /*
  * Widget identification. Layout of the JTAG-style identification word:
- * revision, part number, manufacturer. Bit 0 has no field in the header. The
- * compare value in the SHub 1 PROM for the low twelve bits is 0x049, and the
- * Origin 3000 CPU PROM requires bit 0 set, so bit 0 reads one on a real PIC
- * (inferred; README, "What identifies a PIC"). A read of the register on a PIC
- * would settle it.
+ * revision, part number, manufacturer. Bit 0 has no field in the header; the
+ * register table defines it as reading one. The compare value in the SHub 1
+ * PROM for the low twelve bits is 0x049, and the Origin 3000 CPU PROM requires
+ * bit 0 set, which agrees (README, "What identifies a PIC").
  */
 /* word ID_REG: 64 bits */
 #define PIC_ID_REG_WIDTH                             64 /* established */
@@ -773,6 +828,9 @@
 #define PIC_ID_REG_MFG_NUM_SHIFT                     1 /* established */
 #define PIC_ID_REG_MFG_NUM_MASK                      0x7ffull
 #define PIC_ID_REG_MFG_NUM_INPLACE (PIC_ID_REG_MFG_NUM_MASK << PIC_ID_REG_MFG_NUM_SHIFT)
+#define PIC_ID_REG_LSB_SHIFT                         0 /* established */
+#define PIC_ID_REG_LSB_MASK                          0x1ull
+#define PIC_ID_REG_LSB_INPLACE (PIC_ID_REG_LSB_MASK << PIC_ID_REG_LSB_SHIFT)
 
 /*
  * Per-pin host address: 48-bit destination address and the 8-bit vector (bit
@@ -817,35 +875,37 @@
 #define PIC_INT_DEST_UPPER_REG_UPP_ADDR_INPLACE (PIC_INT_DEST_UPPER_REG_UPP_ADDR_MASK << PIC_INT_DEST_UPPER_REG_UPP_ADDR_SHIFT)
 
 /*
- * Interrupt device select: three bits per pin naming the device whose buffers a
- * pin interrupt flushes. IRIX attach writes 0x6db6db, which is device 3 in
- * every field.
+ * Interrupt device select: a two-bit device number every three bits, naming the
+ * device whose buffers a pin interrupt flushes. The SGI register table reserves
+ * the third bit (the PIC has four devices); the 2.4-era header declares
+ * three-bit fields, the Bridge-family form. IRIX attach writes 0x6db6db, which
+ * is device 3 in every field.
  */
 /* word INT_DEVICE_REG: 64 bits */
 #define PIC_INT_DEVICE_REG_WIDTH                     64 /* established */
 #define PIC_INT_DEVICE_REG_INT7_DEV_SHIFT            21 /* established */
-#define PIC_INT_DEVICE_REG_INT7_DEV_MASK             0x7ull
+#define PIC_INT_DEVICE_REG_INT7_DEV_MASK             0x3ull
 #define PIC_INT_DEVICE_REG_INT7_DEV_INPLACE (PIC_INT_DEVICE_REG_INT7_DEV_MASK << PIC_INT_DEVICE_REG_INT7_DEV_SHIFT)
 #define PIC_INT_DEVICE_REG_INT6_DEV_SHIFT            18 /* established */
-#define PIC_INT_DEVICE_REG_INT6_DEV_MASK             0x7ull
+#define PIC_INT_DEVICE_REG_INT6_DEV_MASK             0x3ull
 #define PIC_INT_DEVICE_REG_INT6_DEV_INPLACE (PIC_INT_DEVICE_REG_INT6_DEV_MASK << PIC_INT_DEVICE_REG_INT6_DEV_SHIFT)
 #define PIC_INT_DEVICE_REG_INT5_DEV_SHIFT            15 /* established */
-#define PIC_INT_DEVICE_REG_INT5_DEV_MASK             0x7ull
+#define PIC_INT_DEVICE_REG_INT5_DEV_MASK             0x3ull
 #define PIC_INT_DEVICE_REG_INT5_DEV_INPLACE (PIC_INT_DEVICE_REG_INT5_DEV_MASK << PIC_INT_DEVICE_REG_INT5_DEV_SHIFT)
 #define PIC_INT_DEVICE_REG_INT4_DEV_SHIFT            12 /* established */
-#define PIC_INT_DEVICE_REG_INT4_DEV_MASK             0x7ull
+#define PIC_INT_DEVICE_REG_INT4_DEV_MASK             0x3ull
 #define PIC_INT_DEVICE_REG_INT4_DEV_INPLACE (PIC_INT_DEVICE_REG_INT4_DEV_MASK << PIC_INT_DEVICE_REG_INT4_DEV_SHIFT)
 #define PIC_INT_DEVICE_REG_INT3_DEV_SHIFT            9 /* established */
-#define PIC_INT_DEVICE_REG_INT3_DEV_MASK             0x7ull
+#define PIC_INT_DEVICE_REG_INT3_DEV_MASK             0x3ull
 #define PIC_INT_DEVICE_REG_INT3_DEV_INPLACE (PIC_INT_DEVICE_REG_INT3_DEV_MASK << PIC_INT_DEVICE_REG_INT3_DEV_SHIFT)
 #define PIC_INT_DEVICE_REG_INT2_DEV_SHIFT            6 /* established */
-#define PIC_INT_DEVICE_REG_INT2_DEV_MASK             0x7ull
+#define PIC_INT_DEVICE_REG_INT2_DEV_MASK             0x3ull
 #define PIC_INT_DEVICE_REG_INT2_DEV_INPLACE (PIC_INT_DEVICE_REG_INT2_DEV_MASK << PIC_INT_DEVICE_REG_INT2_DEV_SHIFT)
 #define PIC_INT_DEVICE_REG_INT1_DEV_SHIFT            3 /* established */
-#define PIC_INT_DEVICE_REG_INT1_DEV_MASK             0x7ull
+#define PIC_INT_DEVICE_REG_INT1_DEV_MASK             0x3ull
 #define PIC_INT_DEVICE_REG_INT1_DEV_INPLACE (PIC_INT_DEVICE_REG_INT1_DEV_MASK << PIC_INT_DEVICE_REG_INT1_DEV_SHIFT)
 #define PIC_INT_DEVICE_REG_INT0_DEV_SHIFT            0 /* established */
-#define PIC_INT_DEVICE_REG_INT0_DEV_MASK             0x7ull
+#define PIC_INT_DEVICE_REG_INT0_DEV_MASK             0x3ull
 #define PIC_INT_DEVICE_REG_INT0_DEV_INPLACE (PIC_INT_DEVICE_REG_INT0_DEV_MASK << PIC_INT_DEVICE_REG_INT0_DEV_SHIFT)
 
 /*
@@ -965,6 +1025,24 @@
 #define PIC_INT_ENABLE_REG_INT_STATE_INPLACE (PIC_INT_ENABLE_REG_INT_STATE_MASK << PIC_INT_ENABLE_REG_INT_STATE_SHIFT)
 
 /*
+ * Force-always register of one pin (0x180 to 0x1b8).
+ */
+/* word INT_FORCE_ALWAYS_REG: 64 bits */
+#define PIC_INT_FORCE_ALWAYS_REG_WIDTH               64 /* established */
+#define PIC_INT_FORCE_ALWAYS_REG_DATA_SHIFT          0 /* established */
+#define PIC_INT_FORCE_ALWAYS_REG_DATA_MASK           0xffffffffffffffffull
+#define PIC_INT_FORCE_ALWAYS_REG_DATA_INPLACE (PIC_INT_FORCE_ALWAYS_REG_DATA_MASK << PIC_INT_FORCE_ALWAYS_REG_DATA_SHIFT)
+
+/*
+ * Force-with-pin register of one pin (0x1c0 to 0x1f8).
+ */
+/* word INT_FORCE_PIN_REG: 64 bits */
+#define PIC_INT_FORCE_PIN_REG_WIDTH                  64 /* established */
+#define PIC_INT_FORCE_PIN_REG_DATA_SHIFT             0 /* established */
+#define PIC_INT_FORCE_PIN_REG_DATA_MASK              0xffffffffffffffffull
+#define PIC_INT_FORCE_PIN_REG_DATA_INPLACE (PIC_INT_FORCE_PIN_REG_DATA_MASK << PIC_INT_FORCE_PIN_REG_DATA_SHIFT)
+
+/*
  * Host error field: the bit position in the host interrupt register that an
  * error sets.
  */
@@ -985,11 +1063,10 @@
 
 /*
  * Interrupt reset: write only. A one at an error bit clears that bit and rearms
- * the error registers; bit 6 clears the multiple-error indication. Bits 6:0
- * carry the Bridge-family group strobes in bridge.h and 0x7f clears all of
- * them: IRIX attach writes 0x7f. Whether a PIC honours the group strobes is
- * unknown: a PIC specification, or a write of 0x7f with one error latched and a
- * read of 0x100 and 0x170 afterwards, would settle it.
+ * the error registers; bit 6 clears the multiple-error indication. Bits 5:0 are
+ * group strobes, as on the Bridge family: the SGI register table names them and
+ * the status bits each clears, and IRIX attach writes 0x7f, all seven. Silicon
+ * behaviour is not measured.
  */
 /* word INT_RESET_REG: 64 bits */
 #define PIC_INT_RESET_REG_WIDTH                      64 /* established */
@@ -1101,6 +1178,24 @@
 #define PIC_INT_RESET_REG_MULTI_CLR_SHIFT            6 /* established */
 #define PIC_INT_RESET_REG_MULTI_CLR_MASK             0x1ull
 #define PIC_INT_RESET_REG_MULTI_CLR_INPLACE (PIC_INT_RESET_REG_MULTI_CLR_MASK << PIC_INT_RESET_REG_MULTI_CLR_SHIFT)
+#define PIC_INT_RESET_REG_CRP_GRP_CLR_SHIFT          5 /* established */
+#define PIC_INT_RESET_REG_CRP_GRP_CLR_MASK           0x1ull
+#define PIC_INT_RESET_REG_CRP_GRP_CLR_INPLACE (PIC_INT_RESET_REG_CRP_GRP_CLR_MASK << PIC_INT_RESET_REG_CRP_GRP_CLR_SHIFT)
+#define PIC_INT_RESET_REG_RESP_BUF_GRP_CLR_SHIFT     4 /* established */
+#define PIC_INT_RESET_REG_RESP_BUF_GRP_CLR_MASK      0x1ull
+#define PIC_INT_RESET_REG_RESP_BUF_GRP_CLR_INPLACE (PIC_INT_RESET_REG_RESP_BUF_GRP_CLR_MASK << PIC_INT_RESET_REG_RESP_BUF_GRP_CLR_SHIFT)
+#define PIC_INT_RESET_REG_REQ_DSP_GRP_CLR_SHIFT      3 /* established */
+#define PIC_INT_RESET_REG_REQ_DSP_GRP_CLR_MASK       0x1ull
+#define PIC_INT_RESET_REG_REQ_DSP_GRP_CLR_INPLACE (PIC_INT_RESET_REG_REQ_DSP_GRP_CLR_MASK << PIC_INT_RESET_REG_REQ_DSP_GRP_CLR_SHIFT)
+#define PIC_INT_RESET_REG_LLP_GRP_CLR_SHIFT          2 /* established */
+#define PIC_INT_RESET_REG_LLP_GRP_CLR_MASK           0x1ull
+#define PIC_INT_RESET_REG_LLP_GRP_CLR_INPLACE (PIC_INT_RESET_REG_LLP_GRP_CLR_MASK << PIC_INT_RESET_REG_LLP_GRP_CLR_SHIFT)
+#define PIC_INT_RESET_REG_PAGE_FAULT_GRP_CLR_SHIFT   1 /* established */
+#define PIC_INT_RESET_REG_PAGE_FAULT_GRP_CLR_MASK    0x1ull
+#define PIC_INT_RESET_REG_PAGE_FAULT_GRP_CLR_INPLACE (PIC_INT_RESET_REG_PAGE_FAULT_GRP_CLR_MASK << PIC_INT_RESET_REG_PAGE_FAULT_GRP_CLR_SHIFT)
+#define PIC_INT_RESET_REG_PCI_GRP_CLR_SHIFT          0 /* established */
+#define PIC_INT_RESET_REG_PCI_GRP_CLR_MASK           0x1ull
+#define PIC_INT_RESET_REG_PCI_GRP_CLR_INPLACE (PIC_INT_RESET_REG_PCI_GRP_CLR_MASK << PIC_INT_RESET_REG_PCI_GRP_CLR_SHIFT)
 
 /*
  * Interrupt status: read only. Bits 7:0 are the live level of the eight
@@ -1249,7 +1344,10 @@
 
 /*
  * Page map fault address: PCI address bits 21:4 and device number of a
- * translation that faulted.
+ * translation that faulted. The revision-01 register table garbles the address
+ * field (it gives a one-bit field at bit 0 labelled as address bits 29:12,
+ * overlapping the device number); its reserved bits 31:22 and 3 and its device
+ * number at 2:0 agree with this layout from the SGI header.
  */
 /* word MAP_FAULT_REG: 64 bits */
 #define PIC_MAP_FAULT_REG_WIDTH                      64 /* established */
@@ -1262,11 +1360,23 @@
 
 /*
  * Multiple interrupt: set when a condition recurs before it is cleared. Bit 6
- * of the reset register clears it. The header structure has no bits 45:42 here
- * (see `INT_STATUS_REG`).
+ * of the reset register clears it. The header structure has no bits 45:42 here;
+ * the SGI register table does.
  */
 /* word MULT_INT_REG: 64 bits */
 #define PIC_MULT_INT_REG_WIDTH                       64 /* established */
+#define PIC_MULT_INT_REG_PCIX_SPLIT_MSG_PE_SHIFT     45 /* established */
+#define PIC_MULT_INT_REG_PCIX_SPLIT_MSG_PE_MASK      0x1ull
+#define PIC_MULT_INT_REG_PCIX_SPLIT_MSG_PE_INPLACE (PIC_MULT_INT_REG_PCIX_SPLIT_MSG_PE_MASK << PIC_MULT_INT_REG_PCIX_SPLIT_MSG_PE_SHIFT)
+#define PIC_MULT_INT_REG_PCIX_SPLIT_EMSG_SHIFT       44 /* established */
+#define PIC_MULT_INT_REG_PCIX_SPLIT_EMSG_MASK        0x1ull
+#define PIC_MULT_INT_REG_PCIX_SPLIT_EMSG_INPLACE (PIC_MULT_INT_REG_PCIX_SPLIT_EMSG_MASK << PIC_MULT_INT_REG_PCIX_SPLIT_EMSG_SHIFT)
+#define PIC_MULT_INT_REG_PCIX_SPLIT_TO_SHIFT         43 /* established */
+#define PIC_MULT_INT_REG_PCIX_SPLIT_TO_MASK          0x1ull
+#define PIC_MULT_INT_REG_PCIX_SPLIT_TO_INPLACE (PIC_MULT_INT_REG_PCIX_SPLIT_TO_MASK << PIC_MULT_INT_REG_PCIX_SPLIT_TO_SHIFT)
+#define PIC_MULT_INT_REG_PCIX_UNEX_COMP_SHIFT        42 /* established */
+#define PIC_MULT_INT_REG_PCIX_UNEX_COMP_MASK         0x1ull
+#define PIC_MULT_INT_REG_PCIX_UNEX_COMP_INPLACE (PIC_MULT_INT_REG_PCIX_UNEX_COMP_MASK << PIC_MULT_INT_REG_PCIX_UNEX_COMP_SHIFT)
 #define PIC_MULT_INT_REG_INT_RAM_PERR_SHIFT          41 /* established */
 #define PIC_MULT_INT_REG_INT_RAM_PERR_MASK           0x1ull
 #define PIC_MULT_INT_REG_INT_RAM_PERR_INPLACE (PIC_MULT_INT_REG_INT_RAM_PERR_MASK << PIC_MULT_INT_REG_INT_RAM_PERR_SHIFT)
@@ -1365,13 +1475,81 @@
 #define PIC_MULT_INT_REG_INT_STATE_INPLACE (PIC_MULT_INT_REG_INT_STATE_MASK << PIC_MULT_INT_REG_INT_STATE_SHIFT)
 
 /*
+ * Address of a failed DMA request (0x630).
+ */
+/* word PCIX_DMA_ERR_ADDR_REG: 64 bits */
+#define PIC_PCIX_DMA_ERR_ADDR_REG_WIDTH              64 /* established */
+#define PIC_PCIX_DMA_ERR_ADDR_REG_ERR_ADDR_SHIFT     0 /* established */
+#define PIC_PCIX_DMA_ERR_ADDR_REG_ERR_ADDR_MASK      0xffffffffffffffffull
+#define PIC_PCIX_DMA_ERR_ADDR_REG_ERR_ADDR_INPLACE (PIC_PCIX_DMA_ERR_ADDR_REG_ERR_ADDR_MASK << PIC_PCIX_DMA_ERR_ADDR_REG_ERR_ADDR_SHIFT)
+
+/*
+ * Attributes of a failed DMA request (0x628).
+ */
+/* word PCIX_DMA_ERR_ATTR_REG: 64 bits */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_WIDTH              64 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_EVENT_CODE_SHIFT   49 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_EVENT_CODE_MASK    0xfull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_EVENT_CODE_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_EVENT_CODE_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_EVENT_CODE_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_OP_INDEX_SHIFT     45 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_OP_INDEX_MASK      0xfull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_OP_INDEX_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_OP_INDEX_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_OP_INDEX_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_CL_INDEX_SHIFT     39 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_CL_INDEX_MASK      0x3full
+#define PIC_PCIX_DMA_ERR_ATTR_REG_CL_INDEX_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_CL_INDEX_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_CL_INDEX_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_NS_SHIFT           38 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_NS_MASK            0x1ull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_NS_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_NS_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_NS_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_L_SHIFT    36 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_L_MASK     0x3ull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_L_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_L_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_L_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_DATA64_SHIFT       35 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_DATA64_MASK        0x1ull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_DATA64_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_DATA64_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_DATA64_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_RD_IS_DWORD_SHIFT  34 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_RD_IS_DWORD_MASK   0x1ull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_RD_IS_DWORD_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_RD_IS_DWORD_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_RD_IS_DWORD_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_BYTE_CNT_SHIFT     22 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_BYTE_CNT_MASK      0xfffull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_BYTE_CNT_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_BYTE_CNT_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_BYTE_CNT_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_RO_SHIFT           21 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_RO_MASK            0x1ull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_RO_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_RO_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_RO_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_TAG_SHIFT          16 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_TAG_MASK           0x1full
+#define PIC_PCIX_DMA_ERR_ATTR_REG_TAG_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_TAG_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_TAG_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_BUS_NUM_SHIFT      8 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_BUS_NUM_MASK       0xffull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_BUS_NUM_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_BUS_NUM_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_BUS_NUM_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_SHIFT      3 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_MASK       0x1full
+#define PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_DEV_NUM_SHIFT)
+#define PIC_PCIX_DMA_ERR_ATTR_REG_FUN_NUM_SHIFT      0 /* established */
+#define PIC_PCIX_DMA_ERR_ATTR_REG_FUN_NUM_MASK       0x7ull
+#define PIC_PCIX_DMA_ERR_ATTR_REG_FUN_NUM_INPLACE (PIC_PCIX_DMA_ERR_ATTR_REG_FUN_NUM_MASK << PIC_PCIX_DMA_ERR_ATTR_REG_FUN_NUM_SHIFT)
+
+/*
+ * PCI-X bus error address (0x600); the write buffer address registers (0xb00
+ * and every 0x20 after) use the same layout.
+ */
+/* word PCIX_ERR_ADDR_REG: 64 bits */
+#define PIC_PCIX_ERR_ADDR_REG_WIDTH                  64 /* established */
+#define PIC_PCIX_ERR_ADDR_REG_ERR_ADDR_SHIFT         0 /* established */
+#define PIC_PCIX_ERR_ADDR_REG_ERR_ADDR_MASK          0xffffffffffffffffull
+#define PIC_PCIX_ERR_ADDR_REG_ERR_ADDR_INPLACE (PIC_PCIX_ERR_ADDR_REG_ERR_ADDR_MASK << PIC_PCIX_ERR_ADDR_REG_ERR_ADDR_SHIFT)
+
+/*
  * PCI-X error attribute (the 2.4-era offset list and the Altix structure differ
- * on where it sits; IRIX reaches the bus error attribute at 0x608). Assuming
- * the split-completion and DMA-request error attributes (0x620, 0x628) share
- * the layout is inferred from the names only.
+ * on where it sits; IRIX reaches the bus error attribute at 0x608). This is the
+ * bus error attribute; the split-completion (0x620) and DMA-request (0x628)
+ * attributes have their own layouts, `PCIX_PIO_SPLIT_ERR_ATTR_REG` and
+ * `PCIX_DMA_ERR_ATTR_REG`.
  */
 /* word PCIX_ERR_ATTR_REG: 64 bits */
 #define PIC_PCIX_ERR_ATTR_REG_WIDTH                  64 /* established */
+#define PIC_PCIX_ERR_ATTR_REG_DAC_SHIFT              48 /* established */
+#define PIC_PCIX_ERR_ATTR_REG_DAC_MASK               0x1ull
+#define PIC_PCIX_ERR_ATTR_REG_DAC_INPLACE (PIC_PCIX_ERR_ATTR_REG_DAC_MASK << PIC_PCIX_ERR_ATTR_REG_DAC_SHIFT)
 #define PIC_PCIX_ERR_ATTR_REG_BUS_CMD_SHIFT          44 /* established */
 #define PIC_PCIX_ERR_ATTR_REG_BUS_CMD_MASK           0xfull
 #define PIC_PCIX_ERR_ATTR_REG_BUS_CMD_INPLACE (PIC_PCIX_ERR_ATTR_REG_BUS_CMD_MASK << PIC_PCIX_ERR_ATTR_REG_BUS_CMD_SHIFT)
@@ -1399,6 +1577,54 @@
 #define PIC_PCIX_ERR_ATTR_REG_L_BYTE_CNT_SHIFT       0 /* established */
 #define PIC_PCIX_ERR_ATTR_REG_L_BYTE_CNT_MASK        0xffull
 #define PIC_PCIX_ERR_ATTR_REG_L_BYTE_CNT_INPLACE (PIC_PCIX_ERR_ATTR_REG_L_BYTE_CNT_MASK << PIC_PCIX_ERR_ATTR_REG_L_BYTE_CNT_SHIFT)
+
+/*
+ * PCI-X bus error data (0x610).
+ */
+/* word PCIX_ERR_DATA_REG: 64 bits */
+#define PIC_PCIX_ERR_DATA_REG_WIDTH                  64 /* established */
+#define PIC_PCIX_ERR_DATA_REG_ERR_DATA_SHIFT         0 /* established */
+#define PIC_PCIX_ERR_DATA_REG_ERR_DATA_MASK          0xffffffffffffffffull
+#define PIC_PCIX_ERR_DATA_REG_ERR_DATA_INPLACE (PIC_PCIX_ERR_DATA_REG_ERR_DATA_MASK << PIC_PCIX_ERR_DATA_REG_ERR_DATA_SHIFT)
+
+/*
+ * Address of a failed PIO split request (0x618).
+ */
+/* word PCIX_PIO_SPLIT_ERR_ADDR_REG: 64 bits */
+#define PIC_PCIX_PIO_SPLIT_ERR_ADDR_REG_WIDTH        64 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ADDR_REG_ERR_ADDR_SHIFT 0 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ADDR_REG_ERR_ADDR_MASK 0xffffffffull
+#define PIC_PCIX_PIO_SPLIT_ERR_ADDR_REG_ERR_ADDR_INPLACE (PIC_PCIX_PIO_SPLIT_ERR_ADDR_REG_ERR_ADDR_MASK << PIC_PCIX_PIO_SPLIT_ERR_ADDR_REG_ERR_ADDR_SHIFT)
+
+/*
+ * Attributes of a failed PIO split request (0x620).
+ */
+/* word PCIX_PIO_SPLIT_ERR_ATTR_REG: 64 bits */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_WIDTH        64 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_CMD_SHIFT 32 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_CMD_MASK 0xfull
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_CMD_INPLACE (PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_CMD_MASK << PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_CMD_SHIFT)
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_NS_SHIFT     30 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_NS_MASK      0x1ull
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_NS_INPLACE (PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_NS_MASK << PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_NS_SHIFT)
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_RO_SHIFT     29 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_RO_MASK      0x1ull
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_RO_INPLACE (PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_RO_MASK << PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_RO_SHIFT)
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_TAG_SHIFT    24 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_TAG_MASK     0x1full
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_TAG_INPLACE (PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_TAG_MASK << PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_TAG_SHIFT)
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_NUM_SHIFT 16 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_NUM_MASK 0xffull
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_NUM_INPLACE (PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_NUM_MASK << PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_BUS_NUM_SHIFT)
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_DEV_NUM_SHIFT 11 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_DEV_NUM_MASK 0x1full
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_DEV_NUM_INPLACE (PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_DEV_NUM_MASK << PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_DEV_NUM_SHIFT)
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_FUN_NUM_SHIFT 8 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_FUN_NUM_MASK 0x7ull
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_FUN_NUM_INPLACE (PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_FUN_NUM_MASK << PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_FUN_NUM_SHIFT)
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_L_BYTE_CNT_SHIFT 0 /* established */
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_L_BYTE_CNT_MASK 0xffull
+#define PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_L_BYTE_CNT_INPLACE (PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_L_BYTE_CNT_MASK << PIC_PCIX_PIO_SPLIT_ERR_ATTR_REG_L_BYTE_CNT_SHIFT)
 
 /*
  * PCI-X read buffer attribute.
@@ -1437,12 +1663,20 @@
 #define PIC_PCIX_READ_BUF_ATTR_REG_F_BUFFER_INDEX_INPLACE (PIC_PCIX_READ_BUF_ATTR_REG_F_BUFFER_INDEX_MASK << PIC_PCIX_READ_BUF_ATTR_REG_F_BUFFER_INDEX_SHIFT)
 
 /*
+ * PCI-X timeout (0x638).
+ */
+/* word PCIX_READ_REQ_TOUT_REG: 64 bits */
+#define PIC_PCIX_READ_REQ_TOUT_REG_WIDTH             64 /* established */
+#define PIC_PCIX_READ_REQ_TOUT_REG_TIME_OUT_SHIFT    0 /* established */
+#define PIC_PCIX_READ_REQ_TOUT_REG_TIME_OUT_MASK     0xfffffull
+#define PIC_PCIX_READ_REQ_TOUT_REG_TIME_OUT_INPLACE (PIC_PCIX_READ_REQ_TOUT_REG_TIME_OUT_MASK << PIC_PCIX_READ_REQ_TOUT_REG_TIME_OUT_SHIFT)
+
+/*
  * PCI-X read request timeout error pointer (read buffer structure and
  * location). The 2.4-era offset list puts it in the low register page, but the
- * Altix structure puts the PCI-X error group at 0x600 and up. Which slot holds
- * this layout is unknown (README, "Register field layouts";
- * questions/pic-field-and-revision-open.md): a PIC specification, or a read of
- * 0x638 and 0xf8 on a PIC, would settle it.
+ * Altix structure puts the PCI-X error group at 0x600 and up. The SGI register
+ * table has no register at 0xf8 and a reload value at 0x638
+ * (`PCIX_READ_REQ_TOUT_REG`), so no PIC revision-01 register has this layout.
  */
 /* word PCIX_TIMEOUT_REG: 64 bits */
 #define PIC_PCIX_TIMEOUT_REG_WIDTH                   64 /* established */
@@ -1552,6 +1786,9 @@
 
 /*
  * Internal RAM parity error log: failing entry address and per-RAM error flags.
+ * The low bits follow the SGI register table; the 2.4-era header splits them as
+ * three bits for the translation RAM (18:16), eight for read responses (15:8)
+ * and eight for write requests (7:0).
  */
 /* word RAM_PERR_REG: 64 bits */
 #define PIC_RAM_PERR_REG_WIDTH                       64 /* established */
@@ -1573,15 +1810,12 @@
 #define PIC_RAM_PERR_REG_WRT_RESP_ERR_SHIFT          19 /* established */
 #define PIC_RAM_PERR_REG_WRT_RESP_ERR_MASK           0x1ull
 #define PIC_RAM_PERR_REG_WRT_RESP_ERR_INPLACE (PIC_RAM_PERR_REG_WRT_RESP_ERR_MASK << PIC_RAM_PERR_REG_WRT_RESP_ERR_SHIFT)
-#define PIC_RAM_PERR_REG_DBE_ATE_SHIFT               16 /* established */
-#define PIC_RAM_PERR_REG_DBE_ATE_MASK                0x7ull
-#define PIC_RAM_PERR_REG_DBE_ATE_INPLACE (PIC_RAM_PERR_REG_DBE_ATE_MASK << PIC_RAM_PERR_REG_DBE_ATE_SHIFT)
-#define PIC_RAM_PERR_REG_DBE_RD_SHIFT                8 /* established */
-#define PIC_RAM_PERR_REG_DBE_RD_MASK                 0xffull
-#define PIC_RAM_PERR_REG_DBE_RD_INPLACE (PIC_RAM_PERR_REG_DBE_RD_MASK << PIC_RAM_PERR_REG_DBE_RD_SHIFT)
-#define PIC_RAM_PERR_REG_DBE_WRT_SHIFT               0 /* established */
-#define PIC_RAM_PERR_REG_DBE_WRT_MASK                0xffull
-#define PIC_RAM_PERR_REG_DBE_WRT_INPLACE (PIC_RAM_PERR_REG_DBE_WRT_MASK << PIC_RAM_PERR_REG_DBE_WRT_SHIFT)
+#define PIC_RAM_PERR_REG_DBE_RESP_SHIFT              16 /* established */
+#define PIC_RAM_PERR_REG_DBE_RESP_MASK               0x1ull
+#define PIC_RAM_PERR_REG_DBE_RESP_INPLACE (PIC_RAM_PERR_REG_DBE_RESP_MASK << PIC_RAM_PERR_REG_DBE_RESP_SHIFT)
+#define PIC_RAM_PERR_REG_DBE_REQ_SHIFT               0 /* established */
+#define PIC_RAM_PERR_REG_DBE_REQ_MASK                0xffffull
+#define PIC_RAM_PERR_REG_DBE_REQ_INPLACE (PIC_RAM_PERR_REG_DBE_REQ_MASK << PIC_RAM_PERR_REG_DBE_REQ_SHIFT)
 
 /*
  * Request timeout reload value. The timer ticks every 32 PCI clocks (960 ns at
@@ -1628,6 +1862,9 @@
  */
 /* word RESP_ERR_UPPER_REG: 64 bits */
 #define PIC_RESP_ERR_UPPER_REG_WIDTH                 64 /* established */
+#define PIC_RESP_ERR_UPPER_REG_COMMAND_SHIFT         32 /* established */
+#define PIC_RESP_ERR_UPPER_REG_COMMAND_MASK          0xffffffffull
+#define PIC_RESP_ERR_UPPER_REG_COMMAND_INPLACE (PIC_RESP_ERR_UPPER_REG_COMMAND_MASK << PIC_RESP_ERR_UPPER_REG_COMMAND_SHIFT)
 #define PIC_RESP_ERR_UPPER_REG_DEV_NUM_SHIFT         20 /* established */
 #define PIC_RESP_ERR_UPPER_REG_DEV_NUM_MASK          0x7ull
 #define PIC_RESP_ERR_UPPER_REG_DEV_NUM_INPLACE (PIC_RESP_ERR_UPPER_REG_DEV_NUM_MASK << PIC_RESP_ERR_UPPER_REG_DEV_NUM_SHIFT)
@@ -1837,6 +2074,15 @@
 #define PIC_STATUS_REG_PCI_MISC_INPUT_INPLACE (PIC_STATUS_REG_PCI_MISC_INPUT_MASK << PIC_STATUS_REG_PCI_MISC_INPUT_SHIFT)
 
 /*
+ * Target flush (0x50).
+ */
+/* word TARG_FLUSH_REG: 64 bits */
+#define PIC_TARG_FLUSH_REG_WIDTH                     64 /* established */
+#define PIC_TARG_FLUSH_REG_STATUS_SHIFT              0 /* established */
+#define PIC_TARG_FLUSH_REG_STATUS_MASK               0xffffffffffffffffull
+#define PIC_TARG_FLUSH_REG_STATUS_INPLACE (PIC_TARG_FLUSH_REG_STATUS_MASK << PIC_TARG_FLUSH_REG_STATUS_SHIFT)
+
+/*
  * Test pin control: selects output function and value for the test pins.
  * Diagnostic only. The header text says four test pins, while the layout has
  * eight two-bit selectors and an eight-bit data field; which is right is
@@ -1885,6 +2131,15 @@
 #define PIC_TYPE1_CFG_REG_DEV_NUM_MASK               0x1full
 #define PIC_TYPE1_CFG_REG_DEV_NUM_INPLACE (PIC_TYPE1_CFG_REG_DEV_NUM_MASK << PIC_TYPE1_CFG_REG_DEV_NUM_SHIFT)
 
+/*
+ * Write request buffer flush of one device (0x240 to 0x258).
+ */
+/* word WR_FLUSH_REG: 64 bits */
+#define PIC_WR_FLUSH_REG_WIDTH                       64 /* established */
+#define PIC_WR_FLUSH_REG_DATA_SHIFT                  0 /* established */
+#define PIC_WR_FLUSH_REG_DATA_MASK                   0xffffffffffffffffull
+#define PIC_WR_FLUSH_REG_DATA_INPLACE (PIC_WR_FLUSH_REG_DATA_MASK << PIC_WR_FLUSH_REG_DATA_SHIFT)
+
 #define PIC_ATE_ADDR_SHIFT                           0xcu /* established */
 #define PIC_ATE_BARRIER                              0x10u /* established */
 #define PIC_ATE_COHERENT                             0x2u /* established */
@@ -1893,6 +2148,7 @@
 #define PIC_ATE_PREFETCH                             0x8u /* established */
 #define PIC_ATE_TARGET_SHIFT                         0x8u /* established */
 #define PIC_ATE_VALID                                0x1u /* established */
+#define PIC_BUS1_OFFSET                              0x800000u /* established */
 #define PIC_CFG_TYPE0_BASE                           0x20000u /* established */
 #define PIC_CFG_TYPE1_BASE                           0x28000u /* established */
 #define PIC_CONTROL_PAGE_SIZE_16K                    0x200000u /* established */

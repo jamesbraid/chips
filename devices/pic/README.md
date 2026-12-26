@@ -2,7 +2,7 @@
 
 Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, Crosstalk-to-PCI-X bridge part 0xd102 (the "Bridge" a PROM or hinv listing prints), "pic" in IRIX pcibr code.
 
-Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). Every fact below comes from the
+Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). SGI's generated register table for the chip is held and checked (below). Facts come from that table, the
 IRIX 6.5.30 IP35 objects `pic.o` and `pcibr.o`, the IP35 CPU PROM, the IP27/IP30 kernels, SGI's Linux 5.3 and 2.4-era platform code and the SN2 SAL images, as cited.
 Hypothesis, not evidence: PIC descends from Bridge and XBridge, so a Bridge-like layout is a guess to test, never a
 fill for a gap. Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`,
@@ -27,8 +27,8 @@ fill for a gap. Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`,
   the identification word (0xc002, 0xd002 for the Bridge family; 0xd102, 0xd112 PIC; 0xe000, 0xe010 TIOCP).
   Which of those numbers is which chip is read from the compare-and-branch structure plus `pic.o` setting type 2
   with 0xd102 and 0xd112 (established for PIC); the Bridge-family and TIOCP names are inferred.
-- The window pointer of the second head is the first plus 0x800000 (inferred: the pointer-returning routine
-  `pcibr_bridge_ptr_get` adds 0x800000 for its second argument on the PIC path; two heads per PIC).
+- The second head is the first plus 0x800000 (established: the register table repeats every register there with the same
+  fields, and `pcibr_bridge_ptr_get` adds 0x800000 for its second argument on the PIC path; two heads per PIC).
 
 On an Itanium host the same 64-bit registers are read with `ld4` at `+0` for the low word, not `+4`; see [How the Itanium sees widget registers](../shub_ii/README.md#how-the-itanium-sees-widget-registers).
 
@@ -163,8 +163,8 @@ attach sequence below; no routine names what they hold.
 2. Read the one-wire register address several times (`pcireg_nic_addr`) and the mode and speed (`pcireg_mode_get`,
    `pcireg_speed_get`): mode 1 selects the PCI-X path (later: a rbar calculation and a slot loop).
 3. Zero three 256-doubleword banks at `+0x18000`, `+0x18800`, `+0x19000`.
-4. `pcireg_intr_reset_set(0x7f)`: write 0x7f to `+0x110`. Meaning of the seven bits: inferred (clear pending
-   interrupt/error groups); the value is established.
+4. `pcireg_intr_reset_set(0x7f)`: write 0x7f to `+0x110`: the six error-group strobes and the multiple-error clear
+   ([the register table](#check-against-sgis-ist-324-register-table)); the value is established.
 5. `pcireg_intr_device_set(0x6db6db)`: write 0x6db6db to `+0x120`: eight 3-bit fields each holding 3
    (established arithmetic; that a field names a device for a pin: inferred).
 6. Initialise the direct map (`pcibr_directmap_init`, read in full, below).
@@ -625,9 +625,8 @@ this generation a field the header defines is **established** as a software defi
   interrupt status bits 45:42 (PCI-X unexpected completion, split timeout, split error message, split message parity
   error) likewise. The extra unit gives each of those fields its own source line. The IRIX attach constants agree with
   them: it clears 62:61 and 55:40, sets 31:30 and sets 29 unless the revision is 1, and its enable mask covers 45:41.
-- Names that describe an effect (`mem_swap`, `sys_end`, `f_bad_pkt`, `en_clr_pkt`) are the header's names; no source read
-  says what the two states do, so the unit's text says "name only". What a field does on the chip is not established
-  by a field name.
+- Names that describe an effect are the header's names, and a field name alone does not establish what the chip does. SGI's
+  register table states the two states of `mem_swap` and `sys_end`; `f_bad_pkt` and `en_clr_pkt` stay name only.
 - **The header contradicts itself on where the PCI-X error group sits.** Its offset list puts the PCI-X error address,
   attribute, data and read-request-timeout registers at 0xe0 to 0xf8. Its structure in `bridge.h`, SGI's v5.3 `struct pic`
   and the IRIX code (0x600 to 0x630, read in full above) all put the group at 0x600 and up, with a separate `pcix_timeout`
@@ -659,6 +658,34 @@ shipped code states that any bit of either register is read-only or ignores a wr
 Control 55:48 and 62:61 (cleared), 47:40 (cleared), 31:29 and 21 (set), 3:0 (widget number), 27:24 (reset pins), 22 and 9; and for Device(n) the bits
 named in [registers-extra.md](registers-extra.md) (`DEVICE_REG`). Both lists are what software wrote, not what sticks.
 Settles it: a PIC specification, or a write-ones and read-back on a chip.
+
+## Check against SGI's IST 3.24 register table
+
+The register list is checked against `pic_01_mmrs.pm` on SGI's Internal Support Tools 3.24 disc, a generated table
+of the PIC's registers and fields for design revision 01. `defs-compare --format hwr2perl`, run with both PIC units at
+base 0 and again at 0x800000 (the second head), matches all 424 table registers: none missing, no address, field or
+reset difference. The table states no reset values and no access directions. Both units keep their own names, so all
+424 names differ, and fields mostly sit in the layout words of [registers-extra.md](registers-extra.md). The table is
+SGI's design data, not a read of a chip, and no later revision's table is held.
+
+Where it differs from the SGI headers:
+
+| Offset | Table | Taken here |
+|---|---|---|
+| `+0x0` | bit 0 reads one | added as `lsb` |
+| `+0x70` | debug port selects (two module and vector pairs) | `DEBUG_PORT_CTRL_REG`; the header's `TEST_PIN_CTRL_REG` is kept beside it |
+| `+0x90` | address field garbled (one bit at 0, over the device number) | header's address at 21:4, which the table's reserved bits leave room for |
+| `+0xb0` | bit 16 read-response doubleword, bits 15:0 write-request bytes | table; the header splits 18:0 as 3, 8 and 8 bits |
+| `+0x110` | bits 5:0 are group strobes, with the status bits each clears | added to `INT_RESET_REG`; bits 9 and up also clear singly |
+| `+0x120` | 2-bit device per pin, third bit reserved | table; the header declares 3-bit fields |
+| `+0x170`, `+0x178` | bits 45:42 present | added |
+| `+0x620`, `+0x628` | own layouts, not the bus error attribute's | two new words |
+| `+0x638` | 20-bit timeout reload value; nothing at 0xe0 to 0xf8 | `PCIX_READ_REQ_TOUT_REG` |
+
+The header names bits the table reserves: miscellaneous inputs (status 7:0), the arbiter's `disarb` (`+0xa0` bit 7) and
+`en_virtual1` (Device bit 29). They are kept. The counts of the per-pin and per-device registers (8 interrupt pins, 4
+devices, 2 response-buffer maps) also match SGI's Linux `struct tiocp`, so the TIOCP unit, built from the same census
+configuration, carries them too.
 
 ## Revision differences (what the 2.4-era SGI driver sources say)
 
@@ -1026,7 +1053,7 @@ Read in the Ghidra decompiles, with the accessor bodies and their callers checke
   bit 47, and `SH_II_INT0` or `SH_II_INT1` (the allocator section of [SHub interrupts](../shub/interrupts.md)). The three PICs are widgets of
   the host node, so they share its NASID; each interrupt's target node and slice come from the allocator (a node with no processor retargets to
   the nearest one that has one, established there).
-- **`int_device` is not a port.** `+0x120` holds eight 3-bit fields, one per interrupt pin, set to the PCI device's scan slot (0 to 3, Linux
+- **`int_device` is not a port.** `+0x120` holds eight fields three bits apart (two bits used), one per interrupt pin, set to the PCI device's scan slot (0 to 3, Linux
   device minus 1) by the per-device connect step above; the attach resets it to `0x6db6db`. It never names a host, bridge or widget. Values
   per PIC depend on the cards fitted. On the IO9's bus (widget 12, bus 1) INTA of the IOC4 at device 1, the SCSI at 3 and the Ethernet at 4
   gives pins 0, 2 and 3 slots 0, 2 and 3 (the pin rule below); unused pins keep 3. No register capture of a real PIC is held.
@@ -1257,7 +1284,7 @@ Make the load take a synchronous machine check, with these effects:
 
 1. PIC `+0x100` bit 11 (PCI mode) or bit 34 (PCI-X mode) set; `+0x170` shows the same bit; the PCI error address registers hold the configuration address. If the matching enable bit is set, the error interrupt fires, which the PROM avoids by masking.
 2. A bus-check machine check, contained (`us` = 0, not corrected), reaching PALE_CHECK with the faulting IIP.
-3. Writing `+0x110` bit 6 clears the view and multiple-error registers; clear a status bit only when its own position is written ([error bits and clears](facts-outside-census.md#error-bits-and-clears); whether a PIC honours the Bridge group strobes is unknown).
+3. Writing `+0x110` bit 6 clears the view and multiple-error registers; a status bit clears when its own position is written, and bits 5:0 clear their groups ([register table](#check-against-sgis-ist-324-register-table); [error bits and clears](facts-outside-census.md#error-bits-and-clears)).
 4. Leave the SHub II and processor-interface error registers unmodelled until a source names the SHub 1 ones: the 2.4 SN2 tree's `hubii_check_widget_disabled` reads SN1-style widget registers and was not shown to apply.
 
 "All ones plus the PIC bits, no machine check" also boots this PROM (vendor `0xffff` is absent), but it takes a different path: the slot is marked in the valid-device mask (`+0xac`), which a faulted read never does. It also contradicts SGI's statement that a read gets a bus error. Treat it as inferred, not the hardware behaviour.
@@ -1353,7 +1380,7 @@ Last read at cb5c97047cc0 on 2026-12-24: 25 gaps fixed, 12 hardware-only, 14 mod
 - The Control write mask drops bits firmware and IRIX write: 55:48 always, parity enables 31:29 outside the SHub profile.
 - The Device write mask `0x18583fff` drops bits 25, 18 and 16, which the PROMs or IRIX set.
 - The direct-map mask drops bit 17, the add-512-MiB field.
-- Interrupt clear is per bit, ignores the group strobes, and re-sends a packet for a written pin still high and enabled.
+- Interrupt clear is per bit, ignores the group strobes (which SGI's register table says the chip has), and re-sends a packet for a written pin still high and enabled.
 - Packets are `0x100 | level` on a rising edge or on enabling a high pin, levels outside 7 to 127 are refused, and a held input is re-raised after 1 ms.
 - A force on a disabled pin sends nothing (SHub force-always excepted), and the SHub profile delays a forced packet by 1 us.
 - `+0x120` is stored with no effect; `+0x48`, `+0x280` and `+0x288` are stored only on the SHub profile and otherwise read 0.

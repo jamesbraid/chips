@@ -1,7 +1,7 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b82e872cc23f8a2d87067ead1be3925a120e46ce9898ac9263d125325486baaa -->
+<!-- input sha256 b988dbb97e7e18378610580da77bd4d3677f5d603d1241b91314e3c8312223de -->
 
 # PIC bits outside the census
 
@@ -42,7 +42,12 @@ Widget status, the second word of the standard widget configuration block (`p_wi
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 33 | `pcix_mode` | inferred |  | SHub 1 PROM image (snprom 10.54, shub1snprom.bin): the PIC mode accessor extracts this bit; the PCI-X sense comes from its name | Bus mode; 1 reads as PCI-X. The PROM keeps it as bit 0 of a speed-and-mode halfword in its bus record. |
+| 35:34 | `pci_x_speed` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 33 | `pcix_mode` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Bus mode: 1 is PCI-X, 0 conventional PCI. The SHub 1 PROM keeps it as bit 0 of a speed-and-mode halfword in its bus record. |
+| 31:24 | `llp_rec_cnt` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 23:16 | `llp_tx_cnt` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 15:12 | `rx_credit_cnt` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 11:8 | `tx_credit_cnt` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
 
 ### Register `wid_err_upper`
 
@@ -116,7 +121,7 @@ Array of 8 registers, stride 64.
 
 ### Register `pcix_timeout`
 
-PCI-X timeout (`p_pcix_timeout`), the eighth word of the PCI-X register block that follows the seven census registers. Offset, width and name are the header definition (the 2.4-era structure and the v5.3 structure agree on 0x638). The 2.4-era register list has no entry at 0x638, only a read-only read-request-timeout entry at 0xf8, so no direction is stated here; nothing in the SN2 driver or the IRIX objects reaches this register. Which of the two slots holds the `PCIX_TIMEOUT_REG` layout is unknown; a PIC specification, or a read of 0x638 and 0xf8 on a PIC, would settle it.
+PCI-X timeout (`p_pcix_timeout`), the eighth word of the PCI-X register block that follows the seven census registers. Offset, width and name are the header definition (the 2.4-era structure, the v5.3 structure and the register table agree on 0x638). The SGI register table puts the PCI-X timeout reload value here (`PCIX_READ_REQ_TOUT_REG`) and nothing at 0xf8, where the 2.4-era register list has a read-only entry. No direction is stated; nothing in the SN2 driver or the IRIX objects reaches this register.
 
 ### Register `pcix_read_buf_addr`
 
@@ -159,6 +164,7 @@ Array of 1024 registers, stride 8.
 | Word | Width | Grade | Source |
 |---|---|---|---|
 | `ARB_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_arb_u) |
+| `BUF_CLEAR_ALL_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
 | `BUF_FLUSH_WO_TOUCH_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_flush_wo_touch_u) |
 | `BUF_FLUSH_W_TOUCH_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_flush_w_touch_u) |
 | `BUF_INFLIGHT_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_inflight_u) |
@@ -171,6 +177,7 @@ Array of 1024 registers, stride 8.
 | `BUS_TIMEOUT_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_bus_timeout_u) |
 | `CMD_WORD_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_cmd_word_bus_err_u) |
 | `CONTROL_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) |
+| `DEBUG_PORT_CTRL_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
 | `DEVICE_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_device_reg_u) |
 | `DIR_MAP_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_dir_map_u) |
 | `ERR_INT_VIEW_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_err_int_view_u) |
@@ -182,6 +189,8 @@ Array of 1024 registers, stride 8.
 | `INT_DEST_UPPER_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_int_desc_upper_u) |
 | `INT_DEVICE_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_device_u) |
 | `INT_ENABLE_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_enable_u) |
+| `INT_FORCE_ALWAYS_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
+| `INT_FORCE_PIN_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
 | `INT_HOST_ERR_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_host_err_u) |
 | `INT_MODE_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_mode_u) |
 | `INT_RESET_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_rst_u) |
@@ -190,8 +199,15 @@ Array of 1024 registers, stride 8.
 | `LLP_CFG_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_llp_cfg_u) |
 | `MAP_FAULT_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_map_fault_u) |
 | `MULT_INT_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_mult_int_u) |
+| `PCIX_DMA_ERR_ADDR_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
+| `PCIX_DMA_ERR_ATTR_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
+| `PCIX_ERR_ADDR_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
 | `PCIX_ERR_ATTR_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_pcix_err_attr_u) |
+| `PCIX_ERR_DATA_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
+| `PCIX_PIO_SPLIT_ERR_ADDR_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
+| `PCIX_PIO_SPLIT_ERR_ATTR_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
 | `PCIX_READ_BUF_ATTR_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_px_read_buf_attr_u) |
+| `PCIX_READ_REQ_TOUT_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
 | `PCIX_TIMEOUT_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_pcix_read_req_to_u) |
 | `PCIX_WRITE_BUF_ATTR_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_px_write_buf_attr_u) |
 | `PCIX_WRITE_BUF_VALID_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_px_write_buf_valid_u) |
@@ -206,8 +222,10 @@ Array of 1024 registers, stride 8.
 | `RRB_EVEN_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_even_resp_u) |
 | `RRB_ODD_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_odd_resp_u) |
 | `STATUS_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) |
+| `TARG_FLUSH_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
 | `TEST_PIN_CTRL_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_test_pin_cntl_u) |
 | `TYPE1_CFG_REG` | 64 | established | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_type1_cfg_u) |
+| `WR_FLUSH_REG` | 64 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |
 
 ### Word `ARB_REG`
 
@@ -218,10 +236,18 @@ Arbitration: request wait tick and enable, grant freeze, bridge high and low pri
 | 23:20 | `dev_broke` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_arb_u) |  |
 | 17:16 | `req_wait_tick` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_arb_u) |  |
 | 11:8 | `req_wait_en` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_arb_u) |  |
-| 7 | `disarb` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_arb_u) |  |
+| 7 | `disarb` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_arb_u) | Named by the SGI header only; the revision-01 register table reserves bit 7. |
 | 6 | `freeze_gnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_arb_u) |  |
 | 4:3 | `en_bridge_hi` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_arb_u) |  |
 | 1:0 | `en_bridge_lo` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_arb_u) |  |
+
+### Word `BUF_CLEAR_ALL_REG`
+
+Performance block word 7 (0x438 and every 0x40 after): clears the counters of its block.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `value` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
 
 ### Word `BUF_FLUSH_WO_TOUCH_REG`
 
@@ -355,15 +381,26 @@ Widget control. Fields from the register structure plus the mask definitions in 
 | 30 | `par_en_resp` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/bridge.h (PIC_CTRL_ / PIC_ISR_ masks) | Parity enable, response RAM (PIC_CTRL_PAR_EN_RESP). |
 | 29 | `par_en_req` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/bridge.h (PIC_CTRL_ / PIC_ISR_ masks) | Parity enable, request path (PIC_CTRL_PAR_EN_REQ). IRIX attach sets it unless the revision is 1 (established). The public workaround list says revision A must not enable write-request RAM parity checking; tying the two is inferred (README, "Revision differences"). |
 | 27:24 | `rst_pin_n` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | PCI reset pins, one bit per pin (name and the four-bit mask in bridge.h only). |
-| 22 | `mem_swap` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | Memory byte swap (name only). |
-| 21 | `page_size` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | Translation page size: set for 16 KiB I/O pages, clear for 4 KiB. The Altix kernel sets it from its page size; IRIX attach sets it always. |
+| 22 | `mem_swap` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | 1 enables memory byte swapping (SGI register table). Which lanes it swaps is in README, "DMA address attributes and byte placement". |
+| 21 | `page_size` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | Translation page size: 0 is 4 KiB, 1 is 16 KiB; conventional PCI mode only (SGI register table). The Altix kernel sets it from its page size; IRIX attach sets it always. |
 | 16 | `f_bad_pkt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | Force bad packet (name only). |
 | 15:12 | `llp_xbar_crd` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | Link-layer crossbar credit count. |
 | 11 | `clr_rllp_cnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | Clear the receive link-layer counter. |
 | 10 | `clr_tllp_cnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | Clear the transmit link-layer counter. |
-| 9 | `sys_end` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | System endianness select. The name is established; the sense (1 big-endian, 0 little-endian) is inferred from the Bridge and XBridge specifications and from the little-endian SN2 PROMs clearing it, with no PIC document (facts-outside-census, system endianness). |
-| 5:4 | `pci_speed` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | PCI bus speed field. IRIX reads bits 5:4 through its speed accessor (established); the code values are not stated. |
+| 9 | `sys_end` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | System endianness: 1 big-endian, 0 little-endian (SGI register table; the little-endian SN2 PROMs clear it). |
+| 5:4 | `pci_speed` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | PCI bus speed select input, read only (SGI register table). IRIX reads it through its speed accessor; the code values are not stated. |
 | 3:0 | `widget_id` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_control_reg_u) | This widget number on the Crosstalk link (inferred from the name; IRIX attach merges the widget number into the register). |
+
+### Word `DEBUG_PORT_CTRL_REG`
+
+Debug port selection (0x70). The SGI register table gives this layout for the slot the SGI headers call test pin control (`TEST_PIN_CTRL_REG`, the Bridge-family form). No code read reaches the register; the table is the PIC's own design source.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `debug_sel_u` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 15:12 | `debug_m_u` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 11:4 | `debug_sel_l` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 3:0 | `debug_m_l` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
 
 ### Word `DEVICE_REG`
 
@@ -371,7 +408,7 @@ Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19 (swap
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29 | `en_virtual1` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_device_reg_u) |  |
+| 29 | `en_virtual1` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_device_reg_u) | Named by the SGI header only; the revision-01 register table reserves bits 31:29. |
 | 28 | `en_error_lock` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_device_reg_u) |  |
 | 27 | `en_page_chk` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_device_reg_u) |  |
 | 26 | `force_pci_par` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_device_reg_u) |  |
@@ -396,15 +433,19 @@ Direct map: relocates a 2 GiB PCI window onto Crosstalk. IRIX writes widget at 2
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 23:20 | `dir_w_id` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_dir_map_u) | Target widget number for the direct window. |
-| 17 | `dir_add512` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_dir_map_u) | Add 512 MiB to the base. |
+| 17 | `dir_add512` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_dir_map_u) | Add 512 MiB to the base; takes effect only when dir_off is 0 (SGI register table). |
 | 16:0 | `dir_off` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_dir_map_u) | Window offset, 2 GiB units (bit 0 is Crosstalk address bit 31). |
 
 ### Word `ERR_INT_VIEW_REG`
 
-Error interrupt view: records an error whether or not it is enabled. Cleared by any write to the interrupt reset register. The header structure has no bits 45:42 here, as in the status word; by position they would match the status bits (inferred).
+Error interrupt view: records an error whether or not it is enabled. Cleared by any write to the interrupt reset register. The header structure has no bits 45:42 here; the SGI register table does, as in the status word.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 45 | `pcix_split_msg_pe` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 44 | `pcix_split_emsg` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 43 | `pcix_split_to` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 42 | `pcix_unex_comp` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
 | 41 | `int_ram_perr` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_err_int_view_u) |  |
 | 40 | `bus_arb_broke` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_err_int_view_u) |  |
 | 39 | `pci_x_req_tout` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_err_int_view_u) |  |
@@ -456,13 +497,14 @@ Widget error address, upper word: the upper 16 address bits held when a bus-side
 
 ### Word `ID_REG`
 
-Widget identification. Layout of the JTAG-style identification word: revision, part number, manufacturer. Bit 0 has no field in the header. The compare value in the SHub 1 PROM for the low twelve bits is 0x049, and the Origin 3000 CPU PROM requires bit 0 set, so bit 0 reads one on a real PIC (inferred; README, "What identifies a PIC"). A read of the register on a PIC would settle it.
+Widget identification. Layout of the JTAG-style identification word: revision, part number, manufacturer. Bit 0 has no field in the header; the register table defines it as reading one. The compare value in the SHub 1 PROM for the low twelve bits is 0x049, and the Origin 3000 CPU PROM requires bit 0 set, which agrees (README, "What identifies a PIC").
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:28 | `rev_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_id_reg_u) | Part revision. IRIX attach accepts 1, 2 and 3 and names them A, B and C. The public header calls 1 revision A. |
-| 27:12 | `part_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_id_reg_u) | Part number. The header names 0xd102 for bus 0 and 0xd112 for bus 1 (macros PIC_WIDGET_PART_NUM_BUS0 and _BUS1) and tests both with manufacturer 0x24. Which register address returns the 0xd112 value is inferred: the bus-1 block sits 0x800000 above bus 0 (PIC_BUS1_OFFSET). |
+| 27:12 | `part_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_id_reg_u) | Part number: 0xd102 for bus 0 and 0xd112 for bus 1 (SGI header macros PIC_WIDGET_PART_NUM_BUS0 and _BUS1, tested with manufacturer 0x24). The SGI register table gives the bus number as the second hex digit and puts the bus-1 block 0x800000 above bus 0. |
 | 11:1 | `mfg_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_id_reg_u) | Manufacturer number, 0x24 (36). IRIX and the SHub 1 PROM both compare it against 36. |
+| 0 | `lsb` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Always reads as one. |
 
 ### Word `INT_ADDR_REG`
 
@@ -494,18 +536,18 @@ Interrupt destination, upper word: the high 16 bits of the host address plus the
 
 ### Word `INT_DEVICE_REG`
 
-Interrupt device select: three bits per pin naming the device whose buffers a pin interrupt flushes. IRIX attach writes 0x6db6db, which is device 3 in every field.
+Interrupt device select: a two-bit device number every three bits, naming the device whose buffers a pin interrupt flushes. The SGI register table reserves the third bit (the PIC has four devices); the 2.4-era header declares three-bit fields, the Bridge-family form. IRIX attach writes 0x6db6db, which is device 3 in every field.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:21 | `int7_dev` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_device_u) |  |
-| 20:18 | `int6_dev` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_device_u) |  |
-| 17:15 | `int5_dev` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_device_u) |  |
-| 14:12 | `int4_dev` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_device_u) |  |
-| 11:9 | `int3_dev` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_device_u) |  |
-| 8:6 | `int2_dev` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_device_u) |  |
-| 5:3 | `int1_dev` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_device_u) |  |
-| 2:0 | `int0_dev` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_device_u) |  |
+| 22:21 | `int7_dev` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 19:18 | `int6_dev` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 16:15 | `int5_dev` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 13:12 | `int4_dev` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 10:9 | `int3_dev` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 7:6 | `int2_dev` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 4:3 | `int1_dev` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 1:0 | `int0_dev` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
 
 ### Word `INT_ENABLE_REG`
 
@@ -550,6 +592,22 @@ Interrupt enable: bit n enables the status bit n. The header says all bits are z
 | 9 | `xread_req_tout` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_enable_u) |  |
 | 7:0 | `int_state` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_enable_u) |  |
 
+### Word `INT_FORCE_ALWAYS_REG`
+
+Force-always register of one pin (0x180 to 0x1b8).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | A write forces the pin interrupt. |
+
+### Word `INT_FORCE_PIN_REG`
+
+Force-with-pin register of one pin (0x1c0 to 0x1f8).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | A write forces the pin interrupt. |
+
 ### Word `INT_HOST_ERR_REG`
 
 Host error field: the bit position in the host interrupt register that an error sets.
@@ -568,7 +626,7 @@ Interrupt mode: one bit per pin. IRIX attach writes zero.
 
 ### Word `INT_RESET_REG`
 
-Interrupt reset: write only. A one at an error bit clears that bit and rearms the error registers; bit 6 clears the multiple-error indication. Bits 6:0 carry the Bridge-family group strobes in bridge.h and 0x7f clears all of them: IRIX attach writes 0x7f. Whether a PIC honours the group strobes is unknown: a PIC specification, or a write of 0x7f with one error latched and a read of 0x100 and 0x170 afterwards, would settle it.
+Interrupt reset: write only. A one at an error bit clears that bit and rearms the error registers; bit 6 clears the multiple-error indication. Bits 5:0 are group strobes, as on the Bridge family: the SGI register table names them and the status bits each clears, and IRIX attach writes 0x7f, all seven. Silicon behaviour is not measured.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -608,6 +666,12 @@ Interrupt reset: write only. A one at an error bit clears that bit and rearms th
 | 10 | `pci_retry_cnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_rst_u) |  |
 | 9 | `xread_req_tout` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_rst_u) |  |
 | 6 | `multi_clr` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_int_rst_u) |  |
+| 5 | `crp_grp_clr` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Group clear for status bits 29 and 22. |
+| 4 | `resp_buf_grp_clr` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Group clear for status bits 28, 26 and 9. |
+| 3 | `req_dsp_grp_clr` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Group clear for status bits 27 and 25 to 23. |
+| 2 | `llp_grp_clr` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Group clear for status bits 21 to 17. |
+| 1 | `page_fault_grp_clr` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Clear for the page fault status, bit 30. |
+| 0 | `pci_grp_clr` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Group clear for status bits 15 to 10. |
 
 ### Word `INT_STATUS_REG`
 
@@ -673,7 +737,7 @@ Link-layer configuration; valid on the first bus only (head 0).
 
 ### Word `MAP_FAULT_REG`
 
-Page map fault address: PCI address bits 21:4 and device number of a translation that faulted.
+Page map fault address: PCI address bits 21:4 and device number of a translation that faulted. The revision-01 register table garbles the address field (it gives a one-bit field at bit 0 labelled as address bits 29:12, overlapping the device number); its reserved bits 31:22 and 3 and its device number at 2:0 agree with this layout from the SGI header.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -682,10 +746,14 @@ Page map fault address: PCI address bits 21:4 and device number of a translation
 
 ### Word `MULT_INT_REG`
 
-Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of the reset register clears it. The header structure has no bits 45:42 here (see `INT_STATUS_REG`).
+Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of the reset register clears it. The header structure has no bits 45:42 here; the SGI register table does.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 45 | `pcix_split_msg_pe` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 44 | `pcix_split_emsg` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 43 | `pcix_split_to` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
+| 42 | `pcix_unex_comp` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e |  |
 | 41 | `int_ram_perr` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_mult_int_u) |  |
 | 40 | `bus_arb_broke` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_mult_int_u) |  |
 | 39 | `pci_x_req_tout` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_mult_int_u) |  |
@@ -719,12 +787,49 @@ Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of t
 | 9 | `xread_req_tout` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_mult_int_u) |  |
 | 7:0 | `int_state` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_mult_int_u) |  |
 
-### Word `PCIX_ERR_ATTR_REG`
+### Word `PCIX_DMA_ERR_ADDR_REG`
 
-PCI-X error attribute (the 2.4-era offset list and the Altix structure differ on where it sits; IRIX reaches the bus error attribute at 0x608). Assuming the split-completion and DMA-request error attributes (0x620, 0x628) share the layout is inferred from the names only.
+Address of a failed DMA request (0x630).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 63:0 | `err_addr` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+
+### Word `PCIX_DMA_ERR_ATTR_REG`
+
+Attributes of a failed DMA request (0x628).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 52:49 | `event_code` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 48:45 | `op_index` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | Entry in the operation table. |
+| 44:39 | `cl_index` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | Cache line index. |
+| 38 | `ns` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | No snoop. |
+| 37:36 | `dev_num_l` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | Low device number bits; the PIC supports devices 0 to 3. |
+| 35 | `data64` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 34 | `rd_is_dword` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | The request was a doubleword read. |
+| 33:22 | `byte_cnt` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 21 | `ro` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | Relaxed ordering. |
+| 20:16 | `tag` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 15:8 | `bus_num` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 7:3 | `dev_num` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 2:0 | `fun_num` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+
+### Word `PCIX_ERR_ADDR_REG`
+
+PCI-X bus error address (0x600); the write buffer address registers (0xb00 and every 0x20 after) use the same layout.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `err_addr` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+
+### Word `PCIX_ERR_ATTR_REG`
+
+PCI-X error attribute (the 2.4-era offset list and the Altix structure differ on where it sits; IRIX reaches the bus error attribute at 0x608). This is the bus error attribute; the split-completion (0x620) and DMA-request (0x628) attributes have their own layouts, `PCIX_PIO_SPLIT_ERR_ATTR_REG` and `PCIX_DMA_ERR_ATTR_REG`.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 48 | `dac` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Dual address cycle. |
 | 47:44 | `bus_cmd` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_pcix_err_attr_u) |  |
 | 43:32 | `byte_cnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_pcix_err_attr_u) |  |
 | 30 | `ns` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_pcix_err_attr_u) |  |
@@ -734,6 +839,37 @@ PCI-X error attribute (the 2.4-era offset list and the Altix structure differ on
 | 15:11 | `dev_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_pcix_err_attr_u) |  |
 | 10:8 | `fun_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_pcix_err_attr_u) |  |
 | 7:0 | `l_byte_cnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_pcix_err_attr_u) |  |
+
+### Word `PCIX_ERR_DATA_REG`
+
+PCI-X bus error data (0x610).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `err_data` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+
+### Word `PCIX_PIO_SPLIT_ERR_ADDR_REG`
+
+Address of a failed PIO split request (0x618).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:0 | `err_addr` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+
+### Word `PCIX_PIO_SPLIT_ERR_ATTR_REG`
+
+Attributes of a failed PIO split request (0x620).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 35:32 | `bus_cmd` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 30 | `ns` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | No snoop. |
+| 29 | `ro` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | Relaxed ordering. |
+| 28:24 | `tag` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 23:16 | `bus_num` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 15:11 | `dev_num` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 10:8 | `fun_num` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+| 7:0 | `l_byte_cnt` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | Low byte of the byte count. |
 
 ### Word `PCIX_READ_BUF_ATTR_REG`
 
@@ -752,9 +888,17 @@ PCI-X read buffer attribute.
 | 10:8 | `fun_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_px_read_buf_attr_u) |  |
 | 5:0 | `f_buffer_index` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_px_read_buf_attr_u) |  |
 
+### Word `PCIX_READ_REQ_TOUT_REG`
+
+PCI-X timeout (0x638).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 19:0 | `time_out` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) | Reload value of the timeout counter; zero is not a legal setting. |
+
 ### Word `PCIX_TIMEOUT_REG`
 
-PCI-X read request timeout error pointer (read buffer structure and location). The 2.4-era offset list puts it in the low register page, but the Altix structure puts the PCI-X error group at 0x600 and up. Which slot holds this layout is unknown (README, "Register field layouts"; questions/pic-field-and-revision-open.md): a PIC specification, or a read of 0x638 and 0xf8 on a PIC, would settle it.
+PCI-X read request timeout error pointer (read buffer structure and location). The 2.4-era offset list puts it in the low register page, but the Altix structure puts the PCI-X error group at 0x600 and up. The SGI register table has no register at 0xf8 and a reload value at 0x638 (`PCIX_READ_REQ_TOUT_REG`), so no PIC revision-01 register has this layout.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -815,7 +959,7 @@ PCI bus error address, upper word, with the requester identity.
 
 ### Word `RAM_PERR_REG`
 
-Internal RAM parity error log: failing entry address and per-RAM error flags.
+Internal RAM parity error log: failing entry address and per-RAM error flags. The low bits follow the SGI register table; the 2.4-era header splits them as three bits for the translation RAM (18:16), eight for read responses (15:8) and eight for write requests (7:0).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -825,9 +969,8 @@ Internal RAM parity error log: failing entry address and per-RAM error flags.
 | 21 | `ate_err` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_ram_perr_u) |  |
 | 20 | `rd_resp_err` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_ram_perr_u) |  |
 | 19 | `wrt_resp_err` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_ram_perr_u) |  |
-| 18:16 | `dbe_ate` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_ram_perr_u) |  |
-| 15:8 | `dbe_rd` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_ram_perr_u) |  |
-| 7:0 | `dbe_wrt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_p_ram_perr_u) |  |
+| 16 | `dbe_resp` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Which doubleword of the read response RAM was in error. |
+| 15:0 | `dbe_req` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Which byte of the write request RAM was in error. |
 
 ### Word `REQ_TIMEOUT_REG`
 
@@ -862,6 +1005,7 @@ Response-buffer error address, upper word, with the device and buffer number of 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 63:32 | `command` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | Crosstalk command word of the failing response. |
 | 22:20 | `dev_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_pci_rbuf_err_upper_u) |  |
 | 19:16 | `buff_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_pci_rbuf_err_upper_u) |  |
 | 15:0 | `upp_addr` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_pci_rbuf_err_upper_u) |  |
@@ -943,13 +1087,21 @@ Widget status. Bus-side status. Bits 35:33 carry the PCI-X mode report; the low 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 35:34 | `pci_x_speed` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | PCI-X bus speed code. |
-| 33 | `pci_x_active` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | The bus is running in PCI-X mode (the name is the header's; the sense is also what the IRIX and SHub 1 PROM readers of this bit use, see `wid_stat`; inferred). |
+| 35:34 | `pci_x_speed` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | PCI-X bus speed code, valid when the chip is not using an external clock (SGI register table). Code values unknown. |
+| 33 | `pci_x_active` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | 1 when the bus runs PCI-X, 0 for conventional PCI (SGI register table; the IRIX and SHub 1 PROM readers agree). |
 | 31:24 | `llp_rec_cnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | Link-layer receive counter. |
 | 23:16 | `llp_tx_cnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | Link-layer transmit counter. |
 | 15:12 | `rx_credit_cnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | Receive credit count. |
 | 11:8 | `tx_credit_cnt` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | Transmit credit count. |
-| 7:0 | `pci_misc_input` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | Level of the PCI miscellaneous input pins. README records the interrupt pin sense in the interrupt status register, not here. |
+| 7:0 | `pci_misc_input` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_stat_reg_u) | Level of the PCI miscellaneous input pins (SGI header). The revision-01 register table reserves bits 7:0; which silicon revisions drive them is unknown. |
+
+### Word `TARG_FLUSH_REG`
+
+Target flush (0x50).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `status` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
 
 ### Word `TEST_PIN_CTRL_REG`
 
@@ -976,6 +1128,14 @@ Type-1 configuration address bits: supplies the secondary bus and device number 
 | 23:16 | `bus_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_type1_cfg_u) |  |
 | 15:11 | `dev_num` | established |  | SGI Linux platform code, linux-2.4.37 pin e0dbf803698f, include/asm-ia64/sn/pci/pic.h (typedef pic_type1_cfg_u) |  |
 
+### Word `WR_FLUSH_REG`
+
+Write request buffer flush of one device (0x240 to 0x258).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | SGI PIC register table pic_01_mmrs.pm (design revision 01) |  |
+
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
@@ -988,6 +1148,7 @@ Type-1 configuration address bits: supplies the secondary bus and device number 
 | `ATE_PREFETCH` | 0x8 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pcibr_provider.h (PCI32_ATE_PREF) and pcibr_dma.c | Bit 3: prefetch. The kernel clears it in PCI-X mode because prefetch is not supported there. |
 | `ATE_TARGET_SHIFT` | 0x8 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pic.h (PIC_ATE_TARGETID_SHFT) and pcibr_dma.c | Shift of the target widget number in a PIC translation entry: the kernel ORs the hub's Crosstalk widget id left by 8. Entry bits from 12 up carry the page address (shift PCI32_ATE_ADDR_SHFT 12). |
 | `ATE_VALID` | 0x1 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pcibr_provider.h (PCI32_ATE_V) | Bit 0 of an internal translation entry: valid. |
+| `BUS1_OFFSET` | 0x800000 | established | SGI PIC register table pic_01_mmrs.pm (design revision 01); ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm sha256 7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e | The second PCI-X head repeats the whole register block this far above the first: every register from 0x0 to 0xbf0 is the same at this offset, with identical fields. |
 | `CFG_TYPE0_BASE` | 0x20000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pic.h (p_type0_cfg_dev[8]) | Base of eight type-0 configuration windows of 0x1000 bytes each (eight functions of 0x100 bytes). Internal device n is reached through window n + 1 because the PIC takes device 0: the first device sits one window up. The kernel derives the internal device as PCI slot minus 1. |
 | `CFG_TYPE1_BASE` | 0x28000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pic.h (p_type1_cfg) | Base of the 0x1000-byte type-1 configuration window. |
 | `CONTROL_PAGE_SIZE_16K` | 0x200000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pcibr_provider.h (PCIBR_CTRL_PAGE_SIZE) and pcibr_provider.c (pcibr_bus_fixup) | Bit 21 of the control register: translation page size. The kernel clears it for 4 KiB I/O pages and sets it when its page size is 16 KiB or more. The shipped IRIX attach sets it unconditionally, which agrees with 16 KiB pages. |
@@ -1006,7 +1167,7 @@ Type-1 configuration address bits: supplies the secondary bus and device number 
 | `INTR_FLUSH_WAIT_VALUE` | 0x10f | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pcibr_dma.c (sn_dma_flush) | The value the kernel's read-ordering flush waits to see at the memory word it armed as an interrupt target after forcing a pin interrupt. As a packet shape, 0x100 plus vector 0x0f, it matches the shape the shipped IRIX path is inferred to wait for; the kernel names no meaning for bit 8. |
 | `INTR_PCIX_MASTER_TIMEOUT` | 0x400000000 | established | public SGI PIC register header (include/asm-ia64/sn/pci/pic.h, pinned linux-2.4.37 tree, GPL); SGI Altix PIC structure and PCI bridge provider (linux-5.3 pin, arch/ia64/include/asm/sn/pic.h, pcibr_provider.h, arch/ia64/sn/pci/pcibr/); public Linux and OpenBSD PIC driver flag tables; shipped IRIX 6.5.30 IP35 pcibr flag routine (static reading) | bit 34 of the interrupt status register (0x100), the PCI-X master timeout. Which bit a bus in PCI-X mode sets for an unclaimed configuration cycle is not stated by any source read (unknown; README, "Config read to an empty slot", Not settled, names the capture that would settle it) |
 | `INTR_PCI_MASTER_TIMEOUT` | 0x800 | established | public SGI PIC register header (include/asm-ia64/sn/pci/pic.h, pinned linux-2.4.37 tree, GPL); SGI Altix PIC structure and PCI bridge provider (linux-5.3 pin, arch/ia64/include/asm/sn/pic.h, pcibr_provider.h, arch/ia64/sn/pci/pcibr/); public Linux and OpenBSD PIC driver flag tables; shipped IRIX 6.5.30 IP35 pcibr flag routine (static reading) | bit 11 of the interrupt status register (0x100) and of the error view (0x170). The view records a master timeout whether or not the enable bit is set; status records it only when bit 11 of the enable register (0x108) is also set. An unclaimed configuration cycle is the usual source (inferred, see devices/pic/facts-outside-census.md) |
-| `INTR_RESET_MULTIPLE_CLEAR` | 0x40 | established | public SGI PIC register header (include/asm-ia64/sn/pci/pic.h, pinned linux-2.4.37 tree, GPL); SGI Altix PIC structure and PCI bridge provider (linux-5.3 pin, arch/ia64/include/asm/sn/pic.h, pcibr_provider.h, arch/ia64/sn/pci/pcibr/); public Linux and OpenBSD PIC driver flag tables; shipped IRIX 6.5.30 IP35 pcibr flag routine (static reading) | bit 6 of the reset register (0x110), the multiple-error clear. Bits 8:7 and 5:0 have no PIC field. A one written at an error bit's own position clears that bit and rearms the error registers, and any write to 0x110 also clears the error view |
+| `INTR_RESET_MULTIPLE_CLEAR` | 0x40 | established | public SGI PIC register header (include/asm-ia64/sn/pci/pic.h, pinned linux-2.4.37 tree, GPL); SGI Altix PIC structure and PCI bridge provider (linux-5.3 pin, arch/ia64/include/asm/sn/pic.h, pcibr_provider.h, arch/ia64/sn/pci/pcibr/); public Linux and OpenBSD PIC driver flag tables; shipped IRIX 6.5.30 IP35 pcibr flag routine (static reading) | bit 6 of the reset register (0x110), the multiple-error clear. Bits 5:0 are the group strobes (`INT_RESET_REG`); bits 8:7 have no field. A one written at an error bit's own position clears that bit and rearms the error registers, and any write to 0x110 also clears the error view |
 | `PCI32_DIRECT_BASE` | 0x80000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pcibr_provider.h (PCI32_DIRECT_BASE) and pcibr_dma.c (pcibr_dmatrans_direct32) | Start of the 2 GiB direct-mapped 32-bit window, offset from the base the direct-map register holds. Not used in PCI-X mode. |
 | `PCI32_MAPPED_BASE` | 0x40000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pcibr_provider.h (PCI32_MAPPED_BASE, IS_PCI32_MAPPED) | Start of the translated 32-bit window: PCI addresses from here up to PCI32_DIRECT_BASE go through the internal translation entries, index (address minus base) shifted by the I/O page shift. |
 | `PCI32_MAPPED_SWAP` | 0x20000000 | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e, pcibr_provider.h (ATE_SWAPSHIFT 29, ATE_SWAP_ON) and pcibr_dma.c (pcibr_dmamap_ate32) | Bit 29 of a translated-window PCI address: the kernel sets it only when the device's Device register copy it was handed already has the swap bit (bit 19) set. |

@@ -2,11 +2,16 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b82e872cc23f8a2d87067ead1be3925a120e46ce9898ac9263d125325486baaa -->
+<!-- input sha256 b988dbb97e7e18378610580da77bd4d3677f5d603d1241b91314e3c8312223de -->
 <genxml unit="pic_extra" prefix="PIC" title="PIC bits outside the census">
   <struct name="WID_STAT" size="8" grade="established" register="yes" offset="0x8" access="r" reset="unknown">
     <doc>Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1 PROM reads it once per bus while attaching the PIC and keeps bit 33, the bus mode (1 = PCI-X, from the accessor name `mode_get`; inferred); no other bit is used. The 2.4-era header's register list marks it read-only and no code read writes it. Layout: word `STATUS_REG`, where bit 33 is `pci_x_active`.</doc>
-    <field name="pcix_mode" start="33" size="1" type="uint" grade="inferred"/>
+    <field name="pci_x_speed" start="34" size="2" type="uint" grade="established"/>
+    <field name="pcix_mode" start="33" size="1" type="uint" grade="established"/>
+    <field name="llp_rec_cnt" start="24" size="8" type="uint" grade="established"/>
+    <field name="llp_tx_cnt" start="16" size="8" type="uint" grade="established"/>
+    <field name="rx_credit_cnt" start="12" size="4" type="uint" grade="established"/>
+    <field name="tx_credit_cnt" start="8" size="4" type="uint" grade="established"/>
   </struct>
   <struct name="WID_ERR_UPPER" size="8" grade="established" register="yes" offset="0x10" access="r" reset="unknown">
     <doc>Widget error address, upper word (`p_wid_err_upper`); the lower word is the census register `bus_err`. Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. Layout: word `ERR_UPPER_REG`.</doc>
@@ -48,7 +53,7 @@
     <doc>Performance monitor block n, word 7 (`clear_all`). Offset, width and name are the header definition. Access is the 2.4-era header's register list (read/write); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour. The header says any access to it clears all seven counters of the same block.</doc>
   </struct>
   <struct name="PCIX_TIMEOUT" size="8" grade="established" register="yes" offset="0x638" access="unknown" reset="unknown">
-    <doc>PCI-X timeout (`p_pcix_timeout`), the eighth word of the PCI-X register block that follows the seven census registers. Offset, width and name are the header definition (the 2.4-era structure and the v5.3 structure agree on 0x638). The 2.4-era register list has no entry at 0x638, only a read-only read-request-timeout entry at 0xf8, so no direction is stated here; nothing in the SN2 driver or the IRIX objects reaches this register. Which of the two slots holds the `PCIX_TIMEOUT_REG` layout is unknown; a PIC specification, or a read of 0x638 and 0xf8 on a PIC, would settle it.</doc>
+    <doc>PCI-X timeout (`p_pcix_timeout`), the eighth word of the PCI-X register block that follows the seven census registers. Offset, width and name are the header definition (the 2.4-era structure, the v5.3 structure and the register table agree on 0x638). The SGI register table puts the PCI-X timeout reload value here (`PCIX_READ_REQ_TOUT_REG`) and nothing at 0xf8, where the 2.4-era register list has a read-only entry. No direction is stated; nothing in the SN2 driver or the IRIX objects reaches this register.</doc>
   </struct>
   <struct name="PCIX_READ_BUF_ADDR" size="8" grade="established" register="yes" offset="0xa00" access="r" count="16" stride="16" reset="unknown">
     <doc>PCI-X read buffer n, address word (`p_pcix_read_buf_64[n].p_buf_addr`); the attribute word of the same buffer follows it. Offset, width and name are the header definition. Access is the 2.4-era header's register list (read-only); no IRIX object or Altix driver reaches this register, so nothing confirms the direction or the behaviour.</doc>
@@ -77,6 +82,10 @@
     <field name="freeze_gnt" start="6" size="1" type="uint" grade="established"/>
     <field name="en_bridge_hi" start="3" size="2" type="uint" grade="established"/>
     <field name="en_bridge_lo" start="0" size="2" type="uint" grade="established"/>
+  </struct>
+  <struct name="BUF_CLEAR_ALL_REG" size="8" grade="established">
+    <doc>Performance block word 7 (0x438 and every 0x40 after): clears the counters of its block.</doc>
+    <field name="value" start="0" size="64" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_FLUSH_WO_TOUCH_REG" size="8" grade="established">
     <doc>Performance counter, per even buffer block: flushes with no data used. A word write clears it.</doc>
@@ -172,6 +181,13 @@
     <field name="pci_speed" start="4" size="2" type="uint" grade="established"/>
     <field name="widget_id" start="0" size="4" type="uint" grade="established"/>
   </struct>
+  <struct name="DEBUG_PORT_CTRL_REG" size="8" grade="established">
+    <doc>Debug port selection (0x70). The SGI register table gives this layout for the slot the SGI headers call test pin control (`TEST_PIN_CTRL_REG`, the Bridge-family form). No code read reaches the register; the table is the PIC's own design source.</doc>
+    <field name="debug_sel_u" start="16" size="8" type="uint" grade="established"/>
+    <field name="debug_m_u" start="12" size="4" type="uint" grade="established"/>
+    <field name="debug_sel_l" start="4" size="8" type="uint" grade="established"/>
+    <field name="debug_m_l" start="0" size="4" type="uint" grade="established"/>
+  </struct>
   <struct name="DEVICE_REG" size="8" grade="established">
     <doc>Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19 (swap_direct)").</doc>
     <field name="en_virtual1" start="29" size="1" type="uint" grade="established"/>
@@ -199,7 +215,11 @@
     <field name="dir_off" start="0" size="17" type="uint" grade="established"/>
   </struct>
   <struct name="ERR_INT_VIEW_REG" size="8" grade="established">
-    <doc>Error interrupt view: records an error whether or not it is enabled. Cleared by any write to the interrupt reset register. The header structure has no bits 45:42 here, as in the status word; by position they would match the status bits (inferred).</doc>
+    <doc>Error interrupt view: records an error whether or not it is enabled. Cleared by any write to the interrupt reset register. The header structure has no bits 45:42 here; the SGI register table does, as in the status word.</doc>
+    <field name="pcix_split_msg_pe" start="45" size="1" type="uint" grade="established"/>
+    <field name="pcix_split_emsg" start="44" size="1" type="uint" grade="established"/>
+    <field name="pcix_split_to" start="43" size="1" type="uint" grade="established"/>
+    <field name="pcix_unex_comp" start="42" size="1" type="uint" grade="established"/>
     <field name="int_ram_perr" start="41" size="1" type="uint" grade="established"/>
     <field name="bus_arb_broke" start="40" size="1" type="uint" grade="established"/>
     <field name="pci_x_req_tout" start="39" size="1" type="uint" grade="established"/>
@@ -242,10 +262,11 @@
     <field name="upp_addr" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="ID_REG" size="8" grade="established">
-    <doc>Widget identification. Layout of the JTAG-style identification word: revision, part number, manufacturer. Bit 0 has no field in the header. The compare value in the SHub 1 PROM for the low twelve bits is 0x049, and the Origin 3000 CPU PROM requires bit 0 set, so bit 0 reads one on a real PIC (inferred; README, "What identifies a PIC"). A read of the register on a PIC would settle it.</doc>
+    <doc>Widget identification. Layout of the JTAG-style identification word: revision, part number, manufacturer. Bit 0 has no field in the header; the register table defines it as reading one. The compare value in the SHub 1 PROM for the low twelve bits is 0x049, and the Origin 3000 CPU PROM requires bit 0 set, which agrees (README, "What identifies a PIC").</doc>
     <field name="rev_num" start="28" size="4" type="uint" grade="established"/>
     <field name="part_num" start="12" size="16" type="uint" grade="established"/>
     <field name="mfg_num" start="1" size="11" type="uint" grade="established"/>
+    <field name="lsb" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="INT_ADDR_REG" size="8" grade="established">
     <doc>Per-pin host address: 48-bit destination address and the 8-bit vector (bit position) in the host register.</doc>
@@ -264,15 +285,15 @@
     <field name="upp_addr" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="INT_DEVICE_REG" size="8" grade="established">
-    <doc>Interrupt device select: three bits per pin naming the device whose buffers a pin interrupt flushes. IRIX attach writes 0x6db6db, which is device 3 in every field.</doc>
-    <field name="int7_dev" start="21" size="3" type="uint" grade="established"/>
-    <field name="int6_dev" start="18" size="3" type="uint" grade="established"/>
-    <field name="int5_dev" start="15" size="3" type="uint" grade="established"/>
-    <field name="int4_dev" start="12" size="3" type="uint" grade="established"/>
-    <field name="int3_dev" start="9" size="3" type="uint" grade="established"/>
-    <field name="int2_dev" start="6" size="3" type="uint" grade="established"/>
-    <field name="int1_dev" start="3" size="3" type="uint" grade="established"/>
-    <field name="int0_dev" start="0" size="3" type="uint" grade="established"/>
+    <doc>Interrupt device select: a two-bit device number every three bits, naming the device whose buffers a pin interrupt flushes. The SGI register table reserves the third bit (the PIC has four devices); the 2.4-era header declares three-bit fields, the Bridge-family form. IRIX attach writes 0x6db6db, which is device 3 in every field.</doc>
+    <field name="int7_dev" start="21" size="2" type="uint" grade="established"/>
+    <field name="int6_dev" start="18" size="2" type="uint" grade="established"/>
+    <field name="int5_dev" start="15" size="2" type="uint" grade="established"/>
+    <field name="int4_dev" start="12" size="2" type="uint" grade="established"/>
+    <field name="int3_dev" start="9" size="2" type="uint" grade="established"/>
+    <field name="int2_dev" start="6" size="2" type="uint" grade="established"/>
+    <field name="int1_dev" start="3" size="2" type="uint" grade="established"/>
+    <field name="int0_dev" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="INT_ENABLE_REG" size="8" grade="established">
     <doc>Interrupt enable: bit n enables the status bit n. The header says all bits are zero after reset. IRIX attach ORs in 0x00003eff7ffffe00 (bits 30:9, 39:32 and 45:41); bit 40 (arbitration failure) and the low byte stay clear.</doc>
@@ -313,6 +334,14 @@
     <field name="xread_req_tout" start="9" size="1" type="uint" grade="established"/>
     <field name="int_state" start="0" size="8" type="uint" grade="established"/>
   </struct>
+  <struct name="INT_FORCE_ALWAYS_REG" size="8" grade="established">
+    <doc>Force-always register of one pin (0x180 to 0x1b8).</doc>
+    <field name="data" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="INT_FORCE_PIN_REG" size="8" grade="established">
+    <doc>Force-with-pin register of one pin (0x1c0 to 0x1f8).</doc>
+    <field name="data" start="0" size="64" type="uint" grade="established"/>
+  </struct>
   <struct name="INT_HOST_ERR_REG" size="8" grade="established">
     <doc>Host error field: the bit position in the host interrupt register that an error sets.</doc>
     <field name="bridge_err_fld" start="0" size="8" type="uint" grade="established"/>
@@ -322,7 +351,7 @@
     <field name="clr_pkt" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="INT_RESET_REG" size="8" grade="established">
-    <doc>Interrupt reset: write only. A one at an error bit clears that bit and rearms the error registers; bit 6 clears the multiple-error indication. Bits 6:0 carry the Bridge-family group strobes in bridge.h and 0x7f clears all of them: IRIX attach writes 0x7f. Whether a PIC honours the group strobes is unknown: a PIC specification, or a write of 0x7f with one error latched and a read of 0x100 and 0x170 afterwards, would settle it.</doc>
+    <doc>Interrupt reset: write only. A one at an error bit clears that bit and rearms the error registers; bit 6 clears the multiple-error indication. Bits 5:0 are group strobes, as on the Bridge family: the SGI register table names them and the status bits each clears, and IRIX attach writes 0x7f, all seven. Silicon behaviour is not measured.</doc>
     <field name="pcix_split_msg_pe" start="45" size="1" type="uint" grade="established"/>
     <field name="pcix_split_emsg" start="44" size="1" type="uint" grade="established"/>
     <field name="pcix_split_to" start="43" size="1" type="uint" grade="established"/>
@@ -359,6 +388,12 @@
     <field name="pci_retry_cnt" start="10" size="1" type="uint" grade="established"/>
     <field name="xread_req_tout" start="9" size="1" type="uint" grade="established"/>
     <field name="multi_clr" start="6" size="1" type="uint" grade="established"/>
+    <field name="crp_grp_clr" start="5" size="1" type="uint" grade="established"/>
+    <field name="resp_buf_grp_clr" start="4" size="1" type="uint" grade="established"/>
+    <field name="req_dsp_grp_clr" start="3" size="1" type="uint" grade="established"/>
+    <field name="llp_grp_clr" start="2" size="1" type="uint" grade="established"/>
+    <field name="page_fault_grp_clr" start="1" size="1" type="uint" grade="established"/>
+    <field name="pci_grp_clr" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="INT_STATUS_REG" size="8" grade="established">
     <doc>Interrupt status: read only. Bits 7:0 are the live level of the eight interrupt pins. The remaining bits latch error conditions when the matching enable bit is set. Bits 45:42 are named in bridge.h but are reserved in the register structure. Bits 31, 16 and 8 have no PIC field (IRIX skips their error text on a PIC); bits 63:46 are reserved.</doc>
@@ -411,12 +446,16 @@
     <field name="llp_maxburst" start="0" size="10" type="uint" grade="established"/>
   </struct>
   <struct name="MAP_FAULT_REG" size="8" grade="established">
-    <doc>Page map fault address: PCI address bits 21:4 and device number of a translation that faulted.</doc>
+    <doc>Page map fault address: PCI address bits 21:4 and device number of a translation that faulted. The revision-01 register table garbles the address field (it gives a one-bit field at bit 0 labelled as address bits 29:12, overlapping the device number); its reserved bits 31:22 and 3 and its device number at 2:0 agree with this layout from the SGI header.</doc>
     <field name="pci_addr" start="4" size="18" type="uint" grade="established"/>
     <field name="pci_dev_num" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="MULT_INT_REG" size="8" grade="established">
-    <doc>Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of the reset register clears it. The header structure has no bits 45:42 here (see `INT_STATUS_REG`).</doc>
+    <doc>Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of the reset register clears it. The header structure has no bits 45:42 here; the SGI register table does.</doc>
+    <field name="pcix_split_msg_pe" start="45" size="1" type="uint" grade="established"/>
+    <field name="pcix_split_emsg" start="44" size="1" type="uint" grade="established"/>
+    <field name="pcix_split_to" start="43" size="1" type="uint" grade="established"/>
+    <field name="pcix_unex_comp" start="42" size="1" type="uint" grade="established"/>
     <field name="int_ram_perr" start="41" size="1" type="uint" grade="established"/>
     <field name="bus_arb_broke" start="40" size="1" type="uint" grade="established"/>
     <field name="pci_x_req_tout" start="39" size="1" type="uint" grade="established"/>
@@ -450,10 +489,54 @@
     <field name="xread_req_tout" start="9" size="1" type="uint" grade="established"/>
     <field name="int_state" start="0" size="8" type="uint" grade="established"/>
   </struct>
+  <struct name="PCIX_DMA_ERR_ADDR_REG" size="8" grade="established">
+    <doc>Address of a failed DMA request (0x630).</doc>
+    <field name="err_addr" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="PCIX_DMA_ERR_ATTR_REG" size="8" grade="established">
+    <doc>Attributes of a failed DMA request (0x628).</doc>
+    <field name="event_code" start="49" size="4" type="uint" grade="established"/>
+    <field name="op_index" start="45" size="4" type="uint" grade="established"/>
+    <field name="cl_index" start="39" size="6" type="uint" grade="established"/>
+    <field name="ns" start="38" size="1" type="uint" grade="established"/>
+    <field name="dev_num_l" start="36" size="2" type="uint" grade="established"/>
+    <field name="data64" start="35" size="1" type="uint" grade="established"/>
+    <field name="rd_is_dword" start="34" size="1" type="uint" grade="established"/>
+    <field name="byte_cnt" start="22" size="12" type="uint" grade="established"/>
+    <field name="ro" start="21" size="1" type="uint" grade="established"/>
+    <field name="tag" start="16" size="5" type="uint" grade="established"/>
+    <field name="bus_num" start="8" size="8" type="uint" grade="established"/>
+    <field name="dev_num" start="3" size="5" type="uint" grade="established"/>
+    <field name="fun_num" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="PCIX_ERR_ADDR_REG" size="8" grade="established">
+    <doc>PCI-X bus error address (0x600); the write buffer address registers (0xb00 and every 0x20 after) use the same layout.</doc>
+    <field name="err_addr" start="0" size="64" type="uint" grade="established"/>
+  </struct>
   <struct name="PCIX_ERR_ATTR_REG" size="8" grade="established">
-    <doc>PCI-X error attribute (the 2.4-era offset list and the Altix structure differ on where it sits; IRIX reaches the bus error attribute at 0x608). Assuming the split-completion and DMA-request error attributes (0x620, 0x628) share the layout is inferred from the names only.</doc>
+    <doc>PCI-X error attribute (the 2.4-era offset list and the Altix structure differ on where it sits; IRIX reaches the bus error attribute at 0x608). This is the bus error attribute; the split-completion (0x620) and DMA-request (0x628) attributes have their own layouts, `PCIX_PIO_SPLIT_ERR_ATTR_REG` and `PCIX_DMA_ERR_ATTR_REG`.</doc>
+    <field name="dac" start="48" size="1" type="uint" grade="established"/>
     <field name="bus_cmd" start="44" size="4" type="uint" grade="established"/>
     <field name="byte_cnt" start="32" size="12" type="uint" grade="established"/>
+    <field name="ns" start="30" size="1" type="uint" grade="established"/>
+    <field name="ro" start="29" size="1" type="uint" grade="established"/>
+    <field name="tag" start="24" size="5" type="uint" grade="established"/>
+    <field name="bus_num" start="16" size="8" type="uint" grade="established"/>
+    <field name="dev_num" start="11" size="5" type="uint" grade="established"/>
+    <field name="fun_num" start="8" size="3" type="uint" grade="established"/>
+    <field name="l_byte_cnt" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="PCIX_ERR_DATA_REG" size="8" grade="established">
+    <doc>PCI-X bus error data (0x610).</doc>
+    <field name="err_data" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="PCIX_PIO_SPLIT_ERR_ADDR_REG" size="8" grade="established">
+    <doc>Address of a failed PIO split request (0x618).</doc>
+    <field name="err_addr" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="PCIX_PIO_SPLIT_ERR_ATTR_REG" size="8" grade="established">
+    <doc>Attributes of a failed PIO split request (0x620).</doc>
+    <field name="bus_cmd" start="32" size="4" type="uint" grade="established"/>
     <field name="ns" start="30" size="1" type="uint" grade="established"/>
     <field name="ro" start="29" size="1" type="uint" grade="established"/>
     <field name="tag" start="24" size="5" type="uint" grade="established"/>
@@ -475,8 +558,12 @@
     <field name="fun_num" start="8" size="3" type="uint" grade="established"/>
     <field name="f_buffer_index" start="0" size="6" type="uint" grade="established"/>
   </struct>
+  <struct name="PCIX_READ_REQ_TOUT_REG" size="8" grade="established">
+    <doc>PCI-X timeout (0x638).</doc>
+    <field name="time_out" start="0" size="20" type="uint" grade="established"/>
+  </struct>
   <struct name="PCIX_TIMEOUT_REG" size="8" grade="established">
-    <doc>PCI-X read request timeout error pointer (read buffer structure and location). The 2.4-era offset list puts it in the low register page, but the Altix structure puts the PCI-X error group at 0x600 and up. Which slot holds this layout is unknown (README, "Register field layouts"; questions/pic-field-and-revision-open.md): a PIC specification, or a read of 0x638 and 0xf8 on a PIC, would settle it.</doc>
+    <doc>PCI-X read request timeout error pointer (read buffer structure and location). The 2.4-era offset list puts it in the low register page, but the Altix structure puts the PCI-X error group at 0x600 and up. The SGI register table has no register at 0xf8 and a reload value at 0x638 (`PCIX_READ_REQ_TOUT_REG`), so no PIC revision-01 register has this layout.</doc>
     <field name="rd_buff_loc" start="4" size="5" type="uint" grade="established"/>
     <field name="rd_buff_struct" start="0" size="4" type="uint" grade="established"/>
   </struct>
@@ -517,16 +604,15 @@
     <field name="pci_uaddr_err" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="RAM_PERR_REG" size="8" grade="established">
-    <doc>Internal RAM parity error log: failing entry address and per-RAM error flags.</doc>
+    <doc>Internal RAM parity error log: failing entry address and per-RAM error flags. The low bits follow the SGI register table; the 2.4-era header splits them as three bits for the translation RAM (18:16), eight for read responses (15:8) and eight for write requests (7:0).</doc>
     <field name="ate_err_addr" start="48" size="10" type="uint" grade="established"/>
     <field name="rd_resp_err_addr" start="32" size="9" type="uint" grade="established"/>
     <field name="wrt_resp_err_addr" start="24" size="8" type="uint" grade="established"/>
     <field name="ate_err" start="21" size="1" type="uint" grade="established"/>
     <field name="rd_resp_err" start="20" size="1" type="uint" grade="established"/>
     <field name="wrt_resp_err" start="19" size="1" type="uint" grade="established"/>
-    <field name="dbe_ate" start="16" size="3" type="uint" grade="established"/>
-    <field name="dbe_rd" start="8" size="8" type="uint" grade="established"/>
-    <field name="dbe_wrt" start="0" size="8" type="uint" grade="established"/>
+    <field name="dbe_resp" start="16" size="1" type="uint" grade="established"/>
+    <field name="dbe_req" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="REQ_TIMEOUT_REG" size="8" grade="established">
     <doc>Request timeout reload value. The timer ticks every 32 PCI clocks (960 ns at 33 MHz). IRIX writes 0x750 on revision 1 only.</doc>
@@ -545,6 +631,7 @@
   </struct>
   <struct name="RESP_ERR_UPPER_REG" size="8" grade="established">
     <doc>Response-buffer error address, upper word, with the device and buffer number of the failing entry.</doc>
+    <field name="command" start="32" size="32" type="uint" grade="established"/>
     <field name="dev_num" start="20" size="3" type="uint" grade="established"/>
     <field name="buff_num" start="16" size="4" type="uint" grade="established"/>
     <field name="upp_addr" start="0" size="16" type="uint" grade="established"/>
@@ -618,6 +705,10 @@
     <field name="tx_credit_cnt" start="8" size="4" type="uint" grade="established"/>
     <field name="pci_misc_input" start="0" size="8" type="uint" grade="established"/>
   </struct>
+  <struct name="TARG_FLUSH_REG" size="8" grade="established">
+    <doc>Target flush (0x50).</doc>
+    <field name="status" start="0" size="64" type="uint" grade="established"/>
+  </struct>
   <struct name="TEST_PIN_CTRL_REG" size="8" grade="established">
     <doc>Test pin control: selects output function and value for the test pins. Diagnostic only. The header text says four test pins, while the layout has eight two-bit selectors and an eight-bit data field; which is right is unknown.</doc>
     <field name="tdata_out" start="16" size="8" type="uint" grade="established"/>
@@ -635,6 +726,10 @@
     <field name="bus_num" start="16" size="8" type="uint" grade="established"/>
     <field name="dev_num" start="11" size="5" type="uint" grade="established"/>
   </struct>
+  <struct name="WR_FLUSH_REG" size="8" grade="established">
+    <doc>Write request buffer flush of one device (0x240 to 0x258).</doc>
+    <field name="data" start="0" size="64" type="uint" grade="established"/>
+  </struct>
   <constant name="ATE_ADDR_SHIFT" value="0xc" grade="established"/>
   <constant name="ATE_BARRIER" value="0x10" grade="established"/>
   <constant name="ATE_COHERENT" value="0x2" grade="established"/>
@@ -643,6 +738,7 @@
   <constant name="ATE_PREFETCH" value="0x8" grade="established"/>
   <constant name="ATE_TARGET_SHIFT" value="0x8" grade="established"/>
   <constant name="ATE_VALID" value="0x1" grade="established"/>
+  <constant name="BUS1_OFFSET" value="0x800000" grade="established"/>
   <constant name="CFG_TYPE0_BASE" value="0x20000" grade="established"/>
   <constant name="CFG_TYPE1_BASE" value="0x28000" grade="established"/>
   <constant name="CONTROL_PAGE_SIZE_16K" value="0x200000" grade="established"/>

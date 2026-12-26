@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "b82e872cc23f8a2d87067ead1be3925a120e46ce9898ac9263d125325486baaa",
+ "input_sha256": "b988dbb97e7e18378610580da77bd4d3677f5d603d1241b91314e3c8312223de",
  "schema": "defs-flat/1",
  "source": "devices/pic/registers-extra.toml",
  "profile": "public",
@@ -22,10 +22,50 @@
   {
    "unit": "pic_extra",
    "kind": "field",
+   "name": "wid_stat.pci_x_speed",
+   "hi": 35,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
    "name": "wid_stat.pcix_mode",
    "hi": 33,
    "lo": 33,
-   "grade": "inferred"
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "wid_stat.llp_rec_cnt",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "wid_stat.llp_tx_cnt",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "wid_stat.rx_credit_cnt",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "wid_stat.tx_credit_cnt",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
   },
   {
    "unit": "pic_extra",
@@ -347,6 +387,21 @@
    "kind": "field",
    "name": "ARB_REG.en_bridge_lo",
    "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
+   "name": "BUF_CLEAR_ALL_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "BUF_CLEAR_ALL_REG.value",
+   "hi": 63,
    "lo": 0,
    "grade": "established"
   },
@@ -901,6 +956,45 @@
   {
    "unit": "pic_extra",
    "kind": "word",
+   "name": "DEBUG_PORT_CTRL_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "DEBUG_PORT_CTRL_REG.debug_sel_u",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "DEBUG_PORT_CTRL_REG.debug_m_u",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "DEBUG_PORT_CTRL_REG.debug_sel_l",
+   "hi": 11,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "DEBUG_PORT_CTRL_REG.debug_m_l",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
    "name": "DEVICE_REG",
    "width": 64,
    "grade": "established"
@@ -1077,6 +1171,38 @@
    "kind": "word",
    "name": "ERR_INT_VIEW_REG",
    "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "ERR_INT_VIEW_REG.pcix_split_msg_pe",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "ERR_INT_VIEW_REG.pcix_split_emsg",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "ERR_INT_VIEW_REG.pcix_split_to",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "ERR_INT_VIEW_REG.pcix_unex_comp",
+   "hi": 42,
+   "lo": 42,
    "grade": "established"
   },
   {
@@ -1398,6 +1524,14 @@
   },
   {
    "unit": "pic_extra",
+   "kind": "field",
+   "name": "ID_REG.lsb",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
    "kind": "word",
    "name": "INT_ADDR_REG",
    "width": 64,
@@ -1484,7 +1618,7 @@
    "unit": "pic_extra",
    "kind": "field",
    "name": "INT_DEVICE_REG.int7_dev",
-   "hi": 23,
+   "hi": 22,
    "lo": 21,
    "grade": "established"
   },
@@ -1492,7 +1626,7 @@
    "unit": "pic_extra",
    "kind": "field",
    "name": "INT_DEVICE_REG.int6_dev",
-   "hi": 20,
+   "hi": 19,
    "lo": 18,
    "grade": "established"
   },
@@ -1500,7 +1634,7 @@
    "unit": "pic_extra",
    "kind": "field",
    "name": "INT_DEVICE_REG.int5_dev",
-   "hi": 17,
+   "hi": 16,
    "lo": 15,
    "grade": "established"
   },
@@ -1508,7 +1642,7 @@
    "unit": "pic_extra",
    "kind": "field",
    "name": "INT_DEVICE_REG.int4_dev",
-   "hi": 14,
+   "hi": 13,
    "lo": 12,
    "grade": "established"
   },
@@ -1516,7 +1650,7 @@
    "unit": "pic_extra",
    "kind": "field",
    "name": "INT_DEVICE_REG.int3_dev",
-   "hi": 11,
+   "hi": 10,
    "lo": 9,
    "grade": "established"
   },
@@ -1524,7 +1658,7 @@
    "unit": "pic_extra",
    "kind": "field",
    "name": "INT_DEVICE_REG.int2_dev",
-   "hi": 8,
+   "hi": 7,
    "lo": 6,
    "grade": "established"
   },
@@ -1532,7 +1666,7 @@
    "unit": "pic_extra",
    "kind": "field",
    "name": "INT_DEVICE_REG.int1_dev",
-   "hi": 5,
+   "hi": 4,
    "lo": 3,
    "grade": "established"
   },
@@ -1540,7 +1674,7 @@
    "unit": "pic_extra",
    "kind": "field",
    "name": "INT_DEVICE_REG.int0_dev",
-   "hi": 2,
+   "hi": 1,
    "lo": 0,
    "grade": "established"
   },
@@ -1836,6 +1970,36 @@
    "kind": "field",
    "name": "INT_ENABLE_REG.int_state",
    "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
+   "name": "INT_FORCE_ALWAYS_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "INT_FORCE_ALWAYS_REG.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
+   "name": "INT_FORCE_PIN_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "INT_FORCE_PIN_REG.data",
+   "hi": 63,
    "lo": 0,
    "grade": "established"
   },
@@ -2162,6 +2326,54 @@
    "name": "INT_RESET_REG.multi_clr",
    "hi": 6,
    "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "INT_RESET_REG.crp_grp_clr",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "INT_RESET_REG.resp_buf_grp_clr",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "INT_RESET_REG.req_dsp_grp_clr",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "INT_RESET_REG.llp_grp_clr",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "INT_RESET_REG.page_fault_grp_clr",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "INT_RESET_REG.pci_grp_clr",
+   "hi": 0,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -2546,6 +2758,38 @@
   {
    "unit": "pic_extra",
    "kind": "field",
+   "name": "MULT_INT_REG.pcix_split_msg_pe",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "MULT_INT_REG.pcix_split_emsg",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "MULT_INT_REG.pcix_split_to",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "MULT_INT_REG.pcix_unex_comp",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
    "name": "MULT_INT_REG.int_ram_perr",
    "hi": 41,
    "lo": 41,
@@ -2802,8 +3046,157 @@
   {
    "unit": "pic_extra",
    "kind": "word",
+   "name": "PCIX_DMA_ERR_ADDR_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ADDR_REG.err_addr",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
+   "name": "PCIX_DMA_ERR_ATTR_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.event_code",
+   "hi": 52,
+   "lo": 49,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.op_index",
+   "hi": 48,
+   "lo": 45,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.cl_index",
+   "hi": 44,
+   "lo": 39,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.ns",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.dev_num_l",
+   "hi": 37,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.data64",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.rd_is_dword",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.byte_cnt",
+   "hi": 33,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.ro",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.tag",
+   "hi": 20,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.bus_num",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.dev_num",
+   "hi": 7,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_DMA_ERR_ATTR_REG.fun_num",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
+   "name": "PCIX_ERR_ADDR_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_ERR_ADDR_REG.err_addr",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
    "name": "PCIX_ERR_ATTR_REG",
    "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_ERR_ATTR_REG.dac",
+   "hi": 48,
+   "lo": 48,
    "grade": "established"
   },
   {
@@ -2874,6 +3267,107 @@
    "unit": "pic_extra",
    "kind": "field",
    "name": "PCIX_ERR_ATTR_REG.l_byte_cnt",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
+   "name": "PCIX_ERR_DATA_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_ERR_DATA_REG.err_data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
+   "name": "PCIX_PIO_SPLIT_ERR_ADDR_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_PIO_SPLIT_ERR_ADDR_REG.err_addr",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
+   "name": "PCIX_PIO_SPLIT_ERR_ATTR_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_PIO_SPLIT_ERR_ATTR_REG.bus_cmd",
+   "hi": 35,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_PIO_SPLIT_ERR_ATTR_REG.ns",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_PIO_SPLIT_ERR_ATTR_REG.ro",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_PIO_SPLIT_ERR_ATTR_REG.tag",
+   "hi": 28,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_PIO_SPLIT_ERR_ATTR_REG.bus_num",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_PIO_SPLIT_ERR_ATTR_REG.dev_num",
+   "hi": 15,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_PIO_SPLIT_ERR_ATTR_REG.fun_num",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_PIO_SPLIT_ERR_ATTR_REG.l_byte_cnt",
    "hi": 7,
    "lo": 0,
    "grade": "established"
@@ -2962,6 +3456,21 @@
    "kind": "field",
    "name": "PCIX_READ_BUF_ATTR_REG.f_buffer_index",
    "hi": 5,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
+   "name": "PCIX_READ_REQ_TOUT_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "PCIX_READ_REQ_TOUT_REG.time_out",
+   "hi": 19,
    "lo": 0,
    "grade": "established"
   },
@@ -3266,24 +3775,16 @@
   {
    "unit": "pic_extra",
    "kind": "field",
-   "name": "RAM_PERR_REG.dbe_ate",
-   "hi": 18,
+   "name": "RAM_PERR_REG.dbe_resp",
+   "hi": 16,
    "lo": 16,
    "grade": "established"
   },
   {
    "unit": "pic_extra",
    "kind": "field",
-   "name": "RAM_PERR_REG.dbe_rd",
+   "name": "RAM_PERR_REG.dbe_req",
    "hi": 15,
-   "lo": 8,
-   "grade": "established"
-  },
-  {
-   "unit": "pic_extra",
-   "kind": "field",
-   "name": "RAM_PERR_REG.dbe_wrt",
-   "hi": 7,
    "lo": 0,
    "grade": "established"
   },
@@ -3361,6 +3862,14 @@
    "kind": "word",
    "name": "RESP_ERR_UPPER_REG",
    "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "RESP_ERR_UPPER_REG.command",
+   "hi": 63,
+   "lo": 32,
    "grade": "established"
   },
   {
@@ -3874,6 +4383,21 @@
   {
    "unit": "pic_extra",
    "kind": "word",
+   "name": "TARG_FLUSH_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "TARG_FLUSH_REG.status",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "word",
    "name": "TEST_PIN_CTRL_REG",
    "width": 64,
    "grade": "established"
@@ -3975,6 +4499,21 @@
   },
   {
    "unit": "pic_extra",
+   "kind": "word",
+   "name": "WR_FLUSH_REG",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "field",
+   "name": "WR_FLUSH_REG.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
    "kind": "constant",
    "name": "ATE_ADDR_SHIFT",
    "value": 12,
@@ -4034,6 +4573,14 @@
    "kind": "constant",
    "name": "ATE_VALID",
    "value": 1,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic_extra",
+   "kind": "constant",
+   "name": "BUS1_OFFSET",
+   "value": 8388608,
    "count": 1,
    "grade": "established"
   },

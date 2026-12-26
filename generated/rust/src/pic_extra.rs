@@ -1,7 +1,7 @@
 // @generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b82e872cc23f8a2d87067ead1be3925a120e46ce9898ac9263d125325486baaa
+// input sha256 b988dbb97e7e18378610580da77bd4d3677f5d603d1241b91314e3c8312223de
 // PIC bits outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -11,9 +11,59 @@
 pub mod wid_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x8;
-    pub mod pcix_mode { // bits 33:33, inferred
+    pub mod pci_x_speed { // bits 35:34, established
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pcix_mode { // bits 33:33, established
         pub const SHIFT: u32 = 33;
         pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod llp_rec_cnt { // bits 31:24, established
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod llp_tx_cnt { // bits 23:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod rx_credit_cnt { // bits 15:12, established
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod tx_credit_cnt { // bits 11:8, established
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u64 = 0xf;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -218,6 +268,20 @@ pub mod arb_reg {
     pub mod en_bridge_lo { // bits 1:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Performance block word 7 (0x438 and every 0x40 after): clears the counters of its block. (established)
+pub mod buf_clear_all_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod value { // bits 63:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffffffffffff;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -854,6 +918,50 @@ pub mod control_reg {
         }
     }
 }
+/// Debug port selection (0x70). The SGI register table gives this layout for the slot the SGI headers call test pin control (`TEST_PIN_CTRL_REG`, the Bri (established)
+pub mod debug_port_ctrl_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod debug_sel_u { // bits 23:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod debug_m_u { // bits 15:12, established
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod debug_sel_l { // bits 11:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod debug_m_l { // bits 3:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
 /// Per-device control. Bit 19 is swap_direct (README, "Device-register bit 19 (swap_direct)"). (established)
 pub mod device_reg {
     pub const WIDTH: u32 = 64;
@@ -1065,6 +1173,46 @@ pub mod dir_map_reg {
 /// Error interrupt view: records an error whether or not it is enabled. Cleared by any write to the interrupt reset register. The header structure has no (established)
 pub mod err_int_view_reg {
     pub const WIDTH: u32 = 64;
+    pub mod pcix_split_msg_pe { // bits 45:45, established
+        pub const SHIFT: u32 = 45;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pcix_split_emsg { // bits 44:44, established
+        pub const SHIFT: u32 = 44;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pcix_split_to { // bits 43:43, established
+        pub const SHIFT: u32 = 43;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pcix_unex_comp { // bits 42:42, established
+        pub const SHIFT: u32 = 42;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod int_ram_perr { // bits 41:41, established
         pub const SHIFT: u32 = 41;
         pub const MASK: u64 = 0x1;
@@ -1414,7 +1562,7 @@ pub mod err_upper_reg {
         }
     }
 }
-/// Widget identification. Layout of the JTAG-style identification word: revision, part number, manufacturer. Bit 0 has no field in the header. The compar (established)
+/// Widget identification. Layout of the JTAG-style identification word: revision, part number, manufacturer. Bit 0 has no field in the header; the regist (established)
 pub mod id_reg {
     pub const WIDTH: u32 = 64;
     pub mod rev_num { // bits 31:28, established
@@ -1440,6 +1588,16 @@ pub mod id_reg {
     pub mod mfg_num { // bits 11:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u64 = 0x7ff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod lsb { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -1530,12 +1688,12 @@ pub mod int_dest_upper_reg {
         }
     }
 }
-/// Interrupt device select: three bits per pin naming the device whose buffers a pin interrupt flushes. IRIX attach writes 0x6db6db, which is device 3 in (established)
+/// Interrupt device select: a two-bit device number every three bits, naming the device whose buffers a pin interrupt flushes. The SGI register table res (established)
 pub mod int_device_reg {
     pub const WIDTH: u32 = 64;
-    pub mod int7_dev { // bits 23:21, established
+    pub mod int7_dev { // bits 22:21, established
         pub const SHIFT: u32 = 21;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -1543,9 +1701,9 @@ pub mod int_device_reg {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod int6_dev { // bits 20:18, established
+    pub mod int6_dev { // bits 19:18, established
         pub const SHIFT: u32 = 18;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -1553,9 +1711,9 @@ pub mod int_device_reg {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod int5_dev { // bits 17:15, established
+    pub mod int5_dev { // bits 16:15, established
         pub const SHIFT: u32 = 15;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -1563,9 +1721,9 @@ pub mod int_device_reg {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod int4_dev { // bits 14:12, established
+    pub mod int4_dev { // bits 13:12, established
         pub const SHIFT: u32 = 12;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -1573,9 +1731,9 @@ pub mod int_device_reg {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod int3_dev { // bits 11:9, established
+    pub mod int3_dev { // bits 10:9, established
         pub const SHIFT: u32 = 9;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -1583,9 +1741,9 @@ pub mod int_device_reg {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod int2_dev { // bits 8:6, established
+    pub mod int2_dev { // bits 7:6, established
         pub const SHIFT: u32 = 6;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -1593,9 +1751,9 @@ pub mod int_device_reg {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod int1_dev { // bits 5:3, established
+    pub mod int1_dev { // bits 4:3, established
         pub const SHIFT: u32 = 3;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -1603,9 +1761,9 @@ pub mod int_device_reg {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod int0_dev { // bits 2:0, established
+    pub mod int0_dev { // bits 1:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x3;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -1978,6 +2136,34 @@ pub mod int_enable_reg {
         }
     }
 }
+/// Force-always register of one pin (0x180 to 0x1b8). (established)
+pub mod int_force_always_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod data { // bits 63:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffffffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Force-with-pin register of one pin (0x1c0 to 0x1f8). (established)
+pub mod int_force_pin_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod data { // bits 63:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffffffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
 /// Host error field: the bit position in the host interrupt register that an error sets. (established)
 pub mod int_host_err_reg {
     pub const WIDTH: u32 = 64;
@@ -2006,7 +2192,7 @@ pub mod int_mode_reg {
         }
     }
 }
-/// Interrupt reset: write only. A one at an error bit clears that bit and rearms the error registers; bit 6 clears the multiple-error indication. Bits 6: (established)
+/// Interrupt reset: write only. A one at an error bit clears that bit and rearms the error registers; bit 6 clears the multiple-error indication. Bits 5: (established)
 pub mod int_reset_reg {
     pub const WIDTH: u32 = 64;
     pub mod pcix_split_msg_pe { // bits 45:45, established
@@ -2361,6 +2547,66 @@ pub mod int_reset_reg {
     }
     pub mod multi_clr { // bits 6:6, established
         pub const SHIFT: u32 = 6;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod crp_grp_clr { // bits 5:5, established
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod resp_buf_grp_clr { // bits 4:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod req_dsp_grp_clr { // bits 3:3, established
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod llp_grp_clr { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod page_fault_grp_clr { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pci_grp_clr { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
@@ -2792,7 +3038,7 @@ pub mod llp_cfg_reg {
         }
     }
 }
-/// Page map fault address: PCI address bits 21:4 and device number of a translation that faulted. (established)
+/// Page map fault address: PCI address bits 21:4 and device number of a translation that faulted. The revision-01 register table garbles the address fiel (established)
 pub mod map_fault_reg {
     pub const WIDTH: u32 = 64;
     pub mod pci_addr { // bits 21:4, established
@@ -2819,6 +3065,46 @@ pub mod map_fault_reg {
 /// Multiple interrupt: set when a condition recurs before it is cleared. Bit 6 of the reset register clears it. The header structure has no bits 45:42 he (established)
 pub mod mult_int_reg {
     pub const WIDTH: u32 = 64;
+    pub mod pcix_split_msg_pe { // bits 45:45, established
+        pub const SHIFT: u32 = 45;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pcix_split_emsg { // bits 44:44, established
+        pub const SHIFT: u32 = 44;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pcix_split_to { // bits 43:43, established
+        pub const SHIFT: u32 = 43;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pcix_unex_comp { // bits 42:42, established
+        pub const SHIFT: u32 = 42;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod int_ram_perr { // bits 41:41, established
         pub const SHIFT: u32 = 41;
         pub const MASK: u64 = 0x1;
@@ -3140,9 +3426,181 @@ pub mod mult_int_reg {
         }
     }
 }
-/// PCI-X error attribute (the 2.4-era offset list and the Altix structure differ on where it sits; IRIX reaches the bus error attribute at 0x608). Assumi (established)
+/// Address of a failed DMA request (0x630). (established)
+pub mod pcix_dma_err_addr_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod err_addr { // bits 63:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffffffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Attributes of a failed DMA request (0x628). (established)
+pub mod pcix_dma_err_attr_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod event_code { // bits 52:49, established
+        pub const SHIFT: u32 = 49;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod op_index { // bits 48:45, established
+        pub const SHIFT: u32 = 45;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod cl_index { // bits 44:39, established
+        pub const SHIFT: u32 = 39;
+        pub const MASK: u64 = 0x3f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ns { // bits 38:38, established
+        pub const SHIFT: u32 = 38;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dev_num_l { // bits 37:36, established
+        pub const SHIFT: u32 = 36;
+        pub const MASK: u64 = 0x3;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod data64 { // bits 35:35, established
+        pub const SHIFT: u32 = 35;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod rd_is_dword { // bits 34:34, established
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod byte_cnt { // bits 33:22, established
+        pub const SHIFT: u32 = 22;
+        pub const MASK: u64 = 0xfff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ro { // bits 21:21, established
+        pub const SHIFT: u32 = 21;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod tag { // bits 20:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u64 = 0x1f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod bus_num { // bits 15:8, established
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dev_num { // bits 7:3, established
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u64 = 0x1f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fun_num { // bits 2:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x7;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// PCI-X bus error address (0x600); the write buffer address registers (0xb00 and every 0x20 after) use the same layout. (established)
+pub mod pcix_err_addr_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod err_addr { // bits 63:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffffffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// PCI-X error attribute (the 2.4-era offset list and the Altix structure differ on where it sits; IRIX reaches the bus error attribute at 0x608). This i (established)
 pub mod pcix_err_attr_reg {
     pub const WIDTH: u32 = 64;
+    pub mod dac { // bits 48:48, established
+        pub const SHIFT: u32 = 48;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod bus_cmd { // bits 47:44, established
         pub const SHIFT: u32 = 44;
         pub const MASK: u64 = 0xf;
@@ -3156,6 +3614,118 @@ pub mod pcix_err_attr_reg {
     pub mod byte_cnt { // bits 43:32, established
         pub const SHIFT: u32 = 32;
         pub const MASK: u64 = 0xfff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ns { // bits 30:30, established
+        pub const SHIFT: u32 = 30;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ro { // bits 29:29, established
+        pub const SHIFT: u32 = 29;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod tag { // bits 28:24, established
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u64 = 0x1f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod bus_num { // bits 23:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dev_num { // bits 15:11, established
+        pub const SHIFT: u32 = 11;
+        pub const MASK: u64 = 0x1f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fun_num { // bits 10:8, established
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u64 = 0x7;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod l_byte_cnt { // bits 7:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// PCI-X bus error data (0x610). (established)
+pub mod pcix_err_data_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod err_data { // bits 63:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffffffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Address of a failed PIO split request (0x618). (established)
+pub mod pcix_pio_split_err_addr_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod err_addr { // bits 31:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Attributes of a failed PIO split request (0x620). (established)
+pub mod pcix_pio_split_err_attr_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod bus_cmd { // bits 35:32, established
+        pub const SHIFT: u32 = 32;
+        pub const MASK: u64 = 0xf;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -3330,6 +3900,20 @@ pub mod pcix_read_buf_attr_reg {
     pub mod f_buffer_index { // bits 5:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x3f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// PCI-X timeout (0x638). (established)
+pub mod pcix_read_req_tout_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod time_out { // bits 19:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xfffff;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -3618,7 +4202,7 @@ pub mod pci_err_upper_reg {
         }
     }
 }
-/// Internal RAM parity error log: failing entry address and per-RAM error flags. (established)
+/// Internal RAM parity error log: failing entry address and per-RAM error flags. The low bits follow the SGI register table; the 2.4-era header splits th (established)
 pub mod ram_perr_reg {
     pub const WIDTH: u32 = 64;
     pub mod ate_err_addr { // bits 57:48, established
@@ -3681,9 +4265,9 @@ pub mod ram_perr_reg {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod dbe_ate { // bits 18:16, established
+    pub mod dbe_resp { // bits 16:16, established
         pub const SHIFT: u32 = 16;
-        pub const MASK: u64 = 0x7;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -3691,19 +4275,9 @@ pub mod ram_perr_reg {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod dbe_rd { // bits 15:8, established
-        pub const SHIFT: u32 = 8;
-        pub const MASK: u64 = 0xff;
-        pub const fn get(v: u64) -> u64 {
-            (v >> SHIFT) & MASK
-        }
-        pub const fn set(v: u64, x: u64) -> u64 {
-            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
-        }
-    }
-    pub mod dbe_wrt { // bits 7:0, established
+    pub mod dbe_req { // bits 15:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u64 = 0xff;
+        pub const MASK: u64 = 0xffff;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
@@ -3787,6 +4361,16 @@ pub mod resp_err_lower_reg {
 /// Response-buffer error address, upper word, with the device and buffer number of the failing entry. (established)
 pub mod resp_err_upper_reg {
     pub const WIDTH: u32 = 64;
+    pub mod command { // bits 63:32, established
+        pub const SHIFT: u32 = 32;
+        pub const MASK: u64 = 0xffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod dev_num { // bits 22:20, established
         pub const SHIFT: u32 = 20;
         pub const MASK: u64 = 0x7;
@@ -4404,6 +4988,20 @@ pub mod status_reg {
         }
     }
 }
+/// Target flush (0x50). (established)
+pub mod targ_flush_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod status { // bits 63:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffffffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
 /// Test pin control: selects output function and value for the test pins. Diagnostic only. The header text says four test pins, while the layout has eigh (established)
 pub mod test_pin_ctrl_reg {
     pub const WIDTH: u32 = 64;
@@ -4522,6 +5120,20 @@ pub mod type1_cfg_reg {
         }
     }
 }
+/// Write request buffer flush of one device (0x240 to 0x258). (established)
+pub mod wr_flush_reg {
+    pub const WIDTH: u32 = 64;
+    pub mod data { // bits 63:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffffffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
 pub const ATE_ADDR_SHIFT: u32 = 0xc; // established
 pub const ATE_BARRIER: u32 = 0x10; // established
 pub const ATE_COHERENT: u32 = 0x2; // established
@@ -4530,6 +5142,7 @@ pub const ATE_MSI: u32 = 0x4; // established
 pub const ATE_PREFETCH: u32 = 0x8; // established
 pub const ATE_TARGET_SHIFT: u32 = 0x8; // established
 pub const ATE_VALID: u32 = 0x1; // established
+pub const BUS1_OFFSET: u32 = 0x800000; // established
 pub const CFG_TYPE0_BASE: u32 = 0x20000; // established
 pub const CFG_TYPE1_BASE: u32 = 0x28000; // established
 pub const CONTROL_PAGE_SIZE_16K: u32 = 0x200000; // established

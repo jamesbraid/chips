@@ -5,12 +5,9 @@ Each entry: question, routes tried, next route.
 
 ## PCI-X error group location
 
-[missing source] SGI's 2.4-era PIC header lists the PCI-X error address, attribute, data and read-request-timeout registers
-at 0xe0 to 0xf8, while its own structure, SGI's v5.3 `struct pic` and the IRIX code (0x600 to 0x630) place them at 0x600
-and up, with the timeout at 0x638. Routes tried: both headers, the IRIX census, which reaches no site at `+0xe0` to `+0xf8` on a PIC in the three images it covers (the 2.4 SN2 error
-code reaches the group through the fields at 0x600, and the 0xe0 macro names are used by nothing in that tree; the SN2 SAL runtime was not searched). Next: a PIC datasheet, or a read of 0xe0 to
-0xf8 on a running chip (needs the repository owner's approval; the registers are read-only error holders, but the PIC
-page's rules on physical reads apply).
+Resolved. SGI's register table for the PIC (IST 3.24, design revision 01) has the group at 0x600 to 0x638, with a
+timeout reload value at 0x638, and nothing at 0xe0 to 0xf8 ([PIC page](../devices/pic/README.md#check-against-sgis-ist-324-register-table)).
+The 0xe0 offset list in SGI's 2.4-era header does not describe this revision.
 
 ## Which silicon revision an Altix PIC is
 
@@ -39,18 +36,10 @@ registers have values inferred from the PROM's self-test and the sibling XBridge
 [the PIC page](../devices/pic/README.md); a sibling is a hypothesis, so the generated tables keep every other reset unknown. Which bits of Control
 and Device(n) are writable is unknown. A PIC datasheet, or a read of a PIC no firmware has touched, would settle them.
 
-## Control bit 21: the I/O page size or unknown
+## Control bit 21: the I/O page size
 
-[software now] The IRIX attach sets control bit 21 unconditionally (devices/pic/README.md, attach step 7). The page reads it
-as the I/O page size, 16 KiB when set, inferred from the SN2 Linux provider's use of the same bit. The Origin and Altix
-comparison table grades the page-size row established, which is stronger than the inferred reading in the body.
-
-- Reading A: bit 21 selects the 16 KiB I/O page. The Linux name is established in devices/pic/registers-extra.md
-  (`CONTROL_PAGE_SIZE_16K`); that the IRIX attach's bit has the same meaning is inferred from it.
-- Reading B: the meaning of bit 21 is unknown. Only the attach sets it.
-
-Routes tried: the SN2 provider files, the IRIX attach routine. Next: the IRIX `pcibr.o` code that reads or writes bit 21
-for a page-size choice, if any; otherwise a read of the bit's effect in an I/O mapping test.
+Resolved. SGI's register table gives bit 21 as the page size, 0 for 4 KiB and 1 for 16 KiB, in conventional PCI mode
+only ([PIC page](../devices/pic/README.md#check-against-sgis-ist-324-register-table)).
 
 ## Width of the flush mask at record +2744
 
