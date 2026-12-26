@@ -82,7 +82,7 @@ In effect a 4700 IRU is two 450 IRUs side by side (odd blades and even blades) w
 A on each board. That sentence is **inferred**: the figures show the wiring but neither guide says it. Not shown:
 whether every blade slot of the 450 is wired the same way in hardware, since the figure draws slot 0 over the top
 of the routers, and which link of a blade's two network ports (NI0, NI1) goes to which router; the
-[scan link lists](#the-scan-link-lists) answer both.
+[scan link lists](#the-scan-link-lists) suggest both (inferred).
 
 The two machines share the processor node (a blade holds the same SHub, up to two sockets) and the L1 identity form:
 the 450 guide prints the IRU's L1 name as `001c01` (-003 p.86), the same rack, type letter `c` and slot layout as the
@@ -92,7 +92,7 @@ the 450 guide prints the IRU's L1 name as `001c01` (-003 p.86), the same rack, t
 
 SGI's scan tool `snxscan` 1.62.0 (rpm sha256 `5f6d9756573a154150a68150b005a7416edcb2b0cce30ecccc2472a6f23deed7`, on
 the Internal Support Tools 3.24 disc) lists which pins to test on each IRU, `th55` being the 5U IRU and `th1010` the 10U
-(established for the lists). `RTR_L` and `RTR_R` are the two router boards, `N0F0` and `E1F0` router chips on them, and port
+; the wiring below is inferred from the diagnostic's link lists. `RTR_L` and `RTR_R` are the two router boards, `N0F0` and `E1F0` router chips on them, and port
 0 and 1 the blade SHub's two network ports.
 
 | Blade slot (list numbering) | Port 0 goes to | Port 1 goes to |

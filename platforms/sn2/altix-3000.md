@@ -26,7 +26,7 @@ Each answer points at the section that holds the detail.
 - **Internal channel of the C-brick: one link between the two nodes (established from the drawing).** p.81 says one
   6.4 GB/s NUMAlink 4 channel and Figure 5-2 (p.102) draws one bar between the two node chips; p.101's "two 3.2 GB/s
   channels, one per node" is the same link counted from each node's port (inferred reading). See [the C-brick bullets](#established-007-4579-001).
-- **Router generation of the 3700: not printed; a [scan of a real rack](#reported-from-real-machines) reads NUMAlink 3.** The SHub 1 PROM accepts exactly two router parts, `0x3017`
+- **Router generation of the 3700: not printed; a [scan of a real rack](#reported-from-real-machines) reads NUMAlink 3 (inferred).** The SHub 1 PROM accepts exactly two router parts, `0x3017`
   (it names it "NL3router") and `0x239` ("NL4router"), so the PROM does not reveal which one a 3700 R-brick carries
   (established for the PROM's code; [PROM section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one)).
   The guide gives the R-brick link rate as 1.6 GB/s each way (p.101, Table 8-2 p.142), the rate the Origin 3900 R-brick
@@ -317,14 +317,14 @@ board value is fetched by a call earlier in the routine (`0xffff` if that call r
 
 ## Reported from real machines
 
-The QEMU `sgi-origami` commit 47f99c982aab reports, without holding the output here:
+These are the contributor's unpublished reads, reported by the QEMU `sgi-origami` commit 47f99c982aab; the output is not held here:
 
 - A JTAG scan of the four R-bricks of an Altix 3000 rack read part `0x3017`: the
-  [NUMAlink 3 router](../../devices/router_nl3/README.md#a-real-routers-identification-code) (established for that rack).
-  This settles the router generation left unknown above.
+  [NUMAlink 3 router](../../devices/router_nl3/README.md#a-real-routers-identification-code) (inferred for that rack).
+  This points to the router generation left unknown above.
 - A Linux topology listing of a C-brick shows its two nodes joined NI0 to NI0, with the cable to the next machine on NI1
-  (established for that brick).
-- On a C-brick cabled to an IX-brick and an Altix 350, the IX-brick's buses belong to C-brick node 1 only (established for
+  (inferred for that brick).
+- On a C-brick cabled to an IX-brick and an Altix 350, the IX-brick's buses belong to C-brick node 1 only (inferred for
   that machine).
 
 ## Open

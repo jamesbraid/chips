@@ -234,7 +234,7 @@ calls. A single module has no router and uses no network ports. Its SHub generat
 
 ## Read on a real machine
 
-Reported by the QEMU `sgi-origami` commit 47f99c982aab for one Altix 350 (captures not held here), established for that
+The contributor's unpublished reads of one Altix 350, reported by the QEMU `sgi-origami` commit 47f99c982aab (captures not held here), inferred for that
 machine: its IO10 card carries the IOC4 (`10a9:100a`, device 1), a VIA USB controller (`1106:3038` and `3104`, device 2),
 a Vitesse VSC7174 (`1725:7174`, device 3) and a Broadcom BCM5701 (`14e4:1645`, device 4). The PROM prints "IO10 card
 detected". The machine runs SAL 4.56 (image sha256
