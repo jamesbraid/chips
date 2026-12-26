@@ -110,6 +110,10 @@ Recovery replays the group one node at a time (`sn2_smp.c:331-356`, skipping the
 
 PIO writes from different processors of a node are not guaranteed to reach a target in order (kernel comment on task migration); the memory-mapped I/O barrier is to spin on the processor's PIO write status until the count shows idle. This is why the status register is meaningful, not constant: idle reads as the value the kernel waits for (all ones for the count field on SHub 1, zero on SHub 2).
 
+## Hard reset on SHub 2
+
+The PROM resets a node by storing 1 to `SH2_HARD_RESET` (`0x1006_0780`): the POD `reset` command does only that, and the SAL system reset falls back to it when the system controller cannot be asked. What it resets is inferred, not documented. See [reset.md](../../software/firmware/snprom/reset.md).
+
 ## Block transfer engines on SHub 2
 
 Four engines, one per interface, at 0x30040000 + engine x 0x10000: control and status, then source (+0x80), destination (+0x100), notify address (+0x180). The kernel writes source, destination and notify address, then one 64-bit store to the control register with busy (bit 20), mode (shifted left 24) and the length in cache lines. Completion is written to the notify address like on SHub 1. Errors appear as a six-bit code in bits 41:36, which the kernel decodes both from the control and status register (error handler) and from the notification word the engine writes (`bte_copy`); inferred. The kernel's names for the bit values are 0x1 short response, 0x2 long response, 0x4 (the kernel's name is RESP_DSP), 0x8 access, 0x10 CRB timeout and 0x20 NACK limit. When the field is non-zero the kernel's status decode treats the transfer as failed and ORs the error flag in itself. Source, destination and notification addresses are written in the network address form ([address map](../../platforms/sn2/address-map.md)). Error recovery asks firmware to reset the BTEs (`SN_SAL_BTE_RECOVER`).
