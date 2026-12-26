@@ -1031,12 +1031,6 @@ ee4722ca6f9b821ffadf156346c4d69bf5be71fc4b911cee75e36a1f51a49972  firmware/IP30p
 11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c  firmware/ip32prom.image
 d74b4b7ef9c11c66692019db9af698104595be7a0573a86feae8a83441921318  firmware/ip35prom.img
 6c3db7ffd7fb4cc43ed02146f0c5bea0e85338def2530689c9990f877f2ddedc  firmware/mmscfw.bin
-c7263dd1ee07ccea060790e7d0313e04ca1a5fdf039217a0e50940bdf8532bb2  ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/nl4rtr_01_mmrs.pm
-864fc2355855d49ff6b0eaa0f91a715f1a90ba2da6e6ab7c59b27dbadde67621  ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/orbit_01_mmrs.pm
-7fb119208076f6004b12e9078e450cf15ada2e4d9b37507d332c1ff410e6a00e  ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/pic_01_mmrs.pm
-8f430cbf5e15d9a760841060546322298868b8967cba2837ddb0a50d329fe4e6  ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/shub2_01_mmrs.pm
-f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3  ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/shub_01_mmrs.pm
-73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11  ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/tio_01_mmrs.pm
 19d7a194cb417330475df9a187379404d413c72433cfc97fc9e238f0fe170d69  sbin/stand/ide.IP30
 9c2ded7e65b68405131606bc34389872c89307c8089fe2f7df5b01454aafea13  sbin/stand/ide.IP32
 a96e5d2ba76fccae59cb3fbf0af9d4c7f058e1eb70b57c3604c6892125fb95f0  sbin/stand/sash.ARCS
