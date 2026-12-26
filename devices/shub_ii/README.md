@@ -793,16 +793,16 @@ notify bit is set; Linux waits for that word to change and tests bit 16 (inferre
 ## Read on a real Altix 350
 
 From the same Altix 350 at the EFI shell on SAL 4.56 as [the SHub readings](../shub/README.md#read-on-a-real-altix-350),
-reported by the QEMU `sgi-origami` commit b76609681f83 (dumps not held here):
+the contributor's unpublished reads, reported by the QEMU `sgi-origami` commit b76609681f83 (dumps not held here):
 
-- The widget identity reads `0x3c12_0049`: revision 3, part `0xc120`, manufacturer `0x24` (established).
-- The I/O interface reports itself at Crosstalk widget `0xb` (established). Whether the PROM or the hardware chooses it
+- The widget identity reads `0x3c12_0049`: revision 3, part `0xc120`, manufacturer `0x24` (inferred).
+- The I/O interface reports itself at Crosstalk widget `0xb` (inferred). Whether the PROM or the hardware chooses it
   is unknown.
-- The big window table entries keep only bits 12:8 and 4:0 (established).
-- The PIO request blocks (`IPRB`) do not keep bit 43 of the overflow count in 47:43 (established); that bits 47:44 behave
+- The big window table entries keep only bits 12:8 and 4:0 (inferred).
+- The PIO request blocks (`IPRB`) do not keep bit 43 of the overflow count in 47:43 (inferred); that bits 47:44 behave
   the same is inferred.
 - The I/O interface's local and global routing table entries keep only the valid bit and bits 5:0: the PROM's `0xf0f`
-  reads back as `0xf` (established).
+  reads back as `0xf` (inferred).
 
 ## Consistency with Bedrock
 
