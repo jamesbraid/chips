@@ -2,12 +2,12 @@
 
 Also known as / searched as: TIO, Altix I/O ASIC, Prism TIO, TIO node, ionode, SN2 I/O node, `tio.h`, `TIO_` registers, coretalk, corelet, chiplet, ICE and LB blocks, odd NASID.
 
-Mode: **no-spec**. No TIO register specification or silicon capture is held. The sources are SGI's
+Mode: **no-spec**. No TIO programmer's reference or silicon capture is held; SGI's design register table is (see [the IST table](#sgis-ist-register-table)). The sources are SGI's
 own Linux platform code for the Altix (linux-5.3 pin 4d856f72c10e, the last release that carries it) and the SHub 1 and
 SHub 2 system PROM images, whose readings are software expectations of those images. For this
 generation that code ranks as the vendor's software source: a fact it defines is **established**, as a software
 definition, never as a measurement. Anything it only implies is **inferred**; anything it does not say is **unknown**.
-Registers: [registers.md](registers.md) (five named by the code, the NI link reset enable from the SHub 1 firmware's name table, and the free-running counter `rtc`, inferred from the PROM's use, [rtc.md](rtc.md)). What the SHub 2 firmware does to a TIO, with the rows a model
+Registers: [registers.md](registers.md) (the node's own registers: those the Linux code and the SHub 1 firmware name, and the rest from the IST table; `rtc` is described in [rtc.md](rtc.md)). What the SHub 2 firmware does to a TIO, with the rows a model
 must answer, is in [prom-access.md](prom-access.md); the SHub 1 firmware (Prism) is in [prom-access-shub1.md](prom-access-shub1.md), and its system-controller word link at `0x9003_8000` in [word-link-shub1.md](word-link-shub1.md).
 
 Quick answers about how the Prism PROM attaches, numbers, counts and drives a TIO (names such as "No TIO lboard", the free-running counter, the `0xd000_2010` fence, the `0x5003_15xx` block) are at the top of [the SHub 1 firmware page](prom-access-shub1.md#quick-answers-how-the-prism-prom-finds-and-drives-a-tio).
@@ -275,3 +275,19 @@ Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 10 model
 - An absent corelet reads 0; an invalid ITTE entry and the high window are refused; hardware is unknown for all three.
 - The node-die routine's offsets (`0x1_5003_15xx`, `0x1_101d_0080`, `0x1_2000_0000`) are refused, although a model meets them if a controller request times out.
 - The SN2 L1 model answers `0x100b` on the TIO's link with status 0; the controller inferred to be there sends no reply.
+
+## SGI's IST register table
+
+SGI's IST 3.24 disc carries a register table for the TIO, design revision 01, pinned by path in the root as
+`ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/tio_01_mmrs.pm`. It gives names, addresses, fields and a reset column, but no
+access direction and no width (widths are the widest aligned access that holds the fields). It is SGI's own design data, so what it
+adds is rated established; where the shipped part's Linux header differs, the header is kept and the register's notes say so.
+Its reset column is zero in all 13087 fields, including the part numbers of the identification registers that are
+hard-wired to a nonzero value, so no reset value was taken from it.
+
+The table covers the whole TIO node: the node's own registers (this unit), two copies of the PCI-X bridge block at node offsets 0
+and `0x1000_0000` ([TIOCP](../tiocp/README.md)), the AGP bridge block at `0x2000_0000` ([TIOCA](../tioca/README.md)) and, at
+`0x3000_0000` up, the PCIe bridge it reaches over its SSP port ([TIOCE](../tioce/README.md)). This unit holds all 806 of the
+node's own registers: 806 compared, none missing on either side, names differing for 10 (the window translation entries and the
+link reset enables keep their names here). Three field rows differ: the conveyor-disable bit of `ice_frz_cfg`, and the offset
+field the table omits from the huge-window entry, both kept from the Linux header.

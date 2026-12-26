@@ -64,3 +64,8 @@ Checklist: complete
 ## Cold read
 
 Last read at 2968f71f4f19 on 2026-12-24: 1 gaps fixed, 1 hardware-only, 0 model approximations listed below. Partial: what "CX" stands for (no held source expands it).
+
+## SGI's IST register table
+
+The TIO's register table ([what it is](../tio/README.md#sgis-ist-register-table)) has no register block for this
+port beyond the TIO's own ICE registers, which are in the [TIO](../tio/registers.md) unit.
