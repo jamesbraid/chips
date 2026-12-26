@@ -156,6 +156,12 @@ The SGI driver guides' rules (PIO writes are posted, a PIO read does not flush p
   banks are not an IRIX accessor either, but the SHub 2 PROM zeroes them at attach ([attach page](prom-attach.md), step 5).
   All are named registers of the extra unit.
 
+## Interrupt pins
+
+INTA and INTC of device *d* reach bridge pin *d* - 1, INTB and INTD pin *d* + 3 (inferred). This is the PROM's rule for
+the PIC; the QEMU `sgi-origami` commit edf2a896d406 reports that the wiring of the two chips of the base I/O blade in
+SGI's scan netlist agrees. The netlist reading was not repeated here.
+
 ## Behaviour checklist
 
 | Section | Answer |
