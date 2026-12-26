@@ -1,7 +1,7 @@
 """generated from devices/mace_isa/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 a6bcb752a6836f6abb5d811b171f6912d5fed8d51e0f7483c5bedae8d17f3216
+input sha256 f30d66dae8a24b355f58fa47e236e9f91b493a2b5fdf408fe57986d546718727
 O2 MACE ISA control block: ring base, miscellaneous control, interrupt status and mask, DP-RAM and parallel DMA"""
 
 UNIT = 'mace_isa'

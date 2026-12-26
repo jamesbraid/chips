@@ -110,11 +110,12 @@ facts are software expectations from their public source.
   context, IRIX `plp_dmaxfr` and Linux `parport_ip32_dma_stop` both add one to it (inferred from software that it reads as
   bytes left minus one), while IRIX `plp_tmout` (`0x11a0`) subtracts it unchanged from the length when it copies out
   received data. Which the part does is unknown; a diagnostic read of a stalled transfer of known length would settle it.
-- What clears status bits 17 and 18 (context A and B exhausted): **unknown**. The bits are read-only (printed page 125),
-  and the parallel pages (132 and 133) give no clearing rule. The write-one rule on printed page 72 belongs to the
+- What clears status bits 17 and 18 (context A and B exhausted): a write of that context or a channel reset
+  (inferred), probably neither a status load nor DMA disable (inferred). The bits are read-only (printed page 125),
+  and the parallel pages (132 and 133) state no clearing rule. The write-one rule on printed page 72 belongs to the
   Ethernet status register and the read-clear rule on page 36 to the video channel status register. What the IRIX driver
   depends on, and what a model may do, is in
-  [the parallel port page](../ecplp/README.md#o2-dma-context-done-bits).
+  [the parallel port page](../ecplp/README.md#what-takes-a-done-bit-down).
 - After a context reset, the first context software writes is A (**established from software**, not from the
   specification). `plp_reset_dmacntxts` (`ecplp.o` `0x2300`) sets the next and the current context index to 0; the
   enable does not reset the index. In both directions `plp_io` (`0x15ac`) sets the DMA enable bit before it calls

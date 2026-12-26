@@ -55,8 +55,47 @@ the shipped driver and dispatcher alone: `ecplp.o` (sha256 `10704560`) and `mace
 `ecplp.o` (`e5d0888c`) is compiled differently; its `plpintr` has the same order rule but also cancels the transfer
 timeout, and the 6.5 base `mace_intr` (`6bd1ce37`) also dispatches on the unmasked status. Addresses below are 6.5.30. Offsets are from `0x1f310000`.
 
-**What clears a done bit is unknown.** No routine writes a one to 17 or 18 on purpose, and none reads the status a
-second time to clear them.
+No routine writes a one to 17 or 18 on purpose, and none reads the status a second time to clear them.
+
+### What takes a done bit down
+
+The sources are the [MACE specification](../../references/documents/specs/mace-specification.pdf) (printed pages;
+sha256 `ecbb6880`) and Linux `drivers/parport/parport_ip32.c` (sha256 `c7a7b1bb`, commit `db2ddb871435`). Nothing
+here was measured on a part.
+
+| event | takes it down? | rating and basis |
+| --- | --- | --- |
+| write of that context | yes | inferred: the IRIX driver unmasks the bit again right after the write, and Linux keeps both bits unmasked while it refills |
+| channel reset (control bit 2) | yes, both | inferred: page 132 says reset leaves the "interrupt output inactive"; Linux re-enables both interrupts right after writing reset |
+| status load | no | inferred: Linux's interrupt dispatch loads the status, yet the driver disables both context interrupts once no data is left "to avoid to face an IRQ storm" |
+| DMA disable (control bit 1) | no | inferred: page 132 says the channel is then disabled "but state not modified, just frozen" |
+| write of the other context | unknown | the specification is silent; neither driver shows it |
+| last-buffer flag | unknown | pages 132 and 133 give it only the terminal count to the device; the IRIX driver waits for both contexts free, so the last buffer raises its bit too (established) |
+
+Page 62 says interrupts "are still cleared within the individual subsystems" and page 125 types bits 17 and 18
+read-only; neither names the action. A status load on a real O2 between a completion and the next context write, and
+again after a DMA disable, would settle the status-load and DMA-disable rows.
+
+If those two rows hold, a real O2 also redelivers the last done bit of a job at every later MACE ISA interrupt and
+prints [the warning](#context-irq-out-of-order). Whether it does is unknown: no console record of a real O2 printing
+after a parallel job is held. The same record would settle it.
+
+### Control register writes
+
+All established (`ecplp.o` `10704560`). Every write of `0x4010` is a read-modify-write; none stores a constant.
+
+| when | site of the write | value written, from the value just read |
+| --- | --- | --- |
+| close | `0x800` (read at `0x7e4`) | bit 1 (enable) cleared; bit 2 (reset) untouched |
+| normal end of an output job | none | the output path (`0x1b74` sets bit 1, the transfer routine returns at `0x1bac`) writes nothing more, so enable stays set until close |
+| normal end of an input job | `0x1878` | bit 0 (direction) cleared |
+| transfer timeout | `0x1200` | bit 1 cleared |
+| interrupted wait | `0x202c`, `0x20dc` | bit 1 cleared, then the context reset below |
+| context reset (`0x2300`) | two writes | bit 2 set, then cleared |
+
+By the specification's bit layout, close after a finished output job reads `0x2` and writes `0x0` (inferred).
+The port reset routine (`0x2718`) also clears bits 2 and 0. It is called at attach (`0x27c`) and from one ioctl
+(`0xb4c`), not at open or close (established).
 
 ### Register accesses at an interrupt
 
@@ -113,7 +152,13 @@ expected context is not freed. A saved status with **both** done bits never prin
 context and then the other, whichever was expected.
 
 So a second delivery of one context alone prints the message, for A or B alike, and a second delivery carrying both is
-silent (established as the code's behaviour).
+silent (established as the code's behaviour). The alone case leaves the expected context as it was (two flips around
+the one for the processed bit). The silent case is not harmless: two processed bits flip the index twice where one
+real completion should flip it once, so it ends on the wrong context.
+
+The handler tests neither the free bits (softc byte 29) nor the wanted word before it processes a bit, so a done bit
+with no context outstanding is processed, or warned about, like any other (established). After a finished job the
+bit left up is the last processed context's, and the expected one is the other, so each redelivery prints.
 
 ### What a model run showed
 
@@ -171,6 +216,13 @@ A model that also took a done bit down at any status load made while its mask bi
 `mace_intr`'s first load would consume it. It is untested, and it can lose a completion if a second delivery replaces
 the saved status before the thread loads it. `plpintr`'s bit-16 load is made with the four bits masked and would
 consume nothing; `powerintr`, `cpu_waitforreset` and `a3_err_intr` also load this register.
+
+Of the two, only the status-load variant stops redelivery after the last buffer of a job, where no context write or
+reset follows. It still misses a completion that lands while the four bits are masked and is returned by another
+interrupt's load. It departs from the status-load and DMA-disable rows
+of [what takes a done bit down](#what-takes-a-done-bit-down), so it is a model choice, not a claim about MACE. Taking both bits down at DMA
+disable is not enough: the earlier context's bit can still be up when the last one completes, and the handler then
+processes it twice.
 
 A status load on a real O2 between a completion and the refill would settle the hardware rule.
 
