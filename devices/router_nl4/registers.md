@@ -1,7 +1,7 @@
 <!-- generated from devices/router_nl4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 342c918e5127355b975db5726fb60093a6837279ebec05ea16d520a962380f29 -->
+<!-- input sha256 26dd6fbefad7c4850b41a3345942d37eba4a0024a6dcf14ed97c6706be075533 -->
 
 # NUMAlink 4 router (R4): global, local-block and per-port registers, as the SN2 PROM's error and dump tables name them
 
@@ -16,9 +16,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `status_rev_id` | 0x0 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): register 0 reads 0xf101_1023_9049, port A linked |
-| `global_parm0` | 0x10 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): reads 0xf009 |
-| `global_parm1` | 0x20 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): reads 0x1f |
+| `status_rev_id` | 0x0 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): register 0 reads 0xf101_1023_9049, port A linked |
+| `global_parm0` | 0x10 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): reads 0xf009 |
+| `global_parm1` | 0x20 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): reads 0x1f |
 | `asic_to_l1_status` | 0x30 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) bit 0 polled before each word, 0xffa8d870 |
 | `asic_to_l1_data` | 0x38 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) frame words written by 0xffa8d720 |
 | `l1_to_asic_status` | 0x40 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) 0 written by 0xffa8e290, bit 0 polled by 0xffa8daa0 and 0xffa8dff0 |
@@ -203,7 +203,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `port_spray_cmd_ff_c0` | 0x8001868 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_llp_config` | 0x8001888 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_llp_test_ctl` | 0x8001890 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
-| `port_llp_state` | 0x8001898 | r | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): 0x514e with a neighbour, 0x7f3 or 0xbf3 without |
+| `port_llp_state` | 0x8001898 | r | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): 0x514e with a neighbour, 0x7f3 or 0xbf3 without |
 | `port_llp_err1` | 0x80018a0 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_llp_err2` | 0x80018a8 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_llp_capt_wd1` | 0x80018b0 | r | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
@@ -215,9 +215,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `port_llp_pkt` | 0x80018e0 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_error_detail` | 0x8002000 | r | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_error_detail_clear` | 0x8002100 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
-| `port_error_summary` | 0x8002200 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): POWER_NOT_OK set on every open port |
+| `port_error_summary` | 0x8002200 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): POWER_NOT_OK set on every open port |
 | `port_error_clear` | 0x8002208 | w | 64 | 8 |  | unknown | established | SGI IST 3.24 register table nl4rtr_01_mmrs.pm; ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/nl4rtr_01_mmrs.pm sha256 c7263dd1ee07ccea060790e7d0313e04ca1a5fdf039217a0e50940bdf8532bb2 |
-| `port_first_error` | 0x8002210 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): POWER_NOT_OK set on every open port |
+| `port_first_error` | 0x8002210 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): POWER_NOT_OK set on every open port |
 | `port_error_report_mask` | 0x8002218 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_test_point_select_512` | 0x8002700 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_perf_config` | 0x8007000 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |

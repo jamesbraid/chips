@@ -235,18 +235,18 @@ Questions asked by people modelling a router for the Altix 350 and Bx2 PROMs (SH
 ## Read on a real R-brick
 
 The router of an Altix 350, with the SHub on port A, was read over the L2 and with SGI's `errdmp`, one dump with the
-machine at the EFI shell on SAL 4.56. The readings are reported by the QEMU `sgi-origami` commits 904ccfc59d76 and
+machine at the EFI shell on SAL 4.56. These are the contributor's unpublished reads, reported by the QEMU `sgi-origami` commits 904ccfc59d76 and
 2a5f25844d5c; the dumps are not held here. Field names are those of SGI's register list (Internal Support Tools 3.24,
 `sscope` 1.62.0, `nl4rtr_01_mmrs.pm`, sha256 `c7263dd1ee07ccea060790e7d0313e04ca1a5fdf039217a0e50940bdf8532bb2`), which
 agree with the PROM's table.
 
 - Register 0 reads `0xf101_1023_9049`: bit 0 set, `MFG_ID` `0x24`, part `0x239`, revision 1, `PORTA_LINK_UP` (bit 32),
-  `INPORT` 1, `POSITION` `0xf`, the nine error bits clear and `LOCAL_POK` (bit 57) 0 (established for that brick).
-- `GLOBAL_PARM0` and `GLOBAL_PARM1` read `0xf009` and `0x1f` (established; values after firmware set-up).
+  `INPORT` 1, `POSITION` `0xf`, the nine error bits clear and `LOCAL_POK` (bit 57) 0 (inferred for that brick).
+- `GLOBAL_PARM0` and `GLOBAL_PARM1` read `0xf009` and `0x1f` (inferred; values after firmware set-up).
 - A port's `LLP_STATE` reads `0x514e` with a neighbour and `0x7f3` without; an empty port was also read as `0xbf3`
-  (established).
+  (inferred).
 - All seven open ports have `POWER_NOT_OK` (bit 0) set in both the error summary (`+0x2200`) and the first-error word
-  (`+0x2210`), after the PROM's clears (established).
+  (`+0x2210`), after the PROM's clears (inferred).
 - The error-clear registers in [registers.toml](registers.toml) explain the PROM's write of 1 to `+0x2208`
   of each port: it clears `POWER_NOT_OK` there.
 

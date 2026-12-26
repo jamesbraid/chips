@@ -16,7 +16,7 @@ width = 64
 grade = "established"
 reset = "unknown"
 doc = "PROM register R4_STATUS_REV_ID. Offset and field positions read from the table; role inferred from the names."
-cite = "QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): register 0 reads 0xf101_1023_9049, port A linked"
+cite = "the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): register 0 reads 0xf101_1023_9049, port A linked"
 
 [registers.status_rev_id.fields]
 local_pok = { bits = [57, 57], grade = "established", doc = "Flags 0x1." }
@@ -51,7 +51,7 @@ width = 64
 grade = "established"
 reset = "unknown"
 doc = "PROM register R4_GLOBAL_PARM0. Offset and field positions read from the table; role inferred from the names."
-cite = "QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): reads 0xf009"
+cite = "the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): reads 0xf009"
 
 [registers.global_parm0.fields]
 porth_dateline = { bits = [23, 23], grade = "established", doc = "Flags 0xb." }
@@ -78,7 +78,7 @@ width = 64
 grade = "established"
 reset = "unknown"
 doc = "PROM register R4_GLOBAL_PARM1. Offset and field positions read from the table; role inferred from the names."
-cite = "QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): reads 0x1f"
+cite = "the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): reads 0x1f"
 
 [registers.global_parm1.fields]
 deadlock_to_tick = { bits = [20, 16], grade = "established", doc = "Flags 0xb." }
@@ -1343,7 +1343,7 @@ reset = "unknown"
 count = 8
 stride = 0x1000000
 doc = "PROM register R4_PORTA_LLP_STATE; one per port A to H. Offset and field positions read from the table; role inferred from the names."
-cite = "QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): 0x514e with a neighbour, 0x7f3 or 0xbf3 without"
+cite = "the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): 0x514e with a neighbour, 0x7f3 or 0xbf3 without"
 
 [registers.port_llp_state.fields]
 link_send_fsm_state = { bits = [15, 10], grade = "established", doc = "Flags 0x1." }
@@ -1602,7 +1602,7 @@ reset = "unknown"
 count = 8
 stride = 0x1000000
 doc = "PROM register R4_PORTA_ERROR_SUMMARY; one per port A to H. Offset and field positions read from the table; role inferred from the names."
-cite = "QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): POWER_NOT_OK set on every open port"
+cite = "the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): POWER_NOT_OK set on every open port"
 
 [registers.port_error_summary.fields]
 extend_turn_err = { bits = [46, 46], grade = "established", doc = "Flags 0xb." }
@@ -1674,7 +1674,7 @@ reset = "unknown"
 count = 8
 stride = 0x1000000
 doc = "PROM register R4_PORTA_FIRST_ERROR; one per port A to H. Offset and field positions read from the table; role inferred from the names."
-cite = "QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): POWER_NOT_OK set on every open port"
+cite = "the contributor's unpublished reads of an Altix 350 router at the EFI shell and over the L2 (reported by QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c; dumps not held): POWER_NOT_OK set on every open port"
 
 [registers.port_first_error.fields]
 extend_turn_err = { bits = [46, 46], grade = "established", doc = "Flags 0xb." }
