@@ -4,7 +4,7 @@ The Altix 330 is a 1U Itanium 2 server module that can run alone or be cabled to
 what the user's guide prints. It holds no register facts.
 
 Sources: SGI, *SGI Altix 330 System User's Guide*, `007-4790-001` (2005), printed pages; Linux v5.3 as `v5.3:path`; SUSE YES bulletin 100633, "SGI Altix 330" (suse.com/yes/100633.htm, 2008-03-05), read 2026-12-25, for the NIC's model name only.
-Grades: see [the SN2 README](README.md). Read: the contents, pp.47, 57 to 61, 69, 70, 75, 76, 78, 79 and 81. Not read:
+Grades: see [the SN2 README](README.md). Read: the contents, pp.47, 57 to 61, 69, 70, 75, 76, 78, 79, 81, 82, 85 and 137. Not read:
 p.80 (power supply) and the console note, `007-4805-001`. Printed page = PDF page minus 24.
 
 ## What is established (007-4790-001)
@@ -15,6 +15,7 @@ p.80 (power supply) and the console note, `007-4805-001`. Printed page = PDF pag
 - Up to eight modules, 16 processors in one image, joined either module to module or through an optional NUMAlink-4
   router in a "single-plane" configuration (p.58, and the contents' "Optional Router Configurations", p.61).
 - SHub blocks as on the 350: XN, PI, MD, two NI, II and LB (p.79).
+- Both onboard Ethernet ports are 10BaseT/100BaseT/1000BaseT twisted pair on RJ-45 connectors (p.82, p.85, p.137).
 - The guide names the interconnect "NUMAlink-4" (p.57); the first 350 guide (-001) does not number it, the second (-002) does.
 - Node board: eight DIMM slots (p.75). Figure 3-4 (p.76) labels it "IP67 node board" and its node chip "SHub 1.2 ASIC".
   The text calls the chip "Super Hub (SHub)" (p.79) and gives no generation. SGI's `README.snprom` lists the 330 for
@@ -65,7 +66,7 @@ lists.debian.org/debian-ia64/2005/08/msg00016.html); the capture path does not r
 |---|---|---|---|---|
 | LSI SAS/SATA Controller | bus B0, 133 MHz PCI-X; the SAS/SATA II port and the internal disks | LSISAS1064 (`scsi0 : ioc0: LSISAS1064, FwRev=00040200h, Ports=1, MaxQ=203, IRQ=62`); at 0000:01:01.0 (mptbase, IRQ 62) | 1000:0050 (vendor `PCI_VENDOR_ID_LSI_LOGIC`, device `MPI_MANUFACTPAGE_DEVID_SAS1064`) | part observed at 0000:01:01.0; IDs inferred |
 | Silicon Image PCI to IDE | 33 MHz PCI behind the other bridge; feeds the DVD-ROM drive | SiI680 (`SiI680: IDE controller at PCI slot 0000:d1:04.0`, chipset revision 2, base clock 133, native mode, driving the DVD-ROM on hda); at 0000:d1:04.0 | 1095:0680 (vendor `PCI_VENDOR_ID_CMD`, device `PCI_DEVICE_ID_SII_680`) | part and location observed at 0000:d1:04.0; IDs inferred |
-| Broadcom Dual GigE | bus B1, 66 MHz PCI; the two GigE ports (`p.70`: two Ethernet ports) | BCM5704, copper C variant assumed; unknown beyond that | vendor 14e4 (Broadcom, inferred from the name); device 1648 inferred (see below) | part inferred: SUSE's Altix 330 certification (bulletin 100633) names BCM5704 and nothing else. Two functions at 0000:02:01.0 and .1 (INTA, INTB) observed in the console log, no driver line; matching them to this label is inferred. Slot number on B1 unknown |
+| Broadcom Dual GigE | bus B1, 66 MHz PCI; the two GigE ports (`p.70`: two Ethernet ports) | BCM5704, copper C inferred from the twisted-pair ports (`p.82`); unknown beyond that | vendor 14e4 (Broadcom, inferred from the name); device 1648 inferred (see below) | part inferred: SUSE's Altix 330 certification (bulletin 100633) names BCM5704 and nothing else. Two functions at 0000:02:01.0 and .1 (INTA, INTB) observed in the console log, no driver line; matching them to this label is inferred. Slot number on B1 unknown |
 | NEC USB Host Controller | 33 MHz PCI behind a bridge on B1; the two USB 2.0 ports | unknown | vendor 1033 (NEC, inferred from the name); device unknown | part unknown. Location observed in the 330 console log (a three-function device at 0000:d0:02.0, .1 and .2, no driver line); matching it to this label is inferred from the bridge layout |
 
 The kernel log names no driver for the Broadcom or NEC functions (the module list was cut short), so their
@@ -74,7 +75,7 @@ locations do not identify the chips.
 **Onboard Ethernet, in plain terms.** Established: two Ethernet ports on the node board (`p.70`), one Broadcom device with
 two PCI functions (console, INTA and INTB). Inferred: the part is a Broadcom BCM5704 (dual-MAC, `14e4:1648` for the copper
 C variant); the basis is SUSE's certification, which names only the chip family and model, and the PROM's Broadcom driver
-accepting `14e4:1648`. Unknown: copper or SerDes, the PCI id as printed on this board, which PIC pin each function uses,
+accepting `14e4:1648`. The ports are 10/100/1000BASE-T twisted pair on RJ-45 (`p.82`, `p.85`, `p.137`: established), so the part is taken to be the copper one (inferred). Unknown: the PCI ids, revision and bus width on this board, which PIC pin each function uses,
 and the PCI bridge that carries bus B1 (its device number is not in any source). The PROM ships the Broadcom UNDI driver
 (`drv_b57undi64.efi`, binds `14e4:1648` with any subsystem) and the generic PXE base code. Unknown: whether the 330's PROM
 connects that driver at boot, and whether it reads the station address from the NIC or from NVRAM. No PROM read of the

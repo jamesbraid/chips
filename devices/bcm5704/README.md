@@ -1,6 +1,6 @@
 # Broadcom BCM5704 dual-MAC gigabit Ethernet controller (candidate for the Altix 330's "Broadcom Dual GigE"), under tg3
 
-The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part. SGI's board guide prints no number; a SUSE certification listing for an Altix 330 names the BCM5704. The BCM5704 (copper, `14e4:1648`) and BCM5704S (SerDes, `14e4:16a8`) belong to Broadcom's Tigon3 family (BCM570x, with the BCM5700, BCM5701 and BCM5703), which Linux drives with `tg3`, OpenBSD with `bge` and IRIX with `tg`; the family's first member on SGI hardware is on [the BCM5701 page](../bcm5701/README.md). Mode: **no-spec for the 330**; that the onboard part is a BCM5704 is **inferred**, and its C or S variant, ids and stepping are **unknown**. The Altix 330 guide labels one base I/O
+The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part. SGI's board guide prints no number; a SUSE certification listing for an Altix 330 names the BCM5704. The BCM5704 (copper, `14e4:1648`) and BCM5704S (SerDes, `14e4:16a8`) belong to Broadcom's Tigon3 family (BCM570x, with the BCM5700, BCM5701 and BCM5703), which Linux drives with `tg3`, OpenBSD with `bge` and IRIX with `tg`; the family's first member on SGI hardware is on [the BCM5701 page](../bcm5701/README.md). Mode: **no-spec for the 330**; that the onboard part is a BCM5704 is **inferred**, the copper C variant is **inferred** from the twisted-pair ports, and its PCI ids and stepping are **unknown**. The Altix 330 guide labels one base I/O
 part "Broadcom Dual GigE" and prints no part number (`p.76@007-4790-001`). A boot console of a real 330 shows a
 two-function device at that position and nothing about the chip. This page records what that evidence allows, why the
 BCM5704 is the best-supported part, what the `tg3` driver needs from a BCM5704, and what separates it from the BCM5701
@@ -21,6 +21,7 @@ Sources, each cited where used:
   `64028F45-B91F-4490-A8F2-DB35EC4BF796@chiark.greenend.org.uk` (2005-08-26): the kernel log of an Altix 330 running
   SUSE's 2.6.8 kernel. Cited as "the 330 console".
 - SUSE YES Certified bulletin 100633, "SGI Altix 330", 2008-03-05 (`suse.com/nbswebapp/yesbulletin/100633.htm`).
+- SGI, *Altix 330 System User's Guide*, `007-4790-001`, for the ports and buses.
 - `pci.ids` version 2026.09.23. The three labels and the 330's other parts are on
   [the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md): **established**, **inferred**, **unknown**.
 
@@ -30,7 +31,7 @@ Sources, each cited where used:
 |---|---|---|
 | What the 330 console shows | one PCI device, bus `0000:02`, device 1, two functions (`02:01.0` INTA and `02:01.1` INTB); no driver line | established |
 | Vendor | `14e4` (Broadcom) | inferred from the figure's label "Broadcom"; no id was printed |
-| Part | BCM5704: SUSE's Altix 330 certification names it; copper BCM5704C is the best fit | inferred; C or S **unknown** |
+| Part | BCM5704: SUSE's Altix 330 certification names it; copper BCM5704C, since both ports are twisted pair ([below](#copper-or-serdes-and-what-a-real-330-has-printed)) | inferred |
 | BCM5704C ids | `14e4:1648`; PCI revisions `0x00` to `0x03` (A0 to A3) and `0x10` (B0); chip ids `0x2000` to `0x2003`, `0x2100` | established for the chip (`p.6@PG105`, Table 2); that the 330 carries it is inferred |
 | BCM5704S ids | `14e4:16a8` (boot code 3.04 and later; earlier boot code reports `1648`); `pci.ids` also lists `1649` as "BCM5704S_2" and `tg3` matches it | established for `16a8` and the boot-code rule (`p.7@PG105`, note e) and for `1649` as the post-reset default (`p.301@PG105`, Table 136); established for the driver's match |
 | Driver | `tg3`, one instance per function | established |
@@ -81,10 +82,32 @@ among them:
   later single-MAC parts. It has none of the dual-MAC BCM5714 and BCM5715 ids (`1668`, `1669`, `1678`, `1679`). A PROM
   built for the 330 therefore has network boot for a BCM5704 and none for a 5714 or 5715. That is a weak argument for the
   5704 (the same image serves other machines and a 330 need not boot from the network): **inferred**. Table read as bytes
-  at offset `0x251f0` of the member file; the driver was not disassembled.
+  at offset `0x251f0` of the member file; the code is read [below](#the-shub-1-proms-undi-driver).
 
-Conclusion: **inferred**, BCM5704, most likely the copper C. The exact ordering number is **unknown**. What settles it is any of: an `lspci -nn`
+Conclusion: **inferred**, BCM5704, the copper C. The exact ordering number is **unknown**. What settles it is any of: an `lspci -nn`
 line from a 330; the `tg3` probe line (`Tigon3 [partno(...) rev 2000 PHY(...)]`); a board manual or bill of materials.
+
+## Copper or SerDes, and what a real 330 has printed
+
+- Both onboard ports are 10BASE-T/100BASE-TX/1000BASE-T twisted pair on RJ-45 (`p.82@007-4790-001`, Table 3-2 on
+  `p.85`, `p.137`): established. The BCM5704C has copper transceivers built in and the BCM5704S has SerDes outputs
+  (`p.23@PG105`), so the part is taken to be the C: inferred, since a SerDes part with an external copper PHY would
+  give the same connectors and no board drawing is held.
+- PCI revision and subsystem ids of a 330: **unknown**. No `lspci` line and no `tg3` probe line from a 330 was found
+  in the Library, the held linux-ia64 list archive, the held forum mirrors or two public web searches (2026-12-25).
+  An `lspci -nnvv` from any 330 would settle it.
+
+## The bus at PIC head 1
+
+- SGI's figure labels B1, the bus with the Broadcom part, "66MHz PCI", and B0 "133MHz PCIX" (`p.74` and
+  `p.76@007-4790-001`): established as the label. That the head runs conventional PCI at 66 MHz is **inferred** from
+  it; a PIC picks the mode from what is on the bus ([PIC page](../pic/facts-outside-census.md#pci-or-pci-x-mode-of-a-head-and-where-software-reads-it)).
+  Software sees the mode in PIC widget status `+0x08` bit 33 (0 for PCI) and in the part's `PCISTATE` bit 2.
+- Bus width: **unknown**. Table 1 (`p.3@PG105`) gives the BCM5704 32 and 64-bit conventional PCI (the chip's own
+  section, `p.23`, says 32-bit), and the guide prints no width for B1. `PCISTATE` bit 4 or `lspci -vv` on a 330 would
+  settle it.
+- `tg3` takes its PCI-X paths only when `PCISTATE` bit 2 is clear (function number from the PCI-X status register,
+  maximum read size, DMA control value), so on a conventional head none of them runs (established as `tg3`'s code).
 
 ## Candidate ids if the 330's part is not a BCM5704C
 
@@ -95,9 +118,7 @@ line from a 330; the `tg3` probe line (`Tigon3 [partno(...) rev 2000 PHY(...)]`)
 | BCM5714C, 5714S | `14e4:1668`, `14e4:1669` | yes | `p.7@PG105` |
 | BCM5715C, 5715S | `14e4:1678`, `14e4:1679` | yes | `p.7@PG105` |
 
-The two-function layout and `INTA`/`INTB` are common to all of them. The 330 guide says "Broadcom Dual GigE" with two gigabit
-ports and does not say copper or fibre; with the base module's "two Ethernet ports" on the faceplate (`p.70@007-4790-001`)
-copper is likely and a SerDes part is not excluded. Inferred.
+The two-function layout and `INTA`/`INTB` are common to all of them. The 330's ports are copper ([above](#copper-or-serdes-and-what-a-real-330-has-printed)).
 
 ## What `tg3` needs from a BCM5704 (the contract that holds for the C and the S parts)
 
@@ -151,7 +172,7 @@ signature word at `0x0b54` is `0x4b657654` ("KevT"); when present the driver rea
 | NVRAM vendor decoding | n/a | `NVRAM_CFG1` bit `FLASHIF_ENAB` chooses flash or EEPROM; for a 5704 the driver assumes the Atmel AT45DB0x1B page size whatever the vendor field says | established (`tg3_get_nvram_info`) |
 | Transceiver | `p.5@PG105` Table 2 pairs the 5701 with a BCM5402 PHY core | integrated for the C part, PHY id `0x60008190` (`TG3_PHY_ID_BCM5704`); the S part is SerDes with no copper PHY | established for the id; established for the table entries (`p.5` and `p.6@PG105`) |
 | PHY address on the MII | 1 | 1, per function (each MAC has its own MII management interface) | established (`tg3_mdio_init`, line 1531) |
-| Firmware | `tigon/tg3.bin` mandatory for the A0 stepping only (`tg3_open` fails without it) | `tigon/tg3_tso.bin` for TSO only; when missing the driver disables TSO and continues | established (`tg3_open`, line 11803) |
+| Firmware | `tigon/tg3.bin` mandatory for the A0 stepping only (`tg3_open` fails without it) | `tigon/tg3_tso.bin` for TSO only; when missing the driver disables TSO and continues. SLES 9 and RHEL 5.11 [build it in](#tg3-in-sles-9-and-rhel-511) | established for current mainline (`tg3_open`, line 11803) |
 | Mbuf pool size | 96 KB pool | 64 KB pool (`BUFMGR_MB_POOL_SIZE`) | established (line 10182) |
 | PCI-X read request size | not touched | the driver sets maximum read to 2 KB and clears the split count in the PCI-X command word | established (line 10598) |
 | DMA control register | bit `1<<23` set too, where it means assert-all-byte-enables (`tg3.c` line 17504) | bit `1<<23`, here a PCI-X workaround, set in PCI-X mode, with a read watermark of 7; `TG3PCI_CLOCK_CTRL & 0x1f` of 6 or 7 selects the one-DMA-at-once workaround | established (`tg3_test_dma`, line 17419) |
@@ -160,6 +181,113 @@ signature word at `0x0b54` is `0x4b657654` ("KevT"); when present the driver rea
 The Altix 350 side has only a BCM5701 (and that is itself inferred: the IO9 and IO10 Ethernet parts are unknown, the
 Origin 350's IO9 shows `14e4:1645` in public boot captures; see
 [the Altix 350 base I/O page](../../platforms/sn2/altix-350-base-io.md#ethernet-and-the-pci-wiring)).
+
+## Dual-MAC control on the 330
+
+`DUAL_MAC_CTRL` (`0xb8`) holds the MAC id in bit 2 (hardwired, read-only) and the channel control in bits 1:0: `00`
+both MACs, `01` MAC B only, `10` MAC A only, `11` one function with a second BAR (XBAR). Bits 31:3 read 0, bits 1:0
+reset to `00`, and configuration writes cannot change them (`p.26` and `p.346@PG105`, Tables 11, 12, 194 and 195):
+established. The boot code sets the field from the NVRAM hardware-configuration word at `0xc8` (`p.26@PG105`):
+established. Only `00` shows two functions, and the 330 console shows two, so a 330 reads `0x0` in function 0 and
+`0x4` in function 1: **inferred** (it rests on the part being a BCM5704). The other bits of the `0xc8` word, and its
+value on a 330, are **unknown**: PG105 leaves the NVRAM map to a Broadcom application note that is not held
+(`p.88@PG105`), and `tg3` does not read the word. That note or an NVRAM dump of a 330 would settle it.
+
+## NVRAM
+
+- Parts: the chip takes SPI flash or a serial EEPROM; Broadcom's example board shows an AT45DB011B flash or an
+  AT24C64 EEPROM (`p.23` to `p.24@PG105`): established for the chip. The 330's part and size are **unknown**.
+- Registers: command `0x7000` (bit 3 done, 4 doit, 5 write, 7 first, 8 last), address `0x700c`, read data `0x7010`,
+  configuration `0x7014` (bit 0 flash, bit 1 buffered, both strapped; bit 31 the old EEPROM interface), software
+  arbitration `0x7020` (`p.549` to `p.555@PG105`): established.
+- Contents the guests read: the magic `0x669955aa` at offset 0; `0x4` and `0xc` for the boot code version and `0x94`
+  for the older version form; station addresses at `0x7c` and `0xcc`; VPD, 256 bytes at `0x100`
+  (`tg3_read_bc_ver`, `tg3_get_device_address`, `tg3.h`, Linux `db2ddb871435`): established as `tg3`'s reads. The
+  PROM driver reads the magic and the two addresses ([below](#the-shub-1-proms-undi-driver)).
+- The rest of the layout (boot code, directory, checksums, hardware configuration) and every value on a 330 are
+  **unknown**. An `ethtool -e` dump of each function on a 330 would settle it.
+
+## Station addresses
+
+Each function has its own address registers at `0x410`, loaded from NVRAM when the part is first powered
+(`p.167@PG105`): established. In the NVRAM, MAC A's copy is at `0x7c` and MAC B's at `0xcc`: the first word's low
+half holds octets 0 and 1, the second word octets 2 to 5.
+
+| Reader | Order | Rating |
+|---|---|---|
+| `tg3` | SRAM mailbox `0x0c14`/`0x0c18` (high half `0x484b`), then NVRAM `0x7c` or `0xcc` by `0xb8` bit 2, then registers `0x410` | established as `tg3`'s code |
+| PROM UNDI driver | registers `0x414`, `0x410`; NVRAM `0x7c` or `0xcc` only when `0x414` reads 0; no mailbox read | established as its code |
+| IRIX `tg` | registers `0x410` of its own function | established as its code |
+
+What a 330's two addresses are, and whether they are consecutive, is **unknown**. The `ifconfig` output or NVRAM dump
+of a 330 would settle it.
+
+## Reset of one function
+
+Whether a core-clock reset of one function (`0x6804` bit 0) disturbs the other is **unknown**: no sentence in PG105
+was found either way. Inferred that it does not: each MAC has its own configuration space, BAR and `0x6804`
+(`p.25@PG105`; `p.505` gives each function a module-id bit there), and `tg3` resets a function without touching or
+telling its peer. The two functions do share the NVRAM arbiter (MAC A wins; `p.28@PG105`), the three GPIO pins
+(`p.26`) and bits 8 and 11 to 15 of the PCI status register: established. `tg3` takes the NVRAM lock and resets
+without releasing it, expecting the reset to drop its own request (`tg3_chip_reset`, `nvram_lock_cnt = 0`):
+inferred from the driver. A reset of one function on a 330 while the other's registers and traffic
+are watched would settle the question.
+
+## The SHub 1 PROM's UNDI driver
+
+`drv_b57undi64.efi` (161,280 bytes, SHA-256 `4f1913a291b48ee041109635f9fca2ee864506e2d425d96c7915ac0ceafda433`), from
+the type `0x22` archive of `shub1snprom.bin` 10.54 build 70399. Addresses are image base `0x400000` plus RVA. Read
+with the retools Ghidra export; the waits, the size probe and the `0xb8`/address sequence were checked in the
+disassembly, the rest is from the decompiler and is **inferred** where marked. It was not run.
+
+The adapter routine at `0x416300` (called from `0x402180`, `0x4075c0` and `0x41e020`; which is the EFI start entry
+was not traced):
+
+1. Configuration reads of `0x00`, `0x3c`, `0x68`, `0x2c`, `0x0c`, `0x14`, `0x10`, `0x70`, `0x04`; the id must be in the
+   table at `0x42e5f0`. It writes the command register, `0x68` and mode control `0x6800` (inferred).
+2. Reads `0xb8` for bit 2 (BCM5704 only).
+3. NVRAM set-up (`0x415fc0`): reads `0x7014`. With flash and buffered both set it uses the AT45 264-byte page
+   translation and takes the size as 128 KB; otherwise it probes the size (`0x413840`).
+4. Reads registers `0x414` and `0x410`, then NVRAM only if `0x414` is 0 ([station addresses](#station-addresses)).
+5. Reads NIC SRAM through configuration registers `0x7c` and `0x84`: the signature at `0xb54`, and if it is
+   `0x4b657654` the words `0xb58`, `0xd38` and `0xb74`.
+6. Reads PHY registers 2 and 3 through `0x44c`. Only the id `0x60010140` changes the outcome; otherwise the PHY id
+   comes from SRAM `0xb74`, or a fixed default without the signature (inferred).
+
+The initialise routine at `0x417cc0` resets the core (`0x413960`): signature to SRAM `0xb50`, NVRAM lock, `0x6804 =
+0x4000001`, then a poll of `0xb50` for `0xb49a89ab`.
+
+**On a failed read** nothing is reported: every wait falls through and the value in the register is used.
+
+| Wait | Bound | On expiry |
+|---|---|---|
+| NVRAM grant, `0x7020` bit 9 (`0x4108a0`) | 25,000 polls of 10 us | reads anyway |
+| NVRAM done, `0x7000` bit 3 (`0x410ba0`) | 100,000 polls of 10 us (inferred: the delay routine raises its 5 to 10) | takes `0x7010` as it is |
+| Boot code, SRAM `0xb50` (`0x413960`) | 80,000 polls of 10 us | carries on |
+| MDIO busy, `0x44c` bit 29 (`0x40f5a0`) | 5,000 polls of 10 us | returns 0 (inferred) |
+| NVRAM size probe (`0x413840`) | **none** | see below |
+
+The size probe reads offset 0; without the magic there it takes 64 KB. With the magic it reads `0x1000`, `0x2000` and
+so on until the magic appears again, with no upper bound: established. A part or model whose addresses do not wrap at
+its size, and that holds the magic once, hangs the driver there unless flash and buffered are set in `0x7014`. The
+routines return success whatever the reads gave; `0x416300` fails only for an unlisted id (inferred: the
+configuration read wrapper returns 0 always). Whether the 330's PROM connects the driver at boot is unknown; a boot
+with a PCI access trace of the model would settle what it touches.
+
+## `tg3` in SLES 9 and RHEL 5.11
+
+Read from `tg3.ko` in the distributions' ia64 kernel packages. All three carry the TSO firmware inside the module
+(symbols `tg3TsoFwText`, `tg3Tso5FwText`, `tg3FwText`; no `tigon/` file name): established.
+
+| Kernel package | `tg3` version | `tg3.ko` SHA-256, first 16 digits |
+|---|---|---|
+| SLES 9 SP3, `kernel-sn2-2.6.5-7.244` | 3.37 | `3a899f427d86e029` |
+| SLES 9 SP4, `kernel-sn2-2.6.5-7.308` | 3.79b | `b1c9cd29ce8382b5` |
+| RHEL 5.11, `kernel-2.6.18-398.el5` | 3.123 | `0916da47aeb5d955` |
+
+Upstream `tg3` leaves firmware TSO off by default on a 5704, to be enabled with `ethtool` (`tg3_init_one` in Linux
+v2.6.12, v2.6.18 and v3.4, which bracket these versions): established for upstream, **inferred** for the three
+distribution builds. `ethtool -k` in each guest would settle it.
 
 ### PHY identification order
 
@@ -192,7 +320,7 @@ Descriptor layout and the station-address route are the same as for the BCM5701:
 
 - That it is the same device as the Altix 350's BCM5701: different family code, two functions, NVRAM, an integrated PHY.
 - That the 330 reports `14e4:1648`: only inferred.
-- That the Ethernet ports are copper: only likely.
+- That the part is a BCM5704C because the ports are copper: that is inferred.
 
 ## Family behaviour shared with the BCM5701
 
@@ -250,12 +378,13 @@ Checklist: complete
 
 | What | What would settle it |
 |---|---|
-| Exact part (5704C or 5704S; 5714 and 5715 are not excluded), PCI revision, subsystem ids | `lspci -nnvv` of a 330; the `tg3` probe banner; a board manual |
+| Exact part (5714C and 5715C are not excluded), PCI revision, subsystem ids | `lspci -nnvv` of a 330; the `tg3` probe banner; a board manual |
 | Whether the bus runs conventional PCI or PCI-X at that slot, and the width | the same `lspci -vv` (PCI-X status) and `PCISTATE` |
-| Where the station address lives (SRAM mailbox or NVRAM) and the NVRAM type | a `tg3` register dump of a 330, or ethtool `-e` |
+| The two station addresses, the NVRAM part and its contents, including word `0xc8` | `ethtool -e` of each function on a 330 |
+| Whether a core reset of one function disturbs the other | a reset of one function on a 330 with the other watched |
 | Whether the two MACs are in the "both functions" mode on every 330 | the same `lspci` on several units (the console shows one unit, and shows two functions of an unidentified part) |
 | Which GPIO pins the 330's board uses (power, PHY reset, LED) | the board manual, or reads of `0x6808` (local control) and the GPIO bits after the board's firmware has run, on a real 330 |
-| The channel field (bits 1:0) of the dual-MAC control register (config `0xb8`) after the 330's boot code has run; its reset value is `00` | a read of offset `0xb8` on a real 330 |
+| The channel field (bits 1:0) of `0xb8` after the 330's boot code, inferred `00` | a read of offset `0xb8` on a real 330 |
 
 Not yet independently reviewed.
 
