@@ -1,7 +1,7 @@
 <!-- generated from devices/tiocp/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5576c5319a7ca17a848cd2e3f88bc30b0d3db1e85c584f64b272f1060cb44aef -->
+<!-- input sha256 d6f6655bd6fb5a37f273137f74ba4d966a9ab7a5bf092b29d5f7b0e0d54bb78e -->
 
 # TIOCP (PCI-X bridge, later family), as the Origin 3000 family Bridge driver reaches it
 
@@ -40,14 +40,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `intr_mode` | 0x118 | rw | 64 |  |  | unknown | established | census: 6 sites, 4 routines |
 | `intr_device` | 0x120 | rw | 64 |  |  | unknown | established | census: 6 sites, 4 routines |
 | `intr_host_err` | 0x128 | rw | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
-| `intr_addr_vect` | 0x130 | rw | 64 |  |  | unknown | established | census: 12 sites, 6 routines |
+| `intr_addr_vect` | 0x130 | rw | 64 | 8 |  | unknown | established | census: 12 sites, 6 routines |
 | `intr_view` | 0x170 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `intr_multiple` | 0x178 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `force_always` | 0x180 | w | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `force_intr` | 0x1c0 | w | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `device` | 0x200 | rw | 64 |  |  | unknown | established | census: 6 sites, 4 routines |
-| `wrb_flush` | 0x240 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
-| `rrb` | 0x280 | rw | 64 |  |  | unknown | established | census: 6 sites, 4 routines |
+| `force_always` | 0x180 | w | 64 | 8 |  | unknown | established | census: 1 sites, 1 routines |
+| `force_intr` | 0x1c0 | w | 64 | 8 |  | unknown | established | census: 1 sites, 1 routines |
+| `device` | 0x200 | rw | 64 | 4 |  | unknown | established | census: 6 sites, 4 routines |
+| `wrb_flush` | 0x240 | r | 64 | 4 |  | unknown | established | census: 1 sites, 1 routines |
+| `rrb` | 0x280 | rw | 64 | 2 |  | unknown | established | census: 6 sites, 4 routines |
 | `rrb_status` | 0x290 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `rrb_clear` | 0x298 | w | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `pcix_bus_err_addr` | 0x600 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
@@ -110,19 +110,31 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `intr_addr_vect`
 
+Array of 8 registers, stride 8.
+
 ### Register `intr_view`
 
 ### Register `intr_multiple`
 
 ### Register `force_always`
 
+Array of 8 registers, stride 8.
+
 ### Register `force_intr`
+
+Array of 8 registers, stride 8.
 
 ### Register `device`
 
+Array of 4 registers, stride 8.
+
 ### Register `wrb_flush`
 
+Array of 4 registers, stride 8.
+
 ### Register `rrb`
+
+Array of 2 registers, stride 8.
 
 ### Register `rrb_status`
 

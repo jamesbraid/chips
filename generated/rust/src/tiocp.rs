@@ -1,7 +1,7 @@
 // @generated from devices/tiocp/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5576c5319a7ca17a848cd2e3f88bc30b0d3db1e85c584f64b272f1060cb44aef
+// input sha256 d6f6655bd6fb5a37f273137f74ba4d966a9ab7a5bf092b29d5f7b0e0d54bb78e
 // TIOCP (PCI-X bridge, later family), as the Origin 3000 family Bridge driver reaches it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -131,6 +131,8 @@ pub mod intr_host_err {
 pub mod intr_addr_vect {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x130;
+    pub const COUNT: u32 = 8;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod intr_view {
@@ -146,26 +148,36 @@ pub mod intr_multiple {
 pub mod force_always {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x180;
+    pub const COUNT: u32 = 8;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod force_intr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1c0;
+    pub const COUNT: u32 = 8;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod device {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x200;
+    pub const COUNT: u32 = 4;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod wrb_flush {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x240;
+    pub const COUNT: u32 = 4;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod rrb {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x280;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod rrb_status {

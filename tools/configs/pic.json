@@ -1,5 +1,13 @@
 {
  "asic": "pic",
+ "register_arrays": {
+  "0x130": {"count": 8, "stride": 8},
+  "0x180": {"count": 8, "stride": 8},
+  "0x1c0": {"count": 8, "stride": 8},
+  "0x200": {"count": 4, "stride": 8},
+  "0x240": {"count": 4, "stride": 8},
+  "0x280": {"count": 2, "stride": 8}
+ },
  "title": "PIC (dual-head PCI-X bridge)",
  "mode": "no-spec",
  "status": "pilot",

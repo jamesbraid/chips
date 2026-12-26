@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8b4bc6922541f71a4f1d8a4019f26afe49ae9f58f36f72caf98a8e2a2a1e37d2 */
+/* input sha256 da4aa0808b3a5280359ea787cc4e0fc977d8e96251e3ad22fb37e8c826acc070 */
 /* PIC (dual-head PCI-X bridge), Origin 3000 family */
 #ifndef PIC_GEN_H
 #define PIC_GEN_H
@@ -87,6 +87,8 @@
 
 /* intr_addr_vect: rw64, reset unknown; census: 12 sites, 6 routines */
 #define PIC_INTR_ADDR_VECT                           0x000130 /* established */
+#define PIC_INTR_ADDR_VECT_COUNT                     8
+#define PIC_INTR_ADDR_VECT_STRIDE                    8
 
 /* intr_view: r64, reset unknown; census: 1 sites, 1 routines */
 #define PIC_INTR_VIEW                                0x000170 /* established */
@@ -96,18 +98,28 @@
 
 /* force_always: w64, reset unknown; census: 1 sites, 1 routines */
 #define PIC_FORCE_ALWAYS                             0x000180 /* established */
+#define PIC_FORCE_ALWAYS_COUNT                       8
+#define PIC_FORCE_ALWAYS_STRIDE                      8
 
 /* force_intr: w64, reset unknown; census: 1 sites, 1 routines */
 #define PIC_FORCE_INTR                               0x0001c0 /* established */
+#define PIC_FORCE_INTR_COUNT                         8
+#define PIC_FORCE_INTR_STRIDE                        8
 
 /* device: rw64, reset unknown; census: 6 sites, 4 routines */
 #define PIC_DEVICE                                   0x000200 /* established */
+#define PIC_DEVICE_COUNT                             4
+#define PIC_DEVICE_STRIDE                            8
 
 /* wrb_flush: r64, reset unknown; census: 1 sites, 1 routines */
 #define PIC_WRB_FLUSH                                0x000240 /* established */
+#define PIC_WRB_FLUSH_COUNT                          4
+#define PIC_WRB_FLUSH_STRIDE                         8
 
 /* rrb: rw64, reset unknown; census: 6 sites, 4 routines */
 #define PIC_RRB                                      0x000280 /* established */
+#define PIC_RRB_COUNT                                2
+#define PIC_RRB_STRIDE                               8
 
 /* rrb_status: r64, reset unknown; census: 1 sites, 1 routines */
 #define PIC_RRB_STATUS                               0x000290 /* established */

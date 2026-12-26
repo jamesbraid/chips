@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5576c5319a7ca17a848cd2e3f88bc30b0d3db1e85c584f64b272f1060cb44aef */
+/* input sha256 d6f6655bd6fb5a37f273137f74ba4d966a9ab7a5bf092b29d5f7b0e0d54bb78e */
 /* TIOCP (PCI-X bridge, later family), as the Origin 3000 family Bridge driver
  * reaches it */
 #ifndef TIOCP_GEN_H
@@ -85,6 +85,8 @@
 
 /* intr_addr_vect: rw64, reset unknown; census: 12 sites, 6 routines */
 #define TIOCP_INTR_ADDR_VECT                         0x000130 /* established */
+#define TIOCP_INTR_ADDR_VECT_COUNT                   8
+#define TIOCP_INTR_ADDR_VECT_STRIDE                  8
 
 /* intr_view: r64, reset unknown; census: 1 sites, 1 routines */
 #define TIOCP_INTR_VIEW                              0x000170 /* established */
@@ -94,18 +96,28 @@
 
 /* force_always: w64, reset unknown; census: 1 sites, 1 routines */
 #define TIOCP_FORCE_ALWAYS                           0x000180 /* established */
+#define TIOCP_FORCE_ALWAYS_COUNT                     8
+#define TIOCP_FORCE_ALWAYS_STRIDE                    8
 
 /* force_intr: w64, reset unknown; census: 1 sites, 1 routines */
 #define TIOCP_FORCE_INTR                             0x0001c0 /* established */
+#define TIOCP_FORCE_INTR_COUNT                       8
+#define TIOCP_FORCE_INTR_STRIDE                      8
 
 /* device: rw64, reset unknown; census: 6 sites, 4 routines */
 #define TIOCP_DEVICE                                 0x000200 /* established */
+#define TIOCP_DEVICE_COUNT                           4
+#define TIOCP_DEVICE_STRIDE                          8
 
 /* wrb_flush: r64, reset unknown; census: 1 sites, 1 routines */
 #define TIOCP_WRB_FLUSH                              0x000240 /* established */
+#define TIOCP_WRB_FLUSH_COUNT                        4
+#define TIOCP_WRB_FLUSH_STRIDE                       8
 
 /* rrb: rw64, reset unknown; census: 6 sites, 4 routines */
 #define TIOCP_RRB                                    0x000280 /* established */
+#define TIOCP_RRB_COUNT                              2
+#define TIOCP_RRB_STRIDE                             8
 
 /* rrb_status: r64, reset unknown; census: 1 sites, 1 routines */
 #define TIOCP_RRB_STATUS                             0x000290 /* established */

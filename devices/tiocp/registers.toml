@@ -184,6 +184,7 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 12 sites, 6 routines"
+count = 8
 
 [registers.intr_view]
 offset = 0x170
@@ -205,6 +206,7 @@ access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+count = 8
 
 [registers.force_intr]
 offset = 0x1c0
@@ -212,6 +214,7 @@ access = "w"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+count = 8
 
 [registers.device]
 offset = 0x200
@@ -219,6 +222,7 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 6 sites, 4 routines"
+count = 4
 
 [registers.wrb_flush]
 offset = 0x240
@@ -226,6 +230,7 @@ access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+count = 4
 
 [registers.rrb]
 offset = 0x280
@@ -233,6 +238,7 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 6 sites, 4 routines"
+count = 2
 
 [registers.rrb_status]
 offset = 0x290

@@ -1,7 +1,7 @@
 // @generated from devices/pic/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8b4bc6922541f71a4f1d8a4019f26afe49ae9f58f36f72caf98a8e2a2a1e37d2
+// input sha256 da4aa0808b3a5280359ea787cc4e0fc977d8e96251e3ad22fb37e8c826acc070
 // PIC (dual-head PCI-X bridge), Origin 3000 family
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -136,6 +136,8 @@ pub mod intr_host_err {
 pub mod intr_addr_vect {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x130;
+    pub const COUNT: u32 = 8;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod intr_view {
@@ -151,26 +153,36 @@ pub mod intr_multiple {
 pub mod force_always {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x180;
+    pub const COUNT: u32 = 8;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod force_intr {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x1c0;
+    pub const COUNT: u32 = 8;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod device {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x200;
+    pub const COUNT: u32 = 4;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod wrb_flush {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x240;
+    pub const COUNT: u32 = 4;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod rrb {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x280;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8;
 }
 /// (established)
 pub mod rrb_status {
