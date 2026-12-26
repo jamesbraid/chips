@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "929c039e05ea72d551b37007fbedea0c30f84b2e93482f59e1f14afa588f80f5",
+ "input_sha256": "59f0f420e5988dc20e6ac3b15de66f10d8fa29c516843cf0938c3d75f38f0b49",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.shub2.toml",
  "profile": "public",

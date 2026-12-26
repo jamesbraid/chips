@@ -364,6 +364,10 @@ The same method then reads and writes these, in site order (offset by the PROM's
 - The node number is read from `0x1006_0f00` bits 45:32, not `0x1006_0580` bits 42:32; the part number from offset 0 as before (`0x254` first).
 - The firmware's node-addressing table row is held in a SHub register (`SCRATCH24`) instead of a constant.
 
+**Other nodes' clocks.** The QEMU `sgi-origami` commit dc0484002c3e reports from model runs that the PROM gives each other
+node `SOURCE_SEL` 0 (external) with the same count, enables the first node's counter, and disables the processors of a node
+whose counter does not advance (inferred: what software expects, until the code is read).
+
 ## 4. Memory and directory registers the bring-up programs
 
 Scope: the registers `main` reaches between "Init memory..." (progress `0x16`) and "Testing memory ........" (`0xff47a970`, the routine that prints it). Found by reading the register-offset constants in every routine of that phase and following the callers in the order of `main` (`0xff42b9c0`); the routines are the memory discovery and configuration group at `0xff440a50` to `0xff4863c0`, the directory group at `0xff488140` to `0xff48a750`, and the test group at `0xff47b270` to `0xff4809e0`. What was read in full: the access list below by offset and direction; what was **not** read in full: the values the discovery computes from the L1's DIMM data (the DIMM and refresh timing arithmetic), so a value column says "from the DIMM data" where that applies. A model that accepts every write to these registers and returns what each section says lets the test pass. The memory itself is plain RAM behind the node's memory space (section 1).

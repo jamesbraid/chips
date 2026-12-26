@@ -232,6 +232,44 @@ That the chips enforce exactly that is **inferred**.
   address, no swap: [the II page](../shub_ii/README.md#how-the-itanium-sees-widget-registers). Whether the bridge swaps
   inbound data is set by address bits and belongs to [PIC](../pic/README.md).
 
+## Read on a real Altix 350
+
+One Altix 350 (one C-brick with two processors, a NUMAlink 4 router on NI0, nothing on NI1) was read at the EFI shell on
+SAL 4.56, over its L2 and with SGI's `errdmp`, with no operating system started. The readings are reported by the QEMU
+`sgi-origami` commits b76609681f83, 2a5f25844d5c and 47f99c982aab; the dumps are not held here. They are values after
+firmware initialisation, not reset values. Field names are from the register list in SGI's Internal Support Tools 3.24
+(`sscope` 1.62.0, `shub_01_mmrs.pm`, sha256 `f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3`).
+
+| Register | Reading | Label |
+|---|---|---|
+| `SH_SHUB_ID` (`0x1_1006_0580`) bits 27:0 | `0x4363049`: fixed 1 in bit 0, manufacturer `0x24`, part `0x4363`. Revision (31:28) is 3, as on the SHub 1.2 nodes of a Prism | established |
+| `SH_FSB_SYMMETRIC_AGENT_STATUS` | 7 with both front-side buses in use: `CPU_0_ACTIVE`, `CPU_1_ACTIVE`, `CPUS_READY` | established |
+| `SH_PI_PI2MD_REQUEST_VC_STATUS` (`0x1_2006_0980`) | 8 | established |
+| `SH_PI_MD2PI_REQUEST_VC_CONFIG` (`0x1_2005_0d80`) | `0x88c` | established |
+| `SH_SCRATCH1_ALIAS`, `SH_SCRATCH2_ALIAS`, `SH_VEC_STATUS_ALIAS` | read the same as their registers | established |
+| error, overflow and summary aliases | every alias whose register held still read the same as it; all of these words read 0 where the PROM had written ones | established; that only a written 1 clears is inferred |
+| arm bits of the directory and data error captures (bit 38 at `0x1_0003_3000`, `3020`, `3800`, `3820`; bit 62 at `3040`, `3840`; the same in `0x1_0005_xxxx`; bit 32 at `0x1_0004_a000` and `0x1_0006_a000`), `SH_NI0/1_LLP_RESET` bits, the credit force bit 18 of `0x1_1004_0000` | read 0 | established |
+| `SH_PI_CRBP_ERROR_MASK` (`0x1_2005_0500`) | 21 bits are kept | established |
+| `SH_NI0/1_LLP_STAT` | 9 on a port with a link. A port without a cable moves among 1 to 6, most often 3 | established |
+| `SH_NI0/1_LLP_ERR` (`+0x48`) | every open port has `POWER_NOT_OK` (bit 27) and `RCV_LINK_RESET` (bit 25), some with `0xff00` in `RX_CB_ERR_COUNT`; a linked port reads 0 | established |
+| flow words `0x1_5000_1040 + 0x10 * i` | linked `0x1817_1800` (`0x1717_1800` and `0x1818_1800` also seen), open `0x1800`; the counts move with traffic | established |
+| `SH_NI0/1_LLP_CHAN_MODE`, `_TEST_CTL` | 5 and `0xa0_0000_0a5f_ffff` on every port, linked or not; bit 61 of the test control is also set at times | established |
+
+The ranges of the link status and flow words and the constant channel mode and test control rest on about a hundred
+further dumps of the same machine, most of them under Linux. Of 174 registers for which the 2.4 header
+(Linux/MIPS `linux-2.4`, commit 8ef7d46c94d5) gives a mask and an initial value, none showed a bit outside its mask and
+85 still held the initial value; the others are credits, counters and status words.
+
+`SH_LOCAL_INT5_ENABLE` bit 13 is `UART_INT`, "Enable Junk Bus UART Interrupt", in SGI's register list (established).
+`SH_CRB_MESSAGE_CONTROL` there has `SYSTEM_FLUSH_DURATION` in 63:48, `SYSTEM_FLUSH_INTERVAL` in 47:32 and eight scratch
+bits `FUN` in 23:16, where the 2.4 header uses other names and reserves 21:16 (established for each list).
+
+On SHub 2 no register has been read on hardware. SGI's SHub 2 list (`shub2_01_mmrs.pm`, sha256
+`8f430cbf5e15d9a760841060546322298868b8967cba2837ddb0a50d329fe4e6`) gives `SH2_ADDRESS_MODE` as a copy of the
+`ADDRESS_MODE` JTAG register (established), so the system controller presumably sets it (inferred), and gives `SH2_NODE_ID` a part number in
+27:12, a manufacturer in 11:1, a fixed 1 in bit 0, `NI_PORT` in 56 and `SYSTEM_TYPE` in 58 (established). A SHub 1 and a
+TIO read their identity there, so a real SHub 2 probably does not read 0 in the low half (inferred).
+
 ## Unknown
 
 Everything the PROM programs beyond the register names the 2.4 header gives; the network interface; the memory controller and directory beyond those names; reset values (the header INIT values are macro defaults); the meaning of the SHub 2 chip word and node-id fields beyond what [shub2.md](shub2.md#2-the-identification-register) reads from the firmware; what the PTC and PIO status do in hardware beyond the kernel's use. Routes: a Linux ia64 PROM or ProPack kernel image would settle the PROM's register programming; an SGI SHub programmer's reference, if one is ever found, would settle the rest. See [questions](../../questions/shub-registers-unnamed.md).
@@ -288,7 +326,7 @@ Model approximations (QEMU `sgi-origami` 21d94fe2eb65). SHub 1:
 - The real-time counter starts at 0.
 - Block transfers finish inside the control write; the notify word of 0 is inferred.
 - Every memory test operation passes at once, and directory reads return 0.
-- A linked port's `LLP_STAT` reads exactly 9 and its flow words `0x1_0000`; `LLP_ERR` reads 0.
+- A linked port's `LLP_STAT` reads exactly 9 and its flow words `0x1_0000`; `LLP_ERR` reads 0. A real Altix 350 reads other flow words ([readings](#read-on-a-real-altix-350)).
 - `llp_control_status` bits other than 13 read back as written on an empty port.
 - The PI-to-memory credit count reads 8 and the `0x88c` write has no effect.
 - Error, mask, directory vector and link-buffer cells are plain storage with no write-one-to-clear.

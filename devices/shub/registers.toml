@@ -85,6 +85,7 @@ reset = 0x0010300000000000
 reset_grade = "inferred"
 reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SHUB_ID_INIT 0x0010300000000000, MASK 0x011f37ffffffffff; no source states a power-on default"
 doc = "SHub identification (local block, inferred). The kernel reads only the revision, to switch on its SHub 1.1 workarounds when it is 2 or lower, and in the fallback for an old PROM the nodes-per-bit field, which it reports as the region size. SHub 2's counterpart is not named in the header. The SHub 1 PROM also writes it (SAL 5.04 PROM site 0xffa95a30, reached from 0xffa5f84c): it reads the word, replaces bits 42:32 with the node id, bits 45:44 with a size code and bits 52:48 with a nodes-per-bit code, and writes the word back; the other bits are stored as read, so they may be read only. After the write the three fields must read back as written. The first read, at main start, needs any node id in bits 42:32. The header gives MASK 0x011f37ffffffffff; its INIT has bits 31:0 clear (revision 0), sharing mode 3 and nodes-per-bit 16. The header also names bit 0 FORCE1, bits 11:1 MANUFACTURER, 27:12 PART_NUMBER and bit 56 NI_PORT; the SHub 1 PROM does not read or write those. The PROM takes the part number from node offset 0x1_0000_0000, not from here, and accepts any revision (2 or lower takes one constant, above 2 another). See prom-reset.md."
+cite = "QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): bits 27:0 read 0x4363049, revision 3"
 
 [registers.shub_id.fields]
 nasid = { bits = [42, 32], grade = "inferred", from = "SAL 5.04 PROM site 0xffa0dcf0 (read) and 0xffa95a30 (write)", doc = "Node id. Every read in the PROM forms global-window addresses from it, so the node's own global window at this id must decode to the node. The PROM replaces it once, later in boot; it must read back as written. Name is ours. Linux does not define this field (it takes the node id from firmware): the position and the PROM's replacement are what the code does, the meaning is inferred." }
@@ -2107,6 +2108,7 @@ reset_grade = "inferred"
 reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_STAT_INIT, value 0x0 (macro only; no source states a power-on default)"
 from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_STAT (mask 0xf); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40"
 doc = "Port 0 at this offset, port 1 is the next register block, 0x2000 higher (SH_NI1_*). Network interface link state. The PROM reads it once per port in its link probe and compares the low nibble with 9, nothing else. 9 is taken as link up (inferred from the use: the probe then checks the link credit words and reports success). Any other value is a link that is not up; no PROM code separates a link that is down from a port with no cable. The INIT of zero is a not-up value, so a node with no NUMAlink cable keeps the hardware path."
+cite = "QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): 9 linked, 1 to 6 (mostly 3) open"
 
 [registers.ni_llp_stat.fields]
 link_reset_state = { bits = [3, 0], grade = "established", doc = "Status of LLP link (header). The PROM tests the value 9 only." }
@@ -2156,6 +2158,7 @@ reset_grade = "inferred"
 reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_CHAN_MODE_INIT, value 0x0 (macro only; no source states a power-on default)"
 from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CHAN_MODE (mask 0x1f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40"
 doc = "Port 0 at this offset, port 1 is the next register block, 0x2000 higher (SH_NI1_*). Signalling mode of the LLP channel. The PROM reads it once per port and tests bit 0 (32-bit phits): clear selects test-control mode 3 and the link-retry loop, set selects mode 0 and no loop. The INIT of zero takes the loop. Never written."
+cite = "QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): reads 5, linked or open"
 
 [registers.ni_llp_chan_mode.fields]
 bitmode32 = { bits = [0, 0], grade = "established", doc = "Enables 32-bit (plus sideband) channel phits (header). The PROM branches on it." }
@@ -2191,6 +2194,7 @@ reset_grade = "inferred"
 reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_TEST_CTL_INIT, value 0xa5fffff (macro only; no source states a power-on default)"
 from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_TEST_CTL (mask 0x7ff3f3ffffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40"
 doc = "Port 0 at this offset, port 1 is the next register block, 0x2000 higher (SH_NI1_*). LLP test control. The PROM reads it, clears bits 41:40 when a link retry is needed, and finally writes bits 41:40 to the mode chosen from chan_mode.bitmode32 (3 when that bit is clear, which is the INIT). Bits 41:40 are the header field SEND_TEST_MODE; why the PROM sets 3 on a link with no test running is unknown. A plain read/write register satisfies it."
+cite = "QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): reads 0xa00000_0a5fffff, bit 61 also set at times"
 
 [registers.ni_llp_test_ctl.fields]
 send_test_mode = { bits = [41, 40], grade = "established", doc = "Enables continuous send of data (header name). The PROM sets it to 3 or 0 by chan_mode.bitmode32." }
@@ -2207,6 +2211,7 @@ reset_grade = "inferred"
 reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_ERR_INIT, value 0x0 (macro only; no source states a power-on default)"
 from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_ERR (mask 0x1fffffffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40"
 doc = "Port 0 at this offset, port 1 is the next register block, 0x2000 higher (SH_NI1_*). LLP error status. The PROM reads it; if bit 27 (the power_OK loss trap) is set it writes the word back with that bit clear and reads again; a bit still set makes the probe return 0 and the port counts as not ready. A model returns 0 and the probe goes on to the link state."
+cite = "QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): open port: POWER_NOT_OK and RCV_LINK_RESET set"
 
 [registers.ni_llp_err.fields]
 power_not_ok = { bits = [27, 27], grade = "established", doc = "Detects and traps a loss of power_OK (header). The PROM clears it by writing the word back with the bit clear." }

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1c943e8753adfd252ee88a3ccc22cc9b7145ceebfd48cda74e775161f68f8876 */
+/* input sha256 acbc090f8107440542c8746b1d99ba4cc15473de66856ddb051d1b95df0fc985 */
 /* SHub 1 registers outside the I/O interface: interrupts, local block,
  * real-time clock, PIO write status, TLB purge, junk bus LEDs */
 #ifndef SHUB_GEN_H
