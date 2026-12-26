@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "acbc090f8107440542c8746b1d99ba4cc15473de66856ddb051d1b95df0fc985",
+ "input_sha256": "7899c8ce86a86d6fe33059676bf85e67f63a24e0b1fe3fb4770ea066f23376f0",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.toml",
  "profile": "public",
@@ -55,6 +55,22 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "md_mbist_status.cancelled",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_status.multiple_detected",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "md_mbist_status.cmp_err",
    "hi": 36,
    "lo": 36,
@@ -86,6 +102,246 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.xn_pkt_size",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.pi_pkt_size",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.red_black_err_timeout",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.xn_request_overflow",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.pi_request_overflow",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.xn_reply_overflow",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.pi_reply_overflow",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqrs_int_hw",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqrs_int_cor",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqrs_int_uc",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqrp_int_hw",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqrp_int_cor",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqrp_int_uc",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqls_int_hw",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqls_int_cor",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqls_int_uc",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqlp_int_hw",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqlp_int_cor",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqlp_int_uc",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dir_acc",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.acy_int_hw",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.acx_int_hw",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqrp_dir_cor",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqrp_dir_uc",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqlp_dir_cor",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqlp_dir_uc",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqrp_dir_perr",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.dqlp_dir_perr",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.nonexist_addr",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_err.illegal_cmd",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_mbist_mask",
    "offset": 4294967488,
@@ -97,6 +353,246 @@
    "reset": "unknown",
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa6fbdc (written all ones at engine start); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.xn_pkt_size",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.pi_pkt_size",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.red_black_err_timeout",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.xn_request_overflow",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.pi_request_overflow",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.xn_reply_overflow",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.pi_reply_overflow",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqrs_int_hw",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqrs_int_cor",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqrs_int_uc",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqrp_int_hw",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqrp_int_cor",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqrp_int_uc",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqls_int_hw",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqls_int_cor",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqls_int_uc",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqlp_int_hw",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqlp_int_cor",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqlp_int_uc",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dir_acc",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.acy_int_hw",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.acx_int_hw",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqrp_dir_cor",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqrp_dir_uc",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqlp_dir_cor",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqlp_dir_uc",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqrp_dir_perr",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.dqlp_dir_perr",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.nonexist_addr",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_mask.illegal_cmd",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -133,6 +629,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "md_bank_cfg0.dimm3_rev",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "md_bank_cfg0.b3_rank",
    "hi": 27,
    "lo": 27,
@@ -156,6 +660,14 @@
    "lo": 21,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76f56 (bank 0)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bank_cfg0.dimm2_rev",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -187,6 +699,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "md_bank_cfg0.dimm1_rev",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "md_bank_cfg0.b1_rank",
    "hi": 11,
    "lo": 11,
@@ -210,6 +730,14 @@
    "lo": 5,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76f56 (bank 0)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bank_cfg0.dimm0_rev",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -264,6 +792,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "md_bank_cfg1.dimm3_rev",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "md_bank_cfg1.b3_rank",
    "hi": 27,
    "lo": 27,
@@ -287,6 +823,14 @@
    "lo": 21,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76f56 (bank 0)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bank_cfg1.dimm2_rev",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -318,6 +862,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "md_bank_cfg1.dimm1_rev",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "md_bank_cfg1.b1_rank",
    "hi": 11,
    "lo": 11,
@@ -341,6 +893,14 @@
    "lo": 5,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76f56 (bank 0)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bank_cfg1.dimm0_rev",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -395,6 +955,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "md_bank_cfg2.dimm3_rev",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "md_bank_cfg2.b3_rank",
    "hi": 27,
    "lo": 27,
@@ -418,6 +986,14 @@
    "lo": 21,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76f56 (bank 0)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bank_cfg2.dimm2_rev",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -449,6 +1025,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "md_bank_cfg2.dimm1_rev",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "md_bank_cfg2.b1_rank",
    "hi": 11,
    "lo": 11,
@@ -472,6 +1056,14 @@
    "lo": 5,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76f56 (bank 0)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bank_cfg2.dimm0_rev",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -504,6 +1096,38 @@
    "reset": 1190149938389061644,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7710c (write); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_0.clr_dir_cache",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_0.inv_cas_addr",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_0.req_cntr_val",
+   "hi": 61,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_0.req_cntr_dis",
+   "hi": 55,
+   "lo": 55,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -571,11 +1195,26 @@
   {
    "unit": "shub",
    "kind": "field",
-   "name": "md_timing_0.const_lo",
+   "name": "md_timing_0.dir_counter_init",
    "hi": 7,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_0.dirc_random_replacement",
+   "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "SAL 5.04 PROM sites 0xffa76d80 and 0xffa76dd6"
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_0.mode_serial",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -671,6 +1310,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "md_refresh_0.interleave",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "md_refresh_0.trfc",
    "hi": 22,
    "lo": 17,
@@ -708,6 +1355,38 @@
    "reset": 1190149938389061644,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa76c9c (read), 0xffa7713c (write); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_2.clr_dir_cache",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_2.inv_cas_addr",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_2.req_cntr_val",
+   "hi": 61,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_2.req_cntr_dis",
+   "hi": 55,
+   "lo": 55,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -775,11 +1454,26 @@
   {
    "unit": "shub",
    "kind": "field",
-   "name": "md_timing_2.const_lo",
+   "name": "md_timing_2.dir_counter_init",
    "hi": 7,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_2.dirc_random_replacement",
+   "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "SAL 5.04 PROM sites 0xffa76d80 and 0xffa76dd6"
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_timing_2.mode_serial",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -875,6 +1569,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "md_refresh_1.interleave",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "md_refresh_1.trfc",
    "hi": 22,
    "lo": 17,
@@ -915,6 +1617,22 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_const_58.err_time",
+   "hi": 51,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_const_58.time",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_ctl_60",
    "offset": 4295032928,
@@ -926,6 +1644,94 @@
    "reset": 65799,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa773cc (write), 0xffa7738c (revision read); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.alternate_xn_rp_plane",
+   "hi": 52,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.disabled_victims",
+   "hi": 49,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.disabled_write_tnums",
+   "hi": 40,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.disabled_read_tnums",
+   "hi": 32,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.throttle_cnt",
+   "hi": 27,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.low_victim_buffer_threshold",
+   "hi": 17,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.low_write_buffer_threshold",
+   "hi": 9,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.xn_rd_same_as_pi",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.jnr_bypass_enable",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.spec_header_enable",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_ctl_60.express_header_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -943,6 +1749,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0001_0068.depth",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_const_78",
    "offset": 4295032952,
@@ -954,6 +1768,14 @@
    "reset": 4,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7748c (write); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_const_78.depth",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -971,6 +1793,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_cmd.dword_addr",
+   "hi": 49,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_mbist_ctl",
    "offset": 4295098504,
@@ -982,6 +1812,22 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa6fc3c (start), 0xffa6fd3c and 0xffa6fddc (poll), 0xffa6b1dc (failure test); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_ctl.reset_state",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_mbist_ctl.mem_idle",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1035,6 +1881,30 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0003_0000.en_dirpois",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0003_0000.en_direcc",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0003_0000.sys_size",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_dqlp_dir_presvec",
    "offset": 4295164160,
@@ -1046,6 +1916,14 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa79310 (stores after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in the PROM table)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dqlp_dir_presvec.vec",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1063,6 +1941,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0003_0200.vec",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_dqlp_dir_privilege_vector",
    "offset": 4295164672,
@@ -1074,6 +1960,22 @@
    "reset": 0,
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dqlp_dir_privilege_vector.out",
+   "hi": 27,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dqlp_dir_privilege_vector.in",
+   "hi": 13,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1091,6 +1993,22 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_dqlp_dir_privec.out",
+   "hi": 27,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dqlp_dir_privec.in",
+   "hi": 13,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_reg_0003_0400",
    "offset": 4295164928,
@@ -1102,6 +2020,30 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa773fc (write); the only reference to the address in SAL_A and SAL_B"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0003_0400.timer_cur",
+   "hi": 21,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0003_0400.timer_en",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0003_0400.timer_div",
+   "hi": 11,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1120,11 +2062,34 @@
   {
    "unit": "shub",
    "kind": "field",
-   "name": "md_dir_access_lp.value",
-   "hi": 63,
+   "name": "md_dir_access_lp.acc",
+   "hi": 57,
    "lo": 55,
-   "grade": "inferred",
-   "from": "SAL 5.04 PROM site 0xffa6b076 (shift left 55)"
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dir_access_lp.pri",
+   "hi": 54,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dir_access_lp.dirb",
+   "hi": 51,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dir_access_lp.dira",
+   "hi": 25,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1142,6 +2107,38 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_a0.arm",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_a0.rot",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_a0.inv",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_a0.pat",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_bist_data_b0",
    "offset": 4295196688,
@@ -1153,6 +2150,30 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_b0.rot",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_b0.inv",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_b0.pat",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1170,6 +2191,38 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_a1.arm",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_a1.rot",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_a1.inv",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_a1.pat",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_bist_data_b1",
    "offset": 4295198736,
@@ -1181,6 +2234,30 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_b1.rot",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_b1.inv",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_bist_data_b1.pat",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1198,6 +2275,30 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0005_0000.en_dirpois",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0005_0000.en_direcc",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0005_0000.sys_size",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_dqrp_dir_presvec",
    "offset": 4295295232,
@@ -1209,6 +2310,14 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa79310 (names SH_MD_DQRP_MMR_DIR_PRESVEC0 to 3 in the PROM table)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dqrp_dir_presvec.vec",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1226,6 +2335,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0005_0200.vec",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_dqrp_dir_privilege_vector",
    "offset": 4295295744,
@@ -1237,6 +2354,22 @@
    "reset": 0,
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dqrp_dir_privilege_vector.out",
+   "hi": 27,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dqrp_dir_privilege_vector.in",
+   "hi": 13,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1254,6 +2387,22 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_dqrp_dir_privec.out",
+   "hi": 27,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dqrp_dir_privec.in",
+   "hi": 13,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_reg_0005_0400",
    "offset": 4295296000,
@@ -1265,6 +2414,30 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7742c (write); the only reference to the address in SAL_A and SAL_B"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0005_0400.timer_cur",
+   "hi": 21,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0005_0400.timer_en",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_reg_0005_0400.timer_div",
+   "hi": 11,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1283,11 +2456,34 @@
   {
    "unit": "shub",
    "kind": "field",
-   "name": "md_dir_access_rp.value",
-   "hi": 63,
+   "name": "md_dir_access_rp.acc",
+   "hi": 57,
    "lo": 55,
-   "grade": "inferred",
-   "from": "SAL 5.04 PROM site 0xffa6b076"
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dir_access_rp.pri",
+   "hi": 54,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dir_access_rp.dirb",
+   "hi": 51,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_dir_access_rp.dira",
+   "hi": 25,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1400,6 +2596,22 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "int_node_id_config.id_sel",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "int_node_id_config.node_id",
+   "hi": 10,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "ipi_int",
    "offset": 4563403648,
@@ -1482,6 +2694,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "ipi_int_enable.pio_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "local_int_config",
    "offset": 4563403904,
@@ -1555,6 +2775,126 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.stop_clock",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.l1_nmi_int",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.uart_int",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.system_shutdown_int",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.xn_uce_int",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.md_uce_int",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.pi_uce_int",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.xn_ce_int",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.md_ce_int",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.pi_ce_int",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.ii_hw_int",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.lb_hw_int",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.xn_hw_int",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.md_hw_int",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "local_int_enable.pi_hw_int",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "proc_err_int_config",
    "offset": 4563405440,
@@ -1564,6 +2904,46 @@
    "stride": 128,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_err_int_config.idx",
+   "hi": 59,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_err_int_config.base",
+   "hi": 49,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_err_int_config.pid",
+   "hi": 19,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_err_int_config.agt",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_err_int_config.type",
+   "hi": 2,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -1581,6 +2961,46 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "proc_adv_int_config.idx",
+   "hi": 59,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_adv_int_config.base",
+   "hi": 49,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_adv_int_config.pid",
+   "hi": 19,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_adv_int_config.agt",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_adv_int_config.type",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "proc_err_int_enable",
    "offset": 4563406464,
@@ -1590,6 +3010,14 @@
    "stride": 128,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "proc_err_int_enable.proc0_err_enable",
+   "hi": 0,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -1607,6 +3035,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "proc_adv_int_enable.proc0_adv_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "profile_int_config",
    "offset": 4563407488,
@@ -1620,6 +3056,46 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "profile_int_config.idx",
+   "hi": 59,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "profile_int_config.base",
+   "hi": 49,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "profile_int_config.pid",
+   "hi": 19,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "profile_int_config.agt",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "profile_int_config.type",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "profile_int_enable",
    "offset": 4563407616,
@@ -1629,6 +3105,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "profile_int_enable.profile_enable",
+   "hi": 0,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -1647,6 +3131,46 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "rtc0_int_config.idx",
+   "hi": 59,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "rtc0_int_config.base",
+   "hi": 49,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "rtc0_int_config.pid",
+   "hi": 19,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "rtc0_int_config.agt",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "rtc0_int_config.type",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "rtc0_int_enable",
    "offset": 4563407872,
@@ -1658,6 +3182,14 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa31a06 (write 1), 0xffa31d76 (write 0)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "rtc0_int_enable.rtc0_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1785,6 +3317,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "event_occurred.profile_int",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "event_occurred.rtc3_int",
    "hi": 26,
    "lo": 26,
@@ -1821,11 +3361,18 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "event_occurred.stop_clock",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "event_occurred.bit21",
    "hi": 21,
    "lo": 21,
-   "grade": "inferred",
-   "from": "SAL 5.04 PROM site 0xffa31506 (read), 0xffa31566 (clear through the alias, 0x200000)"
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1839,11 +3386,114 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "event_occurred.system_shutdown_int",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.proc3_err_int",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.proc2_err_int",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.proc1_err_int",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.proc0_err_int",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.proc3_adv_int",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.proc2_adv_int",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.proc1_adv_int",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.proc0_adv_int",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.xn_uce_int",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.md_uce_int",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "event_occurred.bit8",
    "hi": 8,
    "lo": 8,
-   "grade": "inferred",
-   "from": "SAL 5.04 PROM site 0xffa32816 (write to the register), 0xffa23a20 (mask 0x7ef)"
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.xn_ce_int",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.md_ce_int",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1851,8 +3501,15 @@
    "name": "event_occurred.bit5",
    "hi": 5,
    "lo": 5,
-   "grade": "inferred",
-   "from": "SAL 5.04 PROM site 0xffa32996 (write to the register), 0xffa23a20 (mask 0x7ef)"
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.ii_hw_int",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1860,8 +3517,31 @@
    "name": "event_occurred.bit3",
    "hi": 3,
    "lo": 3,
-   "grade": "inferred",
-   "from": "SAL 5.04 PROM site 0xffa0bb16 and 0xffa0bb46"
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.xn_hw_int",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.md_hw_int",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred.pi_hw_int",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1879,6 +3559,254 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.ii_int1",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.ii_int0",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.ipi_int",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.profile_int",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.rtc3_int",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.rtc2_int",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.rtc1_int",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.rtc0_int",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.stop_clock",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.l1_nmi_int",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.uart_int",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.system_shutdown_int",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.proc3_err_int",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.proc2_err_int",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.proc1_err_int",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.proc0_err_int",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.proc3_adv_int",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.proc2_adv_int",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.proc1_adv_int",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.proc0_adv_int",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.xn_uce_int",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.md_uce_int",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.pi_uce_int",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.xn_ce_int",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.md_ce_int",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.pi_ce_int",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.ii_hw_int",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.lb_hw_int",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.xn_hw_int",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.md_hw_int",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_occurred_alias.pi_hw_int",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "event_overflow",
    "offset": 4563468416,
@@ -1890,6 +3818,230 @@
    "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM register-name table (SH_EVENT_OVERFLOW, pairing by table order); the PROM never accesses it"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.profile_int",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.rtc3_int",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.rtc2_int",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.rtc1_int",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.rtc0_int",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.stop_clock",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.l1_nmi_int",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.uart_int",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.system_shutdown_int",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.proc3_err_int",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.proc2_err_int",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.proc1_err_int",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.proc0_err_int",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.proc3_adv_int",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.proc2_adv_int",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.proc1_adv_int",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.proc0_adv_int",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.xn_uce_int",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.md_uce_int",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.pi_uce_int",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.xn_ce_int",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.md_ce_int",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.pi_ce_int",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.ii_hw_int",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.lb_hw_int",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.xn_hw_int",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.md_hw_int",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow.pi_hw_int",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -1907,6 +4059,230 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.profile_int",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.rtc3_int",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.rtc2_int",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.rtc1_int",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.rtc0_int",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.stop_clock",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.l1_nmi_int",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.uart_int",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.system_shutdown_int",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.proc3_err_int",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.proc2_err_int",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.proc1_err_int",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.proc0_err_int",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.proc3_adv_int",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.proc2_adv_int",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.proc1_adv_int",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.proc0_adv_int",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.xn_uce_int",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.md_uce_int",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.pi_uce_int",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.xn_ce_int",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.md_ce_int",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.pi_ce_int",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.ii_hw_int",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.lb_hw_int",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.xn_hw_int",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.md_hw_int",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "event_overflow_alias.pi_hw_int",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "lb_reg_1002_0000",
    "offset": 4563533824,
@@ -1921,6 +4297,38 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "lb_reg_1002_0000.uart_enable",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_reg_1002_0000.uart_setup_hold",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_reg_1002_0000.fprom_enable",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_reg_1002_0000.fprom_setup_hold",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "lb_slice_rec",
    "offset": 4563599360,
@@ -1932,6 +4340,14 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa0e020 (read of the running processor's entry), 0xffc4e570 (not reached for reason 0)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_slice_rec.data",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2089,6 +4505,190 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rp_credit_overflow",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rq_credit_overflow",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.unexp_valid",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rp_fifo_error",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rq_fifo_error",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.gclk_drop",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.vector_rp_route_error",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.vector_rq_route_error",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.pio_cb_err",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.junk_bus_err",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.ptc_1_timeout",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.unexpected_linv",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.linvv_overflow",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rq_time_out",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rq_bad_addr",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rp_bad_data",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rq_bad_data",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rp_long",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rq_long",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rp_short",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rq_short",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rp_bad_cmd",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_error_summary.rq_bad_cmd",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "lb_reg_1005_0608",
    "offset": 4563731976,
@@ -2117,6 +4717,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "cpu_perm.access_bits",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "ext_io_perm",
    "offset": 4563796224,
@@ -2131,6 +4739,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "ext_io_perm.access_bits",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "ext_ioi_access",
    "offset": 4563796352,
@@ -2142,6 +4758,14 @@
    "reset": 18446744073709551615,
    "grade": "established",
    "from": "SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_EXT_IOI_ACCESS (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0xffffffffffffffff); the PROM's register-name table carries the name (SAL 5.04 image, record 532 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97c1c (write)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ext_ioi_access.access_bits",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2216,6 +4840,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "io_perm.access_bits",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "ioi_access",
    "offset": 4563796992,
@@ -2227,6 +4859,14 @@
    "reset": 18446744073709551615,
    "grade": "established",
    "from": "SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_IOI_ACCESS (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0xffffffffffffffff); the PROM's register-name table carries the name (SAL 5.04 image, record 537 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97bec (write)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ioi_access.access_bits",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2244,6 +4884,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "ipi_access.access_bits",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_clk_sel",
    "offset": 4563797248,
@@ -2255,6 +4903,134 @@
    "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffa77e0c (read through the node's global window), 0xffa77e20 (mask); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.gtl_config_re",
+   "hi": 55,
+   "lo": 55,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.fsb_config_aux",
+   "hi": 54,
+   "lo": 53,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.fsb_config_enable_bist",
+   "hi": 52,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.fsb_config_output_tristate",
+   "hi": 51,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.fsb_config_clock_ratio",
+   "hi": 47,
+   "lo": 43,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.fsb_config_enable_bus_parking",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.fsb_config_sample_binit",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.fsb_config_ioq_depth",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.jtag_mci_override",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.jtag_mci_target",
+   "hi": 38,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.jtag_mci_reset_delay",
+   "hi": 24,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.wrt90_override",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.wrt90_overrider",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.wrt90_target",
+   "hi": 18,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.ii_clk_sel",
+   "hi": 4,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_clk_sel.ni_clk_sel",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2278,6 +5054,14 @@
    "reset": 4556376185503744,
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "shub_id.ni_port",
+   "hi": 56,
+   "lo": 56,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2316,6 +5100,30 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "shub_id.part_number",
+   "hi": 27,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "shub_id.manufacturer",
+   "hi": 11,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "shub_id.force1",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "shubs_present",
    "offset": 4563797504,
@@ -2330,6 +5138,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "shubs_present.present",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "vec_data",
    "offset": 4563820544,
@@ -2339,6 +5155,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_data.data",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -2356,6 +5180,54 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "vec_parms.busy",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_parms.start",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_parms.pio_id",
+   "hi": 45,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_parms.address",
+   "hi": 34,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_parms.ni_port",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_parms.type",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "vec_route",
    "offset": 4563820800,
@@ -2365,6 +5237,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_route.route",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -2382,6 +5262,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "vec_rddata.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "vec_status",
    "offset": 4563878144,
@@ -2391,6 +5279,54 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_status.status_valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_status.overrun",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_status.source",
+   "hi": 59,
+   "lo": 46,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_status.pio_id",
+   "hi": 45,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_status.address",
+   "hi": 34,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "vec_status.type",
+   "hi": 2,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -2420,10 +5356,9 @@
    "unit": "shub",
    "kind": "field",
    "name": "ptc.rid",
-   "hi": 62,
+   "hi": 31,
    "lo": 8,
-   "grade": "inferred",
-   "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2486,6 +5421,14 @@
    "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa319e6 (the counter plus the delay in ticks)"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "int_cmpa.real_time_cmpa",
+   "hi": 54,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2615,6 +5558,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "scratch1_alias.scratch1",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "lb_l1_state",
    "offset": 4565303552,
@@ -2651,6 +5602,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "lb_lock2.scratch3",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "lb_lock2_status",
    "offset": 4565303688,
@@ -2661,6 +5620,14 @@
    "space": null,
    "reset": "unknown",
    "grade": "inferred"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_lock2_status.scratch3",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2677,6 +5644,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "lb_lock.scratch4",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "lb_lock_status",
    "offset": 4565303816,
@@ -2687,6 +5662,14 @@
    "space": null,
    "reset": "unknown",
    "grade": "inferred"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "lb_lock_status.scratch4",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2719,6 +5702,30 @@
    "lo": 32,
    "grade": "established",
    "from": "SGI Linux 2.4 ia64 SN2 header"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "crb_message_control.fun",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "crb_message_control.revision",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "crb_message_control.enable_pipe_snoop_errors",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -2918,6 +5925,46 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "crb_timeout_skid.increment_icc",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "crb_timeout_skid.prb_timeout_enable",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "crb_timeout_skid.irb_timeout_enable",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "crb_timeout_skid.wrb_timeout_enable",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "crb_timeout_skid.rrb_timeout_enable",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "crb_timeout_skid.skid",
    "hi": 5,
    "lo": 0,
@@ -2941,9 +5988,33 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "pi_reg_2001_0100.binit_event_enables",
+   "hi": 45,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "pi_reg_2001_0100.bit24",
    "hi": 24,
    "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2001_0100.tdot",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2001_0100.enable_split_firmware_remap",
+   "hi": 18,
+   "lo": 18,
    "grade": "established"
   },
   {
@@ -2957,9 +6028,65 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "pi_reg_2001_0100.io_trans_rsp",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2001_0100.inta_rsp_data",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2001_0100.short_hang_en",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2001_0100.bnr_throttling_en",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2001_0100.binit_assert_en",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2001_0100.berr_sampling_en",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "pi_reg_2001_0100.bit3",
    "hi": 3,
    "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2001_0100.rcnt_scnt_en",
+   "hi": 0,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -2982,6 +6109,14 @@
    "name": "fsb_vga_remap.vga_remapping_enabled",
    "hi": 62,
    "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "fsb_vga_remap.firmware_remap_offset",
+   "hi": 60,
+   "lo": 49,
    "grade": "established"
   },
   {
@@ -3033,6 +6168,14 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "pi_slice_present.cpus_ready",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "pi_slice_present.present",
    "hi": 1,
    "lo": 0,
@@ -3055,6 +6198,126 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.msg_len",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.fsb_tbl_miss",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.bad_snoop",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.livelock",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.shub_fsb_ce",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.shub_fsb_uce",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.shub_fsb_dqe",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.addr_parity",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.req_parity",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.addr_access",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.req_format",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.ioq_overrun",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.rsp_parity",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.hung_bus",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_error_mask.fsb_shub_ce",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "pi_cam_control",
    "offset": 4832166656,
@@ -3066,6 +6329,38 @@
    "reset": "unknown",
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_cam_control.start",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_cam_control.rrb_rd_xfer_clear",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_cam_control.cam_write",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_cam_control.cam_indx",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -3083,6 +6378,174 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.xn_rp_crd_oflow",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.xn_rq_crd_oflow",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.md_rp_crd_oflow",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.md_rq_crd_oflow",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.gfx_int_1",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.gfx_int_0",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.nack_oflow",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.xn_rp_q_oflow",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.xn_rq_q_oflow",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.md_rp_q_oflow",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.md_rq_q_oflow",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.msg_color_err",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.fsb_shub_ce",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.fsb_shub_uce",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.pio_to_err",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.mem_to_err",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.pio_rp_err",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.mem_rp_err",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.xb_proto_err",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.gfx_rp_err",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_error_mask.fsb_proto_err",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "pi_error_mask",
    "offset": 4832168576,
@@ -3094,6 +6557,286 @@
    "reset": 34359738367,
    "grade": "established",
    "from": "SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.msg_length",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.fsb_tbl_miss",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.bad_snoop",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.livelock",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.shub_fsb_ce",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.shub_fsb_uce",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.shub_fsb_dqe",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.addr_parity",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.req_parity",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.addr_access",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.req_format",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.ioq_overrun",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.rsp_parity",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.hung_bus",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.xn_rp_crd_oflow",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.xn_rq_crd_oflow",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.md_rp_crd_oflow",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.md_rq_crd_oflow",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.gfx_int_1",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.gfx_int_0",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.nack_oflow",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.xn_rp_q_oflow",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.xn_rq_q_oflow",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.md_rp_q_oflow",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.md_rq_q_oflow",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.msg_color_err",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.fsb_shub_ce",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.fsb_shub_uce",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.pio_to_err",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.mem_to_err",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.pio_rp_err",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.mem_rp_err",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.xb_proto_err",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.gfx_rp_err",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_mask.fsb_proto_err",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -3111,6 +6854,134 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.msg_len",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.fsb_tbl_miss",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.bad_snoop",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.livelock",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.shub_fsb_ce",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.shub_fsb_uce",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.shub_fsb_dqe",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.addr_parity",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.req_parity",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.addr_access",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.req_format",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.ioq_overrun",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.rsp_parity",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.hung_bus",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.fsb_shub_ce",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_afi_first_error.fsb_shub_uce",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "pi_reg_2006_0100",
    "offset": 4832231680,
@@ -3122,6 +6993,22 @@
    "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffa246a6 (read after the pi_cam_control write); no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2006_0100.cam_addr_val",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2006_0100.cam_addr",
+   "hi": 47,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -3139,6 +7026,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2006_0180.cam_lpra",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "pi_reg_2006_0200",
    "offset": 4832231936,
@@ -3150,6 +7045,46 @@
    "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffa246f6; no Linux v5.3 name"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2006_0200.cam_rd_data_val",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2006_0200.cam_lpra",
+   "hi": 49,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2006_0200.cam_state_rd_pend",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2006_0200.cam_to",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_reg_2006_0200.cam_state",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -3167,6 +7102,174 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.xn_rp_crd_oflow",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.xn_rq_crd_oflow",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.md_rp_crd_oflow",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.md_rq_crd_oflow",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.gfx_int_1",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.gfx_int_0",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.nack_oflow",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.xn_rp_q_oflow",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.xn_rq_q_oflow",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.md_rp_q_oflow",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.md_rq_q_oflow",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.msg_color_err",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.fsb_shub_ce",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.fsb_shub_uce",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.pio_to_err",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.mem_to_err",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.pio_rp_err",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.mem_rp_err",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.xb_proto_err",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.gfx_rp_err",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_crbp_first_error.fsb_proto_err",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "pi_error_detail_1",
    "offset": 4832232704,
@@ -3176,6 +7279,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_error_detail_1.status",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3259,6 +7370,54 @@
    "reset": "unknown",
    "grade": "inferred",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pio_write_status_alias.writes_ok",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pio_write_status_alias.pending_write_count",
+   "hi": 61,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pio_write_status_alias.write_error_address",
+   "hi": 49,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pio_write_status_alias.write_error",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pio_write_status_alias.write_deadlock",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pio_write_status_alias.multi_write_error",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -3347,6 +7506,38 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "ni_llp_chan_mode.enable_clkquad",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_chan_mode.enable_rmt_ft_upd",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_chan_mode.enable_tuning",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_chan_mode.ac_encode",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "ni_llp_chan_mode.bitmode32",
    "hi": 0,
    "lo": 0,
@@ -3369,7 +7560,7 @@
    "unit": "shub",
    "kind": "field",
    "name": "ni_llp_config.ftu_time",
-   "hi": 35,
+   "hi": 37,
    "lo": 26,
    "grade": "established"
   },
@@ -3413,9 +7604,97 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "ni_llp_test_ctl.cberror",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.captured",
+   "hi": 61,
+   "lo": 61,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.fakesnerror",
+   "hi": 60,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.sendsnerror",
+   "hi": 59,
+   "lo": 59,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.sendcberror",
+   "hi": 58,
+   "lo": 58,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.capturecbonly",
+   "hi": 57,
+   "lo": 57,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.armcapture",
+   "hi": 56,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.noise_mode",
+   "hi": 55,
+   "lo": 54,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.lfsr_mode",
+   "hi": 53,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.wire_sel",
+   "hi": 49,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "ni_llp_test_ctl.send_test_mode",
    "hi": 41,
    "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_test_ctl.pattern",
+   "hi": 39,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3434,9 +7713,73 @@
   {
    "unit": "shub",
    "kind": "field",
+   "name": "ni_llp_err.wire_overflow",
+   "hi": 52,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_err.wire_cnt",
+   "hi": 51,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
    "name": "ni_llp_err.power_not_ok",
    "hi": 27,
    "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_err.squash",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_err.rcv_link_reset",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_err.retry_timeout",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_err.retry_count",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_err.rx_cb_err_count",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni_llp_err.rx_sn_err_count",
+   "hi": 7,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3454,6 +7797,46 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xnni0_link_flow.credit_cap",
+   "hi": 30,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni0_link_flow.credit_dyn",
+   "hi": 22,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni0_link_flow.credit_test",
+   "hi": 14,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni0_link_flow.debit_force_cred",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni0_link_flow.debit_withhold",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xnni1_link_flow",
    "offset": 5637156928,
@@ -3463,6 +7846,46 @@
    "stride": 16,
    "space": null,
    "reset": 6144,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni1_link_flow.credit_cap",
+   "hi": 30,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni1_link_flow.credit_dyn",
+   "hi": 22,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni1_link_flow.credit_test",
+   "hi": 14,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni1_link_flow.debit_force_cred",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni1_link_flow.debit_withhold",
+   "hi": 5,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3480,6 +7903,38 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "iilb_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_local_table.ni_sel0",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "iilb_global_table",
    "offset": 5637276672,
@@ -3489,6 +7944,38 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_global_table.ni_sel0",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3506,6 +7993,38 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "iilb_over_ride_table.enable",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_over_ride_table.ni_sel0",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_over_ride_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "iilb_over_ride_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "pi_local_table",
    "offset": 5637279744,
@@ -3515,6 +8034,62 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_local_table.ni_sel1",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_local_table.v1",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_local_table.dir1",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_local_table.ni_sel0",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3532,6 +8107,62 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "pi_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_global_table.ni_sel1",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_global_table.v1",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_global_table.dir1",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_global_table.ni_sel0",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "pi_over_ride_table",
    "offset": 5637280896,
@@ -3541,6 +8172,62 @@
    "stride": 8,
    "space": null,
    "reset": 9223372036854784000,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_over_ride_table.enable",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_over_ride_table.ni_sel1",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_over_ride_table.v1",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_over_ride_table.dir1",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_over_ride_table.ni_sel0",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_over_ride_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "pi_over_ride_table.dir0",
+   "hi": 3,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3558,6 +8245,30 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "ni0_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni0_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni0_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "ni0_global_table",
    "offset": 5637284864,
@@ -3567,6 +8278,30 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni0_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni0_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni0_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3584,6 +8319,30 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "ni0_over_ride_table.enable",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni0_over_ride_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni0_over_ride_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "ni1_local_table",
    "offset": 5637287936,
@@ -3593,6 +8352,30 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni1_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni1_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni1_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3610,6 +8393,30 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "ni1_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni1_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni1_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "ni1_over_ride_table",
    "offset": 5637289088,
@@ -3619,6 +8426,30 @@
    "stride": 8,
    "space": null,
    "reset": 9223372036854775808,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni1_over_ride_table.enable",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni1_over_ride_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "ni1_over_ride_table.dir0",
+   "hi": 3,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3636,6 +8467,62 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_local_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_local_table.ni_sel1",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_local_table.v1",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_local_table.dir1",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_local_table.ni_sel0",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_local_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_local_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "md_global_table",
    "offset": 5637293056,
@@ -3645,6 +8532,62 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_global_table.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_global_table.ni_sel1",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_global_table.v1",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_global_table.dir1",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_global_table.ni_sel0",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_global_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_global_table.dir0",
+   "hi": 3,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3662,6 +8605,62 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "md_over_ride_table.enable",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_over_ride_table.ni_sel1",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_over_ride_table.v1",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_over_ride_table.dir1",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_over_ride_table.ni_sel0",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_over_ride_table.v0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "md_over_ride_table.dir0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xnni_vcswitch_flow",
    "offset": 5637342112,
@@ -3671,6 +8670,62 @@
    "stride": 512,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_vcswitch_flow.async_fifoes",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_vcswitch_flow.disable_sync_bypass_out",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_vcswitch_flow.disable_sync_bypass_in",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_vcswitch_flow.iilb_vcfifo_switch",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_vcswitch_flow.md_vcfifo_switch",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_vcswitch_flow.pi_vcfifo_switch",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_vcswitch_flow.ni_vcfifo_dateline_switch",
+   "hi": 0,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3688,6 +8743,54 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo02_flow.count_vc2_cap",
+   "hi": 43,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo02_flow.count_vc2_dyn",
+   "hi": 35,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo02_flow.count_vc2_limit",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo02_flow.count_vc0_cap",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo02_flow.count_vc0_dyn",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo02_flow.count_vc0_limit",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xnni_fifo13_flow",
    "offset": 5637342160,
@@ -3697,6 +8800,54 @@
    "stride": 512,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo13_flow.count_vc3_cap",
+   "hi": 43,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo13_flow.count_vc3_dyn",
+   "hi": 35,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo13_flow.count_vc3_limit",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo13_flow.count_vc1_cap",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo13_flow.count_vc1_dyn",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_fifo13_flow.count_vc1_limit",
+   "hi": 3,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3714,6 +8865,102 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc3_cap",
+   "hi": 63,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc3_dyn",
+   "hi": 59,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc3_limit",
+   "hi": 51,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc2_cap",
+   "hi": 47,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc2_dyn",
+   "hi": 43,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc2_limit",
+   "hi": 35,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc1_cap",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc1_dyn",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc1_limit",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc0_cap",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc0_dyn",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_ni_flow.vc0_limit",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xnni_dead_flow",
    "offset": 5637342192,
@@ -3723,6 +8970,102 @@
    "stride": 512,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc3_cap",
+   "hi": 63,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc3_dyn",
+   "hi": 59,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc3_limit",
+   "hi": 51,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc2_cap",
+   "hi": 47,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc2_dyn",
+   "hi": 43,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc2_limit",
+   "hi": 35,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc1_cap",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc1_dyn",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc1_limit",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc0_cap",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc0_dyn",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_dead_flow.vc0_limit",
+   "hi": 3,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3740,6 +9083,22 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xnni_inject_age.reply_inject",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xnni_inject_age.request_inject",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_lb_cmp_exp_data1",
    "offset": 5637345552,
@@ -3749,6 +9108,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_lb_cmp_exp_data1.data",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3766,6 +9133,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_lb_cmp_enable0.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_lb_cmp_enable1",
    "offset": 5637345584,
@@ -3775,6 +9150,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_lb_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3792,6 +9175,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ii_cmp_exp_data0.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_ii_cmp_exp_data1",
    "offset": 5637345616,
@@ -3801,6 +9192,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ii_cmp_exp_data1.data",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3818,6 +9217,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ii_cmp_enable0.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_ii_cmp_enable1",
    "offset": 5637345648,
@@ -3827,6 +9234,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ii_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3844,6 +9259,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_md_cmp_exp_data0.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_md_cmp_exp_data1",
    "offset": 5637345680,
@@ -3853,6 +9276,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_md_cmp_exp_data1.data",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3870,6 +9301,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_md_cmp_enable0.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_md_cmp_enable1",
    "offset": 5637345712,
@@ -3879,6 +9318,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_md_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3896,6 +9343,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_pi_cmp_exp_data0.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_pi_cmp_exp_data1",
    "offset": 5637345744,
@@ -3905,6 +9360,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_pi_cmp_exp_data1.data",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3922,6 +9385,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_pi_cmp_enable0.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_pi_cmp_enable1",
    "offset": 5637345776,
@@ -3931,6 +9402,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_pi_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3948,6 +9427,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ni0_cmp_exp_data0.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_ni0_cmp_exp_data1",
    "offset": 5637345808,
@@ -3957,6 +9444,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ni0_cmp_exp_data1.data",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -3974,6 +9469,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ni0_cmp_enable0.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_ni0_cmp_enable1",
    "offset": 5637345840,
@@ -3983,6 +9486,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ni0_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4000,6 +9511,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ni1_cmp_exp_data0.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_iilb_ni1_cmp_enable0",
    "offset": 5637345888,
@@ -4009,6 +9528,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ni1_cmp_enable0.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4026,6 +9553,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_iilb_ni1_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_pi_iilb_cmp_exp_data0",
    "offset": 5637346048,
@@ -4035,6 +9570,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_iilb_cmp_exp_data0.data",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4052,6 +9595,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_iilb_cmp_exp_data1.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_pi_iilb_cmp_enable0",
    "offset": 5637346080,
@@ -4061,6 +9612,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_iilb_cmp_enable0.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4078,6 +9637,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_iilb_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_pi_ni0_cmp_exp_data0",
    "offset": 5637346112,
@@ -4087,6 +9654,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_ni0_cmp_exp_data0.data",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4104,6 +9679,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_ni0_cmp_enable0.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_pi_ni0_cmp_enable1",
    "offset": 5637346160,
@@ -4113,6 +9696,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_ni0_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4130,6 +9721,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_sic_cmp_exp_hdr0.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_pi_sic_cmp_exp_hdr1",
    "offset": 5637346256,
@@ -4139,6 +9738,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_sic_cmp_exp_hdr1.data",
+   "hi": 41,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4156,6 +9763,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_sic_cmp_hdr_enable0.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_pi_sic_cmp_hdr_enable1",
    "offset": 5637346288,
@@ -4165,6 +9780,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_pi_sic_cmp_hdr_enable1.enable",
+   "hi": 41,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4183,6 +9806,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "cpu_hist.value",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "fw_word_1540",
    "offset": 5637346624,
@@ -4194,6 +9825,14 @@
    "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffc4ea06 (zeroed by the election winner), 0xffa0efd0 to 0xffa0f640 (bit methods), 0xffa5d48c (zeroed on another node); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "fw_word_1540.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
   },
   {
    "unit": "shub",
@@ -4211,6 +9850,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "cpu_bits.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "fw_debug_word",
    "offset": 5637346656,
@@ -4225,6 +9872,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "fw_debug_word.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_md_ni0_cmp_enable1",
    "offset": 5637346672,
@@ -4234,6 +9889,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_ni0_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4251,6 +9914,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_ni1_cmp_exp_data0.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_md_ni1_cmp_exp_data1",
    "offset": 5637346704,
@@ -4260,6 +9931,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_ni1_cmp_exp_data1.data",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4277,6 +9956,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_ni1_cmp_enable0.enable",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_md_ni1_cmp_enable1",
    "offset": 5637346736,
@@ -4286,6 +9973,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_ni1_cmp_enable1.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4303,6 +9998,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_exp_hdr0.data",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_md_sic_cmp_hdr_enable0",
    "offset": 5637346784,
@@ -4312,6 +10015,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_hdr_enable0.enable",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4329,6 +10040,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_data0.data0",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_md_sic_cmp_data1",
    "offset": 5637346832,
@@ -4338,6 +10057,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_data1.data1",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4355,6 +10082,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_data2.data2",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_md_sic_cmp_data3",
    "offset": 5637346864,
@@ -4364,6 +10099,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_data3.data3",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4381,6 +10124,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_data_enable0.data_enable0",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_md_sic_cmp_data_enable1",
    "offset": 5637346896,
@@ -4390,6 +10141,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_data_enable1.data_enable1",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -4407,6 +10166,14 @@
   },
   {
    "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_data_enable2.data_enable2",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
    "kind": "register",
    "name": "xn_md_sic_cmp_data_enable3",
    "offset": 5637346928,
@@ -4416,6 +10183,14 @@
    "stride": 8,
    "space": null,
    "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub",
+   "kind": "field",
+   "name": "xn_md_sic_cmp_data_enable3.data_enable3",
+   "hi": 63,
+   "lo": 0,
    "grade": "established"
   },
   {

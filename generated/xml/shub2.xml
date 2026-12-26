@@ -2,7 +2,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 06868733171510a1bc4958dddbf97a0300e713270e40c35d673eb4a19e0d1899 -->
+<!-- input sha256 6f85e5417bdae5f0659e276d219718833d6ed7536f7f257bdf2f8dc4729f4a6c -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses. The list is filled out from SGI's IST 3.24 register table for SHub 2 (shub2_01_mmrs.pm, design revision 01): registers and fields taken from it cite it, and their access is unknown.</doc>
   <struct name="MMRBIST_ERR" size="8" grade="established" register="yes" offset="0x80" access="rw" reset="unknown">

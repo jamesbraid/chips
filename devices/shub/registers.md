@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 acbc090f8107440542c8746b1d99ba4cc15473de66856ddb051d1b95df0fc985 -->
+<!-- input sha256 7899c8ce86a86d6fe33059676bf85e67f63a24e0b1fe3fb4770ea066f23376f0 -->
 
 # SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 
@@ -16,201 +16,201 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `chip_id` | 0x100000000 | r | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa0be1c (read), 0xffa0f8c0 (storage of the fields), 0xffa0f7e0 (table walk), 0xffa959a6 (compare against 17251) |
-| `md_mbist_status` | 0x100000080 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MMRBIST_ERR INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6fbac (written 0 at engine start); bit 36 read at site 0xffa702c0 and 0xffa72500; no Linux v5.3 name |
-| `md_mbist_err` | 0x1000000b8 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MEM_ERROR_SUMMARY INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa725f6 (read in the failure report); no Linux v5.3 name |
-| `md_mbist_mask` | 0x1000000c0 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6fbdc (written all ones at engine start); no Linux v5.3 name |
-| `md_bank_cfg0` | 0x100010000 | w | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7701c (write); no Linux v5.3 name |
-| `md_bank_cfg1` | 0x100010008 | rw | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c3c (read), 0xffa7704c (write), 0xffa6dedc and 0xffa7ab9c (reads for the bank size); no Linux v5.3 name |
-| `md_bank_cfg2` | 0x100010010 | rw | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JNR_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7707c (write), 0xffa6f2fc and 0xffa7838c (reads); no Linux v5.3 name |
-| `md_timing_0` | 0x100010020 | w | 64 |  |  | 0x108443103322100c (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_CFG INIT 0x108443103322100c; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7710c (write); no Linux v5.3 name |
+| `md_mbist_status` | 0x100000080 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MMRBIST_ERR INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6fbac (written 0 at engine start); bit 36 read at site 0xffa702c0 and 0xffa72500; no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_mbist_err` | 0x1000000b8 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MEM_ERROR_SUMMARY INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa725f6 (read in the failure report); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_mbist_mask` | 0x1000000c0 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6fbdc (written all ones at engine start); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_bank_cfg0` | 0x100010000 | w | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7701c (write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_bank_cfg1` | 0x100010008 | rw | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c3c (read), 0xffa7704c (write), 0xffa6dedc and 0xffa7ab9c (reads for the bank size); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_bank_cfg2` | 0x100010010 | rw | 64 |  |  | 0x26f4f2f0f (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JNR_DIMM_CFG INIT 0x26f4f2f0f; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7707c (write), 0xffa6f2fc and 0xffa7838c (reads); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_timing_0` | 0x100010020 | w | 64 |  |  | 0x108443103322100c (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_CFG INIT 0x108443103322100c; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7710c (write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `md_timing_1` | 0x100010028 | w | 64 |  |  | 0x585418 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_DQCT_CFG INIT 0x585418; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa770ac (write); no Linux v5.3 name |
-| `md_refresh_0` | 0x100010030 | rw | 64 |  |  | 0x9cc300 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa77adc (write); no Linux v5.3 name |
-| `md_timing_2` | 0x100010040 | rw | 64 |  |  | 0x108443103322100c (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_CFG INIT 0x108443103322100c; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c9c (read), 0xffa7713c (write); no Linux v5.3 name |
+| `md_refresh_0` | 0x100010030 | rw | 64 |  |  | 0x9cc300 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_X_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa77adc (write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_timing_2` | 0x100010040 | rw | 64 |  |  | 0x108443103322100c (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_CFG INIT 0x108443103322100c; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c9c (read), 0xffa7713c (write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `md_timing_3` | 0x100010048 | rw | 64 |  |  | 0x585418 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_DQCT_CFG INIT 0x585418; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa76c6c (read), 0xffa770dc (write); no Linux v5.3 name |
-| `md_refresh_1` | 0x100010050 | rw | 64 |  |  | 0x9cc300 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7761c (read), 0xffa77b0c (write); no Linux v5.3 name |
-| `md_const_58` | 0x100010058 | w | 64 |  |  | 0x40000400 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MEM_RED_BLACK INIT 0x40000400; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7745c (write); no Linux v5.3 name |
-| `md_ctl_60` | 0x100010060 | w | 64 |  |  | 0x10107 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MISC_MEM_CFG INIT 0x10107; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa773cc (write), 0xffa7738c (revision read); no Linux v5.3 name |
-| `md_reg_0001_0068` | 0x100010068 | rw | 64 |  |  | 0x2 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PIO_RQ_CRD_CTL INIT 0x2; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7ab6c (read), 0xffa7acdc and 0xffa7ad9c (writes) |
-| `md_const_78` | 0x100010078 | w | 64 |  |  | 0x4 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_MD_RP_CRD_CTL INIT 0x4; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7748c (write); no Linux v5.3 name |
-| `md_mbist_cmd` | 0x100020080 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MMRBIST_BASE INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6fb7c (written first when the engine starts); no Linux v5.3 name |
-| `md_mbist_ctl` | 0x100020088 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MMRBIST_CTL INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6fc3c (start), 0xffa6fd3c and 0xffa6fddc (poll), 0xffa6b1dc (failure test); no Linux v5.3 name |
-| `md_reg_0003_0000` | 0x100030000 | rw | 64 |  |  | 0x10 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_CONFIG_INIT, value 0x10 (macro only); no source states a power-on default) | established | SAL 5.04 PROM sites 0xffa785cc (read) and 0xffa785ec (write); no Linux v5.3 name |
-| `md_dqlp_dir_presvec` | 0x100030100 | w | 64 | 4 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_PRESVEC0_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79310 (stores after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in the PROM table) |
-| `md_reg_0003_0200` | 0x100030200 | w | 64 | 8 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_LOCVEC0_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7729c (write loop); no Linux v5.3 name |
-| `md_dqlp_dir_privilege_vector` | 0x100030300 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_DIR_PRIVEC0 INIT 0x0; no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `md_dqlp_dir_privec` | 0x100030310 | w | 64 | 7 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_PRIVEC1_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79960 (constants), names SH_MD_DQLP_MMR_DIR_PRIVEC1 to 7 in the PROM table |
-| `md_reg_0003_0400` | 0x100030400 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_DIR_TIMER INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa773fc (write); the only reference to the address in SAL_A and SAL_B |
-| `md_dir_access_lp` | 0x100031000 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_PIOWD_DIR_ENTRY INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6b10c (memctl_write_dir_access, the string the routine prints); no Linux v5.3 name |
-| `md_bist_data_a0` | 0x100038000 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_XBIST_H (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
-| `md_bist_data_b0` | 0x100038010 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_XBIST_L (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
-| `md_bist_data_a1` | 0x100038800 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_YBIST_H (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
-| `md_bist_data_b1` | 0x100038810 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_YBIST_L (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
-| `md_reg_0005_0000` | 0x100050000 | w | 64 |  |  | 0x10 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_CONFIG INIT 0x10; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7861c (write); no Linux v5.3 name |
-| `md_dqrp_dir_presvec` | 0x100050100 | w | 64 | 4 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQRP_MMR_DIR_PRESVEC0_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79310 (names SH_MD_DQRP_MMR_DIR_PRESVEC0 to 3 in the PROM table) |
-| `md_reg_0005_0200` | 0x100050200 | w | 64 | 8 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_LOCVEC0 (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7732c (write loop); no Linux v5.3 name |
-| `md_dqrp_dir_privilege_vector` | 0x100050300 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_PRIVEC0 INIT 0x0; no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `md_dqrp_dir_privec` | 0x100050310 | w | 64 | 7 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQRP_MMR_DIR_PRIVEC1_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79960, names SH_MD_DQRP_MMR_DIR_PRIVEC1 to 7 in the PROM table |
-| `md_reg_0005_0400` | 0x100050400 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_TIMER INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7742c (write); the only reference to the address in SAL_A and SAL_B |
-| `md_dir_access_rp` | 0x100051000 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_PIOWD_DIR_ENTRY INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6b14c; no Linux v5.3 name |
+| `md_refresh_1` | 0x100010050 | rw | 64 |  |  | 0x9cc300 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_Y_REFRESH_CONTROL INIT 0x9cc300; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7761c (read), 0xffa77b0c (write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_const_58` | 0x100010058 | w | 64 |  |  | 0x40000400 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MEM_RED_BLACK INIT 0x40000400; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7745c (write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_ctl_60` | 0x100010060 | w | 64 |  |  | 0x10107 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MISC_MEM_CFG INIT 0x10107; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa773cc (write), 0xffa7738c (revision read); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_reg_0001_0068` | 0x100010068 | rw | 64 |  |  | 0x2 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PIO_RQ_CRD_CTL INIT 0x2; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7ab6c (read), 0xffa7acdc and 0xffa7ad9c (writes); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_const_78` | 0x100010078 | w | 64 |  |  | 0x4 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_MD_RP_CRD_CTL INIT 0x4; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7748c (write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_mbist_cmd` | 0x100020080 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MMRBIST_BASE INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6fb7c (written first when the engine starts); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_mbist_ctl` | 0x100020088 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MMRBIST_CTL INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6fc3c (start), 0xffa6fd3c and 0xffa6fddc (poll), 0xffa6b1dc (failure test); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_reg_0003_0000` | 0x100030000 | rw | 64 |  |  | 0x10 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_CONFIG_INIT, value 0x10 (macro only); no source states a power-on default) | established | SAL 5.04 PROM sites 0xffa785cc (read) and 0xffa785ec (write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_dqlp_dir_presvec` | 0x100030100 | w | 64 | 4 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_PRESVEC0_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79310 (stores after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in the PROM table); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_reg_0003_0200` | 0x100030200 | w | 64 | 8 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_LOCVEC0_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7729c (write loop); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_dqlp_dir_privilege_vector` | 0x100030300 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_DIR_PRIVEC0 INIT 0x0; no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_dqlp_dir_privec` | 0x100030310 | w | 64 | 7 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_PRIVEC1_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79960 (constants), names SH_MD_DQLP_MMR_DIR_PRIVEC1 to 7 in the PROM table; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_reg_0003_0400` | 0x100030400 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_DIR_TIMER INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa773fc (write); the only reference to the address in SAL_A and SAL_B; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_dir_access_lp` | 0x100031000 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_PIOWD_DIR_ENTRY INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6b10c (memctl_write_dir_access, the string the routine prints); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_bist_data_a0` | 0x100038000 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_XBIST_H (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_bist_data_b0` | 0x100038010 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_XBIST_L (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_bist_data_a1` | 0x100038800 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_YBIST_H (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_bist_data_b1` | 0x100038810 | w | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQLP_MMR_YBIST_L (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_reg_0005_0000` | 0x100050000 | w | 64 |  |  | 0x10 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_CONFIG INIT 0x10; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7861c (write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_dqrp_dir_presvec` | 0x100050100 | w | 64 | 4 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQRP_MMR_DIR_PRESVEC0_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79310 (names SH_MD_DQRP_MMR_DIR_PRESVEC0 to 3 in the PROM table); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_reg_0005_0200` | 0x100050200 | w | 64 | 8 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_LOCVEC0 (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7732c (write loop); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_dqrp_dir_privilege_vector` | 0x100050300 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_PRIVEC0 INIT 0x0; no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_dqrp_dir_privec` | 0x100050310 | w | 64 | 7 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQRP_MMR_DIR_PRIVEC1_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79960, names SH_MD_DQRP_MMR_DIR_PRIVEC1 to 7 in the PROM table; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_reg_0005_0400` | 0x100050400 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_DIR_TIMER INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa7742c (write); the only reference to the address in SAL_A and SAL_B; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_dir_access_rp` | 0x100051000 | w | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_MD_DQRP_MMR_PIOWD_DIR_ENTRY INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa6b14c; no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `ii_int` | 0x110000000 | w | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_II_INT0_INIT, value 0x0 (macro only); no source states a power-on default) | established | SGI SN2 Linux 2.4 tree (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) include/asm-ia64/sn/sn2/shub_mmr.h (SH_II_INT0, SH_II_INT1); arch/ia64/sn/io/sn2/shub_intr.c (do_hub_intr_alloc) |
 | `ii_int_config` | 0x110000080 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_II_INT0_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default) | established | SGI SN2 Linux 2.4 tree (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) include/asm-ia64/sn/sn2/shub_mmr.h (SH_II_INT0_CONFIG, SH_II_INT1_CONFIG); SAL 5.04 PROM sites 0xffb73bf6 and 0xffb73c26 (stores of pid << 4) |
 | `ii_int_enable` | 0x110000200 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_II_INT0_ENABLE_INIT, value 0x0 (macro only); no source states a power-on default) | established | SGI SN2 Linux 2.4 tree (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) include/asm-ia64/sn/sn2/shub_mmr.h (SH_II_INT0_ENABLE, SH_II_INT1_ENABLE); SAL 5.04 PROM sites 0xffb73c56 and 0xffb73c86 (store of 1) |
-| `int_node_id_config` | 0x110000300 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_INT_NODE_ID_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffb73d76 and 0xffa23b16 (0x800 plus the target NASID in bits 10:0) |
+| `int_node_id_config` | 0x110000300 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_INT_NODE_ID_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffb73d76 and 0xffa23b16 (0x800 plus the target NASID in bits 10:0); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `ipi_int` | 0x110000380 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `ipi_int_enable` | 0x110000400 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_IPI_INT_ENABLE_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa11056 (wake-up of the other processors) and 0xffa314a6; runtime cpu_launch_slave_threads |
+| `ipi_int_enable` | 0x110000400 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_IPI_INT_ENABLE_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa11056 (wake-up of the other processors) and 0xffa314a6; runtime cpu_launch_slave_threads; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `local_int_config` | 0x110000480 | rw | 64 | 6 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_LOCAL_INT0_CONFIG (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM sites 0xffa23a20 (interrupts 0 and 1, PMI vector 1), 0xffa31290 (interrupts 2 and 3, INIT), 0xffb73b86 (interrupt 5, vector 0xe9) |
-| `local_int_enable` | 0x110000500 | rw | 64 | 6 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_LOCAL_INT0_ENABLE (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM sites 0xffa23a20 (0x7ef to interrupts 0 and 1), 0xffa31290 (0x4000 to interrupts 2 and 3), 0xffb73bc6 (0x2000 to interrupt 5) |
-| `proc_err_int_config` | 0x110000a80 | rw | 64 | 4 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PROC0_ERR_INT_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default) | established | SGI SN2 Linux 2.4 tree (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) include/asm-ia64/sn/sn2/shub_mmr.h (SH_PROC0_ERR_INT_CONFIG at 0x110000a80); SAL 5.04 PROM name table 0xffbfabb0 (SH_PROC0 to 3_ERR_INT_CONFIG); read and written by the NASID-change routine 0xffaec340 |
-| `proc_adv_int_config` | 0x110000c80 | rw | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PROC0_ADV_INT_CONFIG (and its siblings) INIT 0x0; no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROC0 to 3_ADV_INT_CONFIG); interrupt table 0xffbbc750 read by 0xffaec340 |
-| `proc_err_int_enable` | 0x110000e80 | rw | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PROC0_ERR_INT_ENABLE (and its siblings) INIT 0x0; no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROC0 to 3_ERR_INT_ENABLE); interrupt table 0xffbbc750 read by 0xffaec340 |
-| `proc_adv_int_enable` | 0x110001080 | rw | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PROC0_ADV_INT_ENABLE (and its siblings) INIT 0x0; no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROC0 to 3_ADV_INT_ENABLE); interrupt table 0xffbbc750 read by 0xffaec340 |
-| `profile_int_config` | 0x110001280 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PROFILE_INT_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROFILE_INT_CONFIG); interrupt table 0xffbbc750 read by 0xffaec340 |
-| `profile_int_enable` | 0x110001300 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PROFILE_INT_ENABLE_INIT, value 0x0 (macro only); no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROFILE_INT_ENABLE); interrupt table 0xffbbc750 read by 0xffaec340 |
-| `rtc0_int_config` | 0x110001380 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_RTC0_INT_CONFIG INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa31966 (pid << 4 plus 8: agent bit set, type 0, vector 0); runtime plat_assert_berr |
-| `rtc0_int_enable` | 0x110001400 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_RTC0_INT_ENABLE INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa31a06 (write 1), 0xffa31d76 (write 0) |
+| `local_int_enable` | 0x110000500 | rw | 64 | 6 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_LOCAL_INT0_ENABLE (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM sites 0xffa23a20 (0x7ef to interrupts 0 and 1), 0xffa31290 (0x4000 to interrupts 2 and 3), 0xffb73bc6 (0x2000 to interrupt 5); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `proc_err_int_config` | 0x110000a80 | rw | 64 | 4 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PROC0_ERR_INT_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default) | established | SGI SN2 Linux 2.4 tree (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) include/asm-ia64/sn/sn2/shub_mmr.h (SH_PROC0_ERR_INT_CONFIG at 0x110000a80); SAL 5.04 PROM name table 0xffbfabb0 (SH_PROC0 to 3_ERR_INT_CONFIG); read and written by the NASID-change routine 0xffaec340; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `proc_adv_int_config` | 0x110000c80 | rw | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PROC0_ADV_INT_CONFIG (and its siblings) INIT 0x0; no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROC0 to 3_ADV_INT_CONFIG); interrupt table 0xffbbc750 read by 0xffaec340; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `proc_err_int_enable` | 0x110000e80 | rw | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PROC0_ERR_INT_ENABLE (and its siblings) INIT 0x0; no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROC0 to 3_ERR_INT_ENABLE); interrupt table 0xffbbc750 read by 0xffaec340; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `proc_adv_int_enable` | 0x110001080 | rw | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PROC0_ADV_INT_ENABLE (and its siblings) INIT 0x0; no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROC0 to 3_ADV_INT_ENABLE); interrupt table 0xffbbc750 read by 0xffaec340; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `profile_int_config` | 0x110001280 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PROFILE_INT_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROFILE_INT_CONFIG); interrupt table 0xffbbc750 read by 0xffaec340; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `profile_int_enable` | 0x110001300 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PROFILE_INT_ENABLE_INIT, value 0x0 (macro only); no source states a power-on default) | established | PROM name table 0xffbfabb0 (SH_PROFILE_INT_ENABLE); interrupt table 0xffbbc750 read by 0xffaec340; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `rtc0_int_config` | 0x110001380 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_RTC0_INT_CONFIG INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa31966 (pid << 4 plus 8: agent bit set, type 0, vector 0); runtime plat_assert_berr; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `rtc0_int_enable` | 0x110001400 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_RTC0_INT_ENABLE INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa31a06 (write 1), 0xffa31d76 (write 0); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `rtc_int_config` | 0x110001480 | rw | 64 | 3 |  | 0x0 (inferred; the header's SH_RTC1_INT_CONFIG_INIT macro, value zero; the macro name says initial value, no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `rtc_int_enable` | 0x110001500 | rw | 64 | 3 |  | 0x0 (inferred; the header's SH_RTC1_INT_ENABLE_INIT macro, value zero) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `event_occurred` | 0x110010000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `event_occurred_alias` | 0x110010008 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `event_overflow` | 0x110010080 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_EVENT_OVERFLOW_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SAL 5.04 PROM register-name table (SH_EVENT_OVERFLOW, pairing by table order); the PROM never accesses it |
-| `event_overflow_alias` | 0x110010088 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa0bb46 (write 8) |
-| `lb_reg_1002_0000` | 0x110020000 | w | 64 |  |  | 0x40404040 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JUNK_BUS_TIME INIT 0x40404040; no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4e7f0 (offset and use); no Linux v5.3 name |
-| `lb_slice_rec` | 0x110030000 | r | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JUNK_BUS_LED0 (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa0e020 (read of the running processor's entry), 0xffc4e570 (not reached for reason 0) |
+| `event_occurred` | 0x110010000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `event_occurred_alias` | 0x110010008 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `event_overflow` | 0x110010080 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_EVENT_OVERFLOW_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SAL 5.04 PROM register-name table (SH_EVENT_OVERFLOW, pairing by table order); the PROM never accesses it; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `event_overflow_alias` | 0x110010088 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa0bb46 (write 8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `lb_reg_1002_0000` | 0x110020000 | w | 64 |  |  | 0x40404040 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JUNK_BUS_TIME INIT 0x40404040; no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4e7f0 (offset and use); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `lb_slice_rec` | 0x110030000 | r | 64 | 4 |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JUNK_BUS_LED0 (and its siblings) INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa0e020 (read of the running processor's entry), 0xffc4e570 (not reached for reason 0); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `lb_liq_ctl` | 0x110040000 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_LB_LIQ_CTL_INIT macro, value zero; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_LB_LIQ_CTL, 'Local Block LIQ Control' (name, offset, mask 0x70f1f, fields); the PROM's register-name table carries the name (SAL 5.04 image, record 132 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa95ccc (read), 0xffa95cfc (write) |
 | `lb_max_rep_credit_cnt` | 0x110040100 | rw | 64 |  |  | 0x1f (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_LB_MAX_REP_CREDIT_CNT_INIT macro, value 0x1f) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_LB_MAX_REP_CREDIT_CNT (name, offset, mask 0x1f, field); the PROM's register-name table carries the name (record 134); SAL 5.04 PROM site 0xffa95f3c (read), 0xffa95f6c (write) |
 | `lb_max_req_credit_cnt` | 0x110040180 | rw | 64 |  |  | 0x1f (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_LB_MAX_REQ_CREDIT_CNT_INIT macro, value 0x1f) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_LB_MAX_REQ_CREDIT_CNT (name, offset, mask 0x1f, field); the PROM's register-name table carries the name (record 135); SAL 5.04 PROM site 0xffa95f7c (read), 0xffa95fbc (write) |
 | `conveyor_belt_time_out` | 0x110040300 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CONVEYOR_BELT_TIME_OUT_INIT macro, value zero) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CONVEYOR_BELT_TIME_OUT (name, offset, mask 0xfff, field); the PROM's register-name table carries the name (record 138); SAL 5.04 PROM site 0xffa9613c (read), 0xffa9615c (write) |
-| `lb_error_detail` | 0x110050200 | rw | 64 | 5 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_LB_ERROR_DETAIL_1_INIT (macro only; read as zero here)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names SH_LB_ERROR_DETAIL_1 at 0x1_1005_0200; the five-register stride is the PROM's (0xffa0b9a0 and 0xffa0bd20 write 0 to 0x200, 0x280, 0x300, 0x380 and 0x400); names for 2 to 5 follow the stride and were not each checked |
-| `lb_error_summary` | 0x110050580 | r | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_LB_ERROR_SUMMARY_INIT (macro only; read as zero here)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_LB_ERROR_SUMMARY; SAL 5.04 PROM 0xffa0b9a0 (vector pre-check) and the poll in 0xffa0bd20 and 0xffa0c560 |
+| `lb_error_detail` | 0x110050200 | rw | 64 | 5 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_LB_ERROR_DETAIL_1_INIT (macro only; read as zero here)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names SH_LB_ERROR_DETAIL_1 at 0x1_1005_0200; the five-register stride is the PROM's (0xffa0b9a0 and 0xffa0bd20 write 0 to 0x200, 0x280, 0x300, 0x380 and 0x400); the IST table lists SH_LB_ERROR_DETAIL_1 to 5 at these five addresses |
+| `lb_error_summary` | 0x110050580 | r | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_LB_ERROR_SUMMARY_INIT (macro only; read as zero here)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_LB_ERROR_SUMMARY; SAL 5.04 PROM 0xffa0b9a0 (vector pre-check) and the poll in 0xffa0bd20 and 0xffa0c560; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `lb_reg_1005_0608` | 0x110050608 | w | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffa24dec (store 0 through 0xffa0e640, in pio_wt_st_force_err 0xffa24cc0); no register at this offset in the SGI 2.4 SN2 header (Linux/MIPS tree, commit 8ef7d46c94d5; SH_LB_FIRST_ERROR is 0x600, SH_LB_LAST_CREDIT 0x680), none in Linux v5.3, none in the PROM's register name table (0xffbfb460) |
-| `cpu_perm` | 0x110060000 | rw | 64 |  |  | 0xffffffffffffffff (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CPU_PERM_INIT macro, 0xffffffffffffffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CPU_PERM (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0xffffffffffffffff); the PROM's register-name table carries the name (SAL 5.04 image, record 529 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97bbc (write) |
-| `ext_io_perm` | 0x110060100 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_EXT_IO_PERM_INIT macro, 0; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_EXT_IO_PERM (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0); the PROM's register-name table carries the name (SAL 5.04 image, record 531 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97cac (write) |
-| `ext_ioi_access` | 0x110060180 | rw | 64 |  |  | 0xffffffffffffffff (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_EXT_IOI_ACCESS_INIT macro, 0xffffffffffffffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_EXT_IOI_ACCESS (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0xffffffffffffffff); the PROM's register-name table carries the name (SAL 5.04 image, record 532 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97c1c (write) |
+| `cpu_perm` | 0x110060000 | rw | 64 |  |  | 0xffffffffffffffff (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CPU_PERM_INIT macro, 0xffffffffffffffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CPU_PERM (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0xffffffffffffffff); the PROM's register-name table carries the name (SAL 5.04 image, record 529 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97bbc (write); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ext_io_perm` | 0x110060100 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_EXT_IO_PERM_INIT macro, 0; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_EXT_IO_PERM (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0); the PROM's register-name table carries the name (SAL 5.04 image, record 531 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97cac (write); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ext_ioi_access` | 0x110060180 | rw | 64 |  |  | 0xffffffffffffffff (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_EXT_IOI_ACCESS_INIT macro, 0xffffffffffffffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_EXT_IOI_ACCESS (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0xffffffffffffffff); the PROM's register-name table carries the name (SAL 5.04 image, record 532 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97c1c (write); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `rtc_ctl` | 0x110060280 | rw | 64 |  |  | 0x100000000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_GC_SRC_CTRL_INIT 0x100000000, MASK 0x313ff3ff1; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa94d06, 0xffa94d26 (writes), 0xffa0da00 (read of the period); the SAL runtime component's chipset_rtc_period reads the same field |
-| `io_perm` | 0x110060380 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_IO_PERM_INIT macro, 0; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_IO_PERM (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0); the PROM's register-name table carries the name (SAL 5.04 image, record 536 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97c4c (write) |
-| `ioi_access` | 0x110060400 | rw | 64 |  |  | 0xffffffffffffffff (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_IOI_ACCESS_INIT macro, 0xffffffffffffffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_IOI_ACCESS (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0xffffffffffffffff); the PROM's register-name table carries the name (SAL 5.04 image, record 537 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97bec (write) |
-| `ipi_access` | 0x110060480 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `md_clk_sel` | 0x110060500 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JTAG_CONFIG INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa77e0c (read through the node's global window), 0xffa77e20 (mask); no Linux v5.3 name |
-| `shub_id` | 0x110060580 | rw | 64 |  |  | 0x10300000000000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SHUB_ID_INIT 0x0010300000000000, MASK 0x011f37ffffffffff; no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): bits 27:0 read 0x4363049, revision 3 |
-| `shubs_present` | 0x110060600 | w | 64 | 4 |  | 0xffffffffffffffff (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SHUBS_PRESENT0_INIT, value 0xffffffffffffffff (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79310 (names SH_SHUBS_PRESENT0 to 3 in the PROM table) |
-| `vec_data` | 0x110066000 | w | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_DATA_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_DATA (mask 0xffffffffffffffff); SAL 5.04 PROM vector write 0xffa0c560 and read 0xffa0bd20 |
-| `vec_parms` | 0x110066080 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_PARMS_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_PARMS (mask 0xc0003ffffffffffb); SAL 5.04 PROM 0xffa0bd20 and 0xffa0c560 |
-| `vec_route` | 0x110066100 | w | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_ROUTE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_ROUTE; SAL 5.04 PROM 0xffa0bd20 and 0xffa0c560 |
-| `vec_rddata` | 0x110074000 | r | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_RDDATA_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_RDDATA; SAL 5.04 PROM 0xffa0bd20 |
-| `vec_status` | 0x110074100 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_STATUS_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_STATUS (mask 0xcfffffffffffffff); SAL 5.04 PROM 0xffa0bd20 and 0xffa0c560 |
+| `io_perm` | 0x110060380 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_IO_PERM_INIT macro, 0; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_IO_PERM (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0); the PROM's register-name table carries the name (SAL 5.04 image, record 536 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97c4c (write); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ioi_access` | 0x110060400 | rw | 64 |  |  | 0xffffffffffffffff (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_IOI_ACCESS_INIT macro, 0xffffffffffffffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_IOI_ACCESS (name, offset, mask 0xffffffffffffffff, field ACCESS_BITS, INIT 0xffffffffffffffff); the PROM's register-name table carries the name (SAL 5.04 image, record 537 of the table from 0xffbfabb0); SAL 5.04 PROM site 0xffa97bec (write); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ipi_access` | 0x110060480 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_clk_sel` | 0x110060500 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_JTAG_CONFIG INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa77e0c (read through the node's global window), 0xffa77e20 (mask); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `shub_id` | 0x110060580 | rw | 64 |  |  | 0x10300000000000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SHUB_ID_INIT 0x0010300000000000, MASK 0x011f37ffffffffff; no source states a power-on default) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): bits 27:0 read 0x4363049, revision 3; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `shubs_present` | 0x110060600 | w | 64 | 4 |  | 0xffffffffffffffff (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SHUBS_PRESENT0_INIT, value 0xffffffffffffffff (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffa79310 (names SH_SHUBS_PRESENT0 to 3 in the PROM table); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `vec_data` | 0x110066000 | w | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_DATA_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_DATA (mask 0xffffffffffffffff); SAL 5.04 PROM vector write 0xffa0c560 and read 0xffa0bd20; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `vec_parms` | 0x110066080 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_PARMS_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_PARMS (mask 0xc0003ffffffffffb); SAL 5.04 PROM 0xffa0bd20 and 0xffa0c560; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `vec_route` | 0x110066100 | w | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_ROUTE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_ROUTE; SAL 5.04 PROM 0xffa0bd20 and 0xffa0c560; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `vec_rddata` | 0x110074000 | r | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_RDDATA_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_RDDATA; SAL 5.04 PROM 0xffa0bd20; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `vec_status` | 0x110074100 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_VEC_STATUS_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_VEC_STATUS (mask 0xcfffffffffffffff); SAL 5.04 PROM 0xffa0bd20 and 0xffa0c560; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `ptc` | 0x1101a0000 | w | 64 | 2 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `ptc_parms` | 0x1101a0100 | rw | 64 |  |  | 0x7ffffffff (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PTC_PARMS_INIT 0x7ffffffff, MASK 0xfffffffff; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa960a6 (write, then read back); the PROM's table lists it as SH_PTC_PARMS |
-| `int_cmpa` | 0x1101b0000 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_INT_CMPA INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa319e6 (the counter plus the delay in ticks) |
+| `int_cmpa` | 0x1101b0000 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_INT_CMPA INIT 0x0; no source states a power-on default) | established | SAL 5.04 PROM site 0xffa319e6 (the counter plus the delay in ticks); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `int_cmp` | 0x1101b0080 | rw | 64 | 3 |  | 0x0 (inferred; the header's SH_INT_CMPB_INIT, SH_INT_CMPC_INIT and SH_INT_CMPD_INIT macros, value zero) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `rtc` | 0x1101c0000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `scratch1` | 0x1101d0080 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header shub_mmr.h, SH_SCRATCH1_INIT 0x0000000000000000; the first-stage election at SAL 5.04 PROM site 0xffc4e970 also relies on a zero word) | established | SGI 2.4 SN2 header shub_mmr.h and shub_mmr_t.h (SH_SCRATCH1: MASK all ones, INIT 0, one 64-bit field); SAL 5.04 PROM (shub1snprom.bin, snprom 10.54) sites 0xffc4e970, 0xffc4e730 (election), 0xffa0b0f0, 0xffa0aee0, 0xffa4eb40 (bit 41, 39, 40), 0xffa5d2a0, 0xffa1a6d0 (vector path, through 0xffa959d0 and 0xffa96920); no Linux v5.3 name |
-| `scratch1_alias` | 0x1101d0088 | w | 64 |  |  | unknown | established | SGI 2.4 SN2 header shub_mmr.h (SH_SCRATCH1_ALIAS, address only); SAL 5.04 PROM site 0xffc4e970 (store of slice + 1) |
+| `scratch1_alias` | 0x1101d0088 | w | 64 |  |  | unknown | established | SGI 2.4 SN2 header shub_mmr.h (SH_SCRATCH1_ALIAS, address only); SAL 5.04 PROM site 0xffc4e970 (store of slice + 1); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `lb_l1_state` | 0x1101d0100 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH2_INIT 0x0, MASK 0xffffffffffffffff; no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4e790 and 0xffc4e7a0 (read-modify-write); the PROM's runtime also names the word sc_shub_state_reg and sc_shub_pushed_data_reg |
-| `lb_lock2` | 0x1101d0180 | w | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH3_INIT 0x0, MASK 0x1; no source states a power-on default) | inferred | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH3 (mask 0x1, INIT 0); SAL 5.04 PROM site 0xffa0ee40 (release, shared with lb_lock), 0xffa0ed30 (forced release on timeout), 0xffa0eee0 (release on another node), 0xffa0f046 and 0xffa0f5a6 (callers) |
-| `lb_lock2_status` | 0x1101d0188 | r | 64 |  |  | unknown | inferred | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH3_ALIAS (address only); SAL 5.04 PROM site 0xffa0ed30 (this-node poll), 0xffa0ad80 (other-node poll), 0xffa0ef40 (descriptor entry), 0xffa0f056 and 0xffa0f5b6 (callers) |
-| `lb_lock` | 0x1101d0200 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH4_INIT 0x0, MASK 0x1; no source states a power-on default) | inferred | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH4 (mask 0x1, INIT 0); SAL 5.04 PROM site 0xffa0ed30 (take), 0xffa0ee40 (release), 0xffa0e730 (user) |
-| `lb_lock_status` | 0x1101d0208 | r | 64 |  |  | unknown | inferred | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH4_ALIAS (address only); SAL 5.04 PROM site 0xffa0ed30 (the poll); the offset-form variant site 0xffa0e880 reads 0x1101d0208 on a remote node |
-| `crb_message_control` | 0x120000000 | rw | 64 |  |  | 0x6 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CRB_MESSAGE_CONTROL_INIT macro (value 6); the macro name says initial value, no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CRB_MESSAGE_CONTROL, 'Coherent Request Buffer Message Control' (name, offset, bits 11:0 and 63:32); the PROM's own register-name table carries the same name (SAL 5.04 image, table site 0xffbfd280, followed by NACK_LIMIT and TIMEOUT_PRESCALE in the header's order); SAL 5.04 PROM site 0xffa97796 to 0xffa97916 (read, OR, write) and site 0xffc4e276 (SAL_A error path). Linux v5.3 dropped the register |
+| `lb_lock2` | 0x1101d0180 | w | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH3_INIT 0x0, MASK 0x1; no source states a power-on default) | inferred | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH3 (mask 0x1, INIT 0); SAL 5.04 PROM site 0xffa0ee40 (release, shared with lb_lock), 0xffa0ed30 (forced release on timeout), 0xffa0eee0 (release on another node), 0xffa0f046 and 0xffa0f5a6 (callers); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `lb_lock2_status` | 0x1101d0188 | r | 64 |  |  | unknown | inferred | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH3_ALIAS (address only); SAL 5.04 PROM site 0xffa0ed30 (this-node poll), 0xffa0ad80 (other-node poll), 0xffa0ef40 (descriptor entry), 0xffa0f056 and 0xffa0f5b6 (callers); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `lb_lock` | 0x1101d0200 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH4_INIT 0x0, MASK 0x1; no source states a power-on default) | inferred | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH4 (mask 0x1, INIT 0); SAL 5.04 PROM site 0xffa0ed30 (take), 0xffa0ee40 (release), 0xffa0e730 (user); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `lb_lock_status` | 0x1101d0208 | r | 64 |  |  | unknown | inferred | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SCRATCH4_ALIAS (address only); SAL 5.04 PROM site 0xffa0ed30 (the poll); the offset-form variant site 0xffa0e880 reads 0x1101d0208 on a remote node; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `crb_message_control` | 0x120000000 | rw | 64 |  |  | 0x6 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CRB_MESSAGE_CONTROL_INIT macro (value 6); the macro name says initial value, no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CRB_MESSAGE_CONTROL, 'Coherent Request Buffer Message Control' (name, offset, bits 11:0 and 63:32); the PROM's own register-name table carries the same name (SAL 5.04 image, table site 0xffbfd280, followed by NACK_LIMIT and TIMEOUT_PRESCALE in the header's order); SAL 5.04 PROM site 0xffa97796 to 0xffa97916 (read, OR, write) and site 0xffc4e276 (SAL_A error path). Linux v5.3 dropped the register; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `crb_nack_limit` | 0x120000080 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CRB_NACK_LIMIT_INIT macro, value zero) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CRB_NACK_LIMIT (name, offset, fields); the PROM's register-name table carries the name at the next entry after SH_CRB_MESSAGE_CONTROL |
 | `crb_timeout_prescale` | 0x120000100 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CRB_TIMEOUT_PRESCALE_INIT macro, value zero) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CRB_TIMEOUT_PRESCALE (name, offset, field); the PROM's register-name table carries the name two entries after SH_CRB_MESSAGE_CONTROL |
-| `crb_timeout_skid` | 0x120000180 | rw | 64 |  |  | 0x7 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CRB_TIMEOUT_SKID_INIT macro, value 7) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CRB_TIMEOUT_SKID (name, offset, fields); SAL 5.04 PROM site 0xffa2459c to 0xffa245cc (read, OR bit 63, write); other sites site 0xffae3696 |
-| `pi_reg_2001_0100` | 0x120010100 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_FSB_SYSTEM_AGENT_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4e800 and 0xffc4e816 (read-modify-write); Linux v5.3 defines no name |
-| `fsb_vga_remap` | 0x120010180 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header SH_FSB_VGA_REMAP_INIT (0); the macro name says initial value, no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5), SH_FSB_VGA_REMAP (header macro mask 0x4001fffffffe0000); Linux v5.3 does not define it; SAL 5.04 / 10.54 PROM site 0xffaeb22c (read) and 0xffaeb26c (write) |
-| `pi_slice_present` | 0x120020080 | r | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa115ac (read through the global window of the node), 0xffa99e2c (caller) |
-| `pi_afi_error_mask` | 0x120050080 | rw | 64 |  |  | 0x7ffe00000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_AFI_ERROR_MASK_INIT 0x7ffe00000, MASK 0x7ffe00000; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
-| `pi_cam_control` | 0x120050300 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `pi_crbp_error_mask` | 0x120050500 | rw | 64 |  |  | 0x1fffff (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_CRBP_ERROR_MASK_INIT 0x1fffff, MASK 0x1fffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
-| `pi_error_mask` | 0x120050a80 | rw | 64 |  |  | 0x7ffffffff (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_ERROR_MASK_INIT 0x7ffffffff, MASK 0x7ffffffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
-| `pi_afi_first_error` | 0x120060080 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_AFI_FIRST_ERROR_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
-| `pi_reg_2006_0100` | 0x120060100 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_CAM_ADDRESS_READ_DATA INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa246a6 (read after the pi_cam_control write); no Linux v5.3 name |
-| `pi_reg_2006_0180` | 0x120060180 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_CAM_LPRA_READ_DATA INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa246d6; no Linux v5.3 name |
-| `pi_reg_2006_0200` | 0x120060200 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_CAM_STATE_READ_DATA INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa246f6; no Linux v5.3 name |
-| `pi_crbp_first_error` | 0x120060480 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_CRBP_FIRST_ERROR_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
-| `pi_error_detail_1` | 0x120060500 | r | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, commit 8ef7d46c94d5) SH_PI_ERROR_DETAIL_1_INIT, value 0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, commit 8ef7d46c94d5) names the offset (one 64-bit STATUS field); SAL 5.04 PROM site 0xffa24ee8 |
+| `crb_timeout_skid` | 0x120000180 | rw | 64 |  |  | 0x7 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CRB_TIMEOUT_SKID_INIT macro, value 7) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CRB_TIMEOUT_SKID (name, offset, fields); SAL 5.04 PROM site 0xffa2459c to 0xffa245cc (read, OR bit 63, write); other sites site 0xffae3696; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_reg_2001_0100` | 0x120010100 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_FSB_SYSTEM_AGENT_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4e800 and 0xffc4e816 (read-modify-write); Linux v5.3 defines no name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `fsb_vga_remap` | 0x120010180 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header SH_FSB_VGA_REMAP_INIT (0); the macro name says initial value, no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5), SH_FSB_VGA_REMAP (header macro mask 0x4001fffffffe0000); Linux v5.3 does not define it; SAL 5.04 / 10.54 PROM site 0xffaeb22c (read) and 0xffaeb26c (write); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_slice_present` | 0x120020080 | r | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa115ac (read through the global window of the node), 0xffa99e2c (caller); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_afi_error_mask` | 0x120050080 | rw | 64 |  |  | 0x7ffe00000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_AFI_ERROR_MASK_INIT 0x7ffe00000, MASK 0x7ffe00000; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_cam_control` | 0x120050300 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_crbp_error_mask` | 0x120050500 | rw | 64 |  |  | 0x1fffff (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_CRBP_ERROR_MASK_INIT 0x1fffff, MASK 0x1fffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_error_mask` | 0x120050a80 | rw | 64 |  |  | 0x7ffffffff (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_ERROR_MASK_INIT 0x7ffffffff, MASK 0x7ffffffff; no source states a power-on default) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_afi_first_error` | 0x120060080 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_AFI_FIRST_ERROR_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_reg_2006_0100` | 0x120060100 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_CAM_ADDRESS_READ_DATA INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa246a6 (read after the pi_cam_control write); no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_reg_2006_0180` | 0x120060180 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_CAM_LPRA_READ_DATA INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa246d6; no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_reg_2006_0200` | 0x120060200 | r | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_PI_CAM_STATE_READ_DATA INIT 0x0; no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffa246f6; no Linux v5.3 name; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_crbp_first_error` | 0x120060480 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_CRBP_FIRST_ERROR_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_error_detail_1` | 0x120060500 | r | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, commit 8ef7d46c94d5) SH_PI_ERROR_DETAIL_1_INIT, value 0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, commit 8ef7d46c94d5) names the offset (one 64-bit STATUS field); SAL 5.04 PROM site 0xffa24ee8; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `pio_write_status` | 0x120070200 | r | 64 | 2 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `pio_write_status_alias` | 0x120070208 | w | 64 | 2 |  | unknown | inferred | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `pio_write_status_alias` | 0x120070208 | w | 64 | 2 |  | unknown | inferred | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `ni_llp_stat` | 0x150000000 | r | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_STAT_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_STAT (mask 0xf); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): 9 linked, 1 to 6 (mostly 3) open |
 | `ni_llp_reset` | 0x150000008 | w | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_RESET_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_RESET (mask 0x3); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 |
 | `ni_llp_reset_en` | 0x150000010 | rw | 64 | 2 |  | 0x1 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_RESET_EN_INIT, value 0x1 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_RESET_EN (mask 0x1; NI1 at 0x150002010); SAL 5.04 PROM write 0xffa0e650 from the fence method 0xffa60410 (slot 62), called by intcon_pttn_erect_reset_fences 0xffa51200 at 0xffa5167c; read by the port-fill method 0xffa5e0b0 only when SH_SCRATCH1 bit 40 is set |
-| `ni_llp_chan_mode` | 0x150000018 | r | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_CHAN_MODE_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CHAN_MODE (mask 0x1f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): reads 5, linked or open |
+| `ni_llp_chan_mode` | 0x150000018 | r | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_CHAN_MODE_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CHAN_MODE (mask 0x1f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): reads 5, linked or open; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `ni_llp_config` | 0x150000020 | rw | 64 | 2 |  | 0x7fc6ffd00 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_CONFIG_INIT, value 0x7fc6ffd00 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CONFIG (mask 0x3fffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 |
-| `ni_llp_test_ctl` | 0x150000028 | rw | 64 | 2 |  | 0xa5fffff (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_TEST_CTL_INIT, value 0xa5fffff (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_TEST_CTL (mask 0x7ff3f3ffffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): reads 0xa00000_0a5fffff, bit 61 also set at times |
-| `ni_llp_err` | 0x150000048 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_ERR_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_ERR (mask 0x1fffffffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): open port: POWER_NOT_OK and RCV_LINK_RESET set |
-| `xnni0_link_flow` | 0x150001040 | r | 64 | 4 |  | 0x1800 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_LINK_0_FLOW_INIT, value 0x1800 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names SH_XNNI0_LINK_0_FLOW to _3_FLOW; PROM name table agrees (records 104 to 114); SAL 5.04 PROM probe 0xffa5cf40 (read) |
-| `xnni1_link_flow` | 0x150003040 | r | 64 | 4 |  | 0x1800 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI1_LINK_0_FLOW_INIT, value 0x1800 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names SH_XNNI1_LINK_0_FLOW to _3_FLOW; PROM name table agrees (records 104 to 114); SAL 5.04 PROM probe 0xffa5cf40 (read) |
-| `iilb_local_table` | 0x150020000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_IILB_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_IILB_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `iilb_global_table` | 0x150020400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_IILB_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_IILB_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `iilb_over_ride_table` | 0x150020480 | rw | 64 |  |  | 0x8000000000000000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_IILB_OVER_RIDE_TABLE_INIT, value 0x8000000000000000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_IILB_OVER_RIDE_TABLE (mask 0x800000000000003f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `pi_local_table` | 0x150021000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_PI_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `pi_global_table` | 0x150021400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_PI_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `pi_over_ride_table` | 0x150021480 | rw | 64 |  |  | 0x8000000000002000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_OVER_RIDE_TABLE_INIT, value 0x8000000000002000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_PI_OVER_RIDE_TABLE (mask 0x8000000000003f3f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `ni0_local_table` | 0x150022000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `ni0_global_table` | 0x150022400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `ni0_over_ride_table` | 0x150022480 | rw | 64 |  |  | 0x8000000000000000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_OVER_RIDE_TABLE_INIT, value 0x8000000000000000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_OVER_RIDE_TABLE (mask 0x800000000000001f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `ni1_local_table` | 0x150023000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI1_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI1_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `ni1_global_table` | 0x150023400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI1_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI1_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `ni1_over_ride_table` | 0x150023480 | rw | 64 |  |  | 0x8000000000000000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI1_OVER_RIDE_TABLE_INIT, value 0x8000000000000000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI1_OVER_RIDE_TABLE (mask 0x800000000000001f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `md_local_table` | 0x150024000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_MD_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `md_global_table` | 0x150024400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_MD_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `md_over_ride_table` | 0x150024480 | rw | 64 |  |  | 0x8000000000002000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_OVER_RIDE_TABLE_INIT, value 0x8000000000002000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_MD_OVER_RIDE_TABLE (mask 0x8000000000003f3f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `xnni_vcswitch_flow` | 0x1500303a0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_VCSWITCH_FLOW_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_VCSWITCH_FLOW (mask 0x701010101); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 and SAL 5.04 PROM 0xffa5c900 (progress 0x1c step) |
-| `xnni_fifo02_flow` | 0x1500303c0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_FIFO02_FLOW_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_FIFO02_FLOW (mask 0x00000f0f0f0f0f0f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 |
-| `xnni_fifo13_flow` | 0x1500303d0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_FIFO13_FLOW_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_FIFO13_FLOW (mask 0x00000f0f0f0f0f0f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 |
-| `xnni_ni_flow` | 0x1500303e0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_NI_FLOW_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_NI_FLOW (mask 0xff0fff0fff0fff0f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 |
-| `xnni_dead_flow` | 0x1500303f0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_DEAD_FLOW_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_DEAD_FLOW (mask 0xff0fff0fff0fff0f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 |
-| `xnni_inject_age` | 0x150030400 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_INJECT_AGE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_INJECT_AGE (mask 0xffff); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 |
-| `xn_iilb_lb_cmp_exp_data1` | 0x150031110 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_LB_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_LB_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8) |
-| `xn_iilb_lb_cmp_enable0` | 0x150031120 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_LB_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_LB_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8) |
-| `xn_iilb_lb_cmp_enable1` | 0x150031130 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_LB_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_LB_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8) |
-| `xn_iilb_ii_cmp_exp_data0` | 0x150031140 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_II_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_II_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8) |
-| `xn_iilb_ii_cmp_exp_data1` | 0x150031150 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_II_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_II_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18) |
-| `xn_iilb_ii_cmp_enable0` | 0x150031160 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_II_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_II_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18) |
-| `xn_iilb_ii_cmp_enable1` | 0x150031170 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_II_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_II_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18) |
-| `xn_iilb_md_cmp_exp_data0` | 0x150031180 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_MD_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_MD_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18) |
-| `xn_iilb_md_cmp_exp_data1` | 0x150031190 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_MD_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_MD_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18) |
-| `xn_iilb_md_cmp_enable0` | 0x1500311a0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_MD_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_MD_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48) |
-| `xn_iilb_md_cmp_enable1` | 0x1500311b0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_MD_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_MD_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48) |
-| `xn_iilb_pi_cmp_exp_data0` | 0x1500311c0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_PI_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_PI_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48) |
-| `xn_iilb_pi_cmp_exp_data1` | 0x1500311d0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_PI_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_PI_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48) |
-| `xn_iilb_pi_cmp_enable0` | 0x1500311e0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_PI_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_PI_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48) |
-| `xn_iilb_pi_cmp_enable1` | 0x1500311f0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_PI_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_PI_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78) |
-| `xn_iilb_ni0_cmp_exp_data0` | 0x150031200 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI0_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI0_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78) |
-| `xn_iilb_ni0_cmp_exp_data1` | 0x150031210 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI0_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI0_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78) |
-| `xn_iilb_ni0_cmp_enable0` | 0x150031220 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI0_CMP_ENABLE0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI0_CMP_ENABLE0 ('IILB compare NI0 input enable0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window) |
-| `xn_iilb_ni0_cmp_enable1` | 0x150031230 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI0_CMP_ENABLE1_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI0_CMP_ENABLE1 ('IILB compare NI0 input enable1', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window) |
-| `xn_iilb_ni1_cmp_exp_data0` | 0x150031240 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI1_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI1_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78) |
-| `xn_iilb_ni1_cmp_enable0` | 0x150031260 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI1_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI1_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78) |
-| `xn_iilb_ni1_cmp_enable1` | 0x150031270 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI1_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI1_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8) |
-| `xn_pi_iilb_cmp_exp_data0` | 0x150031300 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_IILB_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_IILB_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_pi_iilb_cmp_exp_data1` | 0x150031310 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_IILB_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_IILB_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_pi_iilb_cmp_enable0` | 0x150031320 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_IILB_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_IILB_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_pi_iilb_cmp_enable1` | 0x150031330 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_IILB_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_IILB_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_pi_ni0_cmp_exp_data0` | 0x150031340 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_NI0_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_NI0_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_pi_ni0_cmp_enable0` | 0x150031360 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_NI0_CMP_ENABLE0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_NI0_CMP_ENABLE0 ('PI compare NI0 input enable0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it through the global window at 0xffa2bd60 and reads it back at 0xffa2b340 and 0xffa2b430 |
-| `xn_pi_ni0_cmp_enable1` | 0x150031370 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_NI0_CMP_ENABLE1_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_NI0_CMP_ENABLE1 ('PI compare NI0 input enable1', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it through the global window at 0xffa2bd60 and reads it back at 0xffa2b340 and 0xffa2b430 |
-| `xn_pi_sic_cmp_exp_hdr0` | 0x1500313c0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_SIC_CMP_EXP_HDR0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_SIC_CMP_EXP_HDR0 ('PI compare SIC input expected header0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window) |
-| `xn_pi_sic_cmp_exp_hdr1` | 0x1500313d0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_SIC_CMP_EXP_HDR1_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_SIC_CMP_EXP_HDR1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: zeroed through the local window at 0xffa4854c in 0xffa483d0, once per node (gated by 0xffa0ff30); no reader found |
-| `xn_pi_sic_cmp_hdr_enable0` | 0x1500313e0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_SIC_CMP_HDR_ENABLE0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_SIC_CMP_HDR_ENABLE0 ('PI compare SIC header enable0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window) |
-| `xn_pi_sic_cmp_hdr_enable1` | 0x1500313f0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_SIC_CMP_HDR_ENABLE1_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_SIC_CMP_HDR_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: zeroed through the local window at 0xffa4852c in 0xffa483d0, once per node (gated by 0xffa0ff30); no reader found |
-| `cpu_hist` | 0x150031500 | rw | 64 | 4 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_IILB_CMP_EXP_DATA0_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4e5c6 and 0xffc4e5e0 (progress write), 0xffa0ddb0; no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset |
-| `fw_word_1540` | 0x150031540 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_EXP_DATA0_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffc4ea06 (zeroed by the election winner), 0xffa0efd0 to 0xffa0f640 (bit methods), 0xffa5d48c (zeroed on another node); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset |
-| `cpu_bits` | 0x150031550 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_EXP_DATA1_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4ea00 (zeroed), 0xffa0e730 (set and clear a bit under the lock), 0xffa1d430 (test), 0xffa99cf0 and 0xffa9a130 (arbitration); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset |
-| `fw_debug_word` | 0x150031560 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_ENABLE0_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffc4ea10 (zeroed in SAL_A), 0xffa19e50 (loaded from the L1 reply in phase 0xe), 0xffa975e0 (bit test), 0xffa974d0 (field setter) |
-| `xn_md_ni0_cmp_enable1` | 0x150031570 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_ENABLE1_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI0_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: plain storage in the routine at 0xffa42a30: loaded at 0xffa42d3c and 0xffa42ffc, stored at 0xffa433dc, and zeroed through the local window at 0xffa4850c in 0xffa483d0 (gated by 0xffa0ff30); the stored values are not decoded |
-| `xn_md_ni1_cmp_exp_data0` | 0x150031580 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI1_CMP_EXP_DATA0_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI1_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: plain storage used as a counter: 0xffa46980 loads it through the local window and stores the value plus one (0xffa469ac, 0xffa469cc) |
-| `xn_md_ni1_cmp_exp_data1` | 0x150031590 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI1_CMP_EXP_DATA1_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI1_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: plain storage; stored 0xff00000000 through the local window at 0xffa30d9c in 0xffa30d40, read per slice by 0xffa30dc0 (array at 0xffbdd068) |
-| `xn_md_ni1_cmp_enable0` | 0x1500315a0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI1_CMP_ENABLE0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI1_CMP_ENABLE0 ('MD compare NI1 input enable0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it through the global window at 0xffa2bd60 and reads it back at 0xffa2b340 and 0xffa2b430 |
-| `xn_md_ni1_cmp_enable1` | 0x1500315b0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI1_CMP_ENABLE1_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI1_CMP_ENABLE1 ('MD compare NI1 input enable1', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window) |
-| `xn_md_sic_cmp_exp_hdr0` | 0x1500315c0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_EXP_HDR0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_EXP_HDR0 ('MD compare SIC input expected header0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window) |
-| `xn_md_sic_cmp_hdr_enable0` | 0x1500315e0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_HDR_ENABLE0_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_HDR_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: plain storage; stored 0xff00000000 through the local window at 0xffa30d7c in 0xffa30d40, read per slice by 0xffa30dc0 (slot picked by cr.lid bits 26:23 from the array at 0xffbdd068) |
-| `xn_md_sic_cmp_data0` | 0x150031600 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA0_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: read only: loaded through the global window of a NASID passed in (0xffa6b71c, 0xffa6cc9c, 0xffa6cdac); the PROM never writes it, and what it reads is not decoded |
-| `xn_md_sic_cmp_data1` | 0x150031610 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_md_sic_cmp_data2` | 0x150031620 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA2_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA2 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_md_sic_cmp_data3` | 0x150031630 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA3_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA3 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_md_sic_cmp_data_enable0` | 0x150031640 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_md_sic_cmp_data_enable1` | 0x150031650 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_md_sic_cmp_data_enable2` | 0x150031660 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA_ENABLE2_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA_ENABLE2 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
-| `xn_md_sic_cmp_data_enable3` | 0x150031670 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA_ENABLE3_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA_ENABLE3 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8) |
+| `ni_llp_test_ctl` | 0x150000028 | rw | 64 | 2 |  | 0xa5fffff (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_TEST_CTL_INIT, value 0xa5fffff (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_TEST_CTL (mask 0x7ff3f3ffffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): reads 0xa00000_0a5fffff, bit 61 also set at times; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ni_llp_err` | 0x150000048 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LLP_ERR_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_ERR (mask 0x1fffffffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; QEMU sgi-origami b76609681f83 and 2a5f25844d5c: Altix 350 read at the EFI shell, SAL 4.56 (dumps not held): open port: POWER_NOT_OK and RCV_LINK_RESET set; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xnni0_link_flow` | 0x150001040 | r | 64 | 4 |  | 0x1800 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_LINK_0_FLOW_INIT, value 0x1800 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names SH_XNNI0_LINK_0_FLOW to _3_FLOW; PROM name table agrees (records 104 to 114); SAL 5.04 PROM probe 0xffa5cf40 (read); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xnni1_link_flow` | 0x150003040 | r | 64 | 4 |  | 0x1800 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI1_LINK_0_FLOW_INIT, value 0x1800 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names SH_XNNI1_LINK_0_FLOW to _3_FLOW; PROM name table agrees (records 104 to 114); SAL 5.04 PROM probe 0xffa5cf40 (read); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `iilb_local_table` | 0x150020000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_IILB_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_IILB_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `iilb_global_table` | 0x150020400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_IILB_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_IILB_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `iilb_over_ride_table` | 0x150020480 | rw | 64 |  |  | 0x8000000000000000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_IILB_OVER_RIDE_TABLE_INIT, value 0x8000000000000000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_IILB_OVER_RIDE_TABLE (mask 0x800000000000003f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_local_table` | 0x150021000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_PI_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_global_table` | 0x150021400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_PI_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `pi_over_ride_table` | 0x150021480 | rw | 64 |  |  | 0x8000000000002000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_OVER_RIDE_TABLE_INIT, value 0x8000000000002000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_PI_OVER_RIDE_TABLE (mask 0x8000000000003f3f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ni0_local_table` | 0x150022000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ni0_global_table` | 0x150022400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ni0_over_ride_table` | 0x150022480 | rw | 64 |  |  | 0x8000000000000000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI0_OVER_RIDE_TABLE_INIT, value 0x8000000000000000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_OVER_RIDE_TABLE (mask 0x800000000000001f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ni1_local_table` | 0x150023000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI1_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI1_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ni1_global_table` | 0x150023400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI1_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI1_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `ni1_over_ride_table` | 0x150023480 | rw | 64 |  |  | 0x8000000000000000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_NI1_OVER_RIDE_TABLE_INIT, value 0x8000000000000000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI1_OVER_RIDE_TABLE (mask 0x800000000000001f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_local_table` | 0x150024000 | rw | 64 | 128 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_LOCAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_MD_LOCAL_TABLE (mask 0x800000000000003f, depth 128); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_global_table` | 0x150024400 | rw | 64 | 16 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_GLOBAL_TABLE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_MD_GLOBAL_TABLE (mask 0x800000000000003f, depth 16); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `md_over_ride_table` | 0x150024480 | rw | 64 |  |  | 0x8000000000002000 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_OVER_RIDE_TABLE_INIT, value 0x8000000000002000 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_MD_OVER_RIDE_TABLE (mask 0x8000000000003f3f); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xnni_vcswitch_flow` | 0x1500303a0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_VCSWITCH_FLOW_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_VCSWITCH_FLOW (mask 0x701010101); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0 and SAL 5.04 PROM 0xffa5c900 (progress 0x1c step); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xnni_fifo02_flow` | 0x1500303c0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_FIFO02_FLOW_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_FIFO02_FLOW (mask 0x00000f0f0f0f0f0f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xnni_fifo13_flow` | 0x1500303d0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_FIFO13_FLOW_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_FIFO13_FLOW (mask 0x00000f0f0f0f0f0f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xnni_ni_flow` | 0x1500303e0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_NI_FLOW_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_NI_FLOW (mask 0xff0fff0fff0fff0f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xnni_dead_flow` | 0x1500303f0 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_DEAD_FLOW_INIT, value 0x0 (macro only; no source states a power-on default)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_DEAD_FLOW (mask 0xff0fff0fff0fff0f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xnni_inject_age` | 0x150030400 | rw | 64 | 2 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XNNI0_INJECT_AGE_INIT, value 0x0 (macro only)) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XNNI0_INJECT_AGE (mask 0xffff); SAL 5.04 PROM slot 59 (0xffa5e880), the router set-up method called from the walk 0xffa5b5d0; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_lb_cmp_exp_data1` | 0x150031110 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_LB_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_LB_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_lb_cmp_enable0` | 0x150031120 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_LB_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_LB_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_lb_cmp_enable1` | 0x150031130 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_LB_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_LB_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ii_cmp_exp_data0` | 0x150031140 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_II_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_II_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ii_cmp_exp_data1` | 0x150031150 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_II_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_II_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ii_cmp_enable0` | 0x150031160 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_II_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_II_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ii_cmp_enable1` | 0x150031170 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_II_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_II_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_md_cmp_exp_data0` | 0x150031180 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_MD_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_MD_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_md_cmp_exp_data1` | 0x150031190 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_MD_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_MD_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe18); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_md_cmp_enable0` | 0x1500311a0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_MD_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_MD_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_md_cmp_enable1` | 0x1500311b0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_MD_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_MD_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_pi_cmp_exp_data0` | 0x1500311c0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_PI_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_PI_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_pi_cmp_exp_data1` | 0x1500311d0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_PI_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_PI_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_pi_cmp_enable0` | 0x1500311e0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_PI_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_PI_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe48); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_pi_cmp_enable1` | 0x1500311f0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_PI_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_PI_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ni0_cmp_exp_data0` | 0x150031200 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI0_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI0_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ni0_cmp_exp_data1` | 0x150031210 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI0_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI0_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ni0_cmp_enable0` | 0x150031220 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI0_CMP_ENABLE0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI0_CMP_ENABLE0 ('IILB compare NI0 input enable0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ni0_cmp_enable1` | 0x150031230 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI0_CMP_ENABLE1_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI0_CMP_ENABLE1 ('IILB compare NI0 input enable1', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ni1_cmp_exp_data0` | 0x150031240 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI1_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI1_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ni1_cmp_enable0` | 0x150031260 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI1_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI1_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbe78); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_iilb_ni1_cmp_enable1` | 0x150031270 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_IILB_NI1_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_IILB_NI1_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbde8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_iilb_cmp_exp_data0` | 0x150031300 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_IILB_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_IILB_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_iilb_cmp_exp_data1` | 0x150031310 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_IILB_CMP_EXP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_IILB_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_iilb_cmp_enable0` | 0x150031320 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_IILB_CMP_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_IILB_CMP_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_iilb_cmp_enable1` | 0x150031330 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_IILB_CMP_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_IILB_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_ni0_cmp_exp_data0` | 0x150031340 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_NI0_CMP_EXP_DATA0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_NI0_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_ni0_cmp_enable0` | 0x150031360 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_NI0_CMP_ENABLE0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_NI0_CMP_ENABLE0 ('PI compare NI0 input enable0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it through the global window at 0xffa2bd60 and reads it back at 0xffa2b340 and 0xffa2b430; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_ni0_cmp_enable1` | 0x150031370 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_NI0_CMP_ENABLE1_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_NI0_CMP_ENABLE1 ('PI compare NI0 input enable1', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it through the global window at 0xffa2bd60 and reads it back at 0xffa2b340 and 0xffa2b430; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_sic_cmp_exp_hdr0` | 0x1500313c0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_SIC_CMP_EXP_HDR0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_SIC_CMP_EXP_HDR0 ('PI compare SIC input expected header0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_sic_cmp_exp_hdr1` | 0x1500313d0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_SIC_CMP_EXP_HDR1_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_SIC_CMP_EXP_HDR1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: zeroed through the local window at 0xffa4854c in 0xffa483d0, once per node (gated by 0xffa0ff30); no reader found; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_sic_cmp_hdr_enable0` | 0x1500313e0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_SIC_CMP_HDR_ENABLE0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_SIC_CMP_HDR_ENABLE0 ('PI compare SIC header enable0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_pi_sic_cmp_hdr_enable1` | 0x1500313f0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_PI_SIC_CMP_HDR_ENABLE1_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_PI_SIC_CMP_HDR_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: zeroed through the local window at 0xffa4852c in 0xffa483d0, once per node (gated by 0xffa0ff30); no reader found; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `cpu_hist` | 0x150031500 | rw | 64 | 4 |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_IILB_CMP_EXP_DATA0_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4e5c6 and 0xffc4e5e0 (progress write), 0xffa0ddb0; no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `fw_word_1540` | 0x150031540 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_EXP_DATA0_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffc4ea06 (zeroed by the election winner), 0xffa0efd0 to 0xffa0f640 (bit methods), 0xffa5d48c (zeroed on another node); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `cpu_bits` | 0x150031550 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_EXP_DATA1_INIT, value 0x0 (macro only); no source states a power-on default) | established | SAL 5.04 PROM site 0xffc4ea00 (zeroed), 0xffa0e730 (set and clear a bit under the lock), 0xffa1d430 (test), 0xffa99cf0 and 0xffa9a130 (arbitration); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `fw_debug_word` | 0x150031560 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_ENABLE0_INIT, value 0x0 (macro only); no source states a power-on default) | inferred | SAL 5.04 PROM site 0xffc4ea10 (zeroed in SAL_A), 0xffa19e50 (loaded from the L1 reply in phase 0xe), 0xffa975e0 (bit test), 0xffa974d0 (field setter); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_ni0_cmp_enable1` | 0x150031570 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_ENABLE1_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI0_CMP_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: plain storage in the routine at 0xffa42a30: loaded at 0xffa42d3c and 0xffa42ffc, stored at 0xffa433dc, and zeroed through the local window at 0xffa4850c in 0xffa483d0 (gated by 0xffa0ff30); the stored values are not decoded; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_ni1_cmp_exp_data0` | 0x150031580 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI1_CMP_EXP_DATA0_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI1_CMP_EXP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: plain storage used as a counter: 0xffa46980 loads it through the local window and stores the value plus one (0xffa469ac, 0xffa469cc); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_ni1_cmp_exp_data1` | 0x150031590 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI1_CMP_EXP_DATA1_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI1_CMP_EXP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: plain storage; stored 0xff00000000 through the local window at 0xffa30d9c in 0xffa30d40, read per slice by 0xffa30dc0 (array at 0xffbdd068); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_ni1_cmp_enable0` | 0x1500315a0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI1_CMP_ENABLE0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI1_CMP_ENABLE0 ('MD compare NI1 input enable0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it through the global window at 0xffa2bd60 and reads it back at 0xffa2b340 and 0xffa2b430; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_ni1_cmp_enable1` | 0x1500315b0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI1_CMP_ENABLE1_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_NI1_CMP_ENABLE1 ('MD compare NI1 input enable1', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_exp_hdr0` | 0x1500315c0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_EXP_HDR0_INIT, value zero; the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_EXP_HDR0 ('MD compare SIC input expected header0', all 64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM zeroes it twice through the slice-indexed tables at 0xffbd8ae0, 0xffbd8b00 and 0xffbd8b20 in the routine at 0xffa222a0 (local window); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_hdr_enable0` | 0x1500315e0 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_HDR_ENABLE0_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_HDR_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: plain storage; stored 0xff00000000 through the local window at 0xffa30d7c in 0xffa30d40, read per slice by 0xffa30dc0 (slot picked by cr.lid bits 26:23 from the array at 0xffbdd068); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_data0` | 0x150031600 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA0_INIT, value zero (not individually read for this register); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM: read only: loaded through the global window of a NASID passed in (0xffa6b71c, 0xffa6cc9c, 0xffa6cdac); the PROM never writes it, and what it reads is not decoded; shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_data1` | 0x150031610 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_data2` | 0x150031620 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA2_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA2 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_data3` | 0x150031630 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA3_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA3 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_data_enable0` | 0x150031640 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA_ENABLE0_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA_ENABLE0 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_data_enable1` | 0x150031650 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA_ENABLE1_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA_ENABLE1 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_data_enable2` | 0x150031660 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA_ENABLE2_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA_ENABLE2 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
+| `xn_md_sic_cmp_data_enable3` | 0x150031670 | rw | 64 |  |  | 0x0 (inferred; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_SIC_CMP_DATA_ENABLE3_INIT, value zero where read (the 1100 to 11f0 block was read; the rest are by the same pattern, not individually read); the macro says initial value, no source states a power-on default) | established | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_XN_MD_SIC_CMP_DATA_ENABLE3 (64 bits); the SHub 1 PROM's own name table agrees; SAL 5.04 PROM writes 0 to it through the global window of this node, by the list writer at 0xffae3f50 fed from 0xffa2b580 in 0xffa2bd60 (list at 0xffbdbea8); shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3 |
 | `junk_bus_led` | 0x7fed00000 | w | 16 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 
 ### Register `chip_id`
@@ -228,6 +228,8 @@ Memory test engine error capture; the 2.4 header names this offset SH_MMRBIST_ER
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 38 | `cancelled` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 37 | `multiple_detected` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 36 | `cmp_err` | inferred |  | SAL 5.04 PROM sites 0xffa702c0 and 0xffa72500; header SH_MMRBIST_ERR_DETECTED | Set means the compare of an operation 16 run failed (the header's name is DETECTED, error detected flag). Our name. |
 | 32:0 | `fail_addr` | inferred |  | SAL 5.04 PROM site 0xffa72500 (extract of 33 bits, times 8) | Failing address in 8-byte units, read only in the failure report; the header's ADDR field is the same bits (dword address of the bist error). Our name. |
 
@@ -235,9 +237,75 @@ Memory test engine error capture; the 2.4 header names this offset SH_MMRBIST_ER
 
 Memory test engine error summary; the 2.4 header names this offset SH_MEM_ERROR_SUMMARY (bit 0 illegal command, bit 1 non-existent address, bits 2 and 3 directory parity errors of the left and right port, and more), so the label is ours. Read only in the failure report, and only when bit 36 of md_mbist_status is found clear (the report then prints that the failure was not a compare error); not read on a passing run, so it needs no particular value. Its field layout is the header's.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 34 | `xn_pkt_size` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 33 | `pi_pkt_size` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 32 | `red_black_err_timeout` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31 | `xn_request_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 30 | `pi_request_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 29 | `xn_reply_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 28 | `pi_reply_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 26 | `dqrs_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25 | `dqrs_int_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `dqrs_int_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22 | `dqrp_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `dqrp_int_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 20 | `dqrp_int_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `dqls_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `dqls_int_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `dqls_int_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `dqlp_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `dqlp_int_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `dqlp_int_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `dir_acc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `acy_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `acx_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `dqrp_dir_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `dqrp_dir_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `dqlp_dir_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `dqlp_dir_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `dqrp_dir_perr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `dqlp_dir_perr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `nonexist_addr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `illegal_cmd` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_mbist_mask`
 
 Alias of the memory error summary (header SH_MEM_ERROR_SUMMARY_ALIAS, offset 0xc0 above the summary at 0xb8; the label is ours). Written with all ones each time the engine starts, which on the header's alias convention clears the summary bits (inferred); never read. Must return: plain storage.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 34 | `xn_pkt_size` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 33 | `pi_pkt_size` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 32 | `red_black_err_timeout` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31 | `xn_request_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 30 | `pi_request_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 29 | `xn_reply_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 28 | `pi_reply_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 26 | `dqrs_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25 | `dqrs_int_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `dqrs_int_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22 | `dqrp_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `dqrp_int_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 20 | `dqrp_int_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `dqls_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `dqls_int_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `dqls_int_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `dqlp_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `dqlp_int_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `dqlp_int_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `dir_acc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `acy_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `acx_int_hw` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `dqrp_dir_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `dqrp_dir_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `dqlp_dir_cor` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `dqlp_dir_uc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `dqrp_dir_perr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `dqlp_dir_perr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `nonexist_addr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `illegal_cmd` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_bank_cfg0`
 
@@ -247,15 +315,19 @@ Memory controller register; the 2.4 header names the three (offsets 0x1_0001_000
 |---|---|---|---|---|---|
 | 35:32 | `timing_idx` | inferred |  | SAL 5.04 PROM site 0xffa76ec6 (deposit at bit 32, width 4) | Timing-table row index 0 to 8 chosen from the bus clock and CAS latency (100 MHz with CL 2.0 gives 0; 133 MHz 1 and 2; 160 MHz 3 to 5; 200 MHz 6 to 8). Name is ours. |
 | 30:29 | `b3_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 3 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 28 | `dimm3_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 27 | `b3_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 3: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 26:24 | `b3_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 3: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 | 22:21 | `b2_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 2 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 20 | `dimm2_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 19 | `b2_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 2: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 18:16 | `b2_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 2: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 | 14:13 | `b1_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 1 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 12 | `dimm1_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 11 | `b1_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 1: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 10:8 | `b1_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 1: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 | 6:5 | `b0_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 0 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 4 | `dimm0_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 3 | `b0_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 0: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 2:0 | `b0_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 0: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 
@@ -267,15 +339,19 @@ Memory controller register (header SH_Y_DIMM_CFG or SH_JNR_DIMM_CFG; see md_bank
 |---|---|---|---|---|---|
 | 35:32 | `timing_idx` | inferred |  | SAL 5.04 PROM site 0xffa76ec6 (deposit at bit 32, width 4) | Timing-table row index 0 to 8 chosen from the bus clock and CAS latency (100 MHz with CL 2.0 gives 0; 133 MHz 1 and 2; 160 MHz 3 to 5; 200 MHz 6 to 8). Name is ours. |
 | 30:29 | `b3_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 3 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 28 | `dimm3_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 27 | `b3_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 3: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 26:24 | `b3_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 3: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 | 22:21 | `b2_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 2 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 20 | `dimm2_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 19 | `b2_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 2: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 18:16 | `b2_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 2: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 | 14:13 | `b1_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 1 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 12 | `dimm1_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 11 | `b1_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 1: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 10:8 | `b1_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 1: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 | 6:5 | `b0_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 0 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 4 | `dimm0_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 3 | `b0_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 0: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 2:0 | `b0_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 0: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 
@@ -287,15 +363,19 @@ Memory controller register (header SH_Y_DIMM_CFG or SH_JNR_DIMM_CFG; see md_bank
 |---|---|---|---|---|---|
 | 35:32 | `timing_idx` | inferred |  | SAL 5.04 PROM site 0xffa76ec6 (deposit at bit 32, width 4) | Timing-table row index 0 to 8 chosen from the bus clock and CAS latency (100 MHz with CL 2.0 gives 0; 133 MHz 1 and 2; 160 MHz 3 to 5; 200 MHz 6 to 8). Name is ours. |
 | 30:29 | `b3_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 3 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 28 | `dimm3_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 27 | `b3_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 3: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 26:24 | `b3_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 3: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 | 22:21 | `b2_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 2 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 20 | `dimm2_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 19 | `b2_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 2: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 18:16 | `b2_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 2: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 | 14:13 | `b1_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 1 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 12 | `dimm1_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 11 | `b1_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 1: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 10:8 | `b1_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 1: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 | 6:5 | `b0_field` | established |  | SAL 5.04 PROM site 0xffa76f56 (bank 0) | Two-bit field of bank 0 taken from the bank record; equals the bank number in the traced run, role unknown. Name is ours. |
+| 4 | `dimm0_rev` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 3 | `b0_rank` | inferred |  | SAL 5.04 PROM site 0xffa76f06 (bank 0) | Rank code of bank 0: 0 for single-rank DIMMs, 1 for dual-rank. Name is ours. |
 | 2:0 | `b0_density` | inferred |  | SAL 5.04 PROM site 0xffa76ee6 (bank 0; the other banks follow in the same function) | Density index of bank 0: 0 to 5 for 64 MB to 2 GB per rank, 7 for an empty bank. Bank size is 0x4000000 << (density + rank code) << 2 bytes, so 3 with rank code 0 is 2 GiB. Name is ours. |
 
@@ -305,14 +385,20 @@ Memory controller register; the 2.4 header names this offset SH_X_CFG, the label
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 63 | `clr_dir_cache` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 62 | `inv_cas_addr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 61:56 | `req_cntr_val` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 55 | `req_cntr_dis` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 54 | `trcd4` | inferred |  | SAL 5.04 PROM site 0xffa77536 | Also set (bit 52 stays set) when the DIMM-record value at offset 8 is 4, read as a tRCD of 4 clocks (inferred). Name is ours. |
 | 53 | `trcd2` | inferred |  | SAL 5.04 PROM site 0xffa76e16 | Also set (bit 52 stays set) when the DIMM-record value at offset 8 is 2, read as a tRCD of 2 clocks (inferred). Name is ours. |
-| 52 | `trcd3` | inferred |  | SAL 5.04 PROM site 0xffa76d86 | Always set. Read as the base case for a DIMM-record value of 3, the tRCD in clocks (the reading as tRCD is inferred). Name is ours. |
+| 52 | `trcd3` | inferred |  | SAL 5.04 PROM site 0xffa76d86 | Always set. The IST table and 2.4 header name bit 52 SSO_WT_EN, so it is not a tRCD bit; the tRCD bits are 53 and 54, and both clear is the 3-clock case (inferred). Name is ours. |
 | 51:48 | `row_c` | established |  | SAL 5.04 PROM site 0xffa76e3c | 16-bit value at row offset 12. Name is ours. |
 | 47:44 | `row_b` | established |  | SAL 5.04 PROM site 0xffa76e26 | 16-bit value at row offset 10. Name is ours. |
 | 43:40 | `row_a` | established |  | SAL 5.04 PROM site 0xffa76df6 | 16-bit value at row offset 8. Name is ours. |
 | 39:8 | `row_lo` | established |  | SAL 5.04 PROM site 0xffa76d46 | Low 32 bits of the first doubleword of the 32-byte timing-table row. Name is ours. |
-| 7:1 | `const_lo` | established |  | SAL 5.04 PROM sites 0xffa76d80 and 0xffa76dd6 | Always 0x01 in this field: bit 1 set, bits 7:2 cleared; bit 0 keeps its old value. Name is ours. |
+| 7:2 | `dir_counter_init` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `dirc_random_replacement` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `mode_serial` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_timing_1`
 
@@ -334,6 +420,7 @@ Memory controller register; the 2.4 header names this offset SH_X_REFRESH_CONTRO
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 27:24 | `bank_small` | established |  | SAL 5.04 PROM site 0xffa77a8c | Bit k set for each present bank whose density index is 1 or less; none for a 2 GiB node. Meaning unknown. Name is ours. |
+| 23 | `interleave` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 22:17 | `trfc` | inferred |  | SAL 5.04 PROM site 0xffa776ec | tRFC in clocks: SPD byte 42 divided by 5, at least 14. Name is ours. |
 | 16:8 | `interval` | inferred |  | SAL 5.04 PROM site 0xffa7764c (195) and 0xffa7769c (override) | Refresh interval, 195 unless the flash variable MemoryRefresh gives another number. Name is ours. |
 | 7:0 | `cs_enable` | inferred |  | SAL 5.04 PROM site 0xffa77a6c (deposit of bit cs into bits 7:0) | One bit per chip select that exists (chip select = 2 * bank + rank); bit 0 only for a 2 GiB single-rank node. Meaning inferred. Name is ours. |
@@ -344,14 +431,20 @@ Memory controller register; the 2.4 header names this offset SH_Y_CFG, the label
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 63 | `clr_dir_cache` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 62 | `inv_cas_addr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 61:56 | `req_cntr_val` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 55 | `req_cntr_dis` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 54 | `trcd4` | inferred |  | SAL 5.04 PROM site 0xffa77536 | Also set (bit 52 stays set) when the DIMM-record value at offset 8 is 4, read as a tRCD of 4 clocks (inferred). Name is ours. |
 | 53 | `trcd2` | inferred |  | SAL 5.04 PROM site 0xffa76e16 | Also set (bit 52 stays set) when the DIMM-record value at offset 8 is 2, read as a tRCD of 2 clocks (inferred). Name is ours. |
-| 52 | `trcd3` | inferred |  | SAL 5.04 PROM site 0xffa76d86 | Always set. Read as the base case for a DIMM-record value of 3, the tRCD in clocks (the reading as tRCD is inferred). Name is ours. |
+| 52 | `trcd3` | inferred |  | SAL 5.04 PROM site 0xffa76d86 | Always set. The IST table and 2.4 header name bit 52 SSO_WT_EN, so it is not a tRCD bit; the tRCD bits are 53 and 54, and both clear is the 3-clock case (inferred). Name is ours. |
 | 51:48 | `row_c` | established |  | SAL 5.04 PROM site 0xffa76e3c | 16-bit value at row offset 12. Name is ours. |
 | 47:44 | `row_b` | established |  | SAL 5.04 PROM site 0xffa76e26 | 16-bit value at row offset 10. Name is ours. |
 | 43:40 | `row_a` | established |  | SAL 5.04 PROM site 0xffa76df6 | 16-bit value at row offset 8. Name is ours. |
 | 39:8 | `row_lo` | established |  | SAL 5.04 PROM site 0xffa76d46 | Low 32 bits of the first doubleword of the 32-byte timing-table row. Name is ours. |
-| 7:1 | `const_lo` | established |  | SAL 5.04 PROM sites 0xffa76d80 and 0xffa76dd6 | Always 0x01 in this field: bit 1 set, bits 7:2 cleared; bit 0 keeps its old value. Name is ours. |
+| 7:2 | `dir_counter_init` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `dirc_random_replacement` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `mode_serial` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_timing_3`
 
@@ -373,6 +466,7 @@ Memory controller register; the 2.4 header names this offset SH_Y_REFRESH_CONTRO
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 27:24 | `bank_small` | established |  | SAL 5.04 PROM site 0xffa77a8c | Bit k set for each present bank whose density index is 1 or less; none for a 2 GiB node. Meaning unknown. Name is ours. |
+| 23 | `interleave` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 22:17 | `trfc` | inferred |  | SAL 5.04 PROM site 0xffa776ec | tRFC in clocks: SPD byte 42 divided by 5, at least 14. Name is ours. |
 | 16:8 | `interval` | inferred |  | SAL 5.04 PROM site 0xffa7764c (195) and 0xffa7769c (override) | Refresh interval, 195 unless the flash variable MemoryRefresh gives another number. Name is ours. |
 | 7:0 | `cs_enable` | inferred |  | SAL 5.04 PROM site 0xffa77a6c (deposit of bit cs into bits 7:0) | One bit per chip select that exists (chip select = 2 * bank + rank); bit 0 only for a 2 GiB single-rank node. Meaning inferred. Name is ours. |
@@ -381,21 +475,52 @@ Memory controller register; the 2.4 header names this offset SH_Y_REFRESH_CONTRO
 
 Memory controller register, unnamed; the name is ours. Written once with the constant 0x4004e20; never read. The 2.4 header names this offset SH_MEM_RED_BLACK (MD fairness watchdog timers: TIME bits 15:0, ERR_TIME bits 51:16; INIT 0x4000_0400), so the constant would set TIME 0x4e20 and ERR_TIME 0x400 (inferred). See memory-init.md.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 51:16 | `err_time` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15:0 | `time` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_ctl_60`
 
 Memory controller register, unnamed; the name is ours. Written 0x4047 when the SHub ID revision (bits 31:28 of 0x1_1006_0580) is above 2 and 0x4045 otherwise; never read. The 2.4 header names this offset SH_MISC_MEM_CFG (INIT 0x10107): bit 0 EXPRESS_HEADER_ENABLE, bit 1 SPEC_HEADER_ENABLE, bit 2 JNR_BYPASS_ENABLE, bit 3 XN_RD_SAME_AS_PI, bits 9:4 LOW_WRITE_BUFFER_THRESHOLD, bits 17:12 LOW_VICTIM_BUFFER_THRESHOLD, bits 27:20 THROTTLE_CNT and more. Read with those positions, 0x4047 enables the express, speculative and junior-bypass paths with both thresholds 4, and 0x4045 leaves the speculative path off, which fits the revision test (inferred). See memory-init.md.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 52 | `alternate_xn_rp_plane` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 49:44 | `disabled_victims` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 40:36 | `disabled_write_tnums` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 32:28 | `disabled_read_tnums` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 27:20 | `throttle_cnt` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17:12 | `low_victim_buffer_threshold` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9:4 | `low_write_buffer_threshold` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `xn_rd_same_as_pi` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `jnr_bypass_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `spec_header_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `express_header_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_reg_0001_0068`
 
 Memory controller register (SH_PIO_RQ_CRD_CTL in the 2.4 header; the label is ours). The credit routine (site 0xffa7a960) reads it for the first flagged bank, reads md_bank_cfg1, and compares the 32-bit value with its argument, 4 when called from the memory test and 2 from Initializing memory (which always runs). Equal: nothing. Value below the argument: zero-fills the last 1/32 of the bank with engine operation 48, then writes the argument back (sign-extended from 32 bits), then zero-fills with the block transfer engine (IBLS0 written 0x100000 plus twice the difference, polled for bit 20 to clear; a timeout prints a message and returns). Value above: writes the argument back and zero-fills (value minus argument) times 32 8-byte words at the bank base with operation 48. The routine returns at once, touching nothing, when cpuid[2] equals 0xaeeeeeee8badbeef or no bank is flagged present. The register must read back what was written. The 2.4 header names this offset SH_PIO_RQ_CRD_CTL (pio_rq credit circulation control, DEPTH bits 5:0, INIT 2), which agrees with the credit-like count inferred from the comparison. See memory-init.md.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 5:0 | `depth` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_const_78`
 
 Memory controller register, unnamed; the name is ours. Written once with the constant 0x24; never read. The 2.4 header names this offset SH_PI_MD_RP_CRD_CTL (pi_md_rp credit circulation control, DEPTH bits 5:0, total depth of buffering in sic packets, INIT 4), so 0x24 would set a depth of 36 (inferred). See memory-init.md.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 5:0 | `depth` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_mbist_cmd`
 
 Memory test and DRAM initialisation engine, command or address word; the 2.4 header names this offset SH_MMRBIST_BASE (mmr/bist base address, DWORD_ADDR in bits 49:3, so a byte address with bits 2:0 clear); the label is ours. Written with the caller's 64-bit word before the status and control writes of every engine start: for operations 48 and 16 the byte address within the node where the pass starts (bank << 34, plus 32 times the pass number for operation 16), for operation 64 the directory address, for the DRAM initialisation commands (operations 7, 2, 1, 0) a command word. Never read in the passing path. Must return: plain storage. See memory-init.md.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 49:3 | `dword_addr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_mbist_ctl`
 
@@ -403,6 +528,8 @@ Memory test and DRAM initialisation engine control; the 2.4 header names this of
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 44 | `reset_state` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 42 | `mem_idle` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 41 | `fail` | established |  | SAL 5.04 PROM site 0xffa6fd40 (mask 0x30000000000) and 0xffa6b1e6 (bit test) | Set when the operation failed; the PROM stops polling when it sets and the caller reports an error. Never set in the passing path. Name is ours. |
 | 40 | `go` | established |  | SAL 5.04 PROM site 0xffa6fc16 (constant 0x10000000000) and the poll site 0xffa6fd40 | Written 1 to start; reads 1 while the engine runs. The PROM waits for it to clear. Name is ours. |
 | 38:32 | `op` | established |  | SAL 5.04 PROM site 0xffa6fc26 (seven-bit deposit at bit 32) | Operation code: 48 and 16 for the memory test (inferred as write the pattern and read and compare), 64 for the directory write, 80 for a directory read (not reached on a single node), 7, 2, 0, 0, 2, 1, 1, 0 for the DRAM initialisation sequence of one chip select (meaning inferred). Name is ours. |
@@ -412,11 +539,21 @@ Memory test and DRAM initialisation engine control; the 2.4 header names this of
 
 MD block register; the label is ours. Initializing memory (site 0xffa782c0, which always runs) reads it, sets bit 3 and writes the result to this register and to md_reg_0005_0000. A routine reached only through a function-descriptor table (site 0xffa733d0) writes a size class from 0 to 4 into bits 2:0 of both; another (site 0xffa78f70) reads bits 2:0 plus one as a shift. Whether the table path runs on a single node was not traced. Must return the stored value. The 2.4 header names this offset SH_MD_DQLP_MMR_DIR_CONFIG (mask 0x1f, INIT 0x10): bits 2:0 SYS_SIZE (system size code), bit 3 EN_DIRECC (enable directory ECC correction), bit 4 EN_DIRPOIS.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 4 | `en_dirpois` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `en_direcc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2:0 | `sys_size` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_dqlp_dir_presvec`
 
 Directory presence vector words 0 to 3 of the left directory queue port. The PROM writes the bit mask of present nodes: for each present NASID n in block A's node table it sets one bit (word and bit from n, the mode in SHUB_ID bits 45:44 and the node's position); for NASID 0 alone word 0 is 1 and words 1 to 3 are 0 in every mode. The same four values go to md_dqrp_dir_presvec and shubs_present. Never read back. The header says: node [63:0] presence bits, 1 = present (INIT 0). The loop includes a node other than the local one only when 0xffa129f0 returns 0 for it.
 
 Array of 4 registers, stride 16.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `vec` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_reg_0003_0200`
 
@@ -424,9 +561,18 @@ MD block registers, unnamed; the name is ours. Eight words at stride 0x10 that t
 
 Array of 8 registers, stride 16.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `vec` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_dqlp_dir_privilege_vector`
 
 Memory and directory unit: privilege vector for access class 0 of the left directory queue port (header SH1_MD_DQLP_MMR_DIR_PRIVEC0, title 'privilege vector for acc=0'). Defined by the header; no use in any kernel file read. Layout and role unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:14 | `out` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13:0 | `in` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_dqlp_dir_privec`
 
@@ -434,17 +580,31 @@ Privilege vectors 1 to 7 of the left directory queue port (vector 0 is md_dqlp_d
 
 Array of 7 registers, stride 16.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:14 | `out` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13:0 | `in` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_reg_0003_0400`
 
 Memory and directory block register, unnamed; the name is ours. The memory controller set-up writes 0x1000 (bit 12) to it through the global window, between the control register md_ctl_60 and md_const_58. The 2.4 header names this offset SH_MD_DQLP_MMR_DIR_TIMER (mask 0x3f_ffff, INIT 0); the field layout and what 0x1000 sets are not read. Never read. A write-accepting register satisfies the PROM.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 21:13 | `timer_cur` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `timer_en` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:0 | `timer_div` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_dir_access_lp`
 
-Directory memory initial-value write, left queue port block (the 2.4 header names this offset SH_MD_DQLP_MMR_PIOWD_DIR_ENTRY, directory entry write data of the left port); the label is ours. The PROM stores the value shifted left 55 here and to md_dir_access_rp, then runs the engine with operation code 64. No separate initialise register for directory ECC was seen. The routine fails on a -3 timeout or bit 41 of md_mbist_ctl and does not test bit 36 of md_mbist_status. Never read; plain storage satisfies the PROM. Callers pass the value 7 for the first 64 KiB of node 0 and 6 for the 6 MiB PROM image copy (argument positions inferred). See memory-init.md.
+The PROM's value shifted left 55 lands in the acc field (bits 57:55, inferred from the table layout). Directory memory initial-value write, left queue port block (the 2.4 header names this offset SH_MD_DQLP_MMR_PIOWD_DIR_ENTRY, directory entry write data of the left port); the label is ours. The PROM stores the value shifted left 55 here and to md_dir_access_rp, then runs the engine with operation code 64. No separate initialise register for directory ECC was seen. The routine fails on a -3 timeout or bit 41 of md_mbist_ctl and does not test bit 36 of md_mbist_status. Never read; plain storage satisfies the PROM. Callers pass the value 7 for the first 64 KiB of node 0 and 6 for the 6 MiB PROM image copy (argument positions inferred). See memory-init.md.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:55 | `value` | inferred |  | SAL 5.04 PROM site 0xffa6b076 (shift left 55) | The caller's value shifted left 55. The width of the field is inferred from the shift; name is ours. |
+| 57:55 | `acc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 54:52 | `pri` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 51:26 | `dirb` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25:0 | `dira` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_bist_data_a0`
 
@@ -452,11 +612,24 @@ Memory test data pattern word (first A word of each block), one in each of the b
 
 Array of 4 registers, stride 65536.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 42 | `arm` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 41 | `rot` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 40 | `inv` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31:0 | `pat` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_bist_data_b0`
 
 Memory test data pattern word (first B word of each block), one in each of the blocks 0x3, 0x4, 0x5 and 0x6 (stride 0x1_0000); the name is ours. Programmed before every engine operation 48 or 16: the A words get the 40-bit pattern with bit 42 set, the B words the pattern or its 40-bit complement. Never read. Must return: plain storage. See memory-init.md.
 
 Array of 4 registers, stride 65536.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 41 | `rot` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 40 | `inv` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31:0 | `pat` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_bist_data_a1`
 
@@ -464,15 +637,34 @@ Memory test data pattern word (second A word of each block), one in each of the 
 
 Array of 4 registers, stride 65536.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 42 | `arm` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 41 | `rot` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 40 | `inv` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31:0 | `pat` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_bist_data_b1`
 
 Memory test data pattern word (second B word of each block), one in each of the blocks 0x3, 0x4, 0x5 and 0x6 (stride 0x1_0000); the name is ours. Programmed before every engine operation 48 or 16: the A words get the 40-bit pattern with bit 42 set, the B words the pattern or its 40-bit complement. Never read. Must return: plain storage. See memory-init.md.
 
 Array of 4 registers, stride 65536.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 41 | `rot` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 40 | `inv` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31:0 | `pat` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_reg_0005_0000`
 
 As md_reg_0003_0000 for the right queue port block (header SH_MD_DQRP_MMR_DIR_CONFIG, mask 0x1f, INIT 0x10); the PROM only writes it, with the value it read from md_reg_0003_0000 with bit 3 set. The label is ours.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 4 | `en_dirpois` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `en_direcc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2:0 | `sys_size` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_dqrp_dir_presvec`
 
@@ -480,15 +672,28 @@ Presence vector words 0 to 3 of the right directory queue port: the same values 
 
 Array of 4 registers, stride 16.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `vec` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_reg_0005_0200`
 
 As md_reg_0003_0200 for the right queue port block. The name is ours.
 
 Array of 8 registers, stride 16.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `vec` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_dqrp_dir_privilege_vector`
 
 Same, right queue port (header SH1_MD_DQRP_MMR_DIR_PRIVEC0). The reading of DQLP and DQRP as left and right ports is inferred from the names.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:14 | `out` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13:0 | `in` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_dqrp_dir_privec`
 
@@ -496,9 +701,20 @@ Privilege vectors 1 to 7 of the right directory queue port: the same constants a
 
 Array of 7 registers, stride 16.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:14 | `out` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13:0 | `in` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_reg_0005_0400`
 
 Same as md_reg_0003_0400 for the right queue port block (header SH_MD_DQRP_MMR_DIR_TIMER). The same routine writes 0x1000 to it straight after md_reg_0003_0400. The label is ours.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 21:13 | `timer_cur` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `timer_en` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:0 | `timer_div` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_dir_access_rp`
 
@@ -506,7 +722,10 @@ As md_dir_access_lp for the right queue port block (header SH_MD_DQRP_MMR_PIOWD_
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:55 | `value` | inferred |  | SAL 5.04 PROM site 0xffa6b076 | As md_dir_access_lp. Name is ours. |
+| 57:55 | `acc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 54:52 | `pri` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 51:26 | `dirb` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25:0 | `dira` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `ii_int`
 
@@ -546,6 +765,11 @@ Array of 2 registers, stride 128.
 
 Selects the node whose processors take this node's interrupts when it has none of its own (the PROM's table names it SH_INT_NODE_ID_CONFIG). Role inferred.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11 | `id_sel` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10:0 | `node_id` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `ipi_int`
 
 Send an interprocessor interrupt (processor interface or local block, inferred). The sender writes this register in the target node's global MMR window with send set, the target's physical processor id, a delivery type, a vector and a fixed base. The kernel stores through uncached physical mode with release ordering, after a memory barrier. On a SHub 1 revision 2 or lower it holds a global lock around the store and waits for the PIO write status to drain.
@@ -562,6 +786,10 @@ Send an interprocessor interrupt (processor interface or local block, inferred).
 ### Register `ipi_int_enable`
 
 Enable for ipi_int delivery (the PROM's table names it SH_IPI_INT_ENABLE). The PROM writes 1 before it sends wake-up messages and never reads it. The header's one field, PIO_ENABLE, is "Enable PIO Interrupt"; whether a store to ipi_int is dropped while it is 0 is unknown. That delivery depends on it is inferred.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `pio_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `local_int_config`
 
@@ -583,11 +811,37 @@ Mask of event sources that raise local interrupt n. The PROM writes 0x7ef (the b
 
 Array of 6 registers, stride 256.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `stop_clock` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `l1_nmi_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `uart_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `system_shutdown_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `xn_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `md_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `pi_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `xn_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `md_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `pi_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `ii_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `lb_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `xn_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `md_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `pi_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `proc_err_int_config`
 
 Destination of the error interrupt of processor n (0 to 3): the local_int_config layout. The stride 0x80 and the four offsets come from the PROM's name table and its interrupt pair table; the header was read for n = 0 only. The NASID-change routine rewrites bits 19:4 (pid) with the new NASID when the matching enable register is non-zero. The PROM's other uses are not traced.
 
 Array of 4 registers, stride 128.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 59:52 | `idx` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 49:21 | `base` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19:4 | `pid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `agt` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `proc_adv_int_config`
 
@@ -595,11 +849,23 @@ Destination of the advisory interrupt of processor n (0 to 3), the local_int_con
 
 Array of 4 registers, stride 128.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 59:52 | `idx` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 49:21 | `base` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19:4 | `pid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `agt` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `proc_err_int_enable`
 
 Enable of the processor n error interrupt. The NASID-change routine reads it in the new global window and skips the matching config register when it reads 0.
 
 Array of 4 registers, stride 128.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `proc0_err_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `proc_adv_int_enable`
 
@@ -607,21 +873,49 @@ Enable of the processor n advisory interrupt; read by the NASID-change routine a
 
 Array of 4 registers, stride 128.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `proc0_adv_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `profile_int_config`
 
 Destination of the profiling interrupt, the local_int_config layout (name only). Rewritten by the NASID-change routine when profile_int_enable is non-zero.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 59:52 | `idx` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 49:21 | `base` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19:4 | `pid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `agt` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `profile_int_enable`
 
 Enable of the profiling interrupt; read by the NASID-change routine.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `profile_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `rtc0_int_config`
 
 Destination of comparator RTC0's interrupt, which the SAL keeps for a delayed bus-error assertion (Linux mmtimer: RTC0 is used by SAL). Layout as rtc_int_config. Never read.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 59:52 | `idx` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 49:21 | `base` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19:4 | `pid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `agt` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `rtc0_int_enable`
 
 Enable for comparator RTC0; written after the compare value, cleared first on undo. Never read.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `rtc0_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `rtc_int_config`
 
@@ -656,37 +950,163 @@ Pending interrupt events for the node (SHub interrupt event occurred). The kerne
 | 30 | `ii_int1` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Pending I/O interface interrupt 1. |
 | 29 | `ii_int0` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Pending I/O interface interrupt 0. |
 | 28 | `ipi_int` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Pending IPI interrupt. |
+| 27 | `profile_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 26 | `rtc3_int` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Pending RTC comparator 3 interrupt. |
 | 25 | `rtc2_int` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Pending RTC comparator 2 interrupt. |
 | 24 | `rtc1_int` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Pending RTC comparator 1 interrupt. |
 | 23 | `rtc0_int` | inferred |  | SAL 5.04 PROM site 0xffa31d96 (alias write 0x800000 right after RTC0's enable is cleared) | Pending RTC comparator 0 interrupt, from the sequence and from Linux numbering comparators 1 to 3 as bits 24 to 26. Name is ours. |
-| 21 | `bit21` | inferred |  | SAL 5.04 PROM site 0xffa31506 (read), 0xffa31566 (clear through the alias, 0x200000) | Read by the PROM's INIT handling before it forwards INIT to the other processors, cleared through the alias. Meaning unknown; name is ours. |
+| 22 | `stop_clock` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `bit21` | established |  | hwr2perl register table shub_01_mmrs.pm | L1 controller NMI event (L1_NMI_INT). The PROM INIT handling reads it (site 0xffa31506) and clears it through the alias before forwarding INIT. |
 | 20 | `uart_int` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Pending junk-bus UART interrupt. |
-| 8 | `bit8` | inferred |  | SAL 5.04 PROM site 0xffa32816 (write to the register), 0xffa23a20 (mask 0x7ef) | As bit 5. Name is ours. |
-| 5 | `bit5` | inferred |  | SAL 5.04 PROM site 0xffa32996 (write to the register), 0xffa23a20 (mask 0x7ef) | In the PROM's error mask 0x7ef; the PROM also writes this bit to the register itself in its express-path workaround. Name is ours. |
-| 3 | `bit3` | inferred |  | SAL 5.04 PROM site 0xffa0bb16 and 0xffa0bb46 | The PROM writes 8 to the alias (and to the overflow alias) of another node when it clears a processor-interface error before a remote access. Role inferred; name is ours. |
+| 19 | `system_shutdown_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `proc3_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `proc2_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `proc1_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15 | `proc0_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `proc3_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `proc2_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `proc1_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11 | `proc0_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `xn_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `md_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `bit8` | established |  | hwr2perl register table shub_01_mmrs.pm | Processor interface uncorrectable error (PI_UCE_INT). The PROM also writes this bit to the register itself (site 0xffa32816). |
+| 7 | `xn_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `md_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `bit5` | established |  | hwr2perl register table shub_01_mmrs.pm | Processor interface correctable error (PI_CE_INT). The PROM also writes this bit to the register itself (site 0xffa32996). |
+| 4 | `ii_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `bit3` | established |  | hwr2perl register table shub_01_mmrs.pm | Local block hardware error (table and 2.4 header name LB_HW_INT). The PROM writes 8 to the alias and overflow alias of another node when it clears an error before a remote access. |
+| 2 | `xn_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `md_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `pi_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `event_occurred_alias`
 
 Clears pending events: the kernel writes the bits it wants cleared here and never reads it. That a one clears and a zero leaves a bit alone is inferred from the kernel writing back exactly the bits it read as set (interrupt acknowledge) and a single bit to clear one RTC event (the mmtimer driver). Neither the kernel nor the header says what a read returns.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30 | `ii_int1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 29 | `ii_int0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 28 | `ipi_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 27 | `profile_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 26 | `rtc3_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25 | `rtc2_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `rtc1_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 23 | `rtc0_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22 | `stop_clock` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `l1_nmi_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 20 | `uart_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19 | `system_shutdown_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `proc3_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `proc2_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `proc1_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15 | `proc0_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `proc3_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `proc2_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `proc1_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11 | `proc0_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `xn_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `md_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `pi_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `xn_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `md_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `pi_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `ii_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `lb_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `xn_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `md_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `pi_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `event_overflow`
 
 Second event word next to event_occurred; only its alias is written by the PROM.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27 | `profile_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 26 | `rtc3_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25 | `rtc2_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `rtc1_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 23 | `rtc0_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22 | `stop_clock` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `l1_nmi_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 20 | `uart_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19 | `system_shutdown_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `proc3_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `proc2_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `proc1_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15 | `proc0_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `proc3_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `proc2_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `proc1_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11 | `proc0_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `xn_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `md_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `pi_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `xn_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `md_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `pi_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `ii_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `lb_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `xn_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `md_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `pi_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `event_overflow_alias`
 
 Clear alias of event_overflow. The PROM writes 8 together with the same write to event_occurred_alias. Accepting the write is enough.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27 | `profile_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 26 | `rtc3_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25 | `rtc2_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `rtc1_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 23 | `rtc0_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22 | `stop_clock` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `l1_nmi_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 20 | `uart_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19 | `system_shutdown_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `proc3_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `proc2_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `proc1_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15 | `proc0_err_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `proc3_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `proc2_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `proc1_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11 | `proc0_adv_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `xn_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `md_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `pi_uce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `xn_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `md_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `pi_ce_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `ii_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `lb_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `xn_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `md_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `pi_hw_int` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `lb_reg_1002_0000`
 
 Local block register; the label is ours (address). The 2.4 header names this offset SH_JUNK_BUS_TIME (junk bus timing: FPROM_SETUP_HOLD bits 7:0, FPROM_ENABLE 15:8, UART_SETUP_HOLD 23:16, UART_ENABLE 31:24; INIT 0x4040_4040). SAL_A writes 0x15031010 to it on each of its two entries (reason 3 and reason 0), which on those fields is flash setup/hold and enable 0x10 and UART setup/hold 0x03 and enable 0x15 (inferred). The image holds no other reference to the address, so it is never read back; a plain write-accepting register satisfies the PROM.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `uart_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 23:16 | `uart_setup_hold` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15:8 | `fprom_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7:0 | `fprom_setup_hold` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `lb_slice_rec`
 
 Per-slice local block record, 128 bytes apart (index = slice & 3); the label is ours. The 2.4 header names these four offsets SH_JUNK_BUS_LED0 to SH_JUNK_BUS_LED3 (junk bus LED data, one byte each, mask 0xff, INIT 0), which fits the PROM saving the low byte and writing it back as its progress code (inferred); the real LED latches are junk_bus_led. SAL_B reads the running processor's entry in the lock routine and writes its low byte as a progress code, so any value is accepted; SAL_A reads it into r31 for reasons 1 and 2 and for a reason above 3, not for reason 0 (or 3). The meaning of the value is unknown.
 
 Array of 4 registers, stride 128.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `lb_liq_ctl`
 
@@ -734,6 +1154,32 @@ Array of 5 registers, stride 128.
 
 Local block error summary. The PROM tests bit 16 only: set before a vector request means an old error (it writes the alias at +8 and the mask at 0x1_1005_0508 with 0x10000, clears the detail registers and retries); set while waiting for a reply means the reply status is not examined that pass. A model returns 0.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 22 | `rp_credit_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `rq_credit_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 20 | `unexp_valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19 | `rp_fifo_error` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `rq_fifo_error` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `gclk_drop` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `vector_rp_route_error` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15 | `vector_rq_route_error` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `pio_cb_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `junk_bus_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `ptc_1_timeout` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11 | `unexpected_linv` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `linvv_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `rq_time_out` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `rq_bad_addr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `rp_bad_data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `rq_bad_data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `rp_long` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `rq_long` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `rp_short` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `rq_short` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `rp_bad_cmd` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `rq_bad_cmd` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `lb_reg_1005_0608`
 
 Not a register: an unmapped offset in the local block that the PROM stores 0 to on purpose, to force a PIO write error (inferred; the error mechanism is not documented). The store must set pio_write_status bit 2 (or bit 0) of the issuing slice: the PROM then spins with no delay and no deadline until it does (established as code). The PROM later expects lb_error_detail 2 to hold 0x110050608 >> 3 in its low 30 bits, pi_error_detail_1 to hold 0x110050608 in bits 32:3, and lb_error_detail 1 to end in 0xe9 or 0xea; none is required, and zero in all three skips the error-clear lists. Runs on every slice after the node set-up barrier, unless cpuid[2] is 0xaeeeeeee8badbeef. The name is ours.
@@ -742,13 +1188,25 @@ Not a register: an unmapped offset in the local block that the PROM stores 0 to 
 
 CPU MMR access permission bits: one access bit per group of nodes (header field ACCESS_BITS, all 64 bits). Bit meaning and what a cleared bit blocks are not in any source read. The SHub 1 node permission set-up (site 0xffa97960): the PROM writes the node mask (one bit per group of nodes, see prom-reset.md); for NASID 0 alone, 1; no read-back.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `access_bits` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `ext_io_perm`
 
 External I/O MMR access permission bits: one access bit per group of nodes (header field ACCESS_BITS, all 64 bits). Bit meaning and what a cleared bit blocks are not in any source read. The SHub 1 node permission set-up (site 0xffa97960): the PROM writes 0; no read-back.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `access_bits` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `ext_ioi_access`
 
 External I/O interrupt access permission bits: one access bit per group of nodes (header field ACCESS_BITS, all 64 bits). Bit meaning and what a cleared bit blocks are not in any source read. The SHub 1 node permission set-up (site 0xffa97960): the PROM writes the node mask (one bit per group of nodes, see prom-reset.md); for NASID 0 alone, 1; no read-back.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `access_bits` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `rtc_ctl`
 
@@ -766,13 +1224,25 @@ Real-time clock control; the name is ours. The PROM writes 0x100000000, then wri
 
 I/O interface (II) MMR access permission bits: one access bit per group of nodes (header field ACCESS_BITS, all 64 bits). Bit meaning and what a cleared bit blocks are not in any source read. The SHub 1 node permission set-up (site 0xffa97960): the PROM writes the node mask (one bit per group of nodes, see prom-reset.md); for NASID 0 alone, 1; no read-back.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `access_bits` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `ioi_access`
 
 I/O interface (II) interrupt access permission bits: one access bit per group of nodes (header field ACCESS_BITS, all 64 bits). Bit meaning and what a cleared bit blocks are not in any source read. The SHub 1 node permission set-up (site 0xffa97960): the PROM writes the node mask (one bit per group of nodes, see prom-reset.md); for NASID 0 alone, 1; no read-back.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `access_bits` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `ipi_access`
 
 Which processors may send interprocessor interrupts to this one (header title: CPU interrupt access permission bits). The only use found is the cross-partition driver reading it as the target of a protected remote read; the driver comment says there is no special reason for that choice. So the register can be read without harm; its bit layout and write behaviour are unknown. The SHub 1 PROM writes 1 here once, as the winner of the node election in SAL_A (SAL 5.04 PROM site 0xffc4ea40); the meaning of 1 is unknown. The node set-up (site 0xffa97c7c) later writes the node mask of the permission registers here too (see prom-reset.md); the header gives INIT 0xffffffffffffffff and a 64-bit ACCESS_BITS field. The reset value stays unknown here because the SHub 2 overlay shares this register and cannot inherit a SHub 1 header value; for SHub 1 the INIT is the inferred reset.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `access_bits` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_clk_sel`
 
@@ -780,6 +1250,22 @@ DRAM bus clock select (field MD_CLK_SEL of the header register SH_JTAG_CONFIG); 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 55 | `gtl_config_re` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 54:53 | `fsb_config_aux` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 52 | `fsb_config_enable_bist` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 51:48 | `fsb_config_output_tristate` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 47:43 | `fsb_config_clock_ratio` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 42 | `fsb_config_enable_bus_parking` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 41 | `fsb_config_sample_binit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 40 | `fsb_config_ioq_depth` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 39 | `jtag_mci_override` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 38:25 | `jtag_mci_target` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24:21 | `jtag_mci_reset_delay` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 20 | `wrt90_override` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19 | `wrt90_overrider` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18:5 | `wrt90_target` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4:3 | `ii_clk_sel` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `ni_clk_sel` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 1:0 | `sel` | inferred |  | SAL 5.04 PROM site 0xffa77e20 | Clock table index: 0 for 200 MHz, 1 for 160, 2 for 133, 3 for 100. Name is ours. |
 
 ### Register `shub_id`
@@ -788,10 +1274,14 @@ SHub identification (local block, inferred). The kernel reads only the revision,
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 56 | `ni_port` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 52:48 | `nodes_per_bit` | established |  | Linux v5.3 SAL header (position); SAL 5.04 PROM site 0xffa95a30 (written with 1, 2, 4, 8 or 16) | Nodes per bit (the kernel's name for the region size). The positions come from macros in the SAL header; the role is the kernel's use of the value as the region size in its old-PROM fallback. |
 | 45:44 | `size_code` | inferred |  | SAL 5.04 PROM site 0xffa95a30 | Written with 0, 1, 2 or 3 by thresholds 31, 63 and 127 on an argument (bits 10:9 masked, then halved); the PROM reads it in memory-presence code. The SGI 2.4 header names these bits SHARING_MODE, the coherency domain size; that the PROM's argument is a domain size is inferred. Name is ours. |
 | 42:32 | `nasid` | inferred |  | SAL 5.04 PROM site 0xffa0dcf0 (read) and 0xffa95a30 (write) | Node id. Every read in the PROM forms global-window addresses from it, so the node's own global window at this id must decode to the node. The PROM replaces it once, later in boot; it must read back as written. Name is ours. Linux does not define this field (it takes the node id from firmware): the position and the PROM's replacement are what the code does, the meaning is inferred. |
 | 31:28 | `revision` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Chip revision. The kernel treats 2 or lower as SHub 1.1. |
+| 27:12 | `part_number` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:1 | `manufacturer` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `force1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `shubs_present`
 
@@ -799,25 +1289,59 @@ Present-SHub vector words 0 to 3 in the processor interface block: the same valu
 
 Array of 4 registers, stride 128.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `present` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `vec_data`
 
 Data word of a vector request message. The PROM stores the value to write before arming SH_VEC_PARMS for a write request (a read request stores nothing here; see SH_VEC_RDDATA). Not read back. Used only for a record that has a route (a remote node); the local node is reached through its own global window instead.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `vec_parms`
 
 Vector request parameters and the start/busy handshake. TYPE bit 0 (0 read, 1 write), NI_PORT bit 1, ADDRESS bits 34:3 (the register offset bits 34:3), PIO_ID bits 45:35, START bit 62, BUSY bit 63 (header). The PROM first polls bit 63 until clear (at most 1024 reads), then writes (hops - 1) * 2 | offset AND 0x7fffffff8 | 0x40000e4000000000 for a read (PIO_ID 0x1c8) or | 0x400003d800000001 for a write (PIO_ID 0x7b); START (bit 62) launches the message. The PROM never reads BUSY again after the write; completion is read from SH_VEC_STATUS.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `busy` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 62 | `start` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 45:35 | `pio_id` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 34:3 | `address` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `ni_port` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `type` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `vec_route`
 
 Route of a vector request: the 16-nibble route word shifted down 4 bits (the first nibble goes to SH_VEC_PARMS NI_PORT instead). When the record has no remaining hops the PROM stores 0xf00000000 (a 0xf in nibble 8). Not read back.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `route` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `vec_rddata`
 
 Data of a vector reply. Read once, after SH_VEC_STATUS shows a valid reply for a read request, and stored as the result. Before arming a read request the PROM also stores 0xdeadbeefdeadbeef here (a PROM write; the register is listed read-only because that is how the header treats it, whether the hardware accepts the store is unknown).
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `vec_status`
 
 Vector reply status. TYPE bits 2:0, ADDRESS bits 34:3, PIO_ID bits 45:35, SOURCE bits 59:46 (header), OVERRUN bit 62, STATUS_VALID bit 63. The PROM writes 0 before each request and reads it: bit 63 already set at that point makes the request fail with -1. After the request it polls (100 microseconds apart, at most 1024 times) until bit 63 is set. The reply is a success only when OVERRUN is clear, TYPE is 0 for a read or 1 for a write, PIO_ID is 0x1c8 (read) or 0x7b (write) and ADDRESS equals the request address bits; OVERRUN gives -2, TYPE 4, 5 or 6 give -4, -5, -6, anything else -3. Writing 0 must clear bit 63.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `status_valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 62 | `overrun` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 59:46 | `source` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 45:35 | `pio_id` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 34:3 | `address` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2:0 | `type` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `ptc`
 
@@ -828,7 +1352,7 @@ Array of 2 registers, stride 128.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 63 | `start` | established |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Start. Set in the first write; entry 1 has its own start bit at the same position. |
-| 62:8 | `rid` | inferred |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Region identifier and region number: the kernel passes the mm's context shifted left by three, ORed with the region number of the address. The upper bound is inferred from bit 63 being the start bit. |
+| 31:8 | `rid` | established |  | hwr2perl register table shub_01_mmrs.pm | Region identifier and region number of entry 0: the kernel passes the mm's context shifted left by three, ORed with the region number. Entry 1 has no such field: it carries the virtual address in bits 60:12 (word PTC_1 of devices/shub/registers-extra.toml). |
 | 7:2 | `ps` | inferred |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Page size as a power of two. The field is six bits wide only by inference: the kernel passes a value below 64 and the next field starts at bit 8. |
 | 0 | `type_bit` | inferred |  | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset | Header title: type. The kernel always writes 1; no other value is known. |
 
@@ -844,6 +1368,10 @@ Purge translation cache parameters, next to SH1_PTC_0 and SH1_PTC_1. The PROM wr
 ### Register `int_cmpa`
 
 Compare value of RTC0 (55 bits). Never read. Whether a value already below the counter fires is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 54:0 | `real_time_cmpa` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `int_cmp`
 
@@ -880,6 +1408,10 @@ SH_SCRATCH1: 64-bit scratch word, per node, that the firmware uses for the node 
 
 SH_SCRATCH1_ALIAS: the header gives the address and no description, and Linux v5.3 has no name. Established: the first stage stores slice + 1 here and then reads SH_SCRATCH1 expecting exactly that value, so the alias cannot be write-one-to-clear (a clear of a zero word would never read back equal). Inferred, from that single use: the store lands in the SH_SCRATCH1 word (either as a plain store or as an OR; a lone processor cannot tell them apart). Unknown: whether a second writer is blocked or OR-merged. A model keeps both addresses on one 64-bit cell; reads of the alias are never issued by the PROM.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `scratch1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `lb_l1_state`
 
 L1 link state word in the local block; the name is ours. The header calls this offset SH_SCRATCH2 (one 64-bit field, MASK all ones, INIT 0); its alias SH_SCRATCH2_ALIAS is at +8 (0x1101d0108). SAL_A's election winner sets bits 41:39 to 7 by read-modify-write, keeping the other bits. The node-object builder's UART step (slot 69, site 0xffa937b0) starts the L1 console UART only if bits 41:39 read 7, so the first pass requires the read-back; plain storage satisfies it. Other bits are used by the L1 transport and are not decoded here. The PROM's node-object builder (site 0xffa8b5d0, run for the local node by main, slot 95 and slot 81) tests bits 41:39 for 7 and, if so, clears them, saves bits 49:42 from the register, rewrites bits 49:42 incremented modulo 256, then clears bit 63; so the second run finds 0 in bits 41:39.
@@ -892,17 +1424,33 @@ L1 link state word in the local block; the name is ours. The header calls this o
 
 Second firmware lock pair, release side. The header names this offset SH_SCRATCH3, a one-bit scratch register (mask 0x1, INIT 0) with its alias at 0x188 (lb_lock2_status); the lock use is the PROM's, and our name stays for that role. The methods of the chip object take it around read-modify-writes of fw_word_1540 by the same routines that take lb_lock (site 0xffa0ed30 on this node, 0xffa0ee90 on another): poll lb_lock2_status, do the work, write 0 here. On this node a status that does not read 0 within 1,000,000 microseconds makes the PROM write 0 here and keep polling; the other-node form gives up after its deadline and returns -9 without writing. Whether a read of the status takes the lock in hardware is unknown; a plain register pair where the status always reads 0 satisfies every access read. Linux v5.3 does not define the lock; the behaviour is as observed at the access and the meaning is inferred.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `scratch3` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `lb_lock2_status`
 
 Second firmware lock status. The header names this offset SH_SCRATCH3_ALIAS and gives no description; the other-node routine tests bit 0 only, which is the one bit of SH_SCRATCH3. The lock use is the PROM's and our name stays for that role. This-node polls proceed when the whole 64-bit value reads 0 (the same routine as lb_lock_status). The other-node routine, reading it through the node-object read, proceeds when bit 0 reads 0 and ignores the other bits, so a model must keep bit 0 at 0 when the lock is free. A status that never reads 0 times out after 1,000,000 microseconds (forced release on this node, error -9 on another). A read side effect is unknown. Linux v5.3 does not define the lock; the meaning is inferred.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `scratch3` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `lb_lock`
 
 Firmware lock pair, release side. The header names this offset SH_SCRATCH4, a one-bit scratch register (mask 0x1, INIT 0) with its alias at 0x208 (lb_lock_status); the lock use is the PROM's, and our name stays for that role. The PROM takes the lock by polling lb_lock_status until it reads 0, does a read-modify-write of cpu_bits, then writes 0 here. If the status does not read 0 within 1,000,000 microseconds it writes 0 here and polls again. Whether a read of lb_lock_status takes the lock in hardware is unknown; a plain register pair where the status always reads 0 satisfies every access read. The same lock guards the field setter of fw_debug_word (site 0xffa974d0). Linux v5.3 does not define the lock; the PROM behaviour above is as observed at the access and the meaning is inferred.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `scratch4` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `lb_lock_status`
 
 Firmware lock status. The header names this offset SH_SCRATCH4_ALIAS and gives no description, so what a read does is unknown; the lock use is the PROM's and our name stays for that role. The bit it tests is the one bit of SH_SCRATCH4. The PROM polls it with a short delay until it reads 0; any non-zero value keeps it waiting until the 1,000,000 microsecond deadline, then it writes 0 to lb_lock and keeps polling, so a status that never reads 0 hangs the PROM. A read side effect is unknown. Linux v5.3 does not define the lock; the PROM behaviour above is as observed at the access and the meaning is inferred.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `scratch4` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `crb_message_control`
 
@@ -912,6 +1460,9 @@ SHub 1 coherent request buffer message control: coherence and speculation enable
 |---|---|---|---|---|---|
 | 63:48 | `ivack_throttle_control` | established |  | SGI Linux 2.4 ia64 SN2 header | IVACK throttling limit and timer control. |
 | 47:32 | `ivack_stall_count` | established |  | SGI Linux 2.4 ia64 SN2 header | IVACK stall counter. |
+| 23:16 | `fun` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15:13 | `revision` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `enable_pipe_snoop_errors` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 11 | `enable_ivack_consolidation` | established |  | SGI Linux 2.4 ia64 SN2 header | Enable IVACK reply consolidation. |
 | 10 | `suppress_bogus_writes` | established |  | SGI Linux 2.4 ia64 SN2 header | Ignore residual write data. |
 | 9 | `wrb_attribute_mismatch_xb_enable` | established |  | SGI Linux 2.4 ia64 SN2 header | Enable the crossbar write request buffer mismatch check. |
@@ -950,6 +1501,11 @@ Coherent request buffer timeout skid limit: a 6-bit skid in bits 5:0 and a reset
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 63 | `reset_skid_count` | established |  | SGI Linux 2.4 ia64 SN2 header | Reset the skid counter. |
+| 62 | `increment_icc` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11 | `prb_timeout_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `irb_timeout_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `wrb_timeout_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `rrb_timeout_enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 5:0 | `skid` | established |  | SGI Linux 2.4 ia64 SN2 header | CRB timeout skid. |
 
 ### Register `pi_reg_2001_0100`
@@ -958,9 +1514,19 @@ FSB system agent configuration (SH_FSB_SYSTEM_AGENT_CONFIG in the SGI 2.4 SN2 he
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 45:32 | `binit_event_enables` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 24 | `bit24` | established |  | SGI 2.4 SN2 header shub_mmr_t.h (serialize_fsb_en); SAL 5.04 PROM sites 0xffc4e816 and 0xffa97796 | serialize_fsb_en. Set by SAL_A; set before and cleared after the SHUB_ID write and the writes to 0x120000000 in 0xffa976e0. The name and position are the header's; what the bit does to the bus is not stated (a model needs only the read-back). |
+| 23 | `tdot` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `enable_split_firmware_remap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 17 | `bit17` | established |  | SGI 2.4 SN2 header shub_mmr_t.h (xtpr_trans_rsp); SAL 5.04 PROM site 0xffaeb2bc (set) and 0xffaeb2e0 (tested on another node) | xtpr_trans_rsp, the header's name. Set by a local SAL_B routine and tested across nodes; the PROM's use of it is not decoded. |
+| 16 | `io_trans_rsp` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15:8 | `inta_rsp_data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `short_hang_en` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `bnr_throttling_en` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `binit_assert_en` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `berr_sampling_en` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 3 | `bit3` | established |  | SGI 2.4 SN2 header shub_mmr_t.h (berr_assert_en); SAL 5.04 PROM site 0xffa318b6 (set), 0xffa31d56 (clear), 0xffa31ab6 (read) | berr_assert_en, the header's name. Set, cleared and tested by the PROM's bus error assertion routines (read-modify-write). |
+| 0 | `rcnt_scnt_en` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `fsb_vga_remap`
 
@@ -969,6 +1535,7 @@ FSB VGA address space remap, next to pi_reg_2001_0100 in the FSB block. One PROM
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 62 | `vga_remapping_enabled` | established |  | SGI 2.4 SN2 header (vga_remapping_enabled) | VGA remapping enabled. Kept by the PROM's read-modify-write. |
+| 60:49 | `firmware_remap_offset` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 48:38 | `nid` | established |  | SGI 2.4 SN2 header (nid) | VGA remap node id. |
 | 37:36 | `asid` | established |  | SGI 2.4 SN2 header (asid) | VGA remap address space id. |
 | 35:17 | `offset` | established |  | SGI 2.4 SN2 header (offset) | VGA remap node offset. |
@@ -979,48 +1546,200 @@ Per-slice flags in the processor interface; the name is ours. The local-master a
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5:4 | `present2` | inferred |  | node-bringup.md review: CPU-enumeration callers of 0xffa115e0 | Second processor of slice 0 and 1, read by the CPU enumeration callers; inferred, not re-read here. Name is ours. |
+| 5:4 | `present2` | inferred |  | node-bringup.md review: CPU-enumeration callers of 0xffa115e0 | Second processor of slice 0 and 1, read by the CPU enumeration callers; inferred, not re-read here. The SHub 1 IST table and 2.4 header mark bits 5:4 reserved. Name is ours. |
+| 2 | `cpus_ready` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 1:0 | `present` | inferred |  | SAL 5.04 PROM site 0xffa115ac | Bit n set means the first processor of slice n is present (inferred from use); the local-master arbitration tests only slices 0 and 1. Name is ours. |
 
 ### Register `pi_afi_error_mask`
 
 PI AFI error mask (SH_PI_AFI_ERROR_MASK, valid bits 34:21). The header gives INIT as all valid bits set and describes each bit as masking detection of its source, so a set bit masks. The PROM writes it twice from lists, both at the node own NASID in the global window with an 8-byte store and no read-back: early in main (chip-object method 0xffa236f0) the same value as pi_error_mask, then from main_three (0xffa23600, called from 0xffae3160) the same value as pi_error_mask. The default lists are chosen by the environment variable AttrCheck: absent gives the first value, present the second. Bits outside the valid mask have no register bit.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 34 | `msg_len` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 33 | `fsb_tbl_miss` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 32 | `bad_snoop` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31 | `livelock` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 30 | `shub_fsb_ce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 29 | `shub_fsb_uce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 28 | `shub_fsb_dqe` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 27 | `addr_parity` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 26 | `req_parity` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25 | `addr_access` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `req_format` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 23 | `ioq_overrun` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22 | `rsp_parity` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `hung_bus` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `fsb_shub_ce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `pi_cam_control`
 
 Control of CRB CAM access (header title; processor interface, inferred). The only use is a SHub 1.1 workaround: on a chip of revision 2 or lower the kernel writes 0x8000000000000010 here on every timer tick, through the address of its own node. What the value does is unknown. The SHub 1 PROM (SAL 5.04) also writes it, from two routines reached through tables (site 0xffa24510 and 0xffa245f0, order not located): the low 7 bits of an argument with bit 63 set, plus bit 8 (and bit 9 when bit 5 of the argument is set) in the first, and with bits 9:8 clear in the second; the second then reads pi_reg_2006_0100, pi_reg_2006_0180 and pi_reg_2006_0200. Meaning of the fields is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `start` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `rrb_rd_xfer_clear` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `cam_write` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6:0 | `cam_indx` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `pi_crbp_error_mask`
 
 PI CRBP error mask (SH_PI_CRBP_ERROR_MASK, valid bits 20:0). The header gives INIT as all valid bits set and describes each bit as masking detection of its source, so a set bit masks. The PROM writes it twice from lists, both at the node own NASID in the global window with an 8-byte store and no read-back: early in main (chip-object method 0xffa236f0) the same value as pi_error_mask (no bit of it is in the valid range), then from main_three (0xffa23600, called from 0xffae3160) the same value as pi_error_mask (no bit of it is in the valid range). The default lists are chosen by the environment variable AttrCheck: absent gives the first value, present the second. Bits outside the valid mask have no register bit.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 20 | `xn_rp_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19 | `xn_rq_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `md_rp_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `md_rq_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `gfx_int_1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15 | `gfx_int_0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `nack_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `xn_rp_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `xn_rq_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11 | `md_rp_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `md_rq_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `msg_color_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `fsb_shub_ce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `fsb_shub_uce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `pio_to_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `mem_to_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `pio_rp_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `mem_rp_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `xb_proto_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `gfx_rp_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `fsb_proto_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `pi_error_mask`
 
 PI error mask (header name SH_PI_ERROR_MASK, valid bits 34:0). The header gives INIT as all valid bits set and describes each bit as masking detection of its source, so a set bit masks. The PROM writes it twice from lists, both at the node own NASID in the global window with an 8-byte store and no read-back: early in main (chip-object method 0xffa236f0) 0x1_8320_0000 (0x1_8020_0000 with AttrCheck), then from main_three (0xffa23600, called from 0xffae3160) 0x8320_0000 (0x8020_0000 with AttrCheck), which unmasks bad_snoop (bit 32); 0x8320_0000 is livelock, addr_access, req_format and hung_bus. The default lists are chosen by the environment variable AttrCheck: absent gives the first value, present the second. Bits outside the valid mask have no register bit.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 34 | `msg_length` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 33 | `fsb_tbl_miss` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 32 | `bad_snoop` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31 | `livelock` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 30 | `shub_fsb_ce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 29 | `shub_fsb_uce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 28 | `shub_fsb_dqe` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 27 | `addr_parity` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 26 | `req_parity` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25 | `addr_access` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `req_format` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 23 | `ioq_overrun` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22 | `rsp_parity` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `hung_bus` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 20 | `xn_rp_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19 | `xn_rq_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `md_rp_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `md_rq_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `gfx_int_1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15 | `gfx_int_0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `nack_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `xn_rp_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `xn_rq_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11 | `md_rp_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `md_rq_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `msg_color_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `fsb_shub_ce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `fsb_shub_uce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `pio_to_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `mem_to_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `pio_rp_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `mem_rp_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `xb_proto_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `gfx_rp_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `fsb_proto_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `pi_afi_first_error`
 
 PI AFI first error (SH_PI_AFI_FIRST_ERROR, valid bits 34:21 and 8:7, INIT 0). The PROM writes it from the same lists as the PI error masks: 0x6_7cdf_ffff (0x6_7fdf_ffff with AttrCheck) early in main, 0x7_7cdf_ffff (0x7_7fdf_ffff with AttrCheck) from main_three, and the same constants as the block summary aliases in the event-clear lists (0xffbdc1d8 and the following). Written in the global window, 8-byte store, never read back by these routines. What a write does is not stated by the header; the PROM uses it like the write-one-to-clear aliases, so bit 32 (bad_snoop) in the later value clears a recorded first error (inferred).
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 34 | `msg_len` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 33 | `fsb_tbl_miss` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 32 | `bad_snoop` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31 | `livelock` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 30 | `shub_fsb_ce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 29 | `shub_fsb_uce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 28 | `shub_fsb_dqe` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 27 | `addr_parity` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 26 | `req_parity` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25 | `addr_access` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `req_format` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 23 | `ioq_overrun` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22 | `rsp_parity` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 21 | `hung_bus` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `fsb_shub_ce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `fsb_shub_uce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `pi_reg_2006_0100`
 
 Processor interface register, unnamed; the name is ours. Read once, with pi_reg_2006_0180 and pi_reg_2006_0200, right after the second pi_cam_control write; the value is stored for a later report. Any value is tolerated (inferred; the consumer was not traced).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `cam_addr_val` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 47:0 | `cam_addr` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `pi_reg_2006_0180`
 
 Processor interface register, unnamed; the name is ours. See pi_reg_2006_0100.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `cam_lpra` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `pi_reg_2006_0200`
 
 Processor interface register, unnamed; the name is ours. See pi_reg_2006_0100.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `cam_rd_data_val` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 49:32 | `cam_lpra` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `cam_state_rd_pend` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `cam_to` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `cam_state` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `pi_crbp_first_error`
 
 PI CRBP first error (SH_PI_CRBP_FIRST_ERROR, valid bits 20:0, INIT 0). The PROM writes it from the same lists as the PI error masks: 0x6_7cdf_ffff (0x6_7fdf_ffff with AttrCheck) early in main, 0x7_7cdf_ffff (0x7_7fdf_ffff with AttrCheck) from main_three, and the same constants as the block summary aliases in the event-clear lists (0xffbdc1d8 and the following). Written in the global window, 8-byte store, never read back by these routines. What a write does is not stated by the header; the PROM uses it like the write-one-to-clear aliases, so bit 32 (bad_snoop) in the later value clears a recorded first error (inferred).
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 20 | `xn_rp_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19 | `xn_rq_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 18 | `md_rp_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 17 | `md_rq_crd_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `gfx_int_1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15 | `gfx_int_0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14 | `nack_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `xn_rp_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `xn_rq_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11 | `md_rp_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 10 | `md_rq_q_oflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 9 | `msg_color_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `fsb_shub_ce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `fsb_shub_uce` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 6 | `pio_to_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `mem_to_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `pio_rp_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `mem_rp_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `xb_proto_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `gfx_rp_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `fsb_proto_err` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `pi_error_detail_1`
 
 Processor interface error detail 1. The PROM reads it once, after the forced PIO write error: (value & 0x1_ffff_fff8) equal to 0x1_1005_0608 sets bit 0 of the event mask handed to the error-clear routine 0xffa30b40; nothing else in the value is tested. Field layout unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `status` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `pio_write_status`
 
@@ -1042,6 +1761,15 @@ Array of 2 registers, stride 128.
 Alias of the PIO write status. The header names only the instance for slice 0. The deadlock recovery assembly adds 8 to whichever status address it was given, so the alias for slice 1 is inferred. Writing 7 clears the deadlock, write error and multiple write error bits (assembly comment); the header names only bit 1 (deadlock), so which of bits 0 and 2 is which is unknown. The kernel does this on SHub 1 and reads the alias instead on SHub 2.
 
 Array of 2 registers, stride 128.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `writes_ok` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 61:56 | `pending_write_count` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 49:3 | `write_error_address` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `write_error` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `write_deadlock` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `multi_write_error` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `ni_llp_stat`
 
@@ -1082,6 +1810,10 @@ Array of 2 registers, stride 8192.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 4 | `enable_clkquad` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3 | `enable_rmt_ft_upd` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 2 | `enable_tuning` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 1 | `ac_encode` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 0 | `bitmode32` | established |  | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CHAN_MODE (mask 0x1f); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 | Enables 32-bit (plus sideband) channel phits (header). The PROM branches on it. |
 
 ### Register `ni_llp_config`
@@ -1092,7 +1824,7 @@ Array of 2 registers, stride 8192.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 35:26 | `ftu_time` | established |  | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CONFIG (mask 0x3fffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 | Header field; kept. |
+| 37:26 | `ftu_time` | established |  | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CONFIG (mask 0x3fffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 | Header field; kept. |
 | 25:20 | `nulltimeout` | established |  | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CONFIG (mask 0x3fffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 | Header field; kept. |
 | 19:10 | `maxretry` | established |  | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CONFIG (mask 0x3fffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 | Header field; kept. |
 | 9:0 | `maxburst` | established |  | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_CONFIG (mask 0x3fffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 | The PROM replaces this field with 400 (0x190). |
@@ -1105,7 +1837,18 @@ Array of 2 registers, stride 8192.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 62 | `cberror` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 61 | `captured` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 60 | `fakesnerror` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 59 | `sendsnerror` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 58 | `sendcberror` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 57 | `capturecbonly` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 56 | `armcapture` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 55:54 | `noise_mode` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 53:52 | `lfsr_mode` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 49:44 | `wire_sel` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 41:40 | `send_test_mode` | established |  | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_TEST_CTL (mask 0x7ff3f3ffffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 | Enables continuous send of data (header name). The PROM sets it to 3 or 0 by chan_mode.bitmode32. |
+| 39:0 | `pattern` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `ni_llp_err`
 
@@ -1115,7 +1858,15 @@ Array of 2 registers, stride 8192.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 52 | `wire_overflow` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 51:28 | `wire_cnt` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 | 27 | `power_not_ok` | established |  | SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset SH_NI0_LLP_ERR (mask 0x1fffffffffffff); the SHub 1 PROM name table agrees (records 81 to 105 and 261 to 281); SAL 5.04 PROM slot 55 (0xffa5d850) and its probe 0xffa5cf40 | Detects and traps a loss of power_OK (header). The PROM clears it by writing the word back with the bit clear. |
+| 26 | `squash` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 25 | `rcv_link_reset` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `retry_timeout` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 23:16 | `retry_count` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15:8 | `rx_cb_err_count` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7:0 | `rx_sn_err_count` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xnni0_link_flow`
 
@@ -1123,11 +1874,27 @@ Link flow words 0 to 3 of NI port 0. The PROM reads them only when ni_llp_stat r
 
 Array of 4 registers, stride 16.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30:24 | `credit_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22:16 | `credit_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14:8 | `credit_test` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `debit_force_cred` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5:0 | `debit_withhold` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xnni1_link_flow`
 
 Link flow words 0 to 3 of NI port 1. The PROM reads them only when ni_llp_stat reads 9 (and the CPU is not the simulator id), each up to 128 times until bits 22:16 (the dynamic vc0 credit, header CREDIT_VC0_DYN) are non-zero, and returns link-down if 128 reads do not. Not reached when the link state is not 9.
 
 Array of 4 registers, stride 16.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30:24 | `credit_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 22:16 | `credit_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 14:8 | `credit_test` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7 | `debit_force_cred` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5:0 | `debit_withhold` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `iilb_local_table`
 
@@ -1135,15 +1902,36 @@ Local routing table of the I/O-interface side local block: 128 doublewords, inde
 
 Array of 128 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `ni_sel0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `iilb_global_table`
 
 Global routing table of the I/O-interface side local block: 16 doublewords, same entry layout as iilb_local_table, indexed by the high NASID bits (the PROM loops 0 to 15). Written with the same rule as the local table. Plain storage for the PROM.
 
 Array of 16 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `ni_sel0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `iilb_over_ride_table`
 
 Route override entry of the I/O-interface side local block; bit 63 is ENABLE (header), and when set the entry bypasses the local and global tables. The header INIT is 0x8000000000000000 (enabled). The PROM writes 0 to disable it, once per walk after the tables. Plain storage.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `ni_sel0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `pi_local_table`
 
@@ -1151,15 +1939,45 @@ Local routing table of the processor interface: 128 doublewords, indexed by the 
 
 Array of 128 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `ni_sel1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `v1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `dir1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `ni_sel0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `pi_global_table`
 
 Global routing table of the processor interface: 16 doublewords, same entry layout as pi_local_table, indexed by the high NASID bits (the PROM loops 0 to 15). Written with the same rule as the local table. Plain storage for the PROM.
 
 Array of 16 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `ni_sel1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `v1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `dir1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `ni_sel0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `pi_over_ride_table`
 
 Route override entry of the processor interface; bit 63 is ENABLE (header), and when set the entry bypasses the local and global tables. The header INIT is 0x8000000000000000 (enabled). The PROM writes 0 to disable it, once per walk after the tables. Plain storage.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `ni_sel1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `v1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `dir1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `ni_sel0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `ni0_local_table`
 
@@ -1167,15 +1985,33 @@ Local routing table of network interface port 0: 128 doublewords, indexed by the
 
 Array of 128 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `ni0_global_table`
 
 Global routing table of network interface port 0: 16 doublewords, same entry layout as ni0_local_table, indexed by the high NASID bits (the PROM loops 0 to 15). Written with the same rule as the local table. Plain storage for the PROM.
 
 Array of 16 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `ni0_over_ride_table`
 
 Route override entry of network interface port 0; bit 63 is ENABLE (header), and when set the entry bypasses the local and global tables. The header INIT is 0x8000000000000000 (enabled). The PROM writes 0 to disable it, once per walk after the tables. Plain storage.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `ni1_local_table`
 
@@ -1183,15 +2019,33 @@ Local routing table of network interface port 1: 128 doublewords, indexed by the
 
 Array of 128 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `ni1_global_table`
 
 Global routing table of network interface port 1: 16 doublewords, same entry layout as ni1_local_table, indexed by the high NASID bits (the PROM loops 0 to 15). Written with the same rule as the local table. Plain storage for the PROM.
 
 Array of 16 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `ni1_over_ride_table`
 
 Route override entry of network interface port 1; bit 63 is ENABLE (header), and when set the entry bypasses the local and global tables. The header INIT is 0x8000000000000000 (enabled). The PROM writes 0 to disable it, once per walk after the tables. Plain storage.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `md_local_table`
 
@@ -1199,15 +2053,45 @@ Local routing table of the memory and directory unit: 128 doublewords, indexed b
 
 Array of 128 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `ni_sel1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `v1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `dir1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `ni_sel0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_global_table`
 
 Global routing table of the memory and directory unit: 16 doublewords, same entry layout as md_local_table, indexed by the high NASID bits (the PROM loops 0 to 15). Written with the same rule as the local table. Plain storage for the PROM.
 
 Array of 16 registers, stride 8.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `ni_sel1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `v1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `dir1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `ni_sel0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `md_over_ride_table`
 
 Route override entry of the memory and directory unit; bit 63 is ENABLE (header), and when set the entry bypasses the local and global tables. The header INIT is 0x8000000000000000 (enabled). The PROM writes 0 to disable it, once per walk after the tables. Plain storage.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 13 | `ni_sel1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 12 | `v1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `dir1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 5 | `ni_sel0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 4 | `v0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `dir0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xnni_vcswitch_flow`
 
@@ -1215,11 +2099,30 @@ NI port 0 at this offset, port 1 is 0x200 higher (SH_XNNI1_*; the PROM addresses
 
 Array of 2 registers, stride 512.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 34 | `async_fifoes` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 33 | `disable_sync_bypass_out` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 32 | `disable_sync_bypass_in` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 24 | `iilb_vcfifo_switch` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 16 | `md_vcfifo_switch` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 8 | `pi_vcfifo_switch` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 0 | `ni_vcfifo_dateline_switch` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xnni_fifo02_flow`
 
 NI port 0 at this offset, port 1 is 0x200 higher (SH_XNNI1_*, PROM-confirmed for DEAD_FLOW at 0x1_5003_05f0). FIFO 0/2 flow limits of the crossbar-to-NI path (vc limit, dynamic and captured counters; a zero limit disables the check, header). The PROM reads it and writes it back ANDed with 0xfffffffff0fffff0, which clears the limit fields (and the vc counters shown in the same nibbles). A plain read/write register satisfies it.
 
 Array of 2 registers, stride 512.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 43:40 | `count_vc2_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 35:32 | `count_vc2_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 27:24 | `count_vc2_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19:16 | `count_vc0_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `count_vc0_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `count_vc0_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xnni_fifo13_flow`
 
@@ -1227,11 +2130,35 @@ NI port 0 at this offset, port 1 is 0x200 higher (SH_XNNI1_*, PROM-confirmed for
 
 Array of 2 registers, stride 512.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 43:40 | `count_vc3_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 35:32 | `count_vc3_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 27:24 | `count_vc3_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19:16 | `count_vc1_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `count_vc1_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `count_vc1_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xnni_ni_flow`
 
 NI port 0 at this offset, port 1 is 0x200 higher (SH_XNNI1_*, PROM-confirmed for DEAD_FLOW at 0x1_5003_05f0). NI flow limits of the crossbar-to-NI path (vc limit, dynamic and captured counters; a zero limit disables the check, header). The PROM reads it and writes it back ANDed with 0xfff0fff0fff0fff0, which clears the limit fields (and the vc counters shown in the same nibbles). A plain read/write register satisfies it. Only touched when the environment variable NoTimeouts is set.
 
 Array of 2 registers, stride 512.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:60 | `vc3_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 59:56 | `vc3_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 51:48 | `vc3_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 47:44 | `vc2_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 43:40 | `vc2_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 35:32 | `vc2_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31:28 | `vc1_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 27:24 | `vc1_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19:16 | `vc1_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15:12 | `vc0_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `vc0_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `vc0_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xnni_dead_flow`
 
@@ -1239,143 +2166,295 @@ NI port 0 at this offset, port 1 is 0x200 higher (SH_XNNI1_*, PROM-confirmed for
 
 Array of 2 registers, stride 512.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:60 | `vc3_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 59:56 | `vc3_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 51:48 | `vc3_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 47:44 | `vc2_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 43:40 | `vc2_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 35:32 | `vc2_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 31:28 | `vc1_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 27:24 | `vc1_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 19:16 | `vc1_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 15:12 | `vc0_cap` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 11:8 | `vc0_dyn` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 3:0 | `vc0_limit` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xnni_inject_age`
 
 NI port 0 at this offset, port 1 is 0x200 higher. Age value stamped on outgoing packets: REQUEST_INJECT bits 7:0, REPLY_INJECT bits 15:8 (header). Slot 59 reads it and writes it back with bits 15:8 set to 0xc0 (value AND 0xffffffffffff00ff OR 0xc000), only when the node has no NUMAlink 4 router entry (count 0), which is the case for a lone node. A plain read/write register satisfies it.
 
 Array of 2 registers, stride 512.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15:8 | `reply_inject` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+| 7:0 | `request_inject` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_lb_cmp_exp_data1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_lb_cmp_enable0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_lb_cmp_enable1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_ii_cmp_exp_data0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_ii_cmp_exp_data1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_ii_cmp_enable0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_ii_cmp_enable1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_md_cmp_exp_data0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_md_cmp_exp_data1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_md_cmp_enable0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_md_cmp_enable1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_pi_cmp_exp_data0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_pi_cmp_exp_data1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_pi_cmp_enable0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_pi_cmp_enable1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_ni0_cmp_exp_data0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_ni0_cmp_exp_data1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_ni0_cmp_enable0`
 
 A debug-compare word of the node crossbar, in the block the PROM also uses for plain storage (0x1500 to 0x1560). The PROM writes 0 to it twice from a routine in the SAL_B image; no reader was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_ni0_cmp_enable1`
 
 A debug-compare word of the node crossbar, in the block the PROM also uses for plain storage (0x1500 to 0x1560). The PROM writes 0 to it twice from a routine in the SAL_B image; no reader was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_ni1_cmp_exp_data0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_iilb_ni1_cmp_enable0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_iilb_ni1_cmp_enable1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it twice per node (first and last of the five lists), as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_pi_iilb_cmp_exp_data0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_pi_iilb_cmp_exp_data1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_pi_iilb_cmp_enable0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_pi_iilb_cmp_enable1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_pi_ni0_cmp_exp_data0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_pi_ni0_cmp_enable0`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage. Zeroed once per node, then read back by an error-record routine: 15a0 as a test-and-set flag word (bits 0x20, 0x40, 0x80, 0x100, 0x400), 1360 as a write-if-zero word and 1370 as an OR-accumulating word. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_pi_ni0_cmp_enable1`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage. Zeroed once per node, then read back by an error-record routine: 15a0 as a test-and-set flag word (bits 0x20, 0x40, 0x80, 0x100, 0x400), 1360 as a write-if-zero word and 1370 as an OR-accumulating word. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_pi_sic_cmp_exp_hdr0`
 
 A debug-compare word of the node crossbar, in the block the PROM also uses for plain storage (0x1500 to 0x1560). The PROM writes 0 to it twice from a routine in the SAL_B image; no reader was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_pi_sic_cmp_exp_hdr1`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage: storage the PROM zeroes once per node; no reader was found. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 41:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_pi_sic_cmp_hdr_enable0`
 
 A debug-compare word of the node crossbar, in the block the PROM also uses for plain storage (0x1500 to 0x1560). The PROM writes 0 to it twice from a routine in the SAL_B image; no reader was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_pi_sic_cmp_hdr_enable1`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage: storage the PROM zeroes once per node; no reader was found. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 41:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `cpu_hist`
 
@@ -1383,77 +2462,153 @@ Progress history of processor slice n (n = cr.lid bits 26:23, 0 to 3), 16 bytes 
 
 Array of 4 registers, stride 16.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `value` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `fw_word_1540`
 
 Firmware flag word; the name is ours. SAL_A's election winner writes 0 to it, and a later routine writes 0 to it on another node through the node-object write (site 0xffa5d48c). No read exists on the direct-call reset path. The method tables reached through the chip object hold methods that treat it as a set of flags indexed by a bit number: claim bit n (wait until it reads clear, set it, with an optional deadline in microseconds; returns -1 on timeout), test bit n, and clear bit n, each as a read-modify-write under the lock pair lb_lock2 and lb_lock2_status, on this node (site 0xffa0efd0, 0xffa0f580) or through the global window of another (site 0xffa0f1a0, 0xffa0f3a0, 0xffa0f430, 0xffa0f650). That the flags are claims is inferred from the sequence; which bit numbers callers use was not traced, and whether any of these methods runs before the console start is unknown. The word must read back what was written. The SGI 2.4 SN2 header names this offset SH_XN_MD_NI0_CMP_EXP_DATA0: a 64-bit debug-compare register of the node crossbar (header text: 'MD compare ... input expected data' and 'enable'; reset 0, all 64 bits implemented). The PROM uses it as plain storage (inferred from its use; a model must keep all 64 bits). Whether a non-zero compare value or enable arms a hardware debug trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `cpu_bits`
 
 Firmware per-processor state word; the name is ours. The winner of the SAL_A election zeroes it. Bits the PROM uses: 21 + slice (tested in 0xffa1d430, set in the SAL_B reset entry), 26 + slice (set by the local-master arbitration, polled until the other present processors have set theirs), 30 + slice and bit 34 (a second barrier), 35 + slice (set in the SAL_B reset entry), and a 3-bit count at bit 47 (even slice) or bit 50 (odd slice) that each present slice publishes from a PAL call and the master waits for as that many ready bits among 29:26 (inferred). Bits are set and cleared by read-modify-write under the lock pair lb_lock and lb_lock_status. The SAL_A error path clears bits 29:26. The meanings are inferred from use; the word must read back what was written. The SGI 2.4 SN2 header names this offset SH_XN_MD_NI0_CMP_EXP_DATA1: a 64-bit debug-compare register of the node crossbar (header text: 'MD compare ... input expected data' and 'enable'; reset 0, all 64 bits implemented). The PROM uses it as plain storage (inferred from its use; a model must keep all 64 bits). Whether a non-zero compare value or enable arms a hardware debug trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `fw_debug_word`
 
 Firmware debug-switch word; the name is ours. SAL_A's election winner zeroes it; the PROM later stores the L1's reply to request 0x0001 and tests bits of it (bit 11 selects the single-node route, bit 14 skips I/O initialisation). A field setter (site 0xffa974d0, call sites 0xffa1a51c and 0xffa1a58c, both with a width of 16) replaces a bit field of it with a 16-bit value under the lb_lock and lb_lock_status lock: take the lock, read the word, clear the field, OR in the value, write, release. Plain storage. The SGI 2.4 SN2 header names this offset SH_XN_MD_NI0_CMP_ENABLE0: a 64-bit debug-compare register of the node crossbar (header text: 'MD compare ... input expected data' and 'enable'; reset 0, all 64 bits implemented). The PROM uses it as plain storage (inferred from its use; a model must keep all 64 bits). Whether a non-zero compare value or enable arms a hardware debug trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_md_ni0_cmp_enable1`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage: storage the PROM loads, stores and zeroes; the values it keeps are not decoded. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_md_ni1_cmp_exp_data0`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage: storage the PROM uses as a counter, loading it and storing the value plus one. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_md_ni1_cmp_exp_data1`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage: storage the PROM sets to 0xff00000000 and reads back per slice. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_md_ni1_cmp_enable0`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage. Zeroed once per node, then read back by an error-record routine: 15a0 as a test-and-set flag word (bits 0x20, 0x40, 0x80, 0x100, 0x400), 1360 as a write-if-zero word and 1370 as an OR-accumulating word. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_md_ni1_cmp_enable1`
 
 A debug-compare word of the node crossbar, in the block the PROM also uses for plain storage (0x1500 to 0x1560). The PROM writes 0 to it twice from a routine in the SAL_B image; no reader was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_md_sic_cmp_exp_hdr0`
 
 A debug-compare word of the node crossbar, in the block the PROM also uses for plain storage (0x1500 to 0x1560). The PROM writes 0 to it twice from a routine in the SAL_B image; no reader was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_md_sic_cmp_hdr_enable0`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage: storage the PROM sets to 0xff00000000 and reads back per slice. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `enable` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_md_sic_cmp_data0`
 
 A debug-compare word of the node crossbar that the PROM uses as plain storage: a word the PROM only reads, through the global window of a NASID it is given; the value is not decoded. A model must return what was written, all 64 bits. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_md_sic_cmp_data1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_md_sic_cmp_data2`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data2` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_md_sic_cmp_data3`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data3` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_md_sic_cmp_data_enable0`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data_enable0` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `xn_md_sic_cmp_data_enable1`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data_enable1` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_md_sic_cmp_data_enable2`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data_enable2` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
+
 ### Register `xn_md_sic_cmp_data_enable3`
 
 A debug-compare word of the node crossbar. The PROM writes 0 to it once per node, as an 8-byte store through the global window, in the lists it zeroes after 15a0, 1360 and 1370. No read-back was found. Whether a non-zero value arms a hardware compare trigger is unknown.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `data_enable3` | established |  | hwr2perl register table shub_01_mmrs.pm |  |
 
 ### Register `junk_bus_led`
 
