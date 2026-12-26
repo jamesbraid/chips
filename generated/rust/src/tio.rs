@@ -1,7 +1,7 @@
 // @generated from devices/tio/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 33e263f1f52f751b9d10fdeec52637dba3b0111fb474181190709c377016d19f
+// input sha256 1110b73a1f41436f7077a93ae4f2b7c704d689590376dfa3a5ae12376baa7d56
 // TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -62,7 +62,7 @@ pub mod node_id {
         }
     }
 }
-/// Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and ex (inferred)
+/// Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and ex (established)
 pub mod rtc {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x901c0000;

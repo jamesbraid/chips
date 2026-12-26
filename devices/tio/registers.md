@@ -1,7 +1,7 @@
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 33e263f1f52f751b9d10fdeec52637dba3b0111fb474181190709c377016d19f -->
+<!-- input sha256 1110b73a1f41436f7077a93ae4f2b7c704d689590376dfa3a5ae12376baa7d56 -->
 
 # TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers
 
@@ -16,12 +16,12 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `node_id` | 0x90060e80 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
-| `rtc` | 0x901c0000 | rw | 64 |  |  | unknown | inferred | SHub 1 PROM image (snprom 10.54, shub1snprom.bin), the TIO class methods that store and read this register during the clock distribution; the low 24 bits of the offset (0x1c_0000) match the SHub's SH_RTC (SH1_RTC 0x1_101c_0000, SH2_RTC 0x2_101c_0000) in SGI's Linux platform code |
+| `node_id` | 0x90060e80 | rw | 64 |  |  | 0x20000124422049 (established; Prism warm restart after a machine check, before the PROM set the TIO up; reported by QEMU sgi-origami b736e89afef8) | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c; QEMU sgi-origami b736e89afef8: Prism register dumps, SAL 5.02 (dumps not held): low half 0x2442_2049, NASID 1 and 0x20 nodes per bit after a warm restart |
+| `rtc` | 0x901c0000 | rw | 64 |  |  | unknown | established | SHub 1 PROM image (snprom 10.54, shub1snprom.bin), the TIO class methods that store and read this register during the clock distribution; the low 24 bits of the offset (0x1c_0000) match the SHub's SH_RTC (SH1_RTC 0x1_101c_0000, SH2_RTC 0x2_101c_0000) in SGI's Linux platform code; QEMU sgi-origami b736e89afef8: Prism register dumps, SAL 5.02 (dumps not held): both TIOs count, and hold one value after a warm restart |
 | `ice_frz_cfg` | 0xb0008100 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
-| `itte` | 0xb0008800 | rw | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
+| `itte` | 0xb0008800 | rw | 64 | 8 |  | 0x0 (established; Prism warm restart after a machine check; reported by QEMU sgi-origami b736e89afef8) | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c; QEMU sgi-origami b736e89afef8: Prism register dumps, SAL 5.02 (dumps not held): entries 4 to 6 read 0x12003, 0x12002, 0x12001 with Linux up |
 | `ice_pmi_tx_cfg` | 0xb000b100 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
-| `ice_pmi_tx_dyn_credit_stat_cb3` | 0xb000be18 | r | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c |
+| `ice_pmi_tx_dyn_credit_stat_cb3` | 0xb000be18 | r | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c; QEMU sgi-origami b736e89afef8: Prism register dumps, SAL 5.02 (dumps not held): reads 3 with nothing on the FPGA port |
 | `ni_llp_reset_en` | 0xd0000010 | rw | 64 | 2 |  | unknown | established | SHub 1 PROM register-name table (snprom 10.54, shub1snprom.bin): TIO_NI0_LLP_RESET_EN and TIO_NI1_LLP_RESET_EN, the same names and field count as the SHub's SH_NI0_LLP_RESET_EN and SH_NI1_LLP_RESET_EN in the Linux/MIPS 2.4 SN2 header (commit 8ef7d46c94d5); accesses in devices/tio/prom-access-shub1.md section 14 |
 
 ### Register `node_id`

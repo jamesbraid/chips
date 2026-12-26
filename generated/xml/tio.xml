@@ -2,10 +2,10 @@
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 33e263f1f52f751b9d10fdeec52637dba3b0111fb474181190709c377016d19f -->
+<!-- input sha256 1110b73a1f41436f7077a93ae4f2b7c704d689590376dfa3a5ae12376baa7d56 -->
 <genxml unit="tio" prefix="TIO" title="TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers">
   <doc>Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code; `ni_llp_reset_en` is named by the SHub 1 PROM's own register-name table instead. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses.</doc>
-  <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x90060e80" access="rw" reset="unknown">
+  <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x90060e80" access="rw" reset="0x20000124422049">
     <doc>Widget-format identification word of the TIO itself (`TIO_NODE_ID`). The kernel reads the whole 64-bit register, keeps the low 32 bits and splits them with the same macros it uses for every widget identification word: part number, revision, manufacturer. Its one use: the revision field decides whether the write-request flush workaround applies (revision 1). The SHub 2 PROM also read-modify-writes the register to install the node number (bits 45:32) and a six-bit value (bits 53:48); see devices/tio/prom-access.md.</doc>
     <field name="nodes_per_bit_pow2" start="48" size="6" type="uint" grade="inferred"/>
     <field name="node" start="32" size="14" type="uint" grade="established"/>
@@ -13,14 +13,14 @@
     <field name="part" start="12" size="16" type="uint" grade="established"/>
     <field name="mfg" start="1" size="11" type="uint" grade="established"/>
   </struct>
-  <struct name="RTC" size="8" grade="inferred" register="yes" offset="0x901c0000" access="rw" reset="unknown">
+  <struct name="RTC" size="8" grade="established" register="yes" offset="0x901c0000" access="rw" reset="unknown">
     <doc>Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and expects a strictly greater value; a register that returns the stored value makes the PROM print `clock is bad` for the TIO. The access is established. That it is a free-running counter of the SHub's kind is inferred from the offset and from that check. The PROM writes period 50 ns (`0x1_0000_0041`) into the clock-control register `0x9006_0700` just before it first stores 0 here, so the rate is inferred to be the SHub's 20 MHz; whether the counter needs that register's bit 0 to count is unknown. Linux reads no TIO counter. Details and addresses: devices/tio/rtc.md.</doc>
   </struct>
   <struct name="ICE_FRZ_CFG" size="8" grade="established" register="yes" offset="0xb0008100" access="rw" reset="unknown">
     <doc>ICE chiplet freeze configuration (`TIO_ICE_FRZ_CFG`). Bit 61 disables the conveyor of the FPGA port: the FPGA-port driver clears it to enable and sets it to disable, reading before writing and skipping the write when the bit is already right. Other bits are not read by any code.</doc>
     <field name="disable_conveyor" start="61" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="ITTE" size="8" grade="established" register="yes" offset="0xb0008800" access="rw" count="8" stride="8" reset="unknown">
+  <struct name="ITTE" size="8" grade="established" register="yes" offset="0xb0008800" access="rw" count="8" stride="8" reset="0x0">
     <doc>Big-window translation table entries (`TIO_ITTE_BASE`, eight entries). An entry maps one 1 GiB window of the TIO's address space onto a widget. The SHub 1 PROM's window allocator uses entry n for big window n + 1 (node-offset bits 32:30 = n + 1, n = 0 to 6) and entry 7 for the high window (node offsets from 8 GiB), and its dma-flush initialiser reads entry w - 1 for window w; the kernel's `TIO_ITTE(bigwin)` macro indexes from 0 and is never used. The kernel defines a store macro (`TIO_ITTE_PUT`) and reads a firmware-held copy of the entries to find the widget for a window; no code read writes the register itself, the PROM does. The field positions are the macro's.</doc>
     <field name="valid" start="16" size="1" type="uint" grade="established"/>
     <field name="widget" start="12" size="2" type="uint" grade="established"/>

@@ -15,6 +15,10 @@ Question. What is the counter at `0x901c_0000 | NASID << 38` (the Prism TIO's cl
 - **Enable** (established as the writes, inferred as the roles): the TIO's own clock-control register is `0x9006_0700` (the offset of SHub 2's `SH2_GC_SRC_CTRL`; SHub 1's is `0x1006_0280`). Early init (slot `0x120`, `0xffa98170`), once its allocation call at `0xffa9830c` (`0xffac30c0`) succeeds (a zero result skips to `0xffa98a90`), calls slot `0x140` (`0xffa98b60`, call at `0xffa9833c`) with mode 2 and period 50 (`mov r72=2`, `mov r73=50` at `0xffa98330` and `0xffa98326`), which stores `0x1_0000_0041` (`SOURCE_SEL` bits 33:32 = 1, period field bits 13:4 = 4, bit 0 = 1), then stores 0 to `0x901c_0000` (`movl` at `0xffa98346`, `mov r72=r0` at `0xffa98350`, call `0xffa9836c`). That is the order the SHub 1 page documents for the SHub: control, then counter.
 - **Readers** (established): in the PROM only the `clock is bad` check (section 3) reads it at known sites; Linux never reads a TIO counter (section 4).
 
+A real Prism's two TIOs do count in this register ([readings](README.md#read-on-a-real-prism)): a few seconds past the
+SHub counter in each register dump, and the count survives a warm restart (established; reported by the QEMU
+`sgi-origami` commit b736e89afef8).
+
 ## 1. The control register and its three writers
 
 Slot `0x140` (`0xffa98b60`, arguments: node record, mode, period in ns) builds the value from the mode:

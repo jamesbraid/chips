@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "33e263f1f52f751b9d10fdeec52637dba3b0111fb474181190709c377016d19f",
+ "input_sha256": "1110b73a1f41436f7077a93ae4f2b7c704d689590376dfa3a5ae12376baa7d56",
  "schema": "defs-flat/1",
  "source": "devices/tio/registers.toml",
  "profile": "public",
@@ -16,7 +16,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 9007204158021705,
    "grade": "established"
   },
   {
@@ -70,7 +70,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "tio",
@@ -103,7 +103,7 @@
    "count": 8,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {

@@ -22,7 +22,7 @@ Quick answers about how the Prism PROM attaches, numbers, counts and drives a TI
   0 to 3. Behind them the code knows four kinds of bridge, told apart by the type the firmware reports and by the widget
   part number: [TIOCP](../tiocp/README.md) (PCI-X), [TIOCA](../tioca/README.md) (AGP), [TIOCE](../tioce/README.md)
   (PCI Express) and the FPGA port [TIOCX](../tiocx/README.md) (widget 3).
-- **Its own identity word (established).** Both firmware builds read the TIO's chip identity first and take part `0x4422` (bits 27:12) as a TIO: the SHub 1 PROM at global-window offset `0x1_0000_0000`, the SHub 2 PROM at the local-block offset `0x8000_0000` with the chiplet bit set ([SHub 1](prom-access-shub1.md#1-identity-and-tio_node_id-established), [SHub 2](prom-access.md#tio-class-in-the-prom-established)). Whether `node_id` (`0x9006_0e80`) also reads `0x4422` in bits 27:12 is unknown: Linux uses only its revision field and the PROM edits only bits 45:32 and 53:48. A read of `node_id` on a TIO whose node number was never written would settle it (needs the owner's approval).
+- **Its own identity word (established).** Both firmware builds read the TIO's chip identity first and take part `0x4422` (bits 27:12) as a TIO: the SHub 1 PROM at global-window offset `0x1_0000_0000`, the SHub 2 PROM at the local-block offset `0x8000_0000` with the chiplet bit set ([SHub 1](prom-access-shub1.md#1-identity-and-tio_node_id-established), [SHub 2](prom-access.md#tio-class-in-the-prom-established)). `node_id` (`0x9006_0e80`) reads `0x4422` there too on a real Prism ([readings](#read-on-a-real-prism)).
 - **Which products carry one.** Established by SGI manuals: the first-generation RASC brick has a TIO with two PCI-X buses, an AGP-8X bus and the FPGA port ([RASC](../../platforms/sn2/rasc.md#packaging-established-guide)), and the Altix 450 and 4700 RASC blade has two TIOs. The Silicon Graphics Prism is a TIOCA system: the SHub 1 firmware that boots it attaches a TIO and a TIOCA ([Prism](../../platforms/sn2/prism.md#quick-answers-prism-xg2n-tio-tioca)). Inferred: the Altix 4700 and 450 PCIe expansion blades carry a TIOCE, because the firmware accepts no TIOCP for that board type ([I/O chain](../../platforms/sn2/altix-4700-io-chain.md)). Unknown: which Altix 350, 330 and 3000-series boards use a TIO rather than a PIC; the [open question](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product) lists the manuals not yet read.
   The PIC is the bridge the same provider drives when the node is a SHub, see [../pic/README.md](../pic/README.md).
 
@@ -177,6 +177,50 @@ The kernel also declares a Crosstalk widget configuration structure (`struct wid
 
 Each widget has up to `DEV_PER_WIDGET` (32) device records. The performance interface names the TIO class "ionode" and bars it from node-only operations. The product mapping of these code names is **unknown**; the brick guides or a controller firmware table of board codes would settle it.
 
+## Read on a real Prism
+
+A Prism on SAL 5.02 with three SHub 1.2 nodes and two TIOs was dumped four times with SGI's `errdmp` on 2026-11-01. One
+dump (named `15_44`) was taken after a machine check, before the PROM had set the TIOs up: its values are **warm-restart**
+values, not cold-reset values. The others were taken with Linux up. The readings are reported by the QEMU `sgi-origami`
+commits b736e89afef8 and 492edcd168a8; the dumps are not held here. Field names and positions are from SGI's register
+list (Internal Support Tools 3.24, `sscope` 1.62.0, `tio_01_mmrs.pm`, sha256
+`73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11`).
+
+- **Identity** (established). `TIO_NODE_ID` low half is `0x2442_2049` on both TIOs: revision 2, part `0x4422`,
+  manufacturer `0x24`, fixed 1. So `node_id` does carry the part number. After the restart it reads
+  `0x0020_0001_2442_2049` (NASID 1, `NODES_PER_BIT` `0x20`); with Linux up, `0x0001_0001_2442_2049`.
+- **Arrival port.** `NI_PORT` (bit 56) is the port a vector reference arrived on (established, list). The TIO whose port
+  1 joins the node the dumps were taken from reads 1, the other 0 (established).
+- **Numbering** (established). Nodes 0, 2 and 4, TIOs 1 and 3.
+- **Link ports** (established). `NI0/1_LLP_STAT` read 9 on both linked ports of both TIOs. The port 1 flow words read
+  `0x18_1800`; port 0 also has `0x18` in bits 31:24, a captured count that depends on traffic. `LLP_ERR` read
+  `0x2_000a_f500` and `0x2_ff0a_d900`; its fields are the SHub's, wider: `POWER_NOT_OK` 35, `SQUASH` 34,
+  `RCV_LINK_RESET` 33, `RETRY_TIMEOUT` 32, `RETRY_COUNT` 31:24, `RX_CB_ERR_COUNT` 23:8, `RX_SN_ERR_COUNT` 7:0.
+- **`ICE_PMI_TX_DYN_CREDIT_STAT_CB3`** read 3 on both, with nothing on the FPGA port (established); bits 33:32 are
+  `STATE` (established, list). The PROMs and the kernel look for 15 there.
+- **Clock.** `TIO_GC_SRC_CTRL` (`0x9006_0700`) has `SOURCE_SEL` in 33:32 (0 external, 1 internal, 2 network) and
+  `MAX_COUNT` in 13:4 (established, list). The PROM leaves `0x2_0000_0040` in the first TIO and `0x40` in the second
+  (established). In each dump both TIOs' `TIO_RTC` (`0x901c_0000`, 55 bits) are a few seconds past the SHub counter read
+  before them, although the sources differ, and after the restart they hold one value: the register counts, and a warm
+  restart keeps the count (established). That `MAX_COUNT` starts it is inferred.
+- **Big windows** (established). All eight entries read 0 after the restart. With Linux up both TIOs hold `0x1_2003`,
+  `0x1_2002` and `0x1_2001` in entries 4, 5 and 6 (corelet 2), the values [read from the PROM's
+  allocator](#how-the-shub-1-prom-allocates-big-windows-established-for-the-prom). The list names entries 0 to 6
+  `TIO_ICE_FRZ_PIO_BIG_WINDOW_1` to `_7`.
+- **Warm-restart values** that both TIOs show in configuration and credit words (established): all ones in the four
+  words from `0x9006_0000` (stride `0x80`) and the eight from `0xb000_8880` (stride 8); `0x9005_0000` `0x630_0000`;
+  `0x9006_0480` and `0xb000_88c0` `0xf06`; `0xb000_0100` `0x1fff`; `0xb000_0108` `0xf_ffff`; `0xb000_2140` `0x707_0f0f`;
+  `0xb000_2150` `0xc0c_0700`; `0xb000_2190` `0x3_0f0f`; `0xb000_4110` `0xf_000f_0020_0000`; `0xb000_6118`
+  `0x7_0007_0040_0000`; `0xb000_8120` `0x8020_0003_0007`; `0xb000_9060` `0x880`; `0xb000_a108` `0x2040_0088`;
+  `0xb000_a120` `0x820_0088`; `0xb000_b818` and `0xb000_ba18` 4; `0xb000_bc18` 6; `0xb000_e108` `0xff`; `0xb000_e150`,
+  `e158`, `e160` `0x800_0800`; `0xb000_e190` `0x88`; `0xd000_0018` and `0xd000_2018` 5; `0xd000_0020` and `0xd000_2020`
+  `0x7_fc6f_fd00`; `0xd003_0200` `0x0f0f_3f0f_0f3f_0000`; `0xd003_0210` `0x0808_0810_1010_0000`; `0xd003_02b0`, `02c0`,
+  `02d0` `0xc0c_0c0c_0c0c`.
+- **Partial cache-line DMA writes are fatal** (established for that machine). A radeon that wrote its fence and read
+  pointer words back to memory, a few bytes of a line at a time, took `WRC_CT_WR_REQ_BAD_BE`, which the ICE reports as
+  fatal and which ended in a machine check. With the card's write-back off, as radeon has it in AGP mode, the same work
+  ran to the end.
+
 ## Workaround that depends on the TIO revision
 
 The TIO identification word's revision field decides two errata. PV907516 (named in the code): on revision 1, the TIOCP's per-device write
@@ -201,7 +245,7 @@ No reset value or hardware behaviour is established from the Linux header. PROM 
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers), [local block map from the PROM](prom-access.md#local-block-map-established-offsets-inferred-roles) and [registers and constants the code names](#registers-and-constants-the-code-names) |
-| reset values | Unknown: no source states a reset value for any TIO register and the PROM reads are tolerance, not reset state; would be settled by a TIO register specification (the header cites a "TIO AEGIS Programmers' Reference"; not held, Library search 2026-12-13 found only the Linux headers) or a read of an unwritten register on real hardware (needs the owner's approval) |
+| reset values | Cold-reset values unknown ([warm-restart readings](#read-on-a-real-prism) exist for some words); the PROM reads are tolerance, not reset state; would be settled by a TIO register specification (the header cites a "TIO AEGIS Programmers' Reference"; not held, Library search 2026-12-13 found only the Linux headers) or a read of an unwritten register on real hardware (needs the owner's approval) |
 | bring-up sequence | [Order of events in the SHub 2 PROM](prom-access.md#order-of-events-established-unless-marked), [SHub 1 PROM quick answers](prom-access-shub1.md#quick-answers-how-the-prism-prom-finds-and-drives-a-tio) and [discovery and ownership](#discovery-and-ownership-established) |
 | interrupts | [Interrupts](#interrupts-established-unless-marked) and [the address a bridge interrupt writes](bridge-interrupts-prom.md#the-address-one-slot-of-the-tios-own-interrupt-block-established) |
 | DMA and descriptor formats | [Address views](#address-views-established) (coretalk address and `PHYS_TO_TIODMA`); descriptors are the bridges' translation entries, in [TIOCA](../tioca/README.md#gart-established-the-provider), [TIOCE](../tioce/README.md#dma-modes-established-provider) and [TIOCP](../tiocp/registers-extra.md#word-ate) |
@@ -222,7 +266,7 @@ Checklist: complete
 Last read at 2968f71f4f19 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 10 model approximations listed below.
 
 - `0x901c_0000` is plain storage, so it reads back the stored value; the PROM needs a counter that advances ([counter page](rtc.md)).
-- `node_id` resets to `revision << 28` with part and manufacturer 0; whether hardware reads `0x4422` there is unknown.
+- `node_id` resets to `revision << 28` with part and manufacturer 0; a real TIO reads `0x2442_2049` in its low half ([readings](#read-on-a-real-prism)).
 - The identity word reads manufacturer and bit 0 as 0, and the revision is a property (2 on the Prism).
 - A read of `0x901d_0188` takes the lock; plain storage and read-to-take both fit the PROM.
 - Unwritten registers reset to 0, except `node_id` (above) and the two warm-reset enables, which read 1.

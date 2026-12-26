@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 33e263f1f52f751b9d10fdeec52637dba3b0111fb474181190709c377016d19f */
+/* input sha256 1110b73a1f41436f7077a93ae4f2b7c704d689590376dfa3a5ae12376baa7d56 */
 /* TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform
  * code names its registers */
 #ifndef TIO_GEN_H
@@ -20,7 +20,7 @@
  * PROM also read-modify-writes the register to install the node number (bits
  * 45:32) and a six-bit value (bits 53:48); see devices/tio/prom-access.md.
  */
-/* node_id: rw64, reset unknown */
+/* node_id: rw64, reset 0x20000124422049 */
 /* established */
 #define TIO_NODE_ID                                  0x90060e80
 #define TIO_NODE_ID_NODES_PER_BIT_POW2_SHIFT         48 /* inferred */
@@ -52,7 +52,8 @@
  * addresses: devices/tio/rtc.md.
  */
 /* rtc: rw64, reset unknown */
-#define TIO_RTC                                      0x901c0000 /* inferred */
+/* established */
+#define TIO_RTC                                      0x901c0000
 
 /*
  * ICE chiplet freeze configuration (`TIO_ICE_FRZ_CFG`). Bit 61 disables the
@@ -78,7 +79,7 @@
  * of the entries to find the widget for a window; no code read writes the
  * register itself, the PROM does. The field positions are the macro's.
  */
-/* itte: rw64, reset unknown */
+/* itte: rw64, reset 0x0 */
 /* established */
 #define TIO_ITTE                                     0xb0008800
 #define TIO_ITTE_COUNT                               8
