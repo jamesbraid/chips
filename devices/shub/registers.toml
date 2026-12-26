@@ -481,7 +481,7 @@ reset = 0x0
 reset_grade = "inferred"
 reset_from = "SGI Linux 2.4 ia64 SN2 header (pinned linux-2.4.37): SH_LOCAL_INT0_ENABLE (and its siblings) INIT 0x0; no source states a power-on default"
 from = "SAL 5.04 PROM sites 0xffa23a20 (0x7ef to interrupts 0 and 1), 0xffa31290 (0x4000 to interrupts 2 and 3), 0xffb73bc6 (0x2000 to interrupt 5)"
-doc = "Mask of event sources that raise local interrupt n. The PROM writes 0x7ef (the bits it treats as error events), 0x4000 and 0x2000. How a mask bit maps to an event_occurred bit is unknown. Never read."
+doc = "Mask of event sources that raise local interrupt n. The PROM writes 0x7ef (the bits it treats as error events), 0x4000 and 0x2000. Mask bit numbers differ from event_occurred above bit 10 (uart_int is 13 here and 20 there); the field names give the pairing. Never read."
 cite = "shub_01_mmrs.pm sha256 f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3"
 
 [registers.local_int_enable.fields]

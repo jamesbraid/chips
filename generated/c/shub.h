@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d1cb3f625998537c13fa2fd68b34b1b90780c512f8ab90d8fcb7f33b3fbc692f */
+/* input sha256 ccb34fad2af786df08bfa9b8724bfdd2ee0a8c5b5fbe0f0b13bd92f980a237b5 */
 /* SHub 1 registers outside the I/O interface: interrupts, local block,
  * real-time clock, PIO write status, TLB purge, junk bus LEDs */
 #ifndef SHUB_GEN_H
@@ -1407,8 +1407,9 @@
 
 /*
  * Mask of event sources that raise local interrupt n. The PROM writes 0x7ef
- * (the bits it treats as error events), 0x4000 and 0x2000. How a mask bit maps
- * to an event_occurred bit is unknown. Never read.
+ * (the bits it treats as error events), 0x4000 and 0x2000. Mask bit numbers
+ * differ from event_occurred above bit 10 (uart_int is 13 here and 20 there);
+ * the field names give the pairing. Never read.
  */
 /* local_int_enable: rw64, reset 0x0; SAL 5.04 PROM sites 0xffa23a20 (0x7ef to
  * interrupts 0 and 1), 0xffa31290 (0x4000 to interrupts 2 and 3), 0xffb73bc6

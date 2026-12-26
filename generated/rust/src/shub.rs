@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d1cb3f625998537c13fa2fd68b34b1b90780c512f8ab90d8fcb7f33b3fbc692f
+// input sha256 ccb34fad2af786df08bfa9b8724bfdd2ee0a8c5b5fbe0f0b13bd92f980a237b5
 // SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2815,7 +2815,7 @@ pub mod local_int_config {
         }
     }
 }
-/// Mask of event sources that raise local interrupt n. The PROM writes 0x7ef (the bits it treats as error events), 0x4000 and 0x2000. How a mask bit maps (established)
+/// Mask of event sources that raise local interrupt n. The PROM writes 0x7ef (the bits it treats as error events), 0x4000 and 0x2000. Mask bit numbers di (established)
 pub mod local_int_enable {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110000500;
