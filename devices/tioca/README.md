@@ -70,25 +70,24 @@ The PROM's initialisation code has been read. It reads `0x08` and `0x10` before 
 ## Read on a real Prism
 
 Both bridges of a Prism with a FireGL X3 on each were dumped with SGI's `errdmp` on 2026-11-01 (SAL 5.02), once after a
-machine check and before the PROM had set them up (**warm-restart** values) and otherwise with Linux up. The readings are
-reported by the QEMU `sgi-origami` commit 6e48861c803c; the dumps are not held here. Field names are from SGI's register
+machine check and before the PROM had set them up (**warm-restart** values) and otherwise with Linux up. These are the contributor's unpublished reads, reported by the QEMU `sgi-origami` commit 6e48861c803c; the dumps are not held here. Field names are from SGI's register
 list (Internal Support Tools 3.24, `sscope` 1.62.0, `tio_01_mmrs.pm`, sha256
 `73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11`).
 
 | Register | After the warm restart | With Linux up | Label |
 |---|---|---|---|
-| `control1` | `0x05f0_0000_0a7f` | `0x05f0_0000_0800` | established |
-| `control2` | `0x611f_ff0c_0000_0000` | `0x6101_ff02_0000_0000` | established |
-| `int_mask` | `0x3e_dff1` | `0x14_c000` | established |
-| `status1` | `0x406e` with both pins idle, corelet 2 | `0xff_406e` after radeon ran | established |
-| `status2` | `0x0388_c080_8080_8000` | the same | established |
-| other named registers | 0 | | established |
+| `control1` | `0x05f0_0000_0a7f` | `0x05f0_0000_0800` | inferred |
+| `control2` | `0x611f_ff0c_0000_0000` | `0x6101_ff02_0000_0000` | inferred |
+| `int_mask` | `0x3e_dff1` | `0x14_c000` | inferred |
+| `status1` | `0x406e` with both pins idle, corelet 2 | `0xff_406e` after radeon ran | inferred |
+| `status2` | `0x0388_c080_8080_8000` | the same | inferred |
+| other named registers | 0 | | inferred |
 
 - `int_mask` has only the bits the interrupt status defines, 0, 4 to 12, 14, 15 and 17 to 21, together `0x3e_dff1`, and
   all of them read set after the restart: every interrupt starts masked. A cleared mask bit allows the interrupt
   (established, the list's note). That the PROM's `0xffff_ffff_ffdf_c01e` therefore keeps `0x1e_c010` is inferred.
 - The bridge whose card had been drawing kept bit 17 (`INTA`) of `int_status` across the restart and read `0x2_0000`
-  there in three dumps with the pin idle and interrupts still arriving (established). So the bit is a latch that does not
+  there in three dumps with the pin idle and interrupts still arriving (inferred). So the bit is a latch that does not
   hold back a later interrupt. The other bridge read 0, so a pin's rise may not be all the bit needs (unknown).
 - The identification register's bit 0 is a fixed 1 (`READ_ONE`), and a store to `force_inta` or `force_intb` sends the
   pin's interrupt (established, list).

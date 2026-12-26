@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8a053036f0cf0b7fc6705520223e34cc1088ba54f13a9132b6f5c26f54e87890 */
+/* input sha256 b2221cb33a84addd8930dbc46267a524e7efcf58ec9758889cebd75df0ee751c */
 /* TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it */
 #ifndef TIOCA_GEN_H
 #define TIOCA_GEN_H

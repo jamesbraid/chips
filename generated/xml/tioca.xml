@@ -2,7 +2,7 @@
 <!-- generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8a053036f0cf0b7fc6705520223e34cc1088ba54f13a9132b6f5c26f54e87890 -->
+<!-- input sha256 b2221cb33a84addd8930dbc46267a524e7efcf58ec9758889cebd75df0ee751c -->
 <genxml unit="tioca" prefix="TIOCA" title="TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it">
   <doc>Names, offsets and bit fields are the definitions of SGI's Linux Altix platform code (header, AGP and PCI provider, v5.3). The TIOCA's own register specification is not held. The header gives no access direction and no reset value for any register. Each row states its access and the grade of that reading from what the provider does. The reset values given are warm-restart readings of a real Prism, not cold-reset values.</doc>
   <struct name="ID" size="8" grade="established" register="yes" offset="0x0" access="r" reset="unknown">
