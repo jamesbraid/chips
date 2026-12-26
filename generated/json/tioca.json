@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "b2221cb33a84addd8930dbc46267a524e7efcf58ec9758889cebd75df0ee751c",
+ "input_sha256": "062845e3cacf5f5a5318bdf82ceedc73e6befbfaf9b2d64a3a4e4eb623ff0677",
  "schema": "defs-flat/1",
  "source": "devices/tioca/registers.toml",
  "profile": "public",
@@ -17,6 +17,39 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744069414584320,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "id.rev_num",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "id.part_num",
+   "hi": 27,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "id.mfg_num",
+   "hi": 11,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "id.read_one",
+   "hi": 0,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -30,6 +63,7 @@
    "stride": 8,
    "space": null,
    "reset": 6528350292607,
+   "rsvd": 18442251533638746112,
    "grade": "established"
   },
   {
@@ -187,6 +221,7 @@
    "stride": 8,
    "space": null,
    "reset": 6998592772961730560,
+   "rsvd": 10151114522367098880,
    "grade": "established"
   },
   {
@@ -312,6 +347,7 @@
    "stride": 8,
    "space": null,
    "reset": 16494,
+   "rsvd": 18446744073692807296,
    "grade": "established"
   },
   {
@@ -373,6 +409,7 @@
    "stride": 8,
    "space": null,
    "reset": 254665037090684928,
+   "rsvd": 18158513697557839872,
    "grade": "established"
   },
   {
@@ -466,6 +503,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 4088,
    "grade": "established"
   },
   {
@@ -519,6 +557,15 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073709551614,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "gfx_detach.gfx_detach",
+   "hi": 0,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -532,6 +579,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 54043195528445952,
    "grade": "established"
   },
   {
@@ -561,6 +609,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 54043195528445952,
    "grade": "established"
   },
   {
@@ -590,6 +639,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 54043195528445952,
    "grade": "established"
   },
   {
@@ -619,6 +669,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073705422862,
    "grade": "established"
   },
   {
@@ -776,6 +827,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073705422862,
    "grade": "established"
   },
   {
@@ -933,6 +985,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073705422862,
    "grade": "established"
   },
   {
@@ -1090,6 +1143,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073705422862,
    "grade": "established"
   },
   {
@@ -1247,6 +1301,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073705422862,
    "grade": "established"
   },
   {
@@ -1404,6 +1459,7 @@
    "stride": 8,
    "space": null,
    "reset": 4120561,
+   "rsvd": 18446744073705422862,
    "grade": "established"
   },
   {
@@ -1561,6 +1617,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073172738048,
    "grade": "established"
   },
   {
@@ -1782,6 +1839,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073172738048,
    "grade": "established"
   },
   {
@@ -2003,6 +2061,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 9223371968135299072,
    "grade": "established"
   },
   {
@@ -2096,6 +2155,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18374686479671623680,
    "grade": "established"
   },
   {
@@ -2117,6 +2177,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073709551104,
    "grade": "established"
   },
   {
@@ -2146,6 +2207,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446742974197923852,
    "grade": "established"
   },
   {
@@ -2175,6 +2237,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18445618173802708992,
    "grade": "established"
   },
   {
@@ -2296,6 +2359,14 @@
   },
   {
    "unit": "tioca",
+   "kind": "field",
+   "name": "pcierr_addr.pcierr_addr",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
    "kind": "register",
    "name": "pci_rd_buf_flush",
    "offset": 216,
@@ -2305,6 +2376,15 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073709551612,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "pci_rd_buf_flush.pci_rd_buf_flush",
+   "hi": 1,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -2318,6 +2398,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073172683968,
    "grade": "established"
   },
   {
@@ -2363,6 +2444,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744004990074880,
    "grade": "established"
   },
   {
@@ -2388,6 +2470,14 @@
   },
   {
    "unit": "tioca",
+   "kind": "field",
+   "name": "force_inta.force_inta",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
    "kind": "register",
    "name": "force_intb",
    "offset": 248,
@@ -2401,6 +2491,14 @@
   },
   {
    "unit": "tioca",
+   "kind": "field",
+   "name": "force_intb.force_intb",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
    "kind": "register",
    "name": "debug_vector_sel",
    "offset": 256,
@@ -2410,6 +2508,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 17293822569102704640,
    "grade": "established"
   },
   {
@@ -2543,6 +2642,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 9838263505978427528,
    "grade": "established"
   },
   {
@@ -2684,6 +2784,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 9838263505978427528,
    "grade": "established"
   },
   {
@@ -2825,6 +2926,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18446744073709551612,
    "grade": "established"
   },
   {
@@ -2854,6 +2956,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 18374686479671627774,
    "grade": "established"
   },
   {
@@ -2883,6 +2986,7 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "rsvd": 9151314442816847872,
    "grade": "established"
   },
   {
@@ -2898,6 +3002,1572 @@
    "kind": "field",
    "name": "gart_tlb_addr.gart_tlb_addr",
    "hi": 55,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_gfx0",
+   "offset": 65536,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx0.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx0.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx0.rd_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx0.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx0.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_gfx1",
+   "offset": 65544,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx1.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx1.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx1.rd_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx1.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx1.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_gfx2",
+   "offset": 65552,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx2.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx2.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx2.wrt_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx2.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx2.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_gfx3",
+   "offset": 65560,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx3.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx3.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx3.rd_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx3.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_gfx3.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_wd_buff0",
+   "offset": 131072,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff0.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff0.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff0.rd_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff0.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff0.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_wd_buff1",
+   "offset": 131080,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff1.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff1.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff1.rd_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff1.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff1.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_wd_buff2",
+   "offset": 131088,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff2.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff2.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff2.rd_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff2.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff2.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_wd_buff3",
+   "offset": 131096,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff3.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff3.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff3.rd_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff3.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_wd_buff3.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_op_queue",
+   "offset": 131112,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_op_queue.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_op_queue.mbz",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_op_queue.rd_addr",
+   "hi": 12,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_op_queue.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_op_queue.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_be_buff0",
+   "offset": 131120,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff0.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff0.mbz",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff0.rd_addr",
+   "hi": 12,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff0.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff0.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_be_buff1",
+   "offset": 131128,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff1.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff1.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff1.rd_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff1.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_be_buff1.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_rmt",
+   "offset": 147456,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rmt.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rmt.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rmt.rd_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rmt.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rmt.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_rd_buff0",
+   "offset": 196608,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff0.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff0.mbz",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff0.rd_addr",
+   "hi": 12,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff0.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff0.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_rd_buff1",
+   "offset": 196616,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff1.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff1.mbz",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff1.rd_addr",
+   "hi": 12,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff1.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff1.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_rd_buff2",
+   "offset": 196624,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff2.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff2.mbz",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff2.rd_addr",
+   "hi": 12,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff2.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff2.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_rd_rd_buff3",
+   "offset": 196632,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff3.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff3.mbz",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff3.rd_addr",
+   "hi": 12,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff3.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_rd_rd_buff3.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_rmt",
+   "offset": 212992,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rmt.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rmt.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rmt.wrt_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rmt.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rmt.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_gfx0",
+   "offset": 65536,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx0.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx0.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx0.wrt_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx0.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx0.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_gfx1",
+   "offset": 65544,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx1.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx1.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx1.wrt_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx1.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx1.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_gfx2",
+   "offset": 65552,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx2.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx2.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx2.wrt_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx2.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx2.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_gfx3",
+   "offset": 65560,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx3.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx3.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx3.wrt_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx3.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_gfx3.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_wd_buff0",
+   "offset": 131072,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff0.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff0.mbz",
+   "hi": 15,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff0.wrt_addr",
+   "hi": 13,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff0.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff0.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_wd_buff1",
+   "offset": 131080,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff1.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff1.mbz",
+   "hi": 15,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff1.wrt_addr",
+   "hi": 13,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff1.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff1.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_wd_buff2",
+   "offset": 131088,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff2.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff2.mbz",
+   "hi": 15,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff2.wrt_addr",
+   "hi": 13,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff2.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff2.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_wd_buff3",
+   "offset": 131096,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff3.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff3.mbz",
+   "hi": 15,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff3.wrt_addr",
+   "hi": 13,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff3.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_wd_buff3.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_rd_buff0",
+   "offset": 196608,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff0.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff0.mbz",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff0.wrt_addr",
+   "hi": 14,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff0.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff0.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_rd_buff1",
+   "offset": 196616,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff1.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff1.mbz",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff1.wrt_addr",
+   "hi": 12,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff1.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff1.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_rd_buff2",
+   "offset": 196624,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff2.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff2.mbz",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff2.wrt_addr",
+   "hi": 12,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff2.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff2.rsvd_zero",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "register",
+   "name": "maint_wrt_rd_buff3",
+   "offset": 196632,
+   "access": "unknown",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "maint_wrt",
+   "reset": "unknown",
+   "rsvd": 18446744073692774400,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff3.pio_dest",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff3.mbz",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff3.wrt_addr",
+   "hi": 12,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff3.sel_ram",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tioca",
+   "kind": "field",
+   "name": "maint_wrt_rd_buff3.rsvd_zero",
+   "hi": 2,
    "lo": 0,
    "grade": "established"
   },

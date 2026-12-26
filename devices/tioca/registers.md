@@ -1,7 +1,7 @@
 <!-- generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b2221cb33a84addd8930dbc46267a524e7efcf58ec9758889cebd75df0ee751c -->
+<!-- input sha256 062845e3cacf5f5a5318bdf82ceedc73e6befbfaf9b2d64a3a4e4eb623ff0677 -->
 
 # TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it
 
@@ -11,6 +11,12 @@ Unit `tioca`, macro prefix `TIOCA`.
 Default source: SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c.
 
 Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+
+## Address spaces
+
+| Space | Offset unit | Description |
+|---|---|---|
+| maint_wrt | byte | Write views of the diagnostic RAM ports that share an address with a read view. |
 
 ## Registers
 
@@ -51,10 +57,46 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `debug_domain_sel` | 0x118 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
 | `gart_ptr_table` | 0x200 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
 | `gart_tlb_addr` | 0x208 | unknown | 64 | 8 |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
+| `maint_rd_gfx0` | 0x10000 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_gfx1` | 0x10008 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_gfx2` | 0x10010 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_gfx3` | 0x10018 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_wd_buff0` | 0x20000 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_wd_buff1` | 0x20008 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_wd_buff2` | 0x20010 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_wd_buff3` | 0x20018 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_op_queue` | 0x20028 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_be_buff0` | 0x20030 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_be_buff1` | 0x20038 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_rmt` | 0x24000 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_rd_buff0` | 0x30000 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_rd_buff1` | 0x30008 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_rd_buff2` | 0x30010 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_rd_rd_buff3` | 0x30018 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_rmt` | 0x34000 | unknown | 64 |  |  | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_gfx0` | 0x10000 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_gfx1` | 0x10008 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_gfx2` | 0x10010 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_gfx3` | 0x10018 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_wd_buff0` | 0x20000 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_wd_buff1` | 0x20008 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_wd_buff2` | 0x20010 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_wd_buff3` | 0x20018 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_rd_buff0` | 0x30000 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_rd_buff1` | 0x30008 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_rd_buff2` | 0x30010 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
+| `maint_wrt_rd_buff3` | 0x30018 | unknown | 64 |  | maint_wrt | unknown | established | hwr2perl register table tio_01_mmrs.pm; tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11 |
 
 ### Register `id`
 
 Widget identification word (part 0xe020, manufacturer 0x24, revision A = 1 per the header constants). The kernel keeps the revision the firmware reports in the bus record, not a value read here, and uses it to select four workarounds named in the provider header. Name and offset are the vendor header's definition (struct member ca_id). Access r: inferred from the name and role (an identification word); Linux never reads it (the kernel takes the revision from the firmware's bus record); the SHub 1 PROM reads it as 4 bytes in its corelet scan and as 8 bytes in its klconfig builder and register dump, and tests the part and manufacturer. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:28 | `rev_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 27:12 | `part_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 11:1 | `mfg_num` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 0 | `read_one` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `control1`
 
@@ -147,6 +189,10 @@ GART aperture. The provider writes size, page-size and enable bits plus the bus 
 ### Register `gfx_detach`
 
 Name and offset are the vendor header's definition (struct member ca_gfx_detach). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `gfx_detach` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `inta_dest_addr`
 
@@ -458,9 +504,17 @@ Name and offset are the vendor header's definition (struct member ca_pcierr_type
 
 Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0 while attaching and after an error.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `pcierr_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `pci_rd_buf_flush`
 
 Name and offset are the vendor header's definition (struct member ca_pci_rd_buf_flush). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1:0 | `pci_rd_buf_flush` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `pci_dma_addr_extn`
 
@@ -485,9 +539,17 @@ AGP DMA address extension. The 48-bit direct AGP DMA path reads it and requires 
 
 Name and offset are the vendor header's definition (struct member ca_force_inta). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.
 
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `force_inta` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
 ### Register `force_intb`
 
 Name and offset are the vendor header's definition (struct member ca_force_intb). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `force_intb` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ### Register `debug_vector_sel`
 
@@ -585,6 +647,296 @@ Array of 8 registers, stride 8.
 |---|---|---|---|---|---|
 | 63 | `gart_tlb_entry_val` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |  |
 | 55:0 | `gart_tlb_addr` | established |  | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |  |
+
+### Register `maint_rd_gfx0`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_gfx1`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_gfx2`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_gfx3`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_wd_buff0`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_wd_buff1`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_wd_buff2`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_wd_buff3`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_op_queue`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_be_buff0`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_be_buff1`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_rmt`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_rd_buff0`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_rd_buff1`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_rd_buff2`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_rd_rd_buff3`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:6 | `rd_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_rmt`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_gfx0`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_gfx1`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_gfx2`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_gfx3`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_wd_buff0`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:14 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_wd_buff1`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:14 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_wd_buff2`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:14 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_wd_buff3`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:14 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 13:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_rd_buff0`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 14:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_rd_buff1`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_rd_buff2`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+
+### Register `maint_wrt_rd_buff3`
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23:16 | `pio_dest` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 15:13 | `mbz` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 12:6 | `wrt_addr` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 5:3 | `sel_ram` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
+| 2:0 | `rsvd_zero` | established |  | hwr2perl register table tio_01_mmrs.pm |  |
 
 ## Constants
 

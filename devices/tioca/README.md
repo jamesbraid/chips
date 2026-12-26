@@ -4,7 +4,7 @@ Mode: **no-spec**. The TIOCA is the AGP bridge of the TIO generation: widget par
 corelet of a [TIO](../tio/README.md). No specification is held. Every fact comes from SGI's own Linux Altix platform code
 (linux-5.3 pin 4d856f72c10e: the register header, its provider header and the PCI/AGP provider), which defines names and
 layouts and so grades **established** as software definitions, never as silicon measurements. Registers:
-[registers.md](registers.md) (35 registers, 305 fields, and DMA and PIO map constants, which include the one header-named bit left out of the fields, bit 28 of `agp_dma_addr_extn`).
+[registers.md](registers.md) (64 registers, 459 fields, and DMA and PIO map constants, which include the one header-named bit left out of the fields, bit 28 of `agp_dma_addr_extn`).
 
 ## Quick answers
 
@@ -149,7 +149,7 @@ The Prism kernel was read with Ghidra: its provider makes the same register stor
 
 | Section | Answer |
 |---|---|
-| register map | [Registers](registers.md#registers) (35 registers, 305 fields) |
+| register map | [Registers](registers.md#registers) (64 registers, 459 fields) |
 | reset values | Unknown: no source states a reset value and the PROM sets registers before the kernel reads them; would be settled by the vendor's TIO AEGIS Programmers' Reference (not held, Library search 2026-12-13) or a read of an unwritten register on real hardware (needs the owner's approval) |
 | bring-up sequence | [PROM sequence](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header), [Linux register sequence](gart-and-agp.md#2-register-sequence-in-order) and [storage attach order](storage-attach-order.md#answer-in-short) |
 | interrupts | Unknown: what value the bridge stores when INTA or INTB (level signals by the PCI specification) goes active, whether it stores again while the line is held, and whether the error interrupt behaves as a level or an edge; would be settled by a TIOCA register specification (no copy found by the degraded Library search of 2026-12-24) or a capture of a pin going high. The destinations are in [Quick answers](#quick-answers) (INTA and INTB, error vector 0x35) and [what the PROM programs for INTA](../../platforms/sn2/prism-t2-kernel.md#33-what-the-prom-programs-when-it-allocates-the-cards-inta) |
@@ -189,3 +189,17 @@ Last read at 87d92d76dd36 on 2026-12-24: 15 gaps fixed, 5 hardware-only, 19 mode
 - AGP 48-bit direct and PCI 32-bit direct addresses outside the aperture refused.
 - An absent configuration function reads all ones and drops stores, with no error latched.
 - A one-byte configuration store to offset `0x3c` is accepted. Partial: the PROM's write of the interrupt line for a TIOCA card is inferred, not traced through the TIOCA configuration method.
+
+## SGI's IST register table
+
+SGI's IST 3.24 disc carries a register table for the TIO, design revision 01, pinned by path in the root as
+`ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/tio_01_mmrs.pm`. It gives names, addresses, fields and a reset column, but no
+access direction and no width (widths are the widest aligned access that holds the fields). It is SGI's own design data, so what it
+adds is rated established; where the shipped part's Linux header differs, the header is kept and the register's notes say so.
+Its reset column is zero in all 13087 fields, including the part numbers of the identification registers that are
+hard-wired to a nonzero value, so no reset value was taken from it.
+
+All 71 TIOCA registers of the table are here (offsets are the node offset less `0x2000_0000`); the node's time stamp that
+carries a CA name is in the TIO unit. Twelve diagnostic RAM ports have a write view and a read view at one address; the write
+views are in the `maint_wrt` space. 22 field rows differ: bits the Linux header defines and the revision 01 table lacks (the
+PCI arbiter time-out among them), and the node id fields of the two DMA address extension registers.

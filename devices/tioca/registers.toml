@@ -8,12 +8,23 @@ public_from = ["census:"]
 [c]
 offset_macro = "bare"
 
+[spaces.maint_wrt]
+unit = "byte"
+doc = "Write views of the diagnostic RAM ports that share an address with a read view."
+
 [registers.id]
 offset = 0x0
 access = "r"
 width = 64
 grade = "established"
 doc = "Widget identification word (part 0xe020, manufacturer 0x24, revision A = 1 per the header constants). The kernel keeps the revision the firmware reports in the bus record, not a value read here, and uses it to select four workarounds named in the provider header. Name and offset are the vendor header's definition (struct member ca_id). Access r: inferred from the name and role (an identification word); Linux never reads it (the kernel takes the revision from the firmware's bus record); the SHub 1 PROM reads it as 4 bytes in its corelet scan and as 8 bytes in its klconfig builder and register dump, and tests the part and manufacturer. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xffffffff00000000
+
+[registers.id.fields]
+rev_num = { bits = [31, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+part_num = { bits = [27, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+mfg_num = { bits = [11, 1], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+read_one = { bits = [0, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.control1]
 offset = 0x8
@@ -25,6 +36,7 @@ reset = 0x000005f000000a7f
 reset_grade = "inferred"
 reset_from = "post-firmware reading, not a cold-reset value: Prism warm restart after a machine check, before the PROM set the bridge up (the contributor's unpublished reads; QEMU sgi-origami 6e48861c803c)"
 cite = "the contributor's unpublished reads of a Prism, SAL 5.02 (reported by QEMU sgi-origami 6e48861c803c; dumps not held): 0x05f0_0000_0800 with Linux up"
+rsvd = 0xfff00a0f00f0c000
 
 [registers.control1.fields]
 sys_big_end = { bits = [0, 0], grade = "established" }
@@ -56,6 +68,7 @@ reset = 0x611fff0c00000000
 reset_grade = "inferred"
 reset_from = "post-firmware reading, not a cold-reset value: Prism warm restart after a machine check, before the PROM set the bridge up (the contributor's unpublished reads; QEMU sgi-origami 6e48861c803c)"
 cite = "the contributor's unpublished reads of a Prism, SAL 5.02 (reported by QEMU sgi-origami 6e48861c803c; dumps not held): 0x6101_ff02_0000_0000 with Linux up"
+rsvd = 0x8ce000e00c000000
 
 [registers.control2.fields]
 agp_latency_to = { bits = [7, 0], grade = "established" }
@@ -83,6 +96,7 @@ reset = 0x406e
 reset_grade = "inferred"
 reset_from = "post-firmware reading, not a cold-reset value: Prism warm restart after a machine check, before the PROM set the bridge up (the contributor's unpublished reads; QEMU sgi-origami 6e48861c803c)"
 cite = "the contributor's unpublished reads of a Prism, SAL 5.02 (reported by QEMU sgi-origami 6e48861c803c; dumps not held): 0xff_406e after radeon ran"
+rsvd = 0xffffffffff008080
 
 [registers.status1.fields]
 corelet_id = { bits = [1, 0], grade = "established" }
@@ -102,6 +116,7 @@ reset = 0x0388c08080808000
 reset_grade = "inferred"
 reset_from = "post-firmware reading, not a cold-reset value: Prism warm restart after a machine check, before the PROM set the bridge up (the contributor's unpublished reads; QEMU sgi-origami 6e48861c803c)"
 cite = "the contributor's unpublished reads of a Prism, SAL 5.02 (reported by QEMU sgi-origami 6e48861c803c; dumps not held): the same in every dump"
+rsvd = 0xfc00000000000000
 
 [registers.status2.fields]
 gfx_credit_avail = { bits = [7, 0], grade = "established" }
@@ -121,6 +136,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "GART aperture. The provider writes size, page-size and enable bits plus the bus base in one 64-bit store: size field 0x3ff for 4 MiB, one bit fewer set per doubling down to 0x000 for 4 GiB (the field is the complement of the size in 4 MiB units); bit 1 set when the kernel page is 16 KiB; enable bits 0 (AGP) and 2 (PCI); the bus base ORed in unshifted (the base field starts at bit 22, and the base 0x80000000 falls inside it). The name is spelled aperature in the header. Name and offset are the vendor header's definition (struct member ca_gart_aperature). Software only writes it (one 64-bit store, last in GART setup, after the table is built). Writability: established. Readability and any bit that reads back differently: unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xff8
 
 [registers.gart_aperature.fields]
 gart_ap_enb_agp = { bits = [0, 0], grade = "established" }
@@ -135,6 +151,10 @@ access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_gfx_detach). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xfffffffffffffffe
+
+[registers.gfx_detach.fields]
+gfx_detach = { bits = [0, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.inta_dest_addr]
 offset = 0x38
@@ -142,6 +162,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes it when it allocates an interrupt for line A (vector in bits 63:56, Crosstalk address below)."
+rsvd = 0xc0000000000000
 
 [registers.inta_dest_addr.fields]
 int_dest_addr = { bits = [53, 3], grade = "established" }
@@ -153,6 +174,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_intb_dest_addr). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes it when it allocates an interrupt for line B (same form as line A)."
+rsvd = 0xc0000000000000
 
 [registers.intb_dest_addr.fields]
 int_dest_addr = { bits = [53, 3], grade = "established" }
@@ -164,6 +186,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_err_int_dest_addr). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes it with the kernel's error vector (0x35) and the Crosstalk address."
+rsvd = 0xc0000000000000
 
 [registers.err_int_dest_addr.fields]
 int_dest_addr = { bits = [53, 3], grade = "established" }
@@ -175,6 +198,7 @@ access = "r"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_int_status). Linux never touches this register. Access r: inferred, because the SHub 1 PROM only reads it (bit 0, after each protected configuration access) and the write-to-clear form is the alias at 0x58. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM reads bit 0 after every protected configuration access and treats a set bit as an error to clear."
+rsvd = 0xffffffffffc1000e
 
 [registers.int_status.fields]
 pci_err = { bits = [0, 0], grade = "established" }
@@ -202,6 +226,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Interrupt status write alias. The provider writes the GART fetch error bit here to clear it (the alias is the write-to-clear form of ca_int_status; the name says alias, the clear role is the provider's use). Name and offset are the vendor header's definition (struct member ca_int_status_alias). The provider writes the single bit it wants cleared to this register to drop residual GART fetch errors before unmasking. That a written 1 clears the matching status bit is inferred from the provider's own comment (clear residual errors first); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes all ones while attaching, and 1 before and after each protected configuration access."
+rsvd = 0xffffffffffc1000e
 
 [registers.int_status_alias.fields]
 pci_err = { bits = [0, 0], grade = "established" }
@@ -229,6 +254,7 @@ access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_mult_error). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xffffffffffc1000e
 
 [registers.mult_error.fields]
 pci_err = { bits = [0, 0], grade = "established" }
@@ -256,6 +282,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Multiple-error write alias. The provider writes the GART fetch error bit here to clear it, together with the status alias. Name and offset are the vendor header's definition (struct member ca_mult_error_alias). The provider writes the single bit it wants cleared here beside the status alias write. That a written 1 clears the bit in the multiple-error register is inferred from the provider's comment; readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes all ones while attaching."
+rsvd = 0xffffffffffc1000e
 
 [registers.mult_error_alias.fields]
 pci_err = { bits = [0, 0], grade = "established" }
@@ -283,6 +310,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_first_error). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0 while attaching."
+rsvd = 0xffffffffffc1000e
 
 [registers.first_error.fields]
 pci_err = { bits = [0, 0], grade = "established" }
@@ -314,6 +342,7 @@ reset = 0x3edff1
 reset_grade = "inferred"
 reset_from = "post-firmware reading, not a cold-reset value: Prism warm restart after a machine check, before the PROM set the bridge up (the contributor's unpublished reads; QEMU sgi-origami 6e48861c803c)"
 cite = "the contributor's unpublished reads of a Prism, SAL 5.02 (reported by QEMU sgi-origami 6e48861c803c; dumps not held): 0x14_c000 with Linux up"
+rsvd = 0xffffffffffc1000e
 
 [registers.int_mask.fields]
 pci_err = { bits = [0, 0], grade = "established" }
@@ -341,6 +370,7 @@ access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xffffffffe000e000
 
 [registers.crm_pkterr_type.fields]
 crm_pkterr_sberr_hdr = { bits = [0, 0], grade = "established" }
@@ -376,6 +406,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_crm_pkterr_type_alias). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes all ones while attaching."
+rsvd = 0xffffffffe000e000
 
 [registers.crm_pkterr_type_alias.fields]
 crm_pkterr_sberr_hdr = { bits = [0, 0], grade = "established" }
@@ -411,6 +442,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_1). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0 while attaching."
+rsvd = 0x7ffffff000000000
 
 [registers.crm_ct_error_detail_1.fields]
 pkt_type = { bits = [3, 0], grade = "established" }
@@ -430,6 +462,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_crm_ct_error_detail_2). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0 while attaching."
+rsvd = 0xff00000000000000
 
 [registers.crm_ct_error_detail_2.fields]
 pkt_addr = { bits = [55, 3], grade = "established" }
@@ -440,6 +473,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_crm_tnumto). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0 while attaching."
+rsvd = 0xfffffffffffffe00
 
 [registers.crm_tnumto.fields]
 crm_tnumto_val = { bits = [7, 0], grade = "established" }
@@ -451,6 +485,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_gart_err). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0 while attaching."
+rsvd = 0xffffff000000000c
 
 [registers.gart_err.fields]
 gart_err_source = { bits = [1, 0], grade = "established" }
@@ -462,6 +497,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_pcierr_type). Linux never touches this register. Access rw: the SHub 1 PROM reads and writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0 before every protected configuration access and, after an error bit, expects bit 47 (master abort) among bits 49:40 before it clears it."
+rsvd = 0xfffc000000000000
 
 [registers.pcierr_type.fields]
 pcierr_data = { bits = [31, 0], grade = "established" }
@@ -485,12 +521,19 @@ width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0 while attaching and after an error."
 
+[registers.pcierr_addr.fields]
+pcierr_addr = { bits = [63, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.pci_rd_buf_flush]
 offset = 0xd8
 access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_pci_rd_buf_flush). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xfffffffffffffffc
+
+[registers.pci_rd_buf_flush.fields]
+pci_rd_buf_flush = { bits = [1, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.pci_dma_addr_extn]
 offset = 0xe0
@@ -498,6 +541,8 @@ access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_pci_dma_addr_extn). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xffffffffe0000cc0
+notes = "The IST table (design revision 01) gives a 14-bit node_id at 25:12. The kernel header of the shipped part defines 27:12, which is kept."
 
 [registers.pci_dma_addr_extn.fields]
 upper_node_offset = { bits = [5, 0], grade = "established" }
@@ -511,6 +556,8 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "AGP DMA address extension. The 48-bit direct AGP DMA path reads it and requires its node-id field to equal the upper node bits of the target; the node-id field is 16 bits wide at bit 20, which overlaps the pio-mem-type bit 28 the header also names (see the unit page). Name and offset are the vendor header's definition (struct member ca_agp_dma_addr_extn). The 48-bit direct AGP path reads it (established), so it is readable. Whether software or firmware writes it is not shown by the code read; rw stays as the widest access, write direction unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xfffffff000000000
+notes = "The IST table (design revision 01) gives node_id at 25:20 and pio_mem_type at 28. The kernel header of the shipped part defines a node id at 35:20, which is kept."
 
 [registers.agp_dma_addr_extn.fields]
 agp_dma_node_id = { bits = [35, 20], grade = "established" }
@@ -522,6 +569,9 @@ width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_force_inta). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
 
+[registers.force_inta.fields]
+force_inta = { bits = [63, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.force_intb]
 offset = 0xf8
 access = "unknown"
@@ -529,12 +579,16 @@ width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_force_intb). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
 
+[registers.force_intb.fields]
+force_intb = { bits = [63, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.debug_vector_sel]
 offset = 0x100
 access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_debug_vector_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xf000000000000000
 
 [registers.debug_vector_sel.fields]
 debug_mn_vsel = { bits = [3, 0], grade = "established" }
@@ -559,6 +613,7 @@ access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_debug_mux_core_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0x8888888888888888
 
 [registers.debug_mux_core_sel.fields]
 debug_msel0 = { bits = [2, 0], grade = "established" }
@@ -584,6 +639,7 @@ access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_debug_mux_pci_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0x8888888888888888
 
 [registers.debug_mux_pci_sel.fields]
 debug_msel0 = { bits = [2, 0], grade = "established" }
@@ -609,6 +665,7 @@ access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_debug_domain_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xfffffffffffffffc
 
 [registers.debug_domain_sel.fields]
 debug_domain_l = { bits = [0, 0], grade = "established" }
@@ -620,6 +677,7 @@ access = "rw"
 width = 64
 grade = "established"
 doc = "GART table pointer. The provider stores the coretalk address of the page table ORed with 1 (bit 0 valid). Table entries are 8 bytes: the coretalk page address shifted right 12, with bit 63 set for valid. Name and offset are the vendor header's definition (struct member ca_gart_ptr_table). Software only writes it (the table's coretalk address ORed with 1, last store of GART setup). Writability: established. Readability: unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0xff00000000000ffe
 
 [registers.gart_ptr_table.fields]
 gart_ptr_val = { bits = [0, 0], grade = "established" }
@@ -633,10 +691,487 @@ access = "unknown"
 width = 64
 grade = "established"
 doc = "Name and offset are the vendor header's definition (struct member ca_gart_tlb_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none."
+rsvd = 0x7f00000000000000
 
 [registers.gart_tlb_addr.fields]
 gart_tlb_addr = { bits = [55, 0], grade = "established" }
 gart_tlb_entry_val = { bits = [63, 63], grade = "established" }
+
+[registers.maint_rd_gfx0]
+offset = 0x10000
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_gfx0.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+rd_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_gfx0]
+offset = 0x10000
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_gfx0.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+wrt_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_gfx1]
+offset = 0x10008
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_gfx1.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+rd_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_gfx1]
+offset = 0x10008
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_gfx1.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+wrt_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_gfx2]
+offset = 0x10010
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_gfx2.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+wrt_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_gfx2]
+offset = 0x10010
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_gfx2.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+wrt_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_gfx3]
+offset = 0x10018
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_gfx3.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+rd_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_gfx3]
+offset = 0x10018
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_gfx3.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+wrt_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_wd_buff0]
+offset = 0x20000
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_wd_buff0.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+rd_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_wd_buff0]
+offset = 0x20000
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_wd_buff0.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 14], grade = "established" }
+wrt_addr = { bits = [13, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_wd_buff1]
+offset = 0x20008
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_wd_buff1.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+rd_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_wd_buff1]
+offset = 0x20008
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_wd_buff1.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 14], grade = "established" }
+wrt_addr = { bits = [13, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_wd_buff2]
+offset = 0x20010
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_wd_buff2.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+rd_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_wd_buff2]
+offset = 0x20010
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_wd_buff2.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 14], grade = "established" }
+wrt_addr = { bits = [13, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_wd_buff3]
+offset = 0x20018
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_wd_buff3.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+rd_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_wd_buff3]
+offset = 0x20018
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_wd_buff3.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 14], grade = "established" }
+wrt_addr = { bits = [13, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_op_queue]
+offset = 0x20028
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_op_queue.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 13], grade = "established" }
+rd_addr = { bits = [12, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_be_buff0]
+offset = 0x20030
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_be_buff0.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 13], grade = "established" }
+rd_addr = { bits = [12, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_be_buff1]
+offset = 0x20038
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_be_buff1.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+rd_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_rmt]
+offset = 0x24000
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_rmt.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+rd_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_rd_buff0]
+offset = 0x30000
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_rd_buff0.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 13], grade = "established" }
+rd_addr = { bits = [12, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_rd_buff0]
+offset = 0x30000
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_rd_buff0.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+wrt_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_rd_buff1]
+offset = 0x30008
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_rd_buff1.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 13], grade = "established" }
+rd_addr = { bits = [12, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_rd_buff1]
+offset = 0x30008
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_rd_buff1.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 13], grade = "established" }
+wrt_addr = { bits = [12, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_rd_buff2]
+offset = 0x30010
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_rd_buff2.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 13], grade = "established" }
+rd_addr = { bits = [12, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_rd_buff2]
+offset = 0x30010
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_rd_buff2.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 13], grade = "established" }
+wrt_addr = { bits = [12, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_rd_rd_buff3]
+offset = 0x30018
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_rd_rd_buff3.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 13], grade = "established" }
+rd_addr = { bits = [12, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_rd_buff3]
+offset = 0x30018
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+space = "maint_wrt"
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_rd_buff3.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 13], grade = "established" }
+wrt_addr = { bits = [12, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
+
+[registers.maint_wrt_rmt]
+offset = 0x34000
+access = "unknown"
+width = 64
+grade = "established"
+cite = "tio_01_mmrs.pm sha256 73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11"
+rsvd = 0xffffffffff000000
+from = "hwr2perl register table tio_01_mmrs.pm"
+
+[registers.maint_wrt_rmt.fields]
+pio_dest = { bits = [23, 16], grade = "established" }
+mbz = { bits = [15, 15], grade = "established" }
+wrt_addr = { bits = [14, 6], grade = "established" }
+sel_ram = { bits = [5, 3], grade = "established" }
+rsvd_zero = { bits = [2, 0], grade = "established" }
 
 [constants]
 PART_NUMBER = { value = 0xe020, grade = "established", from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tioca.h (TIOCA_PART_NUM)", doc = "Widget part number of the TIOCA. Manufacturer number 0x24, revision A is 1." }

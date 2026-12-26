@@ -2,11 +2,16 @@
 <!-- generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b2221cb33a84addd8930dbc46267a524e7efcf58ec9758889cebd75df0ee751c -->
+<!-- input sha256 062845e3cacf5f5a5318bdf82ceedc73e6befbfaf9b2d64a3a4e4eb623ff0677 -->
 <genxml unit="tioca" prefix="TIOCA" title="TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it">
   <doc>Names, offsets and bit fields are the definitions of SGI's Linux Altix platform code (header, AGP and PCI provider, v5.3). The TIOCA's own register specification is not held. The header gives no access direction and no reset value for any register. Each row states its access and the grade of that reading from what the provider does. The reset values given are warm-restart readings of a real Prism, not cold-reset values.</doc>
+  <space name="maint_wrt" unit="byte"/>
   <struct name="ID" size="8" grade="established" register="yes" offset="0x0" access="r" reset="unknown">
     <doc>Widget identification word (part 0xe020, manufacturer 0x24, revision A = 1 per the header constants). The kernel keeps the revision the firmware reports in the bus record, not a value read here, and uses it to select four workarounds named in the provider header. Name and offset are the vendor header's definition (struct member ca_id). Access r: inferred from the name and role (an identification word); Linux never reads it (the kernel takes the revision from the firmware's bus record); the SHub 1 PROM reads it as 4 bytes in its corelet scan and as 8 bytes in its klconfig builder and register dump, and tests the part and manufacturer. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
+    <field name="rev_num" start="28" size="4" type="uint" grade="established"/>
+    <field name="part_num" start="12" size="16" type="uint" grade="established"/>
+    <field name="mfg_num" start="1" size="11" type="uint" grade="established"/>
+    <field name="read_one" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="CONTROL1" size="8" grade="established" register="yes" offset="0x8" access="rw" reset="0x5f000000a7f">
     <doc>Control 1. The provider sets bit 42 (AGP DMA operation combining delay enable; a provider comment ties it to PV895469 with a question mark) when it initialises the GART, and sets bit 6 (AGP fast write enable) when every function on the bus supports fast writes. Everything else is untouched. Name and offset are the vendor header's definition (struct member ca_control1). Access rw: established from software, because the provider changes single bits by reading the register back and writing it (read-modify-write).</doc>
@@ -78,6 +83,7 @@
   </struct>
   <struct name="GFX_DETACH" size="8" grade="established" register="yes" offset="0x30" access="unknown" reset="unknown">
     <doc>Name and offset are the vendor header's definition (struct member ca_gfx_detach). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
+    <field name="gfx_detach" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="INTA_DEST_ADDR" size="8" grade="established" register="yes" offset="0x38" access="rw" reset="unknown">
     <doc>Name and offset are the vendor header's definition (struct member ca_inta_dest_addr). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes it when it allocates an interrupt for line A (vector in bits 63:56, Crosstalk address below).</doc>
@@ -323,9 +329,11 @@
   </struct>
   <struct name="PCIERR_ADDR" size="8" grade="established" register="yes" offset="0xb8" access="rw" reset="unknown">
     <doc>Name and offset are the vendor header's definition (struct member ca_pcierr_addr). Linux never touches this register. Access rw: the SHub 1 PROM writes it (established); readability is unknown, so rw stays as the widest access. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0 while attaching and after an error.</doc>
+    <field name="pcierr_addr" start="0" size="64" type="uint" grade="established"/>
   </struct>
   <struct name="PCI_RD_BUF_FLUSH" size="8" grade="established" register="yes" offset="0xd8" access="unknown" reset="unknown">
     <doc>Name and offset are the vendor header's definition (struct member ca_pci_rd_buf_flush). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
+    <field name="pci_rd_buf_flush" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="PCI_DMA_ADDR_EXTN" size="8" grade="established" register="yes" offset="0xe0" access="unknown" reset="unknown">
     <doc>Name and offset are the vendor header's definition (struct member ca_pci_dma_addr_extn). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
@@ -340,9 +348,11 @@
   </struct>
   <struct name="FORCE_INTA" size="8" grade="established" register="yes" offset="0xf0" access="unknown" reset="unknown">
     <doc>Name and offset are the vendor header's definition (struct member ca_force_inta). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
+    <field name="force_inta" start="0" size="64" type="uint" grade="established"/>
   </struct>
   <struct name="FORCE_INTB" size="8" grade="established" register="yes" offset="0xf8" access="unknown" reset="unknown">
     <doc>Name and offset are the vendor header's definition (struct member ca_force_intb). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
+    <field name="force_intb" start="0" size="64" type="uint" grade="established"/>
   </struct>
   <struct name="DEBUG_VECTOR_SEL" size="8" grade="established" register="yes" offset="0x100" access="unknown" reset="unknown">
     <doc>Name and offset are the vendor header's definition (struct member ca_debug_vector_sel). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
@@ -414,6 +424,209 @@
     <doc>Name and offset are the vendor header's definition (struct member ca_gart_tlb_addr). Software never touches this register in the code read, so access direction is unknown. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
     <field name="gart_tlb_entry_val" start="63" size="1" type="uint" grade="established"/>
     <field name="gart_tlb_addr" start="0" size="56" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_GFX0" size="8" grade="established" register="yes" offset="0x10000" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_GFX1" size="8" grade="established" register="yes" offset="0x10008" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_GFX2" size="8" grade="established" register="yes" offset="0x10010" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_GFX3" size="8" grade="established" register="yes" offset="0x10018" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_WD_BUFF0" size="8" grade="established" register="yes" offset="0x20000" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_WD_BUFF1" size="8" grade="established" register="yes" offset="0x20008" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_WD_BUFF2" size="8" grade="established" register="yes" offset="0x20010" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_WD_BUFF3" size="8" grade="established" register="yes" offset="0x20018" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_OP_QUEUE" size="8" grade="established" register="yes" offset="0x20028" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="13" size="3" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="7" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_BE_BUFF0" size="8" grade="established" register="yes" offset="0x20030" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="13" size="3" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="7" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_BE_BUFF1" size="8" grade="established" register="yes" offset="0x20038" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_RMT" size="8" grade="established" register="yes" offset="0x24000" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_RD_BUFF0" size="8" grade="established" register="yes" offset="0x30000" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="13" size="3" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="7" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_RD_BUFF1" size="8" grade="established" register="yes" offset="0x30008" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="13" size="3" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="7" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_RD_BUFF2" size="8" grade="established" register="yes" offset="0x30010" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="13" size="3" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="7" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_RD_RD_BUFF3" size="8" grade="established" register="yes" offset="0x30018" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="13" size="3" type="uint" grade="established"/>
+    <field name="rd_addr" start="6" size="7" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_RMT" size="8" grade="established" register="yes" offset="0x34000" access="unknown" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_GFX0" size="8" grade="established" register="yes" offset="0x10000" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_GFX1" size="8" grade="established" register="yes" offset="0x10008" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_GFX2" size="8" grade="established" register="yes" offset="0x10010" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_GFX3" size="8" grade="established" register="yes" offset="0x10018" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_WD_BUFF0" size="8" grade="established" register="yes" offset="0x20000" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="14" size="2" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="8" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_WD_BUFF1" size="8" grade="established" register="yes" offset="0x20008" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="14" size="2" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="8" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_WD_BUFF2" size="8" grade="established" register="yes" offset="0x20010" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="14" size="2" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="8" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_WD_BUFF3" size="8" grade="established" register="yes" offset="0x20018" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="14" size="2" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="8" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_RD_BUFF0" size="8" grade="established" register="yes" offset="0x30000" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="15" size="1" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="9" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_RD_BUFF1" size="8" grade="established" register="yes" offset="0x30008" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="13" size="3" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="7" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_RD_BUFF2" size="8" grade="established" register="yes" offset="0x30010" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="13" size="3" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="7" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="MAINT_WRT_RD_BUFF3" size="8" grade="established" register="yes" offset="0x30018" access="unknown" space="maint_wrt" reset="unknown">
+    <field name="pio_dest" start="16" size="8" type="uint" grade="established"/>
+    <field name="mbz" start="13" size="3" type="uint" grade="established"/>
+    <field name="wrt_addr" start="6" size="7" type="uint" grade="established"/>
+    <field name="sel_ram" start="3" size="3" type="uint" grade="established"/>
+    <field name="rsvd_zero" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <constant name="AGP_DIRECT_BASE" value="0x40000000" grade="established"/>
   <constant name="AGP_DMA_PIO_MEM_TYPE" value="0x10000000" grade="established"/>
