@@ -1092,6 +1092,12 @@ Checked against SGI's Linux 2.4 ia64 SN2 MMR headers, the SAL 5.04 image and two
 - **Patents.** US 6,678,798 (node controller read-latency, speculative reply) and US 6,751,698 (SN1 Bedrock) are in our holdings. 6,678,798 describes the SHub-style node controller (processor interface, memory directory, network, I/O, local block, crossbar), NACK-based non-blocking protocol, and the timed I/O read after which a missing invalidate acknowledgment is ignored; the three pages read (front page and the first two of the description) name no registers, so it explains what the speculative and IVACK controls are about but not what clearing the coherence enable does at the chip. The Bedrock patent is another chip and its source map in our holdings says it is not a register map; it was not read through. Neither states what a write to this register does. The effect stays inferred.
 - **Not yet checked.** The write helper at `0xffa0c560`, the SHub 2 overlay's `SH2_CRB_MESSAGE_CONTROL` name, and the "SAL_B" users of the NACK, prescale and skid registers. URLs: none read outside our holdings.
 
+## EEPROM area reads start at the area
+
+An area read returns the area from its own first byte, with no FRU common header before it, which is what the parser
+below expects. That the "bytes left" count covers the area alone is inferred, as is that the PROM re-reads a record it
+rejects (the QEMU `sgi-origami` commit e085f3a35bd0, from model runs).
+
 ## Request frame grammar and identity replies
 
 Checked for the frame grammar and the `0x0003`, `0x0002` and `0x000e` replies in Ghidra, with Capstone and `objdump` as cross-checks. Images: `shub1snprom.bin` (sha256 `51ccf9ad830b...`), the 1.62.1 and 1.38.4 `/stand/sysco/bin/l1` programs (sha256 `22cb6287...` and `f652c04c...`).
