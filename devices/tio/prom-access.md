@@ -137,7 +137,7 @@ them except where the image prints one.
 | `0x901d0100` | R | L1 state word: bits 15:8 returned by the chip-info method (`0xff4a9320`); also read by slot `0x250` | established (access), inferred (meaning from the SHub 1 page) |
 | `0x901d0180`, `0x901d0188` | R, W, RMW | a bit-set register pair. Before a change the PROM calls `0xff4b1720` with `0x901d0188` and a count of 1,000,000, after it `0xff4b1770`, which writes 0 to `0x901d0180`, which reads as a lock and release (inferred). Slots `0xc8` to `0x100` test, set and clear single bits of `0x901d0188` (position n or n + 32) and one waits for a bit to clear with a timeout | established (access), unknown (meaning) |
 | `0x90000300`, `0x90000480`, `0x90000500` | W | interrupt target set in early init (above) | established |
-| `0x90000980`, `0x90000a00` | W, RMW | interrupt destination `(pid << 4) | 0x0e90_0000_0000_0000` and its enable bits 13 and 16 (slots `0x228`, `0x248`, `0x250`) | established (access), inferred (meaning) |
+| `0x90000980`, `0x90000a00` | W, RMW | interrupt destination `(pid << 4) | 0x0e90_0000_0000_0000` and the enables of the [controller link interrupt](#the-controller-link-interrupt-vector-0xe9), bits 13 and 16 | established |
 | `0x90010000`, `0x90010008` | R, W | status, with bits 0, 2 and 3 treated as pending (`& 0xd`) in slots `0x2c0` and `0x2c8`; `0x90010008` is written with the pending bits that were handled (slot `0x2c8`) and `0x0090_0000` in slot `0x228` | established (access), inferred (meaning) |
 | `0x90010080`, `0x90010088` | R, W | the second copy of the same pair, `0x90010088` := `0x0090_0000` | established (access), inferred (meaning) |
 | `0x90038080`, `0x90038180` | R | read by the status helper `0xff4a47b0`; the base `0x9003_8000` is the system-controller word link ([word-link page](word-link-shub1.md#register-contract), SHub 1 firmware; the SHub 2 copy is not re-read there) | established (access), unknown (meaning) |
@@ -205,11 +205,7 @@ passes and the CX set-up `0xff492850` returns 0; otherwise the scan records id 0
 - **Slot `0x228` L1-word step** (`0xff4a5010`, same slot in the SHub 1 image at `0xffa90430`): before the target writes it does a read-modify-write of `0x901d0100`
   (`& 0x83ffffffffffffff | 0x1c00000000000000`, `0xff4a5216`, `0xff4a5236`) and tests the cpuid[2] signature `0xaeeeeeee8badbeef` (`0xff4a5276`); the SHub 1 image stores 0 to
   `0x9003_8180` on the not-equal path, and the SHub 2 code calls `0xff4a4400` at the same point (`0xff4a52bc`); that this is the same store was not decoded here.
-- **Second target.** Slot `0x228` writes `0x90000980` := `(pid << 4) | 0x0e90_0000_0000_0000` (vector `0xe9`), `0x90000a00` := 0 and
-  `0x90010008`, `0x90010088` := `0x0090_0000`. Slots `0x248` and `0x250` set or clear bit 13 or bit 16 of `0x90000a00`. When enabling,
-  and when the status helper reports a pending source, the PROM sends one message itself: a store to the target SHub's register at global
-  offset `0x1000_0380` (`0x3_1000_0380 | target << (40 - V)`) with `(pid << 4) | 0x8e90_0000_0000_0000` (read in the decompiler only;
-  inferred). The register `0x1000_0380` on a SHub is `SH2_IPI_INT` (Linux v5.3 `shub_mmr.h`), and the value is an interrupt message with vector `0xe9` ([the SHub 2 reading of the same send](../shub/shub2.md)).
+- **Second target.** Slot `0x228` also sets up the interrupt of the TIO's own controller link ([the console interrupt](#the-controller-link-interrupt-vector-0xe9)).
 - **Bridge interrupts are allocated by the SAL runtime, not by TIO registers.** The call `SN_SAL_IOIF_INTERRUPT` (`0x0200004a`, `0xff544130`)
   dispatches alloc (`+0x28`), free (`+0x30`) and redirect (`+0x38`) through a per-widget provider object found from the node record (offset `0x958`,
   `0x30` bytes per widget); which functions those are was identified later: the TIO hub provider's allocate, free and redirect (`0xff59b0d0`, `0xff59b3a0`, `0xff59b560`), and the address a bridge writes is a slot of the TIO's own interrupt block ([bridge interrupts](bridge-interrupts-prom.md)). (The bridge-type tables `0xff650910`, `0xff6509f8` and `0xff650ac8`, for
@@ -220,6 +216,24 @@ passes and the CX set-up `0xff492850` returns 0; otherwise the scan records id 0
 - Linux's own TIO-side expectations are on [the TIO page](README.md#interrupts-established-unless-marked). The kernel's error handler makes one
   SAL call and panics on a non-zero result, so a model that returns success from `SN_SAL_HUB_ERROR_INTERRUPT` (`0x02000060`) is enough
   for Linux; the PROM-side handler for it is read in [what the SHub 2 firmware decodes](README.md#what-the-shub-2-firmware-decodes-for-sn_sal_hub_error_interrupt-established).
+
+## The controller link interrupt (vector `0xe9`)
+
+The TIO's word link at `0x9003_8000` can interrupt a processor with vector `0xe9`, Linux's `SGI_UART_VECTOR`. It is not where the OS console of a SHub 2 system comes from: the runtime console calls work on the calling processor's own node object, and a node with processors is a SHub, whose [link and event bits are its own](../shub/shub2.md#the-console-interrupt) (inferred). Read for this section with `ia64-linux-gnu-objdump` from `shub2snprom.bin` 10.54 (flat at `0xff400000`) and from the SAL runtime ELF it carries gzipped at image offset `0x277000`; "runtime" addresses are that ELF's, with its own symbols.
+
+| PROM | Runtime | What it does |
+|---|---|---|
+| `0xff4a5010` | `sc_tio_init` `0x688f0` | `0x9000_0980` := vector `0xe9` in bits 59:52, processor id in 19:4; `0x9000_0a00` := 0; `0x9001_0008` and `0x9001_0088` := `0x90_0000` |
+| `0xff4a47b0` | `0x68090` | pending test. Receive: `0x9003_8180` bit 0 set, or bit 20 of `0x9001_0000` or `0x9001_0080`. Transmit: `0x9003_8080` bit 0 clear, or bit 23 of either |
+| `0xff4a4d10` | `0x685f0` | stores bit 20 and bit 23, for what the test found, to `0x9001_0008` and `0x9001_0088` |
+| `0xff4a5ac0` | `sc_tio_rxintr` `0x693a0` | sets or clears bit 13 of `0x9000_0a00`; on setting it with a receive source pending, sends the message below |
+| `0xff4a5f30` | `sc_tio_txintr` `0x69810` | the same for bit 16 and the transmit source |
+
+- **Enables (established).** SGI's register table names bit 13 `L1_TO_ASIC` and bit 16 `ASIC_TO_L1` in [`local_int5_enable`](registers.md), and event bits 20 and 23 the matching pending bits.
+- **What sets a pending bit (inferred).** Bit 20 when the controller delivers a receive word, bit 23 when it has taken the transmit word and the transmitter goes idle. No code or table states the condition.
+- **Clearing (established as code, inferred as hardware behaviour).** A one written to either alias clears that bit; `0x90_0000` clears both. The receive status word is cleared separately, by storing 0 to `0x9003_8180` after the word is read.
+- **Sending again (unknown).** The firmware sends the message itself when it enables a source that is already pending, so it does not count on the chip to do that. Neither it nor Linux re-sends after an acknowledge. Whether the chip sends on a level is not shown.
+- **The message.** The firmware's own send is a store to `SH2_IPI_INT` (node offset `0x1000_0380`) of the target SHub: `0x8e90_0000_0000_0000 | pid << 4`, that is send, vector `0xe9`, type 0 (established). The target comes from a record in the PROM's memory (runtime `0x67ce0`; its choice was not decoded). The chip's own message is described by `local_int5_config`, which has no node field; that it goes to the node in [`int_node_id_config`](registers.md) (`0x9000_0300`) and arrives like that store is inferred from SGI's register table and the matching fields.
 
 ## What Linux needs for the Prism AGP aperture through a TIOCA (established as code, from the kernel pages)
 

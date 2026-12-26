@@ -447,6 +447,20 @@ Each position below is a deposit, mask or bit test the code performs at the name
 
 **Interrupt messages.** `SH2_IPI_INT` (`0x1000_0380`) takes that `pid` in bits 19:4. An interrupt from a bridge behind a TIO [arrives as such a message](../tio/bridge-interrupts-prom.md#delivery-to-a-shub-2-processor) (inferred).
 
+## The console interrupt
+
+The SHub 2 has its own controller link at `0x1003_8000`, and Linux's console interrupt comes from it. Linux takes vector `0xe9` (`SGI_UART_VECTOR`) and reaches the hardware only through firmware calls: `SN_SAL_CONSOLE_INTR` (`0x0200_0027`) turns the receive interrupt on and reads the status, `SN_SAL_CONSOLE_XMIT_CHARS` (`0x0200_002a`) queues output, which makes the firmware enable the transmit interrupt, and `SN_SAL_CONSOLE_READC` (`0x0200_002b`) reads input. Its interrupt acknowledge clears only event bits 20, 28, 29 and 30, so the firmware's status call is what clears the link's bits (established: Linux `sn_console.c` and `irq.c`; the runtime's `salruntime_console_intr` and `sc_rt_cons_intr`). The same routines exist for a [TIO's link](../tio/prom-access.md#the-controller-link-interrupt-vector-0xe9).
+
+| PROM | Runtime | What it does |
+|---|---|---|
+| `0xff4a7a20` | `sc_shub2_init` `0x6ad20` | `0x1000_0d80` := vector `0xe9` in bits 59:52, processor id in 19:4; `0x1000_0e00` := 0; `0x1001_0008` and `0x1001_0088` := `0x1_8000_0000` |
+| `0xff4a71c0` | `0x6a4c0` | pending test. Receive: `0x1003_8180` bit 0 set, or bit 32 of `0x1001_0000` or `0x1001_0080`. Transmit: `0x1003_8080` bit 0 clear, or bit 31 of either |
+| `0xff4a7720` | `0x6aa20` | stores bit 32 and bit 31, for what the test found, to `0x1001_0008` and `0x1001_0088` |
+| `0xff4a84d0` | `sc_shub2_rxintr` `0x6b7d0` | sets or clears bit 17 of `0x1000_0e00`; on setting it with a receive source pending, stores `0x8e90_0000_0000_0000 \| pid << 4` to `0x1000_0380` (`SH2_IPI_INT`) |
+| `0xff4a8960` | `sc_shub2_txintr` `0x6bc60` | the same for bit 16 and the transmit source |
+
+Runtime addresses are those of the SAL runtime ELF the image carries gzipped at offset `0x277000`. The bit names (`L1_TO_ASIC` 17 and 32, `ASIC_TO_L1` 16 and 31) are in SGI's register table and agree with the code (established). That a receive word arriving sets bit 32 and a transmitter going idle sets bit 31, and that the chip then sends the `local_int9_config` message itself, is inferred: without that, output queued past the first word would never leave. Whether the chip also sends for a source that stays pending is unknown; the firmware sends that case itself when it enables. That the console object is the boot node's own SHub is inferred from the per-node object the runtime takes and the console set-up in [`main`](#main-0xff42b9c0-from-the-node-election-to-the-first-console-message).
+
 ## TLB purge (PTC)
 
 The register layout is under `ptc` in [registers.shub2.md](registers.shub2.md#register-ptc). Everything here about the chip is **inferred** from how the Linux kernel drives it; the kernel lines themselves are read in full.
