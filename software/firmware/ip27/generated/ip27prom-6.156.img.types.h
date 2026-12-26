@@ -29,3 +29,5 @@ struct lboard_s;
 typedef struct lboard_s lboard_t;
 struct klinfo_s;
 typedef struct klinfo_s klinfo_t;
+typedef unsigned int undefined4;
+typedef unsigned long long undefined8;

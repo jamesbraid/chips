@@ -30,3 +30,4 @@ struct _FILEINFORMATION;
 typedef struct _FILEINFORMATION FILEINFORMATION;
 struct _SYSTEMID;
 typedef struct _SYSTEMID SYSTEMID;
+typedef unsigned int undefined4;
