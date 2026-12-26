@@ -786,6 +786,24 @@ rule, and none was found in the PROM code on this path (**unknown** for hardware
 modified by the II). The lane rule lives in the PIC: Device(n) bit 13 for the device windows and Control bit 22 for the memory alias. Sizes 1, 2, 4 and 8 occur: the PROM uses 4-byte widget accesses and 8-byte II register accesses, EFI
 a 2-byte store through a big window. The swap rules that matter are the PIC's own, in [the PIC page](../pic/README.md#pic-widget-space-and-pio-windows).
 
+**SHub 2 transfer engines.** The engine on SHub 2 writes its final control word to the notification address when the
+notify bit is set; Linux waits for that word to change and tests bit 16 (inferred from Linux, as used by the QEMU
+`sgi-origami` commit 7ac8773fe589; not seen on hardware).
+
+## Read on a real Altix 350
+
+From the same Altix 350 at the EFI shell on SAL 4.56 as [the SHub readings](../shub/README.md#read-on-a-real-altix-350),
+reported by the QEMU `sgi-origami` commit b76609681f83 (dumps not held here):
+
+- The widget identity reads `0x3c12_0049`: revision 3, part `0xc120`, manufacturer `0x24` (established).
+- The I/O interface reports itself at Crosstalk widget `0xb` (established). Whether the PROM or the hardware chooses it
+  is unknown.
+- The big window table entries keep only bits 12:8 and 4:0 (established).
+- The PIO request blocks (`IPRB`) do not keep bit 43 of the overflow count in 47:43 (established); that bits 47:44 behave
+  the same is inferred.
+- The I/O interface's local and global routing table entries keep only the valid bit and bits 5:0: the PROM's `0xf0f`
+  reads back as `0xf` (established).
+
 ## Consistency with Bedrock
 
 Compared by script, register by register, with [bedrock_ii](../bedrock_ii/registers.toml) (repeated registers expanded): outside the
