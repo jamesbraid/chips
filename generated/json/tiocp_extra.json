@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "11f87d67648250748efa0557e3091fcd29937fc879c35edb7bda8e7a07b6c989",
+ "input_sha256": "4f41af20f3d1ab3adc3d31c23db723e5e5be9b697da0f9811b454881c0e8f2d6",
  "schema": "defs-flat/1",
  "source": "devices/tiocp/registers-extra.toml",
  "profile": "public",
@@ -21,6 +21,46 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "stat.tx_req_credit_cnt",
+   "hi": 43,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "stat.tx_rsp_credit_cnt",
+   "hi": 39,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "stat.pci_x_speed",
+   "hi": 35,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "stat.pci_x_active",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "stat.rx_req_credit_cnt",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "err_upper",
    "offset": 16,
@@ -30,6 +70,14 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "err_upper.upp_addr",
+   "hi": 21,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -47,6 +95,14 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "intr_upper.upp_addr",
+   "hi": 21,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "tst_pin_ctrl",
    "offset": 112,
@@ -56,6 +112,70 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "tst_pin_ctrl.nib7_sel",
+   "hi": 15,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "tst_pin_ctrl.nib6_sel",
+   "hi": 13,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "tst_pin_ctrl.nib5_sel",
+   "hi": 11,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "tst_pin_ctrl.nib4_sel",
+   "hi": 9,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "tst_pin_ctrl.nib3_sel",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "tst_pin_ctrl.nib2_sel",
+   "hi": 5,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "tst_pin_ctrl.nib1_sel",
+   "hi": 3,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "tst_pin_ctrl.nib0_sel",
+   "hi": 1,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -73,6 +193,54 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "pci_err_upper.pci_cmd",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "pci_err_upper.pci_dac",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "pci_err_upper.pci_dev_master",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "pci_err_upper.pci_vdev",
+   "hi": 25,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "pci_err_upper.pci_dev_num",
+   "hi": 23,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "pci_err_upper.pci_uaddr_err",
+   "hi": 21,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "buf_addr_match_upper",
    "offset": 768,
@@ -82,6 +250,78 @@
    "stride": 16,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_upper.filled",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_upper.armed",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_upper.flush",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_upper.xerr",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_upper.pkterr",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_upper.timeout",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_upper.prefetch",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_upper.precise",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_upper.upp_addr",
+   "hi": 21,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -99,6 +339,86 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.filled",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.armed",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.flush",
+   "hi": 61,
+   "lo": 61,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.xerr",
+   "hi": 60,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.pkterr",
+   "hi": 59,
+   "lo": 59,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.timeout",
+   "hi": 58,
+   "lo": 58,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.prefetch",
+   "hi": 57,
+   "lo": 57,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.precise",
+   "hi": 56,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.upp_addr",
+   "hi": 53,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_addr_match_lower.low_addr",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "buf_count_flush_w_touch",
    "offset": 1024,
@@ -108,6 +428,14 @@
    "stride": 64,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_count_flush_w_touch.touch_cnt",
+   "hi": 15,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -125,6 +453,14 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_count_flush_wo_touch.notouch_cnt",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "buf_count_inflight",
    "offset": 1040,
@@ -134,6 +470,14 @@
    "stride": 64,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_count_inflight.inflight_cnt",
+   "hi": 15,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -151,6 +495,14 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_count_prefetch.prefetch_cnt",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "buf_count_total_pci_retry",
    "offset": 1056,
@@ -160,6 +512,14 @@
    "stride": 64,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_count_total_pci_retry.retry_cnt",
+   "hi": 15,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -177,6 +537,14 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_count_max_pci_retry.max_retry_cnt",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "buf_count_max_latency",
    "offset": 1072,
@@ -186,6 +554,14 @@
    "stride": 64,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "buf_count_max_latency.max_latency_cnt",
+   "hi": 15,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -216,6 +592,14 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "pcix_timeout.time_out",
+   "hi": 23,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "ct_debug_ctl",
    "offset": 1792,
@@ -225,6 +609,134 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib7_nib_sel",
+   "hi": 62,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib7_port_sel",
+   "hi": 58,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib6_nib_sel",
+   "hi": 54,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib6_port_sel",
+   "hi": 50,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib5_nib_sel",
+   "hi": 46,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib5_port_sel",
+   "hi": 42,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib4_nib_sel",
+   "hi": 38,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib4_port_sel",
+   "hi": 34,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib3_nib_sel",
+   "hi": 30,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib3_port_sel",
+   "hi": 26,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib2_nib_sel",
+   "hi": 22,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib2_port_sel",
+   "hi": 18,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib1_nib_sel",
+   "hi": 14,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib1_port_sel",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib0_nib_sel",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ct_debug_ctl.nib0_port_sel",
+   "hi": 2,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -242,6 +754,70 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "br_debug_ctl.nib7_port_sel",
+   "hi": 30,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "br_debug_ctl.nib6_port_sel",
+   "hi": 26,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "br_debug_ctl.nib5_port_sel",
+   "hi": 22,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "br_debug_ctl.nib4_port_sel",
+   "hi": 18,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "br_debug_ctl.nib3_port_sel",
+   "hi": 14,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "br_debug_ctl.nib2_port_sel",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "br_debug_ctl.nib1_port_sel",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "br_debug_ctl.nib0_port_sel",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "mux3_debug_ctl",
    "offset": 1808,
@@ -251,6 +827,134 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib7_nib_sel",
+   "hi": 62,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib7_port_sel",
+   "hi": 58,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib6_nib_sel",
+   "hi": 54,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib6_port_sel",
+   "hi": 50,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib5_nib_sel",
+   "hi": 46,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib5_port_sel",
+   "hi": 42,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib4_nib_sel",
+   "hi": 38,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib4_port_sel",
+   "hi": 34,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib3_nib_sel",
+   "hi": 30,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib3_port_sel",
+   "hi": 26,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib2_nib_sel",
+   "hi": 22,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib2_port_sel",
+   "hi": 18,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib1_nib_sel",
+   "hi": 14,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib1_port_sel",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib0_nib_sel",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux3_debug_ctl.nib0_port_sel",
+   "hi": 2,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -268,6 +972,134 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib7_nib_sel",
+   "hi": 62,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib7_port_sel",
+   "hi": 58,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib6_nib_sel",
+   "hi": 54,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib6_port_sel",
+   "hi": 50,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib5_nib_sel",
+   "hi": 46,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib5_port_sel",
+   "hi": 42,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib4_nib_sel",
+   "hi": 38,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib4_port_sel",
+   "hi": 34,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib3_nib_sel",
+   "hi": 30,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib3_port_sel",
+   "hi": 26,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib2_nib_sel",
+   "hi": 22,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib2_port_sel",
+   "hi": 18,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib1_nib_sel",
+   "hi": 14,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib1_port_sel",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib0_nib_sel",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux4_debug_ctl.nib0_port_sel",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "mux5_debug_ctl",
    "offset": 1824,
@@ -277,6 +1109,134 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib7_nib_sel",
+   "hi": 62,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib7_port_sel",
+   "hi": 58,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib6_nib_sel",
+   "hi": 54,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib6_port_sel",
+   "hi": 50,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib5_nib_sel",
+   "hi": 46,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib5_port_sel",
+   "hi": 42,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib4_nib_sel",
+   "hi": 38,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib4_port_sel",
+   "hi": 34,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib3_nib_sel",
+   "hi": 30,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib3_port_sel",
+   "hi": 26,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib2_nib_sel",
+   "hi": 22,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib2_port_sel",
+   "hi": 18,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib1_nib_sel",
+   "hi": 14,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib1_port_sel",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib0_nib_sel",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux5_debug_ctl.nib0_port_sel",
+   "hi": 2,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -294,6 +1254,134 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib7_nib_sel",
+   "hi": 62,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib7_port_sel",
+   "hi": 58,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib6_nib_sel",
+   "hi": 54,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib6_port_sel",
+   "hi": 50,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib5_nib_sel",
+   "hi": 46,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib5_port_sel",
+   "hi": 42,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib4_nib_sel",
+   "hi": 38,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib4_port_sel",
+   "hi": 34,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib3_nib_sel",
+   "hi": 30,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib3_port_sel",
+   "hi": 26,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib2_nib_sel",
+   "hi": 22,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib2_port_sel",
+   "hi": 18,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib1_nib_sel",
+   "hi": 14,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib1_port_sel",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib0_nib_sel",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux6_debug_ctl.nib0_port_sel",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "register",
    "name": "mux7_debug_ctl",
    "offset": 1840,
@@ -303,6 +1391,134 @@
    "stride": 8,
    "space": null,
    "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib7_nib_sel",
+   "hi": 62,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib7_port_sel",
+   "hi": 58,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib6_nib_sel",
+   "hi": 54,
+   "lo": 52,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib6_port_sel",
+   "hi": 50,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib5_nib_sel",
+   "hi": 46,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib5_port_sel",
+   "hi": 42,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib4_nib_sel",
+   "hi": 38,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib4_port_sel",
+   "hi": 34,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib3_nib_sel",
+   "hi": 30,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib3_port_sel",
+   "hi": 26,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib2_nib_sel",
+   "hi": 22,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib2_port_sel",
+   "hi": 18,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib1_nib_sel",
+   "hi": 14,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib1_port_sel",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib0_nib_sel",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "mux7_debug_ctl.nib0_port_sel",
+   "hi": 2,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -464,6 +1680,77 @@
   {
    "unit": "tiocp_extra",
    "kind": "word",
+   "name": "ARBITRATION_PRIORITY",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ARBITRATION_PRIORITY.bus_disable",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ARBITRATION_PRIORITY.dev_broke_en",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ARBITRATION_PRIORITY.dev_broke",
+   "hi": 23,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ARBITRATION_PRIORITY.req_wait_tick",
+   "hi": 17,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ARBITRATION_PRIORITY.req_wait_en",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ARBITRATION_PRIORITY.freeze_gnt",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ARBITRATION_PRIORITY.en_bridge_hi",
+   "hi": 4,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ARBITRATION_PRIORITY.en_bridge_lo",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
    "name": "ATE",
    "width": 64,
    "grade": "established"
@@ -511,8 +1798,245 @@
   {
    "unit": "tiocp_extra",
    "kind": "word",
+   "name": "BUS_ERROR_ADDR_LOWER",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_ERROR_ADDR_LOWER.pci_cmd",
+   "hi": 63,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_ERROR_ADDR_LOWER.pci_dac",
+   "hi": 59,
+   "lo": 59,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_ERROR_ADDR_LOWER.pci_dev_master",
+   "hi": 58,
+   "lo": 58,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_ERROR_ADDR_LOWER.pci_vdev",
+   "hi": 57,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_ERROR_ADDR_LOWER.pci_dev_num",
+   "hi": 55,
+   "lo": 54,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_ERROR_ADDR_LOWER.pci_uaddr_err",
+   "hi": 53,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_ERROR_ADDR_LOWER.pci_laddr_err",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "BUS_SIDE_ERROR_ADDR_LOWER",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_ADDR_LOWER.upp_addr",
+   "hi": 53,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_ADDR_LOWER.low_addr",
+   "hi": 31,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "BUS_SIDE_ERROR_CMD_WRD",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_CMD_WRD.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_CMD_WRD.cw_err",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_CMD_WRD.pio_op",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_CMD_WRD.rd_parm",
+   "hi": 33,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_CMD_WRD.dw_data_en",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_CMD_WRD.tnum",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_CMD_WRD.data_size",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "BUS_SIDE_ERROR_CMD_WRD.pactyp",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
    "name": "CONTROL_BITS",
    "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.ns",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.ro",
+   "hi": 61,
+   "lo": 61,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.bus_num",
+   "hi": 55,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.dev_num",
+   "hi": 47,
+   "lo": 43,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.fun_num",
+   "hi": 42,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.parity_en_ate",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.parity_en_resp",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.parity_en_req",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.rst_pin_n",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.mem_swap",
+   "hi": 22,
+   "lo": 22,
    "grade": "established"
   },
   {
@@ -525,6 +2049,38 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.cred_limit",
+   "hi": 13,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.sys_end",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.pci_x_speed",
+   "hi": 5,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "CONTROL_BITS.corelet_id",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "word",
    "name": "DEVICE_BITS",
    "width": 64,
@@ -533,9 +2089,717 @@
   {
    "unit": "tiocp_extra",
    "kind": "field",
+   "name": "DEVICE_BITS.pio_op",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.en_error_lock",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.en_page_chk",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.force_pci_par",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.en_virtual",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.dir_wrt_gen",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.dev_size",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.real_time",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
    "name": "DEVICE_BITS.swap_dir",
    "hi": 19,
    "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.prefetch",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.precise",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.barrier",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.ctalk_arb",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.dev_swap",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.dev_io_mem",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DEVICE_BITS.dev_off",
+   "hi": 11,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "DMA_ERROR_ATTRIBUTE",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_evt_code",
+   "hi": 52,
+   "lo": 49,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_op_index",
+   "hi": 48,
+   "lo": 45,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_cl_index",
+   "hi": 44,
+   "lo": 39,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_ns",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_dev_num_l",
+   "hi": 37,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_d64",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_rd_is_dw",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_byte_cnt",
+   "hi": 33,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_ro",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_tag",
+   "hi": 20,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_bus_num",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_dev_num",
+   "hi": 7,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "DMA_ERROR_ATTRIBUTE.xdma_err_fun_num",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "ERROR_INTERRUPT_VIEW",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.cwrt_req_tout",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.ctalk_prot_error",
+   "hi": 46,
+   "lo": 46,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_split_mes_pe",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_split_emess",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_split_to",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_unex_comp",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.int_ram_perr",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_arb_err",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_req_tout",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_tabort",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_perr",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_serr",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_mretry",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_mtout",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_da_parity",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_x_ad_parity",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pmu_page_fault",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.unexpected_resp",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.bad_cresp_packet",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.bad_creq_packet",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.resp_ctalk_error",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.req_ctalk_error",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.invalid_access",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.unsupported_xop",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.creq_fifo_oflow",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_abort",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_parity",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_serr",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_perr",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_master_tout",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.pci_retry_cnt",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ERROR_INTERRUPT_VIEW.cread_req_tout",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "EVEN_READ_RSP_BUFFER",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_14_en",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_14_vdev",
+   "hi": 30,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_14_pdev",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_12_en",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_12_vdev",
+   "hi": 26,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_12_pdev",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_10_en",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_10_vdev",
+   "hi": 22,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_10_pdev",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_8_en",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_8_vdev",
+   "hi": 18,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_8_pdev",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_6_en",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_6_vdev",
+   "hi": 14,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_6_pdev",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_4_en",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_4_vdev",
+   "hi": 10,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_4_pdev",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_2_en",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_2_vdev",
+   "hi": 6,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_2_pdev",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_0_en",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_0_vdev",
+   "hi": 2,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "EVEN_READ_RSP_BUFFER.buff_0_pdev",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "HOST_ERROR_INTERRUPT",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "HOST_ERROR_INTERRUPT.bridge_err_fld",
+   "hi": 7,
+   "lo": 0,
    "grade": "established"
   },
   {
@@ -571,9 +2835,182 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ID.read_one",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "INTERNAL_RAM_PARITY_ERROR",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERNAL_RAM_PARITY_ERROR.addr_ate",
+   "hi": 57,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERNAL_RAM_PARITY_ERROR.addr_resp",
+   "hi": 40,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERNAL_RAM_PARITY_ERROR.addr_req",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERNAL_RAM_PARITY_ERROR.wrt_err_ate",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERNAL_RAM_PARITY_ERROR.wrt_err_resp",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERNAL_RAM_PARITY_ERROR.wrt_err_req",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERNAL_RAM_PARITY_ERROR.dbe_req",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "INTERRUPT_DEVICE",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_DEVICE.int7_dev",
+   "hi": 22,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_DEVICE.int6_dev",
+   "hi": 19,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_DEVICE.int5_dev",
+   "hi": 16,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_DEVICE.int4_dev",
+   "hi": 13,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_DEVICE.int3_dev",
+   "hi": 10,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_DEVICE.int2_dev",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_DEVICE.int1_dev",
+   "hi": 4,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_DEVICE.int0_dev",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "INTERRUPT_MODE",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_MODE.int_trans_time_sel",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INTERRUPT_MODE.en_clr_pkt",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "word",
    "name": "INT_ADDR",
    "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_ADDR.int_fld",
+   "hi": 63,
+   "lo": 56,
    "grade": "established"
   },
   {
@@ -594,8 +3031,1107 @@
   {
    "unit": "tiocp_extra",
    "kind": "field",
+   "name": "INT_PIN_BITS.en_cwrt_req_tout",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_ctalk_prot_error",
+   "hi": 46,
+   "lo": 46,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_split_mes_pe",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_split_emess",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_split_to",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_unex_comp",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_int_ram_perr",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_arb_err",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_req_tout",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_tabort",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_perr",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_serr",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_mretry",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_mtout",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_da_parity",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_x_ad_parity",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pmu_page_fault",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_unexpected_resp",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_bad_cresp_packet",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_bad_creq_packet",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_resp_ctalk_error",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_req_ctalk_error",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_invalid_access",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_unsupported_xop",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_creq_fifo_oflow",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_abort",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_parity",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_serr",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_perr",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_master_tout",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_pci_retry_cnt",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_PIN_BITS.en_cread_req_tout",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
    "name": "INT_PIN_BITS.pin",
    "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "INT_STATUS",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.cwrt_req_tout",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.ctalk_prot_error",
+   "hi": 46,
+   "lo": 46,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_split_mes_pe",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_split_emess",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_split_to",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_unex_comp",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.int_ram_perr",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_arb_err",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_req_tout",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_tabort",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_perr",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_serr",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_mretry",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_mtout",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_da_parity",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_x_ad_parity",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pmu_page_fault",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.unexpected_resp",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.bad_cresp_packet",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.bad_creq_packet",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.resp_ctalk_error",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.req_ctalk_error",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.invalid_access",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.unsupported_cop",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.creq_fifo_oflow",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_abort",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_parity",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_serr",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_perr",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_master_tout",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.pci_retry_cnt",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.cread_req_tout",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "INT_STATUS.int_state",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "LINK_SIDE_ERROR_CMD_WRD",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.data_err",
+   "hi": 49,
+   "lo": 49,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.hdr_err",
+   "hi": 48,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.cw_err",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.pio_op",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.rd_parm",
+   "hi": 33,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.dw_data_en",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.tnum",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.data_size",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "LINK_SIDE_ERROR_CMD_WRD.pactyp",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "MULTIPLE_INTERRUPT",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_ctalk_write_timeout",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.ctalk_prot_error",
+   "hi": 46,
+   "lo": 46,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_split_mes_pe",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_split_emess",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_split_to",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_unex_comp",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.int_ram_perr",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_arb_err",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_req_tout",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_tabort",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_perr",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_serr",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_mretry",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_mtout",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_da_parity",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_x_ad_parity",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pmu_page_fault",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.unexpected_resp",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.bad_cresp_packet",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.bad_creq_packet",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.resp_ctalk_error",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.req_ctalk_error",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.invalid_access",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.unsupported_xop",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.creq_fifo_oflow",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_abort",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_parity",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_serr",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_perr",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_master_tout",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.pci_retry_cnt",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "MULTIPLE_INTERRUPT.cread_req_tout",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "ODD_READ_RSP_BUFFER",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_15_en",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_15_vdev",
+   "hi": 30,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_15_pdev",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_13_en",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_13_vdev",
+   "hi": 26,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_13_pdev",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_11_en",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_11_vdev",
+   "hi": 22,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_11_pdev",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_9_en",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_9_vdev",
+   "hi": 18,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_9_pdev",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_7_en",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_7_vdev",
+   "hi": 14,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_7_pdev",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_5_en",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_5_vdev",
+   "hi": 10,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_5_pdev",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_3_en",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_3_vdev",
+   "hi": 6,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_3_pdev",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_1_en",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_1_vdev",
+   "hi": 2,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "ODD_READ_RSP_BUFFER.buff_1_pdev",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "PAGE_MAP_FAULT_ADD",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PAGE_MAP_FAULT_ADD.pci_addr",
+   "hi": 21,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PAGE_MAP_FAULT_ADD.pci_dev_num",
+   "hi": 2,
    "lo": 0,
    "grade": "established"
   },
@@ -679,6 +4215,690 @@
   },
   {
    "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.dac",
+   "hi": 48,
+   "lo": 48,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.bus_cmd",
+   "hi": 47,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.byte_cnt",
+   "hi": 43,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.ns",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.ro",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.tag",
+   "hi": 28,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.bus_num",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.dev_num",
+   "hi": 15,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.fun_num",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_BUS_ERROR_ATTRIBUTE.l_byte_cnt",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "PCI_DIRECT_MAPPING",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_DIRECT_MAPPING.dir_off_up",
+   "hi": 25,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_DIRECT_MAPPING.dir_add512",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "PCI_DIRECT_MAPPING.dir_off",
+   "hi": 16,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "READ_RSP_BUFFER_CLEAR",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "READ_RSP_BUFFER_CLEAR.rrb_clear",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "READ_RSP_BUFFER_STATUS",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "READ_RSP_BUFFER_STATUS.rrb_valid",
+   "hi": 31,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "READ_RSP_BUFFER_STATUS.rrb_inuse",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "REQUEST_TIMEOUT",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "REQUEST_TIMEOUT.time_out",
+   "hi": 23,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "RESET_INTERRUPT",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_cwrt_req_tout",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_ctalk_prot_error",
+   "hi": 46,
+   "lo": 46,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_split_mes_pe",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_split_emess",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_split_to",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_unex_comp",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_int_ram_perr",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_arb_err",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_req_tout",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_tabort",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_perr",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_serr",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_mretry",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_mtout",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_da_parity",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_x_ad_parity",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pmu_page_fault",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_unexpected_resp",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_bad_cresp_packet",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_bad_creq_packet",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_resp_ctalk_error",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_req_ctalk_error",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_invalid_access",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_unsupported_xop",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_creq_fifo_oflow",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_abort",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_parity",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_serr",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_perr",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_master_tout",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_pci_retry_cnt",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.logv_cread_req_tout",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.multi_clr",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.crp_grp_clr",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.resp_buf_grp_clr",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.req_dsp_grp_clr",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.pmu_page_fault",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RESET_INTERRUPT.pci_grp_clr",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "RSP_BUFFER_LOWER",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RSP_BUFFER_LOWER.dev_num",
+   "hi": 61,
+   "lo": 60,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RSP_BUFFER_LOWER.buff_num",
+   "hi": 59,
+   "lo": 56,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RSP_BUFFER_LOWER.upp_addr",
+   "hi": 53,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RSP_BUFFER_LOWER.low_addr",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "RSP_BUFFER_UPPER",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RSP_BUFFER_UPPER.dev_num",
+   "hi": 29,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RSP_BUFFER_UPPER.buff_num",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "RSP_BUFFER_UPPER.upp_addr",
+   "hi": 21,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "SPLIT_REQUEST_ADDRESS",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "SPLIT_REQUEST_ADDRESS.pcix_err_addr",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "SPLIT_REQUEST_ATTRIBUTE",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "SPLIT_REQUEST_ATTRIBUTE.buscmd",
+   "hi": 35,
+   "lo": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "SPLIT_REQUEST_ATTRIBUTE.ns",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "SPLIT_REQUEST_ATTRIBUTE.ro",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "SPLIT_REQUEST_ATTRIBUTE.tag",
+   "hi": 28,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "SPLIT_REQUEST_ATTRIBUTE.bus_num",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "SPLIT_REQUEST_ATTRIBUTE.dev_num",
+   "hi": 15,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "SPLIT_REQUEST_ATTRIBUTE.fun_num",
+   "hi": 10,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "SPLIT_REQUEST_ATTRIBUTE.lower_byte_cnt",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "TIMEOUT",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "TIMEOUT.pci_retry_hld",
+   "hi": 20,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "TIMEOUT.pci_retry_cnt",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "word",
+   "name": "TYPE1_CONFIGURATION",
+   "width": 64,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "TYPE1_CONFIGURATION.bus_num",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "field",
+   "name": "TYPE1_CONFIGURATION.dev_num",
+   "hi": 15,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
    "kind": "constant",
    "name": "ATE_MSI",
    "value": 4,
@@ -706,6 +4926,14 @@
    "kind": "constant",
    "name": "CFG_TYPE1_BASE",
    "value": 163840,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "tiocp_extra",
+   "kind": "constant",
+   "name": "CORELET_STRIDE",
+   "value": 268435456,
    "count": 1,
    "grade": "established"
   },

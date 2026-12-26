@@ -16,6 +16,13 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Widget status (`cp_stat`), second word of the standard widget block. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.stat.fields]
+tx_req_credit_cnt = { bits = [43, 40], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+tx_rsp_credit_cnt = { bits = [39, 36], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pci_x_speed = { bits = [35, 34], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pci_x_active = { bits = [33, 33], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+rx_req_credit_cnt = { bits = [15, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.err_upper]
 offset = 0x10
 access = "rw"
@@ -23,6 +30,9 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Widget error address, upper word (`cp_err_upper`); the lower word is the census register `bus_err`. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.err_upper.fields]
+upp_addr = { bits = [21, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.intr_upper]
 offset = 0x30
@@ -32,6 +42,9 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Widget interrupt destination, upper word (`cp_intr_upper`); the lower word is the census register `intr_dst_target_id`. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.intr_upper.fields]
+upp_addr = { bits = [21, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.tst_pin_ctrl]
 offset = 0x70
 access = "rw"
@@ -40,6 +53,16 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Test pin control (`cp_tst_pin_ctrl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.tst_pin_ctrl.fields]
+nib7_sel = { bits = [15, 14], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_sel = { bits = [13, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_sel = { bits = [11, 10], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_sel = { bits = [9, 8], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_sel = { bits = [7, 6], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_sel = { bits = [5, 4], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_sel = { bits = [3, 2], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_sel = { bits = [1, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.pci_err_upper]
 offset = 0xd0
 access = "rw"
@@ -47,6 +70,14 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "PCI error address, upper word (`cp_pci_err_upper`); the lower word is the census register `pci_bus_addr`. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.pci_err_upper.fields]
+pci_cmd = { bits = [31, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pci_dac = { bits = [27, 27], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pci_dev_master = { bits = [26, 26], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pci_vdev = { bits = [25, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pci_dev_num = { bits = [23, 22], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pci_uaddr_err = { bits = [21, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.buf_addr_match_upper]
 offset = 0x300
@@ -58,6 +89,17 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Buffer address match registers: sixteen pairs, upper word then lower word. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.buf_addr_match_upper.fields]
+filled = { bits = [31, 31], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+armed = { bits = [30, 30], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+flush = { bits = [29, 29], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+xerr = { bits = [28, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pkterr = { bits = [27, 27], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+timeout = { bits = [26, 26], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+prefetch = { bits = [25, 25], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+precise = { bits = [24, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+upp_addr = { bits = [21, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.buf_addr_match_lower]
 offset = 0x308
 count = 16
@@ -67,6 +109,18 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Buffer address match, lower words (second word of each pair). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.buf_addr_match_lower.fields]
+filled = { bits = [63, 63], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+armed = { bits = [62, 62], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+flush = { bits = [61, 61], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+xerr = { bits = [60, 60], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pkterr = { bits = [59, 59], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+timeout = { bits = [58, 58], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+prefetch = { bits = [57, 57], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+precise = { bits = [56, 56], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+upp_addr = { bits = [53, 32], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+low_addr = { bits = [31, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.buf_count_flush_w_touch]
 offset = 0x400
@@ -78,6 +132,9 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Performance monitor word `flush_w_touch` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.buf_count_flush_w_touch.fields]
+touch_cnt = { bits = [15, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.buf_count_flush_wo_touch]
 offset = 0x408
 count = 8
@@ -87,6 +144,9 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Performance monitor word `flush_wo_touch` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.buf_count_flush_wo_touch.fields]
+notouch_cnt = { bits = [15, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.buf_count_inflight]
 offset = 0x410
@@ -98,6 +158,9 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Performance monitor word `inflight` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.buf_count_inflight.fields]
+inflight_cnt = { bits = [15, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.buf_count_prefetch]
 offset = 0x418
 count = 8
@@ -107,6 +170,9 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Performance monitor word `prefetch` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.buf_count_prefetch.fields]
+prefetch_cnt = { bits = [15, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.buf_count_total_pci_retry]
 offset = 0x420
@@ -118,6 +184,9 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Performance monitor word `total_pci_retry` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.buf_count_total_pci_retry.fields]
+retry_cnt = { bits = [15, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.buf_count_max_pci_retry]
 offset = 0x428
 count = 8
@@ -128,6 +197,9 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Performance monitor word `max_pci_retry` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.buf_count_max_pci_retry.fields]
+max_retry_cnt = { bits = [15, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.buf_count_max_latency]
 offset = 0x430
 count = 8
@@ -137,6 +209,9 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Performance monitor word `max_latency` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.buf_count_max_latency.fields]
+max_latency_cnt = { bits = [15, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.buf_count_clear_all]
 offset = 0x438
@@ -156,6 +231,9 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "PCI-X timeout (`cp_pcix_timeout`), eighth word of the PCI-X block. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.pcix_timeout.fields]
+time_out = { bits = [23, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.ct_debug_ctl]
 offset = 0x700
 access = "rw"
@@ -163,6 +241,24 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Coretalk debug control (`cp_ct_debug_ctl`). The debug registers exist on the TIOCP only; the PIC leaves this range as padding. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.ct_debug_ctl.fields]
+nib7_nib_sel = { bits = [62, 60], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib7_port_sel = { bits = [58, 56], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_nib_sel = { bits = [54, 52], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_port_sel = { bits = [50, 48], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_nib_sel = { bits = [46, 44], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_port_sel = { bits = [42, 40], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_nib_sel = { bits = [38, 36], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_port_sel = { bits = [34, 32], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_nib_sel = { bits = [30, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_port_sel = { bits = [26, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_nib_sel = { bits = [22, 20], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_port_sel = { bits = [18, 16], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_nib_sel = { bits = [14, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_port_sel = { bits = [10, 8], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_nib_sel = { bits = [6, 4], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_port_sel = { bits = [2, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.br_debug_ctl]
 offset = 0x708
@@ -172,6 +268,16 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Bridge debug control (`cp_br_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.br_debug_ctl.fields]
+nib7_port_sel = { bits = [30, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_port_sel = { bits = [26, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_port_sel = { bits = [22, 20], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_port_sel = { bits = [18, 16], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_port_sel = { bits = [14, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_port_sel = { bits = [10, 8], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_port_sel = { bits = [6, 4], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_port_sel = { bits = [2, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.mux3_debug_ctl]
 offset = 0x710
 access = "rw"
@@ -179,6 +285,24 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Debug mux control (`cp_mux3_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.mux3_debug_ctl.fields]
+nib7_nib_sel = { bits = [62, 60], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib7_port_sel = { bits = [58, 56], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_nib_sel = { bits = [54, 52], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_port_sel = { bits = [50, 48], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_nib_sel = { bits = [46, 44], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_port_sel = { bits = [42, 40], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_nib_sel = { bits = [38, 36], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_port_sel = { bits = [34, 32], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_nib_sel = { bits = [30, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_port_sel = { bits = [26, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_nib_sel = { bits = [22, 20], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_port_sel = { bits = [18, 16], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_nib_sel = { bits = [14, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_port_sel = { bits = [10, 8], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_nib_sel = { bits = [6, 4], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_port_sel = { bits = [2, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.mux4_debug_ctl]
 offset = 0x718
@@ -188,6 +312,24 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Debug mux control (`cp_mux4_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.mux4_debug_ctl.fields]
+nib7_nib_sel = { bits = [62, 60], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib7_port_sel = { bits = [58, 56], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_nib_sel = { bits = [54, 52], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_port_sel = { bits = [50, 48], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_nib_sel = { bits = [46, 44], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_port_sel = { bits = [42, 40], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_nib_sel = { bits = [38, 36], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_port_sel = { bits = [34, 32], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_nib_sel = { bits = [30, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_port_sel = { bits = [26, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_nib_sel = { bits = [22, 20], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_port_sel = { bits = [18, 16], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_nib_sel = { bits = [14, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_port_sel = { bits = [10, 8], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_nib_sel = { bits = [6, 4], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_port_sel = { bits = [2, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.mux5_debug_ctl]
 offset = 0x720
 access = "rw"
@@ -195,6 +337,24 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Debug mux control (`cp_mux5_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.mux5_debug_ctl.fields]
+nib7_nib_sel = { bits = [62, 60], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib7_port_sel = { bits = [58, 56], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_nib_sel = { bits = [54, 52], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_port_sel = { bits = [50, 48], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_nib_sel = { bits = [46, 44], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_port_sel = { bits = [42, 40], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_nib_sel = { bits = [38, 36], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_port_sel = { bits = [34, 32], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_nib_sel = { bits = [30, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_port_sel = { bits = [26, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_nib_sel = { bits = [22, 20], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_port_sel = { bits = [18, 16], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_nib_sel = { bits = [14, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_port_sel = { bits = [10, 8], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_nib_sel = { bits = [6, 4], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_port_sel = { bits = [2, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.mux6_debug_ctl]
 offset = 0x728
@@ -204,6 +364,24 @@ grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Debug mux control (`cp_mux6_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
 
+[registers.mux6_debug_ctl.fields]
+nib7_nib_sel = { bits = [62, 60], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib7_port_sel = { bits = [58, 56], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_nib_sel = { bits = [54, 52], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_port_sel = { bits = [50, 48], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_nib_sel = { bits = [46, 44], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_port_sel = { bits = [42, 40], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_nib_sel = { bits = [38, 36], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_port_sel = { bits = [34, 32], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_nib_sel = { bits = [30, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_port_sel = { bits = [26, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_nib_sel = { bits = [22, 20], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_port_sel = { bits = [18, 16], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_nib_sel = { bits = [14, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_port_sel = { bits = [10, 8], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_nib_sel = { bits = [6, 4], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_port_sel = { bits = [2, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
 [registers.mux7_debug_ctl]
 offset = 0x730
 access = "rw"
@@ -211,6 +389,24 @@ width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (struct tiocp)"
 doc = "Debug mux control (`cp_mux7_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown."
+
+[registers.mux7_debug_ctl.fields]
+nib7_nib_sel = { bits = [62, 60], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib7_port_sel = { bits = [58, 56], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_nib_sel = { bits = [54, 52], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib6_port_sel = { bits = [50, 48], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_nib_sel = { bits = [46, 44], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib5_port_sel = { bits = [42, 40], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_nib_sel = { bits = [38, 36], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib4_port_sel = { bits = [34, 32], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_nib_sel = { bits = [30, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib3_port_sel = { bits = [26, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_nib_sel = { bits = [22, 20], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib2_port_sel = { bits = [18, 16], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_nib_sel = { bits = [14, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib1_port_sel = { bits = [10, 8], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_nib_sel = { bits = [6, 4], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+nib0_port_sel = { bits = [2, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [registers.pcix_read_buf_64_cp_buf_addr]
 offset = 0xa00
@@ -344,6 +540,7 @@ doc = "Widget identification word as the Linux code splits every Crosstalk-style
 rev = { bits = [31, 28], grade = "established", doc = "Revision. The flush workaround is keyed by the revision of the TIO, not of this widget." }
 part = { bits = [27, 12], grade = "established" }
 mfg = { bits = [11, 1], grade = "established" }
+read_one = { bits = [0, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [words.INT_PIN_BITS]
 width = 64
@@ -353,6 +550,38 @@ doc = "Layout of the interrupt enable register: one bit per bridge interrupt pin
 
 [words.INT_PIN_BITS.fields]
 pin = { bits = [7, 0], grade = "established", doc = "Pin n at bit n, n from 0 to 7 (the arrays have eight entries)." }
+en_cwrt_req_tout = { bits = [47, 47], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_ctalk_prot_error = { bits = [46, 46], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_split_mes_pe = { bits = [45, 45], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_split_emess = { bits = [44, 44], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_split_to = { bits = [43, 43], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_unex_comp = { bits = [42, 42], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_int_ram_perr = { bits = [41, 41], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_arb_err = { bits = [40, 40], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_req_tout = { bits = [39, 39], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_tabort = { bits = [38, 38], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_perr = { bits = [37, 37], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_serr = { bits = [36, 36], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_mretry = { bits = [35, 35], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_mtout = { bits = [34, 34], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_da_parity = { bits = [33, 33], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_x_ad_parity = { bits = [32, 32], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pmu_page_fault = { bits = [30, 30], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_unexpected_resp = { bits = [29, 29], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_bad_cresp_packet = { bits = [28, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_bad_creq_packet = { bits = [27, 27], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_resp_ctalk_error = { bits = [26, 26], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_req_ctalk_error = { bits = [25, 25], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_invalid_access = { bits = [24, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_unsupported_xop = { bits = [23, 23], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_creq_fifo_oflow = { bits = [22, 22], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_abort = { bits = [15, 15], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_parity = { bits = [14, 14], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_serr = { bits = [13, 13], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_perr = { bits = [12, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_master_tout = { bits = [11, 11], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_pci_retry_cnt = { bits = [10, 10], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_cread_req_tout = { bits = [9, 9], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [words.INT_ADDR]
 width = 64
@@ -362,6 +591,7 @@ doc = "Per-pin interrupt address register (`cp_int_addr[n]`). The provider clear
 
 [words.INT_ADDR.fields]
 addr = { bits = [53, 0], grade = "established", doc = "Destination address of the interrupt write; 48 bits on the PIC." }
+int_fld = { bits = [63, 56], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [words.ATE]
 width = 64
@@ -408,6 +638,20 @@ doc = "The one bit of the control register (census register at 0x20, `cp_control
 
 [words.CONTROL_BITS.fields]
 page_size = { bits = [21, 21], grade = "established", doc = "I/O page size: the provider clears it for kernel pages below 16 KiB (4 KiB I/O pages) and sets it otherwise (16 KiB)." }
+ns = { bits = [62, 62], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+ro = { bits = [61, 61], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+bus_num = { bits = [55, 48], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+dev_num = { bits = [47, 43], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+fun_num = { bits = [42, 40], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+parity_en_ate = { bits = [31, 31], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+parity_en_resp = { bits = [30, 30], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+parity_en_req = { bits = [29, 29], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+rst_pin_n = { bits = [27, 24], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+mem_swap = { bits = [22, 22], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+cred_limit = { bits = [13, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+sys_end = { bits = [9, 9], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+pci_x_speed = { bits = [5, 4], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+corelet_id = { bits = [1, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
 
 [words.DEVICE_BITS]
 width = 64
@@ -417,6 +661,534 @@ doc = "The one bit of a device register (`cp_device[n]`) the Linux provider test
 
 [words.DEVICE_BITS.fields]
 swap_dir = { bits = [19, 19], grade = "established", doc = "Direct-mapped swap: when set the provider sets the swap bit in the 32-bit mapped address it hands out." }
+pio_op = { bits = [29, 29], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_error_lock = { bits = [28, 28], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_page_chk = { bits = [27, 27], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+force_pci_par = { bits = [26, 26], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+en_virtual = { bits = [25, 25], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+dir_wrt_gen = { bits = [23, 23], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+dev_size = { bits = [22, 22], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+real_time = { bits = [21, 21], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+prefetch = { bits = [18, 18], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+precise = { bits = [17, 17], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+barrier = { bits = [15, 15], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+ctalk_arb = { bits = [14, 14], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+dev_swap = { bits = [13, 13], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+dev_io_mem = { bits = [12, 12], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+dev_off = { bits = [11, 0], grade = "established", from = "hwr2perl register table tio_01_mmrs.pm" }
+
+
+[words.BUS_SIDE_ERROR_ADDR_LOWER]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of registers `bus_err`, `intr_dst_target_id`, `linkside_err_addr`."
+
+[words.BUS_SIDE_ERROR_ADDR_LOWER.fields]
+upp_addr = { bits = [53, 32], grade = "established" }
+low_addr = { bits = [31, 3], grade = "established" }
+
+[words.REQUEST_TIMEOUT]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `req_timeout`."
+
+[words.REQUEST_TIMEOUT.fields]
+time_out = { bits = [23, 0], grade = "established" }
+
+[words.BUS_SIDE_ERROR_CMD_WRD]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `cmdword_err`."
+
+[words.BUS_SIDE_ERROR_CMD_WRD.fields]
+valid = { bits = [63, 63], grade = "established" }
+cw_err = { bits = [35, 35], grade = "established" }
+pio_op = { bits = [34, 34], grade = "established" }
+rd_parm = { bits = [33, 32], grade = "established" }
+dw_data_en = { bits = [23, 16], grade = "established" }
+tnum = { bits = [15, 8], grade = "established" }
+data_size = { bits = [7, 6], grade = "established" }
+pactyp = { bits = [3, 0], grade = "established" }
+
+[words.LINK_SIDE_ERROR_CMD_WRD]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `linkside_err`."
+
+[words.LINK_SIDE_ERROR_CMD_WRD.fields]
+valid = { bits = [63, 63], grade = "established" }
+data_err = { bits = [49, 49], grade = "established" }
+hdr_err = { bits = [48, 48], grade = "established" }
+cw_err = { bits = [35, 35], grade = "established" }
+pio_op = { bits = [34, 34], grade = "established" }
+rd_parm = { bits = [33, 32], grade = "established" }
+dw_data_en = { bits = [23, 16], grade = "established" }
+tnum = { bits = [15, 8], grade = "established" }
+data_size = { bits = [7, 6], grade = "established" }
+pactyp = { bits = [3, 0], grade = "established" }
+
+[words.RSP_BUFFER_UPPER]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `resp_err_buf`."
+
+[words.RSP_BUFFER_UPPER.fields]
+dev_num = { bits = [29, 28], grade = "established" }
+buff_num = { bits = [27, 24], grade = "established" }
+upp_addr = { bits = [21, 0], grade = "established" }
+
+[words.RSP_BUFFER_LOWER]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `resp_err_addr`."
+
+[words.RSP_BUFFER_LOWER.fields]
+dev_num = { bits = [61, 60], grade = "established" }
+buff_num = { bits = [59, 56], grade = "established" }
+upp_addr = { bits = [53, 32], grade = "established" }
+low_addr = { bits = [31, 0], grade = "established" }
+
+[words.PCI_DIRECT_MAPPING]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `dirmap_diroff`."
+
+[words.PCI_DIRECT_MAPPING.fields]
+dir_off_up = { bits = [25, 20], grade = "established" }
+dir_add512 = { bits = [17, 17], grade = "established" }
+dir_off = { bits = [16, 0], grade = "established" }
+
+[words.PAGE_MAP_FAULT_ADD]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `ssram_parity`."
+
+[words.PAGE_MAP_FAULT_ADD.fields]
+pci_addr = { bits = [21, 4], grade = "established" }
+pci_dev_num = { bits = [2, 0], grade = "established" }
+
+[words.ARBITRATION_PRIORITY]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `arbitration`."
+
+[words.ARBITRATION_PRIORITY.fields]
+bus_disable = { bits = [28, 28], grade = "established" }
+dev_broke_en = { bits = [24, 24], grade = "established" }
+dev_broke = { bits = [23, 20], grade = "established" }
+req_wait_tick = { bits = [17, 16], grade = "established" }
+req_wait_en = { bits = [11, 8], grade = "established" }
+freeze_gnt = { bits = [6, 6], grade = "established" }
+en_bridge_hi = { bits = [4, 3], grade = "established" }
+en_bridge_lo = { bits = [1, 0], grade = "established" }
+
+[words.INTERNAL_RAM_PARITY_ERROR]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `parity_err`."
+
+[words.INTERNAL_RAM_PARITY_ERROR.fields]
+addr_ate = { bits = [57, 48], grade = "established" }
+addr_resp = { bits = [40, 32], grade = "established" }
+addr_req = { bits = [31, 24], grade = "established" }
+wrt_err_ate = { bits = [21, 21], grade = "established" }
+wrt_err_resp = { bits = [20, 20], grade = "established" }
+wrt_err_req = { bits = [19, 19], grade = "established" }
+dbe_req = { bits = [15, 0], grade = "established" }
+
+[words.TIMEOUT]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `timeout`."
+
+[words.TIMEOUT.fields]
+pci_retry_hld = { bits = [20, 16], grade = "established" }
+pci_retry_cnt = { bits = [9, 0], grade = "established" }
+
+[words.TYPE1_CONFIGURATION]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `type1_cntr`."
+
+[words.TYPE1_CONFIGURATION.fields]
+bus_num = { bits = [23, 16], grade = "established" }
+dev_num = { bits = [15, 11], grade = "established" }
+
+[words.BUS_ERROR_ADDR_LOWER]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `pci_bus_addr_addr`."
+
+[words.BUS_ERROR_ADDR_LOWER.fields]
+pci_cmd = { bits = [63, 60], grade = "established" }
+pci_dac = { bits = [59, 59], grade = "established" }
+pci_dev_master = { bits = [58, 58], grade = "established" }
+pci_vdev = { bits = [57, 56], grade = "established" }
+pci_dev_num = { bits = [55, 54], grade = "established" }
+pci_uaddr_err = { bits = [53, 32], grade = "established" }
+pci_laddr_err = { bits = [31, 0], grade = "established" }
+
+[words.INT_STATUS]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `intr_status`."
+
+[words.INT_STATUS.fields]
+cwrt_req_tout = { bits = [47, 47], grade = "established" }
+ctalk_prot_error = { bits = [46, 46], grade = "established" }
+pci_x_split_mes_pe = { bits = [45, 45], grade = "established" }
+pci_x_split_emess = { bits = [44, 44], grade = "established" }
+pci_x_split_to = { bits = [43, 43], grade = "established" }
+pci_x_unex_comp = { bits = [42, 42], grade = "established" }
+int_ram_perr = { bits = [41, 41], grade = "established" }
+pci_x_arb_err = { bits = [40, 40], grade = "established" }
+pci_x_req_tout = { bits = [39, 39], grade = "established" }
+pci_x_tabort = { bits = [38, 38], grade = "established" }
+pci_x_perr = { bits = [37, 37], grade = "established" }
+pci_x_serr = { bits = [36, 36], grade = "established" }
+pci_x_mretry = { bits = [35, 35], grade = "established" }
+pci_x_mtout = { bits = [34, 34], grade = "established" }
+pci_x_da_parity = { bits = [33, 33], grade = "established" }
+pci_x_ad_parity = { bits = [32, 32], grade = "established" }
+pmu_page_fault = { bits = [30, 30], grade = "established" }
+unexpected_resp = { bits = [29, 29], grade = "established" }
+bad_cresp_packet = { bits = [28, 28], grade = "established" }
+bad_creq_packet = { bits = [27, 27], grade = "established" }
+resp_ctalk_error = { bits = [26, 26], grade = "established" }
+req_ctalk_error = { bits = [25, 25], grade = "established" }
+invalid_access = { bits = [24, 24], grade = "established" }
+unsupported_cop = { bits = [23, 23], grade = "established" }
+creq_fifo_oflow = { bits = [22, 22], grade = "established" }
+pci_abort = { bits = [15, 15], grade = "established" }
+pci_parity = { bits = [14, 14], grade = "established" }
+pci_serr = { bits = [13, 13], grade = "established" }
+pci_perr = { bits = [12, 12], grade = "established" }
+pci_master_tout = { bits = [11, 11], grade = "established" }
+pci_retry_cnt = { bits = [10, 10], grade = "established" }
+cread_req_tout = { bits = [9, 9], grade = "established" }
+int_state = { bits = [7, 0], grade = "established" }
+
+[words.RESET_INTERRUPT]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `intr_reset`."
+
+[words.RESET_INTERRUPT.fields]
+logv_cwrt_req_tout = { bits = [47, 47], grade = "established" }
+logv_ctalk_prot_error = { bits = [46, 46], grade = "established" }
+logv_pci_x_split_mes_pe = { bits = [45, 45], grade = "established" }
+logv_pci_x_split_emess = { bits = [44, 44], grade = "established" }
+logv_pci_x_split_to = { bits = [43, 43], grade = "established" }
+logv_pci_x_unex_comp = { bits = [42, 42], grade = "established" }
+logv_int_ram_perr = { bits = [41, 41], grade = "established" }
+logv_pci_x_arb_err = { bits = [40, 40], grade = "established" }
+logv_pci_x_req_tout = { bits = [39, 39], grade = "established" }
+logv_pci_x_tabort = { bits = [38, 38], grade = "established" }
+logv_pci_x_perr = { bits = [37, 37], grade = "established" }
+logv_pci_x_serr = { bits = [36, 36], grade = "established" }
+logv_pci_x_mretry = { bits = [35, 35], grade = "established" }
+logv_pci_x_mtout = { bits = [34, 34], grade = "established" }
+logv_pci_x_da_parity = { bits = [33, 33], grade = "established" }
+logv_pci_x_ad_parity = { bits = [32, 32], grade = "established" }
+logv_pmu_page_fault = { bits = [30, 30], grade = "established" }
+logv_unexpected_resp = { bits = [29, 29], grade = "established" }
+logv_bad_cresp_packet = { bits = [28, 28], grade = "established" }
+logv_bad_creq_packet = { bits = [27, 27], grade = "established" }
+logv_resp_ctalk_error = { bits = [26, 26], grade = "established" }
+logv_req_ctalk_error = { bits = [25, 25], grade = "established" }
+logv_invalid_access = { bits = [24, 24], grade = "established" }
+logv_unsupported_xop = { bits = [23, 23], grade = "established" }
+logv_creq_fifo_oflow = { bits = [22, 22], grade = "established" }
+logv_pci_abort = { bits = [15, 15], grade = "established" }
+logv_pci_parity = { bits = [14, 14], grade = "established" }
+logv_pci_serr = { bits = [13, 13], grade = "established" }
+logv_pci_perr = { bits = [12, 12], grade = "established" }
+logv_pci_master_tout = { bits = [11, 11], grade = "established" }
+logv_pci_retry_cnt = { bits = [10, 10], grade = "established" }
+logv_cread_req_tout = { bits = [9, 9], grade = "established" }
+multi_clr = { bits = [6, 6], grade = "established" }
+crp_grp_clr = { bits = [5, 5], grade = "established" }
+resp_buf_grp_clr = { bits = [4, 4], grade = "established" }
+req_dsp_grp_clr = { bits = [3, 3], grade = "established" }
+pmu_page_fault = { bits = [1, 1], grade = "established" }
+pci_grp_clr = { bits = [0, 0], grade = "established" }
+
+[words.INTERRUPT_MODE]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `intr_mode`."
+
+[words.INTERRUPT_MODE.fields]
+int_trans_time_sel = { bits = [15, 8], grade = "established" }
+en_clr_pkt = { bits = [7, 0], grade = "established" }
+
+[words.INTERRUPT_DEVICE]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `intr_device`."
+
+[words.INTERRUPT_DEVICE.fields]
+int7_dev = { bits = [22, 21], grade = "established" }
+int6_dev = { bits = [19, 18], grade = "established" }
+int5_dev = { bits = [16, 15], grade = "established" }
+int4_dev = { bits = [13, 12], grade = "established" }
+int3_dev = { bits = [10, 9], grade = "established" }
+int2_dev = { bits = [7, 6], grade = "established" }
+int1_dev = { bits = [4, 3], grade = "established" }
+int0_dev = { bits = [1, 0], grade = "established" }
+
+[words.HOST_ERROR_INTERRUPT]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `intr_host_err`."
+
+[words.HOST_ERROR_INTERRUPT.fields]
+bridge_err_fld = { bits = [7, 0], grade = "established" }
+
+[words.ERROR_INTERRUPT_VIEW]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `intr_view`."
+
+[words.ERROR_INTERRUPT_VIEW.fields]
+cwrt_req_tout = { bits = [47, 47], grade = "established" }
+ctalk_prot_error = { bits = [46, 46], grade = "established" }
+pci_x_split_mes_pe = { bits = [45, 45], grade = "established" }
+pci_x_split_emess = { bits = [44, 44], grade = "established" }
+pci_x_split_to = { bits = [43, 43], grade = "established" }
+pci_x_unex_comp = { bits = [42, 42], grade = "established" }
+int_ram_perr = { bits = [41, 41], grade = "established" }
+pci_x_arb_err = { bits = [40, 40], grade = "established" }
+pci_x_req_tout = { bits = [39, 39], grade = "established" }
+pci_x_tabort = { bits = [38, 38], grade = "established" }
+pci_x_perr = { bits = [37, 37], grade = "established" }
+pci_x_serr = { bits = [36, 36], grade = "established" }
+pci_x_mretry = { bits = [35, 35], grade = "established" }
+pci_x_mtout = { bits = [34, 34], grade = "established" }
+pci_x_da_parity = { bits = [33, 33], grade = "established" }
+pci_x_ad_parity = { bits = [32, 32], grade = "established" }
+pmu_page_fault = { bits = [30, 30], grade = "established" }
+unexpected_resp = { bits = [29, 29], grade = "established" }
+bad_cresp_packet = { bits = [28, 28], grade = "established" }
+bad_creq_packet = { bits = [27, 27], grade = "established" }
+resp_ctalk_error = { bits = [26, 26], grade = "established" }
+req_ctalk_error = { bits = [25, 25], grade = "established" }
+invalid_access = { bits = [24, 24], grade = "established" }
+unsupported_xop = { bits = [23, 23], grade = "established" }
+creq_fifo_oflow = { bits = [22, 22], grade = "established" }
+pci_abort = { bits = [15, 15], grade = "established" }
+pci_parity = { bits = [14, 14], grade = "established" }
+pci_serr = { bits = [13, 13], grade = "established" }
+pci_perr = { bits = [12, 12], grade = "established" }
+pci_master_tout = { bits = [11, 11], grade = "established" }
+pci_retry_cnt = { bits = [10, 10], grade = "established" }
+cread_req_tout = { bits = [9, 9], grade = "established" }
+
+[words.MULTIPLE_INTERRUPT]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `intr_multiple`."
+
+[words.MULTIPLE_INTERRUPT.fields]
+pci_ctalk_write_timeout = { bits = [47, 47], grade = "established" }
+ctalk_prot_error = { bits = [46, 46], grade = "established" }
+pci_x_split_mes_pe = { bits = [45, 45], grade = "established" }
+pci_x_split_emess = { bits = [44, 44], grade = "established" }
+pci_x_split_to = { bits = [43, 43], grade = "established" }
+pci_x_unex_comp = { bits = [42, 42], grade = "established" }
+int_ram_perr = { bits = [41, 41], grade = "established" }
+pci_x_arb_err = { bits = [40, 40], grade = "established" }
+pci_x_req_tout = { bits = [39, 39], grade = "established" }
+pci_x_tabort = { bits = [38, 38], grade = "established" }
+pci_x_perr = { bits = [37, 37], grade = "established" }
+pci_x_serr = { bits = [36, 36], grade = "established" }
+pci_x_mretry = { bits = [35, 35], grade = "established" }
+pci_x_mtout = { bits = [34, 34], grade = "established" }
+pci_x_da_parity = { bits = [33, 33], grade = "established" }
+pci_x_ad_parity = { bits = [32, 32], grade = "established" }
+pmu_page_fault = { bits = [30, 30], grade = "established" }
+unexpected_resp = { bits = [29, 29], grade = "established" }
+bad_cresp_packet = { bits = [28, 28], grade = "established" }
+bad_creq_packet = { bits = [27, 27], grade = "established" }
+resp_ctalk_error = { bits = [26, 26], grade = "established" }
+req_ctalk_error = { bits = [25, 25], grade = "established" }
+invalid_access = { bits = [24, 24], grade = "established" }
+unsupported_xop = { bits = [23, 23], grade = "established" }
+creq_fifo_oflow = { bits = [22, 22], grade = "established" }
+pci_abort = { bits = [15, 15], grade = "established" }
+pci_parity = { bits = [14, 14], grade = "established" }
+pci_serr = { bits = [13, 13], grade = "established" }
+pci_perr = { bits = [12, 12], grade = "established" }
+pci_master_tout = { bits = [11, 11], grade = "established" }
+pci_retry_cnt = { bits = [10, 10], grade = "established" }
+cread_req_tout = { bits = [9, 9], grade = "established" }
+
+[words.EVEN_READ_RSP_BUFFER]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `rrb`."
+
+[words.EVEN_READ_RSP_BUFFER.fields]
+buff_14_en = { bits = [31, 31], grade = "established" }
+buff_14_vdev = { bits = [30, 29], grade = "established" }
+buff_14_pdev = { bits = [28, 28], grade = "established" }
+buff_12_en = { bits = [27, 27], grade = "established" }
+buff_12_vdev = { bits = [26, 25], grade = "established" }
+buff_12_pdev = { bits = [24, 24], grade = "established" }
+buff_10_en = { bits = [23, 23], grade = "established" }
+buff_10_vdev = { bits = [22, 21], grade = "established" }
+buff_10_pdev = { bits = [20, 20], grade = "established" }
+buff_8_en = { bits = [19, 19], grade = "established" }
+buff_8_vdev = { bits = [18, 17], grade = "established" }
+buff_8_pdev = { bits = [16, 16], grade = "established" }
+buff_6_en = { bits = [15, 15], grade = "established" }
+buff_6_vdev = { bits = [14, 13], grade = "established" }
+buff_6_pdev = { bits = [12, 12], grade = "established" }
+buff_4_en = { bits = [11, 11], grade = "established" }
+buff_4_vdev = { bits = [10, 9], grade = "established" }
+buff_4_pdev = { bits = [8, 8], grade = "established" }
+buff_2_en = { bits = [7, 7], grade = "established" }
+buff_2_vdev = { bits = [6, 5], grade = "established" }
+buff_2_pdev = { bits = [4, 4], grade = "established" }
+buff_0_en = { bits = [3, 3], grade = "established" }
+buff_0_vdev = { bits = [2, 1], grade = "established" }
+buff_0_pdev = { bits = [0, 0], grade = "established" }
+
+[words.ODD_READ_RSP_BUFFER]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `rrb`."
+
+[words.ODD_READ_RSP_BUFFER.fields]
+buff_15_en = { bits = [31, 31], grade = "established" }
+buff_15_vdev = { bits = [30, 29], grade = "established" }
+buff_15_pdev = { bits = [28, 28], grade = "established" }
+buff_13_en = { bits = [27, 27], grade = "established" }
+buff_13_vdev = { bits = [26, 25], grade = "established" }
+buff_13_pdev = { bits = [24, 24], grade = "established" }
+buff_11_en = { bits = [23, 23], grade = "established" }
+buff_11_vdev = { bits = [22, 21], grade = "established" }
+buff_11_pdev = { bits = [20, 20], grade = "established" }
+buff_9_en = { bits = [19, 19], grade = "established" }
+buff_9_vdev = { bits = [18, 17], grade = "established" }
+buff_9_pdev = { bits = [16, 16], grade = "established" }
+buff_7_en = { bits = [15, 15], grade = "established" }
+buff_7_vdev = { bits = [14, 13], grade = "established" }
+buff_7_pdev = { bits = [12, 12], grade = "established" }
+buff_5_en = { bits = [11, 11], grade = "established" }
+buff_5_vdev = { bits = [10, 9], grade = "established" }
+buff_5_pdev = { bits = [8, 8], grade = "established" }
+buff_3_en = { bits = [7, 7], grade = "established" }
+buff_3_vdev = { bits = [6, 5], grade = "established" }
+buff_3_pdev = { bits = [4, 4], grade = "established" }
+buff_1_en = { bits = [3, 3], grade = "established" }
+buff_1_vdev = { bits = [2, 1], grade = "established" }
+buff_1_pdev = { bits = [0, 0], grade = "established" }
+
+[words.READ_RSP_BUFFER_STATUS]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `rrb_status`."
+
+[words.READ_RSP_BUFFER_STATUS.fields]
+rrb_valid = { bits = [31, 16], grade = "established" }
+rrb_inuse = { bits = [15, 0], grade = "established" }
+
+[words.READ_RSP_BUFFER_CLEAR]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `rrb_clear`."
+
+[words.READ_RSP_BUFFER_CLEAR.fields]
+rrb_clear = { bits = [15, 0], grade = "established" }
+
+[words.PCI_BUS_ERROR_ATTRIBUTE]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `pcix_bus_err_attr`."
+
+[words.PCI_BUS_ERROR_ATTRIBUTE.fields]
+dac = { bits = [48, 48], grade = "established" }
+bus_cmd = { bits = [47, 44], grade = "established" }
+byte_cnt = { bits = [43, 32], grade = "established" }
+ns = { bits = [30, 30], grade = "established" }
+ro = { bits = [29, 29], grade = "established" }
+tag = { bits = [28, 24], grade = "established" }
+bus_num = { bits = [23, 16], grade = "established" }
+dev_num = { bits = [15, 11], grade = "established" }
+fun_num = { bits = [10, 8], grade = "established" }
+l_byte_cnt = { bits = [7, 0], grade = "established" }
+
+[words.SPLIT_REQUEST_ADDRESS]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `pcix_pio_split_addr`."
+
+[words.SPLIT_REQUEST_ADDRESS.fields]
+pcix_err_addr = { bits = [31, 0], grade = "established" }
+
+[words.SPLIT_REQUEST_ATTRIBUTE]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `pcix_pio_split_attr`."
+
+[words.SPLIT_REQUEST_ATTRIBUTE.fields]
+buscmd = { bits = [35, 32], grade = "established" }
+ns = { bits = [30, 30], grade = "established" }
+ro = { bits = [29, 29], grade = "established" }
+tag = { bits = [28, 24], grade = "established" }
+bus_num = { bits = [23, 16], grade = "established" }
+dev_num = { bits = [15, 11], grade = "established" }
+fun_num = { bits = [10, 8], grade = "established" }
+lower_byte_cnt = { bits = [7, 0], grade = "established" }
+
+[words.DMA_ERROR_ATTRIBUTE]
+width = 64
+grade = "established"
+from = "hwr2perl register table tio_01_mmrs.pm"
+doc = "Field layout of register `pcix_req_err_attr`."
+
+[words.DMA_ERROR_ATTRIBUTE.fields]
+xdma_err_evt_code = { bits = [52, 49], grade = "established" }
+xdma_err_op_index = { bits = [48, 45], grade = "established" }
+xdma_err_cl_index = { bits = [44, 39], grade = "established" }
+xdma_err_ns = { bits = [38, 38], grade = "established" }
+xdma_err_dev_num_l = { bits = [37, 36], grade = "established" }
+xdma_err_d64 = { bits = [35, 35], grade = "established" }
+xdma_err_rd_is_dw = { bits = [34, 34], grade = "established" }
+xdma_err_byte_cnt = { bits = [33, 22], grade = "established" }
+xdma_err_ro = { bits = [21, 21], grade = "established" }
+xdma_err_tag = { bits = [20, 16], grade = "established" }
+xdma_err_bus_num = { bits = [15, 8], grade = "established" }
+xdma_err_dev_num = { bits = [7, 3], grade = "established" }
+xdma_err_fun_num = { bits = [2, 0], grade = "established" }
 
 [constants]
 HOST_INTR_ADDR_MASK = { value = 0x3fffffffffffff, grade = "established", from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (TIOCP_HOST_INTR_ADDR)", doc = "Mask of the destination address field of a per-pin interrupt address register: 54 bits on the TIOCP, 48 on the PIC." }
@@ -431,3 +1203,4 @@ PCI_IACK_BASE = { value = 0x30000, grade = "established", from = "SGI Linux plat
 PCIX_SPECIAL_CYCLE_BASE = { value = 0x40000, grade = "established", from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (cp_pcix_cycle)", doc = "Eight-byte PCI-X special cycle window." }
 DEVIO_BASE = { value = 0x200000, grade = "established", from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (cp_devio_raw[6], cp_devio(n))", doc = "Six device I/O spaces of 1 MiB from here to 0x7fffff. Device n uses raw window 2n for n below 2 and n + 2 otherwise, so devices 0 to 3 are windows 0, 2, 4, 5." }
 DEVIO_FLUSH_BASE = { value = 0xa00000, grade = "established", from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/tiocp.h (cp_devio_raw_flush[6], cp_devio_flush(n))", doc = "The same six spaces again with flush, 1 MiB each from here to 0xbfffff, same window numbering." }
+CORELET_STRIDE = { value = 0x10000000, grade = "established", from = "hwr2perl register table tio_01_mmrs.pm", doc = "Distance from the first bridge instance to the second in the TIO node offset space: the table lists the same register block twice." }

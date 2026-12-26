@@ -2,77 +2,229 @@
 <!-- generated from devices/tiocp/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 11f87d67648250748efa0557e3091fcd29937fc879c35edb7bda8e7a07b6c989 -->
+<!-- input sha256 4f41af20f3d1ab3adc3d31c23db723e5e5be9b697da0f9811b454881c0e8f2d6 -->
 <genxml unit="tiocp_extra" prefix="TIOCP" title="TIOCP registers and constants outside the census">
   <doc>SGI's Linux Altix platform code (v5.3) defines the TIOCP register block as struct tiocp. The census unit holds the offsets the shipped IRIX accessors reach; this unit holds what the header defines beyond them and the constants of the provider. Names, offsets and layouts are software definitions.</doc>
   <struct name="STAT" size="8" grade="established" register="yes" offset="0x8" access="rw" reset="unknown">
     <doc>Widget status (`cp_stat`), second word of the standard widget block. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="tx_req_credit_cnt" start="40" size="4" type="uint" grade="established"/>
+    <field name="tx_rsp_credit_cnt" start="36" size="4" type="uint" grade="established"/>
+    <field name="pci_x_speed" start="34" size="2" type="uint" grade="established"/>
+    <field name="pci_x_active" start="33" size="1" type="uint" grade="established"/>
+    <field name="rx_req_credit_cnt" start="12" size="4" type="uint" grade="established"/>
   </struct>
   <struct name="ERR_UPPER" size="8" grade="established" register="yes" offset="0x10" access="rw" reset="unknown">
     <doc>Widget error address, upper word (`cp_err_upper`); the lower word is the census register `bus_err`. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="upp_addr" start="0" size="22" type="uint" grade="established"/>
   </struct>
   <struct name="INTR_UPPER" size="8" grade="established" register="yes" offset="0x30" access="rw" reset="unknown">
     <doc>Widget interrupt destination, upper word (`cp_intr_upper`); the lower word is the census register `intr_dst_target_id`. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="upp_addr" start="0" size="22" type="uint" grade="established"/>
   </struct>
   <struct name="TST_PIN_CTRL" size="8" grade="established" register="yes" offset="0x70" access="rw" reset="unknown">
     <doc>Test pin control (`cp_tst_pin_ctrl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="nib7_sel" start="14" size="2" type="uint" grade="established"/>
+    <field name="nib6_sel" start="12" size="2" type="uint" grade="established"/>
+    <field name="nib5_sel" start="10" size="2" type="uint" grade="established"/>
+    <field name="nib4_sel" start="8" size="2" type="uint" grade="established"/>
+    <field name="nib3_sel" start="6" size="2" type="uint" grade="established"/>
+    <field name="nib2_sel" start="4" size="2" type="uint" grade="established"/>
+    <field name="nib1_sel" start="2" size="2" type="uint" grade="established"/>
+    <field name="nib0_sel" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="PCI_ERR_UPPER" size="8" grade="established" register="yes" offset="0xd0" access="rw" reset="unknown">
     <doc>PCI error address, upper word (`cp_pci_err_upper`); the lower word is the census register `pci_bus_addr`. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="pci_cmd" start="28" size="4" type="uint" grade="established"/>
+    <field name="pci_dac" start="27" size="1" type="uint" grade="established"/>
+    <field name="pci_dev_master" start="26" size="1" type="uint" grade="established"/>
+    <field name="pci_vdev" start="24" size="2" type="uint" grade="established"/>
+    <field name="pci_dev_num" start="22" size="2" type="uint" grade="established"/>
+    <field name="pci_uaddr_err" start="0" size="22" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_ADDR_MATCH_UPPER" size="8" grade="established" register="yes" offset="0x300" access="rw" count="16" stride="16" reset="unknown">
     <doc>Buffer address match registers: sixteen pairs, upper word then lower word. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="filled" start="31" size="1" type="uint" grade="established"/>
+    <field name="armed" start="30" size="1" type="uint" grade="established"/>
+    <field name="flush" start="29" size="1" type="uint" grade="established"/>
+    <field name="xerr" start="28" size="1" type="uint" grade="established"/>
+    <field name="pkterr" start="27" size="1" type="uint" grade="established"/>
+    <field name="timeout" start="26" size="1" type="uint" grade="established"/>
+    <field name="prefetch" start="25" size="1" type="uint" grade="established"/>
+    <field name="precise" start="24" size="1" type="uint" grade="established"/>
+    <field name="upp_addr" start="0" size="22" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_ADDR_MATCH_LOWER" size="8" grade="established" register="yes" offset="0x308" access="rw" count="16" stride="16" reset="unknown">
     <doc>Buffer address match, lower words (second word of each pair). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="filled" start="63" size="1" type="uint" grade="established"/>
+    <field name="armed" start="62" size="1" type="uint" grade="established"/>
+    <field name="flush" start="61" size="1" type="uint" grade="established"/>
+    <field name="xerr" start="60" size="1" type="uint" grade="established"/>
+    <field name="pkterr" start="59" size="1" type="uint" grade="established"/>
+    <field name="timeout" start="58" size="1" type="uint" grade="established"/>
+    <field name="prefetch" start="57" size="1" type="uint" grade="established"/>
+    <field name="precise" start="56" size="1" type="uint" grade="established"/>
+    <field name="upp_addr" start="32" size="22" type="uint" grade="established"/>
+    <field name="low_addr" start="0" size="32" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_COUNT_FLUSH_W_TOUCH" size="8" grade="established" register="yes" offset="0x400" access="rw" count="8" stride="64" reset="unknown">
     <doc>Performance monitor word `flush_w_touch` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="touch_cnt" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_COUNT_FLUSH_WO_TOUCH" size="8" grade="established" register="yes" offset="0x408" access="rw" count="8" stride="64" reset="unknown">
     <doc>Performance monitor word `flush_wo_touch` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="notouch_cnt" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_COUNT_INFLIGHT" size="8" grade="established" register="yes" offset="0x410" access="rw" count="8" stride="64" reset="unknown">
     <doc>Performance monitor word `inflight` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="inflight_cnt" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_COUNT_PREFETCH" size="8" grade="established" register="yes" offset="0x418" access="rw" count="8" stride="64" reset="unknown">
     <doc>Performance monitor word `prefetch` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="prefetch_cnt" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_COUNT_TOTAL_PCI_RETRY" size="8" grade="established" register="yes" offset="0x420" access="rw" count="8" stride="64" reset="unknown">
     <doc>Performance monitor word `total_pci_retry` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="retry_cnt" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_COUNT_MAX_PCI_RETRY" size="8" grade="established" register="yes" offset="0x428" access="rw" count="8" stride="64" reset="unknown">
     <doc>Performance monitor word `max_pci_retry` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="max_retry_cnt" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_COUNT_MAX_LATENCY" size="8" grade="established" register="yes" offset="0x430" access="rw" count="8" stride="64" reset="unknown">
     <doc>Performance monitor word `max_latency` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="max_latency_cnt" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="BUF_COUNT_CLEAR_ALL" size="8" grade="established" register="yes" offset="0x438" access="rw" count="8" stride="64" reset="unknown">
     <doc>Performance monitor word `clear_all` of block n; eight blocks, 0x40 bytes apart. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
   </struct>
   <struct name="PCIX_TIMEOUT" size="8" grade="established" register="yes" offset="0x638" access="rw" reset="unknown">
     <doc>PCI-X timeout (`cp_pcix_timeout`), eighth word of the PCI-X block. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="time_out" start="0" size="24" type="uint" grade="established"/>
   </struct>
   <struct name="CT_DEBUG_CTL" size="8" grade="established" register="yes" offset="0x700" access="rw" reset="unknown">
     <doc>Coretalk debug control (`cp_ct_debug_ctl`). The debug registers exist on the TIOCP only; the PIC leaves this range as padding. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="nib7_nib_sel" start="60" size="3" type="uint" grade="established"/>
+    <field name="nib7_port_sel" start="56" size="3" type="uint" grade="established"/>
+    <field name="nib6_nib_sel" start="52" size="3" type="uint" grade="established"/>
+    <field name="nib6_port_sel" start="48" size="3" type="uint" grade="established"/>
+    <field name="nib5_nib_sel" start="44" size="3" type="uint" grade="established"/>
+    <field name="nib5_port_sel" start="40" size="3" type="uint" grade="established"/>
+    <field name="nib4_nib_sel" start="36" size="3" type="uint" grade="established"/>
+    <field name="nib4_port_sel" start="32" size="3" type="uint" grade="established"/>
+    <field name="nib3_nib_sel" start="28" size="3" type="uint" grade="established"/>
+    <field name="nib3_port_sel" start="24" size="3" type="uint" grade="established"/>
+    <field name="nib2_nib_sel" start="20" size="3" type="uint" grade="established"/>
+    <field name="nib2_port_sel" start="16" size="3" type="uint" grade="established"/>
+    <field name="nib1_nib_sel" start="12" size="3" type="uint" grade="established"/>
+    <field name="nib1_port_sel" start="8" size="3" type="uint" grade="established"/>
+    <field name="nib0_nib_sel" start="4" size="3" type="uint" grade="established"/>
+    <field name="nib0_port_sel" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="BR_DEBUG_CTL" size="8" grade="established" register="yes" offset="0x708" access="rw" reset="unknown">
     <doc>Bridge debug control (`cp_br_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="nib7_port_sel" start="28" size="3" type="uint" grade="established"/>
+    <field name="nib6_port_sel" start="24" size="3" type="uint" grade="established"/>
+    <field name="nib5_port_sel" start="20" size="3" type="uint" grade="established"/>
+    <field name="nib4_port_sel" start="16" size="3" type="uint" grade="established"/>
+    <field name="nib3_port_sel" start="12" size="3" type="uint" grade="established"/>
+    <field name="nib2_port_sel" start="8" size="3" type="uint" grade="established"/>
+    <field name="nib1_port_sel" start="4" size="3" type="uint" grade="established"/>
+    <field name="nib0_port_sel" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="MUX3_DEBUG_CTL" size="8" grade="established" register="yes" offset="0x710" access="rw" reset="unknown">
     <doc>Debug mux control (`cp_mux3_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="nib7_nib_sel" start="60" size="3" type="uint" grade="established"/>
+    <field name="nib7_port_sel" start="56" size="3" type="uint" grade="established"/>
+    <field name="nib6_nib_sel" start="52" size="3" type="uint" grade="established"/>
+    <field name="nib6_port_sel" start="48" size="3" type="uint" grade="established"/>
+    <field name="nib5_nib_sel" start="44" size="3" type="uint" grade="established"/>
+    <field name="nib5_port_sel" start="40" size="3" type="uint" grade="established"/>
+    <field name="nib4_nib_sel" start="36" size="3" type="uint" grade="established"/>
+    <field name="nib4_port_sel" start="32" size="3" type="uint" grade="established"/>
+    <field name="nib3_nib_sel" start="28" size="3" type="uint" grade="established"/>
+    <field name="nib3_port_sel" start="24" size="3" type="uint" grade="established"/>
+    <field name="nib2_nib_sel" start="20" size="3" type="uint" grade="established"/>
+    <field name="nib2_port_sel" start="16" size="3" type="uint" grade="established"/>
+    <field name="nib1_nib_sel" start="12" size="3" type="uint" grade="established"/>
+    <field name="nib1_port_sel" start="8" size="3" type="uint" grade="established"/>
+    <field name="nib0_nib_sel" start="4" size="3" type="uint" grade="established"/>
+    <field name="nib0_port_sel" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="MUX4_DEBUG_CTL" size="8" grade="established" register="yes" offset="0x718" access="rw" reset="unknown">
     <doc>Debug mux control (`cp_mux4_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="nib7_nib_sel" start="60" size="3" type="uint" grade="established"/>
+    <field name="nib7_port_sel" start="56" size="3" type="uint" grade="established"/>
+    <field name="nib6_nib_sel" start="52" size="3" type="uint" grade="established"/>
+    <field name="nib6_port_sel" start="48" size="3" type="uint" grade="established"/>
+    <field name="nib5_nib_sel" start="44" size="3" type="uint" grade="established"/>
+    <field name="nib5_port_sel" start="40" size="3" type="uint" grade="established"/>
+    <field name="nib4_nib_sel" start="36" size="3" type="uint" grade="established"/>
+    <field name="nib4_port_sel" start="32" size="3" type="uint" grade="established"/>
+    <field name="nib3_nib_sel" start="28" size="3" type="uint" grade="established"/>
+    <field name="nib3_port_sel" start="24" size="3" type="uint" grade="established"/>
+    <field name="nib2_nib_sel" start="20" size="3" type="uint" grade="established"/>
+    <field name="nib2_port_sel" start="16" size="3" type="uint" grade="established"/>
+    <field name="nib1_nib_sel" start="12" size="3" type="uint" grade="established"/>
+    <field name="nib1_port_sel" start="8" size="3" type="uint" grade="established"/>
+    <field name="nib0_nib_sel" start="4" size="3" type="uint" grade="established"/>
+    <field name="nib0_port_sel" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="MUX5_DEBUG_CTL" size="8" grade="established" register="yes" offset="0x720" access="rw" reset="unknown">
     <doc>Debug mux control (`cp_mux5_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="nib7_nib_sel" start="60" size="3" type="uint" grade="established"/>
+    <field name="nib7_port_sel" start="56" size="3" type="uint" grade="established"/>
+    <field name="nib6_nib_sel" start="52" size="3" type="uint" grade="established"/>
+    <field name="nib6_port_sel" start="48" size="3" type="uint" grade="established"/>
+    <field name="nib5_nib_sel" start="44" size="3" type="uint" grade="established"/>
+    <field name="nib5_port_sel" start="40" size="3" type="uint" grade="established"/>
+    <field name="nib4_nib_sel" start="36" size="3" type="uint" grade="established"/>
+    <field name="nib4_port_sel" start="32" size="3" type="uint" grade="established"/>
+    <field name="nib3_nib_sel" start="28" size="3" type="uint" grade="established"/>
+    <field name="nib3_port_sel" start="24" size="3" type="uint" grade="established"/>
+    <field name="nib2_nib_sel" start="20" size="3" type="uint" grade="established"/>
+    <field name="nib2_port_sel" start="16" size="3" type="uint" grade="established"/>
+    <field name="nib1_nib_sel" start="12" size="3" type="uint" grade="established"/>
+    <field name="nib1_port_sel" start="8" size="3" type="uint" grade="established"/>
+    <field name="nib0_nib_sel" start="4" size="3" type="uint" grade="established"/>
+    <field name="nib0_port_sel" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="MUX6_DEBUG_CTL" size="8" grade="established" register="yes" offset="0x728" access="rw" reset="unknown">
     <doc>Debug mux control (`cp_mux6_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="nib7_nib_sel" start="60" size="3" type="uint" grade="established"/>
+    <field name="nib7_port_sel" start="56" size="3" type="uint" grade="established"/>
+    <field name="nib6_nib_sel" start="52" size="3" type="uint" grade="established"/>
+    <field name="nib6_port_sel" start="48" size="3" type="uint" grade="established"/>
+    <field name="nib5_nib_sel" start="44" size="3" type="uint" grade="established"/>
+    <field name="nib5_port_sel" start="40" size="3" type="uint" grade="established"/>
+    <field name="nib4_nib_sel" start="36" size="3" type="uint" grade="established"/>
+    <field name="nib4_port_sel" start="32" size="3" type="uint" grade="established"/>
+    <field name="nib3_nib_sel" start="28" size="3" type="uint" grade="established"/>
+    <field name="nib3_port_sel" start="24" size="3" type="uint" grade="established"/>
+    <field name="nib2_nib_sel" start="20" size="3" type="uint" grade="established"/>
+    <field name="nib2_port_sel" start="16" size="3" type="uint" grade="established"/>
+    <field name="nib1_nib_sel" start="12" size="3" type="uint" grade="established"/>
+    <field name="nib1_port_sel" start="8" size="3" type="uint" grade="established"/>
+    <field name="nib0_nib_sel" start="4" size="3" type="uint" grade="established"/>
+    <field name="nib0_port_sel" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="MUX7_DEBUG_CTL" size="8" grade="established" register="yes" offset="0x730" access="rw" reset="unknown">
     <doc>Debug mux control (`cp_mux7_debug_ctl`). Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
+    <field name="nib7_nib_sel" start="60" size="3" type="uint" grade="established"/>
+    <field name="nib7_port_sel" start="56" size="3" type="uint" grade="established"/>
+    <field name="nib6_nib_sel" start="52" size="3" type="uint" grade="established"/>
+    <field name="nib6_port_sel" start="48" size="3" type="uint" grade="established"/>
+    <field name="nib5_nib_sel" start="44" size="3" type="uint" grade="established"/>
+    <field name="nib5_port_sel" start="40" size="3" type="uint" grade="established"/>
+    <field name="nib4_nib_sel" start="36" size="3" type="uint" grade="established"/>
+    <field name="nib4_port_sel" start="32" size="3" type="uint" grade="established"/>
+    <field name="nib3_nib_sel" start="28" size="3" type="uint" grade="established"/>
+    <field name="nib3_port_sel" start="24" size="3" type="uint" grade="established"/>
+    <field name="nib2_nib_sel" start="20" size="3" type="uint" grade="established"/>
+    <field name="nib2_port_sel" start="16" size="3" type="uint" grade="established"/>
+    <field name="nib1_nib_sel" start="12" size="3" type="uint" grade="established"/>
+    <field name="nib1_port_sel" start="8" size="3" type="uint" grade="established"/>
+    <field name="nib0_nib_sel" start="4" size="3" type="uint" grade="established"/>
+    <field name="nib0_port_sel" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="PCIX_READ_BUF_64_CP_BUF_ADDR" size="8" grade="established" register="yes" offset="0xa00" access="rw" count="16" stride="16" reset="unknown">
     <doc>PCI-X read buffer n, address word. Offset, width and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
@@ -110,6 +262,17 @@
   <struct name="RD_RESP_PARITY" size="8" grade="established" register="yes" offset="0x1e000" access="rw" count="512" stride="8" reset="unknown">
     <doc>Read response RAM, parity bank. Offset and name are the header definition. Access direction is not stated; no code read reaches it, so its behaviour is unknown.</doc>
   </struct>
+  <struct name="ARBITRATION_PRIORITY" size="8" grade="established">
+    <doc>Field layout of register `arbitration`.</doc>
+    <field name="bus_disable" start="28" size="1" type="uint" grade="established"/>
+    <field name="dev_broke_en" start="24" size="1" type="uint" grade="established"/>
+    <field name="dev_broke" start="20" size="4" type="uint" grade="established"/>
+    <field name="req_wait_tick" start="16" size="2" type="uint" grade="established"/>
+    <field name="req_wait_en" start="8" size="4" type="uint" grade="established"/>
+    <field name="freeze_gnt" start="6" size="1" type="uint" grade="established"/>
+    <field name="en_bridge_hi" start="3" size="2" type="uint" grade="established"/>
+    <field name="en_bridge_lo" start="0" size="2" type="uint" grade="established"/>
+  </struct>
   <struct name="ATE" size="8" grade="established">
     <doc>Low flag bits of an internal address translation entry, the 64-bit word the provider stores at the translation RAM (the internal translation RAM). The page address is the physical page number placed at bit 12 (PCI32_ATE_ADDR_SHFT is 12; the kernel ORs the page-aligned address in directly). The top of the address field and any other bits are not defined by the code (unknown). Bit 1 is a different property on the PIC (coherent).</doc>
     <field name="bar" start="4" size="1" type="uint" grade="established"/>
@@ -118,27 +281,340 @@
     <field name="pio" start="1" size="1" type="uint" grade="established"/>
     <field name="valid" start="0" size="1" type="uint" grade="established"/>
   </struct>
+  <struct name="BUS_ERROR_ADDR_LOWER" size="8" grade="established">
+    <doc>Field layout of register `pci_bus_addr_addr`.</doc>
+    <field name="pci_cmd" start="60" size="4" type="uint" grade="established"/>
+    <field name="pci_dac" start="59" size="1" type="uint" grade="established"/>
+    <field name="pci_dev_master" start="58" size="1" type="uint" grade="established"/>
+    <field name="pci_vdev" start="56" size="2" type="uint" grade="established"/>
+    <field name="pci_dev_num" start="54" size="2" type="uint" grade="established"/>
+    <field name="pci_uaddr_err" start="32" size="22" type="uint" grade="established"/>
+    <field name="pci_laddr_err" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="BUS_SIDE_ERROR_ADDR_LOWER" size="8" grade="established">
+    <doc>Field layout of registers `bus_err`, `intr_dst_target_id`, `linkside_err_addr`.</doc>
+    <field name="upp_addr" start="32" size="22" type="uint" grade="established"/>
+    <field name="low_addr" start="3" size="29" type="uint" grade="established"/>
+  </struct>
+  <struct name="BUS_SIDE_ERROR_CMD_WRD" size="8" grade="established">
+    <doc>Field layout of register `cmdword_err`.</doc>
+    <field name="valid" start="63" size="1" type="uint" grade="established"/>
+    <field name="cw_err" start="35" size="1" type="uint" grade="established"/>
+    <field name="pio_op" start="34" size="1" type="uint" grade="established"/>
+    <field name="rd_parm" start="32" size="2" type="uint" grade="established"/>
+    <field name="dw_data_en" start="16" size="8" type="uint" grade="established"/>
+    <field name="tnum" start="8" size="8" type="uint" grade="established"/>
+    <field name="data_size" start="6" size="2" type="uint" grade="established"/>
+    <field name="pactyp" start="0" size="4" type="uint" grade="established"/>
+  </struct>
   <struct name="CONTROL_BITS" size="8" grade="established">
     <doc>The one bit of the control register (census register at 0x20, `cp_control`) that the Linux provider sets by name; no other control field is defined by code read for this page.</doc>
+    <field name="ns" start="62" size="1" type="uint" grade="established"/>
+    <field name="ro" start="61" size="1" type="uint" grade="established"/>
+    <field name="bus_num" start="48" size="8" type="uint" grade="established"/>
+    <field name="dev_num" start="43" size="5" type="uint" grade="established"/>
+    <field name="fun_num" start="40" size="3" type="uint" grade="established"/>
+    <field name="parity_en_ate" start="31" size="1" type="uint" grade="established"/>
+    <field name="parity_en_resp" start="30" size="1" type="uint" grade="established"/>
+    <field name="parity_en_req" start="29" size="1" type="uint" grade="established"/>
+    <field name="rst_pin_n" start="24" size="4" type="uint" grade="established"/>
+    <field name="mem_swap" start="22" size="1" type="uint" grade="established"/>
     <field name="page_size" start="21" size="1" type="uint" grade="established"/>
+    <field name="cred_limit" start="12" size="2" type="uint" grade="established"/>
+    <field name="sys_end" start="9" size="1" type="uint" grade="established"/>
+    <field name="pci_x_speed" start="4" size="2" type="uint" grade="established"/>
+    <field name="corelet_id" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="DEVICE_BITS" size="8" grade="established">
     <doc>The one bit of a device register (`cp_device[n]`) the Linux provider tests. It tests a copy the firmware supplied, not a read of the register.</doc>
+    <field name="pio_op" start="29" size="1" type="uint" grade="established"/>
+    <field name="en_error_lock" start="28" size="1" type="uint" grade="established"/>
+    <field name="en_page_chk" start="27" size="1" type="uint" grade="established"/>
+    <field name="force_pci_par" start="26" size="1" type="uint" grade="established"/>
+    <field name="en_virtual" start="25" size="1" type="uint" grade="established"/>
+    <field name="dir_wrt_gen" start="23" size="1" type="uint" grade="established"/>
+    <field name="dev_size" start="22" size="1" type="uint" grade="established"/>
+    <field name="real_time" start="21" size="1" type="uint" grade="established"/>
     <field name="swap_dir" start="19" size="1" type="uint" grade="established"/>
+    <field name="prefetch" start="18" size="1" type="uint" grade="established"/>
+    <field name="precise" start="17" size="1" type="uint" grade="established"/>
+    <field name="barrier" start="15" size="1" type="uint" grade="established"/>
+    <field name="ctalk_arb" start="14" size="1" type="uint" grade="established"/>
+    <field name="dev_swap" start="13" size="1" type="uint" grade="established"/>
+    <field name="dev_io_mem" start="12" size="1" type="uint" grade="established"/>
+    <field name="dev_off" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="DMA_ERROR_ATTRIBUTE" size="8" grade="established">
+    <doc>Field layout of register `pcix_req_err_attr`.</doc>
+    <field name="xdma_err_evt_code" start="49" size="4" type="uint" grade="established"/>
+    <field name="xdma_err_op_index" start="45" size="4" type="uint" grade="established"/>
+    <field name="xdma_err_cl_index" start="39" size="6" type="uint" grade="established"/>
+    <field name="xdma_err_ns" start="38" size="1" type="uint" grade="established"/>
+    <field name="xdma_err_dev_num_l" start="36" size="2" type="uint" grade="established"/>
+    <field name="xdma_err_d64" start="35" size="1" type="uint" grade="established"/>
+    <field name="xdma_err_rd_is_dw" start="34" size="1" type="uint" grade="established"/>
+    <field name="xdma_err_byte_cnt" start="22" size="12" type="uint" grade="established"/>
+    <field name="xdma_err_ro" start="21" size="1" type="uint" grade="established"/>
+    <field name="xdma_err_tag" start="16" size="5" type="uint" grade="established"/>
+    <field name="xdma_err_bus_num" start="8" size="8" type="uint" grade="established"/>
+    <field name="xdma_err_dev_num" start="3" size="5" type="uint" grade="established"/>
+    <field name="xdma_err_fun_num" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="ERROR_INTERRUPT_VIEW" size="8" grade="established">
+    <doc>Field layout of register `intr_view`.</doc>
+    <field name="cwrt_req_tout" start="47" size="1" type="uint" grade="established"/>
+    <field name="ctalk_prot_error" start="46" size="1" type="uint" grade="established"/>
+    <field name="pci_x_split_mes_pe" start="45" size="1" type="uint" grade="established"/>
+    <field name="pci_x_split_emess" start="44" size="1" type="uint" grade="established"/>
+    <field name="pci_x_split_to" start="43" size="1" type="uint" grade="established"/>
+    <field name="pci_x_unex_comp" start="42" size="1" type="uint" grade="established"/>
+    <field name="int_ram_perr" start="41" size="1" type="uint" grade="established"/>
+    <field name="pci_x_arb_err" start="40" size="1" type="uint" grade="established"/>
+    <field name="pci_x_req_tout" start="39" size="1" type="uint" grade="established"/>
+    <field name="pci_x_tabort" start="38" size="1" type="uint" grade="established"/>
+    <field name="pci_x_perr" start="37" size="1" type="uint" grade="established"/>
+    <field name="pci_x_serr" start="36" size="1" type="uint" grade="established"/>
+    <field name="pci_x_mretry" start="35" size="1" type="uint" grade="established"/>
+    <field name="pci_x_mtout" start="34" size="1" type="uint" grade="established"/>
+    <field name="pci_x_da_parity" start="33" size="1" type="uint" grade="established"/>
+    <field name="pci_x_ad_parity" start="32" size="1" type="uint" grade="established"/>
+    <field name="pmu_page_fault" start="30" size="1" type="uint" grade="established"/>
+    <field name="unexpected_resp" start="29" size="1" type="uint" grade="established"/>
+    <field name="bad_cresp_packet" start="28" size="1" type="uint" grade="established"/>
+    <field name="bad_creq_packet" start="27" size="1" type="uint" grade="established"/>
+    <field name="resp_ctalk_error" start="26" size="1" type="uint" grade="established"/>
+    <field name="req_ctalk_error" start="25" size="1" type="uint" grade="established"/>
+    <field name="invalid_access" start="24" size="1" type="uint" grade="established"/>
+    <field name="unsupported_xop" start="23" size="1" type="uint" grade="established"/>
+    <field name="creq_fifo_oflow" start="22" size="1" type="uint" grade="established"/>
+    <field name="pci_abort" start="15" size="1" type="uint" grade="established"/>
+    <field name="pci_parity" start="14" size="1" type="uint" grade="established"/>
+    <field name="pci_serr" start="13" size="1" type="uint" grade="established"/>
+    <field name="pci_perr" start="12" size="1" type="uint" grade="established"/>
+    <field name="pci_master_tout" start="11" size="1" type="uint" grade="established"/>
+    <field name="pci_retry_cnt" start="10" size="1" type="uint" grade="established"/>
+    <field name="cread_req_tout" start="9" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="EVEN_READ_RSP_BUFFER" size="8" grade="established">
+    <doc>Field layout of register `rrb`.</doc>
+    <field name="buff_14_en" start="31" size="1" type="uint" grade="established"/>
+    <field name="buff_14_vdev" start="29" size="2" type="uint" grade="established"/>
+    <field name="buff_14_pdev" start="28" size="1" type="uint" grade="established"/>
+    <field name="buff_12_en" start="27" size="1" type="uint" grade="established"/>
+    <field name="buff_12_vdev" start="25" size="2" type="uint" grade="established"/>
+    <field name="buff_12_pdev" start="24" size="1" type="uint" grade="established"/>
+    <field name="buff_10_en" start="23" size="1" type="uint" grade="established"/>
+    <field name="buff_10_vdev" start="21" size="2" type="uint" grade="established"/>
+    <field name="buff_10_pdev" start="20" size="1" type="uint" grade="established"/>
+    <field name="buff_8_en" start="19" size="1" type="uint" grade="established"/>
+    <field name="buff_8_vdev" start="17" size="2" type="uint" grade="established"/>
+    <field name="buff_8_pdev" start="16" size="1" type="uint" grade="established"/>
+    <field name="buff_6_en" start="15" size="1" type="uint" grade="established"/>
+    <field name="buff_6_vdev" start="13" size="2" type="uint" grade="established"/>
+    <field name="buff_6_pdev" start="12" size="1" type="uint" grade="established"/>
+    <field name="buff_4_en" start="11" size="1" type="uint" grade="established"/>
+    <field name="buff_4_vdev" start="9" size="2" type="uint" grade="established"/>
+    <field name="buff_4_pdev" start="8" size="1" type="uint" grade="established"/>
+    <field name="buff_2_en" start="7" size="1" type="uint" grade="established"/>
+    <field name="buff_2_vdev" start="5" size="2" type="uint" grade="established"/>
+    <field name="buff_2_pdev" start="4" size="1" type="uint" grade="established"/>
+    <field name="buff_0_en" start="3" size="1" type="uint" grade="established"/>
+    <field name="buff_0_vdev" start="1" size="2" type="uint" grade="established"/>
+    <field name="buff_0_pdev" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="HOST_ERROR_INTERRUPT" size="8" grade="established">
+    <doc>Field layout of register `intr_host_err`.</doc>
+    <field name="bridge_err_fld" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="ID" size="4" grade="established">
     <doc>Widget identification word as the Linux code splits every Crosstalk-style widget id: the same layout the PIC page records. The TIOCP's own part number is not named by the v5.3 code (unknown here; the IRIX accessors accept two, see the chip page). Bit 0 and the layout of the upper half of the 64-bit register are not defined by the code.</doc>
     <field name="rev" start="28" size="4" type="uint" grade="established"/>
     <field name="part" start="12" size="16" type="uint" grade="established"/>
     <field name="mfg" start="1" size="11" type="uint" grade="established"/>
+    <field name="read_one" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="INTERNAL_RAM_PARITY_ERROR" size="8" grade="established">
+    <doc>Field layout of register `parity_err`.</doc>
+    <field name="addr_ate" start="48" size="10" type="uint" grade="established"/>
+    <field name="addr_resp" start="32" size="9" type="uint" grade="established"/>
+    <field name="addr_req" start="24" size="8" type="uint" grade="established"/>
+    <field name="wrt_err_ate" start="21" size="1" type="uint" grade="established"/>
+    <field name="wrt_err_resp" start="20" size="1" type="uint" grade="established"/>
+    <field name="wrt_err_req" start="19" size="1" type="uint" grade="established"/>
+    <field name="dbe_req" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="INTERRUPT_DEVICE" size="8" grade="established">
+    <doc>Field layout of register `intr_device`.</doc>
+    <field name="int7_dev" start="21" size="2" type="uint" grade="established"/>
+    <field name="int6_dev" start="18" size="2" type="uint" grade="established"/>
+    <field name="int5_dev" start="15" size="2" type="uint" grade="established"/>
+    <field name="int4_dev" start="12" size="2" type="uint" grade="established"/>
+    <field name="int3_dev" start="9" size="2" type="uint" grade="established"/>
+    <field name="int2_dev" start="6" size="2" type="uint" grade="established"/>
+    <field name="int1_dev" start="3" size="2" type="uint" grade="established"/>
+    <field name="int0_dev" start="0" size="2" type="uint" grade="established"/>
+  </struct>
+  <struct name="INTERRUPT_MODE" size="8" grade="established">
+    <doc>Field layout of register `intr_mode`.</doc>
+    <field name="int_trans_time_sel" start="8" size="8" type="uint" grade="established"/>
+    <field name="en_clr_pkt" start="0" size="8" type="uint" grade="established"/>
   </struct>
   <struct name="INT_ADDR" size="8" grade="established">
     <doc>Per-pin interrupt address register (`cp_int_addr[n]`). The provider clears the destination field, then ORs in the Crosstalk address the pin's interrupt write goes to, masked to the field. Other bits are preserved and not defined by the code.</doc>
+    <field name="int_fld" start="56" size="8" type="uint" grade="established"/>
     <field name="addr" start="0" size="54" type="uint" grade="established"/>
   </struct>
   <struct name="INT_PIN_BITS" size="8" grade="established">
     <doc>Layout of the interrupt enable register: one bit per bridge interrupt pin (the status register is likely to use the same pin bits, inferred; no code read tests it), numbered as the pin's per-pin address register (`cp_int_addr[n]`) and force register (`cp_force_pin[n]`). The provider sets and clears bit n of the enable register with the pin number from the firmware-supplied interrupt record. Upper bits (error interrupts) are not named by the code (unknown).</doc>
+    <field name="en_cwrt_req_tout" start="47" size="1" type="uint" grade="established"/>
+    <field name="en_ctalk_prot_error" start="46" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_split_mes_pe" start="45" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_split_emess" start="44" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_split_to" start="43" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_unex_comp" start="42" size="1" type="uint" grade="established"/>
+    <field name="en_int_ram_perr" start="41" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_arb_err" start="40" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_req_tout" start="39" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_tabort" start="38" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_perr" start="37" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_serr" start="36" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_mretry" start="35" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_mtout" start="34" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_da_parity" start="33" size="1" type="uint" grade="established"/>
+    <field name="en_pci_x_ad_parity" start="32" size="1" type="uint" grade="established"/>
+    <field name="en_pmu_page_fault" start="30" size="1" type="uint" grade="established"/>
+    <field name="en_unexpected_resp" start="29" size="1" type="uint" grade="established"/>
+    <field name="en_bad_cresp_packet" start="28" size="1" type="uint" grade="established"/>
+    <field name="en_bad_creq_packet" start="27" size="1" type="uint" grade="established"/>
+    <field name="en_resp_ctalk_error" start="26" size="1" type="uint" grade="established"/>
+    <field name="en_req_ctalk_error" start="25" size="1" type="uint" grade="established"/>
+    <field name="en_invalid_access" start="24" size="1" type="uint" grade="established"/>
+    <field name="en_unsupported_xop" start="23" size="1" type="uint" grade="established"/>
+    <field name="en_creq_fifo_oflow" start="22" size="1" type="uint" grade="established"/>
+    <field name="en_pci_abort" start="15" size="1" type="uint" grade="established"/>
+    <field name="en_pci_parity" start="14" size="1" type="uint" grade="established"/>
+    <field name="en_pci_serr" start="13" size="1" type="uint" grade="established"/>
+    <field name="en_pci_perr" start="12" size="1" type="uint" grade="established"/>
+    <field name="en_pci_master_tout" start="11" size="1" type="uint" grade="established"/>
+    <field name="en_pci_retry_cnt" start="10" size="1" type="uint" grade="established"/>
+    <field name="en_cread_req_tout" start="9" size="1" type="uint" grade="established"/>
     <field name="pin" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="INT_STATUS" size="8" grade="established">
+    <doc>Field layout of register `intr_status`.</doc>
+    <field name="cwrt_req_tout" start="47" size="1" type="uint" grade="established"/>
+    <field name="ctalk_prot_error" start="46" size="1" type="uint" grade="established"/>
+    <field name="pci_x_split_mes_pe" start="45" size="1" type="uint" grade="established"/>
+    <field name="pci_x_split_emess" start="44" size="1" type="uint" grade="established"/>
+    <field name="pci_x_split_to" start="43" size="1" type="uint" grade="established"/>
+    <field name="pci_x_unex_comp" start="42" size="1" type="uint" grade="established"/>
+    <field name="int_ram_perr" start="41" size="1" type="uint" grade="established"/>
+    <field name="pci_x_arb_err" start="40" size="1" type="uint" grade="established"/>
+    <field name="pci_x_req_tout" start="39" size="1" type="uint" grade="established"/>
+    <field name="pci_x_tabort" start="38" size="1" type="uint" grade="established"/>
+    <field name="pci_x_perr" start="37" size="1" type="uint" grade="established"/>
+    <field name="pci_x_serr" start="36" size="1" type="uint" grade="established"/>
+    <field name="pci_x_mretry" start="35" size="1" type="uint" grade="established"/>
+    <field name="pci_x_mtout" start="34" size="1" type="uint" grade="established"/>
+    <field name="pci_x_da_parity" start="33" size="1" type="uint" grade="established"/>
+    <field name="pci_x_ad_parity" start="32" size="1" type="uint" grade="established"/>
+    <field name="pmu_page_fault" start="30" size="1" type="uint" grade="established"/>
+    <field name="unexpected_resp" start="29" size="1" type="uint" grade="established"/>
+    <field name="bad_cresp_packet" start="28" size="1" type="uint" grade="established"/>
+    <field name="bad_creq_packet" start="27" size="1" type="uint" grade="established"/>
+    <field name="resp_ctalk_error" start="26" size="1" type="uint" grade="established"/>
+    <field name="req_ctalk_error" start="25" size="1" type="uint" grade="established"/>
+    <field name="invalid_access" start="24" size="1" type="uint" grade="established"/>
+    <field name="unsupported_cop" start="23" size="1" type="uint" grade="established"/>
+    <field name="creq_fifo_oflow" start="22" size="1" type="uint" grade="established"/>
+    <field name="pci_abort" start="15" size="1" type="uint" grade="established"/>
+    <field name="pci_parity" start="14" size="1" type="uint" grade="established"/>
+    <field name="pci_serr" start="13" size="1" type="uint" grade="established"/>
+    <field name="pci_perr" start="12" size="1" type="uint" grade="established"/>
+    <field name="pci_master_tout" start="11" size="1" type="uint" grade="established"/>
+    <field name="pci_retry_cnt" start="10" size="1" type="uint" grade="established"/>
+    <field name="cread_req_tout" start="9" size="1" type="uint" grade="established"/>
+    <field name="int_state" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="LINK_SIDE_ERROR_CMD_WRD" size="8" grade="established">
+    <doc>Field layout of register `linkside_err`.</doc>
+    <field name="valid" start="63" size="1" type="uint" grade="established"/>
+    <field name="data_err" start="49" size="1" type="uint" grade="established"/>
+    <field name="hdr_err" start="48" size="1" type="uint" grade="established"/>
+    <field name="cw_err" start="35" size="1" type="uint" grade="established"/>
+    <field name="pio_op" start="34" size="1" type="uint" grade="established"/>
+    <field name="rd_parm" start="32" size="2" type="uint" grade="established"/>
+    <field name="dw_data_en" start="16" size="8" type="uint" grade="established"/>
+    <field name="tnum" start="8" size="8" type="uint" grade="established"/>
+    <field name="data_size" start="6" size="2" type="uint" grade="established"/>
+    <field name="pactyp" start="0" size="4" type="uint" grade="established"/>
+  </struct>
+  <struct name="MULTIPLE_INTERRUPT" size="8" grade="established">
+    <doc>Field layout of register `intr_multiple`.</doc>
+    <field name="pci_ctalk_write_timeout" start="47" size="1" type="uint" grade="established"/>
+    <field name="ctalk_prot_error" start="46" size="1" type="uint" grade="established"/>
+    <field name="pci_x_split_mes_pe" start="45" size="1" type="uint" grade="established"/>
+    <field name="pci_x_split_emess" start="44" size="1" type="uint" grade="established"/>
+    <field name="pci_x_split_to" start="43" size="1" type="uint" grade="established"/>
+    <field name="pci_x_unex_comp" start="42" size="1" type="uint" grade="established"/>
+    <field name="int_ram_perr" start="41" size="1" type="uint" grade="established"/>
+    <field name="pci_x_arb_err" start="40" size="1" type="uint" grade="established"/>
+    <field name="pci_x_req_tout" start="39" size="1" type="uint" grade="established"/>
+    <field name="pci_x_tabort" start="38" size="1" type="uint" grade="established"/>
+    <field name="pci_x_perr" start="37" size="1" type="uint" grade="established"/>
+    <field name="pci_x_serr" start="36" size="1" type="uint" grade="established"/>
+    <field name="pci_x_mretry" start="35" size="1" type="uint" grade="established"/>
+    <field name="pci_x_mtout" start="34" size="1" type="uint" grade="established"/>
+    <field name="pci_x_da_parity" start="33" size="1" type="uint" grade="established"/>
+    <field name="pci_x_ad_parity" start="32" size="1" type="uint" grade="established"/>
+    <field name="pmu_page_fault" start="30" size="1" type="uint" grade="established"/>
+    <field name="unexpected_resp" start="29" size="1" type="uint" grade="established"/>
+    <field name="bad_cresp_packet" start="28" size="1" type="uint" grade="established"/>
+    <field name="bad_creq_packet" start="27" size="1" type="uint" grade="established"/>
+    <field name="resp_ctalk_error" start="26" size="1" type="uint" grade="established"/>
+    <field name="req_ctalk_error" start="25" size="1" type="uint" grade="established"/>
+    <field name="invalid_access" start="24" size="1" type="uint" grade="established"/>
+    <field name="unsupported_xop" start="23" size="1" type="uint" grade="established"/>
+    <field name="creq_fifo_oflow" start="22" size="1" type="uint" grade="established"/>
+    <field name="pci_abort" start="15" size="1" type="uint" grade="established"/>
+    <field name="pci_parity" start="14" size="1" type="uint" grade="established"/>
+    <field name="pci_serr" start="13" size="1" type="uint" grade="established"/>
+    <field name="pci_perr" start="12" size="1" type="uint" grade="established"/>
+    <field name="pci_master_tout" start="11" size="1" type="uint" grade="established"/>
+    <field name="pci_retry_cnt" start="10" size="1" type="uint" grade="established"/>
+    <field name="cread_req_tout" start="9" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="ODD_READ_RSP_BUFFER" size="8" grade="established">
+    <doc>Field layout of register `rrb`.</doc>
+    <field name="buff_15_en" start="31" size="1" type="uint" grade="established"/>
+    <field name="buff_15_vdev" start="29" size="2" type="uint" grade="established"/>
+    <field name="buff_15_pdev" start="28" size="1" type="uint" grade="established"/>
+    <field name="buff_13_en" start="27" size="1" type="uint" grade="established"/>
+    <field name="buff_13_vdev" start="25" size="2" type="uint" grade="established"/>
+    <field name="buff_13_pdev" start="24" size="1" type="uint" grade="established"/>
+    <field name="buff_11_en" start="23" size="1" type="uint" grade="established"/>
+    <field name="buff_11_vdev" start="21" size="2" type="uint" grade="established"/>
+    <field name="buff_11_pdev" start="20" size="1" type="uint" grade="established"/>
+    <field name="buff_9_en" start="19" size="1" type="uint" grade="established"/>
+    <field name="buff_9_vdev" start="17" size="2" type="uint" grade="established"/>
+    <field name="buff_9_pdev" start="16" size="1" type="uint" grade="established"/>
+    <field name="buff_7_en" start="15" size="1" type="uint" grade="established"/>
+    <field name="buff_7_vdev" start="13" size="2" type="uint" grade="established"/>
+    <field name="buff_7_pdev" start="12" size="1" type="uint" grade="established"/>
+    <field name="buff_5_en" start="11" size="1" type="uint" grade="established"/>
+    <field name="buff_5_vdev" start="9" size="2" type="uint" grade="established"/>
+    <field name="buff_5_pdev" start="8" size="1" type="uint" grade="established"/>
+    <field name="buff_3_en" start="7" size="1" type="uint" grade="established"/>
+    <field name="buff_3_vdev" start="5" size="2" type="uint" grade="established"/>
+    <field name="buff_3_pdev" start="4" size="1" type="uint" grade="established"/>
+    <field name="buff_1_en" start="3" size="1" type="uint" grade="established"/>
+    <field name="buff_1_vdev" start="1" size="2" type="uint" grade="established"/>
+    <field name="buff_1_pdev" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="PAGE_MAP_FAULT_ADD" size="8" grade="established">
+    <doc>Field layout of register `ssram_parity`.</doc>
+    <field name="pci_addr" start="4" size="18" type="uint" grade="established"/>
+    <field name="pci_dev_num" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="PCI32_MAPPED_ADDR" size="4" grade="established">
     <doc>A 32-bit bus address the provider hands out for a translation-entry mapping: 0x40000000 plus the offset in the page plus the I/O page size times the entry index, with bit 29 set when the device's endian swap is on. Addresses from 0x80000000 are the 2 GiB direct window (PCI32_DIRECT_BASE) instead. The kernel refuses the 2 GiB direct window in PCI-X mode on either chip and refuses entry mappings in PCI-X mode on the PIC only, so the TIOCP maps 32-bit addresses through entries there.</doc>
@@ -154,10 +630,122 @@
     <field name="swap" start="55" size="1" type="uint" grade="established"/>
     <field name="virtual1" start="54" size="1" type="uint" grade="established"/>
   </struct>
+  <struct name="PCI_BUS_ERROR_ATTRIBUTE" size="8" grade="established">
+    <doc>Field layout of register `pcix_bus_err_attr`.</doc>
+    <field name="dac" start="48" size="1" type="uint" grade="established"/>
+    <field name="bus_cmd" start="44" size="4" type="uint" grade="established"/>
+    <field name="byte_cnt" start="32" size="12" type="uint" grade="established"/>
+    <field name="ns" start="30" size="1" type="uint" grade="established"/>
+    <field name="ro" start="29" size="1" type="uint" grade="established"/>
+    <field name="tag" start="24" size="5" type="uint" grade="established"/>
+    <field name="bus_num" start="16" size="8" type="uint" grade="established"/>
+    <field name="dev_num" start="11" size="5" type="uint" grade="established"/>
+    <field name="fun_num" start="8" size="3" type="uint" grade="established"/>
+    <field name="l_byte_cnt" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="PCI_DIRECT_MAPPING" size="8" grade="established">
+    <doc>Field layout of register `dirmap_diroff`.</doc>
+    <field name="dir_off_up" start="20" size="6" type="uint" grade="established"/>
+    <field name="dir_add512" start="17" size="1" type="uint" grade="established"/>
+    <field name="dir_off" start="0" size="17" type="uint" grade="established"/>
+  </struct>
+  <struct name="READ_RSP_BUFFER_CLEAR" size="8" grade="established">
+    <doc>Field layout of register `rrb_clear`.</doc>
+    <field name="rrb_clear" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="READ_RSP_BUFFER_STATUS" size="8" grade="established">
+    <doc>Field layout of register `rrb_status`.</doc>
+    <field name="rrb_valid" start="16" size="16" type="uint" grade="established"/>
+    <field name="rrb_inuse" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="REQUEST_TIMEOUT" size="8" grade="established">
+    <doc>Field layout of register `req_timeout`.</doc>
+    <field name="time_out" start="0" size="24" type="uint" grade="established"/>
+  </struct>
+  <struct name="RESET_INTERRUPT" size="8" grade="established">
+    <doc>Field layout of register `intr_reset`.</doc>
+    <field name="logv_cwrt_req_tout" start="47" size="1" type="uint" grade="established"/>
+    <field name="logv_ctalk_prot_error" start="46" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_split_mes_pe" start="45" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_split_emess" start="44" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_split_to" start="43" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_unex_comp" start="42" size="1" type="uint" grade="established"/>
+    <field name="logv_int_ram_perr" start="41" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_arb_err" start="40" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_req_tout" start="39" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_tabort" start="38" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_perr" start="37" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_serr" start="36" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_mretry" start="35" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_mtout" start="34" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_da_parity" start="33" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_x_ad_parity" start="32" size="1" type="uint" grade="established"/>
+    <field name="logv_pmu_page_fault" start="30" size="1" type="uint" grade="established"/>
+    <field name="logv_unexpected_resp" start="29" size="1" type="uint" grade="established"/>
+    <field name="logv_bad_cresp_packet" start="28" size="1" type="uint" grade="established"/>
+    <field name="logv_bad_creq_packet" start="27" size="1" type="uint" grade="established"/>
+    <field name="logv_resp_ctalk_error" start="26" size="1" type="uint" grade="established"/>
+    <field name="logv_req_ctalk_error" start="25" size="1" type="uint" grade="established"/>
+    <field name="logv_invalid_access" start="24" size="1" type="uint" grade="established"/>
+    <field name="logv_unsupported_xop" start="23" size="1" type="uint" grade="established"/>
+    <field name="logv_creq_fifo_oflow" start="22" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_abort" start="15" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_parity" start="14" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_serr" start="13" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_perr" start="12" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_master_tout" start="11" size="1" type="uint" grade="established"/>
+    <field name="logv_pci_retry_cnt" start="10" size="1" type="uint" grade="established"/>
+    <field name="logv_cread_req_tout" start="9" size="1" type="uint" grade="established"/>
+    <field name="multi_clr" start="6" size="1" type="uint" grade="established"/>
+    <field name="crp_grp_clr" start="5" size="1" type="uint" grade="established"/>
+    <field name="resp_buf_grp_clr" start="4" size="1" type="uint" grade="established"/>
+    <field name="req_dsp_grp_clr" start="3" size="1" type="uint" grade="established"/>
+    <field name="pmu_page_fault" start="1" size="1" type="uint" grade="established"/>
+    <field name="pci_grp_clr" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="RSP_BUFFER_LOWER" size="8" grade="established">
+    <doc>Field layout of register `resp_err_addr`.</doc>
+    <field name="dev_num" start="60" size="2" type="uint" grade="established"/>
+    <field name="buff_num" start="56" size="4" type="uint" grade="established"/>
+    <field name="upp_addr" start="32" size="22" type="uint" grade="established"/>
+    <field name="low_addr" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="RSP_BUFFER_UPPER" size="8" grade="established">
+    <doc>Field layout of register `resp_err_buf`.</doc>
+    <field name="dev_num" start="28" size="2" type="uint" grade="established"/>
+    <field name="buff_num" start="24" size="4" type="uint" grade="established"/>
+    <field name="upp_addr" start="0" size="22" type="uint" grade="established"/>
+  </struct>
+  <struct name="SPLIT_REQUEST_ADDRESS" size="8" grade="established">
+    <doc>Field layout of register `pcix_pio_split_addr`.</doc>
+    <field name="pcix_err_addr" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="SPLIT_REQUEST_ATTRIBUTE" size="8" grade="established">
+    <doc>Field layout of register `pcix_pio_split_attr`.</doc>
+    <field name="buscmd" start="32" size="4" type="uint" grade="established"/>
+    <field name="ns" start="30" size="1" type="uint" grade="established"/>
+    <field name="ro" start="29" size="1" type="uint" grade="established"/>
+    <field name="tag" start="24" size="5" type="uint" grade="established"/>
+    <field name="bus_num" start="16" size="8" type="uint" grade="established"/>
+    <field name="dev_num" start="11" size="5" type="uint" grade="established"/>
+    <field name="fun_num" start="8" size="3" type="uint" grade="established"/>
+    <field name="lower_byte_cnt" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="TIMEOUT" size="8" grade="established">
+    <doc>Field layout of register `timeout`.</doc>
+    <field name="pci_retry_hld" start="16" size="5" type="uint" grade="established"/>
+    <field name="pci_retry_cnt" start="0" size="10" type="uint" grade="established"/>
+  </struct>
+  <struct name="TYPE1_CONFIGURATION" size="8" grade="established">
+    <doc>Field layout of register `type1_cntr`.</doc>
+    <field name="bus_num" start="16" size="8" type="uint" grade="established"/>
+    <field name="dev_num" start="11" size="5" type="uint" grade="established"/>
+  </struct>
   <constant name="ATE_MSI" value="0x4" grade="established"/>
   <constant name="ATE_PIO" value="0x2" grade="established"/>
   <constant name="CFG_TYPE0_BASE" value="0x21000" grade="established"/>
   <constant name="CFG_TYPE1_BASE" value="0x28000" grade="established"/>
+  <constant name="CORELET_STRIDE" value="0x10000000" grade="established"/>
   <constant name="DEVIO_BASE" value="0x200000" grade="established"/>
   <constant name="DEVIO_FLUSH_BASE" value="0xa00000" grade="established"/>
   <constant name="HOST_INTR_ADDR_MASK" value="0x3fffffffffffff" grade="established"/>

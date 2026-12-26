@@ -186,3 +186,19 @@ Checklist: complete
 ## Cold read
 
 Last read at 2968f71f4f19 on 2026-12-24: 5 gaps fixed, 7 hardware-only, 0 model approximations listed below.
+
+## SGI's IST register table
+
+SGI's IST 3.24 disc carries a register table for the TIO, design revision 01, pinned by path in the root as
+`ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/tio_01_mmrs.pm`. It gives names, addresses, fields and a reset column, but no
+access direction and no width (widths are the widest aligned access that holds the fields). It is SGI's own design data, so what it
+adds is rated established; where the shipped part's Linux header differs, the header is kept and the register's notes say so.
+Its reset column is zero in all 13087 fields, including the part numbers of the identification registers that are
+hard-wired to a nonzero value, so no reset value was taken from it.
+
+The table shows the bridge as part of the TIO: the same 178-register block twice, at node offsets 0 and `0x1000_0000`
+(`CORELET_STRIDE`), with identical fields. Both copies compare complete against this page's two units: 178 registers each, no
+address, field or reset difference. The census unit is generated from binaries and takes no table data, so the field layouts
+of its registers are words in the extra unit, and the compare tool lists 76 registers as having no fields: those, and the
+registers that are a single full-width value. The table has no register at `+0x48` or `+0x80000`, which agrees with the reading
+above that neither exists on this bridge.
