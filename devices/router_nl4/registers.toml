@@ -92,6 +92,7 @@ width = 64
 grade = "established"
 reset = "unknown"
 doc = "PROM register R4_ASIC_TO_L1_STATUS. Offset and field positions read from the table; role inferred from the names."
+cite = "SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) bit 0 polled before each word, 0xffa8d870"
 
 [registers.asic_to_l1_status.fields]
 status = { bits = [0, 0], grade = "established", doc = "Flags 0x1." }
@@ -103,6 +104,7 @@ width = 64
 grade = "established"
 reset = "unknown"
 doc = "PROM register R4_ASIC_TO_L1_DATA. Offset and field positions read from the table; role inferred from the names."
+cite = "SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) frame words written by 0xffa8d720"
 
 [registers.asic_to_l1_data.fields]
 data = { bits = [63, 0], grade = "established", doc = "Flags 0xb." }
@@ -114,6 +116,7 @@ width = 64
 grade = "established"
 reset = "unknown"
 doc = "PROM register R4_L1_TO_ASIC_STATUS. Offset and field positions read from the table; role inferred from the names."
+cite = "SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) 0 written by 0xffa8e290, bit 0 polled by 0xffa8daa0 and 0xffa8dff0"
 
 [registers.l1_to_asic_status.fields]
 status = { bits = [0, 0], grade = "established", doc = "Flags 0xb." }
@@ -125,6 +128,7 @@ width = 64
 grade = "established"
 reset = "unknown"
 doc = "PROM register R4_L1_TO_ASIC_DATA. Offset and field positions read from the table; role inferred from the names."
+cite = "SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) reply words read by 0xffa8daa0 and 0xffa8dff0"
 
 [registers.l1_to_asic_data.fields]
 data = { bits = [63, 0], grade = "established", doc = "Flags 0x1." }
@@ -3826,6 +3830,7 @@ width = 64
 grade = "established"
 reset = "unknown"
 doc = "PROM register R4_SCRATCH3. Offset and field positions read from the table; role inferred from the names."
+cite = "SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) write of 0 releases the lock at 0xffa9a750"
 
 [registers.scratch3.fields]
 scratch_1 = { bits = [0, 0], grade = "established", doc = "Flags 0xb." }
@@ -3837,6 +3842,7 @@ width = 64
 grade = "established"
 reset = "unknown"
 doc = "PROM register R4_SCRATCH3_ALIAS. Offset and field positions read from the table; role inferred from the names."
+cite = "SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) lock try reads it at 0xffa9a6f0"
 
 [registers.scratch3_alias.fields]
 scratch_1 = { bits = [0, 0], grade = "established", doc = "Flags 0xf." }

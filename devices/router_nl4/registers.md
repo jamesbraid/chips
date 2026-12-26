@@ -1,7 +1,7 @@
 <!-- generated from devices/router_nl4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3c40baccbe32b3bc2710735902afd3c18eb17d051f6afd47330c68d7841ebe91 -->
+<!-- input sha256 342c918e5127355b975db5726fb60093a6837279ebec05ea16d520a962380f29 -->
 
 # NUMAlink 4 router (R4): global, local-block and per-port registers, as the SN2 PROM's error and dump tables name them
 
@@ -19,18 +19,18 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `status_rev_id` | 0x0 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): register 0 reads 0xf101_1023_9049, port A linked |
 | `global_parm0` | 0x10 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): reads 0xf009 |
 | `global_parm1` | 0x20 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; QEMU sgi-origami 904ccfc59d76 and 2a5f25844d5c: Altix 350 router read at the EFI shell and over the L2 (dumps not held): reads 0x1f |
-| `asic_to_l1_status` | 0x30 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
-| `asic_to_l1_data` | 0x38 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
-| `l1_to_asic_status` | 0x40 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
-| `l1_to_asic_data` | 0x48 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
+| `asic_to_l1_status` | 0x30 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) bit 0 polled before each word, 0xffa8d870 |
+| `asic_to_l1_data` | 0x38 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) frame words written by 0xffa8d720 |
+| `l1_to_asic_status` | 0x40 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) 0 written by 0xffa8e290, bit 0 polled by 0xffa8daa0 and 0xffa8dff0 |
+| `l1_to_asic_data` | 0x48 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) reply words read by 0xffa8daa0 and 0xffa8dff0 |
 | `scratch0` | 0x1000 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `scratch0_alias` | 0x1008 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `scratch1` | 0x1010 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `scratch1_alias` | 0x1018 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `scratch2` | 0x1020 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `scratch2_alias` | 0x1028 | r | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
-| `scratch3` | 0x1030 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
-| `scratch3_alias` | 0x1038 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
+| `scratch3` | 0x1030 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) write of 0 releases the lock at 0xffa9a750 |
+| `scratch3_alias` | 0x1038 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table; SN2 PROM 10.54 shub1snprom.bin (sha256 51ccf9ad...) lock try reads it at 0xffa9a6f0 |
 | `scratch4` | 0x1040 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `scratch4_alias` | 0x1048 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `scratch5` | 0x1050 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |

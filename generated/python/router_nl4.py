@@ -1,7 +1,7 @@
 """generated from devices/router_nl4/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 3c40baccbe32b3bc2710735902afd3c18eb17d051f6afd47330c68d7841ebe91
+input sha256 342c918e5127355b975db5726fb60093a6837279ebec05ea16d520a962380f29
 NUMAlink 4 router (R4): global, local-block and per-port registers, as the SN2 PROM's error and dump tables name them"""
 
 UNIT = 'router_nl4'

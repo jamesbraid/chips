@@ -1044,12 +1044,53 @@ and every vector access over one or two hops must complete. A hub has nothing fu
    16 history appends end in `0x8d`, six of those nodes then append `0x8b`, and exactly six second processors are halted
    while the other ten still poll a register. Which return path in `0xffa4d390` fails is **unknown**.
 
-**The model run (inferred cause).** No router access was refused. The model's lock alias is a test-and-set, as the table
-requires. Fifteen nodes printed the message; module 1's console did not, so it was probably the holder. The first invalid
-frame at a system controller and the reads of `0x48` with no word waiting come before the first halt, so the waiters gave
-up while the holder was still alive. **Why the holder needed more than 10 s is unknown.** A trace of the requests arriving
-at the router's controller, with their times, and of the first reader of `0x1038` would settle it: whether the holder's
-four requests arrive and are answered, and how long the set-up writes take.
+### What the holder does between the lock and its two writes
+
+Read in the listing of the same image. Every exit after the lock is taken writes 0 to `0x1030`, except the die routine.
+
+| Step | Address in `0xffa668b0` | Accesses |
+|---|---|---|
+| read `SCRATCH0`, try the lock, read `SCRATCH0` again | `0xffa669cc`, `0xffa66e1c` (`0xffa9a6f0`, read `0x1038`), `0xffa66e4c` | non-zero `SCRATCH0`: unlock and return |
+| router set-up | `0xffa66b4c` calls `0xffa66460` | vector reads and writes only |
+| module id | `0xffa66b6c` calls `0xffa80dd0` | mailbox `0x0003`; more for some type letters, below |
+| slot | `0xffa66bcc` calls `0xffa80f90` | mailbox `0x0013` (status -101 falls back to `0x0003`) |
+| slab | `0xffa66c8c` calls `0xffa81170` | mailbox `0x000e` |
+| write `SCRATCH0` | `0xffa66cfc` (`0xffa94a70`) | |
+| unlock | `0xffa66d1c` (`0xffa9a750`, write 0 to `0x1030`) | |
+
+Each of the three request routines rebuilds the controller object (`0xffa8f900`, which clears it through `0xffa8b5d0`), so no
+answer is carried from one to the next (established). The task is 6 and the codes are the immediates at `0xffa7ca90`
+(3), `0xffa7cc50` (19) and `0xffa7cf16` (14). **Established.**
+
+**No `0x100b` goes to a router** (established for direct calls). Its builder calls are in `0xffa90e60` (at `0xffa90f5c`) and
+`0xffa91060` (at `0xffa9115c`). The one call of the first, at `0xffa1f62c`, passes the node's own object, built in UART mode
+by `0xffa8f960` at `0xffa1f61c`; the second has no direct caller. The NUMAlink 4 first contact reaches a router through
+`0xffa80dd0`, `0xffa80f90` and `0xffa81170` only.
+
+**The type letter changes the request count** (established). The module-id step lower-cases the letter in the `0x0003`
+reply (`0xffa7ca10`) and then:
+
+- `d` is stored as `r` (`0xffa7d626` to `0xffa7d630`). No further request. This is the letter a router brick's controller reports.
+- `f`, `l`, `b` and `{` send `0x000e` as well (`0xffa7d70c`).
+- `o` makes `0xffa7d1f0` read the board information area first (`0xffa7d440` to `0xffa7d490`): `0xffa84fd0` sends `0x0006`
+  with device 1, selector 2, in chunks of up to 64 bytes until the bytes-left integer is 0 (`0xffa843f0`), and the parser
+  `0xffa84990` rejects an area whose second byte (length in 8-byte units) is 0 or whose checksum is not 0. A rejected area is
+  read again, eleven attempts in all. The letter is then stored as `c`, as `5` and `m` and `@` are.
+
+**Reply the PROM accepts** (established for the parser, `0xffa82270`): frame header `0x20 | (5 + slice)`, four-byte status 0,
+argument count, then each integer as tag `0x00` and four bytes big-endian. `0x0003`: two integers, `rack << 6 | bay` and the
+type letter. `0x0013`: two integers, slot and type letter. `0x000e`: one integer, the slab. A wrong tag gives -32 and a wrong
+count -33. These and any other status except -24 only print `cache_advert: sysctl_vec_... failed`. No complete reply within
+3,000,000 us is -24, and `0xffa82a10` runs the die routine at `0xffa82bfc` before returning.
+
+**A model run that stopped (model output, not hardware evidence).** In the model build `34d5a2775564` the router's
+controller reports type `O` (the default it shares with the node modules), and its `0x0006` answer for device 1, selector 2 is
+a 512-byte record that starts with a common header `01 00`. By the code above the holder then makes eleven attempts of eight
+chunks each: 88 `0x0006` requests on top of `0x0003`, `0x0013` and `0x000e`, where a `d` answer needs three requests in
+all (**inferred** from the two sources; no request trace of the run was read). That this is what carries the holder past the
+waiters' 10 s is **inferred** and not measured. The waiters then share the mailbox without the lock, which is consistent with
+the invalid frames and the reads of `0x48` with no word waiting. A run with the router's controller answering `D`, with its
+requests traced, would settle it.
 
 ## Unknown, and the route that would settle it
 
