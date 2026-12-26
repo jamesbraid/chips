@@ -208,9 +208,12 @@ Read in Ghidra on `shub1snprom.bin` 10.54 (SAL_B, no analysis for the EFI ELF) w
 
 ### 6.2 SAL `SYSTEM_POWER_DOWN` (`0x0200003b`, `0xffb1bf10`)
 
-- **Gate (established).** The handler counts the node list (node block `+0x10`) and returns 0 at once when two or more nodes are present. It then reads the identity cache (the `0x0003` reply, module word and type letter, folded to lowercase) and returns status 0 **unless the type is `l` (0x6c, `cmp4.eq` at `0xffb1c276`)**; if the identity read fails it returns -3 instead (the kernel ignores the status). For the Altix 350's `f` (Opus TIO, inferred) or `o` (ColdFire Opus) the call sends no L1 frame, writes no register and returns 0, so Linux spins with the machine on. `l` is the ColdFire parser's `dorado` letter (sysco `personalities.md`).
+Every branch, the frames and the other PROM versions are in [power-down.md](../power-down.md). This is SAL 5.04; SAL 3.32 to 4.20 send
+`* pwr d` whatever the brick type.
+
+- **Gate (established).** The handler counts the node list (node block `+0x10`) and returns 0 at once when two or more even-numbered node slots are filled. It then reads the identity cache (the `0x0003` reply, module word and type letter, folded to lowercase) and returns status 0 **unless the type is `l` (0x6c, `cmp4.eq` at `0xffb1c276`)**; if the identity read fails it returns -3 instead (the kernel ignores the status). For the Altix 350's `f` (Opus TIO, inferred) or `o` (ColdFire Opus) the call sends no L1 frame, writes no register and returns 0, so Linux spins with the machine on. `l` is the ColdFire parser's `dorado` letter (sysco `personalities.md`).
 - **Type `l` path (established, not reachable on a 350).** L1 request `0x100a` with no arguments (`0xffa7efe0`; destination `0x0ffff006`, see l1-requests.md), then for each node the flag write below, an INIT IPI to every other CPU, then `0xffa0d610`: with an L2 present, text `p <partition> pwr d` to the L2; without one and with a partition number, a warning "system is partitioned but L2 is unreachable" and a spin; otherwise text `* pwr d` to the L1; then it spins.
-- **What real hardware does (unknown).** No capture of an Altix 350 shutting down is held. The kernel's `pm_power_off` is the only power-off call, and the PROM does nothing for the 350's type letters, so a real 350 either stays powered at "Power down." or this PROM build is not the one that powers off (inferred, not established).
+- **What real hardware does (unknown).** No capture of an Altix 350 shutting down is held. From this code, a 350 on SAL 4.43 or later stays powered after "Power down." until the L1 or the button turns it off (**inferred**).
 
 ### 6.3 SAL `SYSTEM_RESET` (`0x02000002`, `0xffb1ba90`; also EFI callback `0x5000`)
 
@@ -235,7 +238,7 @@ The text command is request code `0x0000` on task 3 with one string argument (l1
 
 ### 6.5 What a model must provide
 
-- **Power-off.** Nothing on the link: the PROM sends no frame for a 350. The only trace is SAL `0x0200003b` entering `0xffb1bf10` and the kernel's "Power down." line, so a machine-level power-off needs a hook outside the device model (SAL entry or console text), or the run is ended by the host.
+- **Power-off.** With SAL 4.43 or later the PROM sends no frame for a 350, so staying powered is the faithful result; the operator's `pwr d` on the L1 turns it off. Older PROMs send `* pwr d` ([power-down.md](../power-down.md#what-a-model-must-do)).
 - **Reboot.** Answer the `0x0009` partition request with 0, do **not** answer the `version` probe to `0x1ffff003` with status 0 (give a routing-error reply or nothing; silence costs 20 s plus a 300 ms die delay), then answer the `* rst` text command (task 3, request code `0x0000`) with any valid frame, for example status 0, header `0x20 | handle`, argument count 0, then issue the machine reset (`qemu_system_reset_request`). Reset needs no SHub write. A partition number other than 0 prints the partitioned warning and never sends `* rst`.
 - **Halt.** Nothing.
 - **Time.** Answer `0x200e` with the host UTC from QEMU's standard RTC clock as six big-endian integers (four-digit year first); answer `0x200d` with status 0. The ColdFire `O` L1 does nothing else (its shell helper is a stub), so a faithful model keeps no offset. Do not give the node a time-of-day chip unless it also carries the `NBY` signature and base year.
