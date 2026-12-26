@@ -1094,8 +1094,8 @@ Checked against SGI's Linux 2.4 ia64 SN2 MMR headers, the SAL 5.04 image and two
 
 ## EEPROM area reads start at the area
 
-An area read returns the area from its own first byte, with no FRU common header before it, which is what the parser
-below expects. That the "bytes left" count covers the area alone is inferred, as is that the PROM re-reads a record it
+Whether an area read returns the area from its own first byte, with no FRU common header before it, which is what the parser
+below expects, is unknown: no source is stated. That the "bytes left" count covers the area alone is inferred, as is that the PROM re-reads a record it
 rejects (the QEMU `sgi-origami` commit e085f3a35bd0, from model runs).
 
 ## Request frame grammar and identity replies

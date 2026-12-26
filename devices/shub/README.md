@@ -262,7 +262,7 @@ firmware initialisation, not reset values. Field names are from the register lis
 The ranges of the link status and flow words and the constant channel mode and test control rest on about a hundred
 further unpublished dumps of the same machine, most of them under Linux. Of 174 registers for which the 2.4 header
 (Linux/MIPS `linux-2.4`, commit 8ef7d46c94d5) gives a mask and an initial value, none showed a bit outside its mask and
-85 still held the initial value; the others are credits, counters and status words.
+the contributor's unpublished reads show 85 still held the initial value (inferred); the others are credits, counters and status words.
 
 `SH_LOCAL_INT5_ENABLE` bit 13 is `UART_INT`, "Enable Junk Bus UART Interrupt", in SGI's register list (established).
 `SH_CRB_MESSAGE_CONTROL` there has `SYSTEM_FLUSH_DURATION` in 63:48, `SYSTEM_FLUSH_INTERVAL` in 47:32 and eight scratch

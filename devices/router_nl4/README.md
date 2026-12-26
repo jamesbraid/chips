@@ -323,7 +323,7 @@ Checklist: complete
 
 Last read at 5fc579d8 on 2026-12-25: 1 gaps fixed, 4 hardware-only, 10 model approximations listed below.
 
-- Revision reads 1; the page had no value. A real router's register 0 [reads revision 1](#read-on-a-real-r-brick).
+- Revision reads 1; the page had no value. The contributor's unpublished reads show a real router's register 0 [reads revision 1](#read-on-a-real-r-brick) (inferred).
 - `POSITION` reads `0xf` (ordinary router); the R-brick's pin values are unknown.
 - Bits 0 and 57 read 1 and bits 11:1 and 56:48 read 0; only the name `FORCE1` suggests a value (bit 0).
 - Registers read 0 until written and reset clears them; most read-only and self-clearing fields are plain storage.
