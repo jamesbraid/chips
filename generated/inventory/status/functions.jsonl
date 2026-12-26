@@ -17260,7 +17260,7 @@
 {"doc":"devices/ecplp/README.md#interrupts","grade":"named-only","row":94023,"section":"Interrupts","state":"To do"}
 {"doc":"devices/ecplp/README.md#register-accesses-at-an-interrupt","grade":"located","row":94024,"section":"Register accesses at an interrupt","state":"Partial"}
 {"doc":"devices/mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_","grade":"named-only","row":94025,"section":"Interrupts (established: `mace_intr`, `setmaceisavector`, `mace_mask_*`)","state":"To do"}
-{"doc":"devices/mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_","grade":"named-only","row":94026,"section":"Interrupts (established: `mace_intr`, `setmaceisavector`, `mace_mask_*`)","state":"To do"}
+{"doc":"devices/ecplp/README.md#the-saved-status","grade":"named-only","row":94026,"section":"The saved status","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":94031,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":94036,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":94045,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
