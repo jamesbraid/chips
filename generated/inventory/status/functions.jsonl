@@ -2447,7 +2447,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5828,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5829,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5830,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":5862,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":5862,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":5865,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":5867,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":5869,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -4506,7 +4506,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":18078,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":18079,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":18080,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":18112,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":18112,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":18115,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":18117,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":18119,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -6372,7 +6372,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":29316,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":29317,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":29318,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":29350,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":29350,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":29353,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":29355,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":29357,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -8140,7 +8140,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":40119,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":40120,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":40121,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":40153,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":40153,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":40156,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":40158,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":40160,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -9993,7 +9993,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":51117,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":51118,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":51119,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":51151,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":51151,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":51154,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":51156,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":51158,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -11854,7 +11854,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62703,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62704,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62705,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":62737,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":62737,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":62740,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":62742,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":62744,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -13690,7 +13690,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73638,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73639,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73640,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":73672,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":73672,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":73675,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":73677,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":73679,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -15569,7 +15569,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84366,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84367,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84368,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":84400,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":84400,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":84403,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":84405,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":84407,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -17857,7 +17857,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":95805,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":95806,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":95807,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":95839,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":95839,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":95842,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":95844,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":95846,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -21357,7 +21357,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":108842,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":108843,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":108844,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":108876,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":108876,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":108879,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":108881,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":108883,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -24385,7 +24385,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121768,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121769,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":121770,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":121802,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":121802,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":121805,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":121807,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":121819,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -27957,7 +27957,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":135298,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":135299,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":135300,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":135332,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":135332,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":135335,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":135337,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":135339,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -31416,7 +31416,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":149248,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":149249,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":149250,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":149282,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":149282,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":149285,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":149287,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":149289,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -35152,7 +35152,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":164255,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":164256,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":164257,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":164289,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":164289,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":164292,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":164294,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":164296,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -38725,7 +38725,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":179080,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":179081,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":179082,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":179114,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":179114,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":179117,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":179119,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":179121,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -44053,7 +44053,7 @@
 {"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":202235,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":202237,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/router_sn1/README.md#reads-during-discovery-established","grade":"named-only","row":202241,"section":"Reads during discovery (established)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":202250,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":202250,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":202253,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":202255,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":202271,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -46102,7 +46102,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210781,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210782,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":210783,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":210815,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":210815,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":210818,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":210820,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":210832,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -50492,7 +50492,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":232192,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":232201,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":232222,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":232285,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":232285,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":232288,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":232290,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":232306,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -53878,7 +53878,7 @@
 {"doc":"devices/scsi-disks/cdrom.md#irix-6530-and-6522","grade":"named-only","row":248652,"section":"IRIX 6.5.30 and 6.5.22","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":248654,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/router_sn1/README.md#reads-during-discovery-established","grade":"named-only","row":248658,"section":"Reads during discovery (established)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":248667,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":248667,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":248670,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":248672,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":248688,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -56421,7 +56421,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257761,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257762,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":257763,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":257795,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":257795,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":257798,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":257800,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":257802,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -61792,7 +61792,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":282051,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":282060,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":282081,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
-{"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":282144,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
+{"doc":"devices/bcm5704/README.md#the-shub-1-proms-undi-driver","grade":"named-only","row":282144,"section":"The SHub 1 PROM's UNDI driver","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":282147,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":282149,"section":"18.1 The two ioctls","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":282165,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
