@@ -2,7 +2,7 @@
 
 Question. For a bridge behind a TIO (TIOCP, TIOCA, TIOCE), what does the SHub 2 firmware (`shub2snprom.bin`, snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`) allocate for an interrupt, what address does the bridge store and what does it target? This replaces the open point on [the TIO PROM page](prom-access.md#interrupt-delivery-established-access-inferred-meaning). The SHub 1 counterpart (a bridge on a SHub) is [the SHub interrupt page](../shub/interrupts.md#the-firmwares-interrupt-allocator-sn_sal_ioif_interrupt).
 
-**Not re-derived in this repository.** The SHub 2 PROM image named above is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub2snprom.bin` (sha256 above, SAL 1.54), but no address, offset or immediate taken from it on this page has been re-derived here yet; each is carried over from the original reading. Route: disassemble it flat at `0xff400000` and compare the cited addresses.
+**What was re-read.** The image is held in the reference root as `sn2/snprom-10.54-70399/boot/efi/efi/sgi/snprom/shub2snprom.bin` (sha256 above, SAL 1.54). Re-read flat at `0xff400000` with `ia64-linux-gnu-objdump`: the slot manager's processor id and configuration word (`0xff59a3c0` to `0xff59a900`), its enable write and returned address (`0xff59aa30` to `0xff59abb0`) and the local id install (`0xff500ce0`). Every other address, offset and immediate from the image on this page is carried over from the original reading and not yet re-derived; route: the same listing.
 
 **Method.** Whole image decompiled in Ghidra with the IA-64 module; the routines below were read in full and the constants, widths and branch conditions re-checked in an `ia64-linux-gnu-objdump` listing of the same bytes. Nothing was run and no hardware was read.
 
@@ -50,7 +50,9 @@ For one SHub 2 with processors the result is node 0 and the present slice with t
 | slot enable | `0x9000_1800 + 0x80 n` | 1 when the slot is in use |
 | the slot's address | `0x9000_1000 + 0x100 n` | the register a bridge writes to |
 
-The processor id is `((target >> 8) & 0x3f) << 10 | ((target >> 1) & 0x7f) | slice << 7`.
+The processor id is `((target >> 8) & 0x3f) << 10 | ((target >> 1) & 0x7f) | slice << 7`: the value the PROM puts in that processor's `cr.lid` bits 31:16 ([SHub 2 processor id](../shub/shub2.md#processor-id-and-the-interrupt-register)).
+
+The configuration word is `target_nasid << 50 | pid << 4`, so base, agent and type are zero (type 0, an external interrupt). SGI's IST 3.24 table for the TIO (`tio_01_mmrs.pm`) names the three registers `TIO_INT0..7`, `TIO_INT0..7_CONFIG` and `TIO_INT0..7_ENABLE`; [registers.md](registers.md) has the fields: trigger `send` 8 and `idx` 7:0; configuration `node_id` 63:50, `base` 49:20, `pid` 19:4, `agt` 3, `type` 2:0; enable bit 0. Both are established.
 
 Allocate (`release` = 0): search n = 7 down to 0 for a slot whose enable is non-zero and whose configuration holds this target NASID and processor id; if found, add 1 to its use count (node record of the TIO, `+0xc50 + 4 n`) and share it. Otherwise take the lowest-numbered slot whose enable word is 0 (the last zero found while scanning down from 7), write its configuration (`target_nasid << 50 | pid << 4`), then W its enable := 1, set the use count to 1. No free slot prints `tio_intr_reg_manage: my_nasid 0x%x: couldn't find TIO_INT# matching nasid 0x%x, slice%d` and the allocate fails.
 
@@ -62,7 +64,17 @@ with the shift and the chiplet bit written as the constants `40` and `0x40_0000_
 
 Release (`release` = 1) subtracts 1 from the slot's use count and, at zero, writes enable := 0 and then configuration := 0.
 
-So **the address a TIOCP, TIOCA or TIOCE stores and writes is a register of its own TIO**, not of a SHub; the TIO converts the write into an interrupt for the processor named in the slot. What the write's data must carry is not in the PROM: the vector sits in the bridge's address register (below), the slot configuration has no vector field. Inferred: the bridge sends the vector as the data.
+So **the address a TIOCP, TIOCA or TIOCE stores and writes is a register of its own TIO**, not of a SHub; the TIO converts the write into an interrupt for the processor named in the slot. What the write's data must carry is not in the PROM. The trigger register takes the vector in bits 7:0 and the slot configuration has no vector field, so the bridge must send the vector as the data (inferred).
+
+## Delivery to a SHub 2 processor
+
+**What arrives (inferred).** The effect of a store to the target SHub's `SH2_IPI_INT` (local offset `0x1000_0380`, Linux v5.3 `shub_mmr.h`): `send`, `idx` = the trigger write's bits 7:0, and `pid`, `agt`, `type` (and `base`) copied from the slot configuration, on the node `node_id` names. The reasons: the configuration register holds the fields of [`ipi_int`](../shub/registers.shub2.md) other than send and vector, plus the node; SHub 1 builds a PIC interrupt the same way from [`II_INT0` and its configuration](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1). Whether the TIO writes that register or sends an interrupt packet that reaches the processor interface without it is **unknown**; software cannot tell from anything read here. Whether `SH2_IPI_INT_ENABLE` (`0x1000_0400`, which the PROM [writes 1 to on a start-up path](../shub/shub2-to-shell.md)) gates it is unknown. A bus capture or the TIO specification would settle both.
+
+**Trigger bit 8 (unknown).** The kernel's forced write on TIOCE rev A is `0x100 | vector` (see [the TIO interrupts section](README.md#interrupts-established-unless-marked)). What a bridge sends, and whether a write with bit 8 clear triggers, are not shown, so a model should not require the bit.
+
+**Which processor (inferred).** The one whose `cr.lid` bits 31:16 equal `pid`. Nothing shows the chip splitting a slice out of `pid`: the firmware builds the same value for `cr.lid` and for the slot.
+
+**Acknowledgement: none to the TIO (established for Linux, inferred for the chip).** The TIO's trigger register has no pending or in-service field. Linux's `sn_ack_irq` reads the SHub's event register, writes the alias with the UART, IPI and I/O interface bits and writes nothing to the TIO or the bridge (v5.3 `arch/ia64/sn/kernel/irq.c`), and the processor's own end of interrupt follows. The bridge is another matter. Kernels up to 2.6.38 ran `sn_end_irq` after every handler, which writes the bridge's force register (TIOCP `force_pin`, `+0x1c0 + 8n`) so that a pin still asserted sends again. Mainline commit `3d373ce82aaa` (2.6.39) removed that hook, and from then on the kernel forces only when it retargets an interrupt. The PIC-only lost-interrupt check remains in the source, but the same commit removed the only clear of the in-service bit it tests, so it skips a vector a processor has once acknowledged (v5.3 `irq.c`). Whether a TIOCP sends again by itself while its pin stays asserted is **unknown**; for PIC it is [inferred not to](../pic/README.md).
 
 ## What a TIOCP stores (established, `pcibr_intr_alloc` `0xff5911d0`)
 
@@ -88,13 +100,14 @@ At the late I/O set-up the TIO provider's `+0x20` (`0xff593e20`) runs two routin
 |---|---|---|---|
 | 1 | TIO slot registers | `0x9000_1080 + 0x100 n` and `0x9000_1800 + 0x80 n`, n = 0 to 7, read/write 64-bit storage; enable reads back 0 before use (a non-zero enable marks a slot taken) | established |
 | 2 | TIO interrupt target registers | `0x9000_0300`, `0x9000_0480`, `0x9000_0500`, `0x9000_0980`, `0x9001_0008`: accept the writes above | established (access) |
-| 3 | Bridge write | a store by the bridge to `tio_nasid << 40 \| 1 << 38 \| 0x9000_1000 + 0x100 n` is an interrupt for the processor in slot n's configuration (NASID bits 63:50, pid 19:4), with the vector the bridge supplies | inferred (delivery); established (address and slot layout) |
-| 4 | Delivery to a SHub 2 processor | an interrupt message with that NASID, pid and vector; the layout the TIO page records for `0x9000_0980` (`vector << 52 \| pid << 4`) | inferred |
+| 3 | Bridge write | a store by the bridge to `tio_nasid << 40 \| 1 << 38 \| 0x9000_1000 + 0x100 n` sends vector = data bits 7:0 through slot n, when its enable is 1 | established (address, slot layout); inferred (data, enable gating) |
+| 4 | Delivery to a SHub 2 processor | on node `node_id` (configuration bits 63:50), as a store to `SH2_IPI_INT` with that vector and the configuration's `pid` (19:4), `agt` and `type`; the processor is the one whose local id is `pid` | inferred |
 | 5 | The kernel's record | after `SN_SAL_IOIF_INTERRUPT` the kernel gets `irq_xtalkaddr` = the address above, a target NASID of an even node and a slice; a SHub 2 provider is never asked | established |
 
 ## Open
 
-- **What the bridge puts in the interrupt write's data**, and the TIO's translation of the write into a SHub message: neither is in the PROM. Route: a TIO register specification, or a capture.
+- **What the bridge puts in the interrupt write's data**, whether bit 8 matters, and how the TIO carries the message to the SHub: none is in the PROM or SGI's register table. Route: the TIO specification, or a capture.
+- **Whether a TIOCP re-sends** while its pin stays asserted. Route: the TIOCP specification, or a capture.
 - **The writer of the per-widget provider slot** (`+0x958 + 0x30 * widget`).
 - **`0xff4f9300`**, the second presence test of the target choice.
 - **TIOCA and TIOCE interrupt stores**, and which TIOCE register carries the address.

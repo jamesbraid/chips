@@ -441,6 +441,12 @@ Each position below is a deposit, mask or bit test the code performs at the name
 
 **Not read.** The numeric values written to the timing registers, the way the firmware chooses `CMD` and `BLOCK_LENGTH` per DIMM (read since for the memory test: [shub2-memory-test.md](shub2-memory-test.md)), and the DIMM discovery over the L1 (it is serial traffic to the L1 controller, not chip registers). These are **unknown** here; the questions page should list them.
 
+## Processor id and the interrupt register
+
+**Local id (established).** The node-id install at `0xff500ce0` of `shub2snprom.bin` (10.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`) takes the slice from `cr.lid` bits 25:23 and writes `cr.lid` = `pid << 16`, with `pid = ((nasid >> 8) & 0x3f) << 10 | ((nasid >> 1) & 0x7f) | slice << 7`. So on SHub 2 `pid` bits 9:7 are the slice, bits 6:0 are NASID bits 7:1 and bits 15:10 are NASID bits 13:8. The runtime's `SN_SAL_GET_SAPIC_INFO` [decodes the same layout](../../software/firmware/snprom/README.md). The SHub 1 layout (slice in 10:7) does not carry over.
+
+**Interrupt messages.** `SH2_IPI_INT` (`0x1000_0380`) takes that `pid` in bits 19:4. An interrupt from a bridge behind a TIO [arrives as such a message](../tio/bridge-interrupts-prom.md#delivery-to-a-shub-2-processor) (inferred).
+
 ## TLB purge (PTC)
 
 The register layout is under `ptc` in [registers.shub2.md](registers.shub2.md#register-ptc). Everything here about the chip is **inferred** from how the Linux kernel drives it; the kernel lines themselves are read in full.

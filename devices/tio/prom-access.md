@@ -209,7 +209,7 @@ passes and the CX set-up `0xff492850` returns 0; otherwise the scan records id 0
   `0x90010008`, `0x90010088` := `0x0090_0000`. Slots `0x248` and `0x250` set or clear bit 13 or bit 16 of `0x90000a00`. When enabling,
   and when the status helper reports a pending source, the PROM sends one message itself: a store to the target SHub's register at global
   offset `0x1000_0380` (`0x3_1000_0380 | target << (40 - V)`) with `(pid << 4) | 0x8e90_0000_0000_0000` (read in the decompiler only;
-  inferred). The register `0x1000_0380` on a SHub is not named in any held source.
+  inferred). The register `0x1000_0380` on a SHub is `SH2_IPI_INT` (Linux v5.3 `shub_mmr.h`), and the value is an interrupt message with vector `0xe9` ([the SHub 2 reading of the same send](../shub/shub2.md)).
 - **Bridge interrupts are allocated by the SAL runtime, not by TIO registers.** The call `SN_SAL_IOIF_INTERRUPT` (`0x0200004a`, `0xff544130`)
   dispatches alloc (`+0x28`), free (`+0x30`) and redirect (`+0x38`) through a per-widget provider object found from the node record (offset `0x958`,
   `0x30` bytes per widget); which functions those are was identified later: the TIO hub provider's allocate, free and redirect (`0xff59b0d0`, `0xff59b3a0`, `0xff59b560`), and the address a bridge writes is a slot of the TIO's own interrupt block ([bridge interrupts](bridge-interrupts-prom.md)). (The bridge-type tables `0xff650910`, `0xff6509f8` and `0xff650ac8`, for
