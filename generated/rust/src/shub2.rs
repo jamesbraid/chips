@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6f85e5417bdae5f0659e276d219718833d6ed7536f7f257bdf2f8dc4729f4a6c
+// input sha256 1d58ddd91aaf14c201e9bfeb555d225ae88a169a87f19bf6654444e7522a0d57
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -3367,7 +3367,7 @@ pub mod x_dimm_cfg {
         }
     }
 }
-/// Same layout and value as X_DIMM_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the re (established)
+/// Same layout and value as X_DIMM_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. (established)
 pub mod y_dimm_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10008;
@@ -3572,7 +3572,7 @@ pub mod y_dimm_cfg {
         }
     }
 }
-/// Same layout and value as X_DIMM_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the re (established)
+/// Same layout and value as X_DIMM_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. (established)
 pub mod jnr_dimm_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10010;
@@ -4287,7 +4287,7 @@ pub mod x_amoc_tag {
         }
     }
 }
-/// Same layout as X_ODT_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the reset value i (established)
+/// Same layout as X_ODT_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. (established)
 pub mod y_odt_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10048;
@@ -4442,7 +4442,7 @@ pub mod y_odt_cfg {
         }
     }
 }
-/// Same layout as X_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the reset value is th (established)
+/// Same layout as X_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. (established)
 pub mod y_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10050;
@@ -4597,7 +4597,7 @@ pub mod y_cfg {
         }
     }
 }
-/// Same layout and value as X_DQCT_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the re (established)
+/// Same layout and value as X_DQCT_CFG. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. (established)
 pub mod y_dqct_cfg {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10058;
@@ -4672,7 +4672,7 @@ pub mod y_dqct_cfg {
         }
     }
 }
-/// Same layout as X_REFRESH_CONTROL. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the reset (established)
+/// Same layout as X_REFRESH_CONTROL. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. (established)
 pub mod y_refresh_control {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10060;
@@ -12018,7 +12018,7 @@ pub mod dir_privec_dqlp {
         }
     }
 }
-/// Written once with 0x1000 (bit 12). Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the rese (established)
+/// Written once with 0x1000 (bit 12). Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. (established)
 pub mod dir_timer_dqlp {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x30400;
@@ -13296,7 +13296,7 @@ pub mod x_bist_mask_dqlp {
         }
     }
 }
-/// Y-side twin of X_BIST_H. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the reset value is (established)
+/// Y-side twin of X_BIST_H. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. Four ports 0x1_000 (established)
 pub mod y_bist_h {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x38800;
@@ -13353,7 +13353,7 @@ pub mod y_bist_h {
         }
     }
 }
-/// Y-side twin of X_BIST_L. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the reset value is (established)
+/// Y-side twin of X_BIST_L. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. Four ports 0x1_000 (established)
 pub mod y_bist_l {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x38810;
@@ -13773,7 +13773,7 @@ pub mod dir_locvec_dqrp {
         }
     }
 }
-/// Twin of DIR_PRIVEC_DQLP, same values. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the r (established)
+/// Twin of DIR_PRIVEC_DQLP, same values. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. (established)
 pub mod dir_privec_dqrp {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50300;
@@ -13800,7 +13800,7 @@ pub mod dir_privec_dqrp {
         }
     }
 }
-/// Twin of DIR_TIMER_DQLP. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; the reset value is  (established)
+/// Twin of DIR_TIMER_DQLP. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. (established)
 pub mod dir_timer_dqrp {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50400;

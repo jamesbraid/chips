@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6f85e5417bdae5f0659e276d219718833d6ed7536f7f257bdf2f8dc4729f4a6c */
+/* input sha256 1d58ddd91aaf14c201e9bfeb555d225ae88a169a87f19bf6654444e7522a0d57 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -643,7 +643,7 @@
 #define SHUB2_MEM_ERROR_OVERFLOW_ALIAS_ILLEGAL_CMD_MASK 0x1ull
 #define SHUB2_MEM_ERROR_OVERFLOW_ALIAS_ILLEGAL_CMD_INPLACE (SHUB2_MEM_ERROR_OVERFLOW_ALIAS_ILLEGAL_CMD_MASK << SHUB2_MEM_ERROR_OVERFLOW_ALIAS_ILLEGAL_CMD_SHIFT)
 
-/* mem_error_mask: unknown64, reset 0x0 */
+/* mem_error_mask: unknown64, reset unknown */
 #define SHUB2_MEM_ERROR_MASK                         0x0000d8 /* established */
 /* established */
 #define SHUB2_MEM_ERROR_MASK_INCOMING_XN_REQUEST_OVERFLOW_SHIFT 43
@@ -1054,10 +1054,9 @@
  * 15, 23 and 31, so bits 37:32 are rewritten, and the same value is written to
  * all three registers (X, Y and JNR); bits 37:36 are then set by 0xff4856b0,
  * which reads the Y register first. Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* x_dimm_cfg: rw64, reset 0x0 */
+/* x_dimm_cfg: rw64, reset unknown */
 #define SHUB2_X_DIMM_CFG                             0x010000 /* established */
 #define SHUB2_X_DIMM_CFG_TOG_DIRC_BA_SHIFT           38 /* established */
 #define SHUB2_X_DIMM_CFG_TOG_DIRC_BA_MASK            0x1ull
@@ -1122,10 +1121,9 @@
 
 /*
  * Same layout and value as X_DIMM_CFG. Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* y_dimm_cfg: rw64, reset 0x0 */
+/* y_dimm_cfg: rw64, reset unknown */
 #define SHUB2_Y_DIMM_CFG                             0x010008 /* established */
 #define SHUB2_Y_DIMM_CFG_TOG_DIRC_BA_SHIFT           38 /* established */
 #define SHUB2_Y_DIMM_CFG_TOG_DIRC_BA_MASK            0x1ull
@@ -1190,10 +1188,9 @@
 
 /*
  * Same layout and value as X_DIMM_CFG. Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* jnr_dimm_cfg: rw64, reset 0x0 */
+/* jnr_dimm_cfg: rw64, reset unknown */
 #define SHUB2_JNR_DIMM_CFG                           0x010010 /* established */
 #define SHUB2_JNR_DIMM_CFG_TOG_DIRC_BA_SHIFT         38 /* established */
 #define SHUB2_JNR_DIMM_CFG_TOG_DIRC_BA_MASK          0x1ull
@@ -1260,9 +1257,9 @@
  * On-die-termination configuration. Only the one field below is written by the
  * memory bring-up read; it is copied from the Y register. Offset in the local
  * window (add 0x2_0000_0000); the name is the PROM's own register-name table,
- * not Linux; the reset value is the design value in SGI's register table.
+ * not Linux.
  */
-/* x_odt_cfg: rw64, reset 0x0 */
+/* x_odt_cfg: rw64, reset unknown */
 #define SHUB2_X_ODT_CFG                              0x010018 /* established */
 #define SHUB2_X_ODT_CFG_ODT_RD3_SHIFT                48 /* established */
 #define SHUB2_X_ODT_CFG_ODT_RD3_MASK                 0xfull
@@ -1319,10 +1316,9 @@
  * bit 55 (width 7) and setting bit 62 (sites 0xff483016 to 0xff4831a0). Only
  * bits 39:8 have a name here; the other positions are as written. Offset in the
  * local window (add 0x2_0000_0000); the name is the PROM's own register-name
- * table, not Linux; the reset value is the design value in SGI's register
- * table.
+ * table, not Linux.
  */
-/* x_cfg: rw64, reset 0x0 */
+/* x_cfg: rw64, reset unknown */
 #define SHUB2_X_CFG                                  0x010020 /* established */
 #define SHUB2_X_CFG_FAW_THROTTLE_EN_SHIFT            63 /* established */
 #define SHUB2_X_CFG_FAW_THROTTLE_EN_MASK             0x1ull
@@ -1373,10 +1369,9 @@
 /*
  * Read and write select delays. The firmware keeps bits 63:25 and sets bits
  * 24:0 to 0x254215 (fields below). Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* x_dqct_cfg: rw64, reset 0x0 */
+/* x_dqct_cfg: rw64, reset unknown */
 #define SHUB2_X_DQCT_CFG                             0x010028 /* established */
 #define SHUB2_X_DQCT_CFG_NCRP_FULL_CL_SHIFT          24 /* established */
 #define SHUB2_X_DQCT_CFG_NCRP_FULL_CL_MASK           0x1ull
@@ -1404,10 +1399,9 @@
  * Refresh control. The firmware reads the Y register, replaces bits 27:8 (and
  * clears bits 27:24 at site 0xff485d0c), merges the enable byte and writes the
  * result to both registers. Offset in the local window (add 0x2_0000_0000); the
- * name is the PROM's own register-name table, not Linux; the reset value is the
- * design value in SGI's register table.
+ * name is the PROM's own register-name table, not Linux.
  */
-/* x_refresh_control: rw64, reset 0x0 */
+/* x_refresh_control: rw64, reset unknown */
 #define SHUB2_X_REFRESH_CONTROL                      0x010030 /* established */
 #define SHUB2_X_REFRESH_CONTROL_HALF_RATE_SHIFT      24 /* established */
 #define SHUB2_X_REFRESH_CONTROL_HALF_RATE_MASK       0xfull
@@ -1425,7 +1419,7 @@
 #define SHUB2_X_REFRESH_CONTROL_ENABLE_MASK          0xffull
 #define SHUB2_X_REFRESH_CONTROL_ENABLE_INPLACE (SHUB2_X_REFRESH_CONTROL_ENABLE_MASK << SHUB2_X_REFRESH_CONTROL_ENABLE_SHIFT)
 
-/* x_amoc_cfg: unknown64, reset 0x0 */
+/* x_amoc_cfg: unknown64, reset unknown */
 #define SHUB2_X_AMOC_CFG                             0x010038 /* established */
 #define SHUB2_X_AMOC_CFG_AMOC_TAG_CAP_SHIFT          3 /* established */
 #define SHUB2_X_AMOC_CFG_AMOC_TAG_CAP_MASK           0x1ull
@@ -1440,7 +1434,7 @@
 #define SHUB2_X_AMOC_CFG_AMOC_EN_MASK                0x1ull
 #define SHUB2_X_AMOC_CFG_AMOC_EN_INPLACE (SHUB2_X_AMOC_CFG_AMOC_EN_MASK << SHUB2_X_AMOC_CFG_AMOC_EN_SHIFT)
 
-/* x_amoc_tag: unknown64, reset 0x0 */
+/* x_amoc_tag: unknown64, reset unknown */
 #define SHUB2_X_AMOC_TAG                             0x010040 /* established */
 #define SHUB2_X_AMOC_TAG_ADDR_SHIFT                  4 /* established */
 #define SHUB2_X_AMOC_TAG_ADDR_MASK                   0x3fffffffull
@@ -1451,10 +1445,9 @@
 
 /*
  * Same layout as X_ODT_CFG. Offset in the local window (add 0x2_0000_0000); the
- * name is the PROM's own register-name table, not Linux; the reset value is the
- * design value in SGI's register table.
+ * name is the PROM's own register-name table, not Linux.
  */
-/* y_odt_cfg: rw64, reset 0x0 */
+/* y_odt_cfg: rw64, reset unknown */
 #define SHUB2_Y_ODT_CFG                              0x010048 /* established */
 #define SHUB2_Y_ODT_CFG_ODT_RD3_SHIFT                48 /* established */
 #define SHUB2_Y_ODT_CFG_ODT_RD3_MASK                 0xfull
@@ -1504,10 +1497,9 @@
 
 /*
  * Same layout as X_CFG. Offset in the local window (add 0x2_0000_0000); the
- * name is the PROM's own register-name table, not Linux; the reset value is the
- * design value in SGI's register table.
+ * name is the PROM's own register-name table, not Linux.
  */
-/* y_cfg: rw64, reset 0x0 */
+/* y_cfg: rw64, reset unknown */
 #define SHUB2_Y_CFG                                  0x010050 /* established */
 #define SHUB2_Y_CFG_FAW_THROTTLE_EN_SHIFT            63 /* established */
 #define SHUB2_Y_CFG_FAW_THROTTLE_EN_MASK             0x1ull
@@ -1557,10 +1549,9 @@
 
 /*
  * Same layout and value as X_DQCT_CFG. Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* y_dqct_cfg: rw64, reset 0x0 */
+/* y_dqct_cfg: rw64, reset unknown */
 #define SHUB2_Y_DQCT_CFG                             0x010058 /* established */
 #define SHUB2_Y_DQCT_CFG_NCRP_FULL_CL_SHIFT          24 /* established */
 #define SHUB2_Y_DQCT_CFG_NCRP_FULL_CL_MASK           0x1ull
@@ -1586,10 +1577,9 @@
 
 /*
  * Same layout as X_REFRESH_CONTROL. Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* y_refresh_control: rw64, reset 0x0 */
+/* y_refresh_control: rw64, reset unknown */
 #define SHUB2_Y_REFRESH_CONTROL                      0x010060 /* established */
 #define SHUB2_Y_REFRESH_CONTROL_HALF_RATE_SHIFT      24 /* established */
 #define SHUB2_Y_REFRESH_CONTROL_HALF_RATE_MASK       0xfull
@@ -1607,7 +1597,7 @@
 #define SHUB2_Y_REFRESH_CONTROL_ENABLE_MASK          0xffull
 #define SHUB2_Y_REFRESH_CONTROL_ENABLE_INPLACE (SHUB2_Y_REFRESH_CONTROL_ENABLE_MASK << SHUB2_Y_REFRESH_CONTROL_ENABLE_SHIFT)
 
-/* y_amoc_cfg: unknown64, reset 0x0 */
+/* y_amoc_cfg: unknown64, reset unknown */
 #define SHUB2_Y_AMOC_CFG                             0x010068 /* established */
 #define SHUB2_Y_AMOC_CFG_AMOC_TAG_CAP_SHIFT          3 /* established */
 #define SHUB2_Y_AMOC_CFG_AMOC_TAG_CAP_MASK           0x1ull
@@ -1622,7 +1612,7 @@
 #define SHUB2_Y_AMOC_CFG_AMOC_EN_MASK                0x1ull
 #define SHUB2_Y_AMOC_CFG_AMOC_EN_INPLACE (SHUB2_Y_AMOC_CFG_AMOC_EN_MASK << SHUB2_Y_AMOC_CFG_AMOC_EN_SHIFT)
 
-/* y_amoc_tag: unknown64, reset 0x0 */
+/* y_amoc_tag: unknown64, reset unknown */
 #define SHUB2_Y_AMOC_TAG                             0x010070 /* established */
 #define SHUB2_Y_AMOC_TAG_ADDR_SHIFT                  4 /* established */
 #define SHUB2_Y_AMOC_TAG_ADDR_MASK                   0x3fffffffull
@@ -1635,9 +1625,9 @@
  * Written once with 0x4e20_0400. The PROM name suggests two time fields (bits
  * 15:0 and 51:16); the code does not split the value. Offset in the local
  * window (add 0x2_0000_0000); the name is the PROM's own register-name table,
- * not Linux; the reset value is the design value in SGI's register table.
+ * not Linux.
  */
-/* mem_red_black: w64, reset 0x0 */
+/* mem_red_black: w64, reset unknown */
 #define SHUB2_MEM_RED_BLACK                          0x010078 /* established */
 #define SHUB2_MEM_RED_BLACK_ERR_TIME_SHIFT           16 /* established */
 #define SHUB2_MEM_RED_BLACK_ERR_TIME_MASK            0xfffffffffull
@@ -1651,10 +1641,9 @@
  * 0x0fc4_0000_000c_4c4c once, then clears bit 58 when a masked size argument
  * exceeds 0x3ff and bit 59 when it exceeds 0x1ff (routine 0xff481280, sites
  * 0xff481696 and 0xff4816c6). Offset in the local window (add 0x2_0000_0000);
- * the name is the PROM's own register-name table, not Linux; the reset value is
- * the design value in SGI's register table.
+ * the name is the PROM's own register-name table, not Linux.
  */
-/* misc_mem_cfg: rw64, reset 0x0 */
+/* misc_mem_cfg: rw64, reset unknown */
 #define SHUB2_MISC_MEM_CFG                           0x010080 /* established */
 #define SHUB2_MISC_MEM_CFG_NODE_ID_MASK_BIT_7_SHIFT  61 /* established */
 #define SHUB2_MISC_MEM_CFG_NODE_ID_MASK_BIT_7_MASK   0x1ull
@@ -1737,7 +1726,7 @@
 #define SHUB2_MISC_MEM_CFG_EXPRESS_HEADER_ENABLE_MASK 0x1ull
 #define SHUB2_MISC_MEM_CFG_EXPRESS_HEADER_ENABLE_INPLACE (SHUB2_MISC_MEM_CFG_EXPRESS_HEADER_ENABLE_MASK << SHUB2_MISC_MEM_CFG_EXPRESS_HEADER_ENABLE_SHIFT)
 
-/* mem_credits: unknown64, reset 0x0 */
+/* mem_credits: unknown64, reset unknown */
 #define SHUB2_MEM_CREDITS                            0x010088 /* established */
 #define SHUB2_MEM_CREDITS_LB_SHIFT                   32 /* established */
 #define SHUB2_MEM_CREDITS_LB_MASK                    0xffull
@@ -1755,7 +1744,7 @@
 #define SHUB2_MEM_CREDITS_PI_REQ_MASK                0xffull
 #define SHUB2_MEM_CREDITS_PI_REQ_INPLACE (SHUB2_MEM_CREDITS_PI_REQ_MASK << SHUB2_MEM_CREDITS_PI_REQ_SHIFT)
 
-/* status0: unknown64, reset 0x0 */
+/* status0: unknown64, reset unknown */
 #define SHUB2_STATUS0                                0x010090 /* established */
 #define SHUB2_STATUS0_REG_BIT63_SHIFT                63 /* established */
 #define SHUB2_STATUS0_REG_BIT63_MASK                 0x1ull
@@ -1950,7 +1939,7 @@
 #define SHUB2_STATUS0_REG_BIT0_MASK                  0x1ull
 #define SHUB2_STATUS0_REG_BIT0_INPLACE (SHUB2_STATUS0_REG_BIT0_MASK << SHUB2_STATUS0_REG_BIT0_SHIFT)
 
-/* status0_alias: unknown64, reset 0x0 */
+/* status0_alias: unknown64, reset unknown */
 #define SHUB2_STATUS0_ALIAS                          0x010098 /* established */
 #define SHUB2_STATUS0_ALIAS_REG_BIT63_SHIFT          63 /* established */
 #define SHUB2_STATUS0_ALIAS_REG_BIT63_MASK           0x1ull
@@ -2145,7 +2134,7 @@
 #define SHUB2_STATUS0_ALIAS_REG_BIT0_MASK            0x1ull
 #define SHUB2_STATUS0_ALIAS_REG_BIT0_INPLACE (SHUB2_STATUS0_ALIAS_REG_BIT0_MASK << SHUB2_STATUS0_ALIAS_REG_BIT0_SHIFT)
 
-/* status1: unknown64, reset 0x0 */
+/* status1: unknown64, reset unknown */
 #define SHUB2_STATUS1                                0x0100a0 /* established */
 #define SHUB2_STATUS1_REG_BIT63_SHIFT                63 /* established */
 #define SHUB2_STATUS1_REG_BIT63_MASK                 0x1ull
@@ -2340,7 +2329,7 @@
 #define SHUB2_STATUS1_REG_BIT0_MASK                  0x1ull
 #define SHUB2_STATUS1_REG_BIT0_INPLACE (SHUB2_STATUS1_REG_BIT0_MASK << SHUB2_STATUS1_REG_BIT0_SHIFT)
 
-/* status1_alias: unknown64, reset 0x0 */
+/* status1_alias: unknown64, reset unknown */
 #define SHUB2_STATUS1_ALIAS                          0x0100a8 /* established */
 #define SHUB2_STATUS1_ALIAS_REG_BIT63_SHIFT          63 /* established */
 #define SHUB2_STATUS1_ALIAS_REG_BIT63_MASK           0x1ull
@@ -2535,7 +2524,7 @@
 #define SHUB2_STATUS1_ALIAS_REG_BIT0_MASK            0x1ull
 #define SHUB2_STATUS1_ALIAS_REG_BIT0_INPLACE (SHUB2_STATUS1_ALIAS_REG_BIT0_MASK << SHUB2_STATUS1_ALIAS_REG_BIT0_SHIFT)
 
-/* status2: unknown64, reset 0x0 */
+/* status2: unknown64, reset unknown */
 #define SHUB2_STATUS2                                0x0100b0 /* established */
 #define SHUB2_STATUS2_REG_BIT63_SHIFT                63 /* established */
 #define SHUB2_STATUS2_REG_BIT63_MASK                 0x1ull
@@ -2730,7 +2719,7 @@
 #define SHUB2_STATUS2_REG_BIT0_MASK                  0x1ull
 #define SHUB2_STATUS2_REG_BIT0_INPLACE (SHUB2_STATUS2_REG_BIT0_MASK << SHUB2_STATUS2_REG_BIT0_SHIFT)
 
-/* status2_alias: unknown64, reset 0x0 */
+/* status2_alias: unknown64, reset unknown */
 #define SHUB2_STATUS2_ALIAS                          0x0100b8 /* established */
 #define SHUB2_STATUS2_ALIAS_REG_BIT63_SHIFT          63 /* established */
 #define SHUB2_STATUS2_ALIAS_REG_BIT63_MASK           0x1ull
@@ -2925,7 +2914,7 @@
 #define SHUB2_STATUS2_ALIAS_REG_BIT0_MASK            0x1ull
 #define SHUB2_STATUS2_ALIAS_REG_BIT0_INPLACE (SHUB2_STATUS2_ALIAS_REG_BIT0_MASK << SHUB2_STATUS2_ALIAS_REG_BIT0_SHIFT)
 
-/* status3: unknown64, reset 0x0 */
+/* status3: unknown64, reset unknown */
 #define SHUB2_STATUS3                                0x0100c0 /* established */
 #define SHUB2_STATUS3_REG_BIT63_SHIFT                63 /* established */
 #define SHUB2_STATUS3_REG_BIT63_MASK                 0x1ull
@@ -3120,7 +3109,7 @@
 #define SHUB2_STATUS3_REG_BIT0_MASK                  0x1ull
 #define SHUB2_STATUS3_REG_BIT0_INPLACE (SHUB2_STATUS3_REG_BIT0_MASK << SHUB2_STATUS3_REG_BIT0_SHIFT)
 
-/* status3_alias: unknown64, reset 0x0 */
+/* status3_alias: unknown64, reset unknown */
 #define SHUB2_STATUS3_ALIAS                          0x0100c8 /* established */
 #define SHUB2_STATUS3_ALIAS_REG_BIT63_SHIFT          63 /* established */
 #define SHUB2_STATUS3_ALIAS_REG_BIT63_MASK           0x1ull
@@ -3315,7 +3304,7 @@
 #define SHUB2_STATUS3_ALIAS_REG_BIT0_MASK            0x1ull
 #define SHUB2_STATUS3_ALIAS_REG_BIT0_INPLACE (SHUB2_STATUS3_ALIAS_REG_BIT0_MASK << SHUB2_STATUS3_ALIAS_REG_BIT0_SHIFT)
 
-/* cfg: unknown64, reset 0x0 */
+/* cfg: unknown64, reset unknown */
 #define SHUB2_CFG                                    0x0100d0 /* established */
 #define SHUB2_CFG_DW_BLOCK_SIZE_EXPONENT_SHIFT       48 /* established */
 #define SHUB2_CFG_DW_BLOCK_SIZE_EXPONENT_MASK        0xfull
@@ -3508,10 +3497,9 @@
  * 40 (and bit 41) to read clear right after the write. The early path writes
  * 0x110_0000_0010 and polls bit 40 clear for up to 2,000,000 microseconds.
  * Offset in the local window (add 0x2_0000_0000) or the node's global window;
- * the name is the PROM's own register-name table, not Linux; the reset value is
- * the design value in SGI's register table.
+ * the name is the PROM's own register-name table, not Linux.
  */
-/* mmrbist_ctl: rw64, reset 0x0 */
+/* mmrbist_ctl: rw64, reset unknown */
 #define SHUB2_MMRBIST_CTL                            0x020088 /* established */
 #define SHUB2_MMRBIST_CTL_PIO_MODE_STOP_ON_ERR_SHIFT 50 /* inferred */
 #define SHUB2_MMRBIST_CTL_PIO_MODE_STOP_ON_ERR_MASK  0x1ull
@@ -3895,7 +3883,7 @@
 #define SHUB2_MEM_CAPTURE_ADDR_ADDR_MASK             0x7ffffffffull
 #define SHUB2_MEM_CAPTURE_ADDR_ADDR_INPLACE (SHUB2_MEM_CAPTURE_ADDR_ADDR_MASK << SHUB2_MEM_CAPTURE_ADDR_ADDR_SHIFT)
 
-/* mem_capture_mask: unknown64, reset 0x0 */
+/* mem_capture_mask: unknown64, reset unknown */
 #define SHUB2_MEM_CAPTURE_MASK                       0x020308 /* established */
 #define SHUB2_MEM_CAPTURE_MASK_ENABLE_REMOTE_SHIFT   47 /* established */
 #define SHUB2_MEM_CAPTURE_MASK_ENABLE_REMOTE_MASK    0x1ull
@@ -3932,10 +3920,9 @@
  * Directory configuration. The firmware reads it and merges: bits 2:0 from the
  * node count, clears bits 11 and 10 by size tests, sets bit 3 and bit 15. The
  * DQRP twin, 0x5_0000, receives the same value. Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* dir_config_dqlp: rw64, reset 0x0 */
+/* dir_config_dqlp: rw64, reset unknown */
 #define SHUB2_DIR_CONFIG_DQLP                        0x030000 /* established */
 #define SHUB2_DIR_CONFIG_DQLP_SHARERS_1K_SHIFT       16 /* established */
 #define SHUB2_DIR_CONFIG_DQLP_SHARERS_1K_MASK        0x1ull
@@ -3967,10 +3954,9 @@
  * the same word it writes to entry i of the node-present table; for a one-node
  * system word 0 is 1 (inferred) and the others 0. Only the group of four that
  * holds the node's own number is written here. Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* dir_presvec_dqlp: w64, reset 0x0 */
+/* dir_presvec_dqlp: w64, reset unknown */
 #define SHUB2_DIR_PRESVEC_DQLP                       0x030100 /* established */
 #define SHUB2_DIR_PRESVEC_DQLP_COUNT                 4
 #define SHUB2_DIR_PRESVEC_DQLP_STRIDE                16
@@ -3981,10 +3967,9 @@
 /*
  * Eight local-vector registers 0x10 apart, all set to ones at initialisation.
  * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
- * register-name table, not Linux; the reset value is the design value in SGI's
- * register table.
+ * register-name table, not Linux.
  */
-/* dir_locvec_dqlp: w64, reset 0x0 */
+/* dir_locvec_dqlp: w64, reset unknown */
 #define SHUB2_DIR_LOCVEC_DQLP                        0x030200 /* established */
 #define SHUB2_DIR_LOCVEC_DQLP_COUNT                  8
 #define SHUB2_DIR_LOCVEC_DQLP_STRIDE                 16
@@ -3997,10 +3982,9 @@
  * 0xc96f25b, 0xfffffff, 0x96ffff, 0, 0, 0x4803f, 0x48000. Not all ones, so the
  * writes do not simply open access to every node; the field layout is not read.
  * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
- * register-name table, not Linux; the reset value is the design value in SGI's
- * register table.
+ * register-name table, not Linux.
  */
-/* dir_privec_dqlp: w64, reset 0x0 */
+/* dir_privec_dqlp: w64, reset unknown */
 #define SHUB2_DIR_PRIVEC_DQLP                        0x030300 /* established */
 #define SHUB2_DIR_PRIVEC_DQLP_COUNT                  8
 #define SHUB2_DIR_PRIVEC_DQLP_STRIDE                 16
@@ -4013,10 +3997,9 @@
 
 /*
  * Written once with 0x1000 (bit 12). Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* dir_timer_dqlp: w64, reset 0x0 */
+/* dir_timer_dqlp: w64, reset unknown */
 #define SHUB2_DIR_TIMER_DQLP                         0x030400 /* established */
 #define SHUB2_DIR_TIMER_DQLP_TIMER_CUR_SHIFT         13 /* established */
 #define SHUB2_DIR_TIMER_DQLP_TIMER_CUR_MASK          0x1ffull
@@ -4028,7 +4011,7 @@
 #define SHUB2_DIR_TIMER_DQLP_TIMER_DIV_MASK          0xfffull
 #define SHUB2_DIR_TIMER_DQLP_TIMER_DIV_INPLACE (SHUB2_DIR_TIMER_DQLP_TIMER_DIV_MASK << SHUB2_DIR_TIMER_DQLP_TIMER_DIV_SHIFT)
 
-/* piowd_dir_entry_dqlp: unknown64, reset 0x0 */
+/* piowd_dir_entry_dqlp: unknown64, reset unknown */
 #define SHUB2_PIOWD_DIR_ENTRY_DQLP                   0x031000 /* established */
 #define SHUB2_PIOWD_DIR_ENTRY_DQLP_ACC_SHIFT         55 /* established */
 #define SHUB2_PIOWD_DIR_ENTRY_DQLP_ACC_MASK          0x7ull
@@ -4043,7 +4026,7 @@
 #define SHUB2_PIOWD_DIR_ENTRY_DQLP_DIRA_MASK         0x3ffffffull
 #define SHUB2_PIOWD_DIR_ENTRY_DQLP_DIRA_INPLACE (SHUB2_PIOWD_DIR_ENTRY_DQLP_DIRA_MASK << SHUB2_PIOWD_DIR_ENTRY_DQLP_DIRA_SHIFT)
 
-/* piowd_dir_ecc_dqlp: unknown64, reset 0x0 */
+/* piowd_dir_ecc_dqlp: unknown64, reset unknown */
 #define SHUB2_PIOWD_DIR_ECC_DQLP                     0x031010 /* established */
 #define SHUB2_PIOWD_DIR_ECC_DQLP_ECCB_SHIFT          7 /* established */
 #define SHUB2_PIOWD_DIR_ECC_DQLP_ECCB_MASK           0x7full
@@ -4340,7 +4323,7 @@
 #define SHUB2_DIR_TBLTRIG_DQLP_SRC_MASK              0xffffull
 #define SHUB2_DIR_TBLTRIG_DQLP_SRC_INPLACE (SHUB2_DIR_TBLTRIG_DQLP_SRC_MASK << SHUB2_DIR_TBLTRIG_DQLP_SRC_SHIFT)
 
-/* dir_tblmask_dqlp: unknown64, reset 0x0 */
+/* dir_tblmask_dqlp: unknown64, reset unknown */
 #define SHUB2_DIR_TBLMASK_DQLP                       0x034020 /* established */
 #define SHUB2_DIR_TBLMASK_DQLP_MYBIT_SHIFT           36 /* established */
 #define SHUB2_DIR_TBLMASK_DQLP_MYBIT_MASK            0x7full
@@ -4364,10 +4347,9 @@
 /*
  * AMO cache configuration: the firmware reads it and sets bits 3:2. Offset in
  * the local window (add 0x2_0000_0000); the name is the PROM's own
- * register-name table, not Linux; the reset value is the design value in SGI's
- * register table.
+ * register-name table, not Linux.
  */
-/* amo_cfg_0: rw64, reset 0x0 */
+/* amo_cfg_0: rw64, reset unknown */
 #define SHUB2_AMO_CFG_0                              0x034800 /* established */
 #define SHUB2_AMO_CFG_0_EN_YLITTLE_END_SHIFT         3 /* established */
 #define SHUB2_AMO_CFG_0_EN_YLITTLE_END_MASK          0x1ull
@@ -4385,11 +4367,10 @@
 /*
  * Memory test pattern register, high half; written with the arm bit. Offset in
  * the local window (add 0x2_0000_0000); the name is the PROM's own
- * register-name table, not Linux; the reset value is the design value in SGI's
- * register table. Four ports 0x1_0000 apart (offsets 0x3_8xxx, 0x4_8xxx,
- * 0x5_8xxx, 0x6_8xxx).
+ * register-name table, not Linux. Four ports 0x1_0000 apart (offsets 0x3_8xxx,
+ * 0x4_8xxx, 0x5_8xxx, 0x6_8xxx).
  */
-/* x_bist_h: w64, reset 0x0 */
+/* x_bist_h: w64, reset unknown */
 #define SHUB2_X_BIST_H                               0x038000 /* established */
 #define SHUB2_X_BIST_H_COUNT                         4
 #define SHUB2_X_BIST_H_STRIDE                        65536
@@ -4412,11 +4393,10 @@
 /*
  * Memory test pattern register, low half; same value without the arm bit.
  * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
- * register-name table, not Linux; the reset value is the design value in SGI's
- * register table. Four ports 0x1_0000 apart (offsets 0x3_8xxx, 0x4_8xxx,
- * 0x5_8xxx, 0x6_8xxx).
+ * register-name table, not Linux. Four ports 0x1_0000 apart (offsets 0x3_8xxx,
+ * 0x4_8xxx, 0x5_8xxx, 0x6_8xxx).
  */
-/* x_bist_l: w64, reset 0x0 */
+/* x_bist_l: w64, reset unknown */
 #define SHUB2_X_BIST_L                               0x038010 /* established */
 #define SHUB2_X_BIST_L_COUNT                         4
 #define SHUB2_X_BIST_L_STRIDE                        65536
@@ -4473,7 +4453,7 @@
 #define SHUB2_X_BIST_ERR_L_PAT_MASK                  0xffffffffffull
 #define SHUB2_X_BIST_ERR_L_PAT_INPLACE (SHUB2_X_BIST_ERR_L_PAT_MASK << SHUB2_X_BIST_ERR_L_PAT_SHIFT)
 
-/* x_bist_mask_dqlp: unknown64, reset 0x0 */
+/* x_bist_mask_dqlp: unknown64, reset unknown */
 #define SHUB2_X_BIST_MASK_DQLP                       0x038040 /* established */
 #define SHUB2_X_BIST_MASK_DQLP_COMP_DIS_SHIFT        0 /* established */
 #define SHUB2_X_BIST_MASK_DQLP_COMP_DIS_MASK         0xffffffffull
@@ -4481,11 +4461,10 @@
 
 /*
  * Y-side twin of X_BIST_H. Offset in the local window (add 0x2_0000_0000); the
- * name is the PROM's own register-name table, not Linux; the reset value is the
- * design value in SGI's register table. Four ports 0x1_0000 apart (offsets
- * 0x3_8xxx, 0x4_8xxx, 0x5_8xxx, 0x6_8xxx).
+ * name is the PROM's own register-name table, not Linux. Four ports 0x1_0000
+ * apart (offsets 0x3_8xxx, 0x4_8xxx, 0x5_8xxx, 0x6_8xxx).
  */
-/* y_bist_h: w64, reset 0x0 */
+/* y_bist_h: w64, reset unknown */
 #define SHUB2_Y_BIST_H                               0x038800 /* established */
 #define SHUB2_Y_BIST_H_COUNT                         4
 #define SHUB2_Y_BIST_H_STRIDE                        65536
@@ -4507,11 +4486,10 @@
 
 /*
  * Y-side twin of X_BIST_L. Offset in the local window (add 0x2_0000_0000); the
- * name is the PROM's own register-name table, not Linux; the reset value is the
- * design value in SGI's register table. Four ports 0x1_0000 apart (offsets
- * 0x3_8xxx, 0x4_8xxx, 0x5_8xxx, 0x6_8xxx).
+ * name is the PROM's own register-name table, not Linux. Four ports 0x1_0000
+ * apart (offsets 0x3_8xxx, 0x4_8xxx, 0x5_8xxx, 0x6_8xxx).
  */
-/* y_bist_l: w64, reset 0x0 */
+/* y_bist_l: w64, reset unknown */
 #define SHUB2_Y_BIST_L                               0x038810 /* established */
 #define SHUB2_Y_BIST_L_COUNT                         4
 #define SHUB2_Y_BIST_L_STRIDE                        65536
@@ -4568,19 +4546,19 @@
 #define SHUB2_Y_BIST_ERR_L_PAT_MASK                  0xffffffffffull
 #define SHUB2_Y_BIST_ERR_L_PAT_INPLACE (SHUB2_Y_BIST_ERR_L_PAT_MASK << SHUB2_Y_BIST_ERR_L_PAT_SHIFT)
 
-/* y_bist_mask_dqlp: unknown64, reset 0x0 */
+/* y_bist_mask_dqlp: unknown64, reset unknown */
 #define SHUB2_Y_BIST_MASK_DQLP                       0x038840 /* established */
 #define SHUB2_Y_BIST_MASK_DQLP_COMP_DIS_SHIFT        0 /* established */
 #define SHUB2_Y_BIST_MASK_DQLP_COMP_DIS_MASK         0xffffffffull
 #define SHUB2_Y_BIST_MASK_DQLP_COMP_DIS_INPLACE (SHUB2_Y_BIST_MASK_DQLP_COMP_DIS_MASK << SHUB2_Y_BIST_MASK_DQLP_COMP_DIS_SHIFT)
 
-/* x_bist_mask_dqls: unknown64, reset 0x0 */
+/* x_bist_mask_dqls: unknown64, reset unknown */
 #define SHUB2_X_BIST_MASK_DQLS                       0x048040 /* established */
 #define SHUB2_X_BIST_MASK_DQLS_COMP_DIS_SHIFT        0 /* established */
 #define SHUB2_X_BIST_MASK_DQLS_COMP_DIS_MASK         0xffffffffffull
 #define SHUB2_X_BIST_MASK_DQLS_COMP_DIS_INPLACE (SHUB2_X_BIST_MASK_DQLS_COMP_DIS_MASK << SHUB2_X_BIST_MASK_DQLS_COMP_DIS_SHIFT)
 
-/* y_bist_mask_dqls: unknown64, reset 0x0 */
+/* y_bist_mask_dqls: unknown64, reset unknown */
 #define SHUB2_Y_BIST_MASK_DQLS                       0x048840 /* established */
 #define SHUB2_Y_BIST_MASK_DQLS_COMP_DIS_SHIFT        0 /* established */
 #define SHUB2_Y_BIST_MASK_DQLS_COMP_DIS_MASK         0xffffffffffull
@@ -4619,10 +4597,9 @@
 /*
  * AMO cache configuration: the firmware reads it and sets bits 3:2. Offset in
  * the local window (add 0x2_0000_0000); the name is the PROM's own
- * register-name table, not Linux; the reset value is the design value in SGI's
- * register table.
+ * register-name table, not Linux.
  */
-/* amo_cfg_1: rw64, reset 0x0 */
+/* amo_cfg_1: rw64, reset unknown */
 #define SHUB2_AMO_CFG_1                              0x04b000 /* established */
 #define SHUB2_AMO_CFG_1_EN_YLITTLE_END_SHIFT         3 /* established */
 #define SHUB2_AMO_CFG_1_EN_YLITTLE_END_MASK          0x1ull
@@ -4640,10 +4617,9 @@
 /*
  * Twin of DIR_CONFIG_DQLP; the firmware writes the same value. Offset in the
  * local window (add 0x2_0000_0000); the name is the PROM's own register-name
- * table, not Linux; the reset value is the design value in SGI's register
- * table.
+ * table, not Linux.
  */
-/* dir_config_dqrp: rw64, reset 0x0 */
+/* dir_config_dqrp: rw64, reset unknown */
 #define SHUB2_DIR_CONFIG_DQRP                        0x050000 /* established */
 #define SHUB2_DIR_CONFIG_DQRP_SHARERS_1K_SHIFT       16 /* established */
 #define SHUB2_DIR_CONFIG_DQRP_SHARERS_1K_MASK        0x1ull
@@ -4673,10 +4649,9 @@
 /*
  * Twin of DIR_PRESVEC_DQLP in the right-hand block, same values, written right
  * after each left-hand entry. Offset in the local window (add 0x2_0000_0000);
- * the name is the PROM's own register-name table, not Linux; the reset value is
- * the design value in SGI's register table.
+ * the name is the PROM's own register-name table, not Linux.
  */
-/* dir_presvec_dqrp: w64, reset 0x0 */
+/* dir_presvec_dqrp: w64, reset unknown */
 #define SHUB2_DIR_PRESVEC_DQRP                       0x050100 /* established */
 #define SHUB2_DIR_PRESVEC_DQRP_COUNT                 4
 #define SHUB2_DIR_PRESVEC_DQRP_STRIDE                16
@@ -4686,10 +4661,9 @@
 
 /*
  * Eight registers 0x10 apart, all set to ones. Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* dir_locvec_dqrp: w64, reset 0x0 */
+/* dir_locvec_dqrp: w64, reset unknown */
 #define SHUB2_DIR_LOCVEC_DQRP                        0x050200 /* established */
 #define SHUB2_DIR_LOCVEC_DQRP_COUNT                  8
 #define SHUB2_DIR_LOCVEC_DQRP_STRIDE                 16
@@ -4699,10 +4673,9 @@
 
 /*
  * Twin of DIR_PRIVEC_DQLP, same values. Offset in the local window (add
- * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux;
- * the reset value is the design value in SGI's register table.
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* dir_privec_dqrp: w64, reset 0x0 */
+/* dir_privec_dqrp: w64, reset unknown */
 #define SHUB2_DIR_PRIVEC_DQRP                        0x050300 /* established */
 #define SHUB2_DIR_PRIVEC_DQRP_COUNT                  8
 #define SHUB2_DIR_PRIVEC_DQRP_STRIDE                 16
@@ -4715,10 +4688,9 @@
 
 /*
  * Twin of DIR_TIMER_DQLP. Offset in the local window (add 0x2_0000_0000); the
- * name is the PROM's own register-name table, not Linux; the reset value is the
- * design value in SGI's register table.
+ * name is the PROM's own register-name table, not Linux.
  */
-/* dir_timer_dqrp: w64, reset 0x0 */
+/* dir_timer_dqrp: w64, reset unknown */
 #define SHUB2_DIR_TIMER_DQRP                         0x050400 /* established */
 #define SHUB2_DIR_TIMER_DQRP_TIMER_CUR_SHIFT         13 /* established */
 #define SHUB2_DIR_TIMER_DQRP_TIMER_CUR_MASK          0x1ffull
@@ -4730,7 +4702,7 @@
 #define SHUB2_DIR_TIMER_DQRP_TIMER_DIV_MASK          0xfffull
 #define SHUB2_DIR_TIMER_DQRP_TIMER_DIV_INPLACE (SHUB2_DIR_TIMER_DQRP_TIMER_DIV_MASK << SHUB2_DIR_TIMER_DQRP_TIMER_DIV_SHIFT)
 
-/* piowd_dir_entry_dqrp: unknown64, reset 0x0 */
+/* piowd_dir_entry_dqrp: unknown64, reset unknown */
 #define SHUB2_PIOWD_DIR_ENTRY_DQRP                   0x051000 /* established */
 #define SHUB2_PIOWD_DIR_ENTRY_DQRP_ACC_SHIFT         55 /* established */
 #define SHUB2_PIOWD_DIR_ENTRY_DQRP_ACC_MASK          0x7ull
@@ -4745,7 +4717,7 @@
 #define SHUB2_PIOWD_DIR_ENTRY_DQRP_DIRA_MASK         0x3ffffffull
 #define SHUB2_PIOWD_DIR_ENTRY_DQRP_DIRA_INPLACE (SHUB2_PIOWD_DIR_ENTRY_DQRP_DIRA_MASK << SHUB2_PIOWD_DIR_ENTRY_DQRP_DIRA_SHIFT)
 
-/* piowd_dir_ecc_dqrp: unknown64, reset 0x0 */
+/* piowd_dir_ecc_dqrp: unknown64, reset unknown */
 #define SHUB2_PIOWD_DIR_ECC_DQRP                     0x051010 /* established */
 #define SHUB2_PIOWD_DIR_ECC_DQRP_ECCB_SHIFT          7 /* established */
 #define SHUB2_PIOWD_DIR_ECC_DQRP_ECCB_MASK           0x7full
@@ -5042,7 +5014,7 @@
 #define SHUB2_DIR_TBLTRIG_DQRP_SRC_MASK              0xffffull
 #define SHUB2_DIR_TBLTRIG_DQRP_SRC_INPLACE (SHUB2_DIR_TBLTRIG_DQRP_SRC_MASK << SHUB2_DIR_TBLTRIG_DQRP_SRC_SHIFT)
 
-/* dir_tblmask_dqrp: unknown64, reset 0x0 */
+/* dir_tblmask_dqrp: unknown64, reset unknown */
 #define SHUB2_DIR_TBLMASK_DQRP                       0x054020 /* established */
 #define SHUB2_DIR_TBLMASK_DQRP_MYBIT_SHIFT           36 /* established */
 #define SHUB2_DIR_TBLMASK_DQRP_MYBIT_MASK            0x7full
@@ -5066,10 +5038,9 @@
 /*
  * AMO cache configuration: the firmware reads it and sets bits 3:2. Offset in
  * the local window (add 0x2_0000_0000); the name is the PROM's own
- * register-name table, not Linux; the reset value is the design value in SGI's
- * register table.
+ * register-name table, not Linux.
  */
-/* amo_cfg_2: rw64, reset 0x0 */
+/* amo_cfg_2: rw64, reset unknown */
 #define SHUB2_AMO_CFG_2                              0x054800 /* established */
 #define SHUB2_AMO_CFG_2_EN_YLITTLE_END_SHIFT         3 /* established */
 #define SHUB2_AMO_CFG_2_EN_YLITTLE_END_MASK          0x1ull
@@ -5084,25 +5055,25 @@
 #define SHUB2_AMO_CFG_2_EN_XAMOECC_MASK              0x1ull
 #define SHUB2_AMO_CFG_2_EN_XAMOECC_INPLACE (SHUB2_AMO_CFG_2_EN_XAMOECC_MASK << SHUB2_AMO_CFG_2_EN_XAMOECC_SHIFT)
 
-/* x_bist_mask_dqrp: unknown64, reset 0x0 */
+/* x_bist_mask_dqrp: unknown64, reset unknown */
 #define SHUB2_X_BIST_MASK_DQRP                       0x058040 /* established */
 #define SHUB2_X_BIST_MASK_DQRP_COMP_DIS_SHIFT        0 /* established */
 #define SHUB2_X_BIST_MASK_DQRP_COMP_DIS_MASK         0xffffffffull
 #define SHUB2_X_BIST_MASK_DQRP_COMP_DIS_INPLACE (SHUB2_X_BIST_MASK_DQRP_COMP_DIS_MASK << SHUB2_X_BIST_MASK_DQRP_COMP_DIS_SHIFT)
 
-/* y_bist_mask_dqrp: unknown64, reset 0x0 */
+/* y_bist_mask_dqrp: unknown64, reset unknown */
 #define SHUB2_Y_BIST_MASK_DQRP                       0x058840 /* established */
 #define SHUB2_Y_BIST_MASK_DQRP_COMP_DIS_SHIFT        0 /* established */
 #define SHUB2_Y_BIST_MASK_DQRP_COMP_DIS_MASK         0xffffffffull
 #define SHUB2_Y_BIST_MASK_DQRP_COMP_DIS_INPLACE (SHUB2_Y_BIST_MASK_DQRP_COMP_DIS_MASK << SHUB2_Y_BIST_MASK_DQRP_COMP_DIS_SHIFT)
 
-/* x_bist_mask_dqrs: unknown64, reset 0x0 */
+/* x_bist_mask_dqrs: unknown64, reset unknown */
 #define SHUB2_X_BIST_MASK_DQRS                       0x068040 /* established */
 #define SHUB2_X_BIST_MASK_DQRS_COMP_DIS_SHIFT        0 /* established */
 #define SHUB2_X_BIST_MASK_DQRS_COMP_DIS_MASK         0xffffffffffull
 #define SHUB2_X_BIST_MASK_DQRS_COMP_DIS_INPLACE (SHUB2_X_BIST_MASK_DQRS_COMP_DIS_MASK << SHUB2_X_BIST_MASK_DQRS_COMP_DIS_SHIFT)
 
-/* y_bist_mask_dqrs: unknown64, reset 0x0 */
+/* y_bist_mask_dqrs: unknown64, reset unknown */
 #define SHUB2_Y_BIST_MASK_DQRS                       0x068840 /* established */
 #define SHUB2_Y_BIST_MASK_DQRS_COMP_DIS_SHIFT        0 /* established */
 #define SHUB2_Y_BIST_MASK_DQRS_COMP_DIS_MASK         0xffffffffffull
@@ -5141,10 +5112,9 @@
 /*
  * AMO cache configuration: the firmware reads it and sets bits 3:2. Offset in
  * the local window (add 0x2_0000_0000); the name is the PROM's own
- * register-name table, not Linux; the reset value is the design value in SGI's
- * register table.
+ * register-name table, not Linux.
  */
-/* amo_cfg_3: rw64, reset 0x0 */
+/* amo_cfg_3: rw64, reset unknown */
 #define SHUB2_AMO_CFG_3                              0x06b000 /* established */
 #define SHUB2_AMO_CFG_3_EN_YLITTLE_END_SHIFT         3 /* established */
 #define SHUB2_AMO_CFG_3_EN_YLITTLE_END_MASK          0x1ull
@@ -5159,7 +5129,7 @@
 #define SHUB2_AMO_CFG_3_EN_XAMOECC_MASK              0x1ull
 #define SHUB2_AMO_CFG_3_EN_XAMOECC_INPLACE (SHUB2_AMO_CFG_3_EN_XAMOECC_MASK << SHUB2_AMO_CFG_3_EN_XAMOECC_SHIFT)
 
-/* extio_int0: unknown64, reset 0x0 */
+/* extio_int0: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXTIO_INT0                             0x10000000
 #define SHUB2_EXTIO_INT0_SEND_SHIFT                  8 /* established */
@@ -5182,7 +5152,7 @@
 #define SHUB2_EXTIO_INT0_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_EXTIO_INT0_CONFIG_TYPE_INPLACE (SHUB2_EXTIO_INT0_CONFIG_TYPE_MASK << SHUB2_EXTIO_INT0_CONFIG_TYPE_SHIFT)
 
-/* extio_int1: unknown64, reset 0x0 */
+/* extio_int1: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXTIO_INT1                             0x10000100
 #define SHUB2_EXTIO_INT1_SEND_SHIFT                  8 /* established */
@@ -5205,21 +5175,21 @@
 #define SHUB2_EXTIO_INT1_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_EXTIO_INT1_CONFIG_TYPE_INPLACE (SHUB2_EXTIO_INT1_CONFIG_TYPE_MASK << SHUB2_EXTIO_INT1_CONFIG_TYPE_SHIFT)
 
-/* extio_int0_enable: unknown64, reset 0x0 */
+/* extio_int0_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXTIO_INT0_ENABLE                      0x10000200
 #define SHUB2_EXTIO_INT0_ENABLE_EXTIO_ENABLE_SHIFT   0 /* established */
 #define SHUB2_EXTIO_INT0_ENABLE_EXTIO_ENABLE_MASK    0x1ull
 #define SHUB2_EXTIO_INT0_ENABLE_EXTIO_ENABLE_INPLACE (SHUB2_EXTIO_INT0_ENABLE_EXTIO_ENABLE_MASK << SHUB2_EXTIO_INT0_ENABLE_EXTIO_ENABLE_SHIFT)
 
-/* extio_int1_enable: unknown64, reset 0x0 */
+/* extio_int1_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXTIO_INT1_ENABLE                      0x10000280
 #define SHUB2_EXTIO_INT1_ENABLE_EXTIO_ENABLE_SHIFT   0 /* established */
 #define SHUB2_EXTIO_INT1_ENABLE_EXTIO_ENABLE_MASK    0x1ull
 #define SHUB2_EXTIO_INT1_ENABLE_EXTIO_ENABLE_INPLACE (SHUB2_EXTIO_INT1_ENABLE_EXTIO_ENABLE_MASK << SHUB2_EXTIO_INT1_ENABLE_EXTIO_ENABLE_SHIFT)
 
-/* int_node_id_config: unknown64, reset 0x0 */
+/* int_node_id_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_INT_NODE_ID_CONFIG                     0x10000300
 #define SHUB2_INT_NODE_ID_CONFIG_ID_SEL_SHIFT        16 /* established */
@@ -5238,8 +5208,8 @@
  * lower it holds a global lock around the store and waits for the PIO write
  * status to drain.
  */
-/* ipi_int: w64, reset 0x0; Linux v5.3 SGI SN2 platform MMR header (GPL): name
- * and offset */
+/* ipi_int: w64, reset unknown; Linux v5.3 SGI SN2 platform MMR header (GPL):
+ * name and offset */
 /* established */
 #define SHUB2_IPI_INT                                0x10000380
 #define SHUB2_IPI_INT_SEND_SHIFT                     63 /* established */
@@ -5261,7 +5231,7 @@
 #define SHUB2_IPI_INT_TYPE_MASK                      0x7ull
 #define SHUB2_IPI_INT_TYPE_INPLACE (SHUB2_IPI_INT_TYPE_MASK << SHUB2_IPI_INT_TYPE_SHIFT)
 
-/* ipi_int_enable: unknown64, reset 0x0 */
+/* ipi_int_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_IPI_INT_ENABLE                         0x10000400
 #define SHUB2_IPI_INT_ENABLE_PIO_ENABLE_SHIFT        0 /* established */
@@ -5284,7 +5254,7 @@
 #define SHUB2_LOCAL_INT0_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT0_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT0_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT0_CONFIG_TYPE_SHIFT)
 
-/* local_int0_enable: unknown64, reset 0x0 */
+/* local_int0_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT0_ENABLE                      0x10000500
 #define SHUB2_LOCAL_INT0_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5355,7 +5325,7 @@
 #define SHUB2_LOCAL_INT1_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT1_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT1_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT1_CONFIG_TYPE_SHIFT)
 
-/* local_int1_enable: unknown64, reset 0x0 */
+/* local_int1_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT1_ENABLE                      0x10000600
 #define SHUB2_LOCAL_INT1_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5426,7 +5396,7 @@
 #define SHUB2_LOCAL_INT2_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT2_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT2_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT2_CONFIG_TYPE_SHIFT)
 
-/* local_int2_enable: unknown64, reset 0x0 */
+/* local_int2_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT2_ENABLE                      0x10000700
 #define SHUB2_LOCAL_INT2_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5497,7 +5467,7 @@
 #define SHUB2_LOCAL_INT3_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT3_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT3_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT3_CONFIG_TYPE_SHIFT)
 
-/* local_int3_enable: unknown64, reset 0x0 */
+/* local_int3_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT3_ENABLE                      0x10000800
 #define SHUB2_LOCAL_INT3_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5568,7 +5538,7 @@
 #define SHUB2_LOCAL_INT4_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT4_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT4_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT4_CONFIG_TYPE_SHIFT)
 
-/* local_int4_enable: unknown64, reset 0x0 */
+/* local_int4_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT4_ENABLE                      0x10000900
 #define SHUB2_LOCAL_INT4_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5639,7 +5609,7 @@
 #define SHUB2_LOCAL_INT5_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT5_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT5_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT5_CONFIG_TYPE_SHIFT)
 
-/* local_int5_enable: unknown64, reset 0x0 */
+/* local_int5_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT5_ENABLE                      0x10000a00
 #define SHUB2_LOCAL_INT5_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5710,7 +5680,7 @@
 #define SHUB2_LOCAL_INT6_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT6_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT6_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT6_CONFIG_TYPE_SHIFT)
 
-/* local_int6_enable: unknown64, reset 0x0 */
+/* local_int6_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT6_ENABLE                      0x10000b00
 #define SHUB2_LOCAL_INT6_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5781,7 +5751,7 @@
 #define SHUB2_LOCAL_INT7_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT7_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT7_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT7_CONFIG_TYPE_SHIFT)
 
-/* local_int7_enable: unknown64, reset 0x0 */
+/* local_int7_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT7_ENABLE                      0x10000c00
 #define SHUB2_LOCAL_INT7_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5852,7 +5822,7 @@
 #define SHUB2_LOCAL_INT8_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT8_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT8_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT8_CONFIG_TYPE_SHIFT)
 
-/* local_int8_enable: unknown64, reset 0x0 */
+/* local_int8_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT8_ENABLE                      0x10000d00
 #define SHUB2_LOCAL_INT8_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5923,7 +5893,7 @@
 #define SHUB2_LOCAL_INT9_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_LOCAL_INT9_CONFIG_TYPE_INPLACE (SHUB2_LOCAL_INT9_CONFIG_TYPE_MASK << SHUB2_LOCAL_INT9_CONFIG_TYPE_SHIFT)
 
-/* local_int9_enable: unknown64, reset 0x0 */
+/* local_int9_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_LOCAL_INT9_ENABLE                      0x10000e00
 #define SHUB2_LOCAL_INT9_ENABLE_L1_TO_ASIC_SHIFT     17 /* established */
@@ -5978,7 +5948,7 @@
 #define SHUB2_LOCAL_INT9_ENABLE_PI_HW_INT_MASK       0x1ull
 #define SHUB2_LOCAL_INT9_ENABLE_PI_HW_INT_INPLACE (SHUB2_LOCAL_INT9_ENABLE_PI_HW_INT_MASK << SHUB2_LOCAL_INT9_ENABLE_PI_HW_INT_SHIFT)
 
-/* extio_int2: unknown64, reset 0x0 */
+/* extio_int2: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXTIO_INT2                             0x10000f00
 #define SHUB2_EXTIO_INT2_SEND_SHIFT                  8 /* established */
@@ -6001,7 +5971,7 @@
 #define SHUB2_EXTIO_INT2_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_EXTIO_INT2_CONFIG_TYPE_INPLACE (SHUB2_EXTIO_INT2_CONFIG_TYPE_MASK << SHUB2_EXTIO_INT2_CONFIG_TYPE_SHIFT)
 
-/* extio_int3: unknown64, reset 0x0 */
+/* extio_int3: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXTIO_INT3                             0x10001000
 #define SHUB2_EXTIO_INT3_SEND_SHIFT                  8 /* established */
@@ -6024,14 +5994,14 @@
 #define SHUB2_EXTIO_INT3_CONFIG_TYPE_MASK            0x7ull
 #define SHUB2_EXTIO_INT3_CONFIG_TYPE_INPLACE (SHUB2_EXTIO_INT3_CONFIG_TYPE_MASK << SHUB2_EXTIO_INT3_CONFIG_TYPE_SHIFT)
 
-/* extio_int2_enable: unknown64, reset 0x0 */
+/* extio_int2_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXTIO_INT2_ENABLE                      0x10001100
 #define SHUB2_EXTIO_INT2_ENABLE_EXTIO_ENABLE_SHIFT   0 /* established */
 #define SHUB2_EXTIO_INT2_ENABLE_EXTIO_ENABLE_MASK    0x1ull
 #define SHUB2_EXTIO_INT2_ENABLE_EXTIO_ENABLE_INPLACE (SHUB2_EXTIO_INT2_ENABLE_EXTIO_ENABLE_MASK << SHUB2_EXTIO_INT2_ENABLE_EXTIO_ENABLE_SHIFT)
 
-/* extio_int3_enable: unknown64, reset 0x0 */
+/* extio_int3_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXTIO_INT3_ENABLE                      0x10001180
 #define SHUB2_EXTIO_INT3_ENABLE_EXTIO_ENABLE_SHIFT   0 /* established */
@@ -6054,7 +6024,7 @@
 #define SHUB2_PROFILE_INT_CONFIG_TYPE_MASK           0x7ull
 #define SHUB2_PROFILE_INT_CONFIG_TYPE_INPLACE (SHUB2_PROFILE_INT_CONFIG_TYPE_MASK << SHUB2_PROFILE_INT_CONFIG_TYPE_SHIFT)
 
-/* profile_int_enable: unknown64, reset 0x0 */
+/* profile_int_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_PROFILE_INT_ENABLE                     0x10001300
 #define SHUB2_PROFILE_INT_ENABLE_PROFILE_ENABLE_SHIFT 0 /* established */
@@ -6077,7 +6047,7 @@
 #define SHUB2_RTC0_INT_CONFIG_TYPE_MASK              0x7ull
 #define SHUB2_RTC0_INT_CONFIG_TYPE_INPLACE (SHUB2_RTC0_INT_CONFIG_TYPE_MASK << SHUB2_RTC0_INT_CONFIG_TYPE_SHIFT)
 
-/* rtc0_int_enable: unknown64, reset 0x0 */
+/* rtc0_int_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_RTC0_INT_ENABLE                        0x10001400
 #define SHUB2_RTC0_INT_ENABLE_RTC0_ENABLE_SHIFT      0 /* established */
@@ -6146,7 +6116,7 @@
 #define SHUB2_BT0_INT_CONFIG_TYPE_MASK               0x7ull
 #define SHUB2_BT0_INT_CONFIG_TYPE_INPLACE (SHUB2_BT0_INT_CONFIG_TYPE_MASK << SHUB2_BT0_INT_CONFIG_TYPE_SHIFT)
 
-/* bt0_int_enable: unknown64, reset 0x0 */
+/* bt0_int_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT0_INT_ENABLE                         0x10001800
 #define SHUB2_BT0_INT_ENABLE_BT0_ENABLE_SHIFT        0 /* established */
@@ -6169,7 +6139,7 @@
 #define SHUB2_BT1_INT_CONFIG_TYPE_MASK               0x7ull
 #define SHUB2_BT1_INT_CONFIG_TYPE_INPLACE (SHUB2_BT1_INT_CONFIG_TYPE_MASK << SHUB2_BT1_INT_CONFIG_TYPE_SHIFT)
 
-/* bt1_int_enable: unknown64, reset 0x0 */
+/* bt1_int_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT1_INT_ENABLE                         0x10001900
 #define SHUB2_BT1_INT_ENABLE_BT1_ENABLE_SHIFT        0 /* established */
@@ -6192,7 +6162,7 @@
 #define SHUB2_BT2_INT_CONFIG_TYPE_MASK               0x7ull
 #define SHUB2_BT2_INT_CONFIG_TYPE_INPLACE (SHUB2_BT2_INT_CONFIG_TYPE_MASK << SHUB2_BT2_INT_CONFIG_TYPE_SHIFT)
 
-/* bt2_int_enable: unknown64, reset 0x0 */
+/* bt2_int_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT2_INT_ENABLE                         0x10001a00
 #define SHUB2_BT2_INT_ENABLE_BT2_ENABLE_SHIFT        0 /* established */
@@ -6215,7 +6185,7 @@
 #define SHUB2_BT3_INT_CONFIG_TYPE_MASK               0x7ull
 #define SHUB2_BT3_INT_CONFIG_TYPE_INPLACE (SHUB2_BT3_INT_CONFIG_TYPE_MASK << SHUB2_BT3_INT_CONFIG_TYPE_SHIFT)
 
-/* bt3_int_enable: unknown64, reset 0x0 */
+/* bt3_int_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT3_INT_ENABLE                         0x10001b00
 #define SHUB2_BT3_INT_ENABLE_BT3_ENABLE_SHIFT        0 /* established */
@@ -6238,7 +6208,7 @@
 #define SHUB2_NOTIFICATION_MEMORY_INT0_CONFIG_TYPE_MASK 0x7ull
 #define SHUB2_NOTIFICATION_MEMORY_INT0_CONFIG_TYPE_INPLACE (SHUB2_NOTIFICATION_MEMORY_INT0_CONFIG_TYPE_MASK << SHUB2_NOTIFICATION_MEMORY_INT0_CONFIG_TYPE_SHIFT)
 
-/* notification_memory_int0_enable: unknown64, reset 0x0 */
+/* notification_memory_int0_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_NOTIFICATION_MEMORY_INT0_ENABLE        0x10001c00
 #define SHUB2_NOTIFICATION_MEMORY_INT0_ENABLE_ENABLE_SHIFT 0 /* established */
@@ -6261,7 +6231,7 @@
 #define SHUB2_NOTIFICATION_MEMORY_INT1_CONFIG_TYPE_MASK 0x7ull
 #define SHUB2_NOTIFICATION_MEMORY_INT1_CONFIG_TYPE_INPLACE (SHUB2_NOTIFICATION_MEMORY_INT1_CONFIG_TYPE_MASK << SHUB2_NOTIFICATION_MEMORY_INT1_CONFIG_TYPE_SHIFT)
 
-/* notification_memory_int1_enable: unknown64, reset 0x0 */
+/* notification_memory_int1_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_NOTIFICATION_MEMORY_INT1_ENABLE        0x10001d00
 #define SHUB2_NOTIFICATION_MEMORY_INT1_ENABLE_ENABLE_SHIFT 0 /* established */
@@ -6284,7 +6254,7 @@
 #define SHUB2_NOTIFICATION_MEMORY_INT2_CONFIG_TYPE_MASK 0x7ull
 #define SHUB2_NOTIFICATION_MEMORY_INT2_CONFIG_TYPE_INPLACE (SHUB2_NOTIFICATION_MEMORY_INT2_CONFIG_TYPE_MASK << SHUB2_NOTIFICATION_MEMORY_INT2_CONFIG_TYPE_SHIFT)
 
-/* notification_memory_int2_enable: unknown64, reset 0x0 */
+/* notification_memory_int2_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_NOTIFICATION_MEMORY_INT2_ENABLE        0x10001e00
 #define SHUB2_NOTIFICATION_MEMORY_INT2_ENABLE_ENABLE_SHIFT 0 /* established */
@@ -6307,7 +6277,7 @@
 #define SHUB2_NOTIFICATION_MEMORY_INT3_CONFIG_TYPE_MASK 0x7ull
 #define SHUB2_NOTIFICATION_MEMORY_INT3_CONFIG_TYPE_INPLACE (SHUB2_NOTIFICATION_MEMORY_INT3_CONFIG_TYPE_MASK << SHUB2_NOTIFICATION_MEMORY_INT3_CONFIG_TYPE_SHIFT)
 
-/* notification_memory_int3_enable: unknown64, reset 0x0 */
+/* notification_memory_int3_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_NOTIFICATION_MEMORY_INT3_ENABLE        0x10001f00
 #define SHUB2_NOTIFICATION_MEMORY_INT3_ENABLE_ENABLE_SHIFT 0 /* established */
@@ -6322,11 +6292,10 @@
  * established. SAL 5.04 reads it for the error bits (mask 0x7ef, sites
  * 0xffa239a0 and 0xffa23fd6) and for bit 21 (site 0xffa31506), and writes bits
  * 5 and 8 to this register itself (sites 0xffa32816 and 0xffa32996); a model
- * should OR written bits in (inferred). Zero from reset is tolerated; SGI's
- * register table gives a design reset of 0. Bit 21 must read 0 for the PROM's
- * INIT handling. See interrupts.md.
+ * should OR written bits in (inferred). Zero from reset is tolerated. Bit 21
+ * must read 0 for the PROM's INIT handling. See interrupts.md.
  */
-/* event_occurred: rw64, reset 0x0; Linux v5.3 SGI SN2 platform MMR header
+/* event_occurred: rw64, reset unknown; Linux v5.3 SGI SN2 platform MMR header
  * (GPL): name and offset */
 /* established */
 #define SHUB2_EVENT_OCCURRED                         0x10010000
@@ -6443,8 +6412,8 @@
  * acknowledge) and a single bit to clear one RTC event (the mmtimer driver).
  * Neither the kernel nor the header says what a read returns.
  */
-/* event_occurred_alias: w64, reset 0x0; Linux v5.3 SGI SN2 platform MMR header
- * (GPL): name and offset */
+/* event_occurred_alias: w64, reset unknown; Linux v5.3 SGI SN2 platform MMR
+ * header (GPL): name and offset */
 /* established */
 #define SHUB2_EVENT_OCCURRED_ALIAS                   0x10010008
 /* established */
@@ -6558,7 +6527,7 @@
 #define SHUB2_EVENT_OCCURRED_ALIAS_PI_HW_INT_MASK    0x1ull
 #define SHUB2_EVENT_OCCURRED_ALIAS_PI_HW_INT_INPLACE (SHUB2_EVENT_OCCURRED_ALIAS_PI_HW_INT_MASK << SHUB2_EVENT_OCCURRED_ALIAS_PI_HW_INT_SHIFT)
 
-/* event_overflow: unknown64, reset 0x0 */
+/* event_overflow: unknown64, reset unknown */
 /* established */
 #define SHUB2_EVENT_OVERFLOW                         0x10010080
 #define SHUB2_EVENT_OVERFLOW_BT3_INT_SHIFT           38 /* established */
@@ -6640,7 +6609,7 @@
 #define SHUB2_EVENT_OVERFLOW_PI_HW_INT_MASK          0x1ull
 #define SHUB2_EVENT_OVERFLOW_PI_HW_INT_INPLACE (SHUB2_EVENT_OVERFLOW_PI_HW_INT_MASK << SHUB2_EVENT_OVERFLOW_PI_HW_INT_SHIFT)
 
-/* event_overflow_alias: unknown64, reset 0x0 */
+/* event_overflow_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_EVENT_OVERFLOW_ALIAS                   0x10010088
 #define SHUB2_EVENT_OVERFLOW_ALIAS_BT3_INT_SHIFT     38 /* established */
@@ -6729,7 +6698,7 @@
  * hardware accepts the store. Offset in the local window (add 0x2_0000_0000);
  * the name is the PROM's own register-name table, not Linux.
  */
-/* junk_bus_time: w64, reset 0x0 */
+/* junk_bus_time: w64, reset unknown */
 /* established */
 #define SHUB2_JUNK_BUS_TIME                          0x10020000
 #define SHUB2_JUNK_BUS_TIME_TIMEOUT_VALUE_SHIFT      16 /* established */
@@ -6752,7 +6721,7 @@
  * is accepted. Offset in the local window (add 0x2_0000_0000); the name is the
  * PROM's own register-name table, not Linux.
  */
-/* junk_bus_led_data: r64, reset 0x0 */
+/* junk_bus_led_data: r64, reset unknown */
 /* established */
 #define SHUB2_JUNK_BUS_LED_DATA                      0x10030000
 #define SHUB2_JUNK_BUS_LED_DATA_COUNT                4
@@ -6779,7 +6748,7 @@
  * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
  * register-name table, not Linux.
  */
-/* asic_to_l1_status: r64, reset 0x0 */
+/* asic_to_l1_status: r64, reset unknown */
 /* established */
 #define SHUB2_ASIC_TO_L1_STATUS                      0x10038080
 #define SHUB2_ASIC_TO_L1_STATUS_BUSY_SHIFT           0 /* inferred */
@@ -6803,7 +6772,7 @@
  * writes 0 to release it. Offset in the local window (add 0x2_0000_0000); the
  * name is the PROM's own register-name table, not Linux.
  */
-/* l1_to_asic_status: rw64, reset 0x0 */
+/* l1_to_asic_status: rw64, reset unknown */
 /* established */
 #define SHUB2_L1_TO_ASIC_STATUS                      0x10038180
 #define SHUB2_L1_TO_ASIC_STATUS_DATA_READY_SHIFT     0 /* inferred */
@@ -6832,7 +6801,7 @@
 #define SHUB2_RACK_SLOT_DATA_BIT0_MASK               0x1ull
 #define SHUB2_RACK_SLOT_DATA_BIT0_INPLACE (SHUB2_RACK_SLOT_DATA_BIT0_MASK << SHUB2_RACK_SLOT_DATA_BIT0_SHIFT)
 
-/* lb_liq_ctl: unknown64, reset 0x0 */
+/* lb_liq_ctl: unknown64, reset unknown */
 /* established */
 #define SHUB2_LB_LIQ_CTL                             0x10040000
 #define SHUB2_LB_LIQ_CTL_FORCE_LINVV_CREDIT_SHIFT    18 /* established */
@@ -6851,7 +6820,7 @@
 #define SHUB2_LB_LIQ_CTL_LIQ_REQ_CTL_MASK            0x1full
 #define SHUB2_LB_LIQ_CTL_LIQ_REQ_CTL_INPLACE (SHUB2_LB_LIQ_CTL_LIQ_REQ_CTL_MASK << SHUB2_LB_LIQ_CTL_LIQ_REQ_CTL_SHIFT)
 
-/* lb_loq_ctl: unknown64, reset 0x0 */
+/* lb_loq_ctl: unknown64, reset unknown */
 /* established */
 #define SHUB2_LB_LOQ_CTL                             0x10040080
 #define SHUB2_LB_LOQ_CTL_LOQ_RPL_CTL_SHIFT           1 /* established */
@@ -6861,21 +6830,21 @@
 #define SHUB2_LB_LOQ_CTL_LOQ_REQ_CTL_MASK            0x1ull
 #define SHUB2_LB_LOQ_CTL_LOQ_REQ_CTL_INPLACE (SHUB2_LB_LOQ_CTL_LOQ_REQ_CTL_MASK << SHUB2_LB_LOQ_CTL_LOQ_REQ_CTL_SHIFT)
 
-/* lb_max_rep_credit_cnt: unknown64, reset 0x0 */
+/* lb_max_rep_credit_cnt: unknown64, reset unknown */
 /* established */
 #define SHUB2_LB_MAX_REP_CREDIT_CNT                  0x10040100
 #define SHUB2_LB_MAX_REP_CREDIT_CNT_MAX_CNT_SHIFT    0 /* established */
 #define SHUB2_LB_MAX_REP_CREDIT_CNT_MAX_CNT_MASK     0x1full
 #define SHUB2_LB_MAX_REP_CREDIT_CNT_MAX_CNT_INPLACE (SHUB2_LB_MAX_REP_CREDIT_CNT_MAX_CNT_MASK << SHUB2_LB_MAX_REP_CREDIT_CNT_MAX_CNT_SHIFT)
 
-/* lb_max_req_credit_cnt: unknown64, reset 0x0 */
+/* lb_max_req_credit_cnt: unknown64, reset unknown */
 /* established */
 #define SHUB2_LB_MAX_REQ_CREDIT_CNT                  0x10040180
 #define SHUB2_LB_MAX_REQ_CREDIT_CNT_MAX_CNT_SHIFT    0 /* established */
 #define SHUB2_LB_MAX_REQ_CREDIT_CNT_MAX_CNT_MASK     0x1full
 #define SHUB2_LB_MAX_REQ_CREDIT_CNT_MAX_CNT_INPLACE (SHUB2_LB_MAX_REQ_CREDIT_CNT_MAX_CNT_MASK << SHUB2_LB_MAX_REQ_CREDIT_CNT_MAX_CNT_SHIFT)
 
-/* pio_time_out: unknown64, reset 0x0 */
+/* pio_time_out: unknown64, reset unknown */
 /* established */
 #define SHUB2_PIO_TIME_OUT                           0x10040280
 #define SHUB2_PIO_TIME_OUT_VALUE_SHIFT               0 /* established */
@@ -6904,14 +6873,14 @@
 #define SHUB2_PIO_NACK_RESET_IPI_RESET_MASK          0x1ull
 #define SHUB2_PIO_NACK_RESET_IPI_RESET_INPLACE (SHUB2_PIO_NACK_RESET_IPI_RESET_MASK << SHUB2_PIO_NACK_RESET_IPI_RESET_SHIFT)
 
-/* conveyor_belt_time_out: unknown64, reset 0x0 */
+/* conveyor_belt_time_out: unknown64, reset unknown */
 /* established */
 #define SHUB2_CONVEYOR_BELT_TIME_OUT                 0x10040380
 #define SHUB2_CONVEYOR_BELT_TIME_OUT_VALUE_SHIFT     0 /* established */
 #define SHUB2_CONVEYOR_BELT_TIME_OUT_VALUE_MASK      0xfffull
 #define SHUB2_CONVEYOR_BELT_TIME_OUT_VALUE_INPLACE (SHUB2_CONVEYOR_BELT_TIME_OUT_VALUE_MASK << SHUB2_CONVEYOR_BELT_TIME_OUT_VALUE_SHIFT)
 
-/* conveyor_belt_config: unknown64, reset 0x0 */
+/* conveyor_belt_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_CONVEYOR_BELT_CONFIG                   0x10040400
 #define SHUB2_CONVEYOR_BELT_CONFIG_PTC_CB_ENABLE_SHIFT 20 /* established */
@@ -7329,7 +7298,7 @@
 #define SHUB2_LB_ERROR_DETAIL_6_ADDRESS_MASK         0x1ffffffffffffull
 #define SHUB2_LB_ERROR_DETAIL_6_ADDRESS_INPLACE (SHUB2_LB_ERROR_DETAIL_6_ADDRESS_MASK << SHUB2_LB_ERROR_DETAIL_6_ADDRESS_SHIFT)
 
-/* lb_error_mask: unknown64, reset 0x0 */
+/* lb_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_LB_ERROR_MASK                          0x10050580
 #define SHUB2_LB_ERROR_MASK_RP_BAD_REPLY_SHIFT       24 /* established */
@@ -7791,7 +7760,7 @@
 #define SHUB2_LB_LAST_CREDIT_LIQ_RQ_CREDIT_MASK      0x1full
 #define SHUB2_LB_LAST_CREDIT_LIQ_RQ_CREDIT_INPLACE (SHUB2_LB_LAST_CREDIT_LIQ_RQ_CREDIT_MASK << SHUB2_LB_LAST_CREDIT_LIQ_RQ_CREDIT_SHIFT)
 
-/* lb_nack_status0: unknown64, reset 0x0 */
+/* lb_nack_status0: unknown64, reset unknown */
 /* established */
 #define SHUB2_LB_NACK_STATUS0                        0x10050800
 #define SHUB2_LB_NACK_STATUS0_IPI_CB_STATE_SHIFT     60 /* established */
@@ -7810,7 +7779,7 @@
 #define SHUB2_LB_NACK_STATUS0_IPI_NACK_A_MASK        0xfffull
 #define SHUB2_LB_NACK_STATUS0_IPI_NACK_A_INPLACE (SHUB2_LB_NACK_STATUS0_IPI_NACK_A_MASK << SHUB2_LB_NACK_STATUS0_IPI_NACK_A_SHIFT)
 
-/* lb_nack_status1: unknown64, reset 0x0 */
+/* lb_nack_status1: unknown64, reset unknown */
 /* established */
 #define SHUB2_LB_NACK_STATUS1                        0x10050880
 #define SHUB2_LB_NACK_STATUS1_EXTIO_INT1_CB_STATE_SHIFT 60 /* established */
@@ -7832,7 +7801,7 @@
 #define SHUB2_LB_NACK_STATUS1_EXTIO_INT0_NACK_A_MASK 0xfffull
 #define SHUB2_LB_NACK_STATUS1_EXTIO_INT0_NACK_A_INPLACE (SHUB2_LB_NACK_STATUS1_EXTIO_INT0_NACK_A_MASK << SHUB2_LB_NACK_STATUS1_EXTIO_INT0_NACK_A_SHIFT)
 
-/* lb_nack_status2: unknown64, reset 0x0 */
+/* lb_nack_status2: unknown64, reset unknown */
 /* established */
 #define SHUB2_LB_NACK_STATUS2                        0x10050900
 #define SHUB2_LB_NACK_STATUS2_EXTIO_INT3_CB_STATE_SHIFT 60 /* established */
@@ -7854,7 +7823,7 @@
 #define SHUB2_LB_NACK_STATUS2_EXTIO_INT2_NACK_A_MASK 0xfffull
 #define SHUB2_LB_NACK_STATUS2_EXTIO_INT2_NACK_A_INPLACE (SHUB2_LB_NACK_STATUS2_EXTIO_INT2_NACK_A_MASK << SHUB2_LB_NACK_STATUS2_EXTIO_INT2_NACK_A_SHIFT)
 
-/* lb_nack_status3: unknown64, reset 0x0 */
+/* lb_nack_status3: unknown64, reset unknown */
 /* established */
 #define SHUB2_LB_NACK_STATUS3                        0x10050980
 #define SHUB2_LB_NACK_STATUS3_PTC_CB_STATE_SHIFT     28 /* established */
@@ -7881,28 +7850,28 @@
 #define SHUB2_LB_COMPARE_DATA_COMPARE_PATTERN_MASK   0xffffffffull
 #define SHUB2_LB_COMPARE_DATA_COMPARE_PATTERN_INPLACE (SHUB2_LB_COMPARE_DATA_COMPARE_PATTERN_MASK << SHUB2_LB_COMPARE_DATA_COMPARE_PATTERN_SHIFT)
 
-/* cpu_perm0: unknown64, reset 0x0 */
+/* cpu_perm0: unknown64, reset unknown */
 /* established */
 #define SHUB2_CPU_PERM0                              0x10060000
 #define SHUB2_CPU_PERM0_ACCESS_BITS_SHIFT            0 /* established */
 #define SHUB2_CPU_PERM0_ACCESS_BITS_MASK             0xffffffffffffffffull
 #define SHUB2_CPU_PERM0_ACCESS_BITS_INPLACE (SHUB2_CPU_PERM0_ACCESS_BITS_MASK << SHUB2_CPU_PERM0_ACCESS_BITS_SHIFT)
 
-/* cpu_perm1: unknown64, reset 0x0 */
+/* cpu_perm1: unknown64, reset unknown */
 /* established */
 #define SHUB2_CPU_PERM1                              0x10060080
 #define SHUB2_CPU_PERM1_ACCESS_BITS_SHIFT            0 /* established */
 #define SHUB2_CPU_PERM1_ACCESS_BITS_MASK             0xffffffffffffffffull
 #define SHUB2_CPU_PERM1_ACCESS_BITS_INPLACE (SHUB2_CPU_PERM1_ACCESS_BITS_MASK << SHUB2_CPU_PERM1_ACCESS_BITS_SHIFT)
 
-/* cpu_perm2: unknown64, reset 0x0 */
+/* cpu_perm2: unknown64, reset unknown */
 /* established */
 #define SHUB2_CPU_PERM2                              0x10060100
 #define SHUB2_CPU_PERM2_ACCESS_BITS_SHIFT            0 /* established */
 #define SHUB2_CPU_PERM2_ACCESS_BITS_MASK             0xffffffffffffffffull
 #define SHUB2_CPU_PERM2_ACCESS_BITS_INPLACE (SHUB2_CPU_PERM2_ACCESS_BITS_MASK << SHUB2_CPU_PERM2_ACCESS_BITS_SHIFT)
 
-/* cpu_perm3: unknown64, reset 0x0 */
+/* cpu_perm3: unknown64, reset unknown */
 /* established */
 #define SHUB2_CPU_PERM3                              0x10060180
 #define SHUB2_CPU_PERM3_ACCESS_BITS_SHIFT            0 /* established */
@@ -7916,63 +7885,63 @@
 #define SHUB2_CPU_PERM_OVR_OVERRIDE_MASK             0xffffffffffffffffull
 #define SHUB2_CPU_PERM_OVR_OVERRIDE_INPLACE (SHUB2_CPU_PERM_OVR_OVERRIDE_MASK << SHUB2_CPU_PERM_OVR_OVERRIDE_SHIFT)
 
-/* ext_io_perm0: unknown64, reset 0x0 */
+/* ext_io_perm0: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXT_IO_PERM0                           0x10060280
 #define SHUB2_EXT_IO_PERM0_ACCESS_BITS_SHIFT         0 /* established */
 #define SHUB2_EXT_IO_PERM0_ACCESS_BITS_MASK          0xffffffffffffffffull
 #define SHUB2_EXT_IO_PERM0_ACCESS_BITS_INPLACE (SHUB2_EXT_IO_PERM0_ACCESS_BITS_MASK << SHUB2_EXT_IO_PERM0_ACCESS_BITS_SHIFT)
 
-/* ext_io_perm1: unknown64, reset 0x0 */
+/* ext_io_perm1: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXT_IO_PERM1                           0x10060300
 #define SHUB2_EXT_IO_PERM1_ACCESS_BITS_SHIFT         0 /* established */
 #define SHUB2_EXT_IO_PERM1_ACCESS_BITS_MASK          0xffffffffffffffffull
 #define SHUB2_EXT_IO_PERM1_ACCESS_BITS_INPLACE (SHUB2_EXT_IO_PERM1_ACCESS_BITS_MASK << SHUB2_EXT_IO_PERM1_ACCESS_BITS_SHIFT)
 
-/* ext_io_perm2: unknown64, reset 0x0 */
+/* ext_io_perm2: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXT_IO_PERM2                           0x10060380
 #define SHUB2_EXT_IO_PERM2_ACCESS_BITS_SHIFT         0 /* established */
 #define SHUB2_EXT_IO_PERM2_ACCESS_BITS_MASK          0xffffffffffffffffull
 #define SHUB2_EXT_IO_PERM2_ACCESS_BITS_INPLACE (SHUB2_EXT_IO_PERM2_ACCESS_BITS_MASK << SHUB2_EXT_IO_PERM2_ACCESS_BITS_SHIFT)
 
-/* ext_io_perm3: unknown64, reset 0x0 */
+/* ext_io_perm3: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXT_IO_PERM3                           0x10060400
 #define SHUB2_EXT_IO_PERM3_ACCESS_BITS_SHIFT         0 /* established */
 #define SHUB2_EXT_IO_PERM3_ACCESS_BITS_MASK          0xffffffffffffffffull
 #define SHUB2_EXT_IO_PERM3_ACCESS_BITS_INPLACE (SHUB2_EXT_IO_PERM3_ACCESS_BITS_MASK << SHUB2_EXT_IO_PERM3_ACCESS_BITS_SHIFT)
 
-/* ext_ioi_access0: unknown64, reset 0x0 */
+/* ext_ioi_access0: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXT_IOI_ACCESS0                        0x10060480
 #define SHUB2_EXT_IOI_ACCESS0_ACCESS_BITS_SHIFT      0 /* established */
 #define SHUB2_EXT_IOI_ACCESS0_ACCESS_BITS_MASK       0xffffffffffffffffull
 #define SHUB2_EXT_IOI_ACCESS0_ACCESS_BITS_INPLACE (SHUB2_EXT_IOI_ACCESS0_ACCESS_BITS_MASK << SHUB2_EXT_IOI_ACCESS0_ACCESS_BITS_SHIFT)
 
-/* ext_ioi_access1: unknown64, reset 0x0 */
+/* ext_ioi_access1: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXT_IOI_ACCESS1                        0x10060500
 #define SHUB2_EXT_IOI_ACCESS1_ACCESS_BITS_SHIFT      0 /* established */
 #define SHUB2_EXT_IOI_ACCESS1_ACCESS_BITS_MASK       0xffffffffffffffffull
 #define SHUB2_EXT_IOI_ACCESS1_ACCESS_BITS_INPLACE (SHUB2_EXT_IOI_ACCESS1_ACCESS_BITS_MASK << SHUB2_EXT_IOI_ACCESS1_ACCESS_BITS_SHIFT)
 
-/* ext_ioi_access2: unknown64, reset 0x0 */
+/* ext_ioi_access2: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXT_IOI_ACCESS2                        0x10060580
 #define SHUB2_EXT_IOI_ACCESS2_ACCESS_BITS_SHIFT      0 /* established */
 #define SHUB2_EXT_IOI_ACCESS2_ACCESS_BITS_MASK       0xffffffffffffffffull
 #define SHUB2_EXT_IOI_ACCESS2_ACCESS_BITS_INPLACE (SHUB2_EXT_IOI_ACCESS2_ACCESS_BITS_MASK << SHUB2_EXT_IOI_ACCESS2_ACCESS_BITS_SHIFT)
 
-/* ext_ioi_access3: unknown64, reset 0x0 */
+/* ext_ioi_access3: unknown64, reset unknown */
 /* established */
 #define SHUB2_EXT_IOI_ACCESS3                        0x10060600
 #define SHUB2_EXT_IOI_ACCESS3_ACCESS_BITS_SHIFT      0 /* established */
 #define SHUB2_EXT_IOI_ACCESS3_ACCESS_BITS_MASK       0xffffffffffffffffull
 #define SHUB2_EXT_IOI_ACCESS3_ACCESS_BITS_INPLACE (SHUB2_EXT_IOI_ACCESS3_ACCESS_BITS_MASK << SHUB2_EXT_IOI_ACCESS3_ACCESS_BITS_SHIFT)
 
-/* gc_fil_ctrl: unknown64, reset 0x0 */
+/* gc_fil_ctrl: unknown64, reset unknown */
 /* established */
 #define SHUB2_GC_FIL_CTRL                            0x10060680
 #define SHUB2_GC_FIL_CTRL_ERROR_COUNTER_SHIFT        48 /* established */
@@ -8001,7 +7970,7 @@
  * (add 0x2_0000_0000); the name is the PROM's own register-name table, not
  * Linux.
  */
-/* gc_src_ctrl: rw64, reset 0x0 */
+/* gc_src_ctrl: rw64, reset unknown */
 /* established */
 #define SHUB2_GC_SRC_CTRL                            0x10060700
 #define SHUB2_GC_SRC_CTRL_SOURCE_SEL_SHIFT           32 /* inferred */
@@ -8034,7 +8003,7 @@
  * window (add 0x2_0000_0000); the name is the PROM's own register-name table,
  * not Linux.
  */
-/* lb_pi_gclk_sel: w64, reset 0x0 */
+/* lb_pi_gclk_sel: w64, reset unknown */
 /* established */
 #define SHUB2_LB_PI_GCLK_SEL                         0x10060800
 #define SHUB2_LB_PI_GCLK_SEL_SELECT_SHIFT            0 /* established */
@@ -8046,8 +8015,8 @@
  * registers, one per processor slice (SH2_IPI_ACCESS0 to 3). Defined by the
  * header; the kernel files read never touch them, so the layout is unknown.
  */
-/* ipi_access: rw64, reset 0x0; Linux v5.3 SGI SN2 platform MMR header (GPL):
- * name and offset */
+/* ipi_access: rw64, reset unknown; Linux v5.3 SGI SN2 platform MMR header
+ * (GPL): name and offset */
 /* established */
 #define SHUB2_IPI_ACCESS                             0x10060c00
 #define SHUB2_IPI_ACCESS_COUNT                       4
@@ -8192,7 +8161,7 @@
  * for SHub 2. Offset in the local window (add 0x2_0000_0000); the name is the
  * PROM's own register-name table, not Linux.
  */
-/* node_id: rw64, reset 0x0 */
+/* node_id: rw64, reset unknown */
 /* established */
 #define SHUB2_NODE_ID                                0x10060f00
 #define SHUB2_NODE_ID_SYSTEM_TYPE_SHIFT              58 /* established */
@@ -8254,56 +8223,56 @@
 #define SHUB2_NODE_PRESENT_TABLE_NODES_MASK          0xffffffffffffffffull
 #define SHUB2_NODE_PRESENT_TABLE_NODES_INPLACE (SHUB2_NODE_PRESENT_TABLE_NODES_MASK << SHUB2_NODE_PRESENT_TABLE_NODES_SHIFT)
 
-/* auto_reply_enable0: unknown64, reset 0x0 */
+/* auto_reply_enable0: unknown64, reset unknown */
 /* established */
 #define SHUB2_AUTO_REPLY_ENABLE0                     0x10062000
 #define SHUB2_AUTO_REPLY_ENABLE0_ENABLE0_SHIFT       0 /* established */
 #define SHUB2_AUTO_REPLY_ENABLE0_ENABLE0_MASK        0xffffffffffffffffull
 #define SHUB2_AUTO_REPLY_ENABLE0_ENABLE0_INPLACE (SHUB2_AUTO_REPLY_ENABLE0_ENABLE0_MASK << SHUB2_AUTO_REPLY_ENABLE0_ENABLE0_SHIFT)
 
-/* auto_reply_enable1: unknown64, reset 0x0 */
+/* auto_reply_enable1: unknown64, reset unknown */
 /* established */
 #define SHUB2_AUTO_REPLY_ENABLE1                     0x10062080
 #define SHUB2_AUTO_REPLY_ENABLE1_ENABLE1_SHIFT       0 /* established */
 #define SHUB2_AUTO_REPLY_ENABLE1_ENABLE1_MASK        0xffffffffffffffffull
 #define SHUB2_AUTO_REPLY_ENABLE1_ENABLE1_INPLACE (SHUB2_AUTO_REPLY_ENABLE1_ENABLE1_MASK << SHUB2_AUTO_REPLY_ENABLE1_ENABLE1_SHIFT)
 
-/* auto_reply_header0: unknown64, reset 0x0 */
+/* auto_reply_header0: unknown64, reset unknown */
 /* established */
 #define SHUB2_AUTO_REPLY_HEADER0                     0x10062100
 #define SHUB2_AUTO_REPLY_HEADER0_HEADER0_SHIFT       0 /* established */
 #define SHUB2_AUTO_REPLY_HEADER0_HEADER0_MASK        0xffffffffffffffffull
 #define SHUB2_AUTO_REPLY_HEADER0_HEADER0_INPLACE (SHUB2_AUTO_REPLY_HEADER0_HEADER0_MASK << SHUB2_AUTO_REPLY_HEADER0_HEADER0_SHIFT)
 
-/* auto_reply_header1: unknown64, reset 0x0 */
+/* auto_reply_header1: unknown64, reset unknown */
 /* established */
 #define SHUB2_AUTO_REPLY_HEADER1                     0x10062180
 #define SHUB2_AUTO_REPLY_HEADER1_HEADER1_SHIFT       0 /* established */
 #define SHUB2_AUTO_REPLY_HEADER1_HEADER1_MASK        0xffffffffffffffffull
 #define SHUB2_AUTO_REPLY_HEADER1_HEADER1_INPLACE (SHUB2_AUTO_REPLY_HEADER1_HEADER1_MASK << SHUB2_AUTO_REPLY_HEADER1_HEADER1_SHIFT)
 
-/* enable_rp_auto_reply: unknown64, reset 0x0 */
+/* enable_rp_auto_reply: unknown64, reset unknown */
 /* established */
 #define SHUB2_ENABLE_RP_AUTO_REPLY                   0x10062200
 #define SHUB2_ENABLE_RP_AUTO_REPLY_ENABLE_SHIFT      0 /* established */
 #define SHUB2_ENABLE_RP_AUTO_REPLY_ENABLE_MASK       0x1ull
 #define SHUB2_ENABLE_RP_AUTO_REPLY_ENABLE_INPLACE (SHUB2_ENABLE_RP_AUTO_REPLY_ENABLE_MASK << SHUB2_ENABLE_RP_AUTO_REPLY_ENABLE_SHIFT)
 
-/* enable_rq_auto_reply: unknown64, reset 0x0 */
+/* enable_rq_auto_reply: unknown64, reset unknown */
 /* established */
 #define SHUB2_ENABLE_RQ_AUTO_REPLY                   0x10062280
 #define SHUB2_ENABLE_RQ_AUTO_REPLY_ENABLE_SHIFT      0 /* established */
 #define SHUB2_ENABLE_RQ_AUTO_REPLY_ENABLE_MASK       0x1ull
 #define SHUB2_ENABLE_RQ_AUTO_REPLY_ENABLE_INPLACE (SHUB2_ENABLE_RQ_AUTO_REPLY_ENABLE_MASK << SHUB2_ENABLE_RQ_AUTO_REPLY_ENABLE_SHIFT)
 
-/* redirect_inval: unknown64, reset 0x0 */
+/* redirect_inval: unknown64, reset unknown */
 /* established */
 #define SHUB2_REDIRECT_INVAL                         0x10062300
 #define SHUB2_REDIRECT_INVAL_REDIRECT_SHIFT          0 /* established */
 #define SHUB2_REDIRECT_INVAL_REDIRECT_MASK           0x1ull
 #define SHUB2_REDIRECT_INVAL_REDIRECT_INPLACE (SHUB2_REDIRECT_INVAL_REDIRECT_MASK << SHUB2_REDIRECT_INVAL_REDIRECT_SHIFT)
 
-/* diag_msg_cntrl: unknown64, reset 0x0 */
+/* diag_msg_cntrl: unknown64, reset unknown */
 /* established */
 #define SHUB2_DIAG_MSG_CNTRL                         0x10063000
 #define SHUB2_DIAG_MSG_CNTRL_BUSY_SHIFT              63 /* established */
@@ -8592,7 +8561,7 @@
 #define SHUB2_COMPARE_SEL_GROUP_SELECT_0_MASK        0x7ull
 #define SHUB2_COMPARE_SEL_GROUP_SELECT_0_INPLACE (SHUB2_COMPARE_SEL_GROUP_SELECT_0_MASK << SHUB2_COMPARE_SEL_GROUP_SELECT_0_SHIFT)
 
-/* ob_la_control: unknown64, reset 0x0 */
+/* ob_la_control: unknown64, reset unknown */
 /* established */
 #define SHUB2_OB_LA_CONTROL                          0x10064200
 #define SHUB2_OB_LA_CONTROL_RESET_SHIFT              32 /* established */
@@ -8614,7 +8583,7 @@
 #define SHUB2_OB_LA_CONTROL_WRITE_BUFF_MASK          0x1ull
 #define SHUB2_OB_LA_CONTROL_WRITE_BUFF_INPLACE (SHUB2_OB_LA_CONTROL_WRITE_BUFF_MASK << SHUB2_OB_LA_CONTROL_WRITE_BUFF_SHIFT)
 
-/* ob_la_start_control: unknown64, reset 0x0 */
+/* ob_la_start_control: unknown64, reset unknown */
 /* established */
 #define SHUB2_OB_LA_START_CONTROL                    0x10064280
 #define SHUB2_OB_LA_START_CONTROL_WORD_MODE_SHIFT    9 /* established */
@@ -8633,7 +8602,7 @@
 #define SHUB2_OB_LA_START_CONTROL_SELECT_MASK        0x1full
 #define SHUB2_OB_LA_START_CONTROL_SELECT_INPLACE (SHUB2_OB_LA_START_CONTROL_SELECT_MASK << SHUB2_OB_LA_START_CONTROL_SELECT_SHIFT)
 
-/* ob_la_stop_control: unknown64, reset 0x0 */
+/* ob_la_stop_control: unknown64, reset unknown */
 /* established */
 #define SHUB2_OB_LA_STOP_CONTROL                     0x10064300
 #define SHUB2_OB_LA_STOP_CONTROL_TRIGGER_SHIFT       8 /* established */
@@ -8649,14 +8618,14 @@
 #define SHUB2_OB_LA_STOP_CONTROL_SELECT_MASK         0x1full
 #define SHUB2_OB_LA_STOP_CONTROL_SELECT_INPLACE (SHUB2_OB_LA_STOP_CONTROL_SELECT_MASK << SHUB2_OB_LA_STOP_CONTROL_SELECT_SHIFT)
 
-/* ob_la_start_address: unknown64, reset 0x0 */
+/* ob_la_start_address: unknown64, reset unknown */
 /* established */
 #define SHUB2_OB_LA_START_ADDRESS                    0x10064380
 #define SHUB2_OB_LA_START_ADDRESS_ADDRESS_SHIFT      7 /* established */
 #define SHUB2_OB_LA_START_ADDRESS_ADDRESS_MASK       0x7fffffffull
 #define SHUB2_OB_LA_START_ADDRESS_ADDRESS_INPLACE (SHUB2_OB_LA_START_ADDRESS_ADDRESS_MASK << SHUB2_OB_LA_START_ADDRESS_ADDRESS_SHIFT)
 
-/* ob_la_end_address: unknown64, reset 0x0 */
+/* ob_la_end_address: unknown64, reset unknown */
 /* established */
 #define SHUB2_OB_LA_END_ADDRESS                      0x10064400
 #define SHUB2_OB_LA_END_ADDRESS_ADDRESS_SHIFT        7 /* established */
@@ -8670,7 +8639,7 @@
 #define SHUB2_DEBUG_PORT_CONFIG_EN_MASK              0x1ull
 #define SHUB2_DEBUG_PORT_CONFIG_EN_INPLACE (SHUB2_DEBUG_PORT_CONFIG_EN_MASK << SHUB2_DEBUG_PORT_CONFIG_EN_SHIFT)
 
-/* stop_clk_control: unknown64, reset 0x0 */
+/* stop_clk_control: unknown64, reset unknown */
 /* established */
 #define SHUB2_STOP_CLK_CONTROL                       0x10065000
 #define SHUB2_STOP_CLK_CONTROL_ENABLE_SHIFT          8 /* established */
@@ -8689,7 +8658,7 @@
 #define SHUB2_STOP_CLK_CONTROL_STIMULUS_MASK         0x1full
 #define SHUB2_STOP_CLK_CONTROL_STIMULUS_INPLACE (SHUB2_STOP_CLK_CONTROL_STIMULUS_MASK << SHUB2_STOP_CLK_CONTROL_STIMULUS_SHIFT)
 
-/* stop_clk_delay_phase: unknown64, reset 0x0 */
+/* stop_clk_delay_phase: unknown64, reset unknown */
 /* established */
 #define SHUB2_STOP_CLK_DELAY_PHASE                   0x10065080
 #define SHUB2_STOP_CLK_DELAY_PHASE_DELAY_SHIFT       0 /* established */
@@ -8726,7 +8695,7 @@
 #define SHUB2_TSF_DECREMENT_CTL_CTL_MASK             0xffffull
 #define SHUB2_TSF_DECREMENT_CTL_CTL_INPLACE (SHUB2_TSF_DECREMENT_CTL_CTL_MASK << SHUB2_TSF_DECREMENT_CTL_CTL_SHIFT)
 
-/* tsf_diag_msg_ctl: unknown64, reset 0x0 */
+/* tsf_diag_msg_ctl: unknown64, reset unknown */
 /* established */
 #define SHUB2_TSF_DIAG_MSG_CTL                       0x10066180
 #define SHUB2_TSF_DIAG_MSG_CTL_ENABLE_SHIFT          0 /* established */
@@ -9025,7 +8994,7 @@
  * relative to that window. The name is the PROM's own register-name table, not
  * Linux.
  */
-/* vec_parms: rw64, reset 0x0 */
+/* vec_parms: rw64, reset unknown */
 /* established */
 #define SHUB2_VEC_PARMS                              0x10067080
 #define SHUB2_VEC_PARMS_BUSY_SHIFT                   63 /* established */
@@ -9062,7 +9031,7 @@
 #define SHUB2_VEC_ROUTE_ROUTE_MASK                   0xffffffffffffffffull
 #define SHUB2_VEC_ROUTE_ROUTE_INPLACE (SHUB2_VEC_ROUTE_ROUTE_MASK << SHUB2_VEC_ROUTE_ROUTE_SHIFT)
 
-/* throttle_interval: unknown64, reset 0x0 */
+/* throttle_interval: unknown64, reset unknown */
 /* established */
 #define SHUB2_THROTTLE_INTERVAL                      0x10068000
 #define SHUB2_THROTTLE_INTERVAL_RESET_SHIFT          63 /* established */
@@ -9072,14 +9041,14 @@
 #define SHUB2_THROTTLE_INTERVAL_COUNT_MASK           0x3fffffffull
 #define SHUB2_THROTTLE_INTERVAL_COUNT_INPLACE (SHUB2_THROTTLE_INTERVAL_COUNT_MASK << SHUB2_THROTTLE_INTERVAL_COUNT_SHIFT)
 
-/* throttle_time: unknown64, reset 0x0 */
+/* throttle_time: unknown64, reset unknown */
 /* established */
 #define SHUB2_THROTTLE_TIME                          0x10068080
 #define SHUB2_THROTTLE_TIME_COUNT_SHIFT              0 /* established */
 #define SHUB2_THROTTLE_TIME_COUNT_MASK               0x3fffffffull
 #define SHUB2_THROTTLE_TIME_COUNT_INPLACE (SHUB2_THROTTLE_TIME_COUNT_MASK << SHUB2_THROTTLE_TIME_COUNT_SHIFT)
 
-/* throttle_enable: unknown64, reset 0x0 */
+/* throttle_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_THROTTLE_ENABLE                        0x10068100
 #define SHUB2_THROTTLE_ENABLE_XN_SHIFT               3 /* established */
@@ -9101,7 +9070,7 @@
  * it; reached through the node's global window. Offset in the local window (add
  * 0x2_0000_0000).
  */
-/* mcast_inv_config: rw64, reset 0x0 */
+/* mcast_inv_config: rw64, reset unknown */
 /* established */
 #define SHUB2_MCAST_INV_CONFIG                       0x10068200
 #define SHUB2_MCAST_INV_CONFIG_CMD_LEVEL2_SHIFT      16 /* established */
@@ -10248,7 +10217,7 @@
 #define SHUB2_BT_DEBUG_DATA_BT_DATA_MASK             0xffffffffull
 #define SHUB2_BT_DEBUG_DATA_BT_DATA_INPLACE (SHUB2_BT_DEBUG_DATA_BT_DATA_MASK << SHUB2_BT_DEBUG_DATA_BT_DATA_SHIFT)
 
-/* ob_la_status: unknown64, reset 0x0 */
+/* ob_la_status: unknown64, reset unknown */
 /* established */
 #define SHUB2_OB_LA_STATUS                           0x10072800
 #define SHUB2_OB_LA_STATUS_BUFFER_ADDR_SHIFT         32 /* established */
@@ -10264,7 +10233,7 @@
 #define SHUB2_OB_LA_STATUS_NCWRF_MASK                0xffffull
 #define SHUB2_OB_LA_STATUS_NCWRF_INPLACE (SHUB2_OB_LA_STATUS_NCWRF_MASK << SHUB2_OB_LA_STATUS_NCWRF_SHIFT)
 
-/* ob_la_sequence: unknown64, reset 0x0 */
+/* ob_la_sequence: unknown64, reset unknown */
 /* established */
 #define SHUB2_OB_LA_SEQUENCE                         0x10072880
 #define SHUB2_OB_LA_SEQUENCE_RTC_SHIFT               9 /* established */
@@ -10274,7 +10243,7 @@
 #define SHUB2_OB_LA_SEQUENCE_SEQUENCE_MASK           0x1ffull
 #define SHUB2_OB_LA_SEQUENCE_SEQUENCE_INPLACE (SHUB2_OB_LA_SEQUENCE_SEQUENCE_MASK << SHUB2_OB_LA_SEQUENCE_SEQUENCE_SHIFT)
 
-/* ob_la_current_addr: unknown64, reset 0x0 */
+/* ob_la_current_addr: unknown64, reset unknown */
 /* established */
 #define SHUB2_OB_LA_CURRENT_ADDR                     0x10072900
 #define SHUB2_OB_LA_CURRENT_ADDR_ADDRESS_SHIFT       7 /* established */
@@ -10343,7 +10312,7 @@
  * the 0x2_ address; the offset is relative to that window. The name is the
  * PROM's own register-name table, not Linux.
  */
-/* vec_status: rw64, reset 0x0 */
+/* vec_status: rw64, reset unknown */
 /* established */
 #define SHUB2_VEC_STATUS                             0x10074100
 #define SHUB2_VEC_STATUS_VALID_SHIFT                 63 /* established */
@@ -10365,7 +10334,7 @@
 #define SHUB2_VEC_STATUS_TYPE_MASK                   0x7ull
 #define SHUB2_VEC_STATUS_TYPE_INPLACE (SHUB2_VEC_STATUS_TYPE_MASK << SHUB2_VEC_STATUS_TYPE_SHIFT)
 
-/* vec_status_alias: unknown64, reset 0x0 */
+/* vec_status_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_VEC_STATUS_ALIAS                       0x10074108
 #define SHUB2_VEC_STATUS_ALIAS_STATUS_VALID_SHIFT    63 /* established */
@@ -11076,7 +11045,7 @@
  * not use it; it stores to the ptc window instead. Whether the shipped chip
  * accepts stores here is unknown.
  */
-/* ptc_mmr: unknown64, reset 0x0 */
+/* ptc_mmr: unknown64, reset unknown */
 /* established */
 #define SHUB2_PTC_MMR                                0x101a0000
 #define SHUB2_PTC_MMR_START_SHIFT                    63 /* established */
@@ -11092,7 +11061,7 @@
 #define SHUB2_PTC_MMR_TYPE_BIT_MASK                  0x1ull
 #define SHUB2_PTC_MMR_TYPE_BIT_INPLACE (SHUB2_PTC_MMR_TYPE_BIT_MASK << SHUB2_PTC_MMR_TYPE_BIT_SHIFT)
 
-/* ptc_parms: unknown64, reset 0x0 */
+/* ptc_parms: unknown64, reset unknown */
 /* established */
 #define SHUB2_PTC_PARMS                              0x101a0100
 #define SHUB2_PTC_PARMS_PTC_TO_VAL_SHIFT             24 /* established */
@@ -11102,7 +11071,7 @@
 #define SHUB2_PTC_PARMS_PTC_TO_WRAP_MASK             0xffffffull
 #define SHUB2_PTC_PARMS_PTC_TO_WRAP_INPLACE (SHUB2_PTC_PARMS_PTC_TO_WRAP_MASK << SHUB2_PTC_PARMS_PTC_TO_WRAP_SHIFT)
 
-/* int_cmpa: unknown64, reset 0x0 */
+/* int_cmpa: unknown64, reset unknown */
 /* established */
 #define SHUB2_INT_CMPA                               0x101b0000
 #define SHUB2_INT_CMPA_REAL_TIME_CMPA_SHIFT          0 /* established */
@@ -11126,21 +11095,21 @@
 #define SHUB2_INT_CMP_COMPARE_MASK                   0x7fffffffffffffull
 #define SHUB2_INT_CMP_COMPARE_INPLACE (SHUB2_INT_CMP_COMPARE_MASK << SHUB2_INT_CMP_COMPARE_SHIFT)
 
-/* int_prof: unknown64, reset 0x0 */
+/* int_prof: unknown64, reset unknown */
 /* established */
 #define SHUB2_INT_PROF                               0x101b0200
 #define SHUB2_INT_PROF_PROFILE_COMPARE_SHIFT         0 /* established */
 #define SHUB2_INT_PROF_PROFILE_COMPARE_MASK          0xffffffffull
 #define SHUB2_INT_PROF_PROFILE_COMPARE_INPLACE (SHUB2_INT_PROF_PROFILE_COMPARE_MASK << SHUB2_INT_PROF_PROFILE_COMPARE_SHIFT)
 
-/* scratch0: unknown64, reset 0x0 */
+/* scratch0: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH0                               0x101d0000
 #define SHUB2_SCRATCH0_SCRATCH0_SHIFT                0 /* established */
 #define SHUB2_SCRATCH0_SCRATCH0_MASK                 0xffffffffffffffffull
 #define SHUB2_SCRATCH0_SCRATCH0_INPLACE (SHUB2_SCRATCH0_SCRATCH0_MASK << SHUB2_SCRATCH0_SCRATCH0_SHIFT)
 
-/* scratch0_alias: unknown64, reset 0x0 */
+/* scratch0_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH0_ALIAS                         0x101d0008
 #define SHUB2_SCRATCH0_ALIAS_SCRATCH0_SHIFT          0 /* established */
@@ -11160,7 +11129,7 @@
  * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
  * register-name table, not Linux.
  */
-/* scratch1: rw64, reset 0x0 */
+/* scratch1: rw64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH1                               0x101d0080
 #define SHUB2_SCRATCH1_SCRATCH1_SHIFT                0 /* established */
@@ -11173,7 +11142,7 @@
  * first store stick. Offset in the local window (add 0x2_0000_0000); the name
  * is the PROM's own register-name table, not Linux.
  */
-/* scratch1_alias: w64, reset 0x0 */
+/* scratch1_alias: w64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH1_ALIAS                         0x101d0088
 #define SHUB2_SCRATCH1_ALIAS_SCRATCH1_SHIFT          0 /* established */
@@ -11219,7 +11188,7 @@
  * window (add 0x2_0000_0000); the name is the PROM's own register-name table,
  * not Linux.
  */
-/* scratch3: w64, reset 0x0 */
+/* scratch3: w64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH3                               0x101d0180
 #define SHUB2_SCRATCH3_SCRATCH3_SHIFT                0 /* established */
@@ -11230,7 +11199,7 @@
  * Take side of the second firmware lock. Offset in the local window (add
  * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* scratch3_alias: r64, reset 0x0 */
+/* scratch3_alias: r64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH3_ALIAS                         0x101d0188
 #define SHUB2_SCRATCH3_ALIAS_SCRATCH3_SHIFT          0 /* established */
@@ -11242,7 +11211,7 @@
  * the local window (add 0x2_0000_0000); the name is the PROM's own
  * register-name table, not Linux.
  */
-/* scratch4: w64, reset 0x0 */
+/* scratch4: w64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH4                               0x101d0200
 #define SHUB2_SCRATCH4_SCRATCH4_SHIFT                0 /* established */
@@ -11254,7 +11223,7 @@
  * every access. Offset in the local window (add 0x2_0000_0000); the name is the
  * PROM's own register-name table, not Linux.
  */
-/* scratch4_alias: r64, reset 0x0 */
+/* scratch4_alias: r64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH4_ALIAS                         0x101d0208
 #define SHUB2_SCRATCH4_ALIAS_SCRATCH4_SHIFT          0 /* established */
@@ -11267,21 +11236,21 @@
  * console link, bit 0xf for a packet exchange). Offset in the local window (add
  * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
-/* scratch5: rw64, reset 0x0 */
+/* scratch5: rw64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH5                               0x101d0280
 #define SHUB2_SCRATCH5_SCRATCH5_SHIFT                0 /* established */
 #define SHUB2_SCRATCH5_SCRATCH5_MASK                 0xffffffffffffffffull
 #define SHUB2_SCRATCH5_SCRATCH5_INPLACE (SHUB2_SCRATCH5_SCRATCH5_MASK << SHUB2_SCRATCH5_SCRATCH5_SHIFT)
 
-/* scratch5_alias: unknown64, reset 0x0 */
+/* scratch5_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH5_ALIAS                         0x101d0288
 #define SHUB2_SCRATCH5_ALIAS_SCRATCH5_SHIFT          0 /* established */
 #define SHUB2_SCRATCH5_ALIAS_SCRATCH5_MASK           0xffffffffffffffffull
 #define SHUB2_SCRATCH5_ALIAS_SCRATCH5_INPLACE (SHUB2_SCRATCH5_ALIAS_SCRATCH5_MASK << SHUB2_SCRATCH5_ALIAS_SCRATCH5_SHIFT)
 
-/* scratch5_alias_2: unknown64, reset 0x0 */
+/* scratch5_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH5_ALIAS_2                       0x101d0290
 #define SHUB2_SCRATCH5_ALIAS_2_SCRATCH5_SHIFT        0 /* established */
@@ -11294,7 +11263,7 @@
  * the fields are ours. Offset in the local window (add 0x2_0000_0000); the name
  * is the PROM's own register-name table, not Linux.
  */
-/* scratch6: rw64, reset 0x0 */
+/* scratch6: rw64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH6                               0x101d0300
 #define SHUB2_SCRATCH6_PAIR1_STATE_SHIFT             50 /* inferred */
@@ -11316,14 +11285,14 @@
 #define SHUB2_SCRATCH6_PAL_FLAGS_MASK                0xfull
 #define SHUB2_SCRATCH6_PAL_FLAGS_INPLACE (SHUB2_SCRATCH6_PAL_FLAGS_MASK << SHUB2_SCRATCH6_PAL_FLAGS_SHIFT)
 
-/* scratch6_alias: unknown64, reset 0x0 */
+/* scratch6_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH6_ALIAS                         0x101d0308
 #define SHUB2_SCRATCH6_ALIAS_SCRATCH6_SHIFT          0 /* established */
 #define SHUB2_SCRATCH6_ALIAS_SCRATCH6_MASK           0xffffffffffffffffull
 #define SHUB2_SCRATCH6_ALIAS_SCRATCH6_INPLACE (SHUB2_SCRATCH6_ALIAS_SCRATCH6_MASK << SHUB2_SCRATCH6_ALIAS_SCRATCH6_SHIFT)
 
-/* scratch6_alias_2: unknown64, reset 0x0 */
+/* scratch6_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH6_ALIAS_2                       0x101d0310
 #define SHUB2_SCRATCH6_ALIAS_2_SCRATCH6_SHIFT        0 /* established */
@@ -11335,21 +11304,21 @@
  * the local window (add 0x2_0000_0000); the name is the PROM's own
  * register-name table, not Linux.
  */
-/* scratch7: rw64, reset 0x0 */
+/* scratch7: rw64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH7                               0x101d0380
 #define SHUB2_SCRATCH7_SCRATCH7_SHIFT                0 /* established */
 #define SHUB2_SCRATCH7_SCRATCH7_MASK                 0xffffffffffffffffull
 #define SHUB2_SCRATCH7_SCRATCH7_INPLACE (SHUB2_SCRATCH7_SCRATCH7_MASK << SHUB2_SCRATCH7_SCRATCH7_SHIFT)
 
-/* scratch7_alias: unknown64, reset 0x0 */
+/* scratch7_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH7_ALIAS                         0x101d0388
 #define SHUB2_SCRATCH7_ALIAS_SCRATCH7_SHIFT          0 /* established */
 #define SHUB2_SCRATCH7_ALIAS_SCRATCH7_MASK           0xffffffffffffffffull
 #define SHUB2_SCRATCH7_ALIAS_SCRATCH7_INPLACE (SHUB2_SCRATCH7_ALIAS_SCRATCH7_MASK << SHUB2_SCRATCH7_ALIAS_SCRATCH7_SHIFT)
 
-/* scratch7_alias_2: unknown64, reset 0x0 */
+/* scratch7_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH7_ALIAS_2                       0x101d0390
 #define SHUB2_SCRATCH7_ALIAS_2_SCRATCH7_SHIFT        0 /* established */
@@ -11364,21 +11333,21 @@
  * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
  * register-name table, not Linux.
  */
-/* scratch8: rw64, reset 0x0 */
+/* scratch8: rw64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH8                               0x101d0400
 #define SHUB2_SCRATCH8_SCRATCH8_SHIFT                0 /* established */
 #define SHUB2_SCRATCH8_SCRATCH8_MASK                 0xffffffffffffffffull
 #define SHUB2_SCRATCH8_SCRATCH8_INPLACE (SHUB2_SCRATCH8_SCRATCH8_MASK << SHUB2_SCRATCH8_SCRATCH8_SHIFT)
 
-/* scratch8_alias: unknown64, reset 0x0 */
+/* scratch8_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH8_ALIAS                         0x101d0408
 #define SHUB2_SCRATCH8_ALIAS_SCRATCH8_SHIFT          0 /* established */
 #define SHUB2_SCRATCH8_ALIAS_SCRATCH8_MASK           0xffffffffffffffffull
 #define SHUB2_SCRATCH8_ALIAS_SCRATCH8_INPLACE (SHUB2_SCRATCH8_ALIAS_SCRATCH8_MASK << SHUB2_SCRATCH8_ALIAS_SCRATCH8_SHIFT)
 
-/* scratch8_alias_2: unknown64, reset 0x0 */
+/* scratch8_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH8_ALIAS_2                       0x101d0410
 #define SHUB2_SCRATCH8_ALIAS_2_SCRATCH8_SHIFT        0 /* established */
@@ -11390,315 +11359,315 @@
  * like the first child's flag. Offset in the local window (add 0x2_0000_0000);
  * the name is the PROM's own register-name table, not Linux.
  */
-/* scratch9: rw64, reset 0x0 */
+/* scratch9: rw64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH9                               0x101d0480
 #define SHUB2_SCRATCH9_SCRATCH9_SHIFT                0 /* established */
 #define SHUB2_SCRATCH9_SCRATCH9_MASK                 0xffffffffffffffffull
 #define SHUB2_SCRATCH9_SCRATCH9_INPLACE (SHUB2_SCRATCH9_SCRATCH9_MASK << SHUB2_SCRATCH9_SCRATCH9_SHIFT)
 
-/* scratch9_alias: unknown64, reset 0x0 */
+/* scratch9_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH9_ALIAS                         0x101d0488
 #define SHUB2_SCRATCH9_ALIAS_SCRATCH9_SHIFT          0 /* established */
 #define SHUB2_SCRATCH9_ALIAS_SCRATCH9_MASK           0xffffffffffffffffull
 #define SHUB2_SCRATCH9_ALIAS_SCRATCH9_INPLACE (SHUB2_SCRATCH9_ALIAS_SCRATCH9_MASK << SHUB2_SCRATCH9_ALIAS_SCRATCH9_SHIFT)
 
-/* scratch9_alias_2: unknown64, reset 0x0 */
+/* scratch9_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH9_ALIAS_2                       0x101d0490
 #define SHUB2_SCRATCH9_ALIAS_2_SCRATCH9_SHIFT        0 /* established */
 #define SHUB2_SCRATCH9_ALIAS_2_SCRATCH9_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH9_ALIAS_2_SCRATCH9_INPLACE (SHUB2_SCRATCH9_ALIAS_2_SCRATCH9_MASK << SHUB2_SCRATCH9_ALIAS_2_SCRATCH9_SHIFT)
 
-/* scratch10: unknown64, reset 0x0 */
+/* scratch10: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH10                              0x101d0500
 #define SHUB2_SCRATCH10_SCRATCH10_SHIFT              0 /* established */
 #define SHUB2_SCRATCH10_SCRATCH10_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH10_SCRATCH10_INPLACE (SHUB2_SCRATCH10_SCRATCH10_MASK << SHUB2_SCRATCH10_SCRATCH10_SHIFT)
 
-/* scratch10_alias: unknown64, reset 0x0 */
+/* scratch10_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH10_ALIAS                        0x101d0508
 #define SHUB2_SCRATCH10_ALIAS_SCRATCH10_SHIFT        0 /* established */
 #define SHUB2_SCRATCH10_ALIAS_SCRATCH10_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH10_ALIAS_SCRATCH10_INPLACE (SHUB2_SCRATCH10_ALIAS_SCRATCH10_MASK << SHUB2_SCRATCH10_ALIAS_SCRATCH10_SHIFT)
 
-/* scratch10_alias_2: unknown64, reset 0x0 */
+/* scratch10_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH10_ALIAS_2                      0x101d0510
 #define SHUB2_SCRATCH10_ALIAS_2_SCRATCH10_SHIFT      0 /* established */
 #define SHUB2_SCRATCH10_ALIAS_2_SCRATCH10_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH10_ALIAS_2_SCRATCH10_INPLACE (SHUB2_SCRATCH10_ALIAS_2_SCRATCH10_MASK << SHUB2_SCRATCH10_ALIAS_2_SCRATCH10_SHIFT)
 
-/* scratch11: unknown64, reset 0x0 */
+/* scratch11: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH11                              0x101d0580
 #define SHUB2_SCRATCH11_SCRATCH11_SHIFT              0 /* established */
 #define SHUB2_SCRATCH11_SCRATCH11_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH11_SCRATCH11_INPLACE (SHUB2_SCRATCH11_SCRATCH11_MASK << SHUB2_SCRATCH11_SCRATCH11_SHIFT)
 
-/* scratch11_alias: unknown64, reset 0x0 */
+/* scratch11_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH11_ALIAS                        0x101d0588
 #define SHUB2_SCRATCH11_ALIAS_SCRATCH11_SHIFT        0 /* established */
 #define SHUB2_SCRATCH11_ALIAS_SCRATCH11_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH11_ALIAS_SCRATCH11_INPLACE (SHUB2_SCRATCH11_ALIAS_SCRATCH11_MASK << SHUB2_SCRATCH11_ALIAS_SCRATCH11_SHIFT)
 
-/* scratch11_alias_2: unknown64, reset 0x0 */
+/* scratch11_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH11_ALIAS_2                      0x101d0590
 #define SHUB2_SCRATCH11_ALIAS_2_SCRATCH11_SHIFT      0 /* established */
 #define SHUB2_SCRATCH11_ALIAS_2_SCRATCH11_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH11_ALIAS_2_SCRATCH11_INPLACE (SHUB2_SCRATCH11_ALIAS_2_SCRATCH11_MASK << SHUB2_SCRATCH11_ALIAS_2_SCRATCH11_SHIFT)
 
-/* scratch12: unknown64, reset 0x0 */
+/* scratch12: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH12                              0x101d0600
 #define SHUB2_SCRATCH12_SCRATCH12_SHIFT              0 /* established */
 #define SHUB2_SCRATCH12_SCRATCH12_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH12_SCRATCH12_INPLACE (SHUB2_SCRATCH12_SCRATCH12_MASK << SHUB2_SCRATCH12_SCRATCH12_SHIFT)
 
-/* scratch12_alias: unknown64, reset 0x0 */
+/* scratch12_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH12_ALIAS                        0x101d0608
 #define SHUB2_SCRATCH12_ALIAS_SCRATCH12_SHIFT        0 /* established */
 #define SHUB2_SCRATCH12_ALIAS_SCRATCH12_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH12_ALIAS_SCRATCH12_INPLACE (SHUB2_SCRATCH12_ALIAS_SCRATCH12_MASK << SHUB2_SCRATCH12_ALIAS_SCRATCH12_SHIFT)
 
-/* scratch12_alias_2: unknown64, reset 0x0 */
+/* scratch12_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH12_ALIAS_2                      0x101d0610
 #define SHUB2_SCRATCH12_ALIAS_2_SCRATCH12_SHIFT      0 /* established */
 #define SHUB2_SCRATCH12_ALIAS_2_SCRATCH12_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH12_ALIAS_2_SCRATCH12_INPLACE (SHUB2_SCRATCH12_ALIAS_2_SCRATCH12_MASK << SHUB2_SCRATCH12_ALIAS_2_SCRATCH12_SHIFT)
 
-/* scratch13: unknown64, reset 0x0 */
+/* scratch13: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH13                              0x101d0680
 #define SHUB2_SCRATCH13_SCRATCH13_SHIFT              0 /* established */
 #define SHUB2_SCRATCH13_SCRATCH13_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH13_SCRATCH13_INPLACE (SHUB2_SCRATCH13_SCRATCH13_MASK << SHUB2_SCRATCH13_SCRATCH13_SHIFT)
 
-/* scratch13_alias: unknown64, reset 0x0 */
+/* scratch13_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH13_ALIAS                        0x101d0688
 #define SHUB2_SCRATCH13_ALIAS_SCRATCH13_SHIFT        0 /* established */
 #define SHUB2_SCRATCH13_ALIAS_SCRATCH13_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH13_ALIAS_SCRATCH13_INPLACE (SHUB2_SCRATCH13_ALIAS_SCRATCH13_MASK << SHUB2_SCRATCH13_ALIAS_SCRATCH13_SHIFT)
 
-/* scratch13_alias_2: unknown64, reset 0x0 */
+/* scratch13_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH13_ALIAS_2                      0x101d0690
 #define SHUB2_SCRATCH13_ALIAS_2_SCRATCH13_SHIFT      0 /* established */
 #define SHUB2_SCRATCH13_ALIAS_2_SCRATCH13_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH13_ALIAS_2_SCRATCH13_INPLACE (SHUB2_SCRATCH13_ALIAS_2_SCRATCH13_MASK << SHUB2_SCRATCH13_ALIAS_2_SCRATCH13_SHIFT)
 
-/* scratch14: unknown64, reset 0x0 */
+/* scratch14: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH14                              0x101d0700
 #define SHUB2_SCRATCH14_SCRATCH14_SHIFT              0 /* established */
 #define SHUB2_SCRATCH14_SCRATCH14_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH14_SCRATCH14_INPLACE (SHUB2_SCRATCH14_SCRATCH14_MASK << SHUB2_SCRATCH14_SCRATCH14_SHIFT)
 
-/* scratch14_alias: unknown64, reset 0x0 */
+/* scratch14_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH14_ALIAS                        0x101d0708
 #define SHUB2_SCRATCH14_ALIAS_SCRATCH14_SHIFT        0 /* established */
 #define SHUB2_SCRATCH14_ALIAS_SCRATCH14_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH14_ALIAS_SCRATCH14_INPLACE (SHUB2_SCRATCH14_ALIAS_SCRATCH14_MASK << SHUB2_SCRATCH14_ALIAS_SCRATCH14_SHIFT)
 
-/* scratch14_alias_2: unknown64, reset 0x0 */
+/* scratch14_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH14_ALIAS_2                      0x101d0710
 #define SHUB2_SCRATCH14_ALIAS_2_SCRATCH14_SHIFT      0 /* established */
 #define SHUB2_SCRATCH14_ALIAS_2_SCRATCH14_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH14_ALIAS_2_SCRATCH14_INPLACE (SHUB2_SCRATCH14_ALIAS_2_SCRATCH14_MASK << SHUB2_SCRATCH14_ALIAS_2_SCRATCH14_SHIFT)
 
-/* scratch15: unknown64, reset 0x0 */
+/* scratch15: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH15                              0x101d0780
 #define SHUB2_SCRATCH15_SCRATCH15_SHIFT              0 /* established */
 #define SHUB2_SCRATCH15_SCRATCH15_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH15_SCRATCH15_INPLACE (SHUB2_SCRATCH15_SCRATCH15_MASK << SHUB2_SCRATCH15_SCRATCH15_SHIFT)
 
-/* scratch15_alias: unknown64, reset 0x0 */
+/* scratch15_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH15_ALIAS                        0x101d0788
 #define SHUB2_SCRATCH15_ALIAS_SCRATCH15_SHIFT        0 /* established */
 #define SHUB2_SCRATCH15_ALIAS_SCRATCH15_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH15_ALIAS_SCRATCH15_INPLACE (SHUB2_SCRATCH15_ALIAS_SCRATCH15_MASK << SHUB2_SCRATCH15_ALIAS_SCRATCH15_SHIFT)
 
-/* scratch15_alias_2: unknown64, reset 0x0 */
+/* scratch15_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH15_ALIAS_2                      0x101d0790
 #define SHUB2_SCRATCH15_ALIAS_2_SCRATCH15_SHIFT      0 /* established */
 #define SHUB2_SCRATCH15_ALIAS_2_SCRATCH15_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH15_ALIAS_2_SCRATCH15_INPLACE (SHUB2_SCRATCH15_ALIAS_2_SCRATCH15_MASK << SHUB2_SCRATCH15_ALIAS_2_SCRATCH15_SHIFT)
 
-/* scratch16: unknown64, reset 0x0 */
+/* scratch16: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH16                              0x101d0800
 #define SHUB2_SCRATCH16_SCRATCH16_SHIFT              0 /* established */
 #define SHUB2_SCRATCH16_SCRATCH16_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH16_SCRATCH16_INPLACE (SHUB2_SCRATCH16_SCRATCH16_MASK << SHUB2_SCRATCH16_SCRATCH16_SHIFT)
 
-/* scratch16_alias: unknown64, reset 0x0 */
+/* scratch16_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH16_ALIAS                        0x101d0808
 #define SHUB2_SCRATCH16_ALIAS_SCRATCH16_SHIFT        0 /* established */
 #define SHUB2_SCRATCH16_ALIAS_SCRATCH16_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH16_ALIAS_SCRATCH16_INPLACE (SHUB2_SCRATCH16_ALIAS_SCRATCH16_MASK << SHUB2_SCRATCH16_ALIAS_SCRATCH16_SHIFT)
 
-/* scratch16_alias_2: unknown64, reset 0x0 */
+/* scratch16_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH16_ALIAS_2                      0x101d0810
 #define SHUB2_SCRATCH16_ALIAS_2_SCRATCH16_SHIFT      0 /* established */
 #define SHUB2_SCRATCH16_ALIAS_2_SCRATCH16_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH16_ALIAS_2_SCRATCH16_INPLACE (SHUB2_SCRATCH16_ALIAS_2_SCRATCH16_MASK << SHUB2_SCRATCH16_ALIAS_2_SCRATCH16_SHIFT)
 
-/* scratch17: unknown64, reset 0x0 */
+/* scratch17: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH17                              0x101d0880
 #define SHUB2_SCRATCH17_SCRATCH17_SHIFT              0 /* established */
 #define SHUB2_SCRATCH17_SCRATCH17_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH17_SCRATCH17_INPLACE (SHUB2_SCRATCH17_SCRATCH17_MASK << SHUB2_SCRATCH17_SCRATCH17_SHIFT)
 
-/* scratch17_alias: unknown64, reset 0x0 */
+/* scratch17_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH17_ALIAS                        0x101d0888
 #define SHUB2_SCRATCH17_ALIAS_SCRATCH17_SHIFT        0 /* established */
 #define SHUB2_SCRATCH17_ALIAS_SCRATCH17_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH17_ALIAS_SCRATCH17_INPLACE (SHUB2_SCRATCH17_ALIAS_SCRATCH17_MASK << SHUB2_SCRATCH17_ALIAS_SCRATCH17_SHIFT)
 
-/* scratch17_alias_2: unknown64, reset 0x0 */
+/* scratch17_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH17_ALIAS_2                      0x101d0890
 #define SHUB2_SCRATCH17_ALIAS_2_SCRATCH17_SHIFT      0 /* established */
 #define SHUB2_SCRATCH17_ALIAS_2_SCRATCH17_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH17_ALIAS_2_SCRATCH17_INPLACE (SHUB2_SCRATCH17_ALIAS_2_SCRATCH17_MASK << SHUB2_SCRATCH17_ALIAS_2_SCRATCH17_SHIFT)
 
-/* scratch18: unknown64, reset 0x0 */
+/* scratch18: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH18                              0x101d0900
 #define SHUB2_SCRATCH18_SCRATCH18_SHIFT              0 /* established */
 #define SHUB2_SCRATCH18_SCRATCH18_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH18_SCRATCH18_INPLACE (SHUB2_SCRATCH18_SCRATCH18_MASK << SHUB2_SCRATCH18_SCRATCH18_SHIFT)
 
-/* scratch18_alias: unknown64, reset 0x0 */
+/* scratch18_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH18_ALIAS                        0x101d0908
 #define SHUB2_SCRATCH18_ALIAS_SCRATCH18_SHIFT        0 /* established */
 #define SHUB2_SCRATCH18_ALIAS_SCRATCH18_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH18_ALIAS_SCRATCH18_INPLACE (SHUB2_SCRATCH18_ALIAS_SCRATCH18_MASK << SHUB2_SCRATCH18_ALIAS_SCRATCH18_SHIFT)
 
-/* scratch18_alias_2: unknown64, reset 0x0 */
+/* scratch18_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH18_ALIAS_2                      0x101d0910
 #define SHUB2_SCRATCH18_ALIAS_2_SCRATCH18_SHIFT      0 /* established */
 #define SHUB2_SCRATCH18_ALIAS_2_SCRATCH18_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH18_ALIAS_2_SCRATCH18_INPLACE (SHUB2_SCRATCH18_ALIAS_2_SCRATCH18_MASK << SHUB2_SCRATCH18_ALIAS_2_SCRATCH18_SHIFT)
 
-/* scratch19: unknown64, reset 0x0 */
+/* scratch19: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH19                              0x101d0980
 #define SHUB2_SCRATCH19_SCRATCH19_SHIFT              0 /* established */
 #define SHUB2_SCRATCH19_SCRATCH19_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH19_SCRATCH19_INPLACE (SHUB2_SCRATCH19_SCRATCH19_MASK << SHUB2_SCRATCH19_SCRATCH19_SHIFT)
 
-/* scratch19_alias: unknown64, reset 0x0 */
+/* scratch19_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH19_ALIAS                        0x101d0988
 #define SHUB2_SCRATCH19_ALIAS_SCRATCH19_SHIFT        0 /* established */
 #define SHUB2_SCRATCH19_ALIAS_SCRATCH19_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH19_ALIAS_SCRATCH19_INPLACE (SHUB2_SCRATCH19_ALIAS_SCRATCH19_MASK << SHUB2_SCRATCH19_ALIAS_SCRATCH19_SHIFT)
 
-/* scratch19_alias_2: unknown64, reset 0x0 */
+/* scratch19_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH19_ALIAS_2                      0x101d0990
 #define SHUB2_SCRATCH19_ALIAS_2_SCRATCH19_SHIFT      0 /* established */
 #define SHUB2_SCRATCH19_ALIAS_2_SCRATCH19_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH19_ALIAS_2_SCRATCH19_INPLACE (SHUB2_SCRATCH19_ALIAS_2_SCRATCH19_MASK << SHUB2_SCRATCH19_ALIAS_2_SCRATCH19_SHIFT)
 
-/* scratch20: unknown64, reset 0x0 */
+/* scratch20: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH20                              0x101d0a00
 #define SHUB2_SCRATCH20_SCRATCH20_SHIFT              0 /* established */
 #define SHUB2_SCRATCH20_SCRATCH20_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH20_SCRATCH20_INPLACE (SHUB2_SCRATCH20_SCRATCH20_MASK << SHUB2_SCRATCH20_SCRATCH20_SHIFT)
 
-/* scratch20_alias: unknown64, reset 0x0 */
+/* scratch20_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH20_ALIAS                        0x101d0a08
 #define SHUB2_SCRATCH20_ALIAS_SCRATCH20_SHIFT        0 /* established */
 #define SHUB2_SCRATCH20_ALIAS_SCRATCH20_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH20_ALIAS_SCRATCH20_INPLACE (SHUB2_SCRATCH20_ALIAS_SCRATCH20_MASK << SHUB2_SCRATCH20_ALIAS_SCRATCH20_SHIFT)
 
-/* scratch20_alias_2: unknown64, reset 0x0 */
+/* scratch20_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH20_ALIAS_2                      0x101d0a10
 #define SHUB2_SCRATCH20_ALIAS_2_SCRATCH20_SHIFT      0 /* established */
 #define SHUB2_SCRATCH20_ALIAS_2_SCRATCH20_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH20_ALIAS_2_SCRATCH20_INPLACE (SHUB2_SCRATCH20_ALIAS_2_SCRATCH20_MASK << SHUB2_SCRATCH20_ALIAS_2_SCRATCH20_SHIFT)
 
-/* scratch21: unknown64, reset 0x0 */
+/* scratch21: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH21                              0x101d0a80
 #define SHUB2_SCRATCH21_SCRATCH21_SHIFT              0 /* established */
 #define SHUB2_SCRATCH21_SCRATCH21_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH21_SCRATCH21_INPLACE (SHUB2_SCRATCH21_SCRATCH21_MASK << SHUB2_SCRATCH21_SCRATCH21_SHIFT)
 
-/* scratch21_alias: unknown64, reset 0x0 */
+/* scratch21_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH21_ALIAS                        0x101d0a88
 #define SHUB2_SCRATCH21_ALIAS_SCRATCH21_SHIFT        0 /* established */
 #define SHUB2_SCRATCH21_ALIAS_SCRATCH21_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH21_ALIAS_SCRATCH21_INPLACE (SHUB2_SCRATCH21_ALIAS_SCRATCH21_MASK << SHUB2_SCRATCH21_ALIAS_SCRATCH21_SHIFT)
 
-/* scratch21_alias_2: unknown64, reset 0x0 */
+/* scratch21_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH21_ALIAS_2                      0x101d0a90
 #define SHUB2_SCRATCH21_ALIAS_2_SCRATCH21_SHIFT      0 /* established */
 #define SHUB2_SCRATCH21_ALIAS_2_SCRATCH21_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH21_ALIAS_2_SCRATCH21_INPLACE (SHUB2_SCRATCH21_ALIAS_2_SCRATCH21_MASK << SHUB2_SCRATCH21_ALIAS_2_SCRATCH21_SHIFT)
 
-/* scratch22: unknown64, reset 0x0 */
+/* scratch22: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH22                              0x101d0b00
 #define SHUB2_SCRATCH22_SCRATCH22_SHIFT              0 /* established */
 #define SHUB2_SCRATCH22_SCRATCH22_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH22_SCRATCH22_INPLACE (SHUB2_SCRATCH22_SCRATCH22_MASK << SHUB2_SCRATCH22_SCRATCH22_SHIFT)
 
-/* scratch22_alias: unknown64, reset 0x0 */
+/* scratch22_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH22_ALIAS                        0x101d0b08
 #define SHUB2_SCRATCH22_ALIAS_SCRATCH22_SHIFT        0 /* established */
 #define SHUB2_SCRATCH22_ALIAS_SCRATCH22_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH22_ALIAS_SCRATCH22_INPLACE (SHUB2_SCRATCH22_ALIAS_SCRATCH22_MASK << SHUB2_SCRATCH22_ALIAS_SCRATCH22_SHIFT)
 
-/* scratch22_alias_2: unknown64, reset 0x0 */
+/* scratch22_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH22_ALIAS_2                      0x101d0b10
 #define SHUB2_SCRATCH22_ALIAS_2_SCRATCH22_SHIFT      0 /* established */
 #define SHUB2_SCRATCH22_ALIAS_2_SCRATCH22_MASK       0xffffffffffffffffull
 #define SHUB2_SCRATCH22_ALIAS_2_SCRATCH22_INPLACE (SHUB2_SCRATCH22_ALIAS_2_SCRATCH22_MASK << SHUB2_SCRATCH22_ALIAS_2_SCRATCH22_SHIFT)
 
-/* scratch23: unknown64, reset 0x0 */
+/* scratch23: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH23                              0x101d0b80
 #define SHUB2_SCRATCH23_SCRATCH23_SHIFT              0 /* established */
 #define SHUB2_SCRATCH23_SCRATCH23_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH23_SCRATCH23_INPLACE (SHUB2_SCRATCH23_SCRATCH23_MASK << SHUB2_SCRATCH23_SCRATCH23_SHIFT)
 
-/* scratch23_alias: unknown64, reset 0x0 */
+/* scratch23_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH23_ALIAS                        0x101d0b88
 #define SHUB2_SCRATCH23_ALIAS_SCRATCH23_SHIFT        0 /* established */
 #define SHUB2_SCRATCH23_ALIAS_SCRATCH23_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH23_ALIAS_SCRATCH23_INPLACE (SHUB2_SCRATCH23_ALIAS_SCRATCH23_MASK << SHUB2_SCRATCH23_ALIAS_SCRATCH23_SHIFT)
 
-/* scratch23_alias_2: unknown64, reset 0x0 */
+/* scratch23_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH23_ALIAS_2                      0x101d0b90
 #define SHUB2_SCRATCH23_ALIAS_2_SCRATCH23_SHIFT      0 /* established */
@@ -11712,21 +11681,21 @@
  * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
  * register-name table, not Linux.
  */
-/* scratch24: rw64, reset 0x0 */
+/* scratch24: rw64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH24                              0x101d0c00
 #define SHUB2_SCRATCH24_SCRATCH24_SHIFT              0 /* established */
 #define SHUB2_SCRATCH24_SCRATCH24_MASK               0xffffffffffffffffull
 #define SHUB2_SCRATCH24_SCRATCH24_INPLACE (SHUB2_SCRATCH24_SCRATCH24_MASK << SHUB2_SCRATCH24_SCRATCH24_SHIFT)
 
-/* scratch24_alias: unknown64, reset 0x0 */
+/* scratch24_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH24_ALIAS                        0x101d0c08
 #define SHUB2_SCRATCH24_ALIAS_SCRATCH24_SHIFT        0 /* established */
 #define SHUB2_SCRATCH24_ALIAS_SCRATCH24_MASK         0xffffffffffffffffull
 #define SHUB2_SCRATCH24_ALIAS_SCRATCH24_INPLACE (SHUB2_SCRATCH24_ALIAS_SCRATCH24_MASK << SHUB2_SCRATCH24_ALIAS_SCRATCH24_SHIFT)
 
-/* scratch24_alias_2: unknown64, reset 0x0 */
+/* scratch24_alias_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH24_ALIAS_2                      0x101d0c10
 #define SHUB2_SCRATCH24_ALIAS_2_SCRATCH24_SHIFT      0 /* established */
@@ -11744,7 +11713,7 @@
  * found. Offset in the local window (add 0x2_0000_0000) or the node's global
  * window; the name is the PROM's own register-name table, not Linux.
  */
-/* crb_message_control: rw64, reset 0x0 */
+/* crb_message_control: rw64, reset unknown */
 /* established */
 #define SHUB2_CRB_MESSAGE_CONTROL                    0x20000000
 #define SHUB2_CRB_MESSAGE_CONTROL_FLUSH_DURATION_SHIFT 48 /* inferred */
@@ -11790,7 +11759,7 @@
 #define SHUB2_CRB_MESSAGE_CONTROL_SYSTEM_COHERENCE_ENABLE_MASK 0x1ull
 #define SHUB2_CRB_MESSAGE_CONTROL_SYSTEM_COHERENCE_ENABLE_INPLACE (SHUB2_CRB_MESSAGE_CONTROL_SYSTEM_COHERENCE_ENABLE_MASK << SHUB2_CRB_MESSAGE_CONTROL_SYSTEM_COHERENCE_ENABLE_SHIFT)
 
-/* crb_nack_limit: unknown64, reset 0x0 */
+/* crb_nack_limit: unknown64, reset unknown */
 /* established */
 #define SHUB2_CRB_NACK_LIMIT                         0x20000080
 #define SHUB2_CRB_NACK_LIMIT_ENABLE_SHIFT            63 /* established */
@@ -11803,7 +11772,7 @@
 #define SHUB2_CRB_NACK_LIMIT_LIMIT_MASK              0x7fffull
 #define SHUB2_CRB_NACK_LIMIT_LIMIT_INPLACE (SHUB2_CRB_NACK_LIMIT_LIMIT_MASK << SHUB2_CRB_NACK_LIMIT_LIMIT_SHIFT)
 
-/* crb_timeout_prescale: unknown64, reset 0x0 */
+/* crb_timeout_prescale: unknown64, reset unknown */
 /* established */
 #define SHUB2_CRB_TIMEOUT_PRESCALE                   0x20000100
 #define SHUB2_CRB_TIMEOUT_PRESCALE_SCALING_FACTOR_SHIFT 0 /* established */
@@ -11815,13 +11784,12 @@
  * register of the same name (0x1_2000_0180). The node set-up method reads it
  * once, ignores the value, and writes back (value with bits 63, 62 and 5:0
  * cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back.
- * Any 64-bit value lets the PROM continue; plain storage satisfies it. SGI's
- * register table gives a design reset of 0. The PROM reaches it through the
- * node's global window (0x3_0000_0000 | nasid << (40 - V) for an even NASID:
- * 0x3_2000_0180 for node 0). SGI's register table gives the field layout; bit
- * 62, which the PROM clears, is increment_icc.
+ * Any 64-bit value lets the PROM continue; plain storage satisfies it. The PROM
+ * reaches it through the node's global window (0x3_0000_0000 | nasid << (40 -
+ * V) for an even NASID: 0x3_2000_0180 for node 0). SGI's register table gives
+ * the field layout; bit 62, which the PROM clears, is increment_icc.
  */
-/* crb_timeout_skid: rw64, reset 0x0 */
+/* crb_timeout_skid: rw64, reset unknown */
 /* established */
 #define SHUB2_CRB_TIMEOUT_SKID                       0x20000180
 #define SHUB2_CRB_TIMEOUT_SKID_RESET_SKID_COUNT_SHIFT 63 /* inferred */
@@ -11904,7 +11872,7 @@
 #define SHUB2_FSB_RESET_CONTROL_RESET_MASK           0x1ull
 #define SHUB2_FSB_RESET_CONTROL_RESET_INPLACE (SHUB2_FSB_RESET_CONTROL_RESET_MASK << SHUB2_FSB_RESET_CONTROL_RESET_SHIFT)
 
-/* fsb_system_agent_config: unknown64, reset 0x0 */
+/* fsb_system_agent_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_FSB_SYSTEM_AGENT_CONFIG                0x20010018
 /* established */
@@ -11942,7 +11910,7 @@
 #define SHUB2_FSB_SYSTEM_AGENT_CONFIG_RCNT_SCNT_EN_MASK 0x1ull
 #define SHUB2_FSB_SYSTEM_AGENT_CONFIG_RCNT_SCNT_EN_INPLACE (SHUB2_FSB_SYSTEM_AGENT_CONFIG_RCNT_SCNT_EN_MASK << SHUB2_FSB_SYSTEM_AGENT_CONFIG_RCNT_SCNT_EN_SHIFT)
 
-/* fsb_io_read_trans: unknown64, reset 0x0 */
+/* fsb_io_read_trans: unknown64, reset unknown */
 /* established */
 #define SHUB2_FSB_IO_READ_TRANS                      0x20020000
 #define SHUB2_FSB_IO_READ_TRANS_RESPONSE_SHIFT       0 /* established */
@@ -11962,7 +11930,7 @@
  * in the local window (add 0x2_0000_0000); the name is the PROM's own
  * register-name table, not Linux.
  */
-/* fsb_symmetric_agent_status: r64, reset 0x0 */
+/* fsb_symmetric_agent_status: r64, reset unknown */
 /* established */
 #define SHUB2_FSB_SYMMETRIC_AGENT_STATUS             0x20020010
 #define SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPUS_READY_SHIFT 2 /* established */
@@ -11975,14 +11943,14 @@
 #define SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPU_0_ACTIVE_MASK 0x1ull
 #define SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPU_0_ACTIVE_INPLACE (SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPU_0_ACTIVE_MASK << SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPU_0_ACTIVE_SHIFT)
 
-/* fsb_io_read_trans_odd: unknown64, reset 0x0 */
+/* fsb_io_read_trans_odd: unknown64, reset unknown */
 /* established */
 #define SHUB2_FSB_IO_READ_TRANS_ODD                  0x20020018
 #define SHUB2_FSB_IO_READ_TRANS_ODD_RESPONSE_SHIFT   0 /* established */
 #define SHUB2_FSB_IO_READ_TRANS_ODD_RESPONSE_MASK    0xffffffffffffffffull
 #define SHUB2_FSB_IO_READ_TRANS_ODD_RESPONSE_INPLACE (SHUB2_FSB_IO_READ_TRANS_ODD_RESPONSE_MASK << SHUB2_FSB_IO_READ_TRANS_ODD_RESPONSE_SHIFT)
 
-/* pi_afi_error_mask: unknown64, reset 0x0 */
+/* pi_afi_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_AFI_ERROR_MASK                      0x20050080
 #define SHUB2_PI_AFI_ERROR_MASK_FSB_BINIT_OCCURRED_SHIFT 35 /* established */
@@ -12163,14 +12131,14 @@
 #define SHUB2_PI_FSBC_FTP_COMPARATOR_OPERAND_NIB_0_SEL_MASK 0xffull
 #define SHUB2_PI_FSBC_FTP_COMPARATOR_OPERAND_NIB_0_SEL_INPLACE (SHUB2_PI_FSBC_FTP_COMPARATOR_OPERAND_NIB_0_SEL_MASK << SHUB2_PI_FSBC_FTP_COMPARATOR_OPERAND_NIB_0_SEL_SHIFT)
 
-/* pi_auto_reply_enable: unknown64, reset 0x0 */
+/* pi_auto_reply_enable: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_AUTO_REPLY_ENABLE                   0x20050280
 #define SHUB2_PI_AUTO_REPLY_ENABLE_AUTO_REPLY_ENABLE_SHIFT 0 /* established */
 #define SHUB2_PI_AUTO_REPLY_ENABLE_AUTO_REPLY_ENABLE_MASK 0x1ull
 #define SHUB2_PI_AUTO_REPLY_ENABLE_AUTO_REPLY_ENABLE_INPLACE (SHUB2_PI_AUTO_REPLY_ENABLE_AUTO_REPLY_ENABLE_MASK << SHUB2_PI_AUTO_REPLY_ENABLE_AUTO_REPLY_ENABLE_SHIFT)
 
-/* pi_cam_control: unknown64, reset 0x0 */
+/* pi_cam_control: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_CAM_CONTROL                         0x20050300
 #define SHUB2_PI_CAM_CONTROL_START_SHIFT             63 /* established */
@@ -12337,7 +12305,7 @@
 #define SHUB2_PI_CRBC_TEST_POINT_TRIGGER_SELECT_TRIGGER0_CHIPLET_SEL_MASK 0x7ull
 #define SHUB2_PI_CRBC_TEST_POINT_TRIGGER_SELECT_TRIGGER0_CHIPLET_SEL_INPLACE (SHUB2_PI_CRBC_TEST_POINT_TRIGGER_SELECT_TRIGGER0_CHIPLET_SEL_MASK << SHUB2_PI_CRBC_TEST_POINT_TRIGGER_SELECT_TRIGGER0_CHIPLET_SEL_SHIFT)
 
-/* pi_crbp_error_mask: unknown64, reset 0x0 */
+/* pi_crbp_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_CRBP_ERROR_MASK                     0x20050500
 #define SHUB2_PI_CRBP_ERROR_MASK_SHUB_FSB_CE_SHIFT   24 /* established */
@@ -12642,7 +12610,7 @@
 #define SHUB2_PI_CRBP_XB_PIPE_MASK_1_COMPARE_SOURCE_MASK_MASK 0xffffull
 #define SHUB2_PI_CRBP_XB_PIPE_MASK_1_COMPARE_SOURCE_MASK_INPLACE (SHUB2_PI_CRBP_XB_PIPE_MASK_1_COMPARE_SOURCE_MASK_MASK << SHUB2_PI_CRBP_XB_PIPE_MASK_1_COMPARE_SOURCE_MASK_SHIFT)
 
-/* pi_dpc_queue_config: unknown64, reset 0x0 */
+/* pi_dpc_queue_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_DPC_QUEUE_CONFIG                    0x20050a00
 #define SHUB2_PI_DPC_QUEUE_CONFIG_FWCQ_AF_THRESH_SHIFT 24 /* established */
@@ -12658,7 +12626,7 @@
 #define SHUB2_PI_DPC_QUEUE_CONFIG_DWCQ_AE_LEVEL_MASK 0x1full
 #define SHUB2_PI_DPC_QUEUE_CONFIG_DWCQ_AE_LEVEL_INPLACE (SHUB2_PI_DPC_QUEUE_CONFIG_DWCQ_AE_LEVEL_MASK << SHUB2_PI_DPC_QUEUE_CONFIG_DWCQ_AE_LEVEL_SHIFT)
 
-/* pi_error_mask: unknown64, reset 0x0 */
+/* pi_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_ERROR_MASK                          0x20050a80
 #define SHUB2_PI_ERROR_MASK_FSB_BINIT_OCCURRED_SHIFT 35 /* established */
@@ -12851,7 +12819,7 @@
 #define SHUB2_PI_FSB_ERROR_INJECTION_RP_PE_TO_FSB_MASK 0x1ull
 #define SHUB2_PI_FSB_ERROR_INJECTION_RP_PE_TO_FSB_INPLACE (SHUB2_PI_FSB_ERROR_INJECTION_RP_PE_TO_FSB_MASK << SHUB2_PI_FSB_ERROR_INJECTION_RP_PE_TO_FSB_SHIFT)
 
-/* pi_md2pi_reply_vc_config: unknown64, reset 0x0 */
+/* pi_md2pi_reply_vc_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_MD2PI_REPLY_VC_CONFIG               0x20050d00
 /* established */
@@ -12871,7 +12839,7 @@
 #define SHUB2_PI_MD2PI_REPLY_VC_CONFIG_HDR_DEPTH_MASK 0xfull
 #define SHUB2_PI_MD2PI_REPLY_VC_CONFIG_HDR_DEPTH_INPLACE (SHUB2_PI_MD2PI_REPLY_VC_CONFIG_HDR_DEPTH_MASK << SHUB2_PI_MD2PI_REPLY_VC_CONFIG_HDR_DEPTH_SHIFT)
 
-/* pi_md2pi_request_vc_config: unknown64, reset 0x0 */
+/* pi_md2pi_request_vc_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_MD2PI_REQUEST_VC_CONFIG             0x20050d80
 /* established */
@@ -12919,7 +12887,7 @@
 #define SHUB2_PI_QUEUE_ERROR_INJECTION_DAT_DFR_Q_MASK 0x1ull
 #define SHUB2_PI_QUEUE_ERROR_INJECTION_DAT_DFR_Q_INPLACE (SHUB2_PI_QUEUE_ERROR_INJECTION_DAT_DFR_Q_MASK << SHUB2_PI_QUEUE_ERROR_INJECTION_DAT_DFR_Q_SHIFT)
 
-/* pi_rdat_poison_snan_dep: unknown64, reset 0x0 */
+/* pi_rdat_poison_snan_dep: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_RDAT_POISON_SNAN_DEP                0x20050e08
 #define SHUB2_PI_RDAT_POISON_SNAN_DEP_ENABLED_SHIFT  0 /* established */
@@ -13065,7 +13033,7 @@
 #define SHUB2_PI_TEST_POINT_TRIGGER_SELECT_TRIGGER0_CHIPLET_SEL_MASK 0x7ull
 #define SHUB2_PI_TEST_POINT_TRIGGER_SELECT_TRIGGER0_CHIPLET_SEL_INPLACE (SHUB2_PI_TEST_POINT_TRIGGER_SELECT_TRIGGER0_CHIPLET_SEL_MASK << SHUB2_PI_TEST_POINT_TRIGGER_SELECT_TRIGGER0_CHIPLET_SEL_SHIFT)
 
-/* pi_xn2pi_reply_vc_config: unknown64, reset 0x0 */
+/* pi_xn2pi_reply_vc_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_XN2PI_REPLY_VC_CONFIG               0x20051000
 /* established */
@@ -13085,7 +13053,7 @@
 #define SHUB2_PI_XN2PI_REPLY_VC_CONFIG_HDR_DEPTH_MASK 0xfull
 #define SHUB2_PI_XN2PI_REPLY_VC_CONFIG_HDR_DEPTH_INPLACE (SHUB2_PI_XN2PI_REPLY_VC_CONFIG_HDR_DEPTH_MASK << SHUB2_PI_XN2PI_REPLY_VC_CONFIG_HDR_DEPTH_SHIFT)
 
-/* pi_xn2pi_request_vc_config: unknown64, reset 0x0 */
+/* pi_xn2pi_request_vc_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_XN2PI_REQUEST_VC_CONFIG             0x20051080
 /* established */
@@ -13105,7 +13073,7 @@
 #define SHUB2_PI_XN2PI_REQUEST_VC_CONFIG_HDR_DEPTH_MASK 0xfull
 #define SHUB2_PI_XN2PI_REQUEST_VC_CONFIG_HDR_DEPTH_INPLACE (SHUB2_PI_XN2PI_REQUEST_VC_CONFIG_HDR_DEPTH_MASK << SHUB2_PI_XN2PI_REQUEST_VC_CONFIG_HDR_DEPTH_SHIFT)
 
-/* pi_crb_stall_skid: unknown64, reset 0x0 */
+/* pi_crb_stall_skid: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_CRB_STALL_SKID                      0x20051100
 /* established */
@@ -13419,7 +13387,7 @@
 #define SHUB2_PI_RDAT_FTP_DEBUG_PORT_NIB_0_SEL_MASK  0x7full
 #define SHUB2_PI_RDAT_FTP_DEBUG_PORT_NIB_0_SEL_INPLACE (SHUB2_PI_RDAT_FTP_DEBUG_PORT_NIB_0_SEL_MASK << SHUB2_PI_RDAT_FTP_DEBUG_PORT_NIB_0_SEL_SHIFT)
 
-/* pi_rdat_error_mask: unknown64, reset 0x0 */
+/* pi_rdat_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_RDAT_ERROR_MASK                     0x20052060
 #define SHUB2_PI_RDAT_ERROR_MASK_SHUB_FSB_CDE_SHIFT  30 /* established */
@@ -13429,7 +13397,7 @@
 #define SHUB2_PI_RDAT_ERROR_MASK_SHUB_FSB_UDE_MASK   0x1ull
 #define SHUB2_PI_RDAT_ERROR_MASK_SHUB_FSB_UDE_INPLACE (SHUB2_PI_RDAT_ERROR_MASK_SHUB_FSB_UDE_MASK << SHUB2_PI_RDAT_ERROR_MASK_SHUB_FSB_UDE_SHIFT)
 
-/* pi_wdat_error_mask: unknown64, reset 0x0 */
+/* pi_wdat_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_WDAT_ERROR_MASK                     0x20052068
 #define SHUB2_PI_WDAT_ERROR_MASK_FSB_SHUB_CDE_SHIFT  10 /* established */
@@ -13515,7 +13483,7 @@
 #define SHUB2_PI_FTP_DEBUG_PORT_NIB_0_SEL_MASK       0x1full
 #define SHUB2_PI_FTP_DEBUG_PORT_NIB_0_SEL_INPLACE (SHUB2_PI_FTP_DEBUG_PORT_NIB_0_SEL_MASK << SHUB2_PI_FTP_DEBUG_PORT_NIB_0_SEL_SHIFT)
 
-/* pi_wdat_fsb_cmnd_q_config: unknown64, reset 0x0 */
+/* pi_wdat_fsb_cmnd_q_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_WDAT_FSB_CMND_Q_CONFIG              0x20052090
 /* established */
@@ -13537,7 +13505,7 @@
 #define SHUB2_PI_WDAT_REPLAY_COUNT_RESET_PULSE_MASK  0x1ull
 #define SHUB2_PI_WDAT_REPLAY_COUNT_RESET_PULSE_INPLACE (SHUB2_PI_WDAT_REPLAY_COUNT_RESET_PULSE_MASK << SHUB2_PI_WDAT_REPLAY_COUNT_RESET_PULSE_SHIFT)
 
-/* pi_wdat_fsb_ack_q_config: unknown64, reset 0x0 */
+/* pi_wdat_fsb_ack_q_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_WDAT_FSB_ACK_Q_CONFIG               0x20053008
 /* established */
@@ -13617,7 +13585,7 @@
 #define SHUB2_PI_AFI_FIRST_ERROR_HUNG_BUS_MASK       0x1ull
 #define SHUB2_PI_AFI_FIRST_ERROR_HUNG_BUS_INPLACE (SHUB2_PI_AFI_FIRST_ERROR_HUNG_BUS_MASK << SHUB2_PI_AFI_FIRST_ERROR_HUNG_BUS_SHIFT)
 
-/* pi_cam_address_read_data: unknown64, reset 0x0 */
+/* pi_cam_address_read_data: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_CAM_ADDRESS_READ_DATA               0x20060100
 #define SHUB2_PI_CAM_ADDRESS_READ_DATA_CAM_ADDR_VAL_SHIFT 63 /* established */
@@ -13627,14 +13595,14 @@
 #define SHUB2_PI_CAM_ADDRESS_READ_DATA_CAM_ADDR_MASK 0xffffffffffffull
 #define SHUB2_PI_CAM_ADDRESS_READ_DATA_CAM_ADDR_INPLACE (SHUB2_PI_CAM_ADDRESS_READ_DATA_CAM_ADDR_MASK << SHUB2_PI_CAM_ADDRESS_READ_DATA_CAM_ADDR_SHIFT)
 
-/* pi_cam_lpra_read_data: unknown64, reset 0x0 */
+/* pi_cam_lpra_read_data: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_CAM_LPRA_READ_DATA                  0x20060180
 #define SHUB2_PI_CAM_LPRA_READ_DATA_CAM_LPRA_SHIFT   0 /* established */
 #define SHUB2_PI_CAM_LPRA_READ_DATA_CAM_LPRA_MASK    0xffffffffffffffffull
 #define SHUB2_PI_CAM_LPRA_READ_DATA_CAM_LPRA_INPLACE (SHUB2_PI_CAM_LPRA_READ_DATA_CAM_LPRA_MASK << SHUB2_PI_CAM_LPRA_READ_DATA_CAM_LPRA_SHIFT)
 
-/* pi_cam_state_read_data: unknown64, reset 0x0 */
+/* pi_cam_state_read_data: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_CAM_STATE_READ_DATA                 0x20060200
 #define SHUB2_PI_CAM_STATE_READ_DATA_CAM_RD_DATA_VAL_SHIFT 63 /* established */
@@ -14680,7 +14648,7 @@
 #define SHUB2_PI_WDAT_REPLAY_COUNT_VALUE_MASK        0xffull
 #define SHUB2_PI_WDAT_REPLAY_COUNT_VALUE_INPLACE (SHUB2_PI_WDAT_REPLAY_COUNT_VALUE_MASK << SHUB2_PI_WDAT_REPLAY_COUNT_VALUE_SHIFT)
 
-/* memory_write_status_00: unknown64, reset 0x0 */
+/* memory_write_status_00: unknown64, reset unknown */
 /* established */
 #define SHUB2_MEMORY_WRITE_STATUS_00                 0x20070000
 /* established */
@@ -14688,7 +14656,7 @@
 #define SHUB2_MEMORY_WRITE_STATUS_00_PENDING_WRITE_COUNT_MASK 0x3full
 #define SHUB2_MEMORY_WRITE_STATUS_00_PENDING_WRITE_COUNT_INPLACE (SHUB2_MEMORY_WRITE_STATUS_00_PENDING_WRITE_COUNT_MASK << SHUB2_MEMORY_WRITE_STATUS_00_PENDING_WRITE_COUNT_SHIFT)
 
-/* memory_write_status_01: unknown64, reset 0x0 */
+/* memory_write_status_01: unknown64, reset unknown */
 /* established */
 #define SHUB2_MEMORY_WRITE_STATUS_01                 0x20070080
 /* established */
@@ -14696,7 +14664,7 @@
 #define SHUB2_MEMORY_WRITE_STATUS_01_PENDING_WRITE_COUNT_MASK 0x3full
 #define SHUB2_MEMORY_WRITE_STATUS_01_PENDING_WRITE_COUNT_INPLACE (SHUB2_MEMORY_WRITE_STATUS_01_PENDING_WRITE_COUNT_MASK << SHUB2_MEMORY_WRITE_STATUS_01_PENDING_WRITE_COUNT_SHIFT)
 
-/* memory_write_status_10: unknown64, reset 0x0 */
+/* memory_write_status_10: unknown64, reset unknown */
 /* established */
 #define SHUB2_MEMORY_WRITE_STATUS_10                 0x20070100
 /* established */
@@ -14704,7 +14672,7 @@
 #define SHUB2_MEMORY_WRITE_STATUS_10_PENDING_WRITE_COUNT_MASK 0x3full
 #define SHUB2_MEMORY_WRITE_STATUS_10_PENDING_WRITE_COUNT_INPLACE (SHUB2_MEMORY_WRITE_STATUS_10_PENDING_WRITE_COUNT_MASK << SHUB2_MEMORY_WRITE_STATUS_10_PENDING_WRITE_COUNT_SHIFT)
 
-/* memory_write_status_11: unknown64, reset 0x0 */
+/* memory_write_status_11: unknown64, reset unknown */
 /* established */
 #define SHUB2_MEMORY_WRITE_STATUS_11                 0x20070180
 /* established */
@@ -14719,7 +14687,7 @@
  * all ones. The field layout is inherited from the SHub 1 header; SGI's SHub 2
  * register table gives the same bits.
  */
-/* pio_write_status: r64, reset 0x0; Linux v5.3 SGI SN2 platform MMR header
+/* pio_write_status: r64, reset unknown; Linux v5.3 SGI SN2 platform MMR header
  * (GPL): name and offset */
 /* established */
 #define SHUB2_PIO_WRITE_STATUS                       0x20070200
@@ -14752,7 +14720,7 @@
  * names only bit 1 (deadlock), so which of bits 0 and 2 is which is unknown.
  * The kernel does this on SHub 1 and reads the alias instead on SHub 2.
  */
-/* pio_write_status_alias: w64, reset 0x0; Linux v5.3 SGI SN2 platform MMR
+/* pio_write_status_alias: w64, reset unknown; Linux v5.3 SGI SN2 platform MMR
  * header (GPL): name and offset */
 #define SHUB2_PIO_WRITE_STATUS_ALIAS                 0x20070208 /* inferred */
 #define SHUB2_PIO_WRITE_STATUS_ALIAS_COUNT           4
@@ -14778,7 +14746,7 @@
 #define SHUB2_PIO_WRITE_STATUS_ALIAS_MULTI_WRITE_ERROR_MASK 0x1ull
 #define SHUB2_PIO_WRITE_STATUS_ALIAS_MULTI_WRITE_ERROR_INPLACE (SHUB2_PIO_WRITE_STATUS_ALIAS_MULTI_WRITE_ERROR_MASK << SHUB2_PIO_WRITE_STATUS_ALIAS_MULTI_WRITE_ERROR_SHIFT)
 
-/* memory_write_status_non_user_00: unknown64, reset 0x0 */
+/* memory_write_status_non_user_00: unknown64, reset unknown */
 /* established */
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_00        0x20070400
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_00_CLEAR_SHIFT 63 /* established */
@@ -14789,7 +14757,7 @@
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_00_PENDING_WRITE_COUNT_MASK 0x3full
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_00_PENDING_WRITE_COUNT_INPLACE (SHUB2_MEMORY_WRITE_STATUS_NON_USER_00_PENDING_WRITE_COUNT_MASK << SHUB2_MEMORY_WRITE_STATUS_NON_USER_00_PENDING_WRITE_COUNT_SHIFT)
 
-/* memory_write_status_non_user_01: unknown64, reset 0x0 */
+/* memory_write_status_non_user_01: unknown64, reset unknown */
 /* established */
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_01        0x20070480
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_01_CLEAR_SHIFT 63 /* established */
@@ -14800,7 +14768,7 @@
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_01_PENDING_WRITE_COUNT_MASK 0x3full
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_01_PENDING_WRITE_COUNT_INPLACE (SHUB2_MEMORY_WRITE_STATUS_NON_USER_01_PENDING_WRITE_COUNT_MASK << SHUB2_MEMORY_WRITE_STATUS_NON_USER_01_PENDING_WRITE_COUNT_SHIFT)
 
-/* memory_write_status_non_user_10: unknown64, reset 0x0 */
+/* memory_write_status_non_user_10: unknown64, reset unknown */
 /* established */
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_10        0x20070500
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_10_CLEAR_SHIFT 63 /* established */
@@ -14811,7 +14779,7 @@
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_10_PENDING_WRITE_COUNT_MASK 0x3full
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_10_PENDING_WRITE_COUNT_INPLACE (SHUB2_MEMORY_WRITE_STATUS_NON_USER_10_PENDING_WRITE_COUNT_MASK << SHUB2_MEMORY_WRITE_STATUS_NON_USER_10_PENDING_WRITE_COUNT_SHIFT)
 
-/* memory_write_status_non_user_11: unknown64, reset 0x0 */
+/* memory_write_status_non_user_11: unknown64, reset unknown */
 /* established */
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_11        0x20070580
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_11_CLEAR_SHIFT 63 /* established */
@@ -14822,7 +14790,7 @@
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_11_PENDING_WRITE_COUNT_MASK 0x3full
 #define SHUB2_MEMORY_WRITE_STATUS_NON_USER_11_PENDING_WRITE_COUNT_INPLACE (SHUB2_MEMORY_WRITE_STATUS_NON_USER_11_PENDING_WRITE_COUNT_MASK << SHUB2_MEMORY_WRITE_STATUS_NON_USER_11_PENDING_WRITE_COUNT_SHIFT)
 
-/* pio_wc_write_status_00: unknown64, reset 0x0 */
+/* pio_wc_write_status_00: unknown64, reset unknown */
 /* established */
 #define SHUB2_PIO_WC_WRITE_STATUS_00                 0x20070600
 #define SHUB2_PIO_WC_WRITE_STATUS_00_WRITES_OK_SHIFT 63 /* established */
@@ -14843,7 +14811,7 @@
 #define SHUB2_PIO_WC_WRITE_STATUS_00_MULTI_WRITE_ERROR_MASK 0x1ull
 #define SHUB2_PIO_WC_WRITE_STATUS_00_MULTI_WRITE_ERROR_INPLACE (SHUB2_PIO_WC_WRITE_STATUS_00_MULTI_WRITE_ERROR_MASK << SHUB2_PIO_WC_WRITE_STATUS_00_MULTI_WRITE_ERROR_SHIFT)
 
-/* pio_wc_write_status_00_alias: unknown64, reset 0x0 */
+/* pio_wc_write_status_00_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_PIO_WC_WRITE_STATUS_00_ALIAS           0x20070608
 #define SHUB2_PIO_WC_WRITE_STATUS_00_ALIAS_WRITES_OK_SHIFT 63 /* established */
@@ -14865,7 +14833,7 @@
 #define SHUB2_PIO_WC_WRITE_STATUS_00_ALIAS_MULTI_WRITE_ERROR_MASK 0x1ull
 #define SHUB2_PIO_WC_WRITE_STATUS_00_ALIAS_MULTI_WRITE_ERROR_INPLACE (SHUB2_PIO_WC_WRITE_STATUS_00_ALIAS_MULTI_WRITE_ERROR_MASK << SHUB2_PIO_WC_WRITE_STATUS_00_ALIAS_MULTI_WRITE_ERROR_SHIFT)
 
-/* pio_wc_write_status_01: unknown64, reset 0x0 */
+/* pio_wc_write_status_01: unknown64, reset unknown */
 /* established */
 #define SHUB2_PIO_WC_WRITE_STATUS_01                 0x20070680
 #define SHUB2_PIO_WC_WRITE_STATUS_01_WRITES_OK_SHIFT 63 /* established */
@@ -14886,7 +14854,7 @@
 #define SHUB2_PIO_WC_WRITE_STATUS_01_MULTI_WRITE_ERROR_MASK 0x1ull
 #define SHUB2_PIO_WC_WRITE_STATUS_01_MULTI_WRITE_ERROR_INPLACE (SHUB2_PIO_WC_WRITE_STATUS_01_MULTI_WRITE_ERROR_MASK << SHUB2_PIO_WC_WRITE_STATUS_01_MULTI_WRITE_ERROR_SHIFT)
 
-/* pio_wc_write_status_01_alias: unknown64, reset 0x0 */
+/* pio_wc_write_status_01_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_PIO_WC_WRITE_STATUS_01_ALIAS           0x20070688
 #define SHUB2_PIO_WC_WRITE_STATUS_01_ALIAS_WRITES_OK_SHIFT 63 /* established */
@@ -14908,7 +14876,7 @@
 #define SHUB2_PIO_WC_WRITE_STATUS_01_ALIAS_MULTI_WRITE_ERROR_MASK 0x1ull
 #define SHUB2_PIO_WC_WRITE_STATUS_01_ALIAS_MULTI_WRITE_ERROR_INPLACE (SHUB2_PIO_WC_WRITE_STATUS_01_ALIAS_MULTI_WRITE_ERROR_MASK << SHUB2_PIO_WC_WRITE_STATUS_01_ALIAS_MULTI_WRITE_ERROR_SHIFT)
 
-/* pio_wc_write_status_10: unknown64, reset 0x0 */
+/* pio_wc_write_status_10: unknown64, reset unknown */
 /* established */
 #define SHUB2_PIO_WC_WRITE_STATUS_10                 0x20070700
 #define SHUB2_PIO_WC_WRITE_STATUS_10_WRITES_OK_SHIFT 63 /* established */
@@ -14929,7 +14897,7 @@
 #define SHUB2_PIO_WC_WRITE_STATUS_10_MULTI_WRITE_ERROR_MASK 0x1ull
 #define SHUB2_PIO_WC_WRITE_STATUS_10_MULTI_WRITE_ERROR_INPLACE (SHUB2_PIO_WC_WRITE_STATUS_10_MULTI_WRITE_ERROR_MASK << SHUB2_PIO_WC_WRITE_STATUS_10_MULTI_WRITE_ERROR_SHIFT)
 
-/* pio_wc_write_status_10_alias: unknown64, reset 0x0 */
+/* pio_wc_write_status_10_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_PIO_WC_WRITE_STATUS_10_ALIAS           0x20070708
 #define SHUB2_PIO_WC_WRITE_STATUS_10_ALIAS_WRITES_OK_SHIFT 63 /* established */
@@ -14951,7 +14919,7 @@
 #define SHUB2_PIO_WC_WRITE_STATUS_10_ALIAS_MULTI_WRITE_ERROR_MASK 0x1ull
 #define SHUB2_PIO_WC_WRITE_STATUS_10_ALIAS_MULTI_WRITE_ERROR_INPLACE (SHUB2_PIO_WC_WRITE_STATUS_10_ALIAS_MULTI_WRITE_ERROR_MASK << SHUB2_PIO_WC_WRITE_STATUS_10_ALIAS_MULTI_WRITE_ERROR_SHIFT)
 
-/* pio_wc_write_status_11: unknown64, reset 0x0 */
+/* pio_wc_write_status_11: unknown64, reset unknown */
 /* established */
 #define SHUB2_PIO_WC_WRITE_STATUS_11                 0x20070780
 #define SHUB2_PIO_WC_WRITE_STATUS_11_WRITES_OK_SHIFT 63 /* established */
@@ -14972,7 +14940,7 @@
 #define SHUB2_PIO_WC_WRITE_STATUS_11_MULTI_WRITE_ERROR_MASK 0x1ull
 #define SHUB2_PIO_WC_WRITE_STATUS_11_MULTI_WRITE_ERROR_INPLACE (SHUB2_PIO_WC_WRITE_STATUS_11_MULTI_WRITE_ERROR_MASK << SHUB2_PIO_WC_WRITE_STATUS_11_MULTI_WRITE_ERROR_SHIFT)
 
-/* pio_wc_write_status_11_alias: unknown64, reset 0x0 */
+/* pio_wc_write_status_11_alias: unknown64, reset unknown */
 /* established */
 #define SHUB2_PIO_WC_WRITE_STATUS_11_ALIAS           0x20070788
 #define SHUB2_PIO_WC_WRITE_STATUS_11_ALIAS_WRITES_OK_SHIFT 63 /* established */
@@ -15014,7 +14982,7 @@
  * PROM name. Offset in the local window (add 0x2_0000_0000); the name is the
  * PROM's own register-name table, not Linux.
  */
-/* firmware_remap: w64, reset 0x0 */
+/* firmware_remap: w64, reset unknown */
 /* established */
 #define SHUB2_FIRMWARE_REMAP                         0x20110008
 #define SHUB2_FIRMWARE_REMAP_ENABLE_SHIFT            60 /* established */
@@ -15038,7 +15006,7 @@
 #define SHUB2_PROCESSOR_TYPE_CODE_MASK               0x1ull
 #define SHUB2_PROCESSOR_TYPE_CODE_INPLACE (SHUB2_PROCESSOR_TYPE_CODE_MASK << SHUB2_PROCESSOR_TYPE_CODE_SHIFT)
 
-/* vga_remap: unknown64, reset 0x0 */
+/* vga_remap: unknown64, reset unknown */
 /* established */
 #define SHUB2_VGA_REMAP                              0x20110018
 #define SHUB2_VGA_REMAP_NID_SHIFT                    28 /* established */
@@ -15272,7 +15240,7 @@
 #define SHUB2_BT_FIRST_ERROR_XN_REQ_INV_ERR_MASK     0x1ull
 #define SHUB2_BT_FIRST_ERROR_XN_REQ_INV_ERR_INPLACE (SHUB2_BT_FIRST_ERROR_XN_REQ_INV_ERR_MASK << SHUB2_BT_FIRST_ERROR_XN_REQ_INV_ERR_SHIFT)
 
-/* bt_error_mask: unknown64, reset 0x0 */
+/* bt_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_ERROR_MASK                          0x30000280
 #define SHUB2_BT_ERROR_MASK_XN_RSP_CRED_OF_ERR_SHIFT 12 /* established */
@@ -15396,7 +15364,7 @@
 #define SHUB2_BT_DEBUG_TRIG_ENABLE_DEBUG_TRIG_CMP_EN_MASK 0xffffffffull
 #define SHUB2_BT_DEBUG_TRIG_ENABLE_DEBUG_TRIG_CMP_EN_INPLACE (SHUB2_BT_DEBUG_TRIG_ENABLE_DEBUG_TRIG_CMP_EN_MASK << SHUB2_BT_DEBUG_TRIG_ENABLE_DEBUG_TRIG_CMP_EN_SHIFT)
 
-/* bt_debug_mux_select: unknown64, reset 0x0 */
+/* bt_debug_mux_select: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_DEBUG_MUX_SELECT                    0x30000980
 #define SHUB2_BT_DEBUG_MUX_SELECT_DEBUG_TRIG_EN_SHIFT 63 /* established */
@@ -15451,28 +15419,28 @@
 #define SHUB2_BT_DEBUG_MUX_SELECT_DEBUG_DATA0_SEL_MASK 0x7ull
 #define SHUB2_BT_DEBUG_MUX_SELECT_DEBUG_DATA0_SEL_INPLACE (SHUB2_BT_DEBUG_MUX_SELECT_DEBUG_DATA0_SEL_MASK << SHUB2_BT_DEBUG_MUX_SELECT_DEBUG_DATA0_SEL_SHIFT)
 
-/* bt_timeout_pulse: unknown64, reset 0x0 */
+/* bt_timeout_pulse: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_TIMEOUT_PULSE                       0x30001000
 #define SHUB2_BT_TIMEOUT_PULSE_TIMEOUT_PULSE_SHIFT   0 /* established */
 #define SHUB2_BT_TIMEOUT_PULSE_TIMEOUT_PULSE_MASK    0x1fffull
 #define SHUB2_BT_TIMEOUT_PULSE_TIMEOUT_PULSE_INPLACE (SHUB2_BT_TIMEOUT_PULSE_TIMEOUT_PULSE_MASK << SHUB2_BT_TIMEOUT_PULSE_TIMEOUT_PULSE_SHIFT)
 
-/* bt_timeout_prescale: unknown64, reset 0x0 */
+/* bt_timeout_prescale: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_TIMEOUT_PRESCALE                    0x30001080
 #define SHUB2_BT_TIMEOUT_PRESCALE_TIMEOUT_PRESCALE_SHIFT 0 /* established */
 #define SHUB2_BT_TIMEOUT_PRESCALE_TIMEOUT_PRESCALE_MASK 0xfffffull
 #define SHUB2_BT_TIMEOUT_PRESCALE_TIMEOUT_PRESCALE_INPLACE (SHUB2_BT_TIMEOUT_PRESCALE_TIMEOUT_PRESCALE_MASK << SHUB2_BT_TIMEOUT_PRESCALE_TIMEOUT_PRESCALE_SHIFT)
 
-/* bt_req_nack_limit: unknown64, reset 0x0 */
+/* bt_req_nack_limit: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_REQ_NACK_LIMIT                      0x30001100
 #define SHUB2_BT_REQ_NACK_LIMIT_REQ_NACK_LIMIT_SHIFT 0 /* established */
 #define SHUB2_BT_REQ_NACK_LIMIT_REQ_NACK_LIMIT_MASK  0xfffull
 #define SHUB2_BT_REQ_NACK_LIMIT_REQ_NACK_LIMIT_INPLACE (SHUB2_BT_REQ_NACK_LIMIT_REQ_NACK_LIMIT_MASK << SHUB2_BT_REQ_NACK_LIMIT_REQ_NACK_LIMIT_SHIFT)
 
-/* bt_req_priority: unknown64, reset 0x0 */
+/* bt_req_priority: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_REQ_PRIORITY                        0x30001180
 #define SHUB2_BT_REQ_PRIORITY_REQ_PRIORITY_SHIFT     0 /* established */
@@ -15507,7 +15475,7 @@
 #define SHUB2_BT_XN_DATA_ENABLE_1_XN_DATA_ENABLE_1_MASK 0xffffffffffffffffull
 #define SHUB2_BT_XN_DATA_ENABLE_1_XN_DATA_ENABLE_1_INPLACE (SHUB2_BT_XN_DATA_ENABLE_1_XN_DATA_ENABLE_1_MASK << SHUB2_BT_XN_DATA_ENABLE_1_XN_DATA_ENABLE_1_SHIFT)
 
-/* bt_niq_credit_cfg: unknown64, reset 0x0 */
+/* bt_niq_credit_cfg: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_NIQ_CREDIT_CFG                      0x30011000
 #define SHUB2_BT_NIQ_CREDIT_CFG_NIQ_RSP_CREDIT_LIMIT_SHIFT 4 /* established */
@@ -15517,7 +15485,7 @@
 #define SHUB2_BT_NIQ_CREDIT_CFG_NIQ_REQ_CREDIT_LIMIT_MASK 0xfull
 #define SHUB2_BT_NIQ_CREDIT_CFG_NIQ_REQ_CREDIT_LIMIT_INPLACE (SHUB2_BT_NIQ_CREDIT_CFG_NIQ_REQ_CREDIT_LIMIT_MASK << SHUB2_BT_NIQ_CREDIT_CFG_NIQ_REQ_CREDIT_LIMIT_SHIFT)
 
-/* bt_niq_dyn_credit_stat: unknown64, reset 0x0 */
+/* bt_niq_dyn_credit_stat: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_NIQ_DYN_CREDIT_STAT                 0x30011080
 /* established */
@@ -15541,14 +15509,14 @@
 #define SHUB2_BT_NIQ_LAST_CREDIT_STAT_NIQ_REQ_CREDIT_CNT_MASK 0xfull
 #define SHUB2_BT_NIQ_LAST_CREDIT_STAT_NIQ_REQ_CREDIT_CNT_INPLACE (SHUB2_BT_NIQ_LAST_CREDIT_STAT_NIQ_REQ_CREDIT_CNT_MASK << SHUB2_BT_NIQ_LAST_CREDIT_STAT_NIQ_REQ_CREDIT_CNT_SHIFT)
 
-/* bt_hq_valid_detail: unknown64, reset 0x0 */
+/* bt_hq_valid_detail: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_HQ_VALID_DETAIL                     0x30011180
 #define SHUB2_BT_HQ_VALID_DETAIL_HQ_VALID_15_0_SHIFT 0 /* established */
 #define SHUB2_BT_HQ_VALID_DETAIL_HQ_VALID_15_0_MASK  0xffffull
 #define SHUB2_BT_HQ_VALID_DETAIL_HQ_VALID_15_0_INPLACE (SHUB2_BT_HQ_VALID_DETAIL_HQ_VALID_15_0_MASK << SHUB2_BT_HQ_VALID_DETAIL_HQ_VALID_15_0_SHIFT)
 
-/* bt_hq_entry_0: unknown64, reset 0x0 */
+/* bt_hq_entry_0: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_HQ_ENTRY_0                          0x30011200
 #define SHUB2_BT_HQ_ENTRY_0_HQ_VAL_SHIFT             5 /* established */
@@ -15603,7 +15571,7 @@
 #define SHUB2_BT_XN_ERROR_DETAIL_2_ADDRESS_MASK      0x1ffffffffffffull
 #define SHUB2_BT_XN_ERROR_DETAIL_2_ADDRESS_INPLACE (SHUB2_BT_XN_ERROR_DETAIL_2_ADDRESS_MASK << SHUB2_BT_XN_ERROR_DETAIL_2_ADDRESS_SHIFT)
 
-/* bt_eng_error_stat: unknown64, reset 0x0 */
+/* bt_eng_error_stat: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_ENG_ERROR_STAT                      0x30020100
 #define SHUB2_BT_ENG_ERROR_STAT_CRB_HOLD3_SHIFT      28 /* established */
@@ -15655,7 +15623,7 @@
 #define SHUB2_BT_ENG_ERROR_STAT_BUSY0_MASK           0x1ull
 #define SHUB2_BT_ENG_ERROR_STAT_BUSY0_INPLACE (SHUB2_BT_ENG_ERROR_STAT_BUSY0_MASK << SHUB2_BT_ENG_ERROR_STAT_BUSY0_SHIFT)
 
-/* bt_xmit_cfg: unknown64, reset 0x0 */
+/* bt_xmit_cfg: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_XMIT_CFG                            0x30021000
 #define SHUB2_BT_XMIT_CFG_SCRATCH_SHIFT              60 /* established */
@@ -15680,7 +15648,7 @@
 #define SHUB2_BT_XMIT_CFG_CREDIT_LIMIT_MASK          0x1full
 #define SHUB2_BT_XMIT_CFG_CREDIT_LIMIT_INPLACE (SHUB2_BT_XMIT_CFG_CREDIT_LIMIT_MASK << SHUB2_BT_XMIT_CFG_CREDIT_LIMIT_SHIFT)
 
-/* bt_xmit_dyn_credit_stat: unknown64, reset 0x0 */
+/* bt_xmit_dyn_credit_stat: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_XMIT_DYN_CREDIT_STAT                0x30021100
 #define SHUB2_BT_XMIT_DYN_CREDIT_STAT_XN_RSP_CREDIT_SHIFT 48 /* established */
@@ -15714,7 +15682,7 @@
 #define SHUB2_BT_XMIT_LAST_CREDIT_STAT_LAST_CRB_USED_MASK 0x1full
 #define SHUB2_BT_XMIT_LAST_CREDIT_STAT_LAST_CRB_USED_INPLACE (SHUB2_BT_XMIT_LAST_CREDIT_STAT_LAST_CRB_USED_MASK << SHUB2_BT_XMIT_LAST_CREDIT_STAT_LAST_CRB_USED_SHIFT)
 
-/* bt_iq_stat: unknown64, reset 0x0 */
+/* bt_iq_stat: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_IQ_STAT                             0x30021200
 #define SHUB2_BT_IQ_STAT_AIQ_OUTPUT_VALID_SHIFT      48 /* established */
@@ -15736,7 +15704,7 @@
 #define SHUB2_BT_IQ_STAT_RIQ_READ_ADDR_MASK          0xfull
 #define SHUB2_BT_IQ_STAT_RIQ_READ_ADDR_INPLACE (SHUB2_BT_IQ_STAT_RIQ_READ_ADDR_MASK << SHUB2_BT_IQ_STAT_RIQ_READ_ADDR_SHIFT)
 
-/* bt_crb_stat_0: unknown64, reset 0x0 */
+/* bt_crb_stat_0: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_0                          0x30030000
 #define SHUB2_BT_CRB_STAT_0_CRB_VALID_SHIFT          63 /* established */
@@ -15773,7 +15741,7 @@
 #define SHUB2_BT_CRB_STAT_0_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_0_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_0_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_0_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_0: unknown64, reset 0x0 */
+/* bt_crb_src_addr_0: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_0                      0x30030080
 #define SHUB2_BT_CRB_SRC_ADDR_0_CRB_VALID_SHIFT      63 /* established */
@@ -15783,7 +15751,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_0_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_0_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_0_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_0_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_0: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_0: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_0                     0x30030100
 #define SHUB2_BT_CRB_DEST_ADDR_0_CRB_VALID_SHIFT     63 /* established */
@@ -15793,7 +15761,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_0_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_0_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_0_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_0_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_1: unknown64, reset 0x0 */
+/* bt_crb_stat_1: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_1                          0x30030200
 #define SHUB2_BT_CRB_STAT_1_CRB_VALID_SHIFT          63 /* established */
@@ -15830,7 +15798,7 @@
 #define SHUB2_BT_CRB_STAT_1_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_1_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_1_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_1_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_1: unknown64, reset 0x0 */
+/* bt_crb_src_addr_1: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_1                      0x30030280
 #define SHUB2_BT_CRB_SRC_ADDR_1_CRB_VALID_SHIFT      63 /* established */
@@ -15840,7 +15808,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_1_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_1_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_1_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_1_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_1: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_1: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_1                     0x30030300
 #define SHUB2_BT_CRB_DEST_ADDR_1_CRB_VALID_SHIFT     63 /* established */
@@ -15850,7 +15818,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_1_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_1_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_1_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_1_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_2: unknown64, reset 0x0 */
+/* bt_crb_stat_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_2                          0x30030400
 #define SHUB2_BT_CRB_STAT_2_CRB_VALID_SHIFT          63 /* established */
@@ -15887,7 +15855,7 @@
 #define SHUB2_BT_CRB_STAT_2_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_2_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_2_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_2_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_2: unknown64, reset 0x0 */
+/* bt_crb_src_addr_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_2                      0x30030480
 #define SHUB2_BT_CRB_SRC_ADDR_2_CRB_VALID_SHIFT      63 /* established */
@@ -15897,7 +15865,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_2_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_2_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_2_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_2_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_2: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_2                     0x30030500
 #define SHUB2_BT_CRB_DEST_ADDR_2_CRB_VALID_SHIFT     63 /* established */
@@ -15907,7 +15875,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_2_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_2_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_2_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_2_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_3: unknown64, reset 0x0 */
+/* bt_crb_stat_3: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_3                          0x30030600
 #define SHUB2_BT_CRB_STAT_3_CRB_VALID_SHIFT          63 /* established */
@@ -15944,7 +15912,7 @@
 #define SHUB2_BT_CRB_STAT_3_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_3_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_3_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_3_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_3: unknown64, reset 0x0 */
+/* bt_crb_src_addr_3: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_3                      0x30030680
 #define SHUB2_BT_CRB_SRC_ADDR_3_CRB_VALID_SHIFT      63 /* established */
@@ -15954,7 +15922,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_3_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_3_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_3_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_3_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_3: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_3: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_3                     0x30030700
 #define SHUB2_BT_CRB_DEST_ADDR_3_CRB_VALID_SHIFT     63 /* established */
@@ -15964,7 +15932,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_3_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_3_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_3_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_3_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_4: unknown64, reset 0x0 */
+/* bt_crb_stat_4: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_4                          0x30030800
 #define SHUB2_BT_CRB_STAT_4_CRB_VALID_SHIFT          63 /* established */
@@ -16001,7 +15969,7 @@
 #define SHUB2_BT_CRB_STAT_4_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_4_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_4_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_4_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_4: unknown64, reset 0x0 */
+/* bt_crb_src_addr_4: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_4                      0x30030880
 #define SHUB2_BT_CRB_SRC_ADDR_4_CRB_VALID_SHIFT      63 /* established */
@@ -16011,7 +15979,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_4_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_4_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_4_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_4_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_4: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_4: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_4                     0x30030900
 #define SHUB2_BT_CRB_DEST_ADDR_4_CRB_VALID_SHIFT     63 /* established */
@@ -16021,7 +15989,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_4_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_4_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_4_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_4_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_5: unknown64, reset 0x0 */
+/* bt_crb_stat_5: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_5                          0x30030a00
 #define SHUB2_BT_CRB_STAT_5_CRB_VALID_SHIFT          63 /* established */
@@ -16058,7 +16026,7 @@
 #define SHUB2_BT_CRB_STAT_5_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_5_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_5_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_5_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_5: unknown64, reset 0x0 */
+/* bt_crb_src_addr_5: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_5                      0x30030a80
 #define SHUB2_BT_CRB_SRC_ADDR_5_CRB_VALID_SHIFT      63 /* established */
@@ -16068,7 +16036,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_5_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_5_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_5_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_5_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_5: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_5: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_5                     0x30030b00
 #define SHUB2_BT_CRB_DEST_ADDR_5_CRB_VALID_SHIFT     63 /* established */
@@ -16078,7 +16046,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_5_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_5_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_5_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_5_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_6: unknown64, reset 0x0 */
+/* bt_crb_stat_6: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_6                          0x30030c00
 #define SHUB2_BT_CRB_STAT_6_CRB_VALID_SHIFT          63 /* established */
@@ -16115,7 +16083,7 @@
 #define SHUB2_BT_CRB_STAT_6_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_6_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_6_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_6_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_6: unknown64, reset 0x0 */
+/* bt_crb_src_addr_6: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_6                      0x30030c80
 #define SHUB2_BT_CRB_SRC_ADDR_6_CRB_VALID_SHIFT      63 /* established */
@@ -16125,7 +16093,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_6_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_6_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_6_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_6_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_6: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_6: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_6                     0x30030d00
 #define SHUB2_BT_CRB_DEST_ADDR_6_CRB_VALID_SHIFT     63 /* established */
@@ -16135,7 +16103,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_6_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_6_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_6_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_6_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_7: unknown64, reset 0x0 */
+/* bt_crb_stat_7: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_7                          0x30030e00
 #define SHUB2_BT_CRB_STAT_7_CRB_VALID_SHIFT          63 /* established */
@@ -16172,7 +16140,7 @@
 #define SHUB2_BT_CRB_STAT_7_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_7_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_7_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_7_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_7: unknown64, reset 0x0 */
+/* bt_crb_src_addr_7: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_7                      0x30030e80
 #define SHUB2_BT_CRB_SRC_ADDR_7_CRB_VALID_SHIFT      63 /* established */
@@ -16182,7 +16150,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_7_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_7_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_7_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_7_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_7: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_7: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_7                     0x30030f00
 #define SHUB2_BT_CRB_DEST_ADDR_7_CRB_VALID_SHIFT     63 /* established */
@@ -16192,7 +16160,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_7_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_7_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_7_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_7_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_8: unknown64, reset 0x0 */
+/* bt_crb_stat_8: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_8                          0x30031000
 #define SHUB2_BT_CRB_STAT_8_CRB_VALID_SHIFT          63 /* established */
@@ -16229,7 +16197,7 @@
 #define SHUB2_BT_CRB_STAT_8_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_8_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_8_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_8_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_8: unknown64, reset 0x0 */
+/* bt_crb_src_addr_8: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_8                      0x30031080
 #define SHUB2_BT_CRB_SRC_ADDR_8_CRB_VALID_SHIFT      63 /* established */
@@ -16239,7 +16207,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_8_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_8_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_8_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_8_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_8: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_8: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_8                     0x30031100
 #define SHUB2_BT_CRB_DEST_ADDR_8_CRB_VALID_SHIFT     63 /* established */
@@ -16249,7 +16217,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_8_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_8_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_8_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_8_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_9: unknown64, reset 0x0 */
+/* bt_crb_stat_9: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_9                          0x30031200
 #define SHUB2_BT_CRB_STAT_9_CRB_VALID_SHIFT          63 /* established */
@@ -16286,7 +16254,7 @@
 #define SHUB2_BT_CRB_STAT_9_CRB_ICNT_MASK            0x3fffull
 #define SHUB2_BT_CRB_STAT_9_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_9_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_9_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_9: unknown64, reset 0x0 */
+/* bt_crb_src_addr_9: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_9                      0x30031280
 #define SHUB2_BT_CRB_SRC_ADDR_9_CRB_VALID_SHIFT      63 /* established */
@@ -16296,7 +16264,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_9_CRB_ADDR_MASK        0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_9_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_9_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_9_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_9: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_9: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_9                     0x30031300
 #define SHUB2_BT_CRB_DEST_ADDR_9_CRB_VALID_SHIFT     63 /* established */
@@ -16306,7 +16274,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_9_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_9_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_9_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_9_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_10: unknown64, reset 0x0 */
+/* bt_crb_stat_10: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_10                         0x30031400
 #define SHUB2_BT_CRB_STAT_10_CRB_VALID_SHIFT         63 /* established */
@@ -16343,7 +16311,7 @@
 #define SHUB2_BT_CRB_STAT_10_CRB_ICNT_MASK           0x3fffull
 #define SHUB2_BT_CRB_STAT_10_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_10_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_10_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_10: unknown64, reset 0x0 */
+/* bt_crb_src_addr_10: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_10                     0x30031480
 #define SHUB2_BT_CRB_SRC_ADDR_10_CRB_VALID_SHIFT     63 /* established */
@@ -16353,7 +16321,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_10_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_10_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_10_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_10_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_10: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_10: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_10                    0x30031500
 #define SHUB2_BT_CRB_DEST_ADDR_10_CRB_VALID_SHIFT    63 /* established */
@@ -16363,7 +16331,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_10_CRB_ADDR_MASK      0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_10_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_10_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_10_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_11: unknown64, reset 0x0 */
+/* bt_crb_stat_11: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_11                         0x30031600
 #define SHUB2_BT_CRB_STAT_11_CRB_VALID_SHIFT         63 /* established */
@@ -16400,7 +16368,7 @@
 #define SHUB2_BT_CRB_STAT_11_CRB_ICNT_MASK           0x3fffull
 #define SHUB2_BT_CRB_STAT_11_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_11_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_11_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_11: unknown64, reset 0x0 */
+/* bt_crb_src_addr_11: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_11                     0x30031680
 #define SHUB2_BT_CRB_SRC_ADDR_11_CRB_VALID_SHIFT     63 /* established */
@@ -16410,7 +16378,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_11_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_11_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_11_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_11_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_11: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_11: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_11                    0x30031700
 #define SHUB2_BT_CRB_DEST_ADDR_11_CRB_VALID_SHIFT    63 /* established */
@@ -16420,7 +16388,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_11_CRB_ADDR_MASK      0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_11_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_11_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_11_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_12: unknown64, reset 0x0 */
+/* bt_crb_stat_12: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_12                         0x30031800
 #define SHUB2_BT_CRB_STAT_12_CRB_VALID_SHIFT         63 /* established */
@@ -16457,7 +16425,7 @@
 #define SHUB2_BT_CRB_STAT_12_CRB_ICNT_MASK           0x3fffull
 #define SHUB2_BT_CRB_STAT_12_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_12_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_12_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_12: unknown64, reset 0x0 */
+/* bt_crb_src_addr_12: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_12                     0x30031880
 #define SHUB2_BT_CRB_SRC_ADDR_12_CRB_VALID_SHIFT     63 /* established */
@@ -16467,7 +16435,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_12_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_12_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_12_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_12_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_12: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_12: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_12                    0x30031900
 #define SHUB2_BT_CRB_DEST_ADDR_12_CRB_VALID_SHIFT    63 /* established */
@@ -16477,7 +16445,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_12_CRB_ADDR_MASK      0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_12_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_12_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_12_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_13: unknown64, reset 0x0 */
+/* bt_crb_stat_13: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_13                         0x30031a00
 #define SHUB2_BT_CRB_STAT_13_CRB_VALID_SHIFT         63 /* established */
@@ -16514,7 +16482,7 @@
 #define SHUB2_BT_CRB_STAT_13_CRB_ICNT_MASK           0x3fffull
 #define SHUB2_BT_CRB_STAT_13_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_13_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_13_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_13: unknown64, reset 0x0 */
+/* bt_crb_src_addr_13: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_13                     0x30031a80
 #define SHUB2_BT_CRB_SRC_ADDR_13_CRB_VALID_SHIFT     63 /* established */
@@ -16524,7 +16492,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_13_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_13_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_13_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_13_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_13: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_13: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_13                    0x30031b00
 #define SHUB2_BT_CRB_DEST_ADDR_13_CRB_VALID_SHIFT    63 /* established */
@@ -16534,7 +16502,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_13_CRB_ADDR_MASK      0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_13_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_13_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_13_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_14: unknown64, reset 0x0 */
+/* bt_crb_stat_14: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_14                         0x30031c00
 #define SHUB2_BT_CRB_STAT_14_CRB_VALID_SHIFT         63 /* established */
@@ -16571,7 +16539,7 @@
 #define SHUB2_BT_CRB_STAT_14_CRB_ICNT_MASK           0x3fffull
 #define SHUB2_BT_CRB_STAT_14_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_14_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_14_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_14: unknown64, reset 0x0 */
+/* bt_crb_src_addr_14: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_14                     0x30031c80
 #define SHUB2_BT_CRB_SRC_ADDR_14_CRB_VALID_SHIFT     63 /* established */
@@ -16581,7 +16549,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_14_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_14_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_14_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_14_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_14: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_14: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_14                    0x30031d00
 #define SHUB2_BT_CRB_DEST_ADDR_14_CRB_VALID_SHIFT    63 /* established */
@@ -16591,7 +16559,7 @@
 #define SHUB2_BT_CRB_DEST_ADDR_14_CRB_ADDR_MASK      0x7fffffffffffull
 #define SHUB2_BT_CRB_DEST_ADDR_14_CRB_ADDR_INPLACE (SHUB2_BT_CRB_DEST_ADDR_14_CRB_ADDR_MASK << SHUB2_BT_CRB_DEST_ADDR_14_CRB_ADDR_SHIFT)
 
-/* bt_crb_stat_15: unknown64, reset 0x0 */
+/* bt_crb_stat_15: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_STAT_15                         0x30031e00
 #define SHUB2_BT_CRB_STAT_15_CRB_VALID_SHIFT         63 /* established */
@@ -16628,7 +16596,7 @@
 #define SHUB2_BT_CRB_STAT_15_CRB_ICNT_MASK           0x3fffull
 #define SHUB2_BT_CRB_STAT_15_CRB_ICNT_INPLACE (SHUB2_BT_CRB_STAT_15_CRB_ICNT_MASK << SHUB2_BT_CRB_STAT_15_CRB_ICNT_SHIFT)
 
-/* bt_crb_src_addr_15: unknown64, reset 0x0 */
+/* bt_crb_src_addr_15: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_SRC_ADDR_15                     0x30031e80
 #define SHUB2_BT_CRB_SRC_ADDR_15_CRB_VALID_SHIFT     63 /* established */
@@ -16638,7 +16606,7 @@
 #define SHUB2_BT_CRB_SRC_ADDR_15_CRB_ADDR_MASK       0x7fffffffffffull
 #define SHUB2_BT_CRB_SRC_ADDR_15_CRB_ADDR_INPLACE (SHUB2_BT_CRB_SRC_ADDR_15_CRB_ADDR_MASK << SHUB2_BT_CRB_SRC_ADDR_15_CRB_ADDR_SHIFT)
 
-/* bt_crb_dest_addr_15: unknown64, reset 0x0 */
+/* bt_crb_dest_addr_15: unknown64, reset unknown */
 /* established */
 #define SHUB2_BT_CRB_DEST_ADDR_15                    0x30031f00
 #define SHUB2_BT_CRB_DEST_ADDR_15_CRB_VALID_SHIFT    63 /* established */
@@ -16655,8 +16623,8 @@
  * cache lines in the low bits. The kernel reads it for busy and error; the
  * engine's error code sits in bits 41:36 (kernel's BTE_ERR_BITS).
  */
-/* bt_eng_csr: rw64, reset 0x0; Linux v5.3 SGI SN2 platform MMR header (GPL):
- * name and offset */
+/* bt_eng_csr: rw64, reset unknown; Linux v5.3 SGI SN2 platform MMR header
+ * (GPL): name and offset */
 /* established */
 #define SHUB2_BT_ENG_CSR                             0x30040000
 #define SHUB2_BT_ENG_CSR_COUNT                       4
@@ -16764,7 +16732,7 @@
  * 0x2000 further on. Reached through the vector routines, never at the 0x2_
  * address; the name is the PROM's own register-name table, not Linux.
  */
-/* ni_llp_reset_en: rw64, reset 0x0 */
+/* ni_llp_reset_en: rw64, reset unknown */
 /* established */
 #define SHUB2_NI_LLP_RESET_EN                        0x50000010
 #define SHUB2_NI_LLP_RESET_EN_COUNT                  2
@@ -16823,7 +16791,7 @@
 #define SHUB2_NI0_LLP_CONFIG_MAXBURST_MASK           0x3ffull
 #define SHUB2_NI0_LLP_CONFIG_MAXBURST_INPLACE (SHUB2_NI0_LLP_CONFIG_MAXBURST_MASK << SHUB2_NI0_LLP_CONFIG_MAXBURST_SHIFT)
 
-/* ni0_llp_test_ctl: unknown64, reset 0x0 */
+/* ni0_llp_test_ctl: unknown64, reset unknown */
 /* established */
 #define SHUB2_NI0_LLP_TEST_CTL                       0x50000028
 #define SHUB2_NI0_LLP_TEST_CTL_CBERROR_SHIFT         62 /* established */
@@ -17008,7 +16976,7 @@
  * Their meaning is unknown; the name is ours. Offset in the local window (add
  * 0x2_0000_0000).
  */
-/* ni0_link_probe: r64, reset 0x0 */
+/* ni0_link_probe: r64, reset unknown */
 /* established */
 #define SHUB2_NI0_LINK_PROBE                         0x50001040
 #define SHUB2_NI0_LINK_PROBE_COUNT                   4
@@ -17089,7 +17057,7 @@
 #define SHUB2_NI1_LLP_CONFIG_MAXBURST_MASK           0x3ffull
 #define SHUB2_NI1_LLP_CONFIG_MAXBURST_INPLACE (SHUB2_NI1_LLP_CONFIG_MAXBURST_MASK << SHUB2_NI1_LLP_CONFIG_MAXBURST_SHIFT)
 
-/* ni1_llp_test_ctl: unknown64, reset 0x0 */
+/* ni1_llp_test_ctl: unknown64, reset unknown */
 /* established */
 #define SHUB2_NI1_LLP_TEST_CTL                       0x50002028
 #define SHUB2_NI1_LLP_TEST_CTL_CBERROR_SHIFT         62 /* established */
@@ -17209,7 +17177,7 @@
  * Their meaning is unknown; the name is ours. Offset in the local window (add
  * 0x2_0000_0000).
  */
-/* ni1_link_probe: r64, reset 0x0 */
+/* ni1_link_probe: r64, reset unknown */
 /* established */
 #define SHUB2_NI1_LINK_PROBE                         0x50003040
 #define SHUB2_NI1_LINK_PROBE_COUNT                   4
@@ -17297,7 +17265,7 @@
  * 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000);
  * field layout not traced.
  */
-/* iilb_over_ride_table: rw64, reset 0x0 */
+/* iilb_over_ride_table: rw64, reset unknown */
 /* established */
 #define SHUB2_IILB_OVER_RIDE_TABLE                   0x50021000
 #define SHUB2_IILB_OVER_RIDE_TABLE_ENABLE_SHIFT      63 /* established */
@@ -17399,7 +17367,7 @@
  * satisfies it. Offset in the local window (add 0x2_0000_0000); field layout
  * not traced.
  */
-/* pi_over_ride_table: rw64, reset 0x0 */
+/* pi_over_ride_table: rw64, reset unknown */
 /* established */
 #define SHUB2_PI_OVER_RIDE_TABLE                     0x50023000
 #define SHUB2_PI_OVER_RIDE_TABLE_ENABLE_SHIFT        63 /* established */
@@ -17424,7 +17392,7 @@
 #define SHUB2_PI_OVER_RIDE_TABLE_DIR0_MASK           0xfull
 #define SHUB2_PI_OVER_RIDE_TABLE_DIR0_INPLACE (SHUB2_PI_OVER_RIDE_TABLE_DIR0_MASK << SHUB2_PI_OVER_RIDE_TABLE_DIR0_SHIFT)
 
-/* pi_rsp_plane_hint: unknown64, reset 0x0 */
+/* pi_rsp_plane_hint: unknown64, reset unknown */
 /* established */
 #define SHUB2_PI_RSP_PLANE_HINT                      0x50023008
 #define SHUB2_PI_RSP_PLANE_HINT_INVERT_SHIFT         0 /* established */
@@ -17492,7 +17460,7 @@
  * satisfies it. Offset in the local window (add 0x2_0000_0000); field layout
  * not traced.
  */
-/* ni0_over_ride_table: rw64, reset 0x0 */
+/* ni0_over_ride_table: rw64, reset unknown */
 /* established */
 #define SHUB2_NI0_OVER_RIDE_TABLE                    0x50025000
 #define SHUB2_NI0_OVER_RIDE_TABLE_ENABLE_SHIFT       63 /* established */
@@ -17566,7 +17534,7 @@
  * satisfies it. Offset in the local window (add 0x2_0000_0000); field layout
  * not traced.
  */
-/* ni1_over_ride_table: rw64, reset 0x0 */
+/* ni1_over_ride_table: rw64, reset unknown */
 /* established */
 #define SHUB2_NI1_OVER_RIDE_TABLE                    0x50027000
 #define SHUB2_NI1_OVER_RIDE_TABLE_ENABLE_SHIFT       63 /* established */
@@ -17665,7 +17633,7 @@
  * satisfies it. Offset in the local window (add 0x2_0000_0000); field layout
  * not traced.
  */
-/* md_over_ride_table: rw64, reset 0x0 */
+/* md_over_ride_table: rw64, reset unknown */
 /* established */
 #define SHUB2_MD_OVER_RIDE_TABLE                     0x50029000
 #define SHUB2_MD_OVER_RIDE_TABLE_ENABLE_SHIFT        63 /* established */
@@ -17690,14 +17658,14 @@
 #define SHUB2_MD_OVER_RIDE_TABLE_DIR0_MASK           0xfull
 #define SHUB2_MD_OVER_RIDE_TABLE_DIR0_INPLACE (SHUB2_MD_OVER_RIDE_TABLE_DIR0_MASK << SHUB2_MD_OVER_RIDE_TABLE_DIR0_SHIFT)
 
-/* md_rsp_plane_hint: unknown64, reset 0x0 */
+/* md_rsp_plane_hint: unknown64, reset unknown */
 /* established */
 #define SHUB2_MD_RSP_PLANE_HINT                      0x50029008
 #define SHUB2_MD_RSP_PLANE_HINT_INVERT_SHIFT         0 /* established */
 #define SHUB2_MD_RSP_PLANE_HINT_INVERT_MASK          0x1ull
 #define SHUB2_MD_RSP_PLANE_HINT_INVERT_INPLACE (SHUB2_MD_RSP_PLANE_HINT_INVERT_MASK << SHUB2_MD_RSP_PLANE_HINT_INVERT_SHIFT)
 
-/* xnpi_sic_flow: unknown64, reset 0x0 */
+/* xnpi_sic_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_SIC_FLOW                          0x50030000
 #define SHUB2_XNPI_SIC_FLOW_CREDIT_VC2_CAP_SHIFT     56 /* established */
@@ -17731,7 +17699,7 @@
 #define SHUB2_XNPI_SIC_FLOW_DEBIT_VC0_WITHHOLD_MASK  0x1full
 #define SHUB2_XNPI_SIC_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNPI_SIC_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNPI_SIC_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnpi_to_ni0_port_flow: unknown64, reset 0x0 */
+/* xnpi_to_ni0_port_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_TO_NI0_PORT_FLOW                  0x50030010
 #define SHUB2_XNPI_TO_NI0_PORT_FLOW_CREDIT_VC2_CAP_SHIFT 56 /* established */
@@ -17761,7 +17729,7 @@
 #define SHUB2_XNPI_TO_NI0_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNPI_TO_NI0_PORT_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNPI_TO_NI0_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNPI_TO_NI0_PORT_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnpi_to_ni0_port_flow13: unknown64, reset 0x0 */
+/* xnpi_to_ni0_port_flow13: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_TO_NI0_PORT_FLOW13                0x50030020
 #define SHUB2_XNPI_TO_NI0_PORT_FLOW13_CREDIT_VC3_CAP_SHIFT 56 /* established */
@@ -17793,7 +17761,7 @@
 #define SHUB2_XNPI_TO_NI0_PORT_FLOW13_DEBIT_VC1_WITHHOLD_MASK 0x3full
 #define SHUB2_XNPI_TO_NI0_PORT_FLOW13_DEBIT_VC1_WITHHOLD_INPLACE (SHUB2_XNPI_TO_NI0_PORT_FLOW13_DEBIT_VC1_WITHHOLD_MASK << SHUB2_XNPI_TO_NI0_PORT_FLOW13_DEBIT_VC1_WITHHOLD_SHIFT)
 
-/* xnpi_to_ni1_port_flow: unknown64, reset 0x0 */
+/* xnpi_to_ni1_port_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_TO_NI1_PORT_FLOW                  0x50030030
 #define SHUB2_XNPI_TO_NI1_PORT_FLOW_CREDIT_VC2_CAP_SHIFT 56 /* established */
@@ -17823,7 +17791,7 @@
 #define SHUB2_XNPI_TO_NI1_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNPI_TO_NI1_PORT_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNPI_TO_NI1_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNPI_TO_NI1_PORT_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnpi_to_ni1_port_flow13: unknown64, reset 0x0 */
+/* xnpi_to_ni1_port_flow13: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_TO_NI1_PORT_FLOW13                0x50030040
 #define SHUB2_XNPI_TO_NI1_PORT_FLOW13_CREDIT_VC3_CAP_SHIFT 56 /* established */
@@ -17855,7 +17823,7 @@
 #define SHUB2_XNPI_TO_NI1_PORT_FLOW13_DEBIT_VC1_WITHHOLD_MASK 0x3full
 #define SHUB2_XNPI_TO_NI1_PORT_FLOW13_DEBIT_VC1_WITHHOLD_INPLACE (SHUB2_XNPI_TO_NI1_PORT_FLOW13_DEBIT_VC1_WITHHOLD_MASK << SHUB2_XNPI_TO_NI1_PORT_FLOW13_DEBIT_VC1_WITHHOLD_SHIFT)
 
-/* xnpi_to_iilb_port_flow: unknown64, reset 0x0 */
+/* xnpi_to_iilb_port_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_TO_IILB_PORT_FLOW                 0x50030050
 #define SHUB2_XNPI_TO_IILB_PORT_FLOW_CREDIT_VC2_CAP_SHIFT 56 /* established */
@@ -17887,14 +17855,14 @@
 #define SHUB2_XNPI_TO_IILB_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNPI_TO_IILB_PORT_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNPI_TO_IILB_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNPI_TO_IILB_PORT_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnpi_arb_config: unknown64, reset 0x0 */
+/* xnpi_arb_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_ARB_CONFIG                        0x50030060
 #define SHUB2_XNPI_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_SHIFT 4 /* established */
 #define SHUB2_XNPI_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_MASK 0x1ull
 #define SHUB2_XNPI_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_INPLACE (SHUB2_XNPI_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_MASK << SHUB2_XNPI_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_SHIFT)
 
-/* xnpi_local_age0: unknown64, reset 0x0 */
+/* xnpi_local_age0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_LOCAL_AGE0                        0x50030070
 #define SHUB2_XNPI_LOCAL_AGE0_AGE_WRAP_SRC3_VC2_SHIFT 56 /* established */
@@ -17922,7 +17890,7 @@
 #define SHUB2_XNPI_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_MASK 0xffull
 #define SHUB2_XNPI_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_INPLACE (SHUB2_XNPI_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_MASK << SHUB2_XNPI_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_SHIFT)
 
-/* xnpi_local_age1: unknown64, reset 0x0 */
+/* xnpi_local_age1: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_LOCAL_AGE1                        0x50030080
 #define SHUB2_XNPI_LOCAL_AGE1_AGE_WRAP_SRC4_VC2_SHIFT 8 /* established */
@@ -17932,7 +17900,7 @@
 #define SHUB2_XNPI_LOCAL_AGE1_AGE_WRAP_SRC4_VC0_MASK 0xffull
 #define SHUB2_XNPI_LOCAL_AGE1_AGE_WRAP_SRC4_VC0_INPLACE (SHUB2_XNPI_LOCAL_AGE1_AGE_WRAP_SRC4_VC0_MASK << SHUB2_XNPI_LOCAL_AGE1_AGE_WRAP_SRC4_VC0_SHIFT)
 
-/* xnpi_steering_fifo: unknown64, reset 0x0 */
+/* xnpi_steering_fifo: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_STEERING_FIFO                     0x50030090
 #define SHUB2_XNPI_STEERING_FIFO_CNT_VC2_CAP_SHIFT   40 /* established */
@@ -17954,7 +17922,7 @@
 #define SHUB2_XNPI_STEERING_FIFO_MAX_CNT_VC0_MASK    0x1full
 #define SHUB2_XNPI_STEERING_FIFO_MAX_CNT_VC0_INPLACE (SHUB2_XNPI_STEERING_FIFO_MAX_CNT_VC0_MASK << SHUB2_XNPI_STEERING_FIFO_MAX_CNT_VC0_SHIFT)
 
-/* xnpi_credit_mgr_vc0: unknown64, reset 0x0 */
+/* xnpi_credit_mgr_vc0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_CREDIT_MGR_VC0                    0x500300a0
 #define SHUB2_XNPI_CREDIT_MGR_VC0_BASE_CNT_CAP_SHIFT 44 /* established */
@@ -17985,7 +17953,7 @@
 #define SHUB2_XNPI_CREDIT_MGR_VC0_MAX_CNT_MASK       0x7ull
 #define SHUB2_XNPI_CREDIT_MGR_VC0_MAX_CNT_INPLACE (SHUB2_XNPI_CREDIT_MGR_VC0_MAX_CNT_MASK << SHUB2_XNPI_CREDIT_MGR_VC0_MAX_CNT_SHIFT)
 
-/* xnpi_credit_mgr_vc2: unknown64, reset 0x0 */
+/* xnpi_credit_mgr_vc2: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_CREDIT_MGR_VC2                    0x500300b0
 #define SHUB2_XNPI_CREDIT_MGR_VC2_BASE_CNT_CAP_SHIFT 44 /* established */
@@ -18016,7 +17984,7 @@
 #define SHUB2_XNPI_CREDIT_MGR_VC2_MAX_CNT_MASK       0x7ull
 #define SHUB2_XNPI_CREDIT_MGR_VC2_MAX_CNT_INPLACE (SHUB2_XNPI_CREDIT_MGR_VC2_MAX_CNT_MASK << SHUB2_XNPI_CREDIT_MGR_VC2_MAX_CNT_SHIFT)
 
-/* xnmd_sic_flow: unknown64, reset 0x0 */
+/* xnmd_sic_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_SIC_FLOW                          0x50030100
 #define SHUB2_XNMD_SIC_FLOW_CREDIT_VC2_CAP_SHIFT     56 /* established */
@@ -18050,7 +18018,7 @@
 #define SHUB2_XNMD_SIC_FLOW_DEBIT_VC0_WITHHOLD_MASK  0x1full
 #define SHUB2_XNMD_SIC_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNMD_SIC_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNMD_SIC_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnmd_to_ni0_port_flow: unknown64, reset 0x0 */
+/* xnmd_to_ni0_port_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_TO_NI0_PORT_FLOW                  0x50030110
 #define SHUB2_XNMD_TO_NI0_PORT_FLOW_CREDIT_VC2_CAP_SHIFT 56 /* established */
@@ -18080,7 +18048,7 @@
 #define SHUB2_XNMD_TO_NI0_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNMD_TO_NI0_PORT_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNMD_TO_NI0_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNMD_TO_NI0_PORT_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnmd_to_ni0_port_flow13: unknown64, reset 0x0 */
+/* xnmd_to_ni0_port_flow13: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_TO_NI0_PORT_FLOW13                0x50030120
 #define SHUB2_XNMD_TO_NI0_PORT_FLOW13_CREDIT_VC3_CAP_SHIFT 56 /* established */
@@ -18112,7 +18080,7 @@
 #define SHUB2_XNMD_TO_NI0_PORT_FLOW13_DEBIT_VC1_WITHHOLD_MASK 0x3full
 #define SHUB2_XNMD_TO_NI0_PORT_FLOW13_DEBIT_VC1_WITHHOLD_INPLACE (SHUB2_XNMD_TO_NI0_PORT_FLOW13_DEBIT_VC1_WITHHOLD_MASK << SHUB2_XNMD_TO_NI0_PORT_FLOW13_DEBIT_VC1_WITHHOLD_SHIFT)
 
-/* xnmd_to_ni1_port_flow: unknown64, reset 0x0 */
+/* xnmd_to_ni1_port_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_TO_NI1_PORT_FLOW                  0x50030130
 #define SHUB2_XNMD_TO_NI1_PORT_FLOW_CREDIT_VC2_CAP_SHIFT 56 /* established */
@@ -18142,7 +18110,7 @@
 #define SHUB2_XNMD_TO_NI1_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNMD_TO_NI1_PORT_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNMD_TO_NI1_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNMD_TO_NI1_PORT_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnmd_to_ni1_port_flow13: unknown64, reset 0x0 */
+/* xnmd_to_ni1_port_flow13: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_TO_NI1_PORT_FLOW13                0x50030140
 #define SHUB2_XNMD_TO_NI1_PORT_FLOW13_CREDIT_VC3_CAP_SHIFT 56 /* established */
@@ -18174,7 +18142,7 @@
 #define SHUB2_XNMD_TO_NI1_PORT_FLOW13_DEBIT_VC1_WITHHOLD_MASK 0x3full
 #define SHUB2_XNMD_TO_NI1_PORT_FLOW13_DEBIT_VC1_WITHHOLD_INPLACE (SHUB2_XNMD_TO_NI1_PORT_FLOW13_DEBIT_VC1_WITHHOLD_MASK << SHUB2_XNMD_TO_NI1_PORT_FLOW13_DEBIT_VC1_WITHHOLD_SHIFT)
 
-/* xnmd_to_iilb_port_flow: unknown64, reset 0x0 */
+/* xnmd_to_iilb_port_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_TO_IILB_PORT_FLOW                 0x50030150
 #define SHUB2_XNMD_TO_IILB_PORT_FLOW_CREDIT_VC2_CAP_SHIFT 56 /* established */
@@ -18206,14 +18174,14 @@
 #define SHUB2_XNMD_TO_IILB_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNMD_TO_IILB_PORT_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNMD_TO_IILB_PORT_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNMD_TO_IILB_PORT_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnmd_arb_config: unknown64, reset 0x0 */
+/* xnmd_arb_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_ARB_CONFIG                        0x50030160
 #define SHUB2_XNMD_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_SHIFT 4 /* established */
 #define SHUB2_XNMD_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_MASK 0x1ull
 #define SHUB2_XNMD_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_INPLACE (SHUB2_XNMD_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_MASK << SHUB2_XNMD_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_SHIFT)
 
-/* xnmd_local_age0: unknown64, reset 0x0 */
+/* xnmd_local_age0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_LOCAL_AGE0                        0x50030170
 #define SHUB2_XNMD_LOCAL_AGE0_AGE_WRAP_SRC3_VC2_SHIFT 56 /* established */
@@ -18241,7 +18209,7 @@
 #define SHUB2_XNMD_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_MASK 0xffull
 #define SHUB2_XNMD_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_INPLACE (SHUB2_XNMD_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_MASK << SHUB2_XNMD_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_SHIFT)
 
-/* xnmd_local_age1: unknown64, reset 0x0 */
+/* xnmd_local_age1: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_LOCAL_AGE1                        0x50030180
 #define SHUB2_XNMD_LOCAL_AGE1_AGE_WRAP_SRC4_VC2_SHIFT 8 /* established */
@@ -18251,7 +18219,7 @@
 #define SHUB2_XNMD_LOCAL_AGE1_AGE_WRAP_SRC4_VC0_MASK 0xffull
 #define SHUB2_XNMD_LOCAL_AGE1_AGE_WRAP_SRC4_VC0_INPLACE (SHUB2_XNMD_LOCAL_AGE1_AGE_WRAP_SRC4_VC0_MASK << SHUB2_XNMD_LOCAL_AGE1_AGE_WRAP_SRC4_VC0_SHIFT)
 
-/* xnmd_steering_fifo: unknown64, reset 0x0 */
+/* xnmd_steering_fifo: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_STEERING_FIFO                     0x50030190
 #define SHUB2_XNMD_STEERING_FIFO_CNT_VC2_CAP_SHIFT   40 /* established */
@@ -18273,7 +18241,7 @@
 #define SHUB2_XNMD_STEERING_FIFO_MAX_CNT_VC0_MASK    0x1full
 #define SHUB2_XNMD_STEERING_FIFO_MAX_CNT_VC0_INPLACE (SHUB2_XNMD_STEERING_FIFO_MAX_CNT_VC0_MASK << SHUB2_XNMD_STEERING_FIFO_MAX_CNT_VC0_SHIFT)
 
-/* xnmd_credit_mgr_vc0: unknown64, reset 0x0 */
+/* xnmd_credit_mgr_vc0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_CREDIT_MGR_VC0                    0x500301a0
 #define SHUB2_XNMD_CREDIT_MGR_VC0_BASE_CNT_CAP_SHIFT 44 /* established */
@@ -18304,7 +18272,7 @@
 #define SHUB2_XNMD_CREDIT_MGR_VC0_MAX_CNT_MASK       0x7ull
 #define SHUB2_XNMD_CREDIT_MGR_VC0_MAX_CNT_INPLACE (SHUB2_XNMD_CREDIT_MGR_VC0_MAX_CNT_MASK << SHUB2_XNMD_CREDIT_MGR_VC0_MAX_CNT_SHIFT)
 
-/* xnmd_credit_mgr_vc2: unknown64, reset 0x0 */
+/* xnmd_credit_mgr_vc2: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_CREDIT_MGR_VC2                    0x500301b0
 #define SHUB2_XNMD_CREDIT_MGR_VC2_BASE_CNT_CAP_SHIFT 44 /* established */
@@ -18335,7 +18303,7 @@
 #define SHUB2_XNMD_CREDIT_MGR_VC2_MAX_CNT_MASK       0x7ull
 #define SHUB2_XNMD_CREDIT_MGR_VC2_MAX_CNT_INPLACE (SHUB2_XNMD_CREDIT_MGR_VC2_MAX_CNT_MASK << SHUB2_XNMD_CREDIT_MGR_VC2_MAX_CNT_SHIFT)
 
-/* xnii_intra_flow: unknown64, reset 0x0 */
+/* xnii_intra_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNII_INTRA_FLOW                        0x50030200
 #define SHUB2_XNII_INTRA_FLOW_CREDIT_VC2_CAP_SHIFT   56 /* established */
@@ -18369,7 +18337,7 @@
 #define SHUB2_XNII_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNII_INTRA_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNII_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNII_INTRA_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnlb_intra_flow: unknown64, reset 0x0 */
+/* xnlb_intra_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNLB_INTRA_FLOW                        0x50030210
 #define SHUB2_XNLB_INTRA_FLOW_CREDIT_VC2_CAP_SHIFT   56 /* established */
@@ -18403,7 +18371,7 @@
 #define SHUB2_XNLB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNLB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNLB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNLB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xniilb_to_ni0_intra_flow_debit: unknown64, reset 0x0 */
+/* xniilb_to_ni0_intra_flow_debit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT         0x50030220
 #define SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT_VC2_CAP_SHIFT 56 /* established */
@@ -18435,7 +18403,7 @@
 #define SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xniilb_to_ni0_intra_flow_debit13: unknown64, reset 0x0 */
+/* xniilb_to_ni0_intra_flow_debit13: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT13       0x50030230
 /* established */
@@ -18471,7 +18439,7 @@
 #define SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT13_VC1_WITHHOLD_MASK 0x3full
 #define SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT13_VC1_WITHHOLD_INPLACE (SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT13_VC1_WITHHOLD_MASK << SHUB2_XNIILB_TO_NI0_INTRA_FLOW_DEBIT13_VC1_WITHHOLD_SHIFT)
 
-/* xniilb_to_ni1_intra_flow_debit: unknown64, reset 0x0 */
+/* xniilb_to_ni1_intra_flow_debit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT         0x50030240
 #define SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT_VC2_CAP_SHIFT 56 /* established */
@@ -18503,7 +18471,7 @@
 #define SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xniilb_to_ni1_intra_flow_debit13: unknown64, reset 0x0 */
+/* xniilb_to_ni1_intra_flow_debit13: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT13       0x50030250
 /* established */
@@ -18539,7 +18507,7 @@
 #define SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT13_VC1_WITHHOLD_MASK 0x3full
 #define SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT13_VC1_WITHHOLD_INPLACE (SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT13_VC1_WITHHOLD_MASK << SHUB2_XNIILB_TO_NI1_INTRA_FLOW_DEBIT13_VC1_WITHHOLD_SHIFT)
 
-/* xniilb_to_iilb_intra_flow_debit: unknown64, reset 0x0 */
+/* xniilb_to_iilb_intra_flow_debit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_TO_IILB_INTRA_FLOW_DEBIT        0x50030260
 #define SHUB2_XNIILB_TO_IILB_INTRA_FLOW_DEBIT_VC2_CAP_SHIFT 56 /* established */
@@ -18571,7 +18539,7 @@
 #define SHUB2_XNIILB_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNIILB_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNIILB_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNIILB_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xniilb_to_pi_intra_flow_sic_debit_vc0: unknown64, reset 0x0 */
+/* xniilb_to_pi_intra_flow_sic_debit_vc0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0  0x50030270
 /* established */
@@ -18599,7 +18567,7 @@
 #define SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK 0x1full
 #define SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xniilb_to_pi_intra_flow_sic_debit_vc2: unknown64, reset 0x0 */
+/* xniilb_to_pi_intra_flow_sic_debit_vc2: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2  0x50030280
 /* established */
@@ -18627,7 +18595,7 @@
 #define SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK 0x1full
 #define SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_INPLACE (SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK << SHUB2_XNIILB_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_SHIFT)
 
-/* xniilb_to_md_intra_flow_sic_debit_vc0: unknown64, reset 0x0 */
+/* xniilb_to_md_intra_flow_sic_debit_vc0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0  0x50030290
 /* established */
@@ -18655,7 +18623,7 @@
 #define SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK 0x1full
 #define SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xniilb_to_md_intra_flow_sic_debit_vc2: unknown64, reset 0x0 */
+/* xniilb_to_md_intra_flow_sic_debit_vc2: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2  0x500302a0
 /* established */
@@ -18683,7 +18651,7 @@
 #define SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK 0x1full
 #define SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_INPLACE (SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK << SHUB2_XNIILB_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_SHIFT)
 
-/* xniilb_fr_ni0_intra_flow_credit: unknown64, reset 0x0 */
+/* xniilb_fr_ni0_intra_flow_credit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_FR_NI0_INTRA_FLOW_CREDIT        0x500302b0
 #define SHUB2_XNIILB_FR_NI0_INTRA_FLOW_CREDIT_VC2_CAP_SHIFT 40 /* established */
@@ -18706,7 +18674,7 @@
 #define SHUB2_XNIILB_FR_NI0_INTRA_FLOW_CREDIT_VC0_TEST_MASK 0x7full
 #define SHUB2_XNIILB_FR_NI0_INTRA_FLOW_CREDIT_VC0_TEST_INPLACE (SHUB2_XNIILB_FR_NI0_INTRA_FLOW_CREDIT_VC0_TEST_MASK << SHUB2_XNIILB_FR_NI0_INTRA_FLOW_CREDIT_VC0_TEST_SHIFT)
 
-/* xniilb_fr_ni1_intra_flow_credit: unknown64, reset 0x0 */
+/* xniilb_fr_ni1_intra_flow_credit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_FR_NI1_INTRA_FLOW_CREDIT        0x500302c0
 #define SHUB2_XNIILB_FR_NI1_INTRA_FLOW_CREDIT_VC2_CAP_SHIFT 40 /* established */
@@ -18729,7 +18697,7 @@
 #define SHUB2_XNIILB_FR_NI1_INTRA_FLOW_CREDIT_VC0_TEST_MASK 0x7full
 #define SHUB2_XNIILB_FR_NI1_INTRA_FLOW_CREDIT_VC0_TEST_INPLACE (SHUB2_XNIILB_FR_NI1_INTRA_FLOW_CREDIT_VC0_TEST_MASK << SHUB2_XNIILB_FR_NI1_INTRA_FLOW_CREDIT_VC0_TEST_SHIFT)
 
-/* xniilb_fr_iilb_intra_flow_credit: unknown64, reset 0x0 */
+/* xniilb_fr_iilb_intra_flow_credit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_FR_IILB_INTRA_FLOW_CREDIT       0x500302d0
 /* established */
@@ -18756,7 +18724,7 @@
 #define SHUB2_XNIILB_FR_IILB_INTRA_FLOW_CREDIT_VC0_TEST_MASK 0x7full
 #define SHUB2_XNIILB_FR_IILB_INTRA_FLOW_CREDIT_VC0_TEST_INPLACE (SHUB2_XNIILB_FR_IILB_INTRA_FLOW_CREDIT_VC0_TEST_MASK << SHUB2_XNIILB_FR_IILB_INTRA_FLOW_CREDIT_VC0_TEST_SHIFT)
 
-/* xniilb_fr_md_intra_flow_credit: unknown64, reset 0x0 */
+/* xniilb_fr_md_intra_flow_credit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_FR_MD_INTRA_FLOW_CREDIT         0x500302e0
 #define SHUB2_XNIILB_FR_MD_INTRA_FLOW_CREDIT_VC2_CAP_SHIFT 40 /* established */
@@ -18778,7 +18746,7 @@
 #define SHUB2_XNIILB_FR_MD_INTRA_FLOW_CREDIT_VC0_TEST_MASK 0x7full
 #define SHUB2_XNIILB_FR_MD_INTRA_FLOW_CREDIT_VC0_TEST_INPLACE (SHUB2_XNIILB_FR_MD_INTRA_FLOW_CREDIT_VC0_TEST_MASK << SHUB2_XNIILB_FR_MD_INTRA_FLOW_CREDIT_VC0_TEST_SHIFT)
 
-/* xniilb_fr_pi_intra_flow_credit: unknown64, reset 0x0 */
+/* xniilb_fr_pi_intra_flow_credit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_FR_PI_INTRA_FLOW_CREDIT         0x500302f0
 #define SHUB2_XNIILB_FR_PI_INTRA_FLOW_CREDIT_VC2_CAP_SHIFT 40 /* established */
@@ -18832,21 +18800,21 @@
 #define SHUB2_XNIILB_LB_FIFO_CREDIT_CNT_VC0_DYN_MASK 0x3full
 #define SHUB2_XNIILB_LB_FIFO_CREDIT_CNT_VC0_DYN_INPLACE (SHUB2_XNIILB_LB_FIFO_CREDIT_CNT_VC0_DYN_MASK << SHUB2_XNIILB_LB_FIFO_CREDIT_CNT_VC0_DYN_SHIFT)
 
-/* xniilb_arb_config_si: unknown64, reset 0x0 */
+/* xniilb_arb_config_si: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_ARB_CONFIG_SI                   0x50030320
 #define SHUB2_XNIILB_ARB_CONFIG_SI_ENABLE_FULL_BYP_SI_SHIFT 4 /* established */
 #define SHUB2_XNIILB_ARB_CONFIG_SI_ENABLE_FULL_BYP_SI_MASK 0x1ull
 #define SHUB2_XNIILB_ARB_CONFIG_SI_ENABLE_FULL_BYP_SI_INPLACE (SHUB2_XNIILB_ARB_CONFIG_SI_ENABLE_FULL_BYP_SI_MASK << SHUB2_XNIILB_ARB_CONFIG_SI_ENABLE_FULL_BYP_SI_SHIFT)
 
-/* xniilb_arb_config_so: unknown64, reset 0x0 */
+/* xniilb_arb_config_so: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_ARB_CONFIG_SO                   0x50030330
 #define SHUB2_XNIILB_ARB_CONFIG_SO_ENABLE_FULL_BYP_SO_SHIFT 4 /* established */
 #define SHUB2_XNIILB_ARB_CONFIG_SO_ENABLE_FULL_BYP_SO_MASK 0x1ull
 #define SHUB2_XNIILB_ARB_CONFIG_SO_ENABLE_FULL_BYP_SO_INPLACE (SHUB2_XNIILB_ARB_CONFIG_SO_ENABLE_FULL_BYP_SO_MASK << SHUB2_XNIILB_ARB_CONFIG_SO_ENABLE_FULL_BYP_SO_SHIFT)
 
-/* xniilb_age_wrap0: unknown64, reset 0x0 */
+/* xniilb_age_wrap0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_AGE_WRAP0                       0x50030340
 #define SHUB2_XNIILB_AGE_WRAP0_SRC1_VC1_SI_SHIFT     24 /* established */
@@ -18862,7 +18830,7 @@
 #define SHUB2_XNIILB_AGE_WRAP0_SRC0_VC0_SI_MASK      0xffull
 #define SHUB2_XNIILB_AGE_WRAP0_SRC0_VC0_SI_INPLACE (SHUB2_XNIILB_AGE_WRAP0_SRC0_VC0_SI_MASK << SHUB2_XNIILB_AGE_WRAP0_SRC0_VC0_SI_SHIFT)
 
-/* xniilb_age_wrap1: unknown64, reset 0x0 */
+/* xniilb_age_wrap1: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_AGE_WRAP1                       0x50030350
 #define SHUB2_XNIILB_AGE_WRAP1_SRC2_VC1_SO_SHIFT     40 /* established */
@@ -18884,7 +18852,7 @@
 #define SHUB2_XNIILB_AGE_WRAP1_SRC0_VC0_SO_MASK      0xffull
 #define SHUB2_XNIILB_AGE_WRAP1_SRC0_VC0_SO_INPLACE (SHUB2_XNIILB_AGE_WRAP1_SRC0_VC0_SO_MASK << SHUB2_XNIILB_AGE_WRAP1_SRC0_VC0_SO_SHIFT)
 
-/* xniilb_age_wrap2: unknown64, reset 0x0 */
+/* xniilb_age_wrap2: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_AGE_WRAP2                       0x50030360
 #define SHUB2_XNIILB_AGE_WRAP2_SRC6_VC1_SO_SHIFT     56 /* established */
@@ -18912,7 +18880,7 @@
 #define SHUB2_XNIILB_AGE_WRAP2_SRC3_VC0_SO_MASK      0xffull
 #define SHUB2_XNIILB_AGE_WRAP2_SRC3_VC0_SO_INPLACE (SHUB2_XNIILB_AGE_WRAP2_SRC3_VC0_SO_MASK << SHUB2_XNIILB_AGE_WRAP2_SRC3_VC0_SO_SHIFT)
 
-/* xnni0_to_iilb_intra_flow_debit: unknown64, reset 0x0 */
+/* xnni0_to_iilb_intra_flow_debit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_TO_IILB_INTRA_FLOW_DEBIT         0x50030400
 #define SHUB2_XNNI0_TO_IILB_INTRA_FLOW_DEBIT_VC2_CAP_SHIFT 56 /* established */
@@ -18944,7 +18912,7 @@
 #define SHUB2_XNNI0_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNNI0_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNNI0_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNNI0_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnni0_to_pi_intra_flow_sic_debit_vc0: unknown64, reset 0x0 */
+/* xnni0_to_pi_intra_flow_sic_debit_vc0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0   0x50030410
 /* established */
@@ -18972,7 +18940,7 @@
 #define SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK 0x1full
 #define SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnni0_to_pi_intra_flow_sic_debit_vc2: unknown64, reset 0x0 */
+/* xnni0_to_pi_intra_flow_sic_debit_vc2: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2   0x50030420
 /* established */
@@ -19000,7 +18968,7 @@
 #define SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK 0x1full
 #define SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_INPLACE (SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK << SHUB2_XNNI0_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_SHIFT)
 
-/* xnni0_to_md_intra_flow_sic_debit_vc0: unknown64, reset 0x0 */
+/* xnni0_to_md_intra_flow_sic_debit_vc0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0   0x50030430
 /* established */
@@ -19028,7 +18996,7 @@
 #define SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK 0x1full
 #define SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnni0_to_md_intra_flow_sic_debit_vc2: unknown64, reset 0x0 */
+/* xnni0_to_md_intra_flow_sic_debit_vc2: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2   0x50030440
 /* established */
@@ -19056,7 +19024,7 @@
 #define SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK 0x1full
 #define SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_INPLACE (SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK << SHUB2_XNNI0_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_SHIFT)
 
-/* xnni0_0_intrani_flow: unknown64, reset 0x0 */
+/* xnni0_0_intrani_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_0_INTRANI_FLOW                   0x50030450
 #define SHUB2_XNNI0_0_INTRANI_FLOW_VC0_CAP_SHIFT     32 /* established */
@@ -19073,7 +19041,7 @@
 #define SHUB2_XNNI0_0_INTRANI_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNNI0_0_INTRANI_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNNI0_0_INTRANI_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNNI0_0_INTRANI_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnni0_1_intrani_flow: unknown64, reset 0x0 */
+/* xnni0_1_intrani_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_1_INTRANI_FLOW                   0x50030460
 #define SHUB2_XNNI0_1_INTRANI_FLOW_VC1_CAP_SHIFT     32 /* established */
@@ -19090,7 +19058,7 @@
 #define SHUB2_XNNI0_1_INTRANI_FLOW_DEBIT_VC1_WITHHOLD_MASK 0x3full
 #define SHUB2_XNNI0_1_INTRANI_FLOW_DEBIT_VC1_WITHHOLD_INPLACE (SHUB2_XNNI0_1_INTRANI_FLOW_DEBIT_VC1_WITHHOLD_MASK << SHUB2_XNNI0_1_INTRANI_FLOW_DEBIT_VC1_WITHHOLD_SHIFT)
 
-/* xnni0_2_intrani_flow: unknown64, reset 0x0 */
+/* xnni0_2_intrani_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_2_INTRANI_FLOW                   0x50030470
 #define SHUB2_XNNI0_2_INTRANI_FLOW_VC2_CAP_SHIFT     32 /* established */
@@ -19107,7 +19075,7 @@
 #define SHUB2_XNNI0_2_INTRANI_FLOW_DEBIT_VC2_WITHHOLD_MASK 0x3full
 #define SHUB2_XNNI0_2_INTRANI_FLOW_DEBIT_VC2_WITHHOLD_INPLACE (SHUB2_XNNI0_2_INTRANI_FLOW_DEBIT_VC2_WITHHOLD_MASK << SHUB2_XNNI0_2_INTRANI_FLOW_DEBIT_VC2_WITHHOLD_SHIFT)
 
-/* xnni0_3_intrani_flow: unknown64, reset 0x0 */
+/* xnni0_3_intrani_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_3_INTRANI_FLOW                   0x50030480
 #define SHUB2_XNNI0_3_INTRANI_FLOW_VC3_CAP_SHIFT     32 /* established */
@@ -19137,7 +19105,7 @@
  * local window (add 0x2_0000_0000); the name is the PROM's own register-name
  * table, not Linux.
  */
-/* xnni0_vcswitch_flow: rw64, reset 0x0 */
+/* xnni0_vcswitch_flow: rw64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_VCSWITCH_FLOW                    0x50030490
 #define SHUB2_XNNI0_VCSWITCH_FLOW_COUNT              2
@@ -19159,7 +19127,7 @@
 #define SHUB2_XNNI0_VCSWITCH_FLOW_NI_VCFIFO_DATELINE_SWITCH_MASK 0x1ull
 #define SHUB2_XNNI0_VCSWITCH_FLOW_NI_VCFIFO_DATELINE_SWITCH_INPLACE (SHUB2_XNNI0_VCSWITCH_FLOW_NI_VCFIFO_DATELINE_SWITCH_MASK << SHUB2_XNNI0_VCSWITCH_FLOW_NI_VCFIFO_DATELINE_SWITCH_SHIFT)
 
-/* xnni0_timer_reg: unknown64, reset 0x0 */
+/* xnni0_timer_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_TIMER_REG                        0x500304a0
 #define SHUB2_XNNI0_TIMER_REG_QUEUECNTENABLE_REG_SHIFT 34 /* established */
@@ -19175,7 +19143,7 @@
 #define SHUB2_XNNI0_TIMER_REG_TIMEOUT_REG_MASK       0xffffffffull
 #define SHUB2_XNNI0_TIMER_REG_TIMEOUT_REG_INPLACE (SHUB2_XNNI0_TIMER_REG_TIMEOUT_REG_MASK << SHUB2_XNNI0_TIMER_REG_TIMEOUT_REG_SHIFT)
 
-/* xnni0_iilb_tailto: unknown64, reset 0x0 */
+/* xnni0_iilb_tailto: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_IILB_TAILTO                      0x500304b0
 #define SHUB2_XNNI0_IILB_TAILTO_VC3_CAP_SHIFT        60 /* established */
@@ -19215,7 +19183,7 @@
 #define SHUB2_XNNI0_IILB_TAILTO_VC0_LIMIT_MASK       0xfull
 #define SHUB2_XNNI0_IILB_TAILTO_VC0_LIMIT_INPLACE (SHUB2_XNNI0_IILB_TAILTO_VC0_LIMIT_MASK << SHUB2_XNNI0_IILB_TAILTO_VC0_LIMIT_SHIFT)
 
-/* xnni0_ni_tailto: unknown64, reset 0x0 */
+/* xnni0_ni_tailto: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_NI_TAILTO                        0x500304c0
 #define SHUB2_XNNI0_NI_TAILTO_VC3_CAP_SHIFT          60 /* established */
@@ -19255,7 +19223,7 @@
 #define SHUB2_XNNI0_NI_TAILTO_VC0_LIMIT_MASK         0xfull
 #define SHUB2_XNNI0_NI_TAILTO_VC0_LIMIT_INPLACE (SHUB2_XNNI0_NI_TAILTO_VC0_LIMIT_MASK << SHUB2_XNNI0_NI_TAILTO_VC0_LIMIT_SHIFT)
 
-/* xnni0_pi_tailto: unknown64, reset 0x0 */
+/* xnni0_pi_tailto: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_PI_TAILTO                        0x500304d0
 #define SHUB2_XNNI0_PI_TAILTO_VC3_CAP_SHIFT          60 /* established */
@@ -19295,7 +19263,7 @@
 #define SHUB2_XNNI0_PI_TAILTO_VC0_LIMIT_MASK         0xfull
 #define SHUB2_XNNI0_PI_TAILTO_VC0_LIMIT_INPLACE (SHUB2_XNNI0_PI_TAILTO_VC0_LIMIT_MASK << SHUB2_XNNI0_PI_TAILTO_VC0_LIMIT_SHIFT)
 
-/* xnni0_md_tailto: unknown64, reset 0x0 */
+/* xnni0_md_tailto: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_MD_TAILTO                        0x500304e0
 #define SHUB2_XNNI0_MD_TAILTO_VC3_CAP_SHIFT          60 /* established */
@@ -19335,7 +19303,7 @@
 #define SHUB2_XNNI0_MD_TAILTO_VC0_LIMIT_MASK         0xfull
 #define SHUB2_XNNI0_MD_TAILTO_VC0_LIMIT_INPLACE (SHUB2_XNNI0_MD_TAILTO_VC0_LIMIT_MASK << SHUB2_XNNI0_MD_TAILTO_VC0_LIMIT_SHIFT)
 
-/* xnni0_ni_tailto_support: unknown64, reset 0x0 */
+/* xnni0_ni_tailto_support: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_NI_TAILTO_SUPPORT                0x500304f0
 /* established */
@@ -19343,7 +19311,7 @@
 #define SHUB2_XNNI0_NI_TAILTO_SUPPORT_INJECT_TAIL_ENABLE_MASK 0x1ull
 #define SHUB2_XNNI0_NI_TAILTO_SUPPORT_INJECT_TAIL_ENABLE_INPLACE (SHUB2_XNNI0_NI_TAILTO_SUPPORT_INJECT_TAIL_ENABLE_MASK << SHUB2_XNNI0_NI_TAILTO_SUPPORT_INJECT_TAIL_ENABLE_SHIFT)
 
-/* xnni0_deadlck_flow: unknown64, reset 0x0 */
+/* xnni0_deadlck_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_DEADLCK_FLOW                     0x50030500
 #define SHUB2_XNNI0_DEADLCK_FLOW_VC3_CAP_SHIFT       60 /* established */
@@ -19383,7 +19351,7 @@
 #define SHUB2_XNNI0_DEADLCK_FLOW_VC0_LIMIT_MASK      0xfull
 #define SHUB2_XNNI0_DEADLCK_FLOW_VC0_LIMIT_INPLACE (SHUB2_XNNI0_DEADLCK_FLOW_VC0_LIMIT_MASK << SHUB2_XNNI0_DEADLCK_FLOW_VC0_LIMIT_SHIFT)
 
-/* xnni0_deadlck_flow_support: unknown64, reset 0x0 */
+/* xnni0_deadlck_flow_support: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_DEADLCK_FLOW_SUPPORT             0x50030510
 #define SHUB2_XNNI0_DEADLCK_FLOW_SUPPORT_FLUSH_ENABLE_SHIFT 0 /* established */
@@ -19398,7 +19366,7 @@
  * fields are not decoded. Plain 64-bit storage satisfies it. Offset in the
  * local window (add 0x2_0000_0000).
  */
-/* xnni_reg_5003_0520: rw64, reset 0x0 */
+/* xnni_reg_5003_0520: rw64, reset unknown */
 /* established */
 #define SHUB2_XNNI_REG_5003_0520                     0x50030520
 #define SHUB2_XNNI_REG_5003_0520_COUNT               2
@@ -19410,7 +19378,7 @@
 #define SHUB2_XNNI_REG_5003_0520_REQUEST_INJECT_MASK 0xffull
 #define SHUB2_XNNI_REG_5003_0520_REQUEST_INJECT_INPLACE (SHUB2_XNNI_REG_5003_0520_REQUEST_INJECT_MASK << SHUB2_XNNI_REG_5003_0520_REQUEST_INJECT_SHIFT)
 
-/* xnni0_network_age: unknown64, reset 0x0 */
+/* xnni0_network_age: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_NETWORK_AGE                      0x50030530
 /* established */
@@ -19436,7 +19404,7 @@
 #define SHUB2_XNNI0_NETWORK_AGE_FR_MMR_MUX_SEL0_MASK 0x1full
 #define SHUB2_XNNI0_NETWORK_AGE_FR_MMR_MUX_SEL0_INPLACE (SHUB2_XNNI0_NETWORK_AGE_FR_MMR_MUX_SEL0_MASK << SHUB2_XNNI0_NETWORK_AGE_FR_MMR_MUX_SEL0_SHIFT)
 
-/* xnni0_arb_config: unknown64, reset 0x0 */
+/* xnni0_arb_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_ARB_CONFIG                       0x50030540
 #define SHUB2_XNNI0_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_SHIFT 4 /* established */
@@ -19455,7 +19423,7 @@
 #define SHUB2_XNNI0_ARB_CONFIG_EN_THROT_SRC0_MASK    0x1ull
 #define SHUB2_XNNI0_ARB_CONFIG_EN_THROT_SRC0_INPLACE (SHUB2_XNNI0_ARB_CONFIG_EN_THROT_SRC0_MASK << SHUB2_XNNI0_ARB_CONFIG_EN_THROT_SRC0_SHIFT)
 
-/* xnni0_local_age0: unknown64, reset 0x0 */
+/* xnni0_local_age0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_LOCAL_AGE0                       0x50030550
 #define SHUB2_XNNI0_LOCAL_AGE0_AGE_WRAP_SRC1_VC3_SHIFT 56 /* established */
@@ -19483,7 +19451,7 @@
 #define SHUB2_XNNI0_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_MASK 0xffull
 #define SHUB2_XNNI0_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_INPLACE (SHUB2_XNNI0_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_MASK << SHUB2_XNNI0_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_SHIFT)
 
-/* xnni0_local_age1: unknown64, reset 0x0 */
+/* xnni0_local_age1: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_LOCAL_AGE1                       0x50030560
 #define SHUB2_XNNI0_LOCAL_AGE1_AGE_WRAP_SRC3_VC3_SHIFT 56 /* established */
@@ -19511,7 +19479,7 @@
 #define SHUB2_XNNI0_LOCAL_AGE1_AGE_WRAP_SRC2_VC0_MASK 0xffull
 #define SHUB2_XNNI0_LOCAL_AGE1_AGE_WRAP_SRC2_VC0_INPLACE (SHUB2_XNNI0_LOCAL_AGE1_AGE_WRAP_SRC2_VC0_MASK << SHUB2_XNNI0_LOCAL_AGE1_AGE_WRAP_SRC2_VC0_SHIFT)
 
-/* xnni0_queue_cntr: unknown64, reset 0x0 */
+/* xnni0_queue_cntr: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI0_QUEUE_CNTR                       0x50030570
 #define SHUB2_XNNI0_QUEUE_CNTR_LAST_USED_VC3_SHIFT   56 /* established */
@@ -19539,7 +19507,7 @@
 #define SHUB2_XNNI0_QUEUE_CNTR_DYNAMIC_VC0_MASK      0x3full
 #define SHUB2_XNNI0_QUEUE_CNTR_DYNAMIC_VC0_INPLACE (SHUB2_XNNI0_QUEUE_CNTR_DYNAMIC_VC0_MASK << SHUB2_XNNI0_QUEUE_CNTR_DYNAMIC_VC0_SHIFT)
 
-/* xnni1_to_iilb_intra_flow_debit: unknown64, reset 0x0 */
+/* xnni1_to_iilb_intra_flow_debit: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_TO_IILB_INTRA_FLOW_DEBIT         0x50030600
 #define SHUB2_XNNI1_TO_IILB_INTRA_FLOW_DEBIT_VC2_CAP_SHIFT 56 /* established */
@@ -19571,7 +19539,7 @@
 #define SHUB2_XNNI1_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNNI1_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNNI1_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNNI1_TO_IILB_INTRA_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnni1_to_pi_intra_flow_sic_debit_vc0: unknown64, reset 0x0 */
+/* xnni1_to_pi_intra_flow_sic_debit_vc0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0   0x50030610
 /* established */
@@ -19599,7 +19567,7 @@
 #define SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK 0x1full
 #define SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnni1_to_pi_intra_flow_sic_debit_vc2: unknown64, reset 0x0 */
+/* xnni1_to_pi_intra_flow_sic_debit_vc2: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2   0x50030620
 /* established */
@@ -19627,7 +19595,7 @@
 #define SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK 0x1full
 #define SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_INPLACE (SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK << SHUB2_XNNI1_TO_PI_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_SHIFT)
 
-/* xnni1_to_md_intra_flow_sic_debit_vc0: unknown64, reset 0x0 */
+/* xnni1_to_md_intra_flow_sic_debit_vc0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0   0x50030630
 /* established */
@@ -19655,7 +19623,7 @@
 #define SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK 0x1full
 #define SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnni1_to_md_intra_flow_sic_debit_vc2: unknown64, reset 0x0 */
+/* xnni1_to_md_intra_flow_sic_debit_vc2: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2   0x50030640
 /* established */
@@ -19683,7 +19651,7 @@
 #define SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK 0x1full
 #define SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_INPLACE (SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_MASK << SHUB2_XNNI1_TO_MD_INTRA_FLOW_SIC_DEBIT_VC2_WITHHOLD_SHIFT)
 
-/* xnni1_0_intrani_flow: unknown64, reset 0x0 */
+/* xnni1_0_intrani_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_0_INTRANI_FLOW                   0x50030650
 #define SHUB2_XNNI1_0_INTRANI_FLOW_VC0_CAP_SHIFT     32 /* established */
@@ -19700,7 +19668,7 @@
 #define SHUB2_XNNI1_0_INTRANI_FLOW_DEBIT_VC0_WITHHOLD_MASK 0x3full
 #define SHUB2_XNNI1_0_INTRANI_FLOW_DEBIT_VC0_WITHHOLD_INPLACE (SHUB2_XNNI1_0_INTRANI_FLOW_DEBIT_VC0_WITHHOLD_MASK << SHUB2_XNNI1_0_INTRANI_FLOW_DEBIT_VC0_WITHHOLD_SHIFT)
 
-/* xnni1_1_intrani_flow: unknown64, reset 0x0 */
+/* xnni1_1_intrani_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_1_INTRANI_FLOW                   0x50030660
 #define SHUB2_XNNI1_1_INTRANI_FLOW_VC1_CAP_SHIFT     32 /* established */
@@ -19717,7 +19685,7 @@
 #define SHUB2_XNNI1_1_INTRANI_FLOW_DEBIT_VC1_WITHHOLD_MASK 0x3full
 #define SHUB2_XNNI1_1_INTRANI_FLOW_DEBIT_VC1_WITHHOLD_INPLACE (SHUB2_XNNI1_1_INTRANI_FLOW_DEBIT_VC1_WITHHOLD_MASK << SHUB2_XNNI1_1_INTRANI_FLOW_DEBIT_VC1_WITHHOLD_SHIFT)
 
-/* xnni1_2_intrani_flow: unknown64, reset 0x0 */
+/* xnni1_2_intrani_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_2_INTRANI_FLOW                   0x50030670
 #define SHUB2_XNNI1_2_INTRANI_FLOW_VC2_CAP_SHIFT     32 /* established */
@@ -19734,7 +19702,7 @@
 #define SHUB2_XNNI1_2_INTRANI_FLOW_DEBIT_VC2_WITHHOLD_MASK 0x3full
 #define SHUB2_XNNI1_2_INTRANI_FLOW_DEBIT_VC2_WITHHOLD_INPLACE (SHUB2_XNNI1_2_INTRANI_FLOW_DEBIT_VC2_WITHHOLD_MASK << SHUB2_XNNI1_2_INTRANI_FLOW_DEBIT_VC2_WITHHOLD_SHIFT)
 
-/* xnni1_3_intrani_flow: unknown64, reset 0x0 */
+/* xnni1_3_intrani_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_3_INTRANI_FLOW                   0x50030680
 #define SHUB2_XNNI1_3_INTRANI_FLOW_VC3_CAP_SHIFT     32 /* established */
@@ -19751,7 +19719,7 @@
 #define SHUB2_XNNI1_3_INTRANI_FLOW_DEBIT_VC3_WITHHOLD_MASK 0x3full
 #define SHUB2_XNNI1_3_INTRANI_FLOW_DEBIT_VC3_WITHHOLD_INPLACE (SHUB2_XNNI1_3_INTRANI_FLOW_DEBIT_VC3_WITHHOLD_MASK << SHUB2_XNNI1_3_INTRANI_FLOW_DEBIT_VC3_WITHHOLD_SHIFT)
 
-/* xnni1_timer_reg: unknown64, reset 0x0 */
+/* xnni1_timer_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_TIMER_REG                        0x500306a0
 #define SHUB2_XNNI1_TIMER_REG_QUEUECNTENABLE_REG_SHIFT 34 /* established */
@@ -19767,7 +19735,7 @@
 #define SHUB2_XNNI1_TIMER_REG_TIMEOUT_REG_MASK       0xffffffffull
 #define SHUB2_XNNI1_TIMER_REG_TIMEOUT_REG_INPLACE (SHUB2_XNNI1_TIMER_REG_TIMEOUT_REG_MASK << SHUB2_XNNI1_TIMER_REG_TIMEOUT_REG_SHIFT)
 
-/* xnni1_iilb_tailto: unknown64, reset 0x0 */
+/* xnni1_iilb_tailto: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_IILB_TAILTO                      0x500306b0
 #define SHUB2_XNNI1_IILB_TAILTO_VC3_CAP_SHIFT        60 /* established */
@@ -19807,7 +19775,7 @@
 #define SHUB2_XNNI1_IILB_TAILTO_VC0_LIMIT_MASK       0xfull
 #define SHUB2_XNNI1_IILB_TAILTO_VC0_LIMIT_INPLACE (SHUB2_XNNI1_IILB_TAILTO_VC0_LIMIT_MASK << SHUB2_XNNI1_IILB_TAILTO_VC0_LIMIT_SHIFT)
 
-/* xnni1_ni_tailto: unknown64, reset 0x0 */
+/* xnni1_ni_tailto: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_NI_TAILTO                        0x500306c0
 #define SHUB2_XNNI1_NI_TAILTO_VC3_CAP_SHIFT          60 /* established */
@@ -19847,7 +19815,7 @@
 #define SHUB2_XNNI1_NI_TAILTO_VC0_LIMIT_MASK         0xfull
 #define SHUB2_XNNI1_NI_TAILTO_VC0_LIMIT_INPLACE (SHUB2_XNNI1_NI_TAILTO_VC0_LIMIT_MASK << SHUB2_XNNI1_NI_TAILTO_VC0_LIMIT_SHIFT)
 
-/* xnni1_pi_tailto: unknown64, reset 0x0 */
+/* xnni1_pi_tailto: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_PI_TAILTO                        0x500306d0
 #define SHUB2_XNNI1_PI_TAILTO_VC3_CAP_SHIFT          60 /* established */
@@ -19887,7 +19855,7 @@
 #define SHUB2_XNNI1_PI_TAILTO_VC0_LIMIT_MASK         0xfull
 #define SHUB2_XNNI1_PI_TAILTO_VC0_LIMIT_INPLACE (SHUB2_XNNI1_PI_TAILTO_VC0_LIMIT_MASK << SHUB2_XNNI1_PI_TAILTO_VC0_LIMIT_SHIFT)
 
-/* xnni1_md_tailto: unknown64, reset 0x0 */
+/* xnni1_md_tailto: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_MD_TAILTO                        0x500306e0
 #define SHUB2_XNNI1_MD_TAILTO_VC3_CAP_SHIFT          60 /* established */
@@ -19927,7 +19895,7 @@
 #define SHUB2_XNNI1_MD_TAILTO_VC0_LIMIT_MASK         0xfull
 #define SHUB2_XNNI1_MD_TAILTO_VC0_LIMIT_INPLACE (SHUB2_XNNI1_MD_TAILTO_VC0_LIMIT_MASK << SHUB2_XNNI1_MD_TAILTO_VC0_LIMIT_SHIFT)
 
-/* xnni1_ni_tailto_support: unknown64, reset 0x0 */
+/* xnni1_ni_tailto_support: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_NI_TAILTO_SUPPORT                0x500306f0
 /* established */
@@ -19935,7 +19903,7 @@
 #define SHUB2_XNNI1_NI_TAILTO_SUPPORT_INJECT_TAIL_ENABLE_MASK 0x1ull
 #define SHUB2_XNNI1_NI_TAILTO_SUPPORT_INJECT_TAIL_ENABLE_INPLACE (SHUB2_XNNI1_NI_TAILTO_SUPPORT_INJECT_TAIL_ENABLE_MASK << SHUB2_XNNI1_NI_TAILTO_SUPPORT_INJECT_TAIL_ENABLE_SHIFT)
 
-/* xnni1_deadlck_flow: unknown64, reset 0x0 */
+/* xnni1_deadlck_flow: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_DEADLCK_FLOW                     0x50030700
 #define SHUB2_XNNI1_DEADLCK_FLOW_VC3_CAP_SHIFT       60 /* established */
@@ -19975,14 +19943,14 @@
 #define SHUB2_XNNI1_DEADLCK_FLOW_VC0_LIMIT_MASK      0xfull
 #define SHUB2_XNNI1_DEADLCK_FLOW_VC0_LIMIT_INPLACE (SHUB2_XNNI1_DEADLCK_FLOW_VC0_LIMIT_MASK << SHUB2_XNNI1_DEADLCK_FLOW_VC0_LIMIT_SHIFT)
 
-/* xnni1_deadlck_flow_support: unknown64, reset 0x0 */
+/* xnni1_deadlck_flow_support: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_DEADLCK_FLOW_SUPPORT             0x50030710
 #define SHUB2_XNNI1_DEADLCK_FLOW_SUPPORT_FLUSH_ENABLE_SHIFT 0 /* established */
 #define SHUB2_XNNI1_DEADLCK_FLOW_SUPPORT_FLUSH_ENABLE_MASK 0x1ull
 #define SHUB2_XNNI1_DEADLCK_FLOW_SUPPORT_FLUSH_ENABLE_INPLACE (SHUB2_XNNI1_DEADLCK_FLOW_SUPPORT_FLUSH_ENABLE_MASK << SHUB2_XNNI1_DEADLCK_FLOW_SUPPORT_FLUSH_ENABLE_SHIFT)
 
-/* xnni1_network_age: unknown64, reset 0x0 */
+/* xnni1_network_age: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_NETWORK_AGE                      0x50030730
 /* established */
@@ -20008,7 +19976,7 @@
 #define SHUB2_XNNI1_NETWORK_AGE_FR_MMR_MUX_SEL0_MASK 0x1full
 #define SHUB2_XNNI1_NETWORK_AGE_FR_MMR_MUX_SEL0_INPLACE (SHUB2_XNNI1_NETWORK_AGE_FR_MMR_MUX_SEL0_MASK << SHUB2_XNNI1_NETWORK_AGE_FR_MMR_MUX_SEL0_SHIFT)
 
-/* xnni1_arb_config: unknown64, reset 0x0 */
+/* xnni1_arb_config: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_ARB_CONFIG                       0x50030740
 #define SHUB2_XNNI1_ARB_CONFIG_ENABLE_SYNC_BYPASS_IN_SHIFT 4 /* established */
@@ -20027,7 +19995,7 @@
 #define SHUB2_XNNI1_ARB_CONFIG_EN_THROT_SRC0_MASK    0x1ull
 #define SHUB2_XNNI1_ARB_CONFIG_EN_THROT_SRC0_INPLACE (SHUB2_XNNI1_ARB_CONFIG_EN_THROT_SRC0_MASK << SHUB2_XNNI1_ARB_CONFIG_EN_THROT_SRC0_SHIFT)
 
-/* xnni1_local_age0: unknown64, reset 0x0 */
+/* xnni1_local_age0: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_LOCAL_AGE0                       0x50030750
 #define SHUB2_XNNI1_LOCAL_AGE0_AGE_WRAP_SRC1_VC3_SHIFT 56 /* established */
@@ -20055,7 +20023,7 @@
 #define SHUB2_XNNI1_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_MASK 0xffull
 #define SHUB2_XNNI1_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_INPLACE (SHUB2_XNNI1_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_MASK << SHUB2_XNNI1_LOCAL_AGE0_AGE_WRAP_SRC0_VC0_SHIFT)
 
-/* xnni1_local_age1: unknown64, reset 0x0 */
+/* xnni1_local_age1: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_LOCAL_AGE1                       0x50030760
 #define SHUB2_XNNI1_LOCAL_AGE1_AGE_WRAP_SRC3_VC3_SHIFT 56 /* established */
@@ -20083,7 +20051,7 @@
 #define SHUB2_XNNI1_LOCAL_AGE1_AGE_WRAP_SRC2_VC0_MASK 0xffull
 #define SHUB2_XNNI1_LOCAL_AGE1_AGE_WRAP_SRC2_VC0_INPLACE (SHUB2_XNNI1_LOCAL_AGE1_AGE_WRAP_SRC2_VC0_MASK << SHUB2_XNNI1_LOCAL_AGE1_AGE_WRAP_SRC2_VC0_SHIFT)
 
-/* xnni1_queue_cntr: unknown64, reset 0x0 */
+/* xnni1_queue_cntr: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNNI1_QUEUE_CNTR                       0x50030770
 #define SHUB2_XNNI1_QUEUE_CNTR_LAST_USED_VC3_SHIFT   56 /* established */
@@ -21322,7 +21290,7 @@
 #define SHUB2_XN_NI1_MD_CMP_HDR_ENABLE1_ENABLE_MASK  0xffffffffffffffffull
 #define SHUB2_XN_NI1_MD_CMP_HDR_ENABLE1_ENABLE_INPLACE (SHUB2_XN_NI1_MD_CMP_HDR_ENABLE1_ENABLE_MASK << SHUB2_XN_NI1_MD_CMP_HDR_ENABLE1_ENABLE_SHIFT)
 
-/* xnpi_ecc_inj_reg: unknown64, reset 0x0 */
+/* xnpi_ecc_inj_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_ECC_INJ_REG                       0x50032000
 #define SHUB2_XNPI_ECC_INJ_REG_DATA_CB_CONT3_SHIFT   63 /* established */
@@ -21386,35 +21354,35 @@
 #define SHUB2_XNPI_ECC_INJ_REG_BYTE0_MASK            0xffull
 #define SHUB2_XNPI_ECC_INJ_REG_BYTE0_INPLACE (SHUB2_XNPI_ECC_INJ_REG_BYTE0_MASK << SHUB2_XNPI_ECC_INJ_REG_BYTE0_SHIFT)
 
-/* xnpi_ecc0_inj_mask_reg: unknown64, reset 0x0 */
+/* xnpi_ecc0_inj_mask_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_ECC0_INJ_MASK_REG                 0x50032010
 #define SHUB2_XNPI_ECC0_INJ_MASK_REG_MASK_ECC0_SHIFT 0 /* established */
 #define SHUB2_XNPI_ECC0_INJ_MASK_REG_MASK_ECC0_MASK  0xffffffffffffffffull
 #define SHUB2_XNPI_ECC0_INJ_MASK_REG_MASK_ECC0_INPLACE (SHUB2_XNPI_ECC0_INJ_MASK_REG_MASK_ECC0_MASK << SHUB2_XNPI_ECC0_INJ_MASK_REG_MASK_ECC0_SHIFT)
 
-/* xnpi_ecc1_inj_mask_reg: unknown64, reset 0x0 */
+/* xnpi_ecc1_inj_mask_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_ECC1_INJ_MASK_REG                 0x50032020
 #define SHUB2_XNPI_ECC1_INJ_MASK_REG_MASK_ECC1_SHIFT 0 /* established */
 #define SHUB2_XNPI_ECC1_INJ_MASK_REG_MASK_ECC1_MASK  0xffffffffffffffffull
 #define SHUB2_XNPI_ECC1_INJ_MASK_REG_MASK_ECC1_INPLACE (SHUB2_XNPI_ECC1_INJ_MASK_REG_MASK_ECC1_MASK << SHUB2_XNPI_ECC1_INJ_MASK_REG_MASK_ECC1_SHIFT)
 
-/* xnpi_ecc2_inj_mask_reg: unknown64, reset 0x0 */
+/* xnpi_ecc2_inj_mask_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_ECC2_INJ_MASK_REG                 0x50032030
 #define SHUB2_XNPI_ECC2_INJ_MASK_REG_MASK_ECC2_SHIFT 0 /* established */
 #define SHUB2_XNPI_ECC2_INJ_MASK_REG_MASK_ECC2_MASK  0xffffffffffffffffull
 #define SHUB2_XNPI_ECC2_INJ_MASK_REG_MASK_ECC2_INPLACE (SHUB2_XNPI_ECC2_INJ_MASK_REG_MASK_ECC2_MASK << SHUB2_XNPI_ECC2_INJ_MASK_REG_MASK_ECC2_SHIFT)
 
-/* xnpi_ecc3_inj_mask_reg: unknown64, reset 0x0 */
+/* xnpi_ecc3_inj_mask_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_ECC3_INJ_MASK_REG                 0x50032040
 #define SHUB2_XNPI_ECC3_INJ_MASK_REG_MASK_ECC3_SHIFT 0 /* established */
 #define SHUB2_XNPI_ECC3_INJ_MASK_REG_MASK_ECC3_MASK  0xffffffffffffffffull
 #define SHUB2_XNPI_ECC3_INJ_MASK_REG_MASK_ECC3_INPLACE (SHUB2_XNPI_ECC3_INJ_MASK_REG_MASK_ECC3_MASK << SHUB2_XNPI_ECC3_INJ_MASK_REG_MASK_ECC3_SHIFT)
 
-/* xnmd_ecc_inj_reg: unknown64, reset 0x0 */
+/* xnmd_ecc_inj_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_ECC_INJ_REG                       0x50032050
 #define SHUB2_XNMD_ECC_INJ_REG_DATA_CB_CONT3_SHIFT   63 /* established */
@@ -21478,35 +21446,35 @@
 #define SHUB2_XNMD_ECC_INJ_REG_BYTE0_MASK            0xffull
 #define SHUB2_XNMD_ECC_INJ_REG_BYTE0_INPLACE (SHUB2_XNMD_ECC_INJ_REG_BYTE0_MASK << SHUB2_XNMD_ECC_INJ_REG_BYTE0_SHIFT)
 
-/* xnmd_ecc0_inj_mask_reg: unknown64, reset 0x0 */
+/* xnmd_ecc0_inj_mask_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_ECC0_INJ_MASK_REG                 0x50032060
 #define SHUB2_XNMD_ECC0_INJ_MASK_REG_MASK_ECC0_SHIFT 0 /* established */
 #define SHUB2_XNMD_ECC0_INJ_MASK_REG_MASK_ECC0_MASK  0xffffffffffffffffull
 #define SHUB2_XNMD_ECC0_INJ_MASK_REG_MASK_ECC0_INPLACE (SHUB2_XNMD_ECC0_INJ_MASK_REG_MASK_ECC0_MASK << SHUB2_XNMD_ECC0_INJ_MASK_REG_MASK_ECC0_SHIFT)
 
-/* xnmd_ecc1_inj_mask_reg: unknown64, reset 0x0 */
+/* xnmd_ecc1_inj_mask_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_ECC1_INJ_MASK_REG                 0x50032070
 #define SHUB2_XNMD_ECC1_INJ_MASK_REG_MASK_ECC1_SHIFT 0 /* established */
 #define SHUB2_XNMD_ECC1_INJ_MASK_REG_MASK_ECC1_MASK  0xffffffffffffffffull
 #define SHUB2_XNMD_ECC1_INJ_MASK_REG_MASK_ECC1_INPLACE (SHUB2_XNMD_ECC1_INJ_MASK_REG_MASK_ECC1_MASK << SHUB2_XNMD_ECC1_INJ_MASK_REG_MASK_ECC1_SHIFT)
 
-/* xnmd_ecc2_inj_mask_reg: unknown64, reset 0x0 */
+/* xnmd_ecc2_inj_mask_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_ECC2_INJ_MASK_REG                 0x50032080
 #define SHUB2_XNMD_ECC2_INJ_MASK_REG_MASK_ECC2_SHIFT 0 /* established */
 #define SHUB2_XNMD_ECC2_INJ_MASK_REG_MASK_ECC2_MASK  0xffffffffffffffffull
 #define SHUB2_XNMD_ECC2_INJ_MASK_REG_MASK_ECC2_INPLACE (SHUB2_XNMD_ECC2_INJ_MASK_REG_MASK_ECC2_MASK << SHUB2_XNMD_ECC2_INJ_MASK_REG_MASK_ECC2_SHIFT)
 
-/* xnmd_ecc3_inj_mask_reg: unknown64, reset 0x0 */
+/* xnmd_ecc3_inj_mask_reg: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_ECC3_INJ_MASK_REG                 0x50032090
 #define SHUB2_XNMD_ECC3_INJ_MASK_REG_MASK_ECC3_SHIFT 0 /* established */
 #define SHUB2_XNMD_ECC3_INJ_MASK_REG_MASK_ECC3_MASK  0xffffffffffffffffull
 #define SHUB2_XNMD_ECC3_INJ_MASK_REG_MASK_ECC3_INPLACE (SHUB2_XNMD_ECC3_INJ_MASK_REG_MASK_ECC3_MASK << SHUB2_XNMD_ECC3_INJ_MASK_REG_MASK_ECC3_SHIFT)
 
-/* xnmd_ecc_err_report: unknown64, reset 0x0 */
+/* xnmd_ecc_err_report: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_ECC_ERR_REPORT                    0x500320a0
 #define SHUB2_XNMD_ECC_ERR_REPORT_ECC_DISABLE3_SHIFT 48 /* established */
@@ -22039,7 +22007,7 @@
 #define SHUB2_XN_ERROR_OVERFLOW_ALIAS_NI0_DEBIT_OVERFLOW_MASK 0x1ull
 #define SHUB2_XN_ERROR_OVERFLOW_ALIAS_NI0_DEBIT_OVERFLOW_INPLACE (SHUB2_XN_ERROR_OVERFLOW_ALIAS_NI0_DEBIT_OVERFLOW_MASK << SHUB2_XN_ERROR_OVERFLOW_ALIAS_NI0_DEBIT_OVERFLOW_SHIFT)
 
-/* xn_error_mask: unknown64, reset 0x0 */
+/* xn_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_XN_ERROR_MASK                          0x50040040
 #define SHUB2_XN_ERROR_MASK_XNPI_LUT_ERROR_SHIFT     36 /* established */
@@ -24422,7 +24390,7 @@
 #define SHUB2_XNIILB_ERROR_OVERFLOW_ALIAS_1_UNDERFLOW_IILB_VC0_CREDIT_OUT_MASK 0x1ull
 #define SHUB2_XNIILB_ERROR_OVERFLOW_ALIAS_1_UNDERFLOW_IILB_VC0_CREDIT_OUT_INPLACE (SHUB2_XNIILB_ERROR_OVERFLOW_ALIAS_1_UNDERFLOW_IILB_VC0_CREDIT_OUT_MASK << SHUB2_XNIILB_ERROR_OVERFLOW_ALIAS_1_UNDERFLOW_IILB_VC0_CREDIT_OUT_SHIFT)
 
-/* xniilb_error_mask: unknown64, reset 0x0 */
+/* xniilb_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_ERROR_MASK                      0x50040240
 #define SHUB2_XNIILB_ERROR_MASK_OVERFLOW_LB_FAST_TAIL_SHIFT 62 /* established */
@@ -24654,7 +24622,7 @@
 #define SHUB2_XNIILB_ERROR_MASK_OVERFLOW_IILB_VC0_CREDIT_OUT_MASK 0x1ull
 #define SHUB2_XNIILB_ERROR_MASK_OVERFLOW_IILB_VC0_CREDIT_OUT_INPLACE (SHUB2_XNIILB_ERROR_MASK_OVERFLOW_IILB_VC0_CREDIT_OUT_MASK << SHUB2_XNIILB_ERROR_MASK_OVERFLOW_IILB_VC0_CREDIT_OUT_SHIFT)
 
-/* xniilb_error_mask_1: unknown64, reset 0x0 */
+/* xniilb_error_mask_1: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNIILB_ERROR_MASK_1                    0x50040250
 #define SHUB2_XNIILB_ERROR_MASK_1_LUT_READ_ERROR_SHIFT 59 /* established */
@@ -26288,7 +26256,7 @@
 #define SHUB2_XNPI_ERROR_OVERFLOW_ALIAS_OVERFLOW_VC0_CREDIT_MASK 0x1ull
 #define SHUB2_XNPI_ERROR_OVERFLOW_ALIAS_OVERFLOW_VC0_CREDIT_INPLACE (SHUB2_XNPI_ERROR_OVERFLOW_ALIAS_OVERFLOW_VC0_CREDIT_MASK << SHUB2_XNPI_ERROR_OVERFLOW_ALIAS_OVERFLOW_VC0_CREDIT_SHIFT)
 
-/* xnpi_error_mask: unknown64, reset 0x0 */
+/* xnpi_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNPI_ERROR_MASK                        0x50040340
 /* established */
@@ -27783,7 +27751,7 @@
 #define SHUB2_XNMD_ERROR_OVERFLOW_ALIAS_1_SINGLE_BIT_ERROR0_MASK 0x1ull
 #define SHUB2_XNMD_ERROR_OVERFLOW_ALIAS_1_SINGLE_BIT_ERROR0_INPLACE (SHUB2_XNMD_ERROR_OVERFLOW_ALIAS_1_SINGLE_BIT_ERROR0_MASK << SHUB2_XNMD_ERROR_OVERFLOW_ALIAS_1_SINGLE_BIT_ERROR0_SHIFT)
 
-/* xnmd_error_mask: unknown64, reset 0x0 */
+/* xnmd_error_mask: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_ERROR_MASK                        0x50040440
 /* established */
@@ -27991,7 +27959,7 @@
 #define SHUB2_XNMD_ERROR_MASK_OVERFLOW_VC0_CREDIT_MASK 0x1ull
 #define SHUB2_XNMD_ERROR_MASK_OVERFLOW_VC0_CREDIT_INPLACE (SHUB2_XNMD_ERROR_MASK_OVERFLOW_VC0_CREDIT_MASK << SHUB2_XNMD_ERROR_MASK_OVERFLOW_VC0_CREDIT_SHIFT)
 
-/* xnmd_error_mask_1: unknown64, reset 0x0 */
+/* xnmd_error_mask_1: unknown64, reset unknown */
 /* established */
 #define SHUB2_XNMD_ERROR_MASK_1                      0x50040450
 #define SHUB2_XNMD_ERROR_MASK_1_UNCOR_ERROR3_SHIFT   7 /* established */
@@ -30206,7 +30174,7 @@
 #define SHUB2_NI0_ERROR_OVERFLOW_2_ALIAS_LLP_DEADLOCK_VC0_MASK 0x1ull
 #define SHUB2_NI0_ERROR_OVERFLOW_2_ALIAS_LLP_DEADLOCK_VC0_INPLACE (SHUB2_NI0_ERROR_OVERFLOW_2_ALIAS_LLP_DEADLOCK_VC0_MASK << SHUB2_NI0_ERROR_OVERFLOW_2_ALIAS_LLP_DEADLOCK_VC0_SHIFT)
 
-/* ni0_error_mask_1: unknown64, reset 0x0 */
+/* ni0_error_mask_1: unknown64, reset unknown */
 /* established */
 #define SHUB2_NI0_ERROR_MASK_1                       0x50040540
 #define SHUB2_NI0_ERROR_MASK_1_NI_TAIL_TIMEOUT_VC3_SHIFT 61 /* established */
@@ -30423,7 +30391,7 @@
 #define SHUB2_NI0_ERROR_MASK_1_OVERFLOW_LLP_DEBIT0_MASK 0x1ull
 #define SHUB2_NI0_ERROR_MASK_1_OVERFLOW_LLP_DEBIT0_INPLACE (SHUB2_NI0_ERROR_MASK_1_OVERFLOW_LLP_DEBIT0_MASK << SHUB2_NI0_ERROR_MASK_1_OVERFLOW_LLP_DEBIT0_SHIFT)
 
-/* ni0_error_mask_2: unknown64, reset 0x0 */
+/* ni0_error_mask_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_NI0_ERROR_MASK_2                       0x50040550
 #define SHUB2_NI0_ERROR_MASK_2_DAM_PI_XMIT_MSG_VC3_SHIFT 60 /* established */
@@ -33009,7 +32977,7 @@
 #define SHUB2_NI1_ERROR_OVERFLOW_2_ALIAS_LLP_DEADLOCK_VC0_MASK 0x1ull
 #define SHUB2_NI1_ERROR_OVERFLOW_2_ALIAS_LLP_DEADLOCK_VC0_INPLACE (SHUB2_NI1_ERROR_OVERFLOW_2_ALIAS_LLP_DEADLOCK_VC0_MASK << SHUB2_NI1_ERROR_OVERFLOW_2_ALIAS_LLP_DEADLOCK_VC0_SHIFT)
 
-/* ni1_error_mask_1: unknown64, reset 0x0 */
+/* ni1_error_mask_1: unknown64, reset unknown */
 /* established */
 #define SHUB2_NI1_ERROR_MASK_1                       0x50040640
 #define SHUB2_NI1_ERROR_MASK_1_NI_TAIL_TIMEOUT_VC3_SHIFT 61 /* established */
@@ -33226,7 +33194,7 @@
 #define SHUB2_NI1_ERROR_MASK_1_OVERFLOW_LLP_DEBIT0_MASK 0x1ull
 #define SHUB2_NI1_ERROR_MASK_1_OVERFLOW_LLP_DEBIT0_INPLACE (SHUB2_NI1_ERROR_MASK_1_OVERFLOW_LLP_DEBIT0_MASK << SHUB2_NI1_ERROR_MASK_1_OVERFLOW_LLP_DEBIT0_SHIFT)
 
-/* ni1_error_mask_2: unknown64, reset 0x0 */
+/* ni1_error_mask_2: unknown64, reset unknown */
 /* established */
 #define SHUB2_NI1_ERROR_MASK_2                       0x50040650
 #define SHUB2_NI1_ERROR_MASK_2_DAM_PI_XMIT_MSG_VC3_SHIFT 60 /* established */
