@@ -1,7 +1,7 @@
 // @generated from devices/router_nl4/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1fc2d71c7207f83a671bb2d191363d7ea3f92850b956ec339c9860646cb88da5
+// input sha256 ab07eac23bcd286e59cb2b8be6d18595988e3d297f1e19e8b34535776ec7af1e
 // NUMAlink 4 router (R4): global, local-block and per-port registers, as the SN2 PROM's error and dump tables name them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1136,6 +1136,11 @@ pub mod lb_error_summary {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+}
+/// Write-one-clear alias of lb_error_summary. (established)
+pub mod lb_error_clear {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x2018;
 }
 /// PROM register R4_LB_FIRST_ERROR. Offset and field positions read from the table; role inferred from the names. (established)
 pub mod lb_first_error {
@@ -13093,6 +13098,13 @@ pub mod port_error_summary {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+}
+/// A write clears the port's port_error_summary. One per port A to H. (established)
+pub mod port_error_clear {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x8002208;
+    pub const COUNT: u32 = 8;
+    pub const STRIDE: u64 = 16777216;
 }
 /// PROM register R4_PORTA_FIRST_ERROR; one per port A to H. Offset and field positions read from the table; role inferred from the names. (established)
 pub mod port_first_error {

@@ -381,7 +381,7 @@ inferred from the SHub 2 tables, and the NL4 table has eight ports
 **Insert (`0xffa67220`, slot `0x1c8`; established).** From the chip word: the position pins (bits 47:44, inverted) set the
 router's level bits in the entry. If bit 40 of the word passed in (the `SCRATCH0` word; clear after step 5 above) is set it
 reads `PROTECTION_CONFIG` (`0x1003018`) and keeps bits 21:8; otherwise the id is 0xffff. Read `GLOBAL_PARM0` (`0x10`). For
-each port n = 1 to 8: write 1 to the port's `+0x2208` (error-summary clear) and read `+0x2200` (error summary) into the
+each port n = 1 to 8: write 1 to the port's `+0x2208` (`PORT_ERROR_CLEAR`) and read `+0x2200` (error summary) into the
 port record; the record's link flag is set when chip-word bit `32 + n - 1` (port link-up) is set and bit 0 of the error
 summary is clear.
 

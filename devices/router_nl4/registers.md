@@ -1,7 +1,7 @@
 <!-- generated from devices/router_nl4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1fc2d71c7207f83a671bb2d191363d7ea3f92850b956ec339c9860646cb88da5 -->
+<!-- input sha256 ab07eac23bcd286e59cb2b8be6d18595988e3d297f1e19e8b34535776ec7af1e -->
 
 # NUMAlink 4 router (R4): global, local-block and per-port registers, as the SN2 PROM's error and dump tables name them
 
@@ -46,6 +46,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `asic_first_error` | 0x2000 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `asic_first_error_timestamp` | 0x2008 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `lb_error_summary` | 0x2010 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
+| `lb_error_clear` | 0x2018 | w | 64 |  |  | unknown | established | SGI IST 3.24 register table nl4rtr_01_mmrs.pm; ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/nl4rtr_01_mmrs.pm sha256 c7263dd1ee07ccea060790e7d0313e04ca1a5fdf039217a0e50940bdf8532bb2 |
 | `lb_first_error` | 0x2020 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `lb_error_report_mask` | 0x2030 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `lb_error_detail_1` | 0x2050 | rw | 64 |  |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
@@ -215,6 +216,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `port_error_detail` | 0x8002000 | r | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_error_detail_clear` | 0x8002100 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_error_summary` | 0x8002200 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
+| `port_error_clear` | 0x8002208 | w | 64 | 8 |  | unknown | established | SGI IST 3.24 register table nl4rtr_01_mmrs.pm; ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/nl4rtr_01_mmrs.pm sha256 c7263dd1ee07ccea060790e7d0313e04ca1a5fdf039217a0e50940bdf8532bb2 |
 | `port_first_error` | 0x8002210 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_error_report_mask` | 0x8002218 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
 | `port_test_point_select_512` | 0x8002700 | rw | 64 | 8 |  | unknown | established | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table |
@@ -286,9 +288,9 @@ PROM register R4_STATUS_REV_ID. Offset and field positions read from the table; 
 | 33 | `portb_link_up` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0x1. |
 | 32 | `porta_link_up` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0x1. |
 | 31:28 | `chip_revision` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0x1. |
-| 27:12 | `part_number` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0x1. |
-| 11:1 | `mfg_id` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0x1. |
-| 0 | `force1` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0x1. |
+| 27:12 | `part_number` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0x1. Reads 0x239. |
+| 11:1 | `mfg_id` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0x1. Reads 0x024 (IBM). From the IST register table. |
+| 0 | `force1` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0x1. Reads 1. From the IST register table. |
 
 ### Register `global_parm0`
 
@@ -566,6 +568,10 @@ PROM register R4_LB_ERROR_SUMMARY. Offset and field positions read from the tabl
 | 2 | `req_msg_len_err` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0xb. |
 | 1 | `bad_req_msg` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0xb. |
 | 0 | `req_sb_error` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0xb. |
+
+### Register `lb_error_clear`
+
+Write-one-clear alias of lb_error_summary.
 
 ### Register `lb_first_error`
 
@@ -2914,6 +2920,12 @@ Array of 8 registers, stride 16777216.
 | 2 | `rcv_link_reset` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0xb. |
 | 1 | `rcv_warm_reset` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0xb. |
 | 0 | `power_not_ok` | established |  | SGI SN2 PROM image 10.54: NUMAlink 4 router register description table | Flags 0xb. |
+
+### Register `port_error_clear`
+
+A write clears the port's port_error_summary. One per port A to H.
+
+Array of 8 registers, stride 16777216.
 
 ### Register `port_first_error`
 

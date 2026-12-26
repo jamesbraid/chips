@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "1fc2d71c7207f83a671bb2d191363d7ea3f92850b956ec339c9860646cb88da5",
+ "input_sha256": "ab07eac23bcd286e59cb2b8be6d18595988e3d297f1e19e8b34535776ec7af1e",
  "schema": "defs-flat/1",
  "source": "devices/router_nl4/registers.toml",
  "profile": "public",
@@ -1307,6 +1307,20 @@
    "lo": 0,
    "grade": "established",
    "from": "SGI SN2 PROM image 10.54: NUMAlink 4 router register description table"
+  },
+  {
+   "unit": "router_nl4",
+   "kind": "register",
+   "name": "lb_error_clear",
+   "offset": 8216,
+   "access": "w",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SGI IST 3.24 register table nl4rtr_01_mmrs.pm"
   },
   {
    "unit": "router_nl4",
@@ -13618,6 +13632,20 @@
    "lo": 0,
    "grade": "established",
    "from": "SGI SN2 PROM image 10.54: NUMAlink 4 router register description table"
+  },
+  {
+   "unit": "router_nl4",
+   "kind": "register",
+   "name": "port_error_clear",
+   "offset": 134226440,
+   "access": "w",
+   "width": 64,
+   "count": 8,
+   "stride": 16777216,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "SGI IST 3.24 register table nl4rtr_01_mmrs.pm"
   },
   {
    "unit": "router_nl4",

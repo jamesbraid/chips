@@ -2,7 +2,7 @@
 <!-- generated from devices/router_nl4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1fc2d71c7207f83a671bb2d191363d7ea3f92850b956ec339c9860646cb88da5 -->
+<!-- input sha256 ab07eac23bcd286e59cb2b8be6d18595988e3d297f1e19e8b34535776ec7af1e -->
 <genxml unit="router_nl4" prefix="ROUTER_NL4" title="NUMAlink 4 router (R4): global, local-block and per-port registers, as the SN2 PROM's error and dump tables name them" from="SGI SN2 PROM image 10.54: NUMAlink 4 router register description table">
   <doc>Register numbers, names and bit ranges come from the register description table that the SN2 PROM images carry for the NUMAlink 4 router (names with the prefix R4_, here without it). The table gives each register's number in the router's own register space, its name and its fields with bit positions and a small flags value. It states no reset values and no semantics, so every reset is unknown, roles are inferred from the names, and an access of r or rw is inferred from the flags (bit 1 set means writable, otherwise r; the flag-8 scratch aliases have neither bit and their r is a default). Width 64 is inferred: every number is a multiple of 8 and the SHub's own vector accesses are doublewords. The eight ports are lettered A to H in the PROM and indexed 0 to 7 here (the PROM's own port number is the index plus one). A per-port register is recorded at port A with count 8; the stride is the one the table shows (the port-block distance for registers inside the port blocks, 8 for the per-port registers kept in the global block). Every "established" below means the name, number and bit range are read from that PROM table: established, not a measurement and not from a router document (the grade column takes only established, inferred or unknown). The prose is in devices/router_nl4/README.md.</doc>
   <struct name="STATUS_REV_ID" size="8" grade="established" from="SGI SN2 PROM image 10.54: NUMAlink 4 router register description table" register="yes" offset="0x0" access="r" reset="unknown">
@@ -192,6 +192,9 @@
     <field name="req_msg_len_err" start="2" size="1" type="uint" grade="established"/>
     <field name="bad_req_msg" start="1" size="1" type="uint" grade="established"/>
     <field name="req_sb_error" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="LB_ERROR_CLEAR" size="8" grade="established" from="SGI IST 3.24 register table nl4rtr_01_mmrs.pm" register="yes" offset="0x2018" access="w" reset="unknown">
+    <doc>Write-one-clear alias of lb_error_summary.</doc>
   </struct>
   <struct name="LB_FIRST_ERROR" size="8" grade="established" from="SGI SN2 PROM image 10.54: NUMAlink 4 router register description table" register="yes" offset="0x2020" access="rw" reset="unknown">
     <doc>PROM register R4_LB_FIRST_ERROR. Offset and field positions read from the table; role inferred from the names.</doc>
@@ -1804,6 +1807,9 @@
     <field name="rcv_link_reset" start="2" size="1" type="uint" grade="established"/>
     <field name="rcv_warm_reset" start="1" size="1" type="uint" grade="established"/>
     <field name="power_not_ok" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="PORT_ERROR_CLEAR" size="8" grade="established" from="SGI IST 3.24 register table nl4rtr_01_mmrs.pm" register="yes" offset="0x8002208" access="w" count="8" stride="16777216" reset="unknown">
+    <doc>A write clears the port's port_error_summary. One per port A to H.</doc>
   </struct>
   <struct name="PORT_FIRST_ERROR" size="8" grade="established" from="SGI SN2 PROM image 10.54: NUMAlink 4 router register description table" register="yes" offset="0x8002210" access="rw" count="8" stride="16777216" reset="unknown">
     <doc>PROM register R4_PORTA_FIRST_ERROR; one per port A to H. Offset and field positions read from the table; role inferred from the names.</doc>

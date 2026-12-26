@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1fc2d71c7207f83a671bb2d191363d7ea3f92850b956ec339c9860646cb88da5 */
+/* input sha256 ab07eac23bcd286e59cb2b8be6d18595988e3d297f1e19e8b34535776ec7af1e */
 /* NUMAlink 4 router (R4): global, local-block and per-port registers, as the
  * SN2 PROM's error and dump tables name them */
 #ifndef ROUTER_NL4_GEN_H
@@ -545,6 +545,13 @@
 #define ROUTER_NL4_LB_ERROR_SUMMARY_REQ_SB_ERROR_SHIFT 0 /* established */
 #define ROUTER_NL4_LB_ERROR_SUMMARY_REQ_SB_ERROR_MASK 0x1ull
 #define ROUTER_NL4_LB_ERROR_SUMMARY_REQ_SB_ERROR_INPLACE (ROUTER_NL4_LB_ERROR_SUMMARY_REQ_SB_ERROR_MASK << ROUTER_NL4_LB_ERROR_SUMMARY_REQ_SB_ERROR_SHIFT)
+
+/*
+ * Write-one-clear alias of lb_error_summary.
+ */
+/* lb_error_clear: w64, reset unknown; SGI IST 3.24 register table
+ * nl4rtr_01_mmrs.pm */
+#define ROUTER_NL4_LB_ERROR_CLEAR_OFFSET             0x2018u /* established */
 
 /*
  * PROM register R4_LB_FIRST_ERROR. Offset and field positions read from the
@@ -5973,6 +5980,16 @@
 #define ROUTER_NL4_PORT_ERROR_SUMMARY_POWER_NOT_OK_SHIFT 0 /* established */
 #define ROUTER_NL4_PORT_ERROR_SUMMARY_POWER_NOT_OK_MASK 0x1ull
 #define ROUTER_NL4_PORT_ERROR_SUMMARY_POWER_NOT_OK_INPLACE (ROUTER_NL4_PORT_ERROR_SUMMARY_POWER_NOT_OK_MASK << ROUTER_NL4_PORT_ERROR_SUMMARY_POWER_NOT_OK_SHIFT)
+
+/*
+ * A write clears the port's port_error_summary. One per port A to H.
+ */
+/* port_error_clear: w64, reset unknown; SGI IST 3.24 register table
+ * nl4rtr_01_mmrs.pm */
+/* established */
+#define ROUTER_NL4_PORT_ERROR_CLEAR_OFFSET           0x8002208u
+#define ROUTER_NL4_PORT_ERROR_CLEAR_COUNT            8
+#define ROUTER_NL4_PORT_ERROR_CLEAR_STRIDE           16777216
 
 /*
  * PROM register R4_PORTA_FIRST_ERROR; one per port A to H. Offset and field

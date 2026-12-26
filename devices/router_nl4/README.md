@@ -136,9 +136,9 @@ link-layer configuration `+0x1888`, test control `+0x1890`, link state `+0x1898`
 `+0x18a8`, capture words `+0x18b0` to `+0x18c0`, credit `+0x18c8`, debit `+0x18d0`, credit state `+0x18d8`, packet
 count `+0x18e0`; error summary, first error, report mask `+0x2200` to `+0x2218`, error detail `+0x2000`, detail clear
 `+0x2100`; test-point select `+0x2700`; performance configuration `+0x7000` with 37 counters to `+0x7138`. The SHub 1 PROM's
-router insert routine (`0xffa67220`) also writes 1 to `+0x2208` of each port, which the register table does not list (that it clears
-the error summary is inferred from where it sits between `+0x2200` and `+0x2210`, global-config.md); a model should
-accept it as storage.
+router insert routine (`0xffa67220`) also writes 1 to `+0x2208` of each port: `PORT_ERROR_CLEAR`, which the PROM table omits and SGI's IST register table lists as clearing
+the port's error summary (established). The IST table also has `LB_ERROR_CLEAR` at `0x2018`, a write-one-clear alias of
+`LB_ERROR_SUMMARY`.
 
 Table sizes are **established** from the loop bounds of the PROM's table writer and table dump: the local table 512
 doublewords (`+0x0` to `+0x1000`), the global table 256, the neighbour table 8 ([global-config.md](global-config.md)).
@@ -156,7 +156,7 @@ router register document, would settle them.
 ## Identity and link reads
 
 - **Register 0 (established, field positions; both PROM readings).** `CHIP_REVISION` bits 31:28, `PART_NUMBER` 27:12,
-  `MFG_ID` 11:1, bit 0 named `FORCE1` (that it reads as 1 is inferred from the name only). The PROM's link check reads this word with a vector read and stores
+  `MFG_ID` 11:1, bit 0 `FORCE1`. SGI's IST register table gives `MFG_ID` as `0x024` (IBM) and bit 0 as 1 (established). The PROM's link check reads this word with a vector read and stores
   bits 27:12 and 31:28 as the chip's part number and revision, then picks the chip's method table
   from the part number. The same word carries `PORTA_LINK_UP` to `PORTH_LINK_UP` at bits 32 to 39, `INPORT` 43:40 (the
   port the request came in on, inferred), `POSITION` 47:44, per-port error flags `PORTA_ERROR` to `PORTH_ERROR` at bits
@@ -240,8 +240,8 @@ Questions asked by people modelling a router for the Altix 350 and Bx2 PROMs (SH
    `GLOBAL_PARM0` bits 23:16 and `PROTECTION_CONFIG` reading 0; bit 0 of each port's `+0x2200` clear; and storage for
    what the PROM writes (inferred from what the PROM reads and tests,
    [the neighbour page](../../software/firmware/snprom/numalink-neighbours.md#address-bit-32-and-the-router-registers-the-prom-reads-before-writing-sal-504)).
-2. The register numbers, names and bit positions in registers.toml are as the PROM names them. Reset values and roles
-   are **unknown** (the table gives neither).
+2. The register numbers, names and bit positions in registers.toml are as the PROM names them. Reset values are
+   **unknown**: the PROM table gives none, and the IST table's reset column is zero in every register.
 3. Link and timeout counts (`SEND_DEADLOCK_TO_VAL`, `DEADLOCK_TO_VAL`, `TAIL_TO_VAL`, the LLP `MAXRETRY` and
    `NULLTIMEOUT`, credits) are tuning values; their units are not stated anywhere read.
 
@@ -271,6 +271,12 @@ What the PROM programs into a router, in order, and how the Altix 350 attaches m
   `0x1_0000_0000` bias, but `VEC_DATA`, `VEC_PARMS` and `VEC_ROUTE` are `0x1000` lower (`0x1_1006_6000` against
   `0x1006_7000`; node-access.md). The field layouts agree except the status register's source field, which is 14 bits in
   SHub 1 and 16 in SHub 2.
+
+## Check against SGI's IST register table
+
+The register list is checked against `nl4rtr_01_mmrs.pm` from the IST 3.24 support tools (`defs-compare`, table
+revision 01). All 762 registers match by number, with no field layout difference. It added the nine error-clear
+registers the PROM table lacks. Its names differ only where this map folds the eight ports into one indexed register.
 
 ## Behaviour checklist
 

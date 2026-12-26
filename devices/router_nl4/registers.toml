@@ -3,7 +3,7 @@ prefix = "ROUTER_NL4"
 title = "NUMAlink 4 router (R4): global, local-block and per-port registers, as the SN2 PROM's error and dump tables name them"
 doc = "Register numbers, names and bit ranges come from the register description table that the SN2 PROM images carry for the NUMAlink 4 router (names with the prefix R4_, here without it). The table gives each register's number in the router's own register space, its name and its fields with bit positions and a small flags value. It states no reset values and no semantics, so every reset is unknown, roles are inferred from the names, and an access of r or rw is inferred from the flags (bit 1 set means writable, otherwise r; the flag-8 scratch aliases have neither bit and their r is a default). Width 64 is inferred: every number is a multiple of 8 and the SHub's own vector accesses are doublewords. The eight ports are lettered A to H in the PROM and indexed 0 to 7 here (the PROM's own port number is the index plus one). A per-port register is recorded at port A with count 8; the stride is the one the table shows (the port-block distance for registers inside the port blocks, 8 for the per-port registers kept in the global block). Every \"established\" below means the name, number and bit range are read from that PROM table: established, not a measurement and not from a router document (the grade column takes only established, inferred or unknown). The prose is in devices/router_nl4/README.md."
 from = "SGI SN2 PROM image 10.54: NUMAlink 4 router register description table"
-public_from = ["SGI SN2 PROM image 10.54"]
+public_from = ["SGI SN2 PROM image 10.54", "SGI IST 3.24 register table nl4rtr_01_mmrs.pm"]
 
 [constants]
 MAX_PORTS = { value = 8, grade = "established", doc = "Ports lettered A to H in the table; the Dense router and the R-brick manuals describe an eight-port crossbar (007-4823-001 p.61)." }
@@ -39,9 +39,9 @@ portc_link_up = { bits = [34, 34], grade = "established", doc = "Flags 0x1." }
 portb_link_up = { bits = [33, 33], grade = "established", doc = "Flags 0x1." }
 porta_link_up = { bits = [32, 32], grade = "established", doc = "Flags 0x1." }
 chip_revision = { bits = [31, 28], grade = "established", doc = "Flags 0x1." }
-part_number = { bits = [27, 12], grade = "established", doc = "Flags 0x1." }
-mfg_id = { bits = [11, 1], grade = "established", doc = "Flags 0x1." }
-force1 = { bits = [0, 0], grade = "established", doc = "Flags 0x1." }
+part_number = { bits = [27, 12], grade = "established", doc = "Flags 0x1. Reads 0x239." }
+mfg_id = { bits = [11, 1], grade = "established", doc = "Flags 0x1. Reads 0x024 (IBM). From the IST register table." }
+force1 = { bits = [0, 0], grade = "established", doc = "Flags 0x1. Reads 1. From the IST register table." }
 
 [registers.global_parm0]
 offset = 0x10
@@ -1427,6 +1427,7 @@ reset = "unknown"
 count = 8
 stride = 0x1000000
 doc = "PROM register R4_PORTA_CREDIT; one per port A to H. Offset and field positions read from the table; role inferred from the names."
+notes = "Not reset: unknown at power-up, and software writes it before channel reset (SGI IST 3.24 register table)."
 
 [registers.port_credit.fields]
 send_limit_vch3 = { bits = [62, 56], grade = "established", doc = "Flags 0xb." }
@@ -1643,6 +1644,18 @@ rcv_link_reset = { bits = [2, 2], grade = "established", doc = "Flags 0xb." }
 rcv_warm_reset = { bits = [1, 1], grade = "established", doc = "Flags 0xb." }
 power_not_ok = { bits = [0, 0], grade = "established", doc = "Flags 0xb." }
 
+[registers.port_error_clear]
+offset = 0x8002208
+access = "w"
+width = 64
+grade = "established"
+from = "SGI IST 3.24 register table nl4rtr_01_mmrs.pm"
+cite = "ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/nl4rtr_01_mmrs.pm sha256 c7263dd1ee07ccea060790e7d0313e04ca1a5fdf039217a0e50940bdf8532bb2"
+reset = "unknown"
+count = 8
+stride = 0x1000000
+doc = "A write clears the port's port_error_summary. One per port A to H."
+
 [registers.port_first_error]
 offset = 0x8002210
 access = "rw"
@@ -1816,6 +1829,16 @@ doc = "PROM register R4_ASIC_FIRST_ERROR_TIMESTAMP. Offset and field positions r
 
 [registers.asic_first_error_timestamp.fields]
 rtc_value = { bits = [63, 0], grade = "established", doc = "Flags 0xb." }
+
+[registers.lb_error_clear]
+offset = 0x2018
+access = "w"
+width = 64
+grade = "established"
+from = "SGI IST 3.24 register table nl4rtr_01_mmrs.pm"
+cite = "ist-3.24/sscope-1.62.0-1/stand/sysco/lib/sscope/nl4rtr_01_mmrs.pm sha256 c7263dd1ee07ccea060790e7d0313e04ca1a5fdf039217a0e50940bdf8532bb2"
+reset = "unknown"
+doc = "Write-one-clear alias of lb_error_summary."
 
 [registers.lb_error_summary]
 offset = 0x2010
