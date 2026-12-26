@@ -240,18 +240,22 @@ processes it twice.
 A rule that keeps to what the driver shows, a **model choice**, untested. A done bit comes down:
 
 1. at a write of its context, and at channel reset, as above;
-2. at a mask store that leaves its mask bit clear and sets the other context's. The driver stores that only after
-   `plpintr` has dropped this context from the wanted word (`0x1064`): `mace_intr` sets no bits;
-3. at a status load that returns, with its mask bit set, the done bit of a context written with the last-buffer flag,
-   when no context is still armed. All done bits that load returns come down. No completion can follow until the
-   thread has handled these, because the writer waits for both contexts free.
+2. at a mask store that leaves its mask bit clear and sets the other context's, once a status load has returned the
+   bit. The driver stores that only after `plpintr` has dropped this context from the wanted word (`0x1064`):
+   `mace_intr` sets no bits;
+3. at a store that clears status bit 16 while no context is armed: every done bit a status load has already returned
+   comes down. `plpintr` clears bit 16 (`0x10f0`) only after it has loaded its copy and processed the done bits, and
+   no completion can follow before then, because the writer waits for both contexts free.
 
 The second case stops a handled bit riding along with the next completion, and the third stops redelivery after a job
-(inferred). A warning remains possible when a second delivery of an earlier context lands before the driver handles
-the first: the thread runs twice on it, the second run prints and leaves the expected index as it was, and would free
-the context's new buffer if the writer had refilled it between the two runs. The rule assumes bits 16 and 19 stay down: either
-one dispatches `plpintr` again and replaces a saved done bit. A load of this register by another routine while the
-last context's bit is unmasked would also consume it unseen.
+(inferred). An earlier form of the third case dropped the bits at the status load itself. That fails when bit 16 rises
+at terminal count, as the MACE specification (p. 132) describes: the load returns done and bit 16 together, a serial
+interrupt before the thread loads its copy dispatches again on bit 16 alone, and the new copy has no done bit, so the
+writer never wakes. A warning remains possible when a second delivery of an earlier context lands before the driver
+handles the first: the thread runs twice on it, the second run prints and leaves the expected index as it was, and
+would free the context's new buffer if the writer had refilled it between the two runs. A raised bit 19 also
+dispatches `plpintr` again and replaces a saved done bit. A load of this register by another routine while the last
+context's bit is unmasked would consume it unseen.
 
 A status load on a real O2 between a completion and the refill would settle the hardware rule.
 
