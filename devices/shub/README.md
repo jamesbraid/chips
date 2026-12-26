@@ -239,28 +239,28 @@ That the chips enforce exactly that is **inferred**.
 ## Read on a real Altix 350
 
 One Altix 350 (one C-brick with two processors, a NUMAlink 4 router on NI0, nothing on NI1) was read at the EFI shell on
-SAL 4.56, over its L2 and with SGI's `errdmp`, with no operating system started. The readings are reported by the QEMU
+SAL 4.56, over its L2 and with SGI's `errdmp`, with no operating system started. These are the contributor's unpublished reads of this machine, reported by the QEMU
 `sgi-origami` commits b76609681f83, 2a5f25844d5c and 47f99c982aab; the dumps are not held here. They are values after
 firmware initialisation, not reset values. Field names are from the register list in SGI's Internal Support Tools 3.24
 (`sscope` 1.62.0, `shub_01_mmrs.pm`, sha256 `f4c78fb9e9fd07288073e095ffb7f4365bd94e8076d6ba5867ba894284e88ad3`).
 
 | Register | Reading | Label |
 |---|---|---|
-| `SH_SHUB_ID` (`0x1_1006_0580`) bits 27:0 | `0x4363049`: fixed 1 in bit 0, manufacturer `0x24`, part `0x4363`. Revision (31:28) is 3, as on the SHub 1.2 nodes of a Prism | established |
-| `SH_FSB_SYMMETRIC_AGENT_STATUS` | 7 with both front-side buses in use: `CPU_0_ACTIVE`, `CPU_1_ACTIVE`, `CPUS_READY` | established |
-| `SH_PI_PI2MD_REQUEST_VC_STATUS` (`0x1_2006_0980`) | 8 | established |
-| `SH_PI_MD2PI_REQUEST_VC_CONFIG` (`0x1_2005_0d80`) | `0x88c` | established |
-| `SH_SCRATCH1_ALIAS`, `SH_SCRATCH2_ALIAS`, `SH_VEC_STATUS_ALIAS` | read the same as their registers | established |
-| error, overflow and summary aliases | every alias whose register held still read the same as it; all of these words read 0 where the PROM had written ones | established; that only a written 1 clears is inferred |
-| arm bits of the directory and data error captures (bit 38 at `0x1_0003_3000`, `3020`, `3800`, `3820`; bit 62 at `3040`, `3840`; the same in `0x1_0005_xxxx`; bit 32 at `0x1_0004_a000` and `0x1_0006_a000`), `SH_NI0/1_LLP_RESET` bits, the credit force bit 18 of `0x1_1004_0000` | read 0 | established |
-| `SH_PI_CRBP_ERROR_MASK` (`0x1_2005_0500`) | 21 bits are kept | established |
-| `SH_NI0/1_LLP_STAT` | 9 on a port with a link. A port without a cable moves among 1 to 6, most often 3 | established |
-| `SH_NI0/1_LLP_ERR` (`+0x48`) | every open port has `POWER_NOT_OK` (bit 27) and `RCV_LINK_RESET` (bit 25), some with `0xff00` in `RX_CB_ERR_COUNT`; a linked port reads 0 | established |
-| flow words `0x1_5000_1040 + 0x10 * i` | linked `0x1817_1800` (`0x1717_1800` and `0x1818_1800` also seen), open `0x1800`; the counts move with traffic | established |
-| `SH_NI0/1_LLP_CHAN_MODE`, `_TEST_CTL` | 5 and `0xa0_0000_0a5f_ffff` on every port, linked or not; bit 61 of the test control is also set at times | established |
+| `SH_SHUB_ID` (`0x1_1006_0580`) bits 27:0 | `0x4363049`: fixed 1 in bit 0, manufacturer `0x24`, part `0x4363`. Revision (31:28) is 3, as on the SHub 1.2 nodes of a Prism | inferred; the part number `0x4363` is established from the PROM ([prom-reset](prom-reset.md)) |
+| `SH_FSB_SYMMETRIC_AGENT_STATUS` | 7 with both front-side buses in use: `CPU_0_ACTIVE`, `CPU_1_ACTIVE`, `CPUS_READY` | inferred |
+| `SH_PI_PI2MD_REQUEST_VC_STATUS` (`0x1_2006_0980`) | 8 | inferred |
+| `SH_PI_MD2PI_REQUEST_VC_CONFIG` (`0x1_2005_0d80`) | `0x88c` | inferred |
+| `SH_SCRATCH1_ALIAS`, `SH_SCRATCH2_ALIAS`, `SH_VEC_STATUS_ALIAS` | read the same as their registers | inferred |
+| error, overflow and summary aliases | every alias whose register held still read the same as it; all of these words read 0 where the PROM had written ones | inferred; that only a written 1 clears is inferred |
+| arm bits of the directory and data error captures (bit 38 at `0x1_0003_3000`, `3020`, `3800`, `3820`; bit 62 at `3040`, `3840`; the same in `0x1_0005_xxxx`; bit 32 at `0x1_0004_a000` and `0x1_0006_a000`), `SH_NI0/1_LLP_RESET` bits, the credit force bit 18 of `0x1_1004_0000` | read 0 | inferred |
+| `SH_PI_CRBP_ERROR_MASK` (`0x1_2005_0500`) | 21 bits are kept | inferred |
+| `SH_NI0/1_LLP_STAT` | 9 on a port with a link. A port without a cable moves among 1 to 6, most often 3 | inferred |
+| `SH_NI0/1_LLP_ERR` (`+0x48`) | every open port has `POWER_NOT_OK` (bit 27) and `RCV_LINK_RESET` (bit 25), some with `0xff00` in `RX_CB_ERR_COUNT`; a linked port reads 0 | inferred |
+| flow words `0x1_5000_1040 + 0x10 * i` | linked `0x1817_1800` (`0x1717_1800` and `0x1818_1800` also seen), open `0x1800`; the counts move with traffic | inferred |
+| `SH_NI0/1_LLP_CHAN_MODE`, `_TEST_CTL` | 5 and `0xa0_0000_0a5f_ffff` on every port, linked or not; bit 61 of the test control is also set at times | inferred |
 
 The ranges of the link status and flow words and the constant channel mode and test control rest on about a hundred
-further dumps of the same machine, most of them under Linux. Of 174 registers for which the 2.4 header
+further unpublished dumps of the same machine, most of them under Linux. Of 174 registers for which the 2.4 header
 (Linux/MIPS `linux-2.4`, commit 8ef7d46c94d5) gives a mask and an initial value, none showed a bit outside its mask and
 85 still held the initial value; the others are credits, counters and status words.
 
