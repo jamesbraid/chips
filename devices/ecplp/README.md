@@ -103,9 +103,11 @@ All established.
 
 1. `mace_intr` (`mace.o` `0x40c`) loads the status at `0x10` once (`0x42c`). It compares the raw value with each
    handler's mask and **never ANDs it with the mask register**. For the parallel port (mask `0xf0000`) it calls
-   `mace_mask_disable`, which loads the mask at `0x18` and stores it with all four bits clear, saves the status value
-   and wakes the handler thread (the path taken once the thread exists, inferred from the flag test at `0x494`). So a done bit that is still up is delivered again by any later MACE ISA interrupt, from
-   any source, masked or not.
+   `mace_mask_disable` (`0x450`), which loads the mask at `0x18` (`mace.o` `0x1c`) and stores it with all four bits
+   clear (`0x30`), saves the status value (`0x454`, before the call) and wakes the handler thread (the path taken once the thread exists, inferred from the flag test at `0x494`). So a done bit that is still up is delivered again by any later MACE ISA interrupt, from
+   any source, masked or not. `mace_intr` serves both CRIME bits 4 and 5 (`setmaceisavector`, `0x268` to `0x3e4`), so a
+   serial interrupt is such a source. A status with none of bits 16 to 19 skips the parallel handler: nothing is saved
+   and no thread is woken (`0x484` to `0x48c`).
 2. `plpintr` (`ecplp.o` `0xf80`) works on that saved value. It reads and writes no context register and, for bits 17
    and 18, no status register. Under a mutex it takes the context it expects (softc byte 31), drops its bit from the
    wanted-mask word (softc offset 40), marks the context free (byte 29), flips the expected context, and repeats while
@@ -143,6 +145,14 @@ expects B first, so the engine has to run contexts in the order they were writte
   loads its low word with `lw a1,20(s8)` (`mace.o` `0x57c`) just before calling the handler, so a second delivery
   before that load means both runs see the newer value. A later one does not change the value a run already holds. That
   each delivery's `vsema` gives one run is inferred from the semaphore calls.
+- **A thread waiting for the mutex already holds its copy** (established). The load at `0x57c` is made before
+  `plpintr` takes the mutex (`ecplp.o` `0xfb0` to `0xfc4`). A replaced status can be lost only between the store at
+  `0x454` and that load. After the four bits are masked, a parallel delivery needs another MACE ISA interrupt, or the
+  unmask by `plp_dmaxfr` (`0x1f4c`), which keeps a still-unhandled context in the wanted word.
+- **Nothing re-reads the live status before the unmask** (established). `plpintr`'s only status load is the bit-16
+  one (`0x10d4`), and its mask update (`0x110c`, wanted word loaded at `0x1108`) reads only the mask.
+  `macevec_intrd` sleeps after the handler returns (`mace.o` `0x584`). A completion the saved copy missed is found
+  only if its bit is still up when unmasked, and interrupts again (inferred from the line being a level).
 
 ### "context IRQ out of order"
 
@@ -216,6 +226,9 @@ A model that also took a done bit down at any status load made while its mask bi
 `mace_intr`'s first load would consume it. It is untested, and it can lose a completion if a second delivery replaces
 the saved status before the thread loads it. `plpintr`'s bit-16 load is made with the four bits masked and would
 consume nothing; `powerintr`, `cpu_waitforreset` and `a3_err_intr` also load this register.
+The path to that loss (inferred): A's load takes A down; B completes; before the thread loads its copy, a serial or
+other MACE ISA interrupt saves B over A. A is never marked free, and the writer sleeps at the end of the job, where it
+waits for both contexts (`plp_dmaxfr` `0x1d00` to `0x1d40`).
 
 Of the two, only the status-load variant stops redelivery after the last buffer of a job, where no context write or
 reset follows. It still misses a completion that lands while the four bits are masked and is returned by another
@@ -223,6 +236,22 @@ interrupt's load. It departs from the status-load and DMA-disable rows
 of [what takes a done bit down](#what-takes-a-done-bit-down), so it is a model choice, not a claim about MACE. Taking both bits down at DMA
 disable is not enough: the earlier context's bit can still be up when the last one completes, and the handler then
 processes it twice.
+
+A rule that keeps to what the driver shows, a **model choice**, untested. A done bit comes down:
+
+1. at a write of its context, and at channel reset, as above;
+2. at a mask store that leaves its mask bit clear and sets the other context's. The driver stores that only after
+   `plpintr` has dropped this context from the wanted word (`0x1064`): `mace_intr` sets no bits;
+3. at a status load that returns, with its mask bit set, the done bit of a context written with the last-buffer flag,
+   when no context is still armed. All done bits that load returns come down. No completion can follow until the
+   thread has handled these, because the writer waits for both contexts free.
+
+The second case stops a handled bit riding along with the next completion, and the third stops redelivery after a job
+(inferred). A warning remains possible when a second delivery of an earlier context lands before the driver handles
+the first: the thread runs twice on it, the second run prints and leaves the expected index as it was, and would free
+the context's new buffer if the writer had refilled it between the two runs. The rule assumes bits 16 and 19 stay down: either
+one dispatches `plpintr` again and replaces a saved done bit. A load of this register by another routine while the
+last context's bit is unmasked would also consume it unseen.
 
 A status load on a real O2 between a completion and the refill would settle the hardware rule.
 
