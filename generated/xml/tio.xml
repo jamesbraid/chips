@@ -2,7 +2,7 @@
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1110b73a1f41436f7077a93ae4f2b7c704d689590376dfa3a5ae12376baa7d56 -->
+<!-- input sha256 9bac550bced247a463643d1807c0a88935a48744091b0251c4bc60cb88ea3c19 -->
 <genxml unit="tio" prefix="TIO" title="TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers">
   <doc>Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code; `ni_llp_reset_en` is named by the SHub 1 PROM's own register-name table instead. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses.</doc>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x90060e80" access="rw" reset="0x20000124422049">

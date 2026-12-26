@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1110b73a1f41436f7077a93ae4f2b7c704d689590376dfa3a5ae12376baa7d56 */
+/* input sha256 9bac550bced247a463643d1807c0a88935a48744091b0251c4bc60cb88ea3c19 */
 /* TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform
  * code names its registers */
 #ifndef TIO_GEN_H

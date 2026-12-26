@@ -16,7 +16,7 @@ Question. What is the counter at `0x901c_0000 | NASID << 38` (the Prism TIO's cl
 - **Readers** (established): in the PROM only the `clock is bad` check (section 3) reads it at known sites; Linux never reads a TIO counter (section 4).
 
 A real Prism's two TIOs do count in this register ([readings](README.md#read-on-a-real-prism)): a few seconds past the
-SHub counter in each register dump, and the count survives a warm restart (established; reported by the QEMU
+SHub counter in each register dump, and the count survives a warm restart (inferred; the contributor's unpublished reads, reported by the QEMU
 `sgi-origami` commit b736e89afef8).
 
 ## 1. The control register and its three writers

@@ -15,9 +15,9 @@ width = 64
 grade = "established"
 doc = "Widget-format identification word of the TIO itself (`TIO_NODE_ID`). The kernel reads the whole 64-bit register, keeps the low 32 bits and splits them with the same macros it uses for every widget identification word: part number, revision, manufacturer. Its one use: the revision field decides whether the write-request flush workaround applies (revision 1). The SHub 2 PROM also read-modify-writes the register to install the node number (bits 45:32) and a six-bit value (bits 53:48); see devices/tio/prom-access.md."
 reset = 0x0020000124422049
-reset_grade = "established"
-reset_from = "Prism warm restart after a machine check, before the PROM set the TIO up; reported by QEMU sgi-origami b736e89afef8"
-cite = "QEMU sgi-origami b736e89afef8: Prism register dumps, SAL 5.02 (dumps not held): low half 0x2442_2049, NASID 1 and 0x20 nodes per bit after a warm restart"
+reset_grade = "inferred"
+reset_from = "post-firmware reading, not a cold-reset value: Prism warm restart after a machine check, before the PROM set the TIO up (the contributor's unpublished reads; QEMU sgi-origami b736e89afef8)"
+cite = "the contributor's unpublished reads of a Prism, SAL 5.02 (reported by QEMU sgi-origami b736e89afef8; dumps not held): low half 0x2442_2049, NASID 1 and 0x20 nodes per bit after a warm restart"
 
 [registers.node_id.fields]
 rev = { bits = [31, 28], grade = "established", doc = "Revision. 1 is the revision the TIOCP flush erratum applies to." }
@@ -35,9 +35,9 @@ width = 64
 grade = "established"
 doc = "Big-window translation table entries (`TIO_ITTE_BASE`, eight entries). An entry maps one 1 GiB window of the TIO's address space onto a widget. The SHub 1 PROM's window allocator uses entry n for big window n + 1 (node-offset bits 32:30 = n + 1, n = 0 to 6) and entry 7 for the high window (node offsets from 8 GiB), and its dma-flush initialiser reads entry w - 1 for window w; the kernel's `TIO_ITTE(bigwin)` macro indexes from 0 and is never used. The kernel defines a store macro (`TIO_ITTE_PUT`) and reads a firmware-held copy of the entries to find the widget for a window; no code read writes the register itself, the PROM does. The field positions are the macro's."
 reset = 0x0
-reset_grade = "established"
-reset_from = "Prism warm restart after a machine check; reported by QEMU sgi-origami b736e89afef8"
-cite = "QEMU sgi-origami b736e89afef8: Prism register dumps, SAL 5.02 (dumps not held): entries 4 to 6 read 0x12003, 0x12002, 0x12001 with Linux up"
+reset_grade = "inferred"
+reset_from = "post-firmware reading, not a cold-reset value: Prism warm restart after a machine check (the contributor's unpublished reads; QEMU sgi-origami b736e89afef8)"
+cite = "the contributor's unpublished reads of a Prism, SAL 5.02 (reported by QEMU sgi-origami b736e89afef8; dumps not held): entries 4 to 6 read 0x12003, 0x12002, 0x12001 with Linux up"
 
 [registers.itte.fields]
 offset = { bits = [7, 0], grade = "established", doc = "Window offset: address bits 37:30 of the target, from `(addr >> 30) & 0xff`." }
@@ -67,7 +67,7 @@ access = "r"
 width = 64
 grade = "established"
 doc = "Dynamic transmit credit status of channel buffer 3 (`TIO_ICE_PMI_TX_DYN_CREDIT_STAT_CB3`). The driver treats a credit count of 15 as proof that an FPGA bitstream is loaded and the port is running."
-cite = "QEMU sgi-origami b736e89afef8: Prism register dumps, SAL 5.02 (dumps not held): reads 3 with nothing on the FPGA port"
+cite = "the contributor's unpublished reads of a Prism, SAL 5.02 (reported by QEMU sgi-origami b736e89afef8; dumps not held): reads 3 with nothing on the FPGA port"
 
 [registers.ice_pmi_tx_dyn_credit_stat_cb3.fields]
 credit_count = { bits = [3, 0], grade = "established" }
@@ -94,7 +94,7 @@ grade = "established"
 reset = "unknown"
 from = "SHub 1 PROM image (snprom 10.54, shub1snprom.bin), the TIO class methods that store and read this register during the clock distribution; the low 24 bits of the offset (0x1c_0000) match the SHub's SH_RTC (SH1_RTC 0x1_101c_0000, SH2_RTC 0x2_101c_0000) in SGI's Linux platform code"
 doc = "Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and expects a strictly greater value; a register that returns the stored value makes the PROM print `clock is bad` for the TIO. The access is established. That it is a free-running counter of the SHub's kind is inferred from the offset and from that check. The PROM writes period 50 ns (`0x1_0000_0041`) into the clock-control register `0x9006_0700` just before it first stores 0 here, so the rate is inferred to be the SHub's 20 MHz; whether the counter needs that register's bit 0 to count is unknown. Linux reads no TIO counter. Details and addresses: devices/tio/rtc.md."
-cite = "QEMU sgi-origami b736e89afef8: Prism register dumps, SAL 5.02 (dumps not held): both TIOs count, and hold one value after a warm restart"
+cite = "the contributor's unpublished reads of a Prism, SAL 5.02 (reported by QEMU sgi-origami b736e89afef8; dumps not held): both TIOs count, and hold one value after a warm restart"
 
 [constants]
 WIDGET_ID_OFFSET = { value = 0x0, grade = "established", doc = "Every widget behind the TIO, including the FPGA port, has its identification word (revision 31:28, part 27:12, manufacturer 11:1) at offset 0 of its small window." }
