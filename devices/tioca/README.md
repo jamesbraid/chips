@@ -10,7 +10,7 @@ layouts and so grades **established** as software definitions, never as silicon 
 
 Names this page answers to: Prism AGP bridge, `ca_int_dest` (the registers are `inta_dest_addr`, `intb_dest_addr` and `err_int_dest_addr`), XG2N pipe bridge, Crosstalk part `0xe020`, TIO AEGIS.
 
-- **How many TIOCAs a node registers:** one per pipe is inferred, none is counted by any source; see [the Prism page](../../platforms/sn2/prism.md#quick-answers-prism-xg2n-tio-tioca).
+- **How many TIOCAs a node registers:** a real Prism has one on each of its two TIOs ([readings](#read-on-a-real-prism)); see [the Prism page](../../platforms/sn2/prism.md#quick-answers-prism-xg2n-tio-tioca).
 - **Registers touched, in order, and the SAL calls a TIOCA makes:** [PROM sequence](../tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read); the Linux sequence is [the GART page](gart-and-agp.md#2-register-sequence-in-order) and the [bring-up list](../../platforms/sn2/prism.md#bring-up-order-established-as-the-code-order). SAL calls: `0x02000056` (bus info), `0x02000051` (error interrupt) and the SAL revision check; the AGP path makes none ([SAL calls](../../platforms/sn2/prism.md#sal-calls-for-tioca-established-as-the-code)).
 - **How the card's INTA reaches the chip:** the PROM allocator (`0xffb7cf30`) stores `irq << 56 | xtalk address` to `inta_dest_addr` (`+0x38`; line B `+0x40`) and unmasks `int_mask` bits 17 and 19 (B: 18 and 20). With no irq requested, the vector is the lowest unused irq from `0x3c` (irq 63 appeared on an emulated-machine boot, which is model behaviour, not hardware; [chain](../../platforms/sn2/prism-t2-kernel.md#33-what-the-prom-programs-when-it-allocates-the-cards-inta), [allocator](../shub/interrupts.md#the-firmwares-interrupt-allocator-sn_sal_ioif_interrupt)). The address is a slot trigger register of the card's own TIO.
 - **Storage behind a TIOCA, and the order storage is attached:** [attach order](storage-attach-order.md). **Byte lanes, sizes and write ordering on the PCI memory window:** unknown; [PIO windows, section 3](pio-windows.md#3-what-the-tioca-does-with-these-cycles).
@@ -67,6 +67,42 @@ trimmed, the internal arrays initialised), the error-interrupt set-up, and the P
 configuration cycles. The PROM writes `0x58` and `0x68` (all ones), `0x38` or `0x40` (the interrupt destination, by line), `0x48` (the error destination), `0x70` and `0x88` to `0xb8` (error words, set to zero or all ones), `0x78` (`int_mask`, to `0xffffffffffdfc01e`), and the internal arrays at `0x2_0000` to `0x2_3fff` and `0x3_0000` to `0x3_1fff`, which the kernel never touches. It makes read-modify-writes of `0x08` and `0x10`. It does not write `0x28`, `0x30`, `0xe0`, `0xe8` or `0x200`.
 The PROM's initialisation code has been read. It reads `0x08` and `0x10` before writing them but only to keep the bits it does not change, and tests nothing in them, so it gives no reset value.
 
+## Read on a real Prism
+
+Both bridges of a Prism with a FireGL X3 on each were dumped with SGI's `errdmp` on 2026-11-01 (SAL 5.02), once after a
+machine check and before the PROM had set them up (**warm-restart** values) and otherwise with Linux up. The readings are
+reported by the QEMU `sgi-origami` commit 6e48861c803c; the dumps are not held here. Field names are from SGI's register
+list (Internal Support Tools 3.24, `sscope` 1.62.0, `tio_01_mmrs.pm`, sha256
+`73c00d48fe637bcb76fa20387c629a18c637caaf235019c97bb52e13a1ec3a11`).
+
+| Register | After the warm restart | With Linux up | Label |
+|---|---|---|---|
+| `control1` | `0x05f0_0000_0a7f` | `0x05f0_0000_0800` | established |
+| `control2` | `0x611f_ff0c_0000_0000` | `0x6101_ff02_0000_0000` | established |
+| `int_mask` | `0x3e_dff1` | `0x14_c000` | established |
+| `status1` | `0x406e` with both pins idle, corelet 2 | `0xff_406e` after radeon ran | established |
+| `status2` | `0x0388_c080_8080_8000` | the same | established |
+| other named registers | 0 | | established |
+
+- `int_mask` has only the bits the interrupt status defines, 0, 4 to 12, 14, 15 and 17 to 21, together `0x3e_dff1`, and
+  all of them read set after the restart: every interrupt starts masked. A cleared mask bit allows the interrupt
+  (established, the list's note). That the PROM's `0xffff_ffff_ffdf_c01e` therefore keeps `0x1e_c010` is inferred.
+- The bridge whose card had been drawing kept bit 17 (`INTA`) of `int_status` across the restart and read `0x2_0000`
+  there in three dumps with the pin idle and interrupts still arriving (established). So the bit is a latch that does not
+  hold back a later interrupt. The other bridge read 0, so a pin's rise may not be all the bit needs (unknown).
+- The identification register's bit 0 is a fixed 1 (`READ_ONE`), and a store to `force_inta` or `force_intb` sends the
+  pin's interrupt (established, list).
+- `gart_ptr_table` holds the table address in bits 55:12 and `GART_PTR_VAL` in bit 0; `gart_aperature` bit 0 is
+  `GART_AP_ENB_AGP` and bit 2 `GART_AP_ENB_PCI` (established, list).
+- `agp_dma_addr_extn` has the node in bits 25:20 and the memory type in 28; `pci_dma_addr_extn` has the node in 25:12,
+  the chiplet in 9:8, the upper node offset in 5:0 and the memory type in 28 (established, list). Linux's header gives the
+  AGP register's node field two layouts; SGI's list supports 25:20 (inferred).
+- The SHub 1 PROM, running the ROM of SGI's FireGL X3, reads I/O port `0x14`, which no card claims. Real machines boot
+  with that card, so such a read is taken not to end in a bus error (inferred; reported by the QEMU `sgi-origami` commit
+  647cca8ef96b).
+- That setting bit 36 of `control2` empties the GART TLB's valid bits is inferred.
+- Partial cache-line DMA writes are fatal in the TIO ([readings](../tio/README.md#read-on-a-real-prism)).
+
 ## Questions
 
 - The AGP DMA address extension places a 16-bit node-id field at bit 20, which overlaps the one-bit "PIO memory type" the header puts at bit 28, and
@@ -74,7 +110,7 @@ The PROM's initialisation code has been read. It reads `0x08` and `0x10` before 
 - Which Altix product carries a TIOCA (graphics, an AGP slot): [PIC versus TIO by product](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product).
   The error interrupt name in the interrupt header is a TIOCA-specific vector, so the platform expected the chip in the field.
 - The provider's 48-bit direct check compares the whole AGP DMA extension word shifted right 20 with the target's upper node bits, so on that path bit 28 and the bits above 35 must read as zero. That makes the header's 16-bit node-id span the likelier error and the bit 28 name the lesser claim. The provider's comment says the upper node bits come from a register's bits [5:0], a six-bit field like the PCI extension's `upper_node_offset`, which agrees with a narrower field and does not place it (bits 25:20 would fit the bit 28 name and the unused 27:26). The check cannot tell the two readings apart on its own: a genuine bit 28 would also fail it. Grade: inferred; only a TIOCA register specification settles it.
-- Reset values are **unknown** for every register: neither the header nor the provider states one, and the provider's only reads of a register are read-modify-writes and the 48-bit direct check, none of which looks at a power-on value. The Prism kernel's copy of the provider was read with Ghidra (see Review) and agrees with the source; it adds no reset value. The SHub 1 PROM initialisation code has been read (see the section above) and gives none. Route: the TIO AEGIS Programmers' Reference, which is not held (Library search 2026-12-13), or a read of an unwritten register on real hardware (needs the owner's approval).
+- Cold-reset values are **unknown** for every register (a real Prism gives [warm-restart values](#read-on-a-real-prism)): neither the header nor the provider states one, and the provider's only reads of a register are read-modify-writes and the 48-bit direct check, none of which looks at a power-on value. The Prism kernel's copy of the provider was read with Ghidra (see Review) and agrees with the source; it adds no reset value. The SHub 1 PROM initialisation code has been read (see the section above) and gives none. Route: the TIO AEGIS Programmers' Reference, which is not held (Library search 2026-12-13), or a read of an unwritten register on real hardware (needs the owner's approval).
 
 - Control 2 bit 36 (`gart_flush_tlb`): whether it clears itself after a flush. The Linux code sets it, reads `control2` back, and never waits for the bit to clear. Unknown; a read of the bit after a flush on hardware would settle it (needs the owner's approval).
 - Aperture enable bits 0 and 2 (`gart_ap_enb_agp`, `gart_ap_enb_pci`): which window each gates, and what an access does when its bit is clear. Unknown; the names are the header's only. Route: the TIO AEGIS reference.

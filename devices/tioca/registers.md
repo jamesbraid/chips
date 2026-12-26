@@ -1,11 +1,11 @@
 <!-- generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0cc3a3a2cec196e2f5dc7db746a5a84202284132ec5edb5ef0b69ead47eb761a -->
+<!-- input sha256 8a053036f0cf0b7fc6705520223e34cc1088ba54f13a9132b6f5c26f54e87890 -->
 
 # TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it
 
-Names, offsets and bit fields are the definitions of SGI's Linux Altix platform code (header, AGP and PCI provider, v5.3). The TIOCA's own register specification is not held. The header gives no access direction and no reset value for any register. Each row states its access and the grade of that reading from what the provider does; no reset value is known.
+Names, offsets and bit fields are the definitions of SGI's Linux Altix platform code (header, AGP and PCI provider, v5.3). The TIOCA's own register specification is not held. The header gives no access direction and no reset value for any register. Each row states its access and the grade of that reading from what the provider does. The reset values given are warm-restart readings of a real Prism, not cold-reset values.
 
 Unit `tioca`, macro prefix `TIOCA`.
 Default source: SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c.
@@ -17,10 +17,10 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `id` | 0x0 | r | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
-| `control1` | 0x8 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
-| `control2` | 0x10 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
-| `status1` | 0x18 | r | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
-| `status2` | 0x20 | r | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
+| `control1` | 0x8 | rw | 64 |  |  | 0x5f000000a7f (established; Prism warm restart after a machine check, before the PROM set the bridge up; reported by QEMU sgi-origami 6e48861c803c) | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c; QEMU sgi-origami 6e48861c803c: Prism register dumps, SAL 5.02 (dumps not held): 0x05f0_0000_0800 with Linux up |
+| `control2` | 0x10 | rw | 64 |  |  | 0x611fff0c00000000 (established; Prism warm restart after a machine check, before the PROM set the bridge up; reported by QEMU sgi-origami 6e48861c803c) | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c; QEMU sgi-origami 6e48861c803c: Prism register dumps, SAL 5.02 (dumps not held): 0x6101_ff02_0000_0000 with Linux up |
+| `status1` | 0x18 | r | 64 |  |  | 0x406e (established; Prism warm restart after a machine check, before the PROM set the bridge up; reported by QEMU sgi-origami 6e48861c803c) | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c; QEMU sgi-origami 6e48861c803c: Prism register dumps, SAL 5.02 (dumps not held): 0xff_406e after radeon ran |
+| `status2` | 0x20 | r | 64 |  |  | 0x388c08080808000 (established; Prism warm restart after a machine check, before the PROM set the bridge up; reported by QEMU sgi-origami 6e48861c803c) | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c; QEMU sgi-origami 6e48861c803c: Prism register dumps, SAL 5.02 (dumps not held): the same in every dump |
 | `gart_aperature` | 0x28 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
 | `gfx_detach` | 0x30 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
 | `inta_dest_addr` | 0x38 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
@@ -31,7 +31,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `mult_error` | 0x60 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
 | `mult_error_alias` | 0x68 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
 | `first_error` | 0x70 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
-| `int_mask` | 0x78 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
+| `int_mask` | 0x78 | rw | 64 |  |  | 0x3edff1 (established; Prism warm restart after a machine check, before the PROM set the bridge up; reported by QEMU sgi-origami 6e48861c803c) | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c; QEMU sgi-origami 6e48861c803c: Prism register dumps, SAL 5.02 (dumps not held): 0x14_c000 with Linux up |
 | `crm_pkterr_type` | 0x80 | unknown | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
 | `crm_pkterr_type_alias` | 0x88 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
 | `crm_ct_error_detail_1` | 0x90 | rw | 64 |  |  | unknown | established | SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/include/asm/sn/tioca.h, tioca_provider.h, arch/ia64/sn/pci/tioca_provider.c |
@@ -58,7 +58,7 @@ Widget identification word (part 0xe020, manufacturer 0x24, revision A = 1 per t
 
 ### Register `control1`
 
-Control 1. The provider sets bit 42 (AGP DMA operation combining delay enable; a provider comment ties it to PV895469 with a question mark) when it initialises the GART, and sets bit 6 (AGP fast write enable) when every function on the bus supports fast writes. Everything else is untouched. Name and offset are the vendor header's definition (struct member ca_control1). Access rw: established from software, because the provider changes single bits by reading the register back and writing it (read-modify-write). Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM clears bits 6:0 in a read-modify-write while attaching, and rewrites it once for an AGP card that reports AGP 3.0 at 8x (calibration field and bit 6 cleared there).
+Control 1. The provider sets bit 42 (AGP DMA operation combining delay enable; a provider comment ties it to PV895469 with a question mark) when it initialises the GART, and sets bit 6 (AGP fast write enable) when every function on the bus supports fast writes. Everything else is untouched. Name and offset are the vendor header's definition (struct member ca_control1). Access rw: established from software, because the provider changes single bits by reading the register back and writing it (read-modify-write).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -83,7 +83,7 @@ Control 1. The provider sets bit 42 (AGP DMA operation combining delay enable; a
 
 ### Register `control2`
 
-Control 2. The provider programs GART memory parameter 2 (cached, coherent GART table), clears both GART prefetch enables, and sets the GART TLB flush bit (36) to flush explicitly. On revision A hardware it pulses the flush with the memory parameter cleared first (PV910244: the flush is ignored while the table is cached), then restores the parameter. Name and offset are the vendor header's definition (struct member ca_control2). Access rw: established from software, because the provider changes single bits by reading the register back and writing it (read-modify-write). The flush bit is read back after setting. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM clears bits 25:16 and the 13-bit field at bits 52:40 and sets that field to 0x1ff, and clears bits 35:34 on revisions 1 and 2, in one read-modify-write while attaching.
+Control 2. The provider programs GART memory parameter 2 (cached, coherent GART table), clears both GART prefetch enables, and sets the GART TLB flush bit (36) to flush explicitly. On revision A hardware it pulses the flush with the memory parameter cleared first (PV910244: the flush is ignored while the table is cached), then restores the parameter. Name and offset are the vendor header's definition (struct member ca_control2). Access rw: established from software, because the provider changes single bits by reading the register back and writing it (read-modify-write). The flush bit is read back after setting.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -104,7 +104,7 @@ Control 2. The provider programs GART memory parameter 2 (cached, coherent GART 
 
 ### Register `status1`
 
-Name and offset are the vendor header's definition (struct member ca_status1). Access r: inferred from the name (a status word); the code read never touches it. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.
+Name and offset are the vendor header's definition (struct member ca_status1). Access r: inferred from the name (a status word); the code read never touches it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Name and offset are the vendor header's definition (struct member ca_status1). A
 
 ### Register `status2`
 
-Name and offset are the vendor header's definition (struct member ca_status2). Access r: inferred from the name (a status word); the code read never touches it. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.
+Name and offset are the vendor header's definition (struct member ca_status2). Access r: inferred from the name (a status word); the code read never touches it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -302,7 +302,7 @@ Name and offset are the vendor header's definition (struct member ca_first_error
 
 ### Register `int_mask`
 
-Interrupt mask. The provider clears the GART fetch error bit (enables it); the sense of the mask bit is the provider's use. Name and offset are the vendor header's definition (struct member ca_int_mask). Access rw: established from software (read-modify-write). The provider clears the GART fetch error bit to unmask it, so a set bit masks the interrupt: inferred from the unmask comment. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0xffffffffffdfc01e after attaching, sets bit 0 for the duration of each protected configuration access and restores it.
+Interrupt mask. The provider clears the GART fetch error bit (enables it); the sense of the mask bit is the provider's use. Name and offset are the vendor header's definition (struct member ca_int_mask). Access rw: established from software (read-modify-write). The provider clears the GART fetch error bit to unmask it, so a set bit masks the interrupt: inferred from the unmask comment.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

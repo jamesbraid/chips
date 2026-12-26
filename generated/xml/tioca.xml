@@ -2,14 +2,14 @@
 <!-- generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0cc3a3a2cec196e2f5dc7db746a5a84202284132ec5edb5ef0b69ead47eb761a -->
+<!-- input sha256 8a053036f0cf0b7fc6705520223e34cc1088ba54f13a9132b6f5c26f54e87890 -->
 <genxml unit="tioca" prefix="TIOCA" title="TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it">
-  <doc>Names, offsets and bit fields are the definitions of SGI's Linux Altix platform code (header, AGP and PCI provider, v5.3). The TIOCA's own register specification is not held. The header gives no access direction and no reset value for any register. Each row states its access and the grade of that reading from what the provider does; no reset value is known.</doc>
+  <doc>Names, offsets and bit fields are the definitions of SGI's Linux Altix platform code (header, AGP and PCI provider, v5.3). The TIOCA's own register specification is not held. The header gives no access direction and no reset value for any register. Each row states its access and the grade of that reading from what the provider does. The reset values given are warm-restart readings of a real Prism, not cold-reset values.</doc>
   <struct name="ID" size="8" grade="established" register="yes" offset="0x0" access="r" reset="unknown">
     <doc>Widget identification word (part 0xe020, manufacturer 0x24, revision A = 1 per the header constants). The kernel keeps the revision the firmware reports in the bus record, not a value read here, and uses it to select four workarounds named in the provider header. Name and offset are the vendor header's definition (struct member ca_id). Access r: inferred from the name and role (an identification word); Linux never reads it (the kernel takes the revision from the firmware's bus record); the SHub 1 PROM reads it as 4 bytes in its corelet scan and as 8 bytes in its klconfig builder and register dump, and tests the part and manufacturer. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
   </struct>
-  <struct name="CONTROL1" size="8" grade="established" register="yes" offset="0x8" access="rw" reset="unknown">
-    <doc>Control 1. The provider sets bit 42 (AGP DMA operation combining delay enable; a provider comment ties it to PV895469 with a question mark) when it initialises the GART, and sets bit 6 (AGP fast write enable) when every function on the bus supports fast writes. Everything else is untouched. Name and offset are the vendor header's definition (struct member ca_control1). Access rw: established from software, because the provider changes single bits by reading the register back and writing it (read-modify-write). Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM clears bits 6:0 in a read-modify-write while attaching, and rewrites it once for an AGP card that reports AGP 3.0 at 8x (calibration field and bit 6 cleared there).</doc>
+  <struct name="CONTROL1" size="8" grade="established" register="yes" offset="0x8" access="rw" reset="0x5f000000a7f">
+    <doc>Control 1. The provider sets bit 42 (AGP DMA operation combining delay enable; a provider comment ties it to PV895469 with a question mark) when it initialises the GART, and sets bit 6 (AGP fast write enable) when every function on the bus supports fast writes. Everything else is untouched. Name and offset are the vendor header's definition (struct member ca_control1). Access rw: established from software, because the provider changes single bits by reading the register back and writing it (read-modify-write).</doc>
     <field name="pci_int_lpcnt" start="44" size="8" type="uint" grade="established"/>
     <field name="agpdma_op_enb_combdelay" start="42" size="1" type="uint" grade="established"/>
     <field name="agpdma_op_combdelay" start="36" size="5" type="uint" grade="established"/>
@@ -29,8 +29,8 @@
     <field name="dma_agp_swap" start="1" size="1" type="uint" grade="established"/>
     <field name="sys_big_end" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="CONTROL2" size="8" grade="established" register="yes" offset="0x10" access="rw" reset="unknown">
-    <doc>Control 2. The provider programs GART memory parameter 2 (cached, coherent GART table), clears both GART prefetch enables, and sets the GART TLB flush bit (36) to flush explicitly. On revision A hardware it pulses the flush with the memory parameter cleared first (PV910244: the flush is ignored while the table is cached), then restores the parameter. Name and offset are the vendor header's definition (struct member ca_control2). Access rw: established from software, because the provider changes single bits by reading the register back and writing it (read-modify-write). The flush bit is read back after setting. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM clears bits 25:16 and the 13-bit field at bits 52:40 and sets that field to 0x1ff, and clears bits 35:34 on revisions 1 and 2, in one read-modify-write while attaching.</doc>
+  <struct name="CONTROL2" size="8" grade="established" register="yes" offset="0x10" access="rw" reset="0x611fff0c00000000">
+    <doc>Control 2. The provider programs GART memory parameter 2 (cached, coherent GART table), clears both GART prefetch enables, and sets the GART TLB flush bit (36) to flush explicitly. On revision A hardware it pulses the flush with the memory parameter cleared first (PV910244: the flush is ignored while the table is cached), then restores the parameter. Name and offset are the vendor header's definition (struct member ca_control2). Access rw: established from software, because the provider changes single bits by reading the register back and writing it (read-modify-write). The flush bit is read back after setting.</doc>
     <field name="crm_max_credit" start="60" size="3" type="uint" grade="established"/>
     <field name="crm_prescaler_byp" start="57" size="1" type="uint" grade="established"/>
     <field name="crm_tnumto_enb" start="56" size="1" type="uint" grade="established"/>
@@ -46,8 +46,8 @@
     <field name="pci_latency_to" start="8" size="8" type="uint" grade="established"/>
     <field name="agp_latency_to" start="0" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="STATUS1" size="8" grade="established" register="yes" offset="0x18" access="r" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_status1). Access r: inferred from the name (a status word); the code read never touches it. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
+  <struct name="STATUS1" size="8" grade="established" register="yes" offset="0x18" access="r" reset="0x406e">
+    <doc>Name and offset are the vendor header's definition (struct member ca_status1). Access r: inferred from the name (a status word); the code read never touches it.</doc>
     <field name="gart_tlb_val" start="16" size="8" type="uint" grade="established"/>
     <field name="crm_space_avail" start="8" size="7" type="uint" grade="established"/>
     <field name="crm_credit_avail" start="4" size="3" type="uint" grade="established"/>
@@ -55,8 +55,8 @@
     <field name="inta_n" start="2" size="1" type="uint" grade="established"/>
     <field name="corelet_id" start="0" size="2" type="uint" grade="established"/>
   </struct>
-  <struct name="STATUS2" size="8" grade="established" register="yes" offset="0x20" access="r" reset="unknown">
-    <doc>Name and offset are the vendor header's definition (struct member ca_status2). Access r: inferred from the name (a status word); the code read never touches it. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none.</doc>
+  <struct name="STATUS2" size="8" grade="established" register="yes" offset="0x20" access="r" reset="0x388c08080808000">
+    <doc>Name and offset are the vendor header's definition (struct member ca_status2). Access r: inferred from the name (a status word); the code read never touches it.</doc>
     <field name="pdma_rdbuff_avail" start="56" size="2" type="uint" grade="established"/>
     <field name="pdma_wrbuff_avail" start="52" size="4" type="uint" grade="established"/>
     <field name="pdma_opq_avail" start="48" size="4" type="uint" grade="established"/>
@@ -199,8 +199,8 @@
     <field name="gart_fetch_err" start="4" size="1" type="uint" grade="established"/>
     <field name="pci_err" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="INT_MASK" size="8" grade="established" register="yes" offset="0x78" access="rw" reset="unknown">
-    <doc>Interrupt mask. The provider clears the GART fetch error bit (enables it); the sense of the mask bit is the provider's use. Name and offset are the vendor header's definition (struct member ca_int_mask). Access rw: established from software (read-modify-write). The provider clears the GART fetch error bit to unmask it, so a set bit masks the interrupt: inferred from the unmask comment. Reset value unknown: the header, the provider and the SHub 1 PROM reading state none. The SHub 1 PROM writes 0xffffffffffdfc01e after attaching, sets bit 0 for the duration of each protected configuration access and restores it.</doc>
+  <struct name="INT_MASK" size="8" grade="established" register="yes" offset="0x78" access="rw" reset="0x3edff1">
+    <doc>Interrupt mask. The provider clears the GART fetch error bit (enables it); the sense of the mask bit is the provider's use. Name and offset are the vendor header's definition (struct member ca_int_mask). Access rw: established from software (read-modify-write). The provider clears the GART fetch error bit to unmask it, so a set bit masks the interrupt: inferred from the unmask comment.</doc>
     <field name="gfx_credit_ovflw" start="21" size="1" type="uint" grade="established"/>
     <field name="mult_intb" start="20" size="1" type="uint" grade="established"/>
     <field name="mult_inta" start="19" size="1" type="uint" grade="established"/>

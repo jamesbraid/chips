@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0cc3a3a2cec196e2f5dc7db746a5a84202284132ec5edb5ef0b69ead47eb761a */
+/* input sha256 8a053036f0cf0b7fc6705520223e34cc1088ba54f13a9132b6f5c26f54e87890 */
 /* TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it */
 #ifndef TIOCA_GEN_H
 #define TIOCA_GEN_H
@@ -32,13 +32,9 @@
  * function on the bus supports fast writes. Everything else is untouched. Name
  * and offset are the vendor header's definition (struct member ca_control1).
  * Access rw: established from software, because the provider changes single
- * bits by reading the register back and writing it (read-modify-write). Reset
- * value unknown: the header, the provider and the SHub 1 PROM reading state
- * none. The SHub 1 PROM clears bits 6:0 in a read-modify-write while attaching,
- * and rewrites it once for an AGP card that reports AGP 3.0 at 8x (calibration
- * field and bit 6 cleared there).
+ * bits by reading the register back and writing it (read-modify-write).
  */
-/* control1: rw64, reset unknown */
+/* control1: rw64, reset 0x5f000000a7f */
 #define TIOCA_CONTROL1                               0x000008 /* established */
 #define TIOCA_CONTROL1_PCI_INT_LPCNT_SHIFT           44 /* established */
 #define TIOCA_CONTROL1_PCI_INT_LPCNT_MASK            0xffull
@@ -104,12 +100,9 @@
  * header's definition (struct member ca_control2). Access rw: established from
  * software, because the provider changes single bits by reading the register
  * back and writing it (read-modify-write). The flush bit is read back after
- * setting. Reset value unknown: the header, the provider and the SHub 1 PROM
- * reading state none. The SHub 1 PROM clears bits 25:16 and the 13-bit field at
- * bits 52:40 and sets that field to 0x1ff, and clears bits 35:34 on revisions 1
- * and 2, in one read-modify-write while attaching.
+ * setting.
  */
-/* control2: rw64, reset unknown */
+/* control2: rw64, reset 0x611fff0c00000000 */
 #define TIOCA_CONTROL2                               0x000010 /* established */
 #define TIOCA_CONTROL2_CRM_MAX_CREDIT_SHIFT          60 /* established */
 #define TIOCA_CONTROL2_CRM_MAX_CREDIT_MASK           0x7ull
@@ -157,10 +150,9 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_status1). Access r: inferred from the name (a status word); the code read
- * never touches it. Reset value unknown: the header, the provider and the SHub
- * 1 PROM reading state none.
+ * never touches it.
  */
-/* status1: r64, reset unknown */
+/* status1: r64, reset 0x406e */
 #define TIOCA_STATUS1                                0x000018 /* established */
 #define TIOCA_STATUS1_GART_TLB_VAL_SHIFT             16 /* established */
 #define TIOCA_STATUS1_GART_TLB_VAL_MASK              0xffull
@@ -184,10 +176,9 @@
 /*
  * Name and offset are the vendor header's definition (struct member
  * ca_status2). Access r: inferred from the name (a status word); the code read
- * never touches it. Reset value unknown: the header, the provider and the SHub
- * 1 PROM reading state none.
+ * never touches it.
  */
-/* status2: r64, reset unknown */
+/* status2: r64, reset 0x388c08080808000 */
 #define TIOCA_STATUS2                                0x000020 /* established */
 #define TIOCA_STATUS2_PDMA_RDBUFF_AVAIL_SHIFT        56 /* established */
 #define TIOCA_STATUS2_PDMA_RDBUFF_AVAIL_MASK         0x3ull
@@ -648,12 +639,9 @@
  * vendor header's definition (struct member ca_int_mask). Access rw:
  * established from software (read-modify-write). The provider clears the GART
  * fetch error bit to unmask it, so a set bit masks the interrupt: inferred from
- * the unmask comment. Reset value unknown: the header, the provider and the
- * SHub 1 PROM reading state none. The SHub 1 PROM writes 0xffffffffffdfc01e
- * after attaching, sets bit 0 for the duration of each protected configuration
- * access and restores it.
+ * the unmask comment.
  */
-/* int_mask: rw64, reset unknown */
+/* int_mask: rw64, reset 0x3edff1 */
 #define TIOCA_INT_MASK                               0x000078 /* established */
 #define TIOCA_INT_MASK_GFX_CREDIT_OVFLW_SHIFT        21 /* established */
 #define TIOCA_INT_MASK_GFX_CREDIT_OVFLW_MASK         0x1ull
