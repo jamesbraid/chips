@@ -241,6 +241,10 @@ prose_offsets = false
 group = "shub2.h"
 prose_offsets = false
 
+[units.shub_extra]
+group = "shub_extra.h"
+prose_offsets = false
+
 [units.shub_ii]
 group = "shub_ii.h"
 prose_offsets = false
@@ -333,6 +337,10 @@ base = 0x0
 profiles = ["c-clean"]
 
 [gen.export.units.shub2]
+base = 0x0
+profiles = ["c-clean"]
+
+[gen.export.units.shub_extra]
 base = 0x0
 profiles = ["c-clean"]
 

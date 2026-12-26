@@ -1,7 +1,7 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 dd12a85e3a94d9481fdd1406f9961424ecc1aeda711f8ab7afc7f0dc2b643266
+// input sha256 dc4d82f507178093faccfbc9c0fd4af6ae13b2f2700ac07de96388c1258c3aab
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod ad1843;
@@ -99,6 +99,7 @@ pub mod router_sn1;
 pub mod seeq_8003;
 pub mod shub;
 pub mod shub2;
+pub mod shub_extra;
 pub mod shub_ii;
 pub mod synergy;
 pub mod tigon;
