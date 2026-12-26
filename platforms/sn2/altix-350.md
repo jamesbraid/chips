@@ -232,6 +232,17 @@ One base compute module is a complete system: an Itanium 2 CPU (one or two), one
 for the later machine an IO10: IOC4, Vitesse SATA, Ethernet), and firmware that provides at least the console and system-controller
 calls. A single module has no router and uses no network ports. Its SHub generation is the first thing to settle.
 
+## Read on a real machine
+
+Reported by the QEMU `sgi-origami` commit 47f99c982aab for one Altix 350 (captures not held here), established for that
+machine: its IO10 card carries the IOC4 (`10a9:100a`, device 1), a VIA USB controller (`1106:3038` and `3104`, device 2),
+a Vitesse VSC7174 (`1725:7174`, device 3) and a Broadcom BCM5701 (`14e4:1645`, device 4). The PROM prints "IO10 card
+detected". The machine runs SAL 4.56 (image sha256
+`d2f1d33f3149e8226aee9548b3b22fa73c04582cbeccd6ed0f2e4165f57bd9da`).
+
+The SHub and router readings are on the [SHub](../../devices/shub/README.md#read-on-a-real-altix-350) and
+[router](../../devices/router_nl4/README.md#read-on-a-real-r-brick) pages.
+
 ## Unknowns
 
 - SHub generation of the 350 (README).

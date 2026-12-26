@@ -55,11 +55,35 @@ shape pages.
 Names this page answers to: Silicon Graphics Prism, XG2N graphics module, FireGL X2 and X3 pipes, TIO, TIOCA, AGP bridge, SHub 1.2, SAL 4.65 and 5.04. Details follow in the sections named.
 
 - **XG2N processor count, and the smallest build.** The user's guide 007-4701-003 states it on printed page 32 ("System Overview and Options"): an XG2N node board has zero or two Itanium 2 processors, 0 to 24 GB, and two graphics pipes; a base compute module plus one XG2N only is limited to 4 processors and 48 GB. The older page 28 ("Physical Features") gives no XG2N processor count. Table 3-1 on printed page 60 (Power system ranges) does print Processors minimum 4, maximum 8, which is a two-CPU base module plus a two-CPU XG2N. Established (read from the page images).
-- **TIOCAs per XG2N: unknown from any source, two inferred.** No file counts them. Inferred: one per pipe, because each pipe is its own bus ("Bus 1 slot 1 (Pipe 0)", "Bus 2 slot 1 (Pipe 1)"), the parts index lists a "Prism Dual TIO Riser", the Linux AGP driver makes one bridge per TIOCA, and the PROM's allocator gives a TIOCA three of a TIO's seven 1 GiB big windows, so a TIO's windows hold two TIOCAs at most.
+- **TIOCAs per XG2N: two on a real machine** (established for the one [captured](#read-on-a-real-prism), with one graphics module). No file counts them. That there is one per pipe is inferred too because each pipe is its own bus ("Bus 1 slot 1 (Pipe 0)", "Bus 2 slot 1 (Pipe 1)"), the parts index lists a "Prism Dual TIO Riser", the Linux AGP driver makes one bridge per TIOCA, and the PROM's allocator gives a TIOCA three of a TIO's seven 1 GiB big windows, so a TIO's windows hold two TIOCAs at most.
 - **Which SHub port serves each pipe.** Unknown. The guide's `gfxtopology` sample prints the two pipes of one XG2N on ports 1 and 2 of its brick; the PROM attaches a TIO over NUMAlink, not through an XIO widget ([TIO page, 7.1](../../devices/tio/prom-access-shub1.md#71-attachment-over-numalink-established-for-the-prom-not-through-the-shubs-xio-port)), so the two "ports" are not shown to be SHub I/O ports.
 - **SHub generation.** The Extreme guide's CR-brick block diagram (007-4774-001 Figure 3-3, p.60) labels each node "SHUB 1.2" (established as the label); the PROM that boots a Prism is the SHub 1 image `shub1snprom.bin` (established). SHub 1 for the Deskside, Power and Team shapes is inferred.
 - **What a missing TIO chiplet returns, and the slot letter.** Real hardware is unknown; the PROM needs word 0 (or all ones) to match no part, and the model returns 0 ([TIO page, section 3](../../devices/tio/prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)). The PROM attaches a TIOCA only for L1 slot letters `l`, `^` and `b`; the 2019 boot log's `0006:00` fits `l` with slab 2 (inferred; [enumeration page](prism-pipe-enumeration.md#1-the-bus-number-and-the-device-slot)). The guide prints brick letter `c` for every module in its sample, which is the brick letter, not shown to be the PROM's slot letter.
 - **TIOCA bring-up, register order, SAL calls and storage order:** [TIOCA kernel expectations](#tioca-kernel-expectations-265-7308), [TIOCA attach order](../../devices/tioca/storage-attach-order.md), [what the PROM does after the ID read](../../devices/tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read).
+
+## Read on a real Prism
+
+A Prism with three compute modules (two 1500 MHz processors each), one graphics module with two FireGL X3 pipes, and IO10
+cards in two modules was captured on 2026-11-01 on SAL 5.02 and Linux 7.3.0. The capture is reported by the QEMU
+`sgi-origami` commits 492edcd168a8, 6d922dbff3fc and 6e48861c803c; it is not held here. All of this is established for that
+one machine.
+
+- **NUMAlink ring:** `001c02` NI0 to `001c03` NI1, `001c03` NI0 to `001c01` NI1. `001c02` NI1 goes to port 1 of the
+  first TIO, port 0 of the first TIO to port 0 of the second, and port 1 of the second to `001c01` NI0.
+- **Graphics module:** brick letter `b` (`001b02`), its two TIOs on slabs 1 and 2, PCI segments `0017` and `001b`, boot
+  display `0017:00:00.0`. Each TIO has one TIOCA, both on corelet 2.
+- That the two TIOs share the system controller of the node they hang from is inferred.
+
+The cards' configuration space (FireGL X3, revision `0x80`, vendor 1002): subsystem `1002:4a4d` on function 0 (repeated at
+`0x4c`) and `1002:4a4c` on function 1; status `0x02b0`; INTA on function 0 and no pin on function 1; minimum grant 8; on
+function 0 an AGP 3.0 capability at `0x58` followed by power management at `0x50` (version 2, D1 and D2, no PME), on
+function 1 power management only; BAR0 128 MiB, BAR1 256 bytes of I/O; `CONFIG_MEMSIZE` `0x1000_0000`; a 128 KiB ROM; AGP
+status `0xff00_021b`; the command register reads `0x7d00_6302` after the PROM writes `0x7d00_6322`. The card ROM
+(`ATOMBIOSBK-ATI VER009.104.001.213`) lists two DVI-I connectors, on the primary and second DACs, and S-video, which the
+card does not have.
+
+The TIO and TIOCA register values are on the [TIO](../../devices/tio/README.md#read-on-a-real-prism) and
+[TIOCA](../../devices/tioca/README.md#read-on-a-real-prism) pages.
 
 ## Smallest documented configuration
 

@@ -147,6 +147,12 @@ The installer kernel's uncached byte loads of physical `0x1_008e_1610..17` ([ins
 
 **Smallest approximation for a model (inferred, not hardware behaviour).** Complete an uncached load to an unmapped address in the local node's AS 0 space with the access width's worth of zero bytes, raise no machine check and no interrupt, and set `SH_PI_ERROR_SUMMARY` bit 25 (with `first_error` and detail) only when bit 25 of `SH_PI_ERROR_MASK` is clear, which the PROM leaves set. Count the access so a stray guest read stays visible in the model's log. The unwind table end the installer kernel builds from these bytes is used only to match kernel backtraces, so any completed value lets it boot. A discriminating test would be a real node read of an AS 0 offset above 4 GiB; none is held.
 
+## NASID 0's global window on SHub 2
+
+`0x3_0000_0000`, NASID 0's global window, lies inside the hole a node has from 4 GiB to 32 GiB. The PROM moves a node off
+NASID 0 and then stores to the one that keeps it, so the node must pass the access through (inferred from software;
+reported by the QEMU `sgi-origami` commit d1f6a6f76e45).
+
 ## Established versus inferred, in one list
 
 - Established: the AS values and names; the field shift relation `AS shift = NASID shift - 2`; the local and global MMR offsets for both chips; the window sizes; the DMA conversion macros; the fallback field values; the SHub 2 PROM's shift `40 - V` and mask `(1 << (V + 10)) - 1`.

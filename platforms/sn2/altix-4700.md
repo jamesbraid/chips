@@ -63,6 +63,18 @@ ship identical blades is still inferred (the shared graphics option guide `007-4
 - **DIMMs.** The guides name no DIMM part or DDR generation; the PROM's DIMM probe and the SPD bytes it reads are on [the memory-controller page](../../devices/shub/shub2-memctl-init.md#short-answers).
 - **Address and node-number questions** (NASID width, election, flash byte) are answered on [the SHub 2 page](../../devices/shub/shub2.md#short-answers-shub-2-altix-4700-and-450-shub2snprom-1054).
 
+## Reported from a real machine, and the scan lists
+
+The blade-to-router wiring of both IRUs is [read from SGI's scan link lists](altix-450.md#the-scan-link-lists). The base I/O
+blade's list and netlist put a TIO on it (`bio2043_001_pci.cmp`: a TIO, a bridge, a BCM5704C, a SATA part and two PCI
+slots; established for that board).
+
+The QEMU `sgi-origami` commits 76a5eccf0dce, 0455e23a74d1 and a6473eb99f59 report an `lspci` of a real 4700 (not held here):
+an LSI SAS1068 revision 1 (device `1000:0054`, subsystem `1000:1000`), a BCM5704 with SGI's IA-blade subsystem
+(`0x801a`), revision `0x10`, INTA on port 0 and INTB on port 1, and an IBM PCI-X bridge with an NEC USB controller and a
+SiI 0680 behind it. That the three sit at devices 1 to 3 is inferred by those commits. The six SAS1064 adapters of the
+[certification listing](#altix-4700) are another configuration or another name for the part; neither source settles which.
+
 ## Open
 
 - Where the IA blade's chips sit behind its bridges, and its USB controller ([what is known](../../software/firmware/snprom/io-discovery.md#what-the-base-io-blade-ia2-carries)).

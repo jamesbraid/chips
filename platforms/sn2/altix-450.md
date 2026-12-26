@@ -81,12 +81,33 @@ drawn as a box of eight ports A to H. Established as drawn:
 In effect a 4700 IRU is two 450 IRUs side by side (odd blades and even blades) whose routers are linked through port
 A on each board. That sentence is **inferred**: the figures show the wiring but neither guide says it. Not shown:
 whether every blade slot of the 450 is wired the same way in hardware, since the figure draws slot 0 over the top
-of the routers, and which link of a blade's two network ports (NI0, NI1) goes to which router; **unknown** without a
-capture or the board.
+of the routers, and which link of a blade's two network ports (NI0, NI1) goes to which router; the
+[scan link lists](#the-scan-link-lists) answer both.
 
 The two machines share the processor node (a blade holds the same SHub, up to two sockets) and the L1 identity form:
 the 450 guide prints the IRU's L1 name as `001c01` (-003 p.86), the same rack, type letter `c` and slot layout as the
 4700.
+
+### The scan link lists
+
+SGI's scan tool `snxscan` 1.62.0 (rpm sha256 `5f6d9756573a154150a68150b005a7416edcb2b0cce30ecccc2472a6f23deed7`, on
+the Internal Support Tools 3.24 disc) lists which pins to test on each IRU, `th55` being the 5U IRU and `th1010` the 10U
+(established for the lists). `RTR_L` and `RTR_R` are the two router boards, `N0F0` and `E1F0` router chips on them, and port
+0 and 1 the blade SHub's two network ports.
+
+| Blade slot (list numbering) | Port 0 goes to | Port 1 goes to |
+|---|---|---|
+| `th55` 0 to 4 | `RTR_L` `N0F0` ports F, E, D, C, B | `RTR_R` `N0F0` ports B, C, D, E, F |
+| `th1010` 0 to 4 | `RTR_L` `N0F0` ports F, E, D, C, B | `RTR_R` `E1F0` ports B, C, D, E, F |
+| `th1010` 5 to 9 | `RTR_L` `E1F0` ports F, E, D, C, B | `RTR_R` `N0F0` ports B, C, D, E, F |
+
+- Every `th55` blade slot is wired alike, and the `th55` list has no router-to-router link. In `th1010`, port A joins the
+  two chips of each router board.
+- That port 0 is NI0 is inferred.
+- The IA base I/O blade (`bio2043_001`, one TIO with its two ports wired like a compute blade's) has a list for slot 0 only
+  in the 5U IRU and for slots 0 and 5 in the 10U.
+- The `th1010` lists group slots 0 to 4 and 5 to 9, where the 4700 guide's figure sends odd blades to one router and even
+  blades to the other. How list slot numbers map to the guide's is unknown.
 
 ## 3. What the SHub 2 PROM does with board types
 
@@ -200,4 +221,4 @@ online.
 - Board codes `0x0a00` and `0x0e00`, and the code that `IP71` (`{`) maps to for a blade: which blades they are.
 - Whether the 450's two-slot PCI-X blade is `0x0d00` and whether it is 450-only (supported, not shown, by the 4700 guides).
 - Whether the L1 sends a chassis code that the PROM uses; which chassis label is the 450's.
-- The 450 slot that takes the double-wide blade; the router port each slot uses.
+- Which physical slot is list slot 0, the one that takes the double-wide blade ([link lists](#the-scan-link-lists)).
