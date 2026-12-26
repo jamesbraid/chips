@@ -1077,6 +1077,26 @@ reply (`0xffa7ca10`) and then:
   `0xffa84990` rejects an area whose second byte (length in 8-byte units) is 0 or whose checksum is not 0. A rejected area is
   read again, eleven attempts in all. The letter is then stored as `c`, as `5` and `m` and `@` are.
 
+**SAL 1.54 and an Altix 4700 or 450 router blade.** Read in `shub2snprom.bin` (snprom 10.54, sha256
+`3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`, flat at `0xff400000`) with Ghidra, the compares
+checked in `objdump`. The IRU's L1 answers for its router blades: `0x0003` gives the enclosure's type, `.` on a 4700 and
+`}` on a 450, and `0x0013` gives the router slot and `D` (sysco, `software/firmware/l1/sn2-prom-link-1.62.1.md`, L1
+1.62.1; which chassis is which machine is inferred there, so these two letters are inferred for the machines).
+
+- The router advert (`0xff4706d0`) calls module id (`0xff4931e0`), slot (`0xff4933a0`, at `0xff47098c`) and slab
+  (`0xff493580`). Established.
+- The module-id step (`0xff48f3d0`) lower-cases `A` to `Z` in the `0x0003` letter, then stores `o`, `5`, `m` and `@` as
+  `c` (`0xff48f43c` to `0xff48f610`), `,` and `}` as `.` (`0xff48f49c` to `0xff48f4d0`) and `d` as `r` (`0xff48f4e6`).
+  `l`, `b`, `{` and `f` send `0x000e` and become `c` for slab 0 or -1 (`0xff48f500` to `0xff48f5f0`). Every other letter,
+  `.` and `c` included, is stored unchanged. Established.
+- The slot step passes no type pointer (`mov r45=r0` at `0xff470976`), so the `0x0013` type is not stored: `D`, `d`, `r`
+  and `c` are alike there (`0xff48ebb0` lower-cases `D` and does no other fold; only a value above 255 sets a flag,
+  `0xff48ed9c`). Established.
+
+So an L1 answering `c` to a router's `0x0003` costs no extra request and no failure here, but the module word's type byte
+is `0x63` where an IRU gives `0x2e`. A `D` answer to `0x0003` would give `r`, the router brick's letter. What later reads
+the router's type byte was not traced.
+
 **Reply the PROM accepts** (established for the parser, `0xffa82270`): frame header `0x20 | (5 + slice)`, four-byte status 0,
 argument count, then each integer as tag `0x00` and four bytes big-endian. `0x0003`: two integers, `rack << 6 | bay` and the
 type letter. `0x0013`: two integers, slot and type letter. `0x000e`: one integer, the slab. A wrong tag gives -32 and a wrong
@@ -1091,6 +1111,12 @@ all (**inferred** from the two sources; no request trace of the run was read). T
 waiters' 10 s is **inferred** and not measured. The waiters then share the mailbox without the lock, which is consistent with
 the invalid frames and the reads of `0x48` with no word waiting. A run with the router's controller answering `D`, with its
 requests traced, would settle it.
+
+**A later model run that got through (model output, not hardware evidence).** A 16-module, dual-plane Altix 350 model
+with the router controllers answering `D` took node 0 to the PROM shell, which found 16 chipsets and 2 routers (32
+processors) with no lock timeout. Each router's controller saw `0x0003`, `0x0013` and `0x000e` once each and no `0x0006`
+or `0x100b`; the router lock was taken 10 times. That agrees with the static trace above. It does not show what a real
+router brick answers: `D` stays inferred, and an L2 listing or a captured `0x0003` reply would settle it.
 
 ## Unknown, and the route that would settle it
 

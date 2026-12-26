@@ -104,6 +104,8 @@ Established (007-3938-005 pp.48 to 53):
 - There is no hardware L2: the L2 is an application controlling several L1s (007-3938-005 p.3, in [altix-4700.md](altix-4700.md)).
   Each IRU and each Dense router has an L1. The L1 name has the form rack (three digits), brick type letter, slot
   (two digits), for example `001c07`; an IRU is type `c` (blade examples are printed as `001c03-L1>`).
+  The `c` is the printed name only: the controller's reply to the PROM carries `.` or `}`
+  ([router blade replies](../../software/firmware/snprom/numalink-neighbours.md#what-the-holder-does-between-the-lock-and-its-two-writes)).
 - Each IRU and Dense router needs a valid and unique rack and module id; the module id should match the rack unit number that
   aligns with the bottom of the IRU or router (Figure 2-3, p.52).
 - The rack and slot are held in non-volatile memory on the L1 and set with `brick rack`, `brick slot` or `brick rackslot`;
