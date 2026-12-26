@@ -95,6 +95,7 @@
 | [octane-digital-video/](octane-digital-video/README.md) | Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`) | Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (the Discreet video layer's name for it). |
 | [octane-pci-module/](octane-pci-module/README.md) | OCTANE PCI module (the Octane PCI card cage) | The OCTANE PCI module is the optional three-slot PCI card cage of the Octane and Octane2. |
 | [opti_82c861/](opti_82c861/README.md) | OPTi FireLink 82C861 OHCI USB host controller (some Fuel system boards) | Also written Opti 82C861, OPTi 82C861 FireLink, "the OPTi USB chip" or PCI `1045:c861`; on the Fuel it is the... |
+| [orbit/](orbit/README.md) | Orbit (SN2 node controller for MIPS processors) | Also searched as: Orbit, SN2-MIPS, `OC_` registers. |
 | [pci-shoebox/](pci-shoebox/README.md) | PCI shoebox: the Origin 2000 PCI carrier assembly | The PCI shoebox is an XIO board for the Origin 2000 and Onyx2. |
 | [pci-shoehorn/](pci-shoehorn/README.md) | PCI shoehorn (the single-slot XIO-to-PCI adapter, 030-1275) | The PCI shoehorn is an SGI XIO option board with one Bridge and one PCI slot. |
 | [pic/](pic/README.md) | PIC | Also known as: the Origin 350 / Tezro / IX-brick PCI-X bridge, Crosstalk-to-PCI-X bridge part 0xd102 (the "Bridge" a... |

@@ -65,6 +65,10 @@ prose_offsets = false
 group = "mbcs.h"
 prose_offsets = false
 
+[units.orbit]
+group = "orbit.h"
+prose_offsets = false
+
 [units.pic]
 group = "pic.h"
 prose_offsets = false
@@ -333,6 +337,10 @@ base = 0x0
 profiles = ["c-clean"]
 
 [gen.export.units.shub_ii]
+base = 0x0
+profiles = ["c-clean"]
+
+[gen.export.units.orbit]
 base = 0x0
 profiles = ["c-clean"]
 

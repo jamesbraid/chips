@@ -640,3 +640,7 @@ The entry was checked against `shub1snprom.bin` SAL 5.04 and the Itanium 2 manua
 ## IP35 slice low memory (added with platforms/ip35/slice-low-memory.md)
 
 - **Bedrock: how each processor slice sees low node memory.** *[route: hardware residue, read-only; no source held for the Bedrock]* IRIX writes each slice's refill and general vectors at the vector exclusive-ORed with `slice << 15` and the cache-error vector with no slice term; the rule that makes this work (the uncached low alias flipped per slice, the cached alias shared) is inferred from the Origin 2000 header and kernel, not stated for the Bedrock. Open: whether the compatibility segment and kuseg-under-ERL are flipped, whether the cached alias is, the flipped range, DMA, the reset value of `PI_CALIAS_SIZE` and who stores 2 on a Fuel after the PROM. Would settle it: the three-read test at the end of [platforms/ip35/slice-low-memory.md](../platforms/ip35/slice-low-memory.md), run from slice 1 of one node.
+
+## Orbit
+
+- **Orbit: everything beyond its register layout.** *[route: missing binary: no firmware or kernel for an Orbit machine is held]* The SN2 node controller for MIPS processors is known from the support tool's register and JTAG tables alone. Open: which machines carried it, the part number, reset values, access directions and behaviour ([devices/orbit/README.md](../devices/orbit/README.md)).

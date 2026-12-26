@@ -1,7 +1,7 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 376c6163a30e7d2e368de70bfe4597acfa59407ea7fbcd1153a6b2ed4276e206
+// input sha256 dd12a85e3a94d9481fdd1406f9961424ecc1aeda711f8ab7afc7f0dc2b643266
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod ad1843;
@@ -73,6 +73,7 @@ pub mod mace_video_out;
 pub mod mbcs;
 pub mod mc;
 pub mod ns_pc87307;
+pub mod orbit;
 pub mod pic;
 pub mod pic1;
 pub mod pic_extra;
